@@ -1,8 +1,8 @@
 # Simultaneous Sidon selections on overlapping intervals
 
-lfalive · Research preprint · First posted 19 December 2026 · Revised 20 December 2026 (v3)
+lfalive · Research preprint · First posted 19 December 2026 · Revised 20 December 2026 (v4)
 
-[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff) · [First version](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [Second version](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf)
+[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff) · [First version](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [Second version](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf) · [Third version](https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf)
 
 Choose $x_i$ from a prescribed integer list at each positive integer $i$. On every interval of $k$ consecutive rows, we want **all $2k$ entries** $x_i,2i-x_i$ to form one Sidon sequence. Every sum must identify its unordered pair of positions, even if the two terms come from different columns or a position is used twice. The same choices must work on all overlaps.
 
@@ -27,7 +27,7 @@ Adjacent blocks share affine projections. At a transition, one prime-square comp
 
 Section 8 gives a second-moment proof at the scale $k^{5/2+1/h}$ for fixed $h\ge2$ and **separate columns**. Section 9 proves the joint conclusion for logarithmic windows of prime pairs on a tail at positions with enough representations. Auxiliary pairs protect the sums of rows to be filled later. The required pointwise lower bound on prime representations remains open.
 
-## Extending prescribed entries
+## Separate columns with prescribed rows
 
 [Theorem 6, Sections 10–15](paper.pdf#page=12) treats **separate columns**. Let the test sets be arbitrary subsets of intervals of $k$ consecutive rows. Suppose that every such interval has at most $b$ prescribed rows, $1\le b\le k$. Keep the same local hypotheses on the centres. For a fixed nonempty finite set of integers $T$, the prescribed entries must be Sidon in each column on the prescribed part of each test set. Each free row contributes $x_i+t u_i$ in column $t\in T$, using the same $x_i$ in all columns.
 
@@ -41,6 +41,19 @@ For $u_i=i$ and $T=\{-1,1\}$, negating one column gives the pair $i+x_i,i-x_i$. 
 
 The projection includes a random coefficient of the row label. We count pairs of conflicts incident to a common label. When the two discrepancies are dependent, a second random unit and a sum of greatest common divisors control their joint probability. The resulting graph admits successive deletions of vertices of small degree. Restoring the vertices in reverse order gives the choices.
 
+## Extending prescribed pairs, including mixed sums
+
+[Theorems 7 and 8, Sections 16–22](paper.pdf#page=19) give the **same sufficient list size** as above, with $C$ depending on $M$ and the finite nonempty set $B$ of nonzero integer multipliers. Fix one $y_i$ on each prescribed row. Test the two positions $a u_i\pm y_i$ together with all the other positions in the test set, separately for each $a\in B$.
+
+On each test set, the prescribed positions must already be jointly Sidon. No two prescribed positions, allowing repetition, may sum to $2a u_i$ for a free row $i$ in that test set. These two conditions are necessary because the sum in row $i$ is fixed before choosing $y_i$.
+
+* **Overlapping windows.** The integer centres must be strictly increasing, of diameter at most $Mk$ on every interval of $k$ rows. Each such interval contains at most $b$ prescribed rows. Test sets may be arbitrary subsets of these intervals. One choice per free row works on all tests.
+* **One set of at most $k$ rows.** The distinct centres may have arbitrary order and diameter. Prescribe at most $b$ rows and let $U$ consist of the free centres alone. It suffices that $|U+U-U-U|\le Mk$. For instance the free centres may lie in an arithmetic progression of $O(k)$ terms, with arbitrary step. For arbitrary distinct sums on one set, compare [Theorem 6 of the companion paper](../sidon-pairs/).
+
+Two neighbouring blocks use random quadratic labels whose leading coefficients share most of their prime factors. The resulting ratio has a small numerator and denominator modulo a larger prime. This allows separation of the two blocks while retaining a bound on three simultaneous evaluations. For the final choice we count both pairs of restrictions with different neighbours and repeated restrictions from one neighbour.
+
+The constants and starting values of $k$ are not explicit. The order assumption on the centres is specific to the extension for overlapping windows with mixed sums.
+
 ## Verification
 
 | Item | Scope |
@@ -51,18 +64,24 @@ The projection includes a random coefficient of the row label. We count pairs of
 | [First-version checks](checks/exact.py) | Finite scalar, rounding, transition and repair tests for the columnwise construction |
 | [WindowPatchLift](lean/WindowPatchLift.lean), [WindowPatchSum](lean/WindowPatchSum.lean) and [17 axiom checks](checks/CheckPatches.lean) | Greatest common divisor sum at a fixed coprime ratio, degree and list bounds for two columns with distinct labels on each edge under the specified graph hypotheses |
 | [Prescribed entries](checks/patches.py) | 26,565 forbidden entries, 13,824 transition identities, 190,080 exact interval intersections across 52 coprime ratios and 248,832 graph and multiplicity profiles |
-| Paper proofs | Fourier and probability estimates, infinite selection, compressed label construction, prime application, summation over ratios and the general extension to several columns |
+| [ClusterTag](lean/ClusterTag.lean), [ClusterPairs](lean/ClusterPairs.lean) and [ClusterBudget](lean/ClusterBudget.lean) | Quadratic interpolation, signed recovery after translation, multiplicity at most two, finite list selection with extra costs |
+| [RollingProduct](lean/RollingProduct.lean), [RollingEdge](lean/RollingEdge.lean), [RollingBudget](lean/RollingBudget.lean) and [29 axiom checks for all six modules](checks/CheckRolling.lean) | Finite averaging and product counts, separation of the digits, algebra across two blocks, finite selection from local graph bounds |
+| [Finite extension checks](checks/rolling.py) | 65,536 factor transitions, 60,466 three-point trials, 78,078 signed pairs, 120,120 binary tests and 319,488 graph profiles with subsets |
+| Paper proofs | Fourier and probability estimates, infinite selection, compressed label construction, prime application, summation over ratios and the general extensions to several columns and to prescribed pairs |
 
 From the repository root with the pinned Mathlib cache available, run
 
 ```sh
 lake build WindowRulers JointWindows WindowPatchLift WindowPatchSum
+lake build ClusterTag ClusterPairs ClusterBudget RollingProduct RollingEdge RollingBudget
 lake env lean paper/window-rulers/checks/Check.lean
 lake env lean paper/window-rulers/checks/CheckJoint.lean
 lake env lean paper/window-rulers/checks/CheckPatches.lean
+lake env lean paper/window-rulers/checks/CheckRolling.lean
 python paper/window-rulers/checks/exact.py
 python paper/window-rulers/checks/joint.py
 python paper/window-rulers/checks/patches.py
+python paper/window-rulers/checks/rolling.py
 tectonic paper/window-rulers/paper.tex
 ```
 

@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget"]
 
 [[require]]
 name = "mathlib"
@@ -114,3 +114,27 @@ srcDir = "paper/window-rulers/lean"
 [[lean_lib]]
 name = "QuartileDomination"
 srcDir = "paper/quartile-domination/lean"
+
+[[lean_lib]]
+name = "ClusterTag"
+srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "ClusterPairs"
+srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "ClusterBudget"
+srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "RollingProduct"
+srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "RollingEdge"
+srcDir = "paper/window-rulers/lean"
+
+[[lean_lib]]
+name = "RollingBudget"
+srcDir = "paper/window-rulers/lean"

@@ -1,8 +1,8 @@
 # 重叠窗口中的联合 Sidon 选点
 
-lfalive · 研究预印本 · 2026 年 12 月 19 日首发 · 2026 年 12 月 20 日修订（第三版）
+lfalive · 研究预印本 · 2026 年 12 月 19 日首发 · 2026 年 12 月 20 日修订（第四版）
 
-[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [初版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [第二版](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf)
+[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [初版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [第二版](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf) · [第三版](https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf)
 
 第 $i$ 行从一张给定的整数表中选定 $x_i$，另一端就取 $2i-x_i$。任意连续 $k$ 行里，**全部 $2k$ 个端点合在一起**都须满足 Sidon 条件。任意两项之和都能唯一确定所用的无序位置对，允许两项跨列，也允许重复使用同一位置。重叠窗口必须共用同一个选择。
 
@@ -41,6 +41,19 @@ $$
 
 投影中加入行标号的随机系数，按共同标号统计两条冲突同时出现的可能性。当两个向量共线时，额外的随机单位和最大公因数求和控制联合概率。在剩下的冲突图中逐次删去度数小的点，再逆序补回。
 
+## 固定部分行后，跨列的和也要唯一
+
+[第 16 至 22 节的定理 7 和 8](paper.pdf#page=19)仍用上式的充分表长，常数 $C$ 只依赖 $M$ 和固定的非零整数系数集合 $B$。每个已固定行先指定一个 $y_i$。对每个 $a\in B$，要求受检集合内的全部 $a u_i\pm y_i$ 合在一起满足 Sidon 条件，不同 $a$ 分开检验。
+
+每个受检集合内需满足两个必要条件。已固定的端点合起来是 Sidon 序列。任意两个已固定端点的和都避开同一集合内每个未填行的目标 $2a u_i$，也包括一个端点自加的情形。因为同一行两端之和预先确定，占用该目标后就无法再补这一行。
+
+- **重叠窗口。** 整数中心须严格递增，任意连续 $k$ 行内的直径至多为 $Mk$，其中至多 $b$ 行已固定。每个受检集合可为这些窗口的任意子集。每个自由行只选一次，全部受检集合共用这些选择。
+- **单个集合。** 至多 $k$ 个互异中心可以按任意顺序排列，不限直径。固定至多 $b$ 行，令 $U$ 仅由未固定的中心组成，要求 $|U+U-U-U|\le Mk$。例如这些中心可以位于一个含 $O(k)$ 项的等差数列中，步长不限。单批次任意互异目标的界见[配套论文定理 6](../sidon-pairs/README.zh.md)。
+
+相邻两块的二次标号共享首项系数的大部分素因子，使两个系数的比可以写成模大素数的小分数。这样既能错开相邻两块的斜率，又能控制三行标号同时命中的概率。最后分别统计同一行与两个不同邻居的冲突，以及同一邻居施加的多条约束。
+
+这些渐近结论没有给出常数和起点的数值。严格递增只用于重叠窗口中固定部分行后还要控制跨列和的延拓定理。
+
 ## 核验范围
 
 - [JointWindows](lean/JointWindows.lean) 和[独立检查](checks/CheckJoint.lean)从投影给出的三个等式出发，证明奇偶性、带符号数对恢复及任意奇偶行和的归约。
@@ -48,6 +61,9 @@ $$
 - [带符号的整数检验](checks/joint.py)覆盖 1,913,571 次取整比较、31,944 次切换、108,192 次短窗口和 5,148 次压缩标号下的数对恢复，以及 8,844 次带预留目标的补点检验。[初版脚本](checks/exact.py)保留分列构造的有限检验。
 - [WindowPatchLift](lean/WindowPatchLift.lean)、[WindowPatchSum](lean/WindowPatchSum.lean) 和[17 项公理检查](checks/CheckPatches.lean)核验固定互素比的最大公因数求和，以及给定图条件后，两个块内标号互异时的两列度数界和列表补点。
 - [固定行的整数检验](checks/patches.py)覆盖 26,565 个禁用值、13,824 个切换等式、52 个互素比下的 190,080 组圆弧交长和 248,832 种图及标号重数配置。
-- 傅里叶估计、概率界、无限选点、压缩标号构造、素数应用、跨互素比的求和及一般多列延拓采用纸笔证明。
+- [ClusterTag](lean/ClusterTag.lean)、[ClusterPairs](lean/ClusterPairs.lean)、[ClusterBudget](lean/ClusterBudget.lean) 核验二次插值、平移后的带符号恢复、至多为二的重数界和额外费用下的有限列表补点。
+- [RollingProduct](lean/RollingProduct.lean)、[RollingEdge](lean/RollingEdge.lean)、[RollingBudget](lean/RollingBudget.lean) 核验有限平均与乘积计数、标号分解、两块之间的代数消元，以及给定局部图约束时的有限选点。六个模块的[公理检查](checks/CheckRolling.lean)覆盖 29 项引理和定理。
+- [联合延拓的有限检验](checks/rolling.py)覆盖 65,536 次相邻素因子切换、60,466 次三点试验、78,078 个带符号位置对、120,120 个二元检验和 319,488 组带子集的图配置。
+- 傅里叶估计、概率界、无限选点、压缩标号构造、素数应用、跨互素比的求和、一般多列延拓及固定行联合延拓的完整证明采用纸笔论证。
 
 复核命令见[英文说明](README.md)。本预印本未经同行评审。OpenAI Codex 参与数学推导、形式化、检查和写作。

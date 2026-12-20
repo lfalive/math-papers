@@ -1,6 +1,6 @@
 # Freiman homomorphisms with prescribed lists
 
-lfalive · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/980792e493855a0d0f5aff0fb2a5b0a3710306f8/paper/freiman-lists/paper.pdf) · [Combined revision 2026-12-20](paper.pdf) · [Version history](../../VERSIONS.md#freiman-lists)
+lfalive · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/980792e493855a0d0f5aff0fb2a5b0a3710306f8/paper/freiman-lists/paper.pdf) · [Combined revision 2026-12-20](https://github.com/lfalive/math-papers/blob/bc2045b8911a7d44a4bd115373b2452c06c3df78/paper/freiman-lists/paper.pdf) · [Version history](../../VERSIONS.md#freiman-lists)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff) · [Earlier editions and numbering](#crosswalk)
 

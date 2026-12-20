@@ -1,6 +1,6 @@
 # 带指定候选集的 Freiman 同态
 
-lfalive · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/980792e493855a0d0f5aff0fb2a5b0a3710306f8/paper/freiman-lists/paper.pdf) · [整合修订稿 2026-12-20](paper.pdf) · [版本记录](../../VERSIONS.md#freiman-lists)
+lfalive · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/980792e493855a0d0f5aff0fb2a5b0a3710306f8/paper/freiman-lists/paper.pdf) · [整合修订稿 2026-12-20](https://github.com/lfalive/math-papers/blob/bc2045b8911a7d44a4bd115373b2452c06c3df78/paper/freiman-lists/paper.pdf) · [版本记录](../../VERSIONS.md#freiman-lists)
 
 [阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [原稿和编号对照](#crosswalk)
 

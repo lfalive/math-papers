@@ -1,0 +1,89 @@
+<a id="english"></a>
+
+# Sidon selections and Golomb rulers
+
+[All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-rulers) · [Checks](../README.md#checks)
+
+### Choosing a result for prescribed sums
+
+Row $i$ contributes a pair $(x_i,t_i-x_i)$. A joint Sidon condition tests sums across the two columns as well as within them. For example, the rows $(1,9)$ and $(3,11)$ pass each column test, yet $1+11=3+9$.
+
+| Setting | Where to start |
+| --- | --- |
+| One batch with arbitrary distinct sums | [Pairs, Theorem 5, p. 9](../paper/sidon-pairs/paper.pdf#page=9). For compatible fixed pairs use [Theorem 6, p. 18](../paper/sidon-pairs/paper.pdf#page=18). |
+| One selection shared across overlapping windows | [Windows, Theorem 1, p. 1](../paper/window-rulers/paper.pdf#page=1) assumes distinct centres of diameter $O(k)$ in each window. With compatible fixed rows and strictly increasing centres use [Theorem 7, p. 19](../paper/window-rulers/paper.pdf#page=19). |
+| One batch with fixed pairs and structured free centres | [Windows, Theorem 8, p. 19](../paper/window-rulers/paper.pdf#page=19) allows arbitrary order when the free centres $U$ satisfy $\lvert U+U-U-U\rvert=O(k)$. |
+| Only the two individual columns must remain rulers | For fixed rows in windows see [Windows, Theorem 6, p. 12](../paper/window-rulers/paper.pdf#page=12). For the exact cost of adding one row see [Two rulers, Theorem 1, p. 1](../paper/paired-rulers/paper.pdf#page=1). |
+
+In the joint extension results, the prescribed endpoints must already be Sidon and no sum of two prescribed endpoints, including a double, may occupy a free target in the same test set. Each link uses the numbering of its own paper.
+
+### [Simultaneous Sidon selections on overlapping intervals](../paper/window-rulers/README.md)
+
+For sufficiently large $k$ and row sums $2i$, lists of size $k^2\exp(O(\sqrt{\log k}))$ suffice to make all $2k$ endpoints jointly Sidon on every window of $k$ consecutive rows. The exponent is sharp. The paper also treats more general centres and compatible prescribed rows.
+
+[PDF](../paper/window-rulers/paper.pdf) (29 pages) · [LaTeX](../paper/window-rulers/paper.tex) · [Lean](../paper/window-rulers/lean/) · [Checks](../paper/window-rulers/checks/) · [Versions](../VERSIONS.md#window-rulers)
+
+### [Sidon selections of pairs with prescribed sums](../paper/sidon-pairs/README.md)
+
+For one batch of at most $k$ distinct target sums, with $k$ sufficiently large, lists of size $Ck^{17/6}(\log k)^2$ suffice for joint Sidon selection. Up to $k^{2/3}$ compatible pairs can be fixed in advance at the same order of list size.
+
+[PDF](../paper/sidon-pairs/paper.pdf) (25 pages) · [LaTeX](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [Checks](../paper/sidon-pairs/checks/) · [Versions](../VERSIONS.md#sidon-pairs)
+
+### [Sliding Sidon sequences with independent block translations](../paper/translated-rulers/README.md)
+
+Eight slopes admit independent block translations. Without lists, stability against arbitrary integer perturbations of oscillation $H$ requires and admits a modulus $(2+o(1))H^3$.
+
+[PDF](../paper/translated-rulers/paper.pdf) (18 pages) · [LaTeX](../paper/translated-rulers/paper.tex) · [Lean](../paper/translated-rulers/lean/) · [Checks](../paper/translated-rulers/checks/) · [Versions](../VERSIONS.md#translated-rulers)
+
+### [Extending two Golomb rulers with prescribed row sums](../paper/paired-rulers/README.md)
+
+With distinct nonzero even offsets $R$ from the new row sum, the exact worst-case number of forbidden choices is $d^3+d-C(R)$ for $d$ old rows. Each column must remain a ruler. The bound concerns a single extension.
+
+[PDF](../paper/paired-rulers/paper.pdf) (4 pages) · [LaTeX](../paper/paired-rulers/paper.tex) · [Lean](../paper/paired-rulers/lean/) · [Checks](../paper/paired-rulers/checks/) · [Versions](../VERSIONS.md#paired-rulers)
+
+---
+
+<a id="chinese"></a>
+
+## Sidon 选点与哥隆尺
+
+[全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-rulers) · [复核方法](../README.md#checks)
+
+### 指定行和时，先看哪篇
+
+第 $i$ 行取 $(x_i,t_i-x_i)$。联合 Sidon 条件还要查跨列的和。例如 $(1,9)$ 和 $(3,11)$ 两行分列检查都合格，合在一起却有 $1+11=3+9$。
+
+| 已知条件 | 对应结果 |
+| --- | --- |
+| 一批互异行和，间距不限 | [配对论文定理 5，第 9 页](../paper/sidon-pairs/paper.pdf#page=9)。已固定部分相容数对时，见[定理 6，第 18 页](../paper/sidon-pairs/paper.pdf#page=18)。 |
+| 多个重叠窗口必须共用同一套选择 | 每窗中心互异且直径为 $O(k)$，见[窗口论文定理 1，第 1 页](../paper/window-rulers/paper.pdf#page=1)。已有相容预设行且中心严格递增时，见[定理 7，第 19 页](../paper/window-rulers/paper.pdf#page=19)。 |
+| 单批已预设部分行，自由行中心有加法结构 | 自由行中心集 $U$ 满足 $\lvert U+U-U-U\rvert=O(k)$ 时，中心顺序不限，见[窗口论文定理 8，第 19 页](../paper/window-rulers/paper.pdf#page=19)。 |
+| 只要求两列各自成尺 | 重叠窗口中补齐预设行，见[窗口论文定理 6，第 12 页](../paper/window-rulers/paper.pdf#page=12)。只添一行时的精确排除数，见[双尺论文定理 1，第 1 页](../paper/paired-rulers/paper.pdf#page=1)。 |
+
+联合延拓要求每个受检集合内的预设端点已经共同满足 Sidon 条件，且任意两个预设端点的和都避开该集合内的待填目标，自加也算。表中定理编号各自沿用原文。
+
+### [重叠窗口中的联合 Sidon 选点](../paper/window-rulers/README.zh.md)
+
+行和为 $2i$ 时，对充分大的 $k$，每行有 $k^2\exp(O(\sqrt{\log k}))$ 个候选即可使每个连续 $k$ 行窗口内的 $2k$ 个端点共同满足 Sidon 条件，幂指数最优。正文还处理更一般的中心和预设行。
+
+[PDF](../paper/window-rulers/paper.pdf) (29 页) · [源码](../paper/window-rulers/paper.tex) · [Lean](../paper/window-rulers/lean/) · [复核](../paper/window-rulers/checks/) · [版本](../VERSIONS.md#window-rulers)
+
+### [指定行和的 Sidon 配对选择](../paper/sidon-pairs/README.zh.md)
+
+单批至多 $k$ 个互异行和，间距不限。对充分大的 $k$，每行有 $Ck^{17/6}(\log k)^2$ 个候选即可使全部端点共同满足 Sidon 条件。预设至多 $k^{2/3}$ 个相容数对时，充分表长仍为同一量级。
+
+[PDF](../paper/sidon-pairs/paper.pdf) (25 页) · [源码](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [复核](../paper/sidon-pairs/checks/) · [版本](../VERSIONS.md#sidon-pairs)
+
+### [可逐块独立平移的滑动窗口 Sidon 序列](../paper/translated-rulers/README.zh.md)
+
+八个斜率可共用逐块独立的平移。自由选点时，要求任意振幅为 $H$ 的整数扰动下仍保持 Sidon 性质，所需最小模数为 $(2+o(1))H^3$。
+
+[PDF](../paper/translated-rulers/paper.pdf) (18 页) · [源码](../paper/translated-rulers/paper.tex) · [Lean](../paper/translated-rulers/lean/) · [复核](../paper/translated-rulers/checks/) · [版本](../VERSIONS.md#translated-rulers)
+
+### [给定每行总和时，怎样同时延长两把哥隆尺](../paper/paired-rulers/README.zh.md)
+
+已有 $d$ 行，两列各自成尺。旧行和相对新行和的偏移组成集合 $R$，要求偏移互异且为非零偶数。再添一行时，最坏情形恰好排除 $d^3+d-C(R)$ 个选择。文中给出等号构造。
+
+[PDF](../paper/paired-rulers/paper.pdf) (4 页) · [源码](../paper/paired-rulers/paper.tex) · [Lean](../paper/paired-rulers/lean/) · [复核](../paper/paired-rulers/checks/) · [版本](../VERSIONS.md#paired-rulers)
+
+[回到分类](../README.md#chinese) · [All topics](../README.md#papers)

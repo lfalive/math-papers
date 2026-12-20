@@ -1,8 +1,8 @@
 # 可逐块独立平移的滑动窗口 Sidon 序列
 
-lfalive · 研究预印本 · 首发于 2026 年 12 月 19 日 · 2026 年 12 月 19 日修订（第三版）
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf) · [v3 2026-12-19](https://github.com/lfalive/math-papers/blob/70c6cbf925f5aad44877777592be8b0090e648b0/paper/translated-rulers/paper.pdf) · [版本记录](../../VERSIONS.md#translated-rulers)
 
-[论文](paper.pdf) · [LaTeX](paper.tex) · [English](README.md) · [引用](CITATION.cff) · [首版](https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf) · [第二版](https://github.com/lfalive/math-papers/blob/3409da24530286f24dd12c4bfa288129221d85ec/paper/translated-rulers/paper.pdf)
+[论文](paper.pdf) · [LaTeX](paper.tex) · [English](README.md) · [引用](CITATION.cff)
 
 每行选择整数 $x_i$。在任一长度为 $H$ 的连续窗口中，要求各列的数互异，任意两点的绝对距离也不重复。这里同时处理 $x_i-di$ 的八个斜率，取 $0\le d\le8$ 且 $d\ne4$。用斜率 0 和 2，把第二列变号，就得到行和为 $2i$ 的两列。
 

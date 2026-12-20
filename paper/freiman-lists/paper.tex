@@ -1,5 +1,5 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage[left=26mm,right=26mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
 \usepackage[unicode]{hyperref}
 \definecolor{ink}{HTML}{182C42}
@@ -7,9 +7,9 @@
 \hypersetup{pdftitle={Freiman homomorphisms with prescribed lists},pdfauthor={lfalive},
  colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace LISTS}
+\fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace FREIMAN MAPS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Combined revision \enspace / \enspace 20 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -20,8 +20,15 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\F}{\mathbb F}
 \newcommand{\T}{\mathbb T}
-\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}}
-\setlength{\parskip}{4pt}
+\newcommand{\phead}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\newcommand{\setpart}[2]{%
+ \setcounter{thm}{0}\setcounter{equation}{0}%
+ \renewcommand{\thethm}{#1\arabic{thm}}\renewcommand{\theequation}{#1\arabic{equation}}%
+ \renewcommand{\theHthm}{#1\arabic{thm}}\renewcommand{\theHequation}{#1\arabic{equation}}%
+ \pdfbookmark[0]{#2}{part-#1}}
+\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000
+\emergencystretch=1em
+\setlength{\parskip}{3pt}
 \setlength{\parindent}{0pt}
 \raggedbottom
 \newcommand{\C}[1]{\mathbb Z/#1\mathbb Z}
@@ -36,39 +43,744 @@
 \newcommand{\SN}{\mathcal S}
 \newcommand{\ran}{\operatorname{rank}}
 \newcommand{\e}{\mathrm e}
+
 \begin{document}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayshortskip}{5pt plus 1pt minus 1pt}
+\pdfbookmark[0]{Overview}{overview}
 {\LARGE\bfseries\color{ink}Freiman homomorphisms\\[3pt]with prescribed lists\par}
 \medskip
-{\large lfalive}\hfill{\small 19 December 2026}
+{\large\color{sea}Sidon subsets, cyclic images and simultaneous coverage\par}
+\medskip
+{\large lfalive}\hfill{\small First posted 19 December 2026\quad Revised 20 December 2026}
 \medskip
 
 \textbf{Abstract.}
-Given $k$ lists of integers, we seek one representative per list
-so that equal pair sums of representatives force equal sums of
-indices modulo $k$. We prove that lists of size
-$k\exp(O(\sqrt{\log k}))$ suffice, with arbitrary overlaps.
-In fact, one partial Freiman homomorphism takes \emph{every} value
-on \emph{every} list. Our proof uses several random affine maps to
-the circle.
-A high moment of the weighted count for each label is controlled
-by the rank of an integer matrix. We count the exceptional
-frequencies by bounding the growth of sums of their coordinates. Translating the labels
-according to an auxiliary Sidon colouring reduces the Fourier
-coefficients while preserving equalities of pair sums.
-With freely assigned labels, a single projection and Hall's theorem
-give Sidon representatives from lists of size $12.983k^2$ for large $k$
-and $B_h$ representatives from lists of order $k^h$ for each fixed
-$h\ge2$. The finite Sidon bound has a Lean~4 proof.
+Given overlapping lists of integers, we seek one labelling on a subset of their
+union that preserves every equality of two pair sums. A random
+affine map gives partial coverage and a Sidon subset of size at
+least $(2/(3\sqrt3)+o(1))\sqrt n$ in any set of $n$ integers.
+To realize every residue modulo $k$ on one list, we translate rows
+of labels and bound the number of possible labellings by Fourier
+sampling. The required size lies between $(1-o(1))k\log k$ and
+$2k(\log_2 k)^{\log_2 3}$. For $k$ overlapping lists we obtain
+every residue on every list of size $k\exp(O(\sqrt{\log k}))$,
+even with prescribed offsets. If the labels can be assigned freely,
+Hall's theorem gives Sidon representatives from lists of size
+$12.983k^2$ for sufficiently large $k$. Lean~4 checks selected finite
+statements. The analytic and asymptotic arguments are on paper.
 
-\phead{1}{A common map for many lists}
+\section*{\color{ink}The questions}
+Write $C_k=\C{k}$, $\T=\R/\Z$. A map $f:X\to C_k$ is a
+\emph{Freiman $2$-homomorphism} if $x+y=u+v$ implies
+$f(x)+f(y)=f(u)+f(v)$ for $x,y,u,v\in X$. Summands may repeat.
+We may choose $X$ inside the union of the lists. Each list is a
+set of distinct integers, and different lists may overlap.
+All unmarked logarithms are natural.
 
-Write $C_k=\C{k}$. A Freiman $2$-homomorphism on $X\subseteq\Z$
-is a map $f:X\to C_k$ satisfying
+\begin{center}
+\small
+\begin{tabular}{@{}p{.38\linewidth}p{.48\linewidth}r@{}}
+\toprule
+Requirement & Main statements & Page\\
+\midrule
+Some prescribed labels &
+Theorem~\ref{smain} and Lemma~\ref{slists} & \pageref{secS}\\
+All labels on one list &
+Theorems~\ref{cmain}, \ref{cupper} and~\ref{cfour} & \pageref{secC}\\
+All labels on every list &
+Theorem~\ref{main} and Proposition~\ref{colored} & \pageref{secL}\\
+One freely chosen label per list &
+Theorems~\ref{free} and~\ref{thirteen} & \pageref{secF}\\
+Verification and earlier editions &
+Proof scope and numbering guide & \pageref{secV}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\textbf{Reading the results.}
+The choice of $X$ lets us discard many entries. The remaining
+integers must carry compatible labels even if they belong to
+different lists. A relation may use entries from four different
+lists. The first step is to build one map that respects all these
+relations before choosing representatives.
+
+\medskip
+{\small\color{ink}This revision brings together three preprints
+first posted on 19 December. The \hyperref[history]{numbering guide}
+links to the separate editions and identifies which results
+appeared in each.\par}
+
+\newpage
+\phead{0}{How the choice of labels changes the problem}
+
+For one set of $n$ integers the aim may be to extract a Sidon set.
+Here any pair of selected labels should determine its two summands
+from their sum. It is enough to hit many members of a Sidon set
+of labels and choose one integer for each. A different aim is to hit
+\emph{every} element of $C_k$, even when the selected integers have
+many equal pair sums. In that case we want a bijection from a subset
+onto $C_k$ preserving equalities in the forward direction. An inverse
+that also preserves equalities would be a much stronger requirement.
+
+For distinct lists these two questions separate further. Suppose each
+list must contribute one representative. We could first prescribe a
+distinct target label to every list and seek all the targets at once.
+This leads to the simultaneous coverage problem. If the labels may
+be assigned after the projection, it suffices that any $s$ lists
+jointly meet at least $s$ labels. A single second moment then
+replaces the high moments used for simultaneous coverage.
+
+\textbf{The shared projection.}
+Choose independent uniform $\alpha,\beta\in\T$ and put
+$Y_x=\alpha x+\beta$. For distinct integers $x,y$, the difference
+$(x-y)\alpha$ is uniform. The value $Y_y$ is uniform conditional on
+$\alpha$, so it is independent of this difference. Thus $Y_x,Y_y$
+are independent uniform points. For a modulus $m$ and integer $h\ge2$
+put
+\[
+ D_j^{(h)}(m)=[j/m,(j+1/h)/m)\pmod1,\qquad j\in C_m .
+\]
+If $Y_x$ lies in this interval, give $x$ the label $j$. On the
+labelled set, equality of two $h$-term sums implies equality of
+the corresponding sums of labels modulo $m$. Indeed write
+$mY_x=j+\delta_x$ modulo $m$, where $0\le\delta_x<1/h$.
+The difference of the two sums of errors is an integer of absolute
+value less than one. The argument also works with open errors
+$|\delta_x|<1/(2h)$.
+
+The cyclic compression of Bailleul and Riblet~\cite[Lemma~2.3]{br}
+uses a random dilation. The independent intercept gives the exact
+two-point probabilities used below. For $h=2$, hitting a single
+interval has probability $1/(2m)$, while a pair of distinct inputs
+hits the same one of the $m$ intervals with probability $1/(4m)$.
+Pairwise independence is enough for partial choices, vacancy
+estimates and Hall's condition. The multi-list proof uses independent
+copies of the projection and counts the correlations among larger
+tuples.
+
+\newpage
+\setpart{S}{Sidon subsets and partial labellings}
+
+\phead{S1}{The size of a Sidon subset}\label{secS}
+
+In an abelian group a set is \emph{Sidon} if all sums of unordered pairs
+of its elements are distinct, including doubles. Write $s(A)$ for the
+largest size of a Sidon subset of $A$ and put
+\[
+ H(n)=\min_{\substack{A\subset\Z\\ |A|=n}}s(A).
+\]
+Erd\H{o}s conjectured that $H(n)\sim\sqrt n$. Koml\'os, Sulyok and
+Szemer\'edi~\cite{kss} proved the correct order of growth.
+Abbott~\cite{abbott} improved the lower bound. Bailleul and
+Riblet~\cite[Theorem~2.2]{br} obtained
+$H(n)\ge(1/(3\sqrt3)+o(1))\sqrt n$ by compression into a cyclic group.
+
+\begin{thm}\label{smain}
+For every prime $p$, put $m=p(p-1)$. Then
+\[
+ H(n)\ \ge\ (p-1)\left(\frac{n}{2m}-\frac{n(n-1)}{8m^2}\right).
+\]
+In particular,
+\[
+ \boxed{\displaystyle\liminf_{n\to\infty}\frac{H(n)}{\sqrt n}
+           \ \ge\ \frac{2}{3\sqrt3}=0.384900\ldots}
+\]
+\end{thm}
+
+For the first $n$ primes, Bailleul and Riblet~\cite[Theorems~2.1 and~3.3]{primes} give the lower constant
+$\sqrt2/(3\sqrt3)$, improved to $2/(3\sqrt3)$ under Elliott--Halberstam.
+By their Theorem~4.1 the minimum for arbitrary sets of $n$ primes
+is exactly $H(n)$. Theorem~\ref{smain} gives the second constant
+unconditionally for any such set, including the first $n$ primes.
+
+Rounding the finite estimate up gives the following guarantees.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Size $n$ of the input & Auxiliary prime $p$ & Guaranteed size\\
+\midrule
+$100$ & $11$ & $4$\\
+$10{,}000$ & $89$ & $39$\\
+$1{,}000{,}000$ & $877$ & $385$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\phead{S2}{Partial choices from lists}
+
+Use the common projection of Section~0. We give the label $j$
+its own list and take $h=2$.
+
+\begin{lem}\label{slists}
+Let $m\ge1$, let $J\subseteq\Z/m\Z$, and give each $j\in J$ a list
+$A_j$ of $n$ distinct integers. The lists may overlap. There are
+$I\subseteq J$ and distinct representatives $x_j\in A_j$ for $j\in I$
+such that
+\begin{equation}\label{schoice}
+ |I|\ge |J|\left(\frac{n}{2m}-\frac{n(n-1)}{8m^2}\right)
+\end{equation}
+and, for all $i,j,u,v\in I$,
+\begin{equation}\label{sfreiman}
+ x_i+x_j=x_u+x_v\quad\Longrightarrow\quad i+j\equiv u+v
+             \quad(\bmod\ m) .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Use the intervals $D_j=D_j^{(2)}(m)$ of Section~0.
+Let $X_j$ count the elements of $A_j$ that hit $D_j$.
+The first two terms of inclusion-exclusion give
+\[
+ \Pr(X_j>0)\ \ge\ \E X_j-\E\binom{X_j}{2}
+   \ =\ \frac{n}{2m}-\frac{n(n-1)}{8m^2}.
+\]
+By linearity of expectation some choice has at least the stated number
+of indices with $X_j>0$. Take these as $I$ and choose one such $x_j$
+for each. The intervals are disjoint, so the representatives are distinct.
+
+The error calculation in Section~0 gives~\eqref{sfreiman}.
+\end{proof}
+
+For a common list and all $m$ labels, this gives a subset of size at
+least $n/2-n(n-1)/(8m)$ with an injective Freiman $2$-homomorphism
+into $\Z/m\Z$. The bound in~\cite[Lemma~2.3]{br} is $n/2-n^2/(2m)$.
+
+The gain comes from counting only pairs in the same selected
+half-interval. We now use a sparse set of labels to obtain
+Theorem~\ref{smain}.
+
+\phead{S3}{Cyclic Sidon sets}
+
+\begin{proof}[Proof of Theorem~\ref{smain}]
+We use Ruzsa's construction~\cite{ruzsa}.
+Let $a$ be a generator of $\F_p^\times$ and identify
+$\Z/m\Z$ with $\Z/(p-1)\Z\times\F_p$ by the Chinese remainder
+theorem. The $p-1$ elements
+\[
+             J=\{(i,a^i)\mid i\in\Z/(p-1)\Z\}
+\]
+form a Sidon set. Indeed, an equality of pair sums implies
+\[
+             a^i+a^j=a^u+a^v,\qquad a^i a^j=a^u a^v .
+\]
+The two unordered pairs of field elements have the same sum and
+product. They are the roots, with multiplicities, of the same monic
+quadratic. Since the powers are distinct, the index pairs agree.
+
+Give each $j\in J$ the same list $A$ of $n$ integers.
+By~\eqref{sfreiman}, every equality of sums among the chosen elements
+gives one in $J$, so the chosen elements are Sidon. Inequality
+\eqref{schoice} proves the finite claim.
+
+Choose primes with $m/n\to c>0$, possible by the prime number theorem.
+Dividing the finite bound by $\sqrt n$ gives a lower limit of at least
+\[
+                 \frac{1}{2\sqrt c}-\frac{1}{8c^{3/2}} .
+\]
+The maximum occurs at $c=3/4$, giving $2/(3\sqrt3)$.
+\end{proof}
+
+\phead{S4}{Bounded representation counts}
+
+Call a set $B_2[g]$ if each sum has at most $g$ representations by
+unordered pairs, allowing doubles. A Sidon set is $B_2[1]$.
+
+\begin{cor}\label{sgeneral}
+For each fixed positive integer $g$, every $n$-element subset of a
+torsion-free abelian group has a $B_2[g]$ subset of size at least
+\[
+                   \left(\frac{2}{3\sqrt3}+o_g(1)\right)\sqrt{gn}.
+\]
+The error is uniform in the group and the ambient subset.
+\end{cor}
+
+For finite subsets of $\mathbb R^d$, the constant in
+\cite[Theorem~3.3]{br} is $1/(3\sqrt3)$. We use the quotient construction
+of Lam and Ling~\cite[Theorem~3]{ll} and count unordered pairs directly.
+
+\begin{proof}[Proof of Corollary~\ref{sgeneral}]
+First work in $\Z$. Take a prime $p\equiv1\pmod g$ and put
+$M=p(p-1)/g$. Project Ruzsa's set $J$ to $\Z/M\Z$.
+Reduction modulo $p$ is still available, so the $p-1$ points remain
+distinct. Each sum in $\Z/M\Z$ has exactly $g$ lifts in $\Z/(gM)\Z$.
+Each lift supports at most one unordered pair in $J$. Thus the
+projected set is $B_2[g]$.
+
+Apply Lemma~\ref{slists} with these labels and the common list $A$.
+By~\eqref{sfreiman} all pairs representing a fixed integer sum give
+pairs representing a single modular sum. Distinct unordered pairs
+stay distinct. We obtain a $B_2[g]$ set of size at least
+\[
+             (p-1)\left(\frac{n}{2M}-\frac{n(n-1)}{8M^2}\right).
+\]
+The prime number theorem in arithmetic progressions for fixed $g$
+allows $p\sim\sqrt{3gn/4}$. Then $M\sim3n/4$, giving the claim.
+
+Apply the reduction below to obtain the result in any
+torsion-free abelian group.
+\end{proof}
+
+\textbf{Reduction to integers.}
+The same reduction will apply to all the selection results below.
+The subgroup generated by a finite union of finite lists in a
+torsion-free abelian group is isomorphic to $\Z^d$ for some $d$.
+There is a homomorphism $\Z^d\to\Z$ injective on that finite
+union. Evaluate $\sum_{\ell=1}^d x_\ell t^{\ell-1}$ at an integer
+$t$ outside the finitely many roots coming from nonzero pairwise
+differences. Pull back any selections or partial labellings from
+the integer image. Equal sums still give equal sums in the image,
+and distinct elements of the lists have distinct images. For
+infinite input lists we may first truncate to the required sizes.
+
+\textbf{From many hits to full coverage.}
+With the same list for every $j\in C_k$, even the exact
+two-point estimate in Lemma~\ref{slists} leaves vacancies.
+To eliminate them we will project into a larger cyclic group
+and allow each desired label to come from several possible rows.
+
+\newpage
+\setpart{C}{Full coverage of one list}
+
+\phead{C1}{Requiring the entire image}\label{secC}
+
+Let $F(k)$ be the least $n$ such that every set
+$A$ of $n$ integers contains distinct elements $x_i$, one for each
+$i\in C_k$, satisfying
+\begin{equation}\label{chom}
+ x_i+x_j=x_u+x_v\quad\Longrightarrow\quad i+j\equiv u+v\quad(\bmod\ k).
+\end{equation}
+Indices may repeat. Thus $x_i\mapsto i$ is a bijective Freiman
+$2$-homomorphism. Its inverse need not preserve sums.
+
+\begin{thm}\label{cmain}
+Put $\lambda=\log_2 3$. As $k\to\infty$,
+\[
+ \boxed{\displaystyle
+     k(\log k-4\log\log k-O(1))\ \le\ F(k)\ \le\ 2k(\log_2 k)^\lambda .}
+\]
+The upper bound holds for every $k\ge2$.
+\end{thm}
+
+Any Sidon set of $k$ integers admits every bijective labelling
+in~\eqref{chom}. Theorem~\ref{smain} therefore gives $F(k)=O(k^2)$.
+To do better we allow equalities of pair sums and control their
+effect on the labels. Sections C2 and C3 translate rows of labels.
+Sections C4--C6 give a converse by encoding all consistent labellings
+on small subsets of one interval. Section C7 improves the numerical
+bound at $k=31$.
+
+\phead{C2}{Translating rows}
+
+Let $J$ be a nonempty subset of $\{0,\ldots,m-1\}$. Given missing
+sets $E_a\subseteq C_k$ for $a\in J$, a translation $d_a$ covers
+label $i$ in row $a$ when $i+d_a\notin E_a$.
+Call the family $(d_a)_{a\in J}$ \emph{compatible} if for $a,b,c,e\in J$,
+\[
+ a+b\equiv c+e\pmod m
+ \quad\Longrightarrow\quad
+ a+b=c+e\text{ in }\Z,\quad d_a+d_b=d_c+d_e\text{ in }C_k.
+\]
+We use pairs $(J,m)$ for which compatible translations covering all
+labels exist whenever
+\begin{equation}\label{cprod}
+                k\prod_{a\in J}|E_a| < k^{|J|}.
+\end{equation}
+This property is required for every $k$ and every choice of missing
+sets. It also covers the case that a row is already full.
+
+Any Sidon set in $C_m$, written in least nonnegative representatives,
+has this property. Every translation is compatible because equal pair
+sums force identical unordered pairs. Under independent uniform
+translations the expected number of uncovered labels is
+$k\prod_a(|E_a|/k)<1$.
+
+\begin{lem}\label{cdouble}
+If $(J,m)$ has this property, then so does
+$(J',3m)$, where $J'=\{3a+b\mid a\in J,\ b\in\{0,1\}\}$.
+\end{lem}
+\begin{proof}
+For a single common shift $z\in C_k$, put
+$D_a(z)=E_{3a}\cap(E_{3a+1}-z)$. Then
+$\sum_z |D_a(z)|=|E_{3a}|\,|E_{3a+1}|$. Arithmetic and geometric
+means give
+\[
+ \left(\prod_{z\in C_k}\prod_{a\in J}|D_a(z)|\right)^{1/k}
+ \le \prod_{a\in J}\frac{|E_{3a}|\,|E_{3a+1}|}{k}.
+\]
+Some $z$ has $\prod_a|D_a(z)|$ at most the right side.
+By~\eqref{cprod} for $J'$, the sets $D_a(z)$ now satisfy~\eqref{cprod}
+for $J$. Choose compatible shifts $d_a$ covering all labels for
+these sets. Use $d_a+bz$ in row $3a+b$. Each label covered in the
+merged row is covered by at least one of its two original rows.
+
+For an equality of pair sums modulo $3m$, first reduce modulo $3$.
+The two sums of low digits agree as integers since both are in
+$\{0,1,2\}$. Cancelling those digits and dividing by three gives
+an equality modulo $m$. Compatibility for $J$ now gives both desired
+equalities for $J'$.
+\end{proof}
+
+Starting with $\{0\}$ modulo $1$ and iterating gives $t=2^d$ rows
+modulo $m=3^d$. Their ternary digits all belong to $\{0,1\}$.
+
+\phead{C3}{A finite upper bound}
+
+\begin{thm}\label{cupper}
+Let $(J,m)$ have the property of Section~C2 and put $t=|J|$.
+Take integers $k,n\ge1$ and $1\le T\le tk$. If
+\begin{equation}\label{cthreshold}
+ k(T-1)^t<(tk)^t,\qquad (tk-T)(2mk-1)<Tn ,
+\end{equation}
+then $F(k)\le n$.
+\end{thm}
+\begin{proof}
+Apply Section~0 to an $n$-element set $A\subset\Z$. For $a\in J$
+and $0\le b<k$ use $D_{a,b}=D_{a+mb}^{(2)}(mk)$.
+Let $E_a$ consist of the $b$ whose interval contains no $Y_x$.
+For one interval the number $X$ of hits has mean $n/(2mk)$ and
+variance $n(2mk-1)/(2mk)^2$. By Cauchy--Schwarz,
+$(\E X)^2\le\pp(X>0)\E X^2$, so
+\[
+                \pp(X=0)\le\frac{2mk-1}{n+2mk-1}.
+\]
+The expected total of the $|E_a|$ is less than $T$
+by~\eqref{cthreshold}. Fix a projection with total at most $T-1$.
+Then $k\prod_a|E_a|\le k((T-1)/t)^t<k^t$.
+
+Choose compatible translations covering all labels. For each $i$,
+select a row $a$ covering it and an $x_i\in A$ whose image is in
+$D_{a,b}$ with $b=i+d_a$ in $C_k$. Distinct labels use disjoint
+intervals. An equality of two pair sums of the $x_i$ gives an
+equality of the corresponding pair sums of $a+mb$ modulo $mk$.
+This is the error calculation of Section~0. Reducing modulo $m$ now shows
+that the row sums agree as integers and the shifts agree in sum
+modulo $k$. Cancelling the rows, dividing by $m$ and cancelling
+the shifts gives~\eqref{chom}.
+\end{proof}
+
+\textbf{Choosing the depth.}
+For $k\ge2$ choose $t=2^d$ so that $x=(\log_2 k)/t\in[1,2]$.
+Put $m=3^d=t^\lambda$. On this interval $2^x-1\le x^\lambda$.
+Indeed, for $g(s)=\log(2^{e^s}-1)$ and $a=e^s\log 2$ we have
+\[
+ g'(s)=\frac{a}{1-e^{-a}},\qquad
+ g''(s)=\frac{a(1-(1+a)e^{-a})}{(1-e^{-a})^2}>0.
+\]
+The chord from $(0,0)$ to $(\log2,\log3)$ gives
+$g(\log x)\le\lambda\log x$. Take $T=\lceil tk/2^x\rceil$.
+Since $2^{xt}=k$, the first inequality of~\eqref{cthreshold}
+holds. For $M=2k(\log_2 k)^\lambda$,
+\[
+ \frac{tk-T}{T}(2mk-1)\le x^\lambda(2mk-1)
+ =M-x^\lambda\le M-1<\lfloor M\rfloor .
+\]
+Thus $n=\lfloor M\rfloor$ works, proving the upper bound.
+
+\phead{C4}{Encoding the graph of a labelling}
+
+Write $[N]=\{1,\ldots,N\}$. A labelling $f:W\to C_k$ is
+\emph{consistent} if every equality of two pair sums in $W$ implies
+equality of the corresponding label sums.
+
+\begin{lem}\label{cencode}
+For $2\le k\le N$ there is a family of at most
+$\exp(O((N/k)\log^2 N))$ functions $[N]\to C_k$ such that every
+consistent labelling of any $k$-element $W\subseteq[N]$ extends
+to a member of the family.
+\end{lem}
+
+Fix such a labelling. Work in $G=C_{2N}\times C_k$ of order $Q=2Nk$
+and put
+\[
+ D=\{(x,f(x)):x\in W\},\qquad F=\mathbf 1_D,\qquad \delta=k/(2N).
+\]
+Since $2\le x+y\le2N$ for $x,y\in W$, equal first coordinates of
+pair sums in $G$ imply equal sums in the integers. Consistency then
+gives $|D+D|\le2N$. Moreover
+\begin{equation}\label{cgraph}
+ x\in W,\ (x,c)\in D+D-D \quad\Longrightarrow\quad c=f(x).
+\end{equation}
+
+\textbf{Balancing the representation counts.}
+For $a,b\in D$ put $A_{ab}=|(a+D)\cap(b+D)|$. On the compact simplex
+of probability vectors on $D$ choose $\mu$ minimizing
+$E=\mu^\top A\mu$. Extend $\mu$ by zero to $G$. For
+$r(t)=\sum_{b\in D}\mu_b F(t-b)$ we have
+\[
+ \sum_t r(t)=k,\qquad
+ E=\sum_t r(t)^2\ge \frac{k^2}{|D+D|}\ge k\delta
+\]
+by Cauchy--Schwarz. For each $a\in D$ let $e_a$ be its unit vector.
+The right derivative at $u=0$ of the quadratic form on
+$(1-u)\mu+u e_a$ is $2((A\mu)_a-E)$ and is nonnegative.
+Thus $(A\mu)_a\ge E$ simultaneously at every $a\in D$.
+
+Put $\eta=E/k\ge\delta$. The real function
+\[
+ H(z)=\frac1{k\sqrt\eta}\sum_{v\in D}r(z+v)
+\]
+vanishes outside $D+D-D$ and satisfies
+$H(a)=(A\mu)_a/(k\sqrt\eta)\ge\sqrt\eta$ on $D$.
+By~\eqref{cgraph}, for each $x\in W$ it separates the correct label
+from all the others by at least $\sqrt\delta$.
+
+\phead{C5}{Sampling the Fourier coefficients}
+
+\begin{proof}[Proof of Lemma~\ref{cencode}]
+Use the functions of Section~C4 with the normalizations
+\[
+ \widehat B(\chi)=Q^{-1}\sum_{z\in G}B(z)\overline{\chi(z)},
+ \qquad
+ (B*C)(z)=Q^{-1}\sum_{t\in G}B(t)C(z-t).
+\]
+Here $\chi$ ranges over the $Q$ characters of $G$.
+With $\widetilde F(t)=F(-t)$ we have
+\[
+ r=Q\,\mu*F,\qquad
+ H=\frac{Q}{k\sqrt\eta}\,r*\widetilde F
+   =\frac{Q^2}{k\sqrt\eta}\,\mu*F*\widetilde F.
+\]
+Parseval gives
+\[
+ \sum_\chi|\widehat\mu(\chi)\widehat F(\chi)|^2
+   =Q^{-3}\sum_t r(t)^2=\frac{k\eta}{Q^3},\qquad
+ \sum_\chi|\widehat F(\chi)|^2=\frac{k}{Q}.
+\]
+Consequently Cauchy--Schwarz yields
+\[
+ \sum_\chi|\widehat H(\chi)|
+ \le\frac{Q^2}{k\sqrt\eta}
+      \left(\frac{k\eta}{Q^3}\right)^{1/2}
+      \left(\frac{k}{Q}\right)^{1/2}=1 .
+\]
+
+Write $\widehat H(\chi)=a_\chi+\mathrm i b_\chi$. Sample the function
+$2\operatorname{sgn}(a_\chi)\chi$ with probability $|a_\chi|/2$
+and $2\mathrm i\operatorname{sgn}(b_\chi)\chi$ with probability
+$|b_\chi|/2$ for each $\chi$. Assign the remaining probability to
+the zero function. The mean is $H$ by Fourier inversion.
+Take $m=\lceil128\delta^{-1}\log(4Q)\rceil$ independent samples and
+let $P$ be the real part of their average. Since each real part lies
+in $[-2,2]$, Hoeffding's inequality~\cite{hoeffding} and a union bound
+give
+\[
+ \pp\big(\|P-H\|_\infty>\sqrt\delta/4\big)
+ \le2Q\exp(-m\delta/128)\le 1/2 .
+\]
+
+Each sample is one of $4Q+1$ symbols. From a record of $m$ samples,
+assign to each $x\in[N]$ a label maximizing $P(x,c)$ over $c\in C_k$,
+breaking ties by least residue. For an approximation within the stated
+error, the unique maximizer at every $x\in W$ is $f(x)$. The decoding
+rule requires no knowledge of $W$ or $\mu$. The family of outputs
+over all records has size at most
+$(4Q+1)^m=\exp(O((N/k)\log^2 N))$, as desired.
+\end{proof}
+
+\phead{C6}{The lower bound and finite examples}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{cmain}]
+Let $L=\log k$ and let $C>0$ be a fixed constant to be chosen.
+For sufficiently large $k$, put
+\[
+ \rho=1/L,\qquad N=\lfloor kL(L-4\log L-C)\rfloor.
+\]
+Then $k\le N\le kL^2$. The family from Lemma~\ref{cencode} has size
+at most $\exp(C_0 L^4)$ for an absolute $C_0$ independent of $C$.
+Keep each integer in $[N]$ independently with probability $\rho$,
+obtaining $A$. If $A$ contains a $k$-element set with a consistent
+bijective labelling, some $h$ in the family has $h(A)=C_k$.
+
+For fixed $h$ let $n_i$ be the sizes of its fibres. Independence and
+convexity give
+\[
+ \pp(h(A)=C_k)=\prod_i(1-(1-\rho)^{n_i})
+ \le \exp\left(-\sum_i(1-\rho)^{n_i}\right)
+ \le \exp\big(-k(1-\rho)^{N/k}\big).
+\]
+Since $\log(1-1/L)\ge-1/L-1/L^2$ for $L\ge2$,
+\[
+ \log\big(k(1-\rho)^{N/k}\big)
+ \ge L-(L-4\log L-C)(1+1/L)\ge4\log L+C-1.
+\]
+Choose $C$ with $e^{C-1}>C_0$. A union bound over the family shows
+that the probability of any full image tends to zero. Meanwhile
+$\E |A|=\rho N$ and $\Var |A|\le kL$, so with probability tending
+to one $|A|\ge\rho N-k$. The two conclusions hold simultaneously
+for some $A$, giving $F(k)\ge k(\log k-4\log\log k-O(1))$.
+\end{proof}
+
+For $t=2^d$, $m=3^d$, choose the smallest $T$ with $kT^t\ge(tk)^t$,
+then the smallest $n$ meeting~\eqref{cthreshold}. The table takes the
+best $0\le d\le6$. Section~C7 improves the first row to $619$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & $t$ & $m$ & $T$ & Sufficient $n$\\
+\midrule
+31 & 4 & 9 & 53 & 747\\
+100 & 4 & 9 & 127 & 3,868\\
+1,000 & 8 & 27 & 3,374 & 74,037\\
+10,000 & 8 & 27 & 25,299 & 1,167,576\\
+1,000,000 & 16 & 81 & 6,747,145 & 222,162,486\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The gap between the single logarithm and exponent $\log_2 3$
+remains. Our construction spends a factor of three in the modulus
+for each doubling of the number of rows. This ensures that no low
+digit carries into the next position when two row indices are added.
+
+\textbf{Dilates.}
+Konyagin, Ruzsa and Schlag~\cite{krs} studied gaps between consecutive
+points of a dilate on the circle. A largest gap below $1/(2k)$ would
+suffice here. Each interval $[i/k,(i+1/2)/k)$ would then contain a
+point. Our construction allows different rows to supply these labels
+and gives no such gap estimate.
+
+\phead{C7}{Overlapping intervals and four rows}
+
+\begin{thm}\label{cfour}
+Every set of $619$ distinct integers contains a subset admitting a
+bijective Freiman $2$-homomorphism onto $C_{31}$.
+\end{thm}
+
+We make two changes to the upper bound. First we estimate the probability
+of an empty interval using two translates that overlap it. Then we
+choose the four rows and the order of their translations after seeing
+the vacancies.
+
+\textbf{A bound for empty intervals.}
+Use the pairwise independent uniform points of Section~C3, with $n=619$.
+Let $p(w)$ and $s(w)$ denote the probabilities of zero and one point,
+respectively, in an interval of length $w$ on the circle. These
+probabilities are independent of the starting point. Write
+\[
+ H(w,d)=6-4nw+n(n-1)(w^2+2d^2).
+\]
+We claim that for $0\le 2d\le w$ and $w+2d\le1$,
+\begin{equation}\label{cvacancies}
+ 6p(w)\le H(w,0),\qquad
+ 10p(w)\le H(w,d)+4p(w+d).
+\end{equation}
+If the interval contains $X$ points, then
+\[
+ 6\mathbf 1_{\{X=0\}}+2\mathbf 1_{\{X=1\}}\le (X-2)(X-3).
+\]
+Taking expectations gives $6p(w)+2s(w)\le H(w,0)$.
+For the second inequality, translate the interval to the right by
+$d$. The probability that the translate is empty but the original
+interval is occupied is $p(w)-p(w+d)$. On this event all the original
+hits lie in the left end of length $d$. Repeat with the translate to
+the left. Since the two ends are disjoint, the cases of a single hit
+charge at most $s(w)$ in total. For two or more hits in either end,
+charge the number of unordered pairs in that end. Pairwise
+independence therefore gives
+\[
+  2(p(w)-p(w+d))\le s(w)+n(n-1)d^2,
+\]
+which proves~\eqref{cvacancies}.
+
+Measure lengths in units of $1/55800$. Start with the first inequality
+at length $152$. Apply the second backwards at lengths $143,132,118,100$,
+each time taking $d$ to be the gap to the next larger length. This gives
+\[
+  279\,p(1/558)
+  \le\frac{54482783851}{435937500}<125.
+\]
+Consequently among the $279$ intervals
+$[j/279,(j+1/2)/279)$, $0\le j<279$, at most $124$ are empty for
+some projection.
+
+\textbf{Choosing the rows.}
+
+Index the intervals by $(j\bmod 9,j\bmod 31)$ using the Chinese
+remainder theorem. For row $a\in C_9$ let $E_a\subseteq C_{31}$ be
+its set of empty columns. In each of the three classes modulo $3$
+choose a pair of rows $a,a+3$ with fewest vacancies in total.
+Each of the three possible pairs omits a different row, so the
+minimum is at most two thirds of the class total. The three minima
+sum to at most $\lfloor 2\cdot124/3\rfloor=82$. Two of them must sum
+to at most $54$, since otherwise twice the total would be at least
+$3\cdot55$. Thus for some $a,b$ distinct modulo $3$ the square
+\[
+ \begin{matrix}
+ A=E_a & B=E_b\\
+ C=E_{a+3} & D=E_{b+3}
+ \end{matrix}
+\]
+has at most $54$ vacancies altogether.
+
+We seek $z,v\in C_{31}$ with
+\[
+ A\cap(B-z)\cap(C-v)\cap(D-z-v)=\varnothing.
+\]
+The two possible orders of translation have costs
+$|A||B|+|C||D|$ and $|A||C|+|B||D|$. Their sum is
+$(|A|+|D|)(|B|+|C|)\le27^2$. By transposing the square if necessary
+the first cost is less than $12\cdot31$. It equals
+\[
+ \sum_z \big(|A\cap(B-z)|+|C\cap(D-z)|\big).
+\]
+For some $z$ the two sizes sum to at most $11$, so their product
+is at most $30$. Choose $v$ outside $(C\cap(D-z))-(A\cap(B-z))$
+to obtain the required empty intersection. Undo any
+transposition by interchanging $z$ and $v$.
+
+For each label $i$ choose an occupied cell of the form
+\[
+ \big(a+(b-a)x+3y,\ i+zx+vy\big),\qquad x,y\in\{0,1\},
+\]
+and an integer projecting into its interval. An equality of two pair
+sums gives equality of both coordinate sums, by the interval argument
+of Section~C3. Reduction of the first coordinate modulo $3$ recovers
+the sum of the $x$ digits because $b-a$ is a unit modulo $3$.
+After cancelling that sum, the first coordinate modulo $9$ recovers
+the sum of the $y$ digits. The shifts thus cancel in the second
+coordinate, proving~\eqref{chom} and Theorem~\ref{cfour}.\hfill$\square$
+
+\textbf{Other orders.}
+For general $k,n$, take $p$ from the experiment with $n$ points.
+Suppose nonnegative integers $u,t,h$ satisfy
+\[
+ \lfloor u^2/4\rfloor<k,\quad t^2<8k(u+1),\quad
+ \left\lfloor\tfrac23\lfloor 2h/3\rfloor\right\rfloor\le t,\quad
+ 9k\,p(1/(18k))<h+1.
+\]
+Then $F(k)\le n$. Index the $9k$ intervals as in Section~C3 using $m=9$.
+At most $h$ vacancies give a square with at most $t$ of them. In row
+$(x,y)$ use indices $a+(b-a)x+3y+9j\bmod 9k$ for $j\in C_k$.
+This just renumbers each row by a translation. The cheaper order has
+cost at most $t^2/8$, leaving two sets of combined size at most $u$ and
+product less than $k$. With $j=i+zx+vy$ the digit calculation still
+applies. Cancel the equal integer digit sums and divide by nine to
+recover the label sum modulo $k$.
+
+\textbf{Why overlapping lists require a different argument.}
+The vacancy set $E_a$ above is attached to a single list. Translating a
+row to fill a vacancy for one list can leave the same label vacant in
+another. In particular the criterion~\eqref{cprod} cannot simply be
+checked separately on each input. We now count those labels that
+have too little weight on at least one list, using one common random
+map for all of them.
+
+\newpage
+\setpart{}{Simultaneous coverage and free representatives}
+
+\phead{1}{A common map for many lists}\label{secL}
+
+For clarity, the condition on $f:X\to C_k$ in our main result is
 \begin{equation}\label{hom}
  x+y=u+v\quad\Longrightarrow\quad f(x)+f(y)=f(u)+f(v)
  \qquad(x,y,u,v\in X).
 \end{equation}
-Repeated summands are allowed. All logarithms are natural.
+The preimages of different labels are disjoint, but $f$ need
+not be injective. We require full coverage on
+each of many sets, and we can also translate individual targets.
 
 \begin{thm}\label{main}
 For each $\varepsilon>0$ and all sufficiently large $k$,
@@ -92,16 +804,15 @@ are distinct and $x_i+x_j=x_u+x_v$ implies $i+j=u+v$ in $C_k$.
 One may instead prescribe any permutation of the labels after
 constructing the map.
 
-\newpage
 \phead{2}{Weighted counts on the circle}
 
-For identical lists, the sharper upper bound
-$O(k(\log k)^{\log_2 3})$ and the lower bound
-$(2/3-o(1))k\log k$ follow from~\cite{cyclic}.
-The latter applies here as well. A single random projection, as
-in~\cite{br,affine}, gives pairwise independence. We use it to
-bound the total mass of a list. We first study the distribution of
-labels using higher moments, then add the colours in Section~7.
+With identical lists and zero offsets this is the one-list problem.
+Its threshold $F(k)$ lies between
+$k(\log k-4\log\log k-O(1))$ and $2k(\log_2 k)^{\log_2 3}$
+by Theorem~\ref{cmain}. That lower bound is also necessary for
+the general problem. To handle arbitrary overlaps we first bound
+the mass of each list using Section~0, then study the distribution
+of labels by higher moments and add the colours of Section~7.
 
 For $j=1,\ldots,d$ choose $\alpha_j,\beta_j$ uniformly on the circle
 $\T=\R/\Z$ and $c_j$ uniformly in the group of units $\U=C_k^\times$.
@@ -129,9 +840,8 @@ Fix a list $A$ of $N$ distinct integers and $b\in C_k$. Write
  Q_{A,b}=\sum_{x\in A} W(x)\big(k\ind_{\{f(x)=b\}}-1\big).
 \]
 Each $r_j(x)$ is uniform on $[-1/2,1/2)$ and $\int_{\R}\psi=1$.
-For distinct $x,y$, $Y_j(x)$ is uniform conditional on $\alpha_j$,
-while $Y_j(y)-Y_j(x)=(y-x)\alpha_j$ is uniform. Thus $W(x)$ and
-$W(y)$ are independent. Since $0\le W\le4^d$,
+The weights at distinct inputs are pairwise independent by
+Section~0. Since $0\le W\le4^d$,
 \begin{equation}\label{P}
  \E P_A=N,\qquad \Var P_A\le4^d N,\qquad
  \pp(P_A<N/2)\le 4^{d+1}/N.
@@ -140,7 +850,6 @@ If $P_A\ge N/2$ and $|Q_{A,b}|\le N/4$, at least $N/(4^{d+1}k)$
 points of $X\cap A$ have label $b$, since their total weight is
 $(P_A+Q_{A,b})/k$.
 
-\newpage
 \phead{3}{A moment bound by rank}
 
 Write $\e(y)=\exp(2\pi\mathrm i y)$. The Fourier transform of $\psi$ is
@@ -192,7 +901,6 @@ Uniformly in $A,b$,
 \end{equation}
 \end{lem}
 
-\newpage
 \begin{proof}
 Expand the $t$th power, equal to the absolute $t$th power since
 $Q_{A,b}$ is real. For $\mathbf x\in A^t$, the $j$th circle coordinate
@@ -245,7 +953,6 @@ least $\eta\,\varphi(k)/(2\cdot10^t)$ distinct units $c$.
 Different units may have the same lift. Here $\varphi$ is Euler's
 totient function.
 
-\newpage
 For $\lambda\in C_k$ and $\xi\in V$ put
 \[
  F_\lambda(\xi)=
@@ -297,7 +1004,6 @@ For $\eta>0$ and $1\le s\le t$,
 \end{equation}
 \end{lem}
 
-\newpage
 \begin{proof}
 Fix such a vector $\mathbf u$. Let
 $R=\{\mathbf h\in\Z^t:\mathbf h\cdot\mathbf u=0\text{ in }C_k\}$.
@@ -341,7 +1047,6 @@ to get
 This holds also for $\ell=0$ because $\eta\le10^t$ whenever the
 set being counted is nonempty.
 
-\newpage
 There exist $\ell$ rationally independent rows of $R$ of norms
 $\lambda_1,\ldots,\lambda_\ell$, by successively extending a basis
 of the nested spans. Record $b_i=\lfloor\log_2\lambda_i\rfloor$.
@@ -390,8 +1095,6 @@ $p/(p-t-2)\le2$. Multiply by $\binom ds10^{ts}$ as in
 Lemma~\ref{moment} and use $ts+sp\le6t^2$.
 \end{proof}
 
-\newpage
-
 \phead{7}{Translations indexed by Sidon colours}
 
 For the rest of the proof set
@@ -436,7 +1139,6 @@ The union bound works since $\log(kM)=O(L)$ and $q^{1/3}/L\to\infty$.
 These fixed shifts work for all lists. We use only
 $|\kappa(0,v)|\le1$ at zero.
 
-\newpage
 Use $E$ independent new affine circle maps $Y'_j(x)$, also
 independent of the $d$ original maps. As in Section~2, write
 $MY'_j(x)=z'_j(x)+r'_j(x)$ and put $a_j(x)=z'_j(x)\bmod M$.
@@ -484,7 +1186,6 @@ For $P$, use $\mathbf u=0$ throughout, including in the definition of
 $\mu_{\mathbf u}$. All rows are counted before imposing equations
 in $\mathbf x$ or $\mathbf 1$.
 
-\newpage
 \phead{8}{The coloured rank estimate}
 
 \begin{prop}\label{colored}
@@ -532,7 +1233,6 @@ Use $k^{j+(s-j)/10}\le k^s$ and $E\log(CM)=O(X_0)$ to obtain
 \eqref{uweight}. Rank zero cannot occur since $\mathbf u$ has
 nonzero components.
 
-\newpage
 For $P$ choose $s-a$ rows extending $V$ to the final span.
 Each unrestricted row costs at most $(CM)^t$. Each remaining
 original row costs at most $C^s$, using that all its entries are
@@ -577,8 +1277,7 @@ accordingly. Conditional on all $P_A^*\ge N/2$, which holds with
 probability $1-o(1)$, the probability that some triple
 has total weight below $N/(4k)$ is at most $k^{-a}$ for large $k$.
 
-\newpage
-\phead{9}{When the labels can be chosen freely}
+\phead{9}{When the labels can be chosen freely}\label{secF}
 
 A family of distinct representatives $x_i\in A_i$ is a $B_h$ system
 if the sum of any $h$ of them determines the multiset of indices.
@@ -589,6 +1288,7 @@ a specific Sidon label to each list in a cyclic group of order
 $O(k^2)$. Here we exploit the freedom to assign labels after projection.
 A second-moment estimate suffices.
 
+\newpage
 \begin{thm}\label{free}
 Let $h\ge2$ and let $J\subseteq C_m$ have size $q>k$. For any $k$
 lists of $N$ distinct integers each, if
@@ -601,16 +1301,10 @@ equal $h$-term sums of labels in $C_m$.
 \end{thm}
 
 \begin{proof}
-Take independent uniform $\alpha,\beta\in\T$. A point $x$ hits
-label $b\in J$ if
-\[
-             \alpha x+\beta\in [b/m,b/m+1/(hm))\pmod1.
-\]
-The arcs are disjoint. For an equality of two $h$-term sums, the
-difference between the two sums of the $h$ within-arc offsets is a
-multiple of $1/m$. Its absolute value is less than $1/m$, so it
-vanishes. Thus any successful assignment of distinct labels has
-the claimed property, and distinct labels require distinct integers.
+Use the projection of Section~0 with intervals $D_b^{(h)}(m)$
+for $b\in J$. Distinct labels require distinct integers, and the
+error calculation there preserves equalities of $h$-term sums.
+We have to assign a different hit label to each list.
 
 For list $A_i$, let $n_{ib}$ count hits on label $b$ and put
 \[
@@ -627,7 +1321,6 @@ Also $\E n_{ib}=\mu/q$ and $\Var n_{ib}\le\mu/q$, so
 \end{equation}
 by~\eqref{criterion}. No independence between lists is needed.
 
-\newpage
 Fix a projection with $\sum_i H_i<\mu^2$. If $s\ge1$ lists together
 hit fewer than $s$ labels, each of these lists hits at most $s-1$.
 Using $\mu-Y_i$ as one extra summand, Cauchy--Schwarz gives
@@ -671,7 +1364,6 @@ Their difference has degree at most $h-1$. Since $\theta$ has degree
 $h$ over $\F_q$, the products agree as polynomials, giving the same
 multiset of labels.
 
-\newpage
 Theorem~\ref{free} now gives
 \[
       \SN_h(k)\le
@@ -680,29 +1372,16 @@ Theorem~\ref{free} now gives
 By the prime number theorem we may take $q\sim hk/(h-1)$, giving
 the stated constant.
 
-For the finite bound~\eqref{finite} use Ruzsa's Sidon set of $p-1$
-labels in $C_{p(p-1)}$ \cite{ruzsa,affine}. For completeness,
-in $C_{p-1}\times\F_p$ these labels are $(i,g^i)$ with
-$i\in C_{p-1}$ and $g$ a primitive root modulo $p$. Equal pair sums
-give both equal sums and equal products of the second coordinates.
-The pairs are thus the roots with multiplicities of the same monic
-quadratic. The Chinese remainder theorem identifies the product
-group with $C_{p(p-1)}$. Apply Theorem~\ref{free} with $h=2$.
+For~\eqref{finite} apply Theorem~\ref{free} with $h=2$ and
+the $p-1$ labels of Ruzsa's construction in $C_{p(p-1)}$ from
+Section~S3. Taking $p\sim2k$ gives the limiting constant $16$.
 \end{proof}
 
-Section~11 improves the constant for Sidon representatives.
-The bound applies to completely different lists. When all lists
-coincide, the problem reduces to finding a large Sidon subset,
-as in~\cite{kss,affine}.
-
-\textbf{Other ambient groups.}
-The results extend to torsion-free abelian groups. The subgroup
-generated by the finite union of the lists is free abelian of finite
-rank. An integer linear form separates its finitely many listed
-elements, for example by evaluating their coordinate polynomials at
-an integer outside the finite set of roots of pairwise differences.
-Pull back the map on the integer image. All original equalities
-of sums persist under the linear form.
+If all the lists coincide, it suffices to apply Theorem~\ref{smain}
+to the common list and take $k$ elements of the resulting Sidon set.
+For arbitrary lists the labels must also meet Hall's condition.
+Section~11 improves the constant by accounting separately for each
+list's missed labels and collisions.
 
 \textbf{Further questions.}
 Can one obtain an upper bound $k(\log k)^{O(1)}$ for the simultaneous
@@ -715,7 +1394,6 @@ How small can the leading constant be made for arbitrary
 lists? Already identical intervals require
 $\SN_2(k)\ge (1-o(1))k^2$ by the classical Sidon bound~\cite{et}.
 
-\newpage
 \phead{11}{A smaller constant for Sidon representatives}
 
 The sum of squares in the potential of Section~9 counts all
@@ -764,7 +1442,6 @@ The minimum of this quadratic over real $Y$ is
              \frac{a\mu^2-d(a\mu+1/4)}{1+ad}.
 \]
 
-\newpage
 Consequently $sH_i\ge a\mu^2$ whenever
 \begin{equation}\label{smallset}
          (1-a)\mu^2\ge s\big(\mu+1/(4a)\big).
@@ -803,10 +1480,8 @@ $N=\lceil2pck\rceil$ bounds the limsup by $2c^2/(a(c-1))$.
 Letting $a$ increase to $(4c-6)/c^2$ proves the claim.
 \end{proof}
 
-\newpage
-\phead{12}{A finite formulation and verification}
-
-The Lean~4 file \texttt{FreimanLists.lean} proves that the integer
+\phead{12}{A finite formulation and verification}\label{secV}
+\textbf{The prescribed lists.} The Lean~4 file \texttt{FreimanLists.lean} proves that the integer
 points of a rational subspace of dimension at most $s$ have at most
 $k^s$ reductions modulo $k$. The proof works for every positive modulus. The related reduction
 modulo $2R$ in Lemma~\ref{count} is justified in the paper.
@@ -841,13 +1516,12 @@ Their defects have norm at most $9R/\delta$.
 \textbf{Sidon lists.}
 For Theorem~\ref{free} with $h=2$ the file proves the Hall criterion,
 the affine estimate and the resulting finite bound~\eqref{finite}
-for integer lists. It uses the finite-field lemmas in~\cite{affine}.
+for integer lists. It uses the finite-field lemmas in \texttt{SidonSubsets.lean}.
 After a common translation use a large auxiliary prime $\ell$ and
 cells $b+mt$ with $0\le t<\lfloor \ell/(2m)\rfloor$.
 All entries lie below $\ell/2$, so pair sums lift without wraparound.
 The strict inequality in~\eqref{criterion} absorbs the rounding error.
 
-\newpage
 \textbf{Sharpened finite bound.}
 The independent file \texttt{Bound.lean} verifies the finite
 statement of Theorem~\ref{thirteen}. It scales $H_i$ by $500$
@@ -864,7 +1538,7 @@ $2q>5k$ for integers absorbs this error, since
 The file checks the instance $k=31$, $p=79$, $N=12\,735$.
 
 \textbf{Numerical checks.}
-The program \texttt{exact.py} checks the second and fourth moments
+The program \texttt{freiman-lists/checks/exact.py} checks the second and fourth moments
 of the uncoloured projection on a finite circle of order $8k$ for
 $k=3,4,6$. It compares direct enumeration with a Fourier expansion
 using exact integer arithmetic in a cyclotomic ring. In this test,
@@ -872,14 +1546,112 @@ orthogonality gives congruences modulo $8k$. Lemma~\ref{moment}
 uses continuous circles. The growth and Fourier estimates,
 the results for $h>2$ and the asymptotic deductions have paper proofs.
 
+\textbf{Partial choices.} The Lean~4 file \texttt{SidonSubsets.lean} proves the finite part of
+Theorem~\ref{smain} for integer sets, including Ruzsa's construction.
+For Lemma~\ref{slists} it uses natural-number lists and a sufficiently
+large auxiliary prime $q$. Translate the lists together to make them
+nonnegative. Apply a uniform affine map into $\F_q$ and use the slots
+$j+mt$ for $0\le t<\lfloor q/(2m)\rfloor$. Their elements lie below
+$q/2$, so two-term sums lift without wraparound. Integer rounding
+recovers~\eqref{schoice}. The asymptotic step and Corollary~\ref{sgeneral}
+are proved here on paper. The integer examples of Section~S1 are checked by
+\texttt{sidon-subsets/checks/exact.py}.
+
+\textbf{The cyclic image.} The file \texttt{CyclicRepresentatives.lean} proves
+Theorem~\ref{cupper} for finite sets of natural numbers. A common
+translation makes any finite integer set nonnegative without changing
+its additive relations. The proof uses the finite-field calculations
+from \texttt{SidonSubsets.lean} with an auxiliary prime $q$ and slots
+\[
+           a+mb+mkj,\qquad 0\le j<\lfloor q/(2mk)\rfloor.
+\]
+These residues lie below $q/2$, so congruent pair sums agree as
+integers. A sufficiently large $q$ absorbs the rounding error in the
+strict size inequality. The Lean proof also verifies Lemma~\ref{cdouble},
+the binary-row criterion, and the numerical case $k=31$.
+The file \texttt{CyclicFour.lean} verifies the sharper
+Theorem~\ref{cfour} using widths that are multiples of
+$\lfloor q/55800\rfloor$.
+The lower bound, the logarithmic estimates and the variant for general $k$ in
+Section~C7 have paper proofs.
+
+\textbf{Independent checks.} In \texttt{cyclic-representatives/checks}, \texttt{Check.lean} states
+the conclusion with a bijection onto the cyclic group.
+The program \texttt{exact.py} computes the table with integer
+arithmetic, checks Section~C7 by rational arithmetic and tests
+the graph identities in small cases.
+
+\newpage
+\pdfbookmark[0]{Earlier editions and numbering}{guide}
+\section*{\color{ink}Earlier editions and numbering}\label{history}
+The three independent papers below appeared on 19 December 2026.
+The combined revision of 20 December uses the last independent
+version of each. The links open those PDFs at their original
+commits. The first drafts and intermediate versions can be
+found in the \href{https://github.com/lfalive/math-papers/blob/main/VERSIONS.md}{version index}.
+The revision combines the notation, projection argument,
+cyclic construction, and verification notes. It retains the
+dates on which the distinct results first appeared.
+
+\textbf{S.} \href{https://github.com/lfalive/math-papers/blob/d8709e5d10bba61edadebd6b60642535fbdadcab/paper/sidon-subsets/paper.pdf}{\emph{Sidon subsets of arbitrary sets by random affine maps}}.
+The partial-choice estimate, the constant $2/(3\sqrt3)$ and
+the bounded-representation corollary are in the original PDF.
+
+\textbf{C.} \href{https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/cyclic-representatives/paper.pdf}{\emph{Freiman maps from subsets of integers onto cyclic groups}}.
+The \href{https://github.com/lfalive/math-papers/blob/ff9bf6afeefe8990c182bd3839452551a085346a/paper/cyclic-representatives/paper.pdf}{first version} gives the binary-row upper
+bound and a lower bound with leading constant $2/3$.
+The later version gives leading constant one in the lower bound
+and the numerical estimate $F(31)\le619$.
+
+\textbf{Lists.} \href{https://github.com/lfalive/math-papers/blob/4d0bb262cfec872b6d2ddbf4dab7b769f5c7fd28/paper/freiman-lists/paper.pdf}{\emph{Freiman homomorphisms with prescribed lists}}.
+The \href{https://github.com/lfalive/math-papers/blob/980792e493855a0d0f5aff0fb2a5b0a3710306f8/paper/freiman-lists/paper.pdf}{first version} gives an exponent of order
+$\log k/\log\log k$ in the exponential factor. The
+\href{https://github.com/lfalive/math-papers/blob/2fe12cae2de7860945b233055a0457963c2c3b09/paper/freiman-lists/paper.pdf}{second version} reduces this to
+$O(\sqrt{\log k\log\log k})$ and gives the free-label
+bound with constant $16$. The third version gives the
+offset theorem with $O(\sqrt{\log k})$ and the smaller
+Sidon constant. Its section, statement and equation numbers
+are unchanged here, in particular Proposition~\ref{colored}
+as cited in the paper on overlapping intervals.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Original paper & Original location & This revision\\
+\midrule
+S & Theorem 1, Lemma 2, Corollary 3 & \ref{smain}, \ref{slists}, \ref{sgeneral}\\
+ & Sections 1--4 and equations (1)--(2) & S1--S4 and (S1)--(S2)\\
+ & Section 5 & Section 12\\
+C & Theorem 1, Lemma 2, Theorem 3 & \ref{cmain}, \ref{cdouble}, \ref{cupper}\\
+ & Lemma 4, Theorem 5 & \ref{cencode}, \ref{cfour}\\
+ & Sections 1--6 and equations (1)--(5) & C1--C6 and (C1)--(C5)\\
+ & Section 7 & C6 and 12\\
+ & Appendix A (including A.1) & C7\\
+Lists & Sections 1--12, statements 1--9 & Same numbers\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\small This preprint has not been peer reviewed. OpenAI Codex assisted
+with mathematical arguments, formalization, checks and writing.
+We make no claim of historical priority.
+\normalsize
+
+\newpage
+\pdfbookmark[0]{References}{refs}
 \begingroup\small
-\begin{thebibliography}{9}\setlength{\itemsep}{5pt}
-\bibitem{bc} R. C. Bose and S. Chowla,
-\href{https://doi.org/10.1007/BF02566968}{\emph{Theorems in the additive theory of numbers}},
-Comment. Math. Helv. \textbf{37} (1962), 141--147.
+\begin{thebibliography}{99}\setlength{\itemsep}{5pt}
+\bibitem{abbott} H. L. Abbott, \emph{Sidon sets}, Canad. Math. Bull.
+\textbf{33} (1990), 335--341.
 \bibitem{br} A. Bailleul and R. Riblet,
 \emph{On the largest Sidon subset in a finite subset of $\mathbb R^N$},
 \href{https://arxiv.org/abs/2605.03181v1}{arXiv:2605.03181v1}.
+\bibitem{primes} A. Bailleul and R. Riblet, \emph{Sidon sets in primes},
+\href{https://arxiv.org/abs/2612.29225v1}{arXiv:2612.29225v1}.
+\bibitem{bc} R. C. Bose and S. Chowla,
+\href{https://doi.org/10.1007/BF02566968}{\emph{Theorems in the additive theory of numbers}},
+Comment. Math. Helv. \textbf{37} (1962), 141--147.
 \bibitem{et} P. Erd\H os and P. Tur\'an,
 \href{https://www.renyi.hu/~p_erdos/1941-01.pdf}{\emph{On a problem of
 Sidon in additive number theory, and on some related problems}},
@@ -890,15 +1662,15 @@ J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
 \bibitem{kss} J. Koml\'os, M. Sulyok and E. Szemer\'edi,
 \emph{Linear problems in combinatorial number theory},
 Acta Math. Acad. Sci. Hungar. \textbf{26} (1975), 113--121.
+\bibitem{krs} S. V. Konyagin, I. Z. Ruzsa and W. Schlag,
+\href{https://doi.org/10.1006/jnth.1999.2420}{\emph{On uniformly distributed dilates of finite integer sequences}},
+J. Number Theory \textbf{82} (2000), 165--187.
+\bibitem{ll} C. C. Y. Lam and A. C. H. Ling,
+\href{https://combinatorialpress.com/article/ars/Volume\%20114/volume-114-paper-6.pdf}{\emph{A construction of modular generalized Sidon sets}},
+Ars Combin. \textbf{114} (2014), 65--71.
 \bibitem{ruzsa} I. Z. Ruzsa,
 \href{https://doi.org/10.4064/aa-65-3-259-282}{\emph{Solving a linear equation in a set of integers I}},
 Acta Arith. \textbf{65} (1993), 259--282.
-\bibitem{affine} lfalive,
-\href{https://github.com/lfalive/math-papers/blob/main/paper/sidon-subsets/paper.pdf}{\emph{Sidon subsets of arbitrary sets by random affine maps}},
-research preprint, 19 December 2026.
-\bibitem{cyclic} lfalive,
-\href{https://github.com/lfalive/math-papers/blob/main/paper/cyclic-representatives/paper.pdf}{\emph{Freiman maps from subsets of integers onto cyclic groups}},
-research preprint, 19 December 2026.
 \end{thebibliography}
 \endgroup
 \end{document}

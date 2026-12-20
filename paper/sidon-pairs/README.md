@@ -1,6 +1,6 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · [First posted 19 December 2026](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · Revised 20 December 2026 (v2) · Research preprint
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

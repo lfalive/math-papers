@@ -1,6 +1,6 @@
 # 给定每行总和时，怎样同时延长两把哥隆尺
 
-lfalive · 2026 年 12 月 18 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-18](https://github.com/lfalive/math-papers/blob/096ac274d68ed6f4cdafbeac5d24107ff3d759eb/paper/paired-rulers/paper.pdf) · [版本记录](../../VERSIONS.md#paired-rulers)
 
 [英文论文](paper.pdf) · [源文件](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

@@ -1,6 +1,6 @@
 # 短带上的素数 Hankel 矩阵四阶迹
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-19](https://github.com/lfalive/math-papers/blob/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac/paper/prime-hankel/paper.pdf) · [版本记录](../../VERSIONS.md#prime-hankel)
 
 [阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

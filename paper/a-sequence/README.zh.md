@@ -1,5 +1,7 @@
 # 一个倒数和超过 2.0661062616 的 A 序列
 
+lfalive · [初稿 2026-12-17](https://github.com/lfalive/math-papers/blob/11aad5ccb3be85032f57f3a375a858eb5e0708e9/paper/note.pdf) · [预印本标记 2026-12-17](https://github.com/lfalive/math-papers/blob/f9f22fbc6ead065358af96b6a679c7cc364d28ee/paper/note.pdf) · [修订稿 2026-12-18](https://github.com/lfalive/math-papers/blob/5b895c1c75925964a49ed0df983ce8a37244e493/paper/a-sequence/paper.pdf) · [版本记录](../../VERSIONS.md#a-sequence)
+
 杨仕椿于 2009 年在[《Note on the Reciprocal Sum of a Sum-Free Sequence》](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1)第 755 页末尾提出，是否存在倒数和严格大于 **2.0660** 的 A 序列。这里的 A 序列指严格递增的正整数序列，任何一项都不能写成若干互不相同的较小项之和。
 
 **答案是肯定的。** 我们给出两个经过 Lean 4 验证的构造。主构造在 16,297 项后接上无限尾项，给出严格下界 **2.0661062616**。另一种构造用 326 项就能越过 2.0660。这为 [Erdős 第 876 题](https://www.erdosproblems.com/876)的倒数和上确界提供了下界。上确界的精确值、同页的间距问题和研究台另定的 2.1 目标仍未解决。

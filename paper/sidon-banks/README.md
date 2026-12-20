@@ -1,6 +1,6 @@
 # A fixed Sidon set of small prime summands
 
-Research note by lfalive · 17 December 2026 · Preprint
+lfalive · Research preprint · [First and current PDF 2026-12-17](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/sidon-banks/paper.pdf) · [Version history](../../VERSIONS.md#sidon-banks)
 
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Lean proof](lean/SidonBanks.lean) · [Citation](CITATION.cff)
 

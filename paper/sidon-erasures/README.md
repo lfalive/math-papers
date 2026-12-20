@@ -1,6 +1,6 @@
 # Sidon erasures in several prime-pair graphs
 
-lfalive · 19 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/cb8e9db3424b909dcd625fd7f1c184c6c31e09d3/paper/sidon-erasures/paper.pdf) · [Version history](../../VERSIONS.md#sidon-erasures)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

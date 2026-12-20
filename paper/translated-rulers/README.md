@@ -1,8 +1,8 @@
 # Sliding Sidon sequences with independent block translations
 
-lfalive · Research preprint · First posted 19 December 2026 · Revised 19 December 2026 (v3)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf) · [v3 2026-12-19](https://github.com/lfalive/math-papers/blob/70c6cbf925f5aad44877777592be8b0090e648b0/paper/translated-rulers/paper.pdf) · [Version history](../../VERSIONS.md#translated-rulers)
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [中文](README.zh.md) · [Citation](CITATION.cff) · [First version](https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf) · [Version 2](https://github.com/lfalive/math-papers/blob/3409da24530286f24dd12c4bfa288129221d85ec/paper/translated-rulers/paper.pdf)
+[PDF](paper.pdf) · [LaTeX](paper.tex) · [中文](README.zh.md) · [Citation](CITATION.cff)
 
 Split the nonnegative indices into blocks of $H\ge2$ positions. The construction gives odd residues $x_i$ such that every consecutive window of length $H$ is Sidon in all eight columns $x_i-di$ with $0\le d\le8$ and $d\ne4$. With slopes 0 and 2, negating the second column gives two rulers whose entries add to $2i$. Arbitrary integer lifts work.
 

@@ -1,6 +1,6 @@
 # Binary cubes in sets sifted by odd primes
 
-lfalive · 19 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/e3dc7bd13eee72001a58b0927b22a0870efa37f2/paper/xor-cubes/paper.pdf) · [Version history](../../VERSIONS.md#xor-cubes)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

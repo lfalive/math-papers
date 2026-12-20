@@ -1,0 +1,215 @@
+# PDF history · 论文版本
+
+Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The data were checked on 20 December 2026. Activity feeds are temporary. The links to files and commits pin the contents.
+
+下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。这些记录于 2026 年 12 月 20 日核对，只说明仓库中可核实的内容与时间。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
+
+For a citation, use the paper’s citation file, the version containing the result and the linked commit. A change of filename or of the preprint label is identified separately. The entries describe changes within each paper, without asserting priority over other authors.
+
+<a id="a-sequence"></a>
+
+## [An A-sequence with reciprocal sum exceeding 2.0661062616](paper/a-sequence/README.md)
+
+[一个倒数和超过 2.0661062616 的 A 序列](paper/a-sequence/README.zh.md)
+
+The [Lean lower bound](https://github.com/lfalive/math-papers/blob/4d12d392bc9042d3b539249e1b6bd073bfbc6dcc/ReciprocalBest.lean) was already in the branch created on 2026-12-16 at 23:43:17. The first PDF followed on 17 December. GitHub’s [public event feed](https://api.github.com/repos/lfalive/math-papers/events?per_page=100) recorded PushEvent `30418166703` for `11aad5c` at 00:07:54 (push ID `55031941430`, public flag true), one second after the activity timestamp. This records a public push of a PDF still labelled “Private draft”. The first explicit “Preprint” footer came later, in `f9f22fb`.
+
+12 月 16 日的初始分支已有下界的 Lean 证明。17 日的公开推送事件对应三页初稿，页脚仍标为私稿。GitHub 的活动时间与事件生成时间相差一秒。预印本标记始于当日 00:42 的四页稿，326 项构造见次日修订。
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [Draft](https://github.com/lfalive/math-papers/blob/11aad5ccb3be85032f57f3a375a858eb5e0708e9/paper/note.pdf) | 2026-12-17 | [00:07:49](https://github.com/lfalive/math-papers/commit/11aad5ccb3be85032f57f3a375a858eb5e0708e9) | 00:07:53 | The three-page draft proves the infinite lower bound $2.0661062616$. The footer reads “Private draft”.<br>三页初稿已证明无限序列下界 $2.0661062616$，页脚标为私稿。 |
+| [Draft](https://github.com/lfalive/math-papers/blob/dd199fa51e55ae7af1dedf99ab85b6570b6811b3/paper/note.pdf) | 2026-12-17 | [00:33:19](https://github.com/lfalive/math-papers/commit/dd199fa51e55ae7af1dedf99ab85b6570b6811b3) | 00:33:23 | The four-page draft explicitly answers Yang with 428 terms above $2.0660$.<br>四页稿明确回答杨的问题，给出越过 $2.0660$ 的 428 项前缀。 |
+| [Preprint](https://github.com/lfalive/math-papers/blob/f9f22fbc6ead065358af96b6a679c7cc364d28ee/paper/note.pdf) | 2026-12-17 | [00:42:46](https://github.com/lfalive/math-papers/commit/f9f22fbc6ead065358af96b6a679c7cc364d28ee) | 00:42:49 | First PDF marked “Preprint”. The proof and the 428-term example are unchanged.<br>首次在 PDF 标明预印本，证明与 428 项例子沿用前稿。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/5b895c1c75925964a49ed0df983ce8a37244e493/paper/a-sequence/paper.pdf) | 2026-12-18 | [01:04:13](https://github.com/lfalive/math-papers/commit/5b895c1c75925964a49ed0df983ce8a37244e493) | 01:04:19 | Adds the shorter 326-term witness and checks its first crossing.<br>增加 326 项短见证，核验这一构造首次越过门槛的位置。 |
+
+The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8f3e9c772609ce1d06ed/paper/note.pdf) and the [renamed file](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/a-sequence/paper.pdf) contain the same PDF as the first marked preprint. 路径变更保留了同一份预印本。
+
+<a id="cyclic-representatives"></a>
+
+## [Freiman maps from subsets of integers onto cyclic groups](paper/cyclic-representatives/README.md)
+
+[把整数集的一个子集映满循环群](paper/cyclic-representatives/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/ff9bf6afeefe8990c182bd3839452551a085346a/paper/cyclic-representatives/paper.pdf) | 2026-12-19 | [09:16:01](https://github.com/lfalive/math-papers/commit/ff9bf6afeefe8990c182bd3839452551a085346a) | 09:16:08 | The first cyclic covering bounds are $(2/3-o(1))k\log k$ below and $O(k(\log k)^{\log_2 3})$ above.<br>循环群满射门槛的初稿下界为 $(2/3-o(1))k\log k$，上界为 $O(k(\log k)^{\log_2 3})$。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/cyclic-representatives/paper.pdf) | 2026-12-19 | [11:06:13](https://github.com/lfalive/math-papers/commit/bb29b4734b087d3ce7de4f097b85125ea69e6290) | 11:06:22 | Fourier sampling gives $k(\log k-4\log\log k-O(1))$ below. Overlapping intervals give $F(31)\le619$.<br>傅里叶抽样提高下界首项常数至一，重叠区间给出 $F(31)\le619$。 |
+
+<a id="freiman-lists"></a>
+
+## [Freiman homomorphisms with prescribed lists](paper/freiman-lists/README.md)
+
+[带指定候选集的 Freiman 同态](paper/freiman-lists/README.zh.md)
+
+The [combined revision](paper/freiman-lists/paper.pdf) of 20 December 2026 uses the last independent [Sidon subset](#sidon-subsets), [cyclic image](#cyclic-representatives) and list papers of 19 December. The [numbering guide](paper/freiman-lists/README.md#crosswalk) gives the original and current references.
+
+12 月 20 日整合稿沿用候选集论文的标题和位置，把 19 日三份独立稿放在同一论证中。原论文的日期和链接保留如下，另见[结论编号对照](paper/freiman-lists/README.zh.md#crosswalk)。
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/980792e493855a0d0f5aff0fb2a5b0a3710306f8/paper/freiman-lists/paper.pdf) | 2026-12-19 | [09:46:55](https://github.com/lfalive/math-papers/commit/980792e493855a0d0f5aff0fb2a5b0a3710306f8) | 09:47:03 | A common map covers every label on each of $k$ lists of size $k\exp(O(\log k/\log\log k))$.<br>同一映射在每张表上取遍所有标号，初稿所需表长为 $k\exp(O(\log k/\log\log k))$。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/2fe12cae2de7860945b233055a0457963c2c3b09/paper/freiman-lists/paper.pdf) | 2026-12-19 | [10:04:14](https://github.com/lfalive/math-papers/commit/2fe12cae2de7860945b233055a0457963c2c3b09) | 10:04:21 | The exponent inside the exponential drops to $O(\sqrt{\log k\log\log k})$. Free Sidon representatives use $(16+o(1))k^2$ entries.<br>指数项改进为 $O(\sqrt{\log k\log\log k})$，自由标号的 Sidon 代表元只需 $(16+o(1))k^2$ 项。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/4d0bb262cfec872b6d2ddbf4dab7b769f5c7fd28/paper/freiman-lists/paper.pdf) | 2026-12-19 | [10:23:01](https://github.com/lfalive/math-papers/commit/4d0bb262cfec872b6d2ddbf4dab7b769f5c7fd28) | 10:23:08 | The exponent becomes $O(\sqrt{\log k})$ with prescribed offsets. The free-label bound drops to $12.983k^2$ for large $k$.<br>指定偏移时的指数项降至 $O(\sqrt{\log k})$，充分大时自由标号仅需 $12.983k^2$ 项。 |
+
+<a id="matching-avoidance"></a>
+
+## [Avoiding a matching under limited independence](paper/matching-avoidance/README.md)
+
+[有限独立性下，漏掉一个匹配中全部边的最大概率](paper/matching-avoidance/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/d8709e5d10bba61edadebd6b60642535fbdadcab/paper/matching-avoidance/paper.pdf) | 2026-12-19 | [08:52:19](https://github.com/lfalive/math-papers/commit/d8709e5d10bba61edadebd6b60642535fbdadcab) | 08:52:26 | The first two terms of the extremal avoidance probability for fair $4t$-wise independent samples, with $t$ fixed.<br>固定 $t$，给出等概率 $4t$ 重独立抽样下最大漏选概率的前两项。 |
+
+<a id="paired-rulers"></a>
+
+## [Extending two Golomb rulers with prescribed row sums](paper/paired-rulers/README.md)
+
+[给定每行总和时，怎样同时延长两把哥隆尺](paper/paired-rulers/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/096ac274d68ed6f4cdafbeac5d24107ff3d759eb/paper/paired-rulers/paper.pdf) | 2026-12-18 | [22:14:59](https://github.com/lfalive/math-papers/commit/096ac274d68ed6f4cdafbeac5d24107ff3d759eb) | 22:15:01 | Exact worst-case extension cost for distinct nonzero even offsets, with extremizers.<br>给出互异非零偶偏移下的精确最坏延拓代价及等号构造。 |
+
+<a id="prime-hankel"></a>
+
+## [Fourth traces of prime Hankel matrices in short bands](paper/prime-hankel/README.md)
+
+[短带上的素数 Hankel 矩阵四阶迹](paper/prime-hankel/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac/paper/prime-hankel/paper.pdf) | 2026-12-19 | [10:30:37](https://github.com/lfalive/math-papers/commit/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac) | 10:30:44 | Uniform fourth-trace estimates for short prime Hankel bands and a grid rectangle bound.<br>给出短带素数 Hankel 矩阵的统一四阶迹估计和网格矩形计数界。 |
+
+<a id="prime-interval"></a>
+
+## [Disjoint prime pairs for 25,000 prescribed sums near a billion](paper/prime-interval/README.md)
+
+[为十亿附近的 25,000 个指定偶数分配互不重复的素数对](paper/prime-interval/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/a5b04ed88a42ae3578a119160c39ac8e4cf353b3/paper/prime-interval/paper.pdf) | 2026-12-18 | [23:23:52](https://github.com/lfalive/math-papers/commit/a5b04ed88a42ae3578a119160c39ac8e4cf353b3) | 23:23:56 | Lean certifies disjoint prime pairs for lists of up to 25,000 targets in a fixed interval, allowing repeats.<br>在指定区间内为至多 25,000 个可重复目标分配互不相交的素数对，结论由 Lean 核验。 |
+
+<a id="quartile-domination"></a>
+
+## [A degree multiplicity bound for 2-domination](paper/quartile-domination/README.md)
+
+[用度数的最大重数估计二重支配数](paper/quartile-domination/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) | 2026-12-20 | [01:19:45](https://github.com/lfalive/math-papers/commit/269a381e90c3f27cdc4302474dbe628e3a67ccf9) | 01:19:46 | A 2-domination bound using degree multiplicity proves Graffiti.pc 389a for first quartile degree at least 17.<br>度数最大重数给出二重支配界，覆盖 Graffiti.pc 389a 中第一四分位度数至少 17 的情形。 |
+
+<a id="sidon-banks"></a>
+
+## [A fixed Sidon set of small prime summands](paper/sidon-banks/README.md)
+
+[用一个固定的 Sidon 素数集寻找小素加数](paper/sidon-banks/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/sidon-banks/paper.pdf) | 2026-12-17 | [23:39:49](https://github.com/lfalive/math-papers/commit/bdd2bfbc559e927b5b469424703fd0d16929a9f1) | 23:39:55 | A fixed Sidon set of small prime summands via a deterministic transfer. The analytic input assumes Dirichlet GRH.<br>借助确定性迁移选出固定的 Sidon 小素数集，解析输入依赖 Dirichlet 广义黎曼猜想。 |
+
+<a id="sidon-erasures"></a>
+
+## [Sidon erasures in several prime-pair graphs](paper/sidon-erasures/README.md)
+
+[多个素数配对图的 Sidon 集删除问题](paper/sidon-erasures/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/cb8e9db3424b909dcd625fd7f1c184c6c31e09d3/paper/sidon-erasures/paper.pdf) | 2026-12-19 | [09:25:17](https://github.com/lfalive/math-papers/commit/cb8e9db3424b909dcd625fd7f1c184c6c31e09d3) | 09:25:24 | Joint and partial Sidon erasures in prime-pair graphs, with a stronger estimate for congruent targets.<br>多个素数配对图的联合与部分删除界，同余目标有更强估计。 |
+
+<a id="sidon-pairs"></a>
+
+## [Sidon selections of pairs with prescribed sums](paper/sidon-pairs/README.md)
+
+[指定行和的 Sidon 配对选择](paper/sidon-pairs/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [v1](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) | 2026-12-19 | [20:46:23](https://github.com/lfalive/math-papers/commit/3131acd53280de642f76a65be00b727701c599fa) | 20:46:27 | For distinct target sums, $Ck^3/\log k$ choices suffice to select jointly Sidon pairs. Bounded difference multiplicities improve this.<br>互异目标和下，联合 Sidon 配对的充分表长为 $Ck^3/\log k$，差重数有界时更小。 |
+| [v2](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) | 2026-12-20 | [00:51:35](https://github.com/lfalive/math-papers/commit/fd854748c82ce4d2495a01a425afc18234b65f6d) | 00:51:35 | Improves this to $Ck^{17/6}(\log k)^2$, extends up to $k^{2/3}$ compatible pairs and handles graph constraints.<br>表长降至 $Ck^{17/6}(\log k)^2$，允许预设至多 $k^{2/3}$ 个相容数对，另处理图约束。 |
+
+<a id="sidon-subsets"></a>
+
+## [Sidon subsets of arbitrary sets by random affine maps](paper/sidon-subsets/README.md)
+
+[用随机仿射映射从任意集合选出 Sidon 子集](paper/sidon-subsets/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/d8709e5d10bba61edadebd6b60642535fbdadcab/paper/sidon-subsets/paper.pdf) | 2026-12-19 | [08:52:19](https://github.com/lfalive/math-papers/commit/d8709e5d10bba61edadebd6b60642535fbdadcab) | 08:52:26 | An affine map gives the Sidon subset constant $2/(3\sqrt3)$ in every integer set, with extensions to lists and bounded representations.<br>仿射映射给出任意整数集的 Sidon 子集常数 $2/(3\sqrt3)$，并推广到候选表与有界表示。 |
+
+<a id="sifted-fourth"></a>
+
+## [A cubic criterion for fourth moments on sifted sets](paper/sifted-fourth/README.md)
+
+[筛集上傅里叶四次矩的立方和判据](paper/sifted-fourth/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [v1](https://github.com/lfalive/math-papers/blob/17c7fd6407bd79b8d23d73f5b8d6d8b13565dd05/paper/sifted-fourth/paper.pdf) | 2026-12-19 | [10:17:13](https://github.com/lfalive/math-papers/commit/17c7fd6407bd79b8d23d73f5b8d6d8b13565dd05) | 10:17:20 | Fourth moments for forbidden proportions at most $1/4$, with separate criteria for arbitrary and fixed placements.<br>在禁用比例至多 $1/4$ 时，分别给出任意与固定放置下的四次矩判据。 |
+| [v2](https://github.com/lfalive/math-papers/blob/5b14f1b2225d0c265e44376d5bdb869d35c8f58b/paper/sifted-fourth/paper.pdf) | 2026-12-19 | [17:16:45](https://github.com/lfalive/math-papers/commit/5b14f1b2225d0c265e44376d5bdb869d35c8f58b) | 17:16:56 | Both criteria extend to every even moment $2h\ge4$ for allowed densities bounded away from zero.<br>允许密度有统一正下界时，两类判据推广到所有 $2h\ge4$ 次偶矩。 |
+
+The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/sifted-fourth/paper.pdf) points to the same PDF in a later snapshot. 旧版链接与上列初版的 PDF 完全相同。
+
+<a id="thin-primes"></a>
+
+## [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)
+
+[素数的固定稀疏分组与同时哥德巴赫表示](paper/thin-primes/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8f3e9c772609ce1d06ed/paper/thin-primes/thin-primes.pdf) | 2026-12-17 | [22:25:46](https://github.com/lfalive/math-papers/commit/304d18f4cb0566da7f4c8f3e9c772609ce1d06ed) | 22:25:55 | One thin partition works in many classes for almost all even targets. The transfer and counting results have Lean proofs.<br>一个固定稀疏分组同时覆盖几乎所有偶目标的多个组别，Lean 核验迁移与计数。 |
+| [Relink](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/thin-primes/paper.pdf) | 2026-12-17 | [23:39:49](https://github.com/lfalive/math-papers/commit/bdd2bfbc559e927b5b469424703fd0d16929a9f1) | 23:39:55 | The file moves and the link to the external Lean check changes. The mathematics is unchanged.<br>文件迁移，更新 Lean 独立核验链接，数学内容不变。 |
+
+<a id="translated-rulers"></a>
+
+## [Sliding Sidon sequences with independent block translations](paper/translated-rulers/README.md)
+
+[可逐块独立平移的滑动窗口 Sidon 序列](paper/translated-rulers/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [v1](https://github.com/lfalive/math-papers/blob/b0b2b343bca5029a29f25fe26369499f7c73dabc/paper/translated-rulers/paper.pdf) | 2026-12-19 | [15:56:12](https://github.com/lfalive/math-papers/commit/b0b2b343bca5029a29f25fe26369499f7c73dabc) | 15:56:21 | Eight slopes and $8H^2$ independent translations per block modulo $256H^2$.<br>模 $256H^2$ 时八个斜率共用每块 $8H^2$ 种独立平移。 |
+| [v2](https://github.com/lfalive/math-papers/blob/3409da24530286f24dd12c4bfa288129221d85ec/paper/translated-rulers/paper.pdf) | 2026-12-19 | [16:56:32](https://github.com/lfalive/math-papers/commit/3409da24530286f24dd12c4bfa288129221d85ec) | 16:56:42 | Raises the count to $32H^2+8H$ and gives a sharp recurrence for coordinated adjacent blocks.<br>提高到每块 $32H^2+8H$ 种平移，并给出相邻块协调选择的精确递推。 |
+| [v3](https://github.com/lfalive/math-papers/blob/70c6cbf925f5aad44877777592be8b0090e648b0/paper/translated-rulers/paper.pdf) | 2026-12-19 | [18:43:47](https://github.com/lfalive/math-papers/commit/70c6cbf925f5aad44877777592be8b0090e648b0) | 18:43:57 | Adds centred lists with separated sums and the asymptotic modulus $(2+o(1))H^3$ for stability under perturbations.<br>新增居中候选表的和间距估计，以及扰动稳定性所需的渐近模数 $(2+o(1))H^3$。 |
+
+<a id="twin-selections"></a>
+
+## [Choosing pairs with distinct subset sums in both coordinates](paper/twin-selections/README.md)
+
+[从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) | 2026-12-19 | [10:39:43](https://github.com/lfalive/math-papers/commit/95d1968fe03a5b2aac5c91d9090cbb3359562376) | 10:39:51 | For injective coordinate lists, $32s^5 2^s+1$ choices give distinct subset sums in both coordinates. The exponential base is sharp.<br>两坐标在各表内均单射时，$32s^5 2^s+1$ 项可使两列各自的子集和互异，指数底数最优。 |
+
+<a id="window-rulers"></a>
+
+## [Simultaneous Sidon selections on overlapping intervals](paper/window-rulers/README.md)
+
+[重叠窗口中的联合 Sidon 选点](paper/window-rulers/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [v1](https://github.com/lfalive/math-papers/blob/e45240f45300b149d476040351387f4edb39bca1/paper/window-rulers/paper.pdf) | 2026-12-19 | [10:23:40](https://github.com/lfalive/math-papers/commit/e45240f45300b149d476040351387f4edb39bca1) | 10:23:47 | Two separate Sidon columns on every overlapping window with $k^2\exp(O(\sqrt{\log k}))$ choices per row.<br>每行 $k^2\exp(O(\sqrt{\log k}))$ 个选择即可使两列在每个重叠窗口分别满足 Sidon 条件。 |
+| [v2](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf) | 2026-12-19 | [21:07:29](https://github.com/lfalive/math-papers/commit/b5a72d9803a22e847600806811c31473e4577750) | 21:07:34 | The two columns are jointly Sidon on every window. A small sumset condition suffices on one interval.<br>同窗两列共 $2k$ 个端点联合满足 Sidon 条件。单区间另有小和集条件。 |
+| [v3](https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf) | 2026-12-20 | [00:55:39](https://github.com/lfalive/math-papers/commit/dc75e16735835cb5c862bcb4689f68d6891d2235) | 00:55:40 | Introduces extension around prescribed rows for separate columns.<br>加入两列分别满足 Sidon 条件时对预设行的延拓定理。 |
+| [v4](https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf) | 2026-12-20 | [02:57:03](https://github.com/lfalive/math-papers/commit/f01a5d0e21364f658adefd9ef7325c3947831210) | 02:57:04 | Extends compatible prescribed pairs jointly on overlapping windows. The cost grows linearly in $b$ up to $\sqrt k$.<br>重叠窗口内联合延拓预设相容数对，$b\le\sqrt k$ 时所需表长随 $b$ 线性增长。 |
+
+The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) points to the same PDF in a later snapshot. 旧版链接与上列初版的 PDF 完全相同。
+
+<a id="xor-cubes"></a>
+
+## [Binary cubes in sets sifted by odd primes](paper/xor-cubes/README.md)
+
+[奇素数筛下的二进制立方体](paper/xor-cubes/README.zh.md)
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First](https://github.com/lfalive/math-papers/blob/e3dc7bd13eee72001a58b0927b22a0870efa37f2/paper/xor-cubes/paper.pdf) | 2026-12-19 | [11:16:47](https://github.com/lfalive/math-papers/commit/e3dc7bd13eee72001a58b0927b22a0870efa37f2) | 11:16:54 | Counts affine binary cubes in sets avoiding classes at odd primes, with a further saving from an extra prime condition.<br>计数避开奇素数指定余类的二进制仿射立方体，附加素数条件带来额外节省。 |

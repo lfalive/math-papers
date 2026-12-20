@@ -1,6 +1,6 @@
 # 用度数的最大重数估计二重支配数
 
-lfalive · 2026 年 12 月 20 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

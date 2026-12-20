@@ -1,6 +1,6 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · [2026 年 12 月 19 日初版](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · 2026 年 12 月 20 日修订（v2） · 研究预印本
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

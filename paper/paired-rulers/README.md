@@ -1,6 +1,6 @@
 # Extending two Golomb rulers with prescribed row sums
 
-lfalive · 18 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-18](https://github.com/lfalive/math-papers/blob/096ac274d68ed6f4cdafbeac5d24107ff3d759eb/paper/paired-rulers/paper.pdf) · [Version history](../../VERSIONS.md#paired-rulers)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

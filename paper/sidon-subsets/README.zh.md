@@ -1,6 +1,8 @@
 # 用随机仿射映射从任意集合选出 Sidon 子集
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-19](https://github.com/lfalive/math-papers/blob/d8709e5d10bba61edadebd6b60642535fbdadcab/paper/sidon-subsets/paper.pdf) · [版本记录](../../VERSIONS.md#sidon-subsets)
+
+[整合修订稿](../freiman-lists/paper.pdf)将本文与另外两篇文章统一表述。[编号对照](../freiman-lists/README.zh.md#crosswalk)列出新位置。下文及本目录的 PDF、证明和核验程序保留独立原稿。
 
 [英文论文](paper.pdf) · [源文件](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

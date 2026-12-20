@@ -1,6 +1,6 @@
 # Fourth traces of prime Hankel matrices in short bands
 
-lfalive · 19 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac/paper/prime-hankel/paper.pdf) · [Version history](../../VERSIONS.md#prime-hankel)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

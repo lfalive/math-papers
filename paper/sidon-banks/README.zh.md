@@ -1,5 +1,7 @@
 # 用一个固定的 Sidon 素数集寻找小素加数
 
+lfalive · [初版与现版 2026-12-17](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/sidon-banks/paper.pdf) · [版本记录](../../VERSIONS.md#sidon-banks)
+
 [英文论文](paper.pdf) · [LaTeX](paper.tex) · [Lean 证明](lean/SidonBanks.lean) · [独立复核](checks/Check.lean) · [引用信息](CITATION.cff)
 
 **预印本，2026 年 12 月 17 日。论文的素数分布估计以 Dirichlet 广义黎曼猜想为前提。**

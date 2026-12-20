@@ -1,6 +1,6 @@
 # 从每行选一对数，让两列分别具有互异子集和
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [版本记录](../../VERSIONS.md#twin-selections)
 
 [论文 PDF](paper.pdf) · [排版源码](paper.tex) · [English](README.md) · [Lean](lean/TwinSelections.lean) · [复核](checks/)
 

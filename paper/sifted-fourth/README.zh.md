@@ -1,8 +1,8 @@
 # 筛集上傅里叶四次矩的立方和判据
 
-lfalive · 研究预印本 · 首发于 2026 年 12 月 19 日 · 2026 年 12 月 19 日修订（第二版）
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/17c7fd6407bd79b8d23d73f5b8d6d8b13565dd05/paper/sifted-fourth/paper.pdf) · [v2 2026-12-19](https://github.com/lfalive/math-papers/blob/5b14f1b2225d0c265e44376d5bdb869d35c8f58b/paper/sifted-fourth/paper.pdf) · [版本记录](../../VERSIONS.md#sifted-fourth)
 
-[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [首版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/sifted-fourth/paper.pdf)
+[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
 取有限多个素数。对每个素数 $p$，删去一组剩余类 $\Omega_p$，所占比例为 $\theta_p\le1/4$。在连续 $N$ 个整数中，记通过所有筛选的集合为 $A$，预期密度为 $V=\prod_p(1-\theta_p)$。要求 $N\ge2$ 且不小于筛选所用的每个素数。
 

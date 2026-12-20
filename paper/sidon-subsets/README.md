@@ -1,6 +1,8 @@
 # Sidon subsets of arbitrary sets by random affine maps
 
-lfalive · 19 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/d8709e5d10bba61edadebd6b60642535fbdadcab/paper/sidon-subsets/paper.pdf) · [Version history](../../VERSIONS.md#sidon-subsets)
+
+[The combined revision](../freiman-lists/paper.pdf) treats this result alongside the two related papers. See the [numbering guide](../freiman-lists/README.md#crosswalk). This directory preserves the independent paper, proofs and checks.
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

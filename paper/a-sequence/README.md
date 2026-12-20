@@ -1,6 +1,8 @@
 # An A-sequence with reciprocal sum exceeding 2.0661062616
 
-**An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Preprint by lfalive, 18 December 2026.
+[Draft 2026-12-17](https://github.com/lfalive/math-papers/blob/11aad5ccb3be85032f57f3a375a858eb5e0708e9/paper/note.pdf) · [First marked as a preprint 2026-12-17](https://github.com/lfalive/math-papers/blob/f9f22fbc6ead065358af96b6a679c7cc364d28ee/paper/note.pdf) · [Revision 2026-12-18](https://github.com/lfalive/math-papers/blob/5b895c1c75925964a49ed0df983ce8a37244e493/paper/a-sequence/paper.pdf) · [Version history](../../VERSIONS.md#a-sequence)
+
+**An affirmative answer to S. C. Yang's question on page 755 of [his 2009 paper](http://jmre.ijournals.cn/en/ch/reader/view_abstract.aspx?file_no=20090423&flag=1).** Preprint by lfalive.
 
 [Paper (PDF)](paper.pdf) · [LaTeX](paper.tex) · [中文证明](README.zh.md) · [Lean 4 proof](lean/ReciprocalBest.lean) · [Literature and priority](checks/literature.md)
 

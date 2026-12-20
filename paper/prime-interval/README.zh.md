@@ -1,5 +1,7 @@
 # 为十亿附近的 25,000 个指定偶数分配互不重复的素数对
 
+lfalive · [初版与现版 2026-12-18](https://github.com/lfalive/math-papers/blob/a5b04ed88a42ae3578a119160c39ac8e4cf353b3/paper/prime-interval/paper.pdf) · [版本记录](../../VERSIONS.md#prime-interval)
+
 [论文 PDF](paper.pdf) · [English](README.md) · [读者核验](checks/Check.lean) · [Lean 源码](lean/)
 
 从 1,006,632,960 到 1,073,741,822 之间任选 25,000 个偶数，可以重复，甚至可以全都取同一个值。每个目标都能写成两个素数之和，所用的 **50,000 个素数互不相同**，而且全在同一个预先指定的闭区间 [486,539,265, 553,648,127] 内。

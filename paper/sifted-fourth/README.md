@@ -1,8 +1,8 @@
 # A cubic criterion for fourth moments on sifted sets
 
-lfalive · Research preprint · First posted 19 December 2026 · Revised 19 December 2026 (v2)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/17c7fd6407bd79b8d23d73f5b8d6d8b13565dd05/paper/sifted-fourth/paper.pdf) · [v2 2026-12-19](https://github.com/lfalive/math-papers/blob/5b14f1b2225d0c265e44376d5bdb869d35c8f58b/paper/sifted-fourth/paper.pdf) · [Version history](../../VERSIONS.md#sifted-fourth)
 
-[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff) · [First version](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/sifted-fourth/paper.pdf)
+[Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
 At each of finitely many primes $p$, remove a set $\Omega_p$ of residue classes of density $\theta_p\le 1/4$. Let $A$ be the integers that remain in an interval of $N\ge2$ consecutive integers, with $N$ at least every active prime. Put $V=\prod_p(1-\theta_p)$.
 

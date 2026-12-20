@@ -1,6 +1,8 @@
 # Freiman maps from subsets of integers onto cyclic groups
 
-lfalive · 19 December 2026 · Research preprint
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/ff9bf6afeefe8990c182bd3839452551a085346a/paper/cyclic-representatives/paper.pdf) · [Revision 2026-12-19](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/cyclic-representatives/paper.pdf) · [Version history](../../VERSIONS.md#cyclic-representatives)
+
+[The combined revision](../freiman-lists/paper.pdf) treats this result alongside the two related papers. See the [numbering guide](../freiman-lists/README.md#crosswalk). This directory preserves the independent paper, proofs and checks.
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

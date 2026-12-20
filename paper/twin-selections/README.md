@@ -1,6 +1,6 @@
 # Choosing pairs with distinct subset sums in both coordinates
 
-lfalive · 19 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [Version history](../../VERSIONS.md#twin-selections)
 
 [PDF](paper.pdf) · [Source](paper.tex) · [中文](README.zh.md) · [Lean](lean/TwinSelections.lean) · [Checks](checks/)
 

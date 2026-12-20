@@ -1,6 +1,6 @@
 # 多个素数配对图的 Sidon 集删除问题
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-19](https://github.com/lfalive/math-papers/blob/cb8e9db3424b909dcd625fd7f1c184c6c31e09d3/paper/sidon-erasures/paper.pdf) · [版本记录](../../VERSIONS.md#sidon-erasures)
 
 [阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

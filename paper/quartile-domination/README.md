@@ -1,6 +1,6 @@
 # A degree multiplicity bound for 2-domination
 
-lfalive · 20 December 2026 · Research preprint
+lfalive · Research preprint · [First and current PDF 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

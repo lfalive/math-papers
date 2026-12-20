@@ -1,8 +1,8 @@
 # 重叠窗口中的联合 Sidon 选点
 
-lfalive · 研究预印本 · 2026 年 12 月 19 日首发 · 2026 年 12 月 20 日修订（第四版）
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/e45240f45300b149d476040351387f4edb39bca1/paper/window-rulers/paper.pdf) · [v4 2026-12-20](https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf) · [版本记录](../../VERSIONS.md#window-rulers)
 
-[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff) · [初版](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) · [第二版](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf) · [第三版](https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf)
+[阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
 第 $i$ 行从一张给定的整数表中选定 $x_i$，另一端就取 $2i-x_i$。任意连续 $k$ 行里，**全部 $2k$ 个端点合在一起**都须满足 Sidon 条件。任意两项之和都能唯一确定所用的无序位置对，允许两项跨列，也允许重复使用同一位置。重叠窗口必须共用同一个选择。
 

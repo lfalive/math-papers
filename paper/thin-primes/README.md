@@ -1,6 +1,6 @@
 # A thin partition of the primes for simultaneous Goldbach representations
 
-lfalive · 17 December 2026 · Research preprint
+lfalive · Research preprint · [First PDF 2026-12-17](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8f3e9c772609ce1d06ed/paper/thin-primes/thin-primes.pdf) · [Check link updated the same day](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/thin-primes/paper.pdf) · [Version history](../../VERSIONS.md#thin-primes)
 
 [Read the paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 

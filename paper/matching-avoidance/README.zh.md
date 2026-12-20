@@ -1,6 +1,6 @@
 # 有限独立性下，漏掉一个匹配中全部边的最大概率
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-19](https://github.com/lfalive/math-papers/blob/d8709e5d10bba61edadebd6b60642535fbdadcab/paper/matching-avoidance/paper.pdf) · [版本记录](../../VERSIONS.md#matching-avoidance)
 
 [英文论文](paper.pdf) · [源文件](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

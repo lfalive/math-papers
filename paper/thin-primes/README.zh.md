@@ -1,6 +1,6 @@
 # 素数的固定稀疏分组与同时哥德巴赫表示
 
-lfalive · 2026 年 12 月 17 日 · 未经同行评议的研究预印本
+lfalive · 研究预印本 · [初版 2026-12-17](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8f3e9c772609ce1d06ed/paper/thin-primes/thin-primes.pdf) · [同日更新核验链接](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/thin-primes/paper.pdf) · [版本记录](../../VERSIONS.md#thin-primes)
 
 [英文论文](paper.pdf) · [LaTeX](paper.tex) · [形式化证明](lean/ThinPrimes.lean) · [核验范围](README.md)
 

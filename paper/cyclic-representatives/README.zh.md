@@ -1,6 +1,8 @@
 # 把整数集的一个子集映满循环群
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/ff9bf6afeefe8990c182bd3839452551a085346a/paper/cyclic-representatives/paper.pdf) · [修订稿 2026-12-19](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/cyclic-representatives/paper.pdf) · [版本记录](../../VERSIONS.md#cyclic-representatives)
+
+[整合修订稿](../freiman-lists/paper.pdf)将本文与另外两篇文章统一表述。[编号对照](../freiman-lists/README.zh.md#crosswalk)列出新位置。下文及本目录的 PDF、证明和核验程序保留独立原稿。
 
 [英文论文](paper.pdf) · [源文件](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

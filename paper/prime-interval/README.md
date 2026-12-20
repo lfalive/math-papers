@@ -1,5 +1,7 @@
 # Disjoint prime pairs for 25,000 prescribed sums near a billion
 
+lfalive · [First and current PDF 2026-12-18](https://github.com/lfalive/math-papers/blob/a5b04ed88a42ae3578a119160c39ac8e4cf353b3/paper/prime-interval/paper.pdf) · [Version history](../../VERSIONS.md#prime-interval)
+
 [Read the paper](paper.pdf) · [中文说明](README.zh.md) · [Reader's check](checks/Check.lean) · [Lean sources](lean/) · [Citation](CITATION.cff)
 
 Choose any list of up to **25,000 even numbers** in the central interval. Even if the same target occurs many times, it is possible to represent every entry by two primes using **50,000 distinct primes** for a full list. Every prime lies between 486,539,265 and 553,648,127 inclusive.

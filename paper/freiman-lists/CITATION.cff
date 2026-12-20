@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the preprint and include the proof commit for reproducibility."
+message: "Cite the combined revision of 20 December 2026 with its commit. For the separate preprints, use the dates and PDF links in VERSIONS.md."
 type: software
 title: "Verification for Freiman homomorphisms with prescribed lists"
 authors:

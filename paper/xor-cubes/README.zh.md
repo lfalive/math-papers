@@ -1,6 +1,6 @@
 # 奇素数筛下的二进制立方体
 
-lfalive · 2026 年 12 月 19 日 · 研究预印本
+lfalive · 研究预印本 · [初版与现版 2026-12-19](https://github.com/lfalive/math-papers/blob/e3dc7bd13eee72001a58b0927b22a0870efa37f2/paper/xor-cubes/paper.pdf) · [版本记录](../../VERSIONS.md#xor-cubes)
 
 [论文](paper.pdf) · [LaTeX](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

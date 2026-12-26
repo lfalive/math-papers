@@ -2,7 +2,13 @@
 
 lfalive · 2026-12-26 修订预印本 · [版本](../../VERSIONS.md#odd-projections) · [引用](CITATION.cff) · [English](README.md)
 
-[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [连续点对](Consecutive.tex) · [不同层](FourHeights.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
+[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [连续点对](Consecutive.tex) · [不同层](FourHeights.tex) · [小点集](TenPoints.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
+
+**定理 16 适用于任意至多十一点的非空三维点集。** 这样的点集一定有奇数标量投影。若存在所有标量投影的取值数都为偶数的空间点集，它至少有十二点。
+
+[第 19 至 22 节](TenPoints.tex)先用 [Kalmanovich 和 Nivasch 的六直线定理](https://arxiv.org/abs/2610.38864v1)得到已知的十点下界。若恰有十点，沿每个割线方向都恰占八条平行线。由于点对共 45 个，必有三点共线。沿该直线投影后得到八点，其中一点代表原来的三点。按过该点的直线分类，只剩两种情形，均归约到四个平行层。第一种可找出奇数标量投影，第二种导致闵可夫斯基和的顶点数既至多为五又至少为六。证明使用平行**平面**的占用数为偶数这一条件，未解决[仅要求平行直线占用数为偶数的问题](https://arxiv.org/abs/2612.11566v1)。
+
+定理 16 是纸笔证明。[三个 Lean 模块](ten/lean/)共有四项公理检查，分别核验层大小限制、标量接触计数和给定支撑资料后的五顶点上界。如何从空间配置推出这些前提仍用纸笔证明。
 
 设 $P\subset\mathbb R^2$ 与 $K\subset\mathbb R$ 为非空有限集。奇数投影指某一非零线性泛函在 $P\times K$ 上的**不同取值数**为奇数，每个值对应一个被占用的平行平面。[Kalmanovich 与 Nivasch 的构造](https://arxiv.org/abs/2612.11566v1)按高度缩放底面，统计占用的平行直线。本稿研究底面不变的堆叠，包括他们给出的八点底面。
 
@@ -36,10 +42,12 @@ python -B paper/odd-projections/verify.py
 python -B paper/odd-projections/FourHeights.py
 python -B paper/odd-projections/swing/verify.py
 python -B paper/odd-projections/contact/verify.py
-lake build OddProjection LayersSweep Contacts
+python -B paper/odd-projections/ten/verify.py
+lake build OddProjection LayersSweep Contacts SmallSpatial
 lake env python -B paper/odd-projections/verify.py --replay
 lake env python -B paper/odd-projections/swing/verify.py --replay
 lake env python -B paper/odd-projections/contact/verify.py --replay
+lake env python -B paper/odd-projections/ten/verify.py --replay
 ~~~
 
-2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。同日首次修订加入第 8 至 9 节的相邻间距判据和 Lean 证明，第二次修订加入第 10 至 18 节的两平面和四层结论。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。
+2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。同日首次修订加入第 8 至 9 节的相邻间距判据和 Lean 证明，第二次修订加入第 10 至 18 节的两平面和四层结论。第三次修订同日加入第 19 至 22 节的一般规模下界。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。

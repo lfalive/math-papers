@@ -2,7 +2,13 @@
 
 lfalive · 26 December 2026 · Revised preprint · [Versions](../../VERSIONS.md#odd-projections) · [Citation](CITATION.cff) · [中文](README.zh.md)
 
-[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Unequal layers](FourHeights.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
+[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Unequal layers](FourHeights.tex) · [Small sets](TenPoints.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
+
+**Theorem 16 applies to arbitrary sets of at most eleven points.** Every nonempty such set in three dimensions admits an odd scalar projection. An all-even set would have to contain at least twelve points.
+
+[Sections 19–22](TenPoints.tex) use the [six-line theorem of Kalmanovich and Nivasch](https://arxiv.org/abs/2610.38864v1) to get the previously known lower bound of ten points. For a ten-point set, every secant direction would have just two fewer parallel lines than points. The 45 pairs force a three-point line. Projecting along it leaves eight points, one representing three. The lines through that point yield just two cases, both reduced to four layers. A scalar projection in the first case and a bound on the number of vertices of a Minkowski sum in the second give contradictions. The proof needs parity for parallel **planes**. It leaves [the question about line counts alone](https://arxiv.org/abs/2612.11566v1) open.
+
+Theorem 16 is a paper proof. [Three Lean modules](ten/lean/) with four axiom checks verify the layer-size restrictions, the scalar contact count and the upper bound of five vertices given the appropriate exposed data. These checks take the geometric reductions as hypotheses.
 
 Let $P\subset\mathbb R^2$ and $K\subset\mathbb R$ be finite and nonempty. An odd projection of $P\times K$ is a nonzero linear functional taking an odd number of **distinct** values. Each value counts one occupied parallel plane. The [construction of Kalmanovich and Nivasch](https://arxiv.org/abs/2612.11566v1) uses scaled copies of a base and counts occupied parallel lines. This manuscript treats identical layers, including stacks over their eight-point planar example.
 
@@ -36,10 +42,12 @@ python -B paper/odd-projections/verify.py
 python -B paper/odd-projections/FourHeights.py
 python -B paper/odd-projections/swing/verify.py
 python -B paper/odd-projections/contact/verify.py
-lake build OddProjection LayersSweep Contacts
+python -B paper/odd-projections/ten/verify.py
+lake build OddProjection LayersSweep Contacts SmallSpatial
 lake env python -B paper/odd-projections/verify.py --replay
 lake env python -B paper/odd-projections/swing/verify.py --replay
 lake env python -B paper/odd-projections/contact/verify.py --replay
+lake env python -B paper/odd-projections/ten/verify.py --replay
 ~~~
 
-The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. The first revision added Sections 8 and 9 on consecutive gaps. The second adds Sections 10–18 on two planes and four unequal layers. Both revisions are dated 26 December. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.
+The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. The first revision added Sections 8 and 9 on consecutive gaps. The second added Sections 10–18 on two planes and four unequal layers. The third adds Sections 19–22 on the general size bound. All revisions are dated 26 December 2026. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.

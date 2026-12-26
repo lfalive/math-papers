@@ -1,0 +1,207 @@
+\newpage
+\titlepart{A lower bound without hypotheses on the layers}
+
+\begin{thm}\label{ten}
+Every finite nonempty $S\subset\R^3$ with at most eleven points
+has an odd projection.
+\end{thm}
+
+We use the six-line theorem of Kalmanovich and Nivasch
+\cite[Theorem~8.1]{KN1}. We first recall why it gives a lower
+bound of ten points for a nonplanar line-all-even set, as noted
+in \cite[Section~5]{KN2}. We then exclude ten points under the
+stronger hypothesis of even counts for all \emph{planes}.
+The latter step uses the four-height argument of Section~11
+without the assumption on the two outer layers.
+
+Assume $S$ is all-even. It spans space, has even size and is
+line-all-even, meaning that in every direction the number of
+occupied parallel lines is even. Indeed, a generic plane normal
+perpendicular to the direction separates the finitely many lines.
+
+In fact there are at least eight such lines in every direction.
+To see this, project generically onto a plane, preserving
+distinct points and introducing no parallelism between
+nonparallel secants. It suffices to avoid finitely many secant
+directions and the planes spanned by pairs of nonparallel secants
+when choosing the kernel. For each secant direction the
+partition into parallel lines is preserved. The planar image
+is all-even and the discarded coordinate is an admissible
+height function, since parallel secants of the image lift to
+parallel secants with the same ratio. If some secant direction
+occupied at most six lines, the six-line theorem would make
+that height function affine, contradicting the affine span of
+$S$. A secant therefore gives $\abs S\ge10$.
+
+Suppose now that $\abs S=10$. Every secant direction occupies
+exactly eight lines. There are just two possibilities for the
+lines carrying more than one point.
+\begin{enumerate}
+\item One line carries three points.
+\item Two lines each carry two points.
+\end{enumerate}
+The first case accounts for three unordered point pairs,
+the second for two. Since $\binom{10}2=45$, there is a
+three-point line $T$. Project along $T$ onto a plane. The
+image $A$ consists of the point $o$ that represents $T$ and
+seven other points, all with one preimage each.
+
+Call the lines through $o$ containing another point of $A$
+the radial lines. Their inverse images are planes through $T$.
+There are at least three radial lines by Theorem~\ref{twoplane}.
+
+\newpage
+\titlepart{A radial line with one other point}
+
+Suppose a radial line contains just $o$ and one other point.
+Its inverse image is a plane $P$ with the three points on $T$
+and one further point $v$. The six points outside $P$ must
+include at least three different pairs parallel to $P$. Indeed
+each segment from $v$ to a point of $T$ needs a parallel mate,
+and none of these directions can occur again in $P$.
+
+The number of occupied planes parallel to $P$ is even and at
+least four. Six planes would put just one pair in the five
+planes outside $P$, and more planes are impossible. Thus we
+have four layers as in Section~11. Write $R_i$ for the three
+contact ratios. Exactly two maximize at every direction,
+and the maximizing pair is constant.
+
+\textbf{The two ties avoid $P$.}
+At a horizontal direction perpendicular to $T$, the extremum
+of the appropriate sign on $P$ is attained at all three
+points of $T$. The other extremum occurs only at $v$. In each
+other layer all projected values are distinct, since no other
+pair is parallel to $T$.
+Each ratio $R_i$ is the maximum support function of
+$(K_i-K_{i+1})/(h_{i+1}-h_i)$, where $K_i$ is the layer hull.
+For either interface incident to $P$, if present, choose the sign
+so the ratio uses the extremum from $T$. Its exposed face then
+contains a segment. The exposed faces at the two other interfaces
+are singletons, since a face of a Minkowski sum is the sum of
+the two corresponding faces. Thus this ratio cannot be identical
+to another one, as identical support functions give identical bodies.
+Thus $P$ is an end layer. Order it first, giving
+\[
+                         R_1=R_2>R_0.
+\]
+
+Let $w_i$ denote the widths. Both $w_1+w_2$ and $w_2+w_3$
+are positive in every direction since $w_0>0$, and
+$c(w_1+w_2)=b(w_2+w_3)$. There are six points in layers 1 to 3.
+A singleton in layer 2 would require three or more points in
+each neighbour, an impossibility. If layer 1 is a singleton,
+layer 2 has positive width everywhere and layer 3 has at most
+two points. Where $w_3=0$ we obtain $b=c$. Hence $w_3$ vanishes
+identically. The case of a singleton in layer 3 is symmetric.
+
+This leaves sizes $(1,4,1)$ or $(2,2,2)$ in layers 1 to 3.
+In the latter case a direction where $w_1=0$ gives $c\ge b$
+and one where $w_3=0$ gives $b\ge c$. Thus in both cases
+$b=c$ and $w_1=w_3$ everywhere.
+
+\newpage
+\titlepart{A contact inside the middle interval}
+
+We give a projection test which will also apply to the last
+case of the proof. Suppose $R_1=R_2>R_0$ and $b=c$. Suppose
+also that layer 2 has positive width in every direction or
+that it is a segment with two points. Choose a horizontal
+direction such that
+\begin{itemize}
+\item layers 1 and 3 each project to one point,
+\item the points of each of layers 0 and 2 project injectively
+within their layer, and the two counts are even.
+\end{itemize}
+Use heights $-1-a,-1,0,1$ after rescaling and renaming the
+first gap $a$. Subtract an affine function of height from the
+projected coordinate to make the two values from layers 1 and 3
+zero. This adds the same quantity to all three ratios and
+does not change their order. Write $B_0,B_2$ for the resulting
+projected sets at the other two heights. With $M=\max B_0$,
+the ratios in this direction and its negative give
+\[
+         \max B_2=-\min B_2=E>0,
+         \qquad -aE<M<aE.
+\]
+For example $M/a<E$ is the comparison at interface 0, and in
+the opposite direction we have $-\min B_0<aE$.
+
+Add $t$ times the height to the coordinate, taking
+\[
+                         t=\frac{M+E}{1+a}.
+\]
+The entire set $B_0$ shifts to the left of $B_2$ except at their
+one contact, $M-(1+a)t=-E$. The union of these two layers
+therefore has odd size. The other values are $-t,t$ with
+$\abs t<E$. To have even size we must have
+\begin{equation}\label{insidecontact}
+    t=0\quad\text{or exactly one of $t,-t$ belongs to $B_2$}.
+\end{equation}
+
+Return to Section~20. For sizes $(2,2,2)$ choose a direction
+with $w_1=w_3=0$. No further pair can collapse inside another
+layer because the two parallel segments already account for
+the entire loss of two in their common direction. Then
+$B_2=\{-E,E\}$. For sizes $(1,4,1)$ take any generic direction.
+After shearing the two singleton points to zero in the
+horizontal plane, $R_1=R_2$ in all directions gives a centrally
+symmetric convex hull in layer 2 with centre zero. Its four
+points are necessarily the vertices of a parallelogram. Again
+$B_2=-B_2$. In either case reverse the chosen direction if
+needed to make $M\ge0$. Then $t>0$, contrary to
+\eqref{insidecontact}.
+
+\newpage
+\titlepart{The last three radial lines}
+
+Every radial line must therefore contain at least two of
+the seven points other than $o$. Since there are at least
+three radial lines, the counts on them are $3,2,2$.
+Use the plane of the first line as a layer. It contains six
+points. The number of layers is even, at least four and at
+most five. Hence there are four, of sizes $6,2,1,1$ in
+some order.
+
+Again exactly two contact ratios tie for the maximum in every
+direction. Take a direction perpendicular to the segment of
+the two-point layer. In this direction the only nonzero
+width is that of the six-point layer, which contains three
+points on $T$ and points off $T$.
+Adding each ratio to its value in the opposite direction shows
+that both maximizing interfaces must be incident to the
+six-point layer. The two adjacent gaps must be equal. Hence
+the widths of its neighbours agree in every direction and
+both neighbours are singletons. We have the order
+$(2,1,6,1)$ up to reversal, with $R_1=R_2>R_0$ and $b=c$.
+
+Normalize the heights as in Section~21 and shear the two
+singletons to the origin of the horizontal plane.
+Let $K$ be the convex hull of the six horizontal positions
+in layer 2 and $J$ the segment in layer 0. The support
+identity $R_1=R_2$ gives $K=-K$. Since $K$ has at least
+four vertices, the set $D$ of layer-2 points that are not
+vertices has size at most two.
+
+Apply \eqref{insidecontact} for a generic horizontal linear
+functional $u$. Let $j$ and $k$ be the unique maximizing
+vertices of $J$ and $K$ respectively. Then
+\[
+               (1+a)t=u(j+k).
+\]
+If only one of $t,-t$ is present in layer 2, it must come
+from a point of $D$, since vertices have their antipodes.
+Thus every vertex of $J+K$ belongs to
+\[
+                     \{0\}\cup(1+a)(D\cup(-D)).
+\]
+Indeed one may expose each vertex by a functional also
+separating distinct vectors in the two finite lists.
+The displayed set has size at most five.
+
+But $J$ cannot be parallel to an edge of $K$, for the opposite
+edge is parallel too, giving a loss of at least three along
+that direction. Thus the sum with $J$ retains every edge
+normal of $K$ and adds both normals of $J$. It has at least
+six vertices, a contradiction. This finishes the proof of
+Theorem~\ref{ten}. \hfill$\square$

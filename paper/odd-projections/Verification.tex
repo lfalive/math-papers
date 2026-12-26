@@ -98,6 +98,20 @@ in the two directions. Its conclusions include both record
 equalities and $c=1$.
 
 \newpage
+\textbf{Small sets.}
+Theorem~\ref{ten} is a paper proof using \cite[Theorem~8.1]{KN1}.
+In the folder \texttt{ten/}, \texttt{TenPoints.possibilities}
+checks the size and width deductions at the end of Section~20.
+The declaration \texttt{TenPoints.contact} in
+\texttt{MeetingTen.lean} verifies the odd count that gives
+\eqref{insidecontact}, starting from the two projected sets and
+the bounds on the interval endpoints.
+The declaration \texttt{TenPoints.five} deduces the upper
+bound of five vertices in Section~22 given the exposed data and
+the size bound for $D$. These three modules do not
+formalize the six-line theorem or the passage from spatial to
+scalar data.
+
 \textbf{Paper arguments.}
 The passage from the geometry to those hypotheses is on paper.
 This includes the face identities, the rational polytope argument,
@@ -126,8 +140,9 @@ $\mathbb Q(\sqrt2,\sqrt3)$. The general existence problem in $\R^3$ remains open
 \textbf{Version.}
 The first public preprint of 26 December 2026 added Sections
 5--7 to a draft of the same day. The first revision added
-Sections 8 and 9 and their Lean proofs. The second adds
-Sections 10--18. Both revisions are dated 26 December. OpenAI Codex assisted with the
+Sections 8 and 9 and their Lean proofs. The second added
+Sections 10--18. The third adds Sections 19--22, excluding ten points.
+All revisions are dated 26 December. OpenAI Codex assisted with the
 mathematics, writing and verification. This manuscript has not
 undergone peer review.
 

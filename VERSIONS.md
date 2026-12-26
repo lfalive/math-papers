@@ -178,6 +178,12 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 
 [用同奇偶边子图的割构造局部不规则二色全着色](paper/total-colours/README.zh.md)
 
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/2f5b0e235a4d7501d859dbd3448c521f2217c74c/paper/total-colours/paper.pdf) | 2026-12-26 | [18:45:34](https://github.com/lfalive/math-papers/commit/2f5b0e235a4d7501d859dbd3448c521f2217c74c) | 18:45:37 | If the same-parity subgraph has maximum degree at most four, two colours suffice. Theorem 7 has a paper proof and a Lean proof in 55 modules.<br>只要同奇偶边子图的最大度至多四，二色即足够。定理 7 有纸笔证明和 55 模块的 Lean 证明。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/2f5b0e235a4d7501d859dbd3448c521f2217c74c/paper/total-colours) · [GitHub push 56764860651](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `643cbc5b3d428e0653b1c059bd4909f7e79cd74ceb987f588c379a621aa1178b`
+
 First draft on 26 December 2026. The first public preprint includes the tree proof in Sections 9–11 and the Lean proof by induction on the remaining matching in Section 12.
 
 2026 年 12 月 26 日完成初稿。首次公开预印本含第 9 至 11 节的树证明，以及第 12 节所述按剩余匹配归纳的 Lean 证明。

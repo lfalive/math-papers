@@ -1,8 +1,8 @@
 # Odd scalar projections of stacks over a planar set
 
-lfalive · 26 December 2026 · First public preprint · [Versions](../../VERSIONS.md#odd-projections) · [Citation](CITATION.cff) · [中文](README.zh.md)
+lfalive · 26 December 2026 · Revised preprint · [Versions](../../VERSIONS.md#odd-projections) · [Citation](CITATION.cff) · [中文](README.zh.md)
 
-[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
+[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
 
 Let $P\subset\mathbb R^2$ and $K\subset\mathbb R$ be finite and nonempty. An odd projection of $P\times K$ is a nonzero linear functional taking an odd number of **distinct** values. Each value counts one occupied parallel plane. The [construction of Kalmanovich and Nivasch](https://arxiv.org/abs/2612.11566v1) uses scaled copies of a base and counts occupied parallel lines. This manuscript treats identical layers, including stacks over their eight-point planar example.
 
@@ -14,16 +14,19 @@ The main planar argument is Theorem 3. For finite noncollinear $P$, let $D$ coll
 
 Theorem 7 ranks unordered pairs of heights by the absolute value of a normalized gap in a complex embedding, breaking ties by the original absolute gap. An odd number of minimizing pairs is sufficient. In particular, every arithmetic progression of heights works with every base. The [second Lean archive](checks/Heights.zip) contains 12 modules and 38 axiom checks. [FieldExamples.py](FieldExamples.py) checks the examples in Sections 5–7 over $\mathbb Q(\sqrt2,\sqrt3)$.
 
+**Consecutive gaps.** [Theorem 8](Consecutive.tex) works for every finite nonempty base. Let $s>0$ be a lower bound for consecutive height gaps. It suffices that some gap length at most $2s$ occur an odd number of times consecutively, or that each length greater than $2s$ occur an even number of times. In particular the heights may have arbitrary consecutive gaps in $[s,2s]$. The [exact identity](lean/Multiplicity.lean) counts successive points of a fibre. [Lemma 9](lean/PulseSpace.lean) uses a rotating direction to place an interior value. It also handles the heights $0,1,2,3,6,7$. On the twelve-point base of Section 4, all three collinear directions match these heights, and $x+11y+6k$ gives precisely 45 levels. See [the Lean corollaries](lean/DenseStack.lean).
+
 The [Lean proof](lean/TwoDirections.lean) covers arbitrary finite heights when **all** collinear triples have at most two directions. The [matching criterion](lean/StackRatio.lean) also covers $|M|\le1$ for at least two heights. The full planar characterization, the extension to $|M\cup A|\le2$ and the product corollary are paper arguments. Arbitrary finite sets in three dimensions remain outside this result.
 
-Run these commands from the repository root with Python 3.10 or later. The first checks the Section 4 examples and compares both conditions in Theorem 3 on all 65,345 noncollinear subsets of a four-by-four grid. They coincide on every subset, with 211 positive instances. The third verifies 43 modules and 102 axiom reports across the [planar](checks/Planar.zip) and [height](checks/Heights.zip) archives. The last command recompiles from scratch with the pinned Lean and Mathlib dependencies.
+Run these commands from the repository root with Python 3.10 or later. The first checks the Section 4 examples and compares both conditions in Theorem 3 on all 65,345 noncollinear subsets of a four-by-four grid. They coincide on every subset, with 211 positive instances. The third command checks the example of Section 9 and 80,325 instances of the identity. The fourth verifies 55 modules and 128 axiom reports across the [planar](checks/Planar.zip), [height](checks/Heights.zip) and [consecutive-pair](checks/Consecutive.zip) archives. The last command recompiles from scratch with the pinned Lean and Mathlib dependencies.
 
 ~~~sh
 python -B paper/odd-projections/examples.py --grid
 python -B paper/odd-projections/FieldExamples.py
+python -B paper/odd-projections/Consecutive.py
 python -B paper/odd-projections/verify.py
 lake build OddProjection
 lake env python -B paper/odd-projections/verify.py --replay
 ~~~
 
-The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day adds Sections 5–7 on heights. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.
+The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. This revision of 26 December adds Sections 8 and 9 with a new criterion and a Lean proof. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.

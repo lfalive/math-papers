@@ -143,7 +143,7 @@ srcDir = "paper/window-rulers/lean"
 [[lean_lib]]
 name = "OddProjection"
 srcDir = "paper/odd-projections/lean"
-roots = ["TwoDirections", "Conjugate"]
+roots = ["TwoDirections", "Conjugate", "DenseStack"]
 
 [[lean_lib]]
 name = "ParityFour"

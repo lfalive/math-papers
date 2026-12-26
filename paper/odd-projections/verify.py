@@ -14,7 +14,8 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ARCHIVES = {
     "Planar.zip": "d332459d542f56586fc234b181ca8505584defa988f5319740801561a400bb50",
-    "Heights.zip": "e69a8bd88b00e561b578d021716e6ef14102c240fd575aed142dee9492029931"
+    "Heights.zip": "e69a8bd88b00e561b578d021716e6ef14102c240fd575aed142dee9492029931",
+    "Consecutive.zip": "ce99b97ab3991222af7c1c61234b8e0e4385941c054909b579af6616f890dfdd"
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 

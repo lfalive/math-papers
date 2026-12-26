@@ -125,6 +125,7 @@ python -B paper/cube-tours/audit.py
 python -B paper/cube-tours/lean/check.py
 python -B paper/odd-projections/examples.py --grid
 python -B paper/odd-projections/FieldExamples.py
+python -B paper/odd-projections/Consecutive.py
 python -B paper/odd-projections/verify.py
 python -B paper/total-colours/verify.py
 ```

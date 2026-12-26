@@ -1,0 +1,123 @@
+\newpage
+\titlepart{Counting consecutive points of a fibre}
+
+For an arbitrary base, the next test uses only the order and
+spacing of the heights. It can work even when the shortest
+distance between heights occurs an even number of times.
+
+\begin{thm}\label{steps}
+Let $P\subset\R^2$ and $K\subset\R$ be finite and nonempty.
+Suppose that each gap between consecutive elements of $K$ is at
+least $s>0$. Each of the following conditions implies that
+$P\times K$ has an odd projection.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Some gap length at most $2s$ occurs an odd number of times
+between consecutive elements.
+\item Every gap length greater than $2s$ occurs an even number of
+times between consecutive elements.
+\item All consecutive gaps lie in $[s,2s]$.
+\end{enumerate}
+\end{thm}
+
+For instance, $\{0,1,2,4\}$ has consecutive gaps $1,1,2$.
+The length two occurs once consecutively but twice among all
+pairs. The first condition also covers $\{0,1,2,4,100,300\}$.
+All these heights are rational, so an embedding as in Section~7
+cannot break the tie at the shortest distance.
+
+\textbf{An exact count.}
+Let $A\subset\R$ be any finite nonempty set.
+For every $k<l$ in $K$, record
+\[
+    d=l-k,\qquad T=\{h-k:h\in K,\ k<h<l\}.
+\]
+Write $m(d,T)$ for the number of intervals with this record. Thus
+$m(d,\varnothing)$ is precisely the number of consecutive gaps of
+length $d$. For $r\in\R$ let
+\[
+ V_r(d,T)=\{x\in A:x-rd\in A,\ x-rt\notin A\ \text{for every }t\in T\}.
+\]
+Then
+\begin{equation}\label{eq:consecutive}
+ \abs A\abs K-\abs{A+rK}
+    =\sum_{(d,T)}m(d,T)\abs{V_r(d,T)},
+\end{equation}
+where only records occurring in $K$ are included.
+
+Indeed, order each fibre of $(x,k)\mapsto x+rk$ by height.
+The pair $(x,k),(x-rd,l)$ is consecutive in its fibre exactly
+when $x\in V_r(d,T)$ for that interval. A fibre of $j$ points
+contributes $j-1$ consecutive pairs, which proves the identity.
+There is no restriction on fibre sizes. In particular the
+identity still holds at $r=0$.
+
+\newpage
+\titlepart{A rotating direction and a prescribed interior value}
+
+\begin{lem}\label{pulse}
+With $P,K$ as in Theorem~\ref{steps}, suppose that $0<c<d$ and
+that the records of Section~8 satisfy the following conditions.
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item Every record of length less than $d$ occurs an even number
+of times.
+\item $m(d,\varnothing)$ is odd.
+\item If $T\ne\varnothing$ and $m(d,T)$ is odd then $c\in T$.
+\end{enumerate}
+Then $P\times K$ has an odd projection.
+\end{lem}
+
+\begin{proof}
+Fix $p\in P$ with largest first coordinate. Take
+$v(t)=(2t-1,t(1-t))$ for $0\le t\le1$. This vector never vanishes.
+Let $A_t$ consist of the scalar products of points in $P$ with
+$v(t)$, and let $U(t),L(t)$ be its largest and smallest elements.
+Both are continuous as extrema of finitely many continuous
+functions. The difference
+\[
+    \langle p,v(t)\rangle-
+      \left(U(t)-\frac cd\big(U(t)-L(t)\big)\right)
+\]
+is nonpositive at $0$ and nonnegative at $1$. Choose a zero and
+write $v,A,U,L$ for the corresponding values.
+
+If $\abs A$ is odd then $(v,0)$ works. Otherwise $U>L$. Put
+$r=(U-L)/d$. For lengths greater than $d$ the corresponding
+$V_r$ are empty. At length $d$ only $x=U$ is possible.
+This value works for the empty record interior. It fails
+whenever $c\in T$, since $U-rc=\langle p,v\rangle\in A$.
+All shorter records have even multiplicity. Hence the right
+side of~\eqref{eq:consecutive} is odd, so $\abs{A+rK}$ is odd.
+This is the required projection along $(v,r)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{steps}]
+In the first case take $d$ to be the least consecutive gap length
+of odd multiplicity, so $d\le2s$. Every shorter interval with
+endpoints in $K$ has empty interior in $K$, since a nonempty
+interior would force length at least $2s$. An interval of length
+$d$ with a nonempty interior is possible only if $d=2s$, and
+its record must then have $T=\{s\}$. Apply Lemma~\ref{pulse}
+with $c=d/2$.
+
+In the second case, an odd number of heights already gives an odd
+vertical projection. Otherwise there are $\abs K-1$ consecutive
+gaps, an odd number. Some length must occur an odd number of
+times, and by assumption this length is at most $2s$. This is
+the first case. The third case implies the second.
+\end{proof}
+
+\textbf{An interval longer than twice the minimum gap.}
+For $K=\{0,1,2,3,6,7\}$ the consecutive gaps are $1,1,1,3,1$.
+Length one gives four equal records and length two gives two,
+both with interior $\{1\}$ in the latter case. At length three
+we get one record with empty interior and one with interior
+$\{1,2\}$. Lemma~\ref{pulse} therefore applies with $d=3,c=1$,
+although none of the three tests in Theorem~\ref{steps} applies.
+
+In particular take $P=I_8(\{4\})$ from Section~4. The triples
+$0,1,3$ and $1,3,6$ have ratios $1/3$ and $2/5$, respectively,
+so all three directions in the table there match $K$. Theorem
+\ref{main} does not apply. For an explicit witness, the functional
+$x+11y$ on $P$ has extreme values $-7,11$ and the value $5$
+at $(5,0)$. The functional $x+11y+6k$ has exactly $45$ distinct
+values on $P\times K$.

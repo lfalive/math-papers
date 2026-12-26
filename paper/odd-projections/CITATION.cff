@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "First public preprint on 26 December 2026. See VERSIONS.md for the exact edition and permanent link."
+message: "First public preprint and subsequent revision on 26 December 2026. The revision adds consecutive gaps. See VERSIONS.md for the exact edition and permanent link."
 type: software
-version: "2026.12.26"
+version: "2026.12.26.2"
 date-released: 2026-12-26
 title: "Verification materials for Odd scalar projections of stacks over a planar set"
 authors:

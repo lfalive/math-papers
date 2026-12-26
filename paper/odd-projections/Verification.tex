@@ -57,7 +57,22 @@ the number of values at the chosen slope. Its condition
 gap as denominator. The declarations \texttt{conjugate\_grid}
 and \texttt{conjugate\_stack} give the odd-multiplicity result.
 
-\newpage\textbf{Paper arguments.}
+\newpage
+\textbf{Consecutive gaps.}
+The third archive contains 12 modules and 26 axiom checks.
+In namespace \texttt{StackWindows}, the declaration
+\texttt{by\_word} in \texttt{Multiplicity.lean} proves
+\eqref{eq:consecutive}. The lemma \texttt{turn} uses continuity
+of the two extreme values. The declaration
+\texttt{odd\_stack\_set} in \texttt{PulseSpace.lean} proves
+Lemma~\ref{pulse}. The three cases of Theorem~\ref{steps}
+appear as \texttt{one\_odd\_step}, \texttt{long\_even\_stack}
+and \texttt{dense\_stack} in \texttt{DenseStack.lean}.
+The script \texttt{Consecutive.py} checks the example of
+Section~9 and compares both sides of~\eqref{eq:consecutive}
+on 80,325 small inputs.
+
+\textbf{Paper arguments.}
 The full characterization in Theorem~\ref{cross}, the resulting
 relaxation to two directions of matching triples and progressions
 in Theorem~\ref{main}, and the product corollary are proved on
@@ -75,8 +90,9 @@ examples of Sections~5--7 by arithmetic in
 $\mathbb Q(\sqrt2,\sqrt3)$. These results do not decide the existence of arbitrary all-even sets in $\R^3$.
 
 \textbf{Version.}
-This first public preprint of 26 December 2026 adds Sections
-5--7 to a draft of the same day. OpenAI Codex assisted with the
+The first public preprint of 26 December 2026 added Sections
+5--7 to a draft of the same day. This revision, also dated
+26 December, adds Sections 8 and 9 and their Lean proofs. OpenAI Codex assisted with the
 mathematics, writing and verification. This manuscript has not
 undergone peer review.
 

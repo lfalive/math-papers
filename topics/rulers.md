@@ -25,9 +25,9 @@ For sufficiently large $k$ and row sums $2i$, lists of size $k^2\exp(O(\sqrt{\lo
 
 ### [Sidon selections of pairs with prescribed sums](../paper/sidon-pairs/README.md)
 
-For one batch of at most $k$ distinct target sums, with $k$ sufficiently large, lists of size $Ck^{17/6}(\log k)^2$ suffice for joint Sidon selection. Up to $k^{2/3}$ compatible pairs can be fixed in advance at the same order of list size.
+For one batch of at most $k$ distinct target sums, with $k$ sufficiently large, lists of size $Ck^{17/6}(\log k)^2$ suffice for joint Sidon selection. Up to $k^{2/3}$ compatible pairs can be fixed in advance at the same order of list size. [Theorem 7](../paper/sidon-pairs/paper.pdf#page=25) gives an explicit cubic bound for every batch size, formalized in Lean.
 
-[PDF](../paper/sidon-pairs/paper.pdf) (25 pages) · [LaTeX](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [Checks](../paper/sidon-pairs/checks/) · [Versions](../VERSIONS.md#sidon-pairs)
+[PDF](../paper/sidon-pairs/paper.pdf) (30 pages) · [LaTeX](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [Checks](../paper/sidon-pairs/checks/) · [Versions](../VERSIONS.md#sidon-pairs)
 
 ### [Sliding Sidon sequences with independent block translations](../paper/translated-rulers/README.md)
 
@@ -70,9 +70,9 @@ With distinct nonzero even offsets $R$ from the new row sum, the exact worst-cas
 
 ### [指定行和的 Sidon 配对选择](../paper/sidon-pairs/README.zh.md)
 
-单批至多 $k$ 个互异行和，间距不限。对充分大的 $k$，每行有 $Ck^{17/6}(\log k)^2$ 个候选即可使全部端点共同满足 Sidon 条件。预设至多 $k^{2/3}$ 个相容数对时，充分表长仍为同一量级。
+单批至多 $k$ 个互异行和，间距不限。对充分大的 $k$，每行有 $Ck^{17/6}(\log k)^2$ 个候选即可使全部端点共同满足 Sidon 条件。预设至多 $k^{2/3}$ 个相容数对时，充分表长仍为同一量级。[定理 7](../paper/sidon-pairs/paper.pdf#page=25)给出适用于任意批量的显式三次界，已通过 Lean。
 
-[PDF](../paper/sidon-pairs/paper.pdf) (25 页) · [源码](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [复核](../paper/sidon-pairs/checks/) · [版本](../VERSIONS.md#sidon-pairs)
+[PDF](../paper/sidon-pairs/paper.pdf) (30 页) · [源码](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [复核](../paper/sidon-pairs/checks/) · [版本](../VERSIONS.md#sidon-pairs)
 
 ### [可逐块独立平移的滑动窗口 Sidon 序列](../paper/translated-rulers/README.zh.md)
 

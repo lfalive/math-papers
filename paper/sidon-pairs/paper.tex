@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PRESCRIBED SUMS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v2 \enspace / \enspace 20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v3 \enspace / \enspace 26 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -30,7 +30,7 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Sidon selections of pairs with prescribed sums\par}
 \medskip
-{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First posted 19 December 2026}\enspace / \enspace Revised 20 December 2026 (v2)}
+{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First posted 19 December 2026}\enspace / \enspace Revised 26 December 2026 (v3)}
 \medskip
 
 \textbf{Abstract.}
@@ -47,6 +47,8 @@ separate criterion using additive energy, difference counts and a
 matching theorem of Delcourt and Postle. For lists with bounded
 nonzero difference multiplicities this gives $O(k^{3/2}/\sqrt{\log k})$
 choices, with $k$ bounding the size of each closed neighbourhood.
+For every batch size an explicit cubic threshold follows from
+simultaneous insertion. This last result has a full Lean proof.
 
 \phead{1}{Selecting both endpoints}
 
@@ -1223,7 +1225,7 @@ arguments have paper proofs or use the indicated references.
 In particular, Sections~10--15 use a cyclic construction, projection
 and arc probabilities, the classification of conflicts, bounds for
 the charges and independence in a product space outside the Lean
-verification. The selection theorems are not fully formalized.
+verification. These asymptotic selection results are not fully formalized.
 
 The Python checks cover finite examples of the incidence estimates,
 the collision classification and the obstruction. Further checks
@@ -1236,8 +1238,13 @@ numerical value for $k_0$.
 OpenAI Codex assisted with the mathematics, writing, formalization
 and checks. This research preprint has not undergone peer review.
 
+\input{Insertion}
+
 \newpage\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{7pt}
 
+\bibitem{alon} N. Alon, \emph{Combinatorial Nullstellensatz},
+Combin. Probab. Comput. \textbf{8} (1999), Theorem~1.2,
+\href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
 \bibitem{dg} H. Dai and L. Gan,
 \href{https://arxiv.org/abs/2610.28468}
 {\emph{Independent transversals in hypergraphs with low codegrees}},
@@ -1266,6 +1273,9 @@ Mathematika \textbf{20} (1973), 109--118.
 {\emph{Finding large additive and multiplicative Sidon sets in sets
 of integers}}, Math. Ann. \textbf{391} (2025), 685--715.
 
+\bibitem{twocol} lfalive,
+\emph{Extending two Golomb rulers with prescribed row sums},
+\href{https://github.com/lfalive/math-papers/blob/7534379a314aae0d5820f7a71c6103153f146622/paper/paired-rulers/paper.pdf}{preprint, revision of 26 December 2026}.
 \bibitem{win} lfalive,
 \href{https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf}
 {\emph{Simultaneous Sidon selections on overlapping intervals}},

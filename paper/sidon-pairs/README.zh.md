@@ -1,6 +1,6 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -54,6 +54,18 @@ $$
 
 固定 $\eta>0$。当 $m\ge k^{2+\eta}$ 时，取 $0<\delta<\min(\eta,1/4)$，第一式即可推出第二式。命题 4 给出反例。取 $k=4n$，对每个 $1\le m\le k^2/16$，可令各行共用一张能量至多为 $6m^2+128m^4/k^3$ 的表，再指定一批不同的正偶数，使一套解也选不出。这里确定的是单用能量条件的临界幂次。任意表的二次量级下界与定理 5 的充分界之间仍有差距。
 
+## 没有隐含常数的有限上界
+
+[定理 7 及其延拓证明](Insertion.tex)适用于任意一批 $m+1$ 个互异整数目标，允许整数表内出现负数。设 $c=\lfloor 2m/3\rfloor$，$h=m-c$。每行选择数严格大于
+
+$$
+F(h,c)=8m^3+4m^2+4m+1-2h(6c^2+7c+h+2)
+$$
+
+即可。比如一批 19 行时，每行 36,554 个选择就足够。先选 $c$ 行，再同时补入其余 $h+1$ 行。这里把[双尺问题中的反序系数](../paired-rulers/Blocks.tex)用在两列全部端点共同组成一个 Sidon 集的情形。每次插入都预留所有尚未处理的行和，由此还得到每个极小反例中各名次的表长限制。
+
+[整数表定理](blocks/lean/TwinIntegral.lean)把任意有限整数表平移到自然数表。[统一界](blocks/lean/TwinOptimal.lean)采用[单行精简](blocks/lean/TwinDiscount.lean)和[两行互补](blocks/lean/TwinRebate.lean)后的同时插入证明。[反例名次判据](blocks/lean/TwinImproved.lean)在自然数表上形式化。新增[复核入口](blocks/checks/Replay.py)使用本目录的 25 个源码文件和[双尺论文](../paired-rulers/lean)的 14 个共用文件，共 39 模块、82 项公理核查。
+
 ## 核验范围
 
 在仓库根目录使用已固定的 Lean 工具链和 Mathlib 缓存执行
@@ -62,6 +74,8 @@ $$
 lake build SidonCrowds SidonAxes SidonArc SidonBudget SidonOffsets
 lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
+lake env python -B paper/sidon-pairs/blocks/checks/Replay.py --replay
+python -B paper/sidon-pairs/blocks/checks/Costs.py
 python paper/sidon-pairs/checks/exact.py
 python paper/sidon-pairs/checks/assigned.py
 ~~~

@@ -1,0 +1,226 @@
+\newpage\phead{18}{An explicit threshold for every batch size}
+
+We return to a single finite batch with arbitrary integer lists.
+The next theorem has no implicit constants. Sections 9--15 give
+smaller exponents for sufficiently large lists and batches. The
+test also keeps track of every list in a minimal obstruction.
+
+Identify a row with its target $i$ and let $S$ be the target set.
+Write $L_i$ for the list of first entries, giving pairs $x,i-x$ as
+in Section 1. Both orientations count if both occur. A choice on
+$T\subseteq S$ is \emph{feasible relative to $S$} if it uses two
+distinct entries per row, all $2|T|$ entries are distinct and jointly
+Sidon, and no two of them, possibly equal, sum to a member of
+$S\setminus T$. This last condition reserves the unfilled targets.
+
+For $h,c\ge0$ put $m=c+h$ and
+\[
+ F(h,c)=8m^3+4m^2+4m+1-2h(6c^2+7c+h+2).
+\]
+\begin{thm}\label{finite}
+Suppose $|S|=m+1$. Whenever $|L_i|>F(h,c)$ for every $i\in S$,
+we can first fill $c$ rows and then fill the other $h+1$ simultaneously
+to obtain a feasible choice. The unique minimum of $F$ at fixed $m$
+occurs at $c=\lfloor 2m/3\rfloor$ and $h=\lceil m/3\rceil$.
+It is $56m^3/9+O(m^2)$.
+\end{thm}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+Rows & Last block & $F(0,m)$ & Minimum $F(h,c)$ \\
+\midrule
+16 & 6 & 27,961 & 21,191 \\
+19 & 7 & 48,025 & 36,553 \\
+22 & 8 & 75,937 & 57,975 \\
+23 & 9 & 87,209 & 66,665 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All thresholds in the table use a strict inequality. For instance,
+36,554 choices per row suffice for 19 rows. The bound $F(0,m)$
+accounts for adding the final row alone
+after the earlier choices have been made.
+
+The proof uses the grid argument for two individual rulers in
+\cite[Theorem~4]{twocol}. A single joint Sidon condition creates
+additional equations mixing the two columns, and the reservations
+must remain valid throughout. Sections 19--20 count these equations.
+
+\newpage\phead{19}{Which choices need to be discarded?}
+
+Suppose $T$ has a feasible choice relative to $S$, with $c$ rows and
+a set $V$ of $e=2c$ old entries. Write $Q=S\setminus T$ and $n=|Q|$.
+Fix $B\subseteq Q$ with $|B|=h+1$. Use the quantities
+\begin{align*}
+ A(e,n)&=e^3+e^2+2e+1+2(n-1)(e+1),\\
+ P(h,e,n)&=h(3e^2+7e+2n+4)\\
+         &\quad +24(e+2)\binom h2+48\binom h3,\\
+ C(h,c,n)&=A(2c,n)+P(h,2c,n).
+\end{align*}
+\begin{prop}\label{reserve}
+If each $i\in B$ has $|L_i|>C(h,c,n)$, the fixed choice extends to
+a feasible choice on $T\cup B$ relative to $S$.
+\end{prop}
+
+\textbf{One new row.} In a row $i\in B$ write $u$ for either endpoint
+and $u'$ for the other. Each endpoint must by itself extend the old
+Sidon set. Exclude the old $e$ values, the $\binom e2$ midpoints and
+the $e\binom e2$ possible $a+b-d$ with $a,b,d\in V$,
+$a\le b$ and $d\notin\{a,b\}$. This costs at most $e^3+e$ choices
+for both endpoints together. Exclude also
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item $2u=t$ and $u+a=t$ for $t\in Q\setminus\{i\}$, $a\in V$,
+at cost $2(n-1)(e+1)$,
+\item $2u=u'+a$ for $a\in V$, at cost $2e$,
+\item equality of the two new entries and equality of the signed
+difference of the ordered pair with $a-b$ for distinct $a,b\in V$,
+at cost $1+e(e-1)$.
+\end{itemize}
+
+The sum is $A(e,n)$. The sum $u+u'=i$ is already reserved.
+The equation $u+a=i$ reduces to $u'=a$, and $2u=i$ reduces to
+$u=u'$. Counting these again and treating every old diagonal
+difference separately would waste $3e+1$ choices per row.
+
+\textbf{Two new rows.} In distinct rows $i,j$ choose endpoints $u,v$
+in any of the four orientations. Write $u',v'$ for their complements.
+First forbid
+\[
+ u=v,\quad u+v=a+b,\quad u-v=a-b,\quad 2u-v=a,\quad 2v-u=a
+\]
+for old entries, with $a\le b$ for sums and $a\ne b$ for differences.
+
+These contribute at most $(3e^2+3e+2)/2$ equations per orientation.
+Also forbid the following values of $u+v$,
+\[
+ t\in Q\setminus\{i,j\},\quad u'+v',\quad
+ u'+a,\quad v'+a,\quad 2u',\quad 2v'.
+\]
+There are at most $(n-2)+1+2e+2$ further equations. The excluded
+targets $i,j$ in this display need no extra test. For instance,
+$u+v=i$ gives $v=u'$, already forbidden in another orientation.
+This saves four units of cost per row pair after pairing equations.
+
+\textbf{Three or four new rows.}
+For three new rows, designate one with endpoints $w,w'$, and keep
+the other two in a fixed order. Forbid
+\[
+ u+v=w+a\ (a\in V),\qquad u+v=2w,\qquad u+w=v+w'.
+\]
+There are three designations and eight orientation choices, giving
+$24(e+2)$ equations. Four new rows require three pairings and 16
+orientations, hence 48 equations.
+
+To check completeness, first consider repeated endpoints. These were
+excluded within one or two rows. For a nontrivial equality of pair sums,
+the two sides cannot share an endpoint after this check. If one side
+is a whole row, its sum is reserved. Old pairs cannot realize it,
+a different whole row has another sum, and the mixed or doubled cases
+are covered by the tests against $Q$. Otherwise group the terms by
+the new rows they use. Two occurrences of a new row on opposite sides
+must use its complementary endpoints. Two more terms can both be old,
+or they may include one or two other new rows. The difference and
+complement tests above are exactly these cases. With a repeated endpoint
+on one side, the other side is a pair of old entries, an old and a new
+entry, or two new entries. The midpoint and double tests handle these
+possibilities, including a complement on the other side. Three terms
+from the same new row give either a cancelled equality, a whole row
+or a double versus its complement plus one further entry. With no
+repeated row the two-, three- and four-row displays apply directly.
+The tests against $Q$ also keep all untouched targets reserved.
+
+\newpage\phead{20}{Selecting the block and bounding the ranks}
+
+For completeness, the grid calculation is short. Two forbidden equations
+with linear parts $aX_i+bX_j$ and $aX_j+bX_i$, up to nonzero factors,
+cost one at each variable. A lone equation with nonzero linear part
+$\sum_{i\in U}a_iX_i$ costs one at each variable of $U$.
+Indeed the paired parts are reverses in the box $e_i+e_j$. Complete
+a lone equation by the auxiliary factor
+$\sum_{i\in U}a_i\prod_{j\in U\setminus\{i\}}X_j$, reversing in
+$\mathbf1_U$. Thus the highest part of the product is, up to scale,
+\[
+            P(X)X^dP(X^{-1}),
+\]
+where $d$ is the vector of costs. It has degree $\sum d_i$, and
+the coefficient at $X^d$ is a nonzero sum of squares since $P\ne0$.
+The Combinatorial Nullstellensatz~\cite{alon} gives a simultaneous
+choice if each surviving list has size greater than its cost.
+
+For two rows let $u_0=X_i,u_1=i-X_i$, $v_0=X_j,v_1=j-X_j$.
+For $b=0,1$ match the equations at $(u_0,v_b)$ with those at
+$(v_{1-b},u_1)$ in reversed row order. Each family in Section~19
+is invariant as a list of coefficient pairs under exchange of the
+roles of the rows. For a coefficient pair $(a,d)$ the two linear
+parts in $(X_i,X_j)$ have coefficients
+\[
+ (a,(-1)^b d),\qquad (-d,-(-1)^b a).
+\]
+These are reverses up to sign. This covers all four orientations.
+The cost at each coordinate of this pair of rows is at most
+\[
+ 2\left((3e^2+3e+2)/2+n-2+1+2e+2\right)
+     =3e^2+7e+2n+4.
+\]
+The higher groups use the lone-equation rule. Each row is in $h$ pairs,
+$\binom h2$ triples and $\binom h3$ quadruples. Thus after the loss
+$A(e,n)$ its cost is at most $P(h,e,n)$. This proves
+Proposition~\ref{reserve}. Actual survivors of the one-row exclusions
+can be used in place of the estimate.
+
+\textbf{Proof of Theorem~\ref{finite}.}
+Direct expansion gives $C(h,c,h+1)=F(h,c)$. To fill the first $c$
+rows one by one, note that
+$A(2j,n+1)\le A(2j+2,n)$ for $j\ge0,n\ge1$. Thus the cost at every
+earlier step is at most $A(2c,h+1)\le F(h,c)$. Now fill the remaining
+block by Proposition~\ref{reserve}.
+
+\newpage
+For fixed $m$ compare adjacent splits by
+\[
+ F(h+1,c)-F(h,c+1)=2h(12c+11)-2(6c^2+7c+3).
+\]
+This is strictly negative for $2h\le c$ and strictly positive for
+$2h>c$. It gives the claimed unique minimum, including the trivial
+one-row case by inspection. Substitution gives the leading term.
+\hfill$\square$
+
+\begin{cor}\label{ranks}
+If $S$ has no feasible choice then there exists a nonempty $U\subseteq S$
+minimal for failure of feasibility relative to $S$. For each such
+$U$ and each $|U|=c+h+1$, its $(h+1)$st largest list length is at most
+\[
+                  C(h,c,|S|-c).
+\]
+Thus feasibility on $S$ is equivalent to feasibility relative to $S$
+on every nonempty $U\subseteq S$ satisfying all these rank bounds.
+\end{cor}
+\begin{proof}
+If $h+1$ rows exceeded the bound, delete them, solve the remaining
+$c$ rows by minimality, and put the deleted rows back using
+Proposition~\ref{reserve} with $|S|-c$ targets still reserved.
+Conversely any solution on $S$ restricts to a feasible solution on
+$U$. No pair in the restriction can sum to a deleted target since its
+deleted row already realizes the sum and the full set is Sidon.
+\end{proof}
+
+Replacing $|S|-c$ by $|U|-c$ in this argument would fail to protect
+targets outside the minimal obstruction.
+
+\textbf{Formal verification.} The additional Lean modules prove the
+finite extension, cost and rank bounds for natural endpoints and
+natural targets, including zero. The threshold for full selection
+is then transferred to arbitrary integer lists in
+\texttt{TwinIntegral.lean}. A common translation $x\mapsto x+M$
+on both endpoints replaces each target $i$ by $i+2M$. Taking $M$
+large enough makes all endpoints nonnegative and preserves equalities
+and inequalities of sums. This also gives the extension and rank
+versions for integers on paper.
+
+The files \texttt{TwinDiscount}, \texttt{TwinRebate} and
+\texttt{TwinFewer} implement the reductions in Section~19. The
+improved formula and choice of split are in \texttt{TwinImproved}
+and \texttt{TwinOptimal}. The replay uses the grid modules from
+\cite{twocol}. It checks 39 modules and 82 axiom reports.

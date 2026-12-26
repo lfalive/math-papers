@@ -81,6 +81,8 @@ python paper/window-rulers/checks/patches.py
 python paper/window-rulers/checks/rolling.py
 lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
+python -B paper/sidon-pairs/blocks/checks/Replay.py
+python -B paper/sidon-pairs/blocks/checks/Costs.py
 python paper/sidon-pairs/checks/exact.py
 python paper/sidon-pairs/checks/assigned.py
 lake env lean paper/quartile-domination/checks/Check.lean

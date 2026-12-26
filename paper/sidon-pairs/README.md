@@ -1,6 +1,6 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -54,6 +54,18 @@ Here $c>0$ depends only on $\varepsilon,\delta$. The second bound controls conce
 
 For each fixed $\eta>0$ the first bound implies the second when $m\ge k^{2+\eta}$ and $0<\delta<\min(\eta,1/4)$. At $k=4n$, for every $1\le m\le k^2/16$, Proposition 4 gives a common list with energy at most $6m^2+128m^4/k^3$ that admits no valid selection for suitable targets. The exponent 2 concerns the sufficiency of the energy bound. There remains a gap between the quadratic lower bound and Theorem 5 for arbitrary lists.
 
+## A finite bound with no implicit constants
+
+[Theorem 7 and the extension proof](Insertion.tex) apply to one batch of $m+1$ distinct integer targets with arbitrary lists, which may contain negative integers. Write $c=\lfloor 2m/3\rfloor$ and $h=m-c$. At every row it suffices to have strictly more than
+
+$$
+F(h,c)=8m^3+4m^2+4m+1-2h(6c^2+7c+h+2)
+$$
+
+choices. In a batch of 19 rows, 36,554 choices per row suffice. Choose $c$ pairs first and the remaining $h+1$ simultaneously. The proof uses the [reversed coefficients](../paired-rulers/Blocks.tex) from the two-ruler problem, here applied to one Sidon condition on both columns together. Reserving every unfilled target throughout the proof also gives a test on the ordered list sizes of each minimal obstruction.
+
+[The integer theorem](blocks/lean/TwinIntegral.lean) translates arbitrary finite integer lists to natural lists. [The numerical bound](blocks/lean/TwinOptimal.lean) uses the simultaneous extension with [fewer one-row exclusions](blocks/lean/TwinDiscount.lean) and [paired equations](blocks/lean/TwinRebate.lean). [The rank test](blocks/lean/TwinImproved.lean) is formalized for the natural model. The [replay](blocks/checks/Replay.py) uses 25 sources here and 14 shared with [paired rulers](../paired-rulers/lean), yielding 39 modules and 82 axiom reports.
+
 ## Verification
 
 From the repository root with the pinned Lean toolchain and Mathlib cache, run
@@ -62,6 +74,8 @@ From the repository root with the pinned Lean toolchain and Mathlib cache, run
 lake build SidonCrowds SidonAxes SidonArc SidonBudget SidonOffsets
 lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
+lake env python -B paper/sidon-pairs/blocks/checks/Replay.py --replay
+python -B paper/sidon-pairs/blocks/checks/Costs.py
 python paper/sidon-pairs/checks/exact.py
 python paper/sidon-pairs/checks/assigned.py
 ~~~

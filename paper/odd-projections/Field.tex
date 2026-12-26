@@ -1,0 +1,219 @@
+\newpage\titlepart{Restrictions on the heights}
+
+Here the horizontal sections may be completely different. Fix a
+nonempty finite $S\subset\R^2\times\R$ and a nonzero linear
+functional $L$ on $\R^2$. Form the planar image
+\[
+ Y=\{(L(p),u):(p,u)\in S\},\qquad
+ K=\{u:(x,u)\in Y\},\qquad A_u=\{x:(x,u)\in Y\}.
+\]
+Write $A=\bigcup_{u\in K}A_u$. We seek an $r\in\R$ for which
+the function $(x,u)\mapsto x+ru$ on $Y$ has an odd number
+of values. This pulls back to the nonzero functional
+$L(p)+ru$ on $S$. Distinct points of $S$ giving the same point
+of $Y$ have been identified.
+
+Let $F\subseteq\R$ be a subfield and $t$ a nonzero real number.
+For a finite nonempty $B\subset\R$ write
+\[
+ X(B)=\operatorname{span}_F\{x-y:x,y\in B\},\qquad X=X(A).
+\]
+Consider two distinct heights $k,\ell\in K$ with
+$\Delta=\ell-k$. Suppose that whenever $u,v\in K$ are distinct
+and $\{u,v\}\ne\{k,\ell\}$, there exist $c,d\in F$ such that
+\begin{equation}\label{heightgap}
+ t(u-v)=\Delta(c+td),\qquad c\ne0.
+\end{equation}
+The coefficients may depend on the ordered pair.
+
+\begin{thm}\label{between}
+Under \eqref{heightgap}, if every $x+ru$ has an even number
+of values on $Y$, then
+\[
+ X(A_k\cup A_\ell)\subseteq tX.
+\]
+More precisely, failure of this inclusion gives $r\ne0$ at
+which the number of values is exactly $\abs Y-1$.
+\end{thm}
+
+If $\abs Y$ is odd, there is already an odd projection, by
+avoiding finitely many slopes causing coincidences. For even
+$\abs Y$ we want precisely one collision. To create it, choose
+a horizontal difference occurring once between the two rows.
+We will arrange that no other height gap can reproduce it.
+
+\textbf{Swapping the two sets in a stack.}
+When $S=P\times K$, we have $Y=A\times K$. If $\abs A\ge2$,
+we can apply the criteria below with $A$ supplying the gaps
+and $K$ supplying the horizontal differences. A function
+$u+rx$ on $K\times A$ pulls back to $u+rL(p)$, which is nonzero
+even if $r=0$. This symmetry applies to the full grid. For
+unequal layers we keep track of each pair of rows.
+
+\newpage\begin{proof}[Proof of Theorem~\ref{between}]
+The differences $b-a$ with $a\in A_\ell$, $b\in A_k$ span
+$X(A_k\cup A_\ell)$, since a within-row difference is the
+difference of two such cross-row differences. If the inclusion
+fails, choose an $F$-linear function $f:X\to F$ vanishing on
+$X\cap tX$ but nonzero on one of these differences. This is
+possible by extending a basis. Change its sign if necessary
+so that some $f(b-a)>0$.
+
+Translate $A$ by the negative of one of its points to regard
+its elements as vectors in $X$. This changes all values of
+$x+ru$ by the same constant. Among the elements of $A_\ell$
+minimizing $f$, take the smallest real number $a$. Among those
+of $A_k$ maximizing $f$, take the largest $b$. Put $z=b-a$.
+Then $f(z)>0$, in particular $z\notin tX$. Moreover if
+$y-x=z$ for $x\in A_\ell,y\in A_k$, the two choices must
+also minimize and maximize $f$. Thus $x\ge a$, $y\le b$,
+and equality of the differences forces $x=a,y=b$.
+
+Take $r=z/\Delta$. The points $(a,\ell),(b,k)$ give the
+same value. Consider any other coincidence between distinct
+points $(x,u),(y,v)$. The heights must differ, and the
+uniqueness just proved rules out $\{u,v\}=\{k,\ell\}$.
+Equation~\eqref{heightgap} yields
+\[
+ t(y-x)=tr(u-v)=z(c+td),\qquad
+ z=t\,\frac{y-x-dz}{c}\in tX ,
+\]
+a contradiction. Therefore exactly one pair coincides. If
+every slope gives even cardinality, a generic slope gives
+$\abs Y$ even and this slope gives $\abs Y-1$ odd, proving
+the asserted inclusion.
+\end{proof}
+
+\textbf{One exceptional height.}
+A useful way to get \eqref{heightgap} is to take $k\in K$,
+$s\ne0$ and
+\begin{equation}\label{layer}
+ \ell=k+st\in K,\qquad K\setminus\{\ell\}\subseteq k+sF .
+\end{equation}
+For two ordinary heights the difference is $sc$ for some
+nonzero $c\in F$. The difference between $\ell$ and an ordinary
+height other than $k$ is $\pm s(t-c)$ with $c\ne0$.
+These are exactly the forms needed in \eqref{heightgap}.
+
+\textbf{Different horizontal sections.}
+For $F=\mathbb Q$ take
+\[
+ Y=\{(0,0),(1,0),(0,\sqrt2),(2,1),(3,1),(3,2)\}.
+\]
+At heights $0,\sqrt2$ the two rows contain only $0,1$ between
+them, yet span all horizontal differences over $\mathbb Q$.
+With $t=\sqrt2$ the inclusion fails and $x+u/\sqrt2$ takes
+exactly five values. The example allows arbitrary further
+planar coordinates ignored by $L$.
+
+\newpage\titlepart{The dimension of the horizontal span}
+
+\begin{cor}\label{degree}
+Assume \eqref{heightgap} and $X(A_k\cup A_\ell)=X$. If $S$
+has no odd projection then $X\ne0$, $t$ is algebraic over $F$
+and
+\[
+ [F(t):F]\ \text{divides}\ \dim_F X.
+\]
+In particular, for a stack $P\times K$ satisfying \eqref{layer},
+an odd projection exists if $t$ is transcendental over $F$ or
+its degree over $F$ is at least $\abs{L(P)}$ for some nonzero $L$.
+\end{cor}
+
+\begin{proof}
+If $X=0$, $L$ itself gives one value. Otherwise
+Theorem~\ref{between} gives $X\subseteq tX$, hence equality by
+finite dimension. The set
+\[
+ E_X=\{\lambda\in\R:\lambda X\subseteq X\}
+\]
+is a field. Indeed it is closed under addition, subtraction and
+multiplication, contains $F$, and multiplication by a nonzero
+member maps $X$ bijectively to itself, giving closure under
+inversion. For $0\ne x\in X$, $\lambda\mapsto \lambda x$
+embeds $E_X$ in $X$ as an $F$-vector space. Thus $E_X/F$ is
+finite, $t\in E_X$ and
+\[
+ \dim_F X=\dim_{E_X} X\,[E_X:F].
+\]
+This proves the divisibility claim. In a stack each row is
+$L(P)$ and $X$ is spanned by $\abs{L(P)}-1$ differences with
+a fixed origin.
+\end{proof}
+
+The same proof gives a joint restriction. For fixed $F$ and $L$,
+consider any collection of parameters $t$ satisfying
+\eqref{heightgap} with corresponding pairs of rows spanning $X$.
+In the absence of an odd projection, the field they generate
+over $F$ lies in $E_X$. Its degree divides $\dim_F X$.
+
+\textbf{Degree two and rank three.}
+Take $F=\mathbb Q$ and
+\[
+ A=\{0,1,2,3,\sqrt2,\sqrt3\},\quad
+ P=A\times A,\quad K=\{0,1,2,6+\sqrt2\}.
+\]
+Both axes and the lines $y=x$, $y=2-x$ contain triples matching
+$K$. Thus Theorem~\ref{main} does not apply. With $L(x,y)=x$,
+$X$ has dimension three over $\mathbb Q$. But for $k=0$,
+$s=1$ and $\ell=t=6+\sqrt2$, the degree is two.
+
+Explicitly, $x+ru$ with $r=\sqrt3/(6+\sqrt2)$ gives 23 values
+on $A\times K$. The only coincidence is between
+$(0,6+\sqrt2)$ and $(\sqrt3,0)$. Indeed, in the basis
+$1,\sqrt2,\sqrt3,\sqrt6$ the coefficient of $\sqrt6$ separates
+the rows of heights 1 and 2 from each other and the other two
+rows. The gap $\sqrt3$ occurs exactly once in $A$.
+
+\newpage\textbf{Recognizing the condition from the heights.}
+For at least three heights, form
+\[
+ W_K=\operatorname{span}_F\{u-v:u,v\in K\},\qquad
+ E_K=F\big((u-v)/g_0:u,v\in K\big)
+\]
+using any fixed nonzero height difference $g_0$. The field
+$E_K$ is independent of this choice because any two such
+normalizations are related by division by a nonzero member.
+
+When $\dim_F W_K=2$, the condition \eqref{heightgap} for a
+specified pair $k,\ell$ and some $t$ is equivalent to requiring
+that no other unordered pair have difference in the line
+$\{c(\ell-k):c\in F\}$. Indeed, with
+$\Delta=\ell-k$, condition \eqref{heightgap} expresses every
+other gap as
+\[
+ g=c\,\Delta/t+d\,\Delta,\qquad c,d\in F,\quad c\ne0 .
+\]
+The two spanning vectors must be independent since the dimension
+is two. Conversely choose $s\in W_K$ independent of $\Delta$
+and set $t=\Delta/s$. In the basis $s,\Delta$, the first
+coefficient of every other gap is nonzero, as required.
+
+More generally, for at least three heights, whenever \eqref{heightgap} holds,
+\begin{equation}\label{heightfield}
+ E_K=F(t).
+\end{equation}
+Indeed all normalized gaps $g/\Delta$ lie in $F(t)$, and the
+existence of another pair gives $t=c/(g/\Delta-d)$.
+Thus for fixed $K$ and $F$ the individual and joint degree
+tests coincide for these heights.
+
+\textbf{An obstruction on the planar difference space.}
+Let $P$ be the union of all horizontal sections, and $P_*$ the
+union of the two at heights $k,\ell$. Put
+\[
+ V=\operatorname{span}_F\{p-q:p,q\in P\}\subset\R^2.
+\]
+Define $V_*$ similarly using $P_*$. Under \eqref{heightgap},
+absence of an odd projection forces $V_*\subseteq tV$. First take $F$ countable. Then $V+tV$ is countable, so some
+$L(x,y)=x+\lambda y$ is injective on it. Each nonzero vector excludes at most one
+$\lambda$. By Theorem~\ref{between},
+$L(V_*)\subseteq tL(V)$. Injectivity gives the assertion. For general $F$ first
+work over the countable subfield generated over $\mathbb Q$ by
+the finitely many coefficients $c,d$ in \eqref{heightgap} and
+then take the $F$-linear span. If $V_*=V$, in particular for a
+stack, we get $V=tV$. In this case for every real line $D$
+through the origin the dimension
+$\dim_F(V\cap D)$ is divisible by $[F(t):F]$. Indeed this
+intersection is also invariant under multiplication by $t$
+and $t^{-1}$.

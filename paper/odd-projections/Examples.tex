@@ -1,0 +1,69 @@
+\newpage
+\titlepart{Two examples and a product consequence}
+
+\textbf{The eight-point set.}
+The planar all-even set in equation~(1) of~\cite{KN2} is
+\[
+ S_8=\{(0,-1),(3,-1),(-4,0),(0,0),(6,0),(-1,1),(2,1),(0,2)\}.
+\]
+Only $x=0$ and $y=0$ contain three of these points. Consequently
+$S_8\times K$ has an odd projection at every choice of heights.
+One may also see this directly from Lemma~\ref{shear}. In
+coordinates $(x-5y,x+y)$ the occupied rows are
+\[
+\begin{array}{c|rrrrrr}
+ x+y&-4&-1&0&2&3&6\\ \hline
+ x-5y&-4&5&-6,0&-10,8&-3&6
+\end{array}
+\]
+and the horizontal difference $18$ occurs once, in a direction
+with no collinear triple. This also explains why a stack of copies
+of $S_8$ behaves differently from the scaled layers in Lemma~2.2
+of~\cite{KN2}.
+
+\textbf{Three directions of collinear triples.}
+Take $P=I_8(\{4\})$ from equation~(2) of~\cite{KN2}. Explicitly,
+\[
+ P=\{(\pm3/2,\pm1/2),(\pm5,0),(\pm4,0),(-1,0),
+                (0,\pm1/4),(0,1)\},
+\]
+where the first signs are independent. This twelve-point set is
+all-even by Lemma~3.1 of~\cite{KN2}. Set $K=\{0,1,3,4\}$.
+For a triple of points on a line, divide the smaller of the
+two consecutive gaps by the span of the triple. Two triples
+have the same such ratio exactly when one is an affine copy of
+the other, allowing either orientation. The height ratios here
+are $1/4$ and $1/3$.
+
+The table lists all lines with at least three base points. The
+last column records distinct ratios.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Line & Number of points & Ratios\\
+\midrule
+$y=0$ & $5$ & $1/10,\ 1/9,\ 1/6,\ 1/4,\ 1/3,\ 3/8,\ 2/5,\ 4/9$\\
+$x=0$ & $3$ & $2/5$\\
+$y=x+1$ & $3$ & $1/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $\aaP(P)$ is empty and $\mm(P,K)$ consists of two directions.
+The second condition of Theorem~\ref{main} applies although there
+are three directions of collinear triples. The accompanying
+rational calculation checks the table and both bases. For these
+four heights $k-x-y$ takes exactly 23 distinct values.
+
+\begin{cor}
+Let $P\subset\R^2$ be finite and nonempty with at most two
+directions of collinear triples. For any $m\ge1$ and any finite
+nonempty $Z\subset\R^m$, the set $P\times Z$ has an odd projection.
+\end{cor}
+
+\begin{proof}
+Choose a nonzero linear functional $L$ on $\R^m$ and apply
+Theorem~\ref{main} to $P\times L(Z)$. Pull the resulting
+functional back along $(p,z)\mapsto(p,L(z))$. This map of ambient
+spaces is surjective, so the pullback is nonzero and the set of
+values is unchanged.
+\end{proof}

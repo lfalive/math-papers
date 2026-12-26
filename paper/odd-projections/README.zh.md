@@ -1,0 +1,29 @@
+# 平面点集的多层堆叠与奇数标量投影
+
+lfalive · 2026-12-26 首次公开预印本 · [版本](../../VERSIONS.md#odd-projections) · [引用](CITATION.cff) · [English](README.md)
+
+[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
+
+设 $P\subset\mathbb R^2$ 与 $K\subset\mathbb R$ 为非空有限集。奇数投影指某一非零线性泛函在 $P\times K$ 上的**不同取值数**为奇数，每个值对应一个被占用的平行平面。[Kalmanovich 与 Nivasch 的构造](https://arxiv.org/abs/2612.11566v1)按高度缩放底面，统计占用的平行直线。本稿研究底面不变的堆叠，包括他们给出的八点底面。
+
+记 $M$ 为 $P$ 中能由三个不同高度作仿射映射得到的共线三元组方向集，$A$ 为 $P$ 中非常数三项等差数列方向集。定理 1 证明 $|M|\le1$ 或 $|M\cup A|\le2$ 时必有奇数投影。若高度中已有三项等差数列，后一条件可写成 $|M|\le2$。
+
+定理 3 给出平面刻画。对有限非共线的 $P$，先按有序点对统计每一个非零位移向量的重数，再将重数为奇数的向量所对应的方向组成 $D$。则 $|D\cup A|\le2$ 当且仅当 $P$ 中心对称且全在经过对称中心的两条直线上。若堆叠没有奇数投影，剪切论证迫使 $D\subseteq M$。按上述刻画，定理 1 的第二种情形随即给出矛盾。
+
+**任意平面底面。** 取非零平面线性泛函 $L$，令 $X$ 为所有 $L(P)$ 的差在子域 $F$ 上张成的空间。设 $k$ 与 $k+st$ 是两个不同高度，除 $k+st$ 这一层外各高度都在 $k+sF$ 中。若没有奇数投影，则 $X\ne0$，且 $t$ 在 $F$ 上代数，次数整除 $\dim_F X$。[定理 5 与推论 6](Field.tex)还给出不同层底面不相同时的判据。纸笔部分刻画归一化高度差生成的域，并得到直接作用在平面差空间上的包含关系。
+
+[定理 7](Embedded.tex)按归一化高度差在指定复嵌入下的绝对值给无序高度对排序。若并列，再按原来的绝对差排序。最小值由奇数个无序对取得时就有奇数投影。特别地，任意底面都可用等差数列作高度。[新增 Lean 包](checks/Heights.zip)含 12 个模块、38 项公理审计。[精确例算](FieldExamples.py)在 $\mathbb Q(\sqrt2,\sqrt3)$ 中核验第 5 至 7 节的例子。
+
+[Lean 两方向证明](lean/TwoDirections.lean)覆盖**全部**共线三元组至多两种方向的底面及任意非空有限高度。[差比判据](lean/StackRatio.lean)另证至少两个高度时 $|M|\le1$ 的情形。完整的平面刻画、$|M\cup A|\le2$ 的放宽与高维乘积推论均为纸笔证明。任意三维点集仍未解决。
+
+在仓库根目录使用 Python 3.10 或更新版本。第一条命令复算第 4 节例子，并在四乘四网格的 65,345 个非共线子集上核对定理 3。两条件各有 211 个满足者，逐集相符。第三条核对[平面](checks/Planar.zip)及[高度](checks/Heights.zip)两个源码包中的 43 个模块与 102 项公理检查。最后一条使用仓库锁定的 Lean 和 Mathlib，从空目录复编。
+
+~~~sh
+python -B paper/odd-projections/examples.py --grid
+python -B paper/odd-projections/FieldExamples.py
+python -B paper/odd-projections/verify.py
+lake build OddProjection
+lake env python -B paper/odd-projections/verify.py --replay
+~~~
+
+2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。

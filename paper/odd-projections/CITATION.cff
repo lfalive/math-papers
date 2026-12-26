@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "First public preprint on 26 December 2026. See VERSIONS.md for the exact edition and permanent link."
+type: software
+version: "2026.12.26"
+date-released: 2026-12-26
+title: "Verification materials for Odd scalar projections of stacks over a planar set"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "discrete geometry"
+  - "finite point sets"
+  - "projection parity"
+  - "field extensions"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Odd scalar projections of stacks over a planar set"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/odd-projections/paper.pdf"

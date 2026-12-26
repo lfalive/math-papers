@@ -1,0 +1,117 @@
+\newpage
+\titlepart{A planar characterization}
+
+There is a geometric restriction on the directions singled out in
+the preceding section when we also count midpoint triples.
+
+\begin{thm}\label{cross}
+Let $P$ be a finite noncollinear set in the plane. Then
+$\abs{\dd(P)\cup\aaP(P)}\le2$ if and only if $P$ is centrally
+symmetric about a point $o$ and is contained in the union of
+two lines through $o$.
+\end{thm}
+
+For the reverse implication, translate $o$ to zero. A line distinct
+from the two given lines contains at most two points of $P$.
+Pairs realizing any fixed difference are paired by the map
+\begin{equation}\label{reflection}
+ (p,q)\longmapsto(-q,-p).
+\end{equation}
+Its fixed points satisfy $q=-p$, so only differences along the
+two given lines can have odd multiplicity.
+
+For the forward implication, take the two directions as the
+coordinate axes. Translate and rescale the coordinates separately
+so that each coordinate attains both $-1$ and $1$ and lies between
+them. Noncollinearity permits these normalizations. We call a
+vector \emph{oblique} if both its coordinates are nonzero. Our
+hypotheses become
+\begin{enumerate}
+\item every oblique difference occurs an even number of times,
+\item no two points of $P$ with oblique difference have their
+midpoint in $P$.
+\end{enumerate}
+
+\textbf{The four extreme points.}
+The width of $P$ in each of the coordinates $x+y,x-y$ is at most
+two. Indeed, use the tie-breaking argument of Section~2 with $x$
+as the second coordinate. The resulting difference occurs once
+and hence is axial, so its contribution to either width is at most
+two.
+
+Take points $(1,t),(-1,t')$ in $P$. The two width inequalities
+give $t=t'$ and force the ranges of $x+y$ and $x-y$ to have
+midpoints $t$ and $-t$, respectively. In the same way, points
+$(s,1),(s',-1)$ must have $s=s'$ and the two ranges must both
+have midpoint $s$. Thus $s=t=0$, and we have
+\begin{equation}\label{diamond}
+ \{\pm E,\pm N\}\subseteq P\subseteq
+ \{(x,y):\abs x+\abs y\le1\},
+ \qquad E=(1,0),\quad N=(0,1).
+\end{equation}
+
+\textbf{A consequence of reflection.}
+Put $Q=P\cup(-P)$ and $T=P\mathbin{\triangle}(-P)$.
+Suppose $a,-a\in P$ and $b\in T$, with both $a+b$ and $a-b$
+oblique. We claim that
+\begin{equation}\label{eq:unique}
+ a+b=u+v,\qquad u\in Q,\quad v\in T
+\end{equation}
+cannot have $(a,b)$ as its unique solution.
+
+\newpage
+Assume uniqueness. Reversing the signs of both $a$ and $b$ if
+needed, take $b\in P$ and $-b\notin P$. Among pairs $(p,q)$
+in $P^2$ with $q-p=a+b$, the pair $(-a,b)$ has no partner
+under~\eqref{reflection}. Every other pair does. Indeed, if
+$-q\notin P$ then $(-p,q)$ solves~\eqref{eq:unique}, giving
+$(p,q)=(-a,b)$. If $-p\notin P$ then $(q,-p)$ solves it,
+forcing $p=-b\notin P$. There is no fixed pair, since its second
+entry would be $(a+b)/2$, a forbidden midpoint of $a,b$.
+The oblique difference $a+b$ would therefore occur oddly often.
+This proves the claim.
+
+\textbf{Extreme points of the symmetric difference.}
+If $T$ is nonempty, reflect the coordinate axes as needed so that
+\[
+ r=\max_{v\in T}(\abs{v_1}+\abs{v_2})
+  =\max_{v\in T}(v_1+v_2)>0 .
+\]
+The origin is never in $T$. Choose $b$ on $v_1+v_2=r$ in $T$
+with largest first coordinate. The four vertices of the diamond
+are absent from $T$, so $\abs{b_1},\abs{b_2}<1$.
+
+If $b_2\ne0$, take $a=E$. In any solution of~\eqref{eq:unique}
+we must have $u_1+u_2=1$ and $v_1+v_2=r$ by maximality.
+But $u_1\le1$ and $v_1\le b_1$. Equality of the first coordinates
+in the sum forces $u=E$ and $v=b$. Both $E+b$ and $E-b$ are
+oblique, contradicting the claim.
+
+Consequently $b=(r,0)$ and $r<1$. Now every point of $Q$ on
+$x+y=1$ belongs to $P$ together with its negative. In fact this
+face contains only $E,N$. Otherwise, take a further point $w$
+on the face. Every pair with $q-p=2w$ has $q$ on that face
+and $p$ on the opposite face. Reflection~\eqref{reflection}
+therefore pairs all these pairs except $(-w,w)$, which is fixed.
+This contradicts the even multiplicity of the oblique vector $2w$.
+
+Take $a=N$. A solution of~\eqref{eq:unique} now has $u=N$ or
+$u=E$. The latter would give $v_2=1>r$. Thus the solution
+$(N,b)$ is unique, and $N+b,N-b$ are both oblique. This final
+contradiction proves that $T$ is empty.
+
+The set $P$ is centrally symmetric. For every nonzero $w\in P$,
+reflection on the pairs with difference $2w$ has exactly the
+fixed pair $(-w,w)$. Thus $w$ lies on an axis, proving
+Theorem~\ref{cross}.\hfill$\square$
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+If the stack were all-even, its planar base would be all-even by
+using functionals independent of height. In the second case of
+the theorem, Lemma~\ref{shear} gives
+$\abs{\dd(P)\cup\aaP(P)}\le2$. By Theorem~\ref{cross} the base is
+centrally symmetric on two lines through its centre. A nonzero
+functional constant on one of the lines has a central value,
+and all its other values are paired by symmetry. This gives an odd
+projection, a contradiction.
+\end{proof}

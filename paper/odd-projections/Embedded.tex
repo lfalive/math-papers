@@ -1,0 +1,77 @@
+\newpage\titlepart{The smallest height gap after an embedding}
+
+This criterion applies to identical layers over an arbitrary
+finite nonempty base $P$. Suppose $K$ has at least two elements.
+Fix $u_0\ne v_0$ in $K$ and put $g_0=u_0-v_0$. Take any
+subfield $F\subseteq\R$ containing all normalized differences
+$(u-v)/g_0$, and any embedding $\sigma:F\to\mathbb C$.
+Rank unordered pairs of different heights by the lexicographic
+order on
+\begin{equation}\label{gaprank}
+ \left(\abs{\sigma((u-v)/g_0)},\ \abs{u-v}\right).
+\end{equation}
+Rescaling the common denominator multiplies all first entries by
+the same positive number, provided the required ratios are in $F$.
+
+\begin{thm}\label{embedding}
+If an odd number of unordered pairs attain the minimum in
+\eqref{gaprank}, then $P\times K$ has an odd projection.
+\end{thm}
+
+\begin{proof}
+Choose a nonzero planar linear functional $L$ and set $A=L(P)$.
+If $\abs A=1$, the functional $L$ gives the claim. Otherwise
+write $Y=A\times K$. If $\abs Y$ is odd choose a generic slope
+as in Section~5. Assume henceforth that $\abs Y$ is even.
+
+Take an $F$-linear functional $\phi:X(A)\to F$ nonzero on at least
+one difference of elements of $A$. Put $f=\sigma\circ\phi$.
+Choose $z=b-a$ with $a,b\in A$ maximizing
+\[
+ \left(\abs{f(z)},\ \abs z\right)
+\]
+lexicographically. In particular $f(z)\ne0$. The ordered pair
+giving $z$ is unique. Indeed, if $a+w,b+w\in A$ for $w\ne0$,
+then $z+w,z-w$ are both differences. By maximality
+\[
+ 2\abs{f(z)}=\abs{f(z+w)+f(z-w)}
+ \le\abs{f(z+w)}+\abs{f(z-w)}\le 2\abs{f(z)} .
+\]
+Both moduli must equal $\abs{f(z)}$, yet one of $z+w,z-w$
+has absolute value larger than $\abs z$.
+
+Let $g>0$ be the gap of a minimizing pair of heights.
+Every minimizing pair has this same positive gap by the second
+coordinate of \eqref{gaprank}. Take $r=z/g$.
+If $(x,u),(y,v)\in Y$ coincide under $x+ru$, order them so
+that $u>v$. Then
+\[
+ y-x=z\,\frac{u-v}{g},\qquad
+ f(y-x)=f(z)\,\sigma\big((u-v)/g\big).
+\]
+
+Minimality in the first coordinate gives
+$\abs{\sigma((u-v)/g)}\ge1$, while maximality of $\abs{f(z)}$
+gives the reverse. Thus $u-v\ge g$ by the second coordinate
+in \eqref{gaprank}, and $u-v\le g$ by the second coordinate
+in the choice of $z$. We have $u-v=g$, $y-x=z$, hence
+$x=a$, $y=b$.
+
+Conversely, every pair $u>v$ with $u-v=g$ yields exactly this
+coincidence. The resulting pairs $(a,u),(b,v)$ are disjoint.
+Indeed $a\ne b$ and a specified endpoint in either role determines
+the other endpoint. No coincident class of three or more points
+can occur. The number of distinct values has dropped from $\abs Y$
+by exactly the number of minimizing pairs, an odd number.
+\end{proof}
+
+\textbf{Examples.}
+With $\sigma$ the inclusion, the condition says that the ordinary
+shortest gap has odd multiplicity. Thus an arithmetic progression
+of an even number of heights works with every base. For
+$K=\{0,1,2,4+\sqrt2\}$ the ordinary shortest gap is one and
+occurs twice. In the embedding of $\mathbb Q(\sqrt2)$ sending
+$\sqrt2$ to $-\sqrt2$, the distance between the last two images
+is $2-\sqrt2<1$ and is the unique shortest gap. In contrast,
+for the example with $6+\sqrt2$ in Section~6, both embeddings
+give the shortest gap one with multiplicity two.

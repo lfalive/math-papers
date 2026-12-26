@@ -1,0 +1,67 @@
+\newpage
+\titlepart{From height gaps to exact differences}
+
+For a vector $v\ne0$ put
+\[
+ d_P(v)=\abs{\{(p,q)\in P^2:q-p=v\}}, \qquad
+ \dd(P)=\{\R v:v\ne0,\ d_P(v)\ \text{odd}\}.
+\]
+We count multiplicities of individual vectors before passing to
+directions. Opposite vectors have the same multiplicity.
+
+\begin{lem}\label{shear}
+If $P\times K$ is all-even, then $\dd(P)\subseteq\mm(P,K)$.
+\end{lem}
+
+\begin{proof}
+There must be a positive even number of heights. Choose a
+direction in $\dd(P)$ and use invertible linear coordinates
+$(x,y)$ in which this direction is horizontal. Linear changes of
+coordinates preserve both the conclusion and the hypothesis.
+For $r>0$ let
+\[
+ F_r(x,y,k)=(y,x+rk).
+\]
+The image of $P\times K$ under $F_r$ has even size. Indeed, a
+linear functional on $\R^2$ separating all distinct image points
+exists by avoiding finitely many lines of coefficients. Its
+composition with $F_r$ is nonzero because $F_r$ has rank two.
+
+Let $A(d)=d_P((d,0))$ for $d>0$, and let $B(\delta)$ count pairs
+$i<j$ in $K$ with $j-i=\delta$. A collision between two distinct
+points of the stack requires a horizontal difference $d>0$ and
+a height gap $\delta>0$ with $d=r\delta$. The point further to
+the right is at the lower height. Thus the number of unordered
+colliding pairs is
+\begin{equation}\label{eq:count}
+ \sum_{\substack{d,\delta>0\\d=r\delta}} A(d)B(\delta)
+   = \sum_{w\in F_r(P\times K)}\binom{n_w}{2},
+ \qquad n_w=\abs{F_r^{-1}(w)\cap(P\times K)} ,
+\end{equation}
+where only realized differences and gaps enter the first sum.
+
+Take the largest $a>0$ with $A(a)$ odd, and the smallest $b>0$
+with $B(b)$ odd. The first exists by the choice of direction,
+and the second because the largest height gap occurs once.
+Use $r=a/b$. Any term in the first sum with both factors odd
+has $d\le a$ and $\delta\ge b$. Hence $(a,b)$ gives the only odd
+term, and the number of colliding pairs is odd.
+
+On the other hand, $\sum_w(n_w-1)$ is even, since the domain and
+image have even sizes. For $n\ge1$ the difference
+$\binom n2-(n-1)$ is odd precisely when $n\equiv0,3\pmod4$.
+An odd number of fibres therefore have one of these two sizes
+modulo four. In particular a fibre contains at least three points.
+Inside the fibre over $(t,s)$ the base points have the form
+$(s-rk,t)$. Any three distinct heights present give a matching
+horizontal triple, as required.
+\end{proof}
+
+If $P$ is noncollinear then $\dd(P)$ contains at least two
+directions. Given any direction $L$, maximize a linear functional
+with kernel $L$ and minimize the same functional on $P$. At each
+extreme, break ties by an independent coordinate, maximizing it
+at the upper end and minimizing it at the lower end. The difference
+of the selected points occurs only once and lies outside $L$.
+Together with Lemma~\ref{shear} this proves the first case of
+Theorem~\ref{main}.

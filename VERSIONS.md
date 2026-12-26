@@ -101,9 +101,25 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 
 [单位立方体巡回的精确幂和界](paper/cube-tours/README.zh.md)
 
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/dffdc98ba0175de88a76942187f14af539f6f1f8/paper/cube-tours/paper.pdf) | 2026-12-26 | [18:26:32](https://github.com/lfalive/math-papers/commit/dffdc98ba0175de88a76942187f14af539f6f1f8) | 18:26:38 | Exact upper bound $2d^{d/2}$ for each $d\ge13$. Written proof and integer checks for dimensions 13–27, separate Lean proof from 28.<br>逐维证明 $d\ge13$ 时的精确上界 $2d^{d/2}$。第 13 至 27 维有纸笔与整数核验，独立 Lean 证明从第 28 维开始。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/dffdc98ba0175de88a76942187f14af539f6f1f8/paper/cube-tours) · [GitHub push 56762624815](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `447c5cfa2ae8db146df722a8c57621f5ace0e3af869915dbeddc8d63933aa802`
+
 The first draft and six revisions were prepared on 26 December 2026, covering dimensions from $24,20,18,17,16,14,13$ respectively. The [first public preprint](paper/cube-tours/paper.pdf) of that day includes the [nested-set argument](paper/cube-tours/Layers.tex) in dimension 13. A separate [Lean proof](paper/cube-tours/lean/ExplicitExactAllAdaptive28.lean) covers $d\ge28$.
 
 初稿及六次内部修订均在 2026 年 12 月 26 日完成，各稿起始维数依次为 $24,20,18,17,16,14,13$。同日[首份公开预印本](paper/cube-tours/paper.pdf)含第 13 维的[嵌套集论证](paper/cube-tours/Layers.tex)。另有[独立 Lean 证明](paper/cube-tours/lean/ExplicitExactAllAdaptive28.lean)覆盖 $d\ge28$。
+
+<a id="odd-projections"></a>
+
+### [Odd scalar projections of stacks over a planar set](paper/odd-projections/README.md)
+
+[平面点集的多层堆叠与奇数标量投影](paper/odd-projections/README.zh.md)
+
+The first draft of 26 December 2026 contained the shear argument and [planar characterization](paper/odd-projections/Diamond.tex). The first public preprint adds [horizontal spans](paper/odd-projections/Field.tex) and [conjugate gaps](paper/odd-projections/Embedded.tex). The question for arbitrary finite point sets in three dimensions remains open here.
+
+2026 年 12 月 26 日初稿含剪切论证与[平面刻画](paper/odd-projections/Diamond.tex)。同日首次公开预印本加入[水平差空间](paper/odd-projections/Field.tex)和[共轭间距](paper/odd-projections/Embedded.tex)两个方向。任意三维有限点集的情形仍未解决。
 
 <a id="topic-sieves"></a>
 

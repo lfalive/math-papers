@@ -1,0 +1,94 @@
+\newpage
+\titlepart{Verification and scope}
+
+\textbf{Lean proofs.}
+A development in Lean 4.36.0 verifies the two-direction
+conclusion when the directions of \emph{all} collinear triples are
+counted. It also verifies the single-direction conclusion for
+matching triples. The principal declarations in namespace
+\texttt{OddProjectionResearch} are as follows.
+
+\begin{itemize}\raggedright
+\item The declarations \texttt{oddProjectionTwoDirections} and
+\texttt{oddProjectionTwoDirectionsSet} in
+\texttt{TwoDirections.lean} prove the result for two directions
+of all collinear triples and arbitrary finite nonempty heights.
+The second declaration returns odd cardinality of the image
+under an inner product for a set given in product form.
+\item \texttt{stack\_of\_parallel\_matched} in
+\texttt{StackRatio.lean} gives the first case of
+Theorem~\ref{main} for at least two heights. A single height has
+one vertical level.
+\item \texttt{stack\_forces\_corrections} in
+\texttt{StackObstruction.lean} gives the parity of the exceptional
+fibres in the shear count. The proof for two directions then
+normalizes the base inside the diamond and uses a reflection
+argument assuming every oblique line contains at most two
+points. In particular its two supporting lines of slope $-1$
+have only their endpoints.
+\item \texttt{published\_eight\_all\_stacks} in
+\texttt{EightSeedStack.lean} checks the direct argument for
+$S_8$ with at least two heights.
+\end{itemize}
+
+The 31 modules contain 64 axiom checks. The only axioms in the
+outputs are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The accompanying \texttt{verify.py} checks
+source files, digests and audit records. Its \texttt{--replay}
+option recompiles the archive from source in a fresh directory.
+
+\textbf{Height conditions.}
+The second archive has 12 modules and 38 axiom checks.
+In namespace \texttt{StackPencil},
+\texttt{row\_collision} and \texttt{row\_obstruction} prove
+Theorem~\ref{between}. The declaration \texttt{spatial\_rows}
+lifts the sufficient condition to $\R^3$ for arbitrary layers.
+The declarations \texttt{one\_transcendental\_layer} and
+\texttt{one\_algebraic\_layer} treat \eqref{layer}.
+The field calculation in Corollary~\ref{degree} appears in
+\texttt{single\_degree}, \texttt{no\_odd\_divides} and
+\texttt{degree\_divides}, using a common origin for the
+distinguished rows in the joint test. The stack conclusions
+are \texttt{stack\_divisibility} and \texttt{stack\_joint}.
+
+For Theorem~\ref{embedding}, \texttt{conjugate\_count} computes
+the number of values at the chosen slope. Its condition
+\texttt{LexNear} expresses \eqref{gaprank} with the minimizing
+gap as denominator. The declarations \texttt{conjugate\_grid}
+and \texttt{conjugate\_stack} give the odd-multiplicity result.
+
+\newpage\textbf{Paper arguments.}
+The full characterization in Theorem~\ref{cross}, the resulting
+relaxation to two directions of matching triples and progressions
+in Theorem~\ref{main}, and the product corollary are proved on
+paper. In particular, the argument about the two opposite faces
+in Section~3 allows additional collinearities that the formal
+two-direction theorem excludes. The script \texttt{examples.py}
+uses exact fractions to verify the examples in Section~4. Its
+\texttt{--grid} option also compares the two conditions of
+Theorem~\ref{cross} on the 65,345 noncollinear subsets of a
+$4\times4$ grid. Exactly 211 satisfy both. The identification of the
+normalized height field, the planar difference-space consequence
+and the observation on swapping the sets are paper arguments.
+The file \texttt{FieldExamples.py} verifies the counts for the
+examples of Sections~5--7 by arithmetic in
+$\mathbb Q(\sqrt2,\sqrt3)$. These results do not decide the existence of arbitrary all-even sets in $\R^3$.
+
+\textbf{Version.}
+This first public preprint of 26 December 2026 adds Sections
+5--7 to a draft of the same day. OpenAI Codex assisted with the
+mathematics, writing and verification. This manuscript has not
+undergone peer review.
+
+\begin{thebibliography}{9}
+\bibitem{KN1}
+D. Kalmanovich and G. Nivasch,
+\href{https://arxiv.org/abs/2610.38864v1}
+{All-even sets in $\R^2$ and $\R^3$}.
+arXiv:2610.38864v1, 28 October 2026.
+\bibitem{KN2}
+D. Kalmanovich and G. Nivasch,
+\href{https://arxiv.org/abs/2612.11566v1}
+{Line-all-even sets in all dimensions}.
+arXiv:2612.11566v1, 7 December 2026.
+\end{thebibliography}

@@ -1,0 +1,103 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Odd scalar projections of stacks over a planar set},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} DISCRETE GEOMETRY \enspace / \enspace PROJECTION PARITY}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\titlepart}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\mm}{\mathcal M}
+\newcommand{\aaP}{\mathcal A}
+\newcommand{\dir}{\operatorname{dir}}
+\linespread{1.08}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\emergencystretch=2em
+\begin{document}
+\color{ink}
+{\fontsize{21}{25}\selectfont\bfseries Odd scalar projections of stacks\\
+over a planar set\par}
+\medskip
+{\large lfalive}\hfill{\small First preprint, 26 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Let $P\subset\R^2$ and $K\subset\R$ be finite and nonempty.
+If the lines containing at least three points of $P$ have at most
+two directions, some nonzero linear functional takes an odd number
+of distinct values on $P\times K$. There is no restriction on the
+heights. In fact only collinear triples reproducing a triple of heights
+or forming an arithmetic progression need to be counted. The proof
+combines a parity count for a shear with a characterization of planar
+sets in which both odd-multiplicity differences and three-term
+arithmetic progressions use at most two directions.
+For arbitrary bases we give independent conditions on the heights,
+using the degree of a field extension and the smallest gap after a
+complex embedding. A span obstruction also works for unequal layers.
+
+\titlepart{Odd projections}
+
+For a nonempty finite $S\subset\R^d$, call a nonzero vector $u$
+an \emph{odd projection} if
+\[
+ m_S(u)=\abs{\{\langle u,s\rangle:s\in S\}}
+\]
+is odd. The count is of distinct occupied hyperplanes perpendicular
+to $u$. A set with no odd projection is \emph{all-even}.
+Seoane-Sep\'ulveda asked whether any all-even set exists in
+$\R^3$~\cite{KN1,KN2}. Kalmanovich and Nivasch~\cite{KN2} give
+three-dimensional examples with evenly many occupied parallel
+\emph{lines} in every direction. Their construction uses layers
+$kP$ at height $k$. We first consider identical layers $P$ at each height.
+Section~5 allows different horizontal sections.
+
+Let $P\subset\R^2$ and $K\subset\R$ be finite and nonempty.
+A direction in the plane is a linear subspace of dimension one.
+A collinear triple $x,y,z\in P$ of distinct points \emph{matches}
+$K$ if for some distinct $i,j,k\in K$,
+\begin{equation}\label{eq:match}
+ (k-i)(y-x)=(j-i)(z-x).
+\end{equation}
+Equivalently, an affine injection of the real line sends
+$i,j,k$ to $x,y,z$, respectively. Write $\mm(P,K)$ for the set of
+directions of such triples, and $\aaP(P)$ for the directions of
+nonconstant three-term arithmetic progressions in $P$.
+
+\begin{thm}\label{main}
+The set $P\times K$ has an odd projection if either
+\[
+  \abs{\mm(P,K)}\le1
+  \quad\text{or}\quad
+  \abs{\mm(P,K)\cup\aaP(P)}\le2.
+\]
+In particular, if the collinear triples of $P$ have at most two
+directions, the conclusion holds for every such $K$.
+\end{thm}
+
+When $K$ contains a three-term arithmetic progression, the second
+condition simplifies to $\abs{\mm(P,K)}\le2$. If $K$ has odd
+cardinality the vertical coordinate alone suffices. If $P$ is
+collinear, a nonzero functional constant on its affine hull gives
+one level on the entire stack.
+\input{Shear}
+\input{Diamond}
+\input{Examples}
+\input{Field}
+\input{Embedded}
+\input{Verification}
+\end{document}

@@ -10,6 +10,12 @@ For every $d\ge13$, each finite set in the unit cube has a cyclic ordering with 
 
 [PDF](../paper/cube-tours/paper.pdf) (19 pages) · [LaTeX](../paper/cube-tours/paper.tex) · [Lean](../paper/cube-tours/lean/) · [Exact checks](../paper/cube-tours/verify.py) · [Second calculation](../paper/cube-tours/audit.py) · [Versions](../VERSIONS.md#cube-tours)
 
+### [Odd scalar projections of stacks over a planar set](../paper/odd-projections/README.md)
+
+Which stacks of identical planar point sets admit a linear functional taking an odd number of distinct values? One criterion uses the directions of collinear triples in the base. Two others apply to arbitrary bases by testing the heights via field degrees or complex embeddings.
+
+[PDF](../paper/odd-projections/paper.pdf) (12 pages) · [LaTeX](../paper/odd-projections/paper.tex) · [Lean](../paper/odd-projections/lean/) · [Checks](../paper/odd-projections/verify.py) · [Examples](../paper/odd-projections/FieldExamples.py) · [Versions](../VERSIONS.md#odd-projections)
+
 ---
 
 <a id="chinese"></a>
@@ -23,5 +29,11 @@ For every $d\ge13$, each finite set in the unit cube has a cyclic ordering with 
 在 $d\ge13$ 维单位立方体中，任意有限点集都有逐点一次的巡回，使各边长度的 $d$ 次幂之和不超过 $2d^{d/2}$。两个对径角点取等。第 13 维用长跳跃起点集的嵌套关系，独立 Lean 证明覆盖 $d\ge28$。
 
 [PDF](../paper/cube-tours/paper.pdf) (19 页) · [源码](../paper/cube-tours/paper.tex) · [Lean](../paper/cube-tours/lean/) · [精确核验](../paper/cube-tours/verify.py) · [独立重算](../paper/cube-tours/audit.py) · [版本](../VERSIONS.md#cube-tours)
+
+### [平面点集的多层堆叠与奇数标量投影](../paper/odd-projections/README.zh.md)
+
+沿不同高度堆叠同一平面点集，何时有非零线性泛函取得奇数个不同的值？底面的共线三元组给出方向判据。另两个判据允许任意底面，分别用域扩张次数和复嵌入检验高度。
+
+[PDF](../paper/odd-projections/paper.pdf) (12 页) · [源码](../paper/odd-projections/paper.tex) · [Lean](../paper/odd-projections/lean/) · [核验](../paper/odd-projections/verify.py) · [例算](../paper/odd-projections/FieldExamples.py) · [版本](../VERSIONS.md#odd-projections)
 
 [回到分类](../README.md#chinese) · [All topics](../README.md#papers)

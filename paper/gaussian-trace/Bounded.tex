@@ -1,0 +1,136 @@
+\phead{17}{A finite reduction for an entire determinant range}
+
+The entries of a target can be arbitrarily large even when its
+determinant is fixed. Here we restrict only the determinant.
+
+\begin{prop}\label{reductionfinite}
+For a target $T=(z,u,v)$ with $D=Q(T)\ne0$ one can preserve $D$
+and reduce to one of the following two ranges
+\begin{align*}
+ &u=0,\quad \N v\le 2\N z,\\
+ &u\ne0,\quad 2\N z\le \N u\le \N v,\qquad
+           (\N u)(\N v)\le4\N D.
+\end{align*}
+A splitting of the reduced target lifts to the given one. The
+identity class modulo $\rho$ is preserved. For this class, allowing
+a change $D\mapsto-D$, one may further require that $z$ and any
+nonzero $u$ have positive real and nonnegative imaginary parts.
+\end{prop}
+\begin{proof}
+For $u\ne0$ choose $k$ nearest to $z/u$ in $R$, replace the target by
+\[
+ (z-ku,u,v+2zk-uk^2)
+\]
+and rename the entries. This conjugation gives $2\N z\le\N u$.
+If $\N v<\N u$, transpose and repeat. Nonnegative integral descent
+ensures termination. Once $\N v\ge\N u$,
+\[
+ (\N u)(\N v)=\N(D-z^2)\le2\N D+2(\N z)^2
+ \le 2\N D+\tfrac12(\N u)(\N v).
+\]
+If $u=0$, then $z\ne0$ and the same conjugation reduces $v$ modulo
+$2z$, giving the first range. For the last assertion multiply the
+whole matrix by a Gaussian unit to normalize $z$, then multiply
+$u,v$ by reciprocal units to normalize $u$. These operations are
+invertible and preserve primality of the two values. Their effect
+on the first $Q$-value is at most a sign change.
+\end{proof}
+
+\textbf{Enumeration.}
+In the identity class impose $\N D\le R_1^2$.
+Proposition~\ref{reductionfinite} implies $\N z\le R_1$,
+$\N u\le 2R_1$. Enumerate the normalized $z,u$ in these disks
+with $z$ odd and $u$ even. If $u=0$, enumerate all even $v$ with
+$\N v\le2\N z$. Otherwise require $2\N z\le\N u$ and enumerate
+all even $v$ with $\N u\le\N v\le 4R_1^2/\N u$. Keep only
+$\N D\le R_1^2$. This list can have more than one representative
+from the same orbit.
+
+\textbf{A kernel-checked range.}
+In \texttt{Finite.lean} take $R_1=16$. For every normalized
+triple in this region the program tries $x\in R$ with $\N x\le4$
+and $a$ one of the four units. Put $c=\bar a(\rho-x^2)$.
+It accepts a trial if the norm $m$ of the second value satisfies
+\[
+ 2\le m<(k+1)^2,\qquad \gcd(m,k!)=1
+\]
+with $k=1,3,15$ or $63$ as selected by the size of $m$.
+This implies primality of $m$ by the least prime factor bound,
+so the second value is a Gaussian prime. The first value is
+$\rho$. The kernel evaluation \texttt{decide +kernel} gives
+\texttt{check 16 = true}. With the soundness proof and the
+reduction this proves existence for all targets in the identity
+class with $|\det T|\le16$, including arbitrarily large entries.
+
+\textbf{The larger external computation.}
+For $R_1=4096$ and each triple try
+\[
+ (x,a,c),\quad \N x\le81,\quad a\in\{\pm1,\pm i\},\quad
+ c=\bar a(\rho-x^2),
+\]
+and then try the same list with $a,c$ exchanged. These $2024$
+options all have $Q=\rho$. Stop at the first one for which the
+second $Q$-value has rational prime norm at most $2^{26}$.
+A rational prime norm guarantees Gaussian primality. The program
+\texttt{Representatives.c} uses an Eratosthenes sieve, checks the
+first value for every option, and rechecks each successful second
+value by direct substitution. Coordinates are
+computed with signed 32-bit integers, norms and counts in 64 bits.
+In the larger loop $|v|\le \sqrt{2}R_1$ since $\N u\ge2$.
+In both lists $|z-x|\le73$, $|u-a|<174$ and $|v-c|<5880$.
+Thus the coordinates of the second value have modulus at most
+$73^2+174\cdot5880$. These bounds also cover the intermediate
+products, with the signed integer types used in the program.
+
+The report \texttt{Representatives4096.txt} records
+$6\,017\,624\,537$ triples including $10\,302\,180$ triangular
+ones. All succeeded in a total of $37\,554\,232\,618$ trials.
+In $304$ cases the second list was used. The largest index tested
+was $1044$, counting from one. Hence the external computation
+and the reduction cover every target in the identity class with
+$|\det T|\le4096$, with no bound on the original entries.
+Undoing the normalization gives first value $\rho$ or $-\rho$.
+
+The independent check in \texttt{Solve.py} at radius $32$ uses
+trial division. It gives $4545$ triples and $10831$ trials.
+A separate run at radius $128$ agreed with the C enumeration.
+This script can also reconstruct and verify witnesses on specified
+targets in this class. Failure to find one beyond the verified
+range gives no negative conclusion.
+
+\textbf{Why a finite list of off-diagonal entries cannot suffice.}
+For example, for $(z,u,v)=(15+60i,0,-83-23i)$ the four choices
+$a=1,i,-1,-i$ in the first list force a divisor $3,2+i,1+4i,1+2i$
+respectively of $Q(T-(x,a,c))$ for every $x$, since they divide
+$z$ and $\rho-av$. Each value is congruent modulo $z$ to
+$\rho-av$. The respective nearest-to-zero representatives
+\[
+ 9-21i,\quad 23+9i,\quad -7+23i,\quad -21-7i
+\]
+all have modulus greater than five, so the divisibility rules out
+even an associate of the divisor. The transposed option
+$(0,-1-i,-1)$ gives second value $-3434+1695i$, of prime norm
+$14\,665\,381$ by trial division.
+
+\begin{prop}\label{offlist}
+Let $S$ be any finite subset of $R$. There are
+infinitely many solvable targets in the identity class with nonsquare
+$D$ such that for every splitting the summand $X=(x,a,c)$ whose
+value is associated to $\rho$ satisfies $a,c\notin S$.
+\end{prop}
+\begin{proof}
+Neither entry can vanish since $x^2$ cannot be associated
+to $\rho$. For each nonzero $a\in S$ and associate $r$ of $\rho$,
+choose an odd prime $\ell\nmid a$ with a new prime ideal and impose
+\[
+ z=u=0,\qquad v=r/a\pmod{\ell^2}.
+\]
+This makes $Q(T-X)=D+r-2zx-uc-va$ divisible by $\ell^2$
+whenever $Q(X)=r$. Interchange $u,v$ to impose the corresponding
+exclusions for $c$, using different primes. At one further odd
+prime fix $z=0$, $u=1$ and $v$ a nonsquare modulo that prime.
+Combine all these congruences with the required parity. Fix $z,u$
+once and vary $v$ in the resulting positive-density class.
+Here $u\ne0$ by the last odd prime. Theorem~\ref{slice} gives
+infinitely many solvable choices.
+\end{proof}

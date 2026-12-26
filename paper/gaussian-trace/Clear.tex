@@ -1,0 +1,87 @@
+
+\textbf{A sufficient prime-value condition without matrix entries.}
+Let $D$ be odd and nonsquare and fix $r$ associated to $\rho$.
+Call $c\in R$ \emph{clear} for $(D,r)$ if
+\[
+ \operatorname{ord}_{\mathfrak l}((D+r-c)^2-4Dr)
+                 \quad\text{is even}
+\]
+at every odd prime ideal $\mathfrak l$ where $D$ is a nonsquare
+in the residue field. This includes primes of $S$ with this
+property and omits the divisors of $D$, where $D$ reduces to zero.
+For a fixed target $T$ with $Q(T)=D$, clearness is necessary
+for a match with first value $r$. Indeed $\mathfrak l\nmid u$
+since $D=z^2+uv$, and in \eqref{cone} divisibility of
+$y^2-4Dw^2$ forces both variables to vanish modulo $\mathfrak l$.
+Dividing by the square of its generator and iterating proves
+even valuation. Equivalently divisibility by exponent $2k+1$
+implies divisibility by exponent $2k+2$ for each $k\ge0$.
+
+The progression in Theorem~\ref{progressioncriterion} contains
+an attained second value $c$, which need not be prime. To see this,
+retain the conjugator of $W_0$ modulo the prescribed powers at
+$S$. At each $\mathfrak l_C$ diagonalize $T$ over the residue
+field, with diagonal entries $\lambda,-\lambda$,
+$\lambda^2=D$. To obtain the chosen value $p_*$ there, take a
+traceless matrix of diagonal entry $x=(D+r-p_*)/(2\lambda)$,
+upper entry one and lower entry $r-x^2$ in this basis.
+Its $Q$-value is $r$ and its trace pairing with the diagonal
+target is $2\lambda x=D+r-p_*$. Conjugating back gives
+a matrix in the $\mathrm{SL}_2$ orbit
+of $R_r$ by the finite-field orbit assertion. The simultaneous
+conjugator lifts over $R$. Multiply the original conjugator by
+elementary corrections equal to the identity at the prime powers
+over $S$, realizing the desired relative changes at the new
+primes by the Chinese remainder theorem. Its second value $c$ is
+in the reduced progression, is odd since $\rho\mid M$, and
+is clear by necessity. Thus for this choice of $c,M$ the test
+is both necessary and sufficient on the class $c\bmod M$.
+
+Consequently the following assertion would suffice for the
+unresolved part of the matrix conjecture.
+\begin{quote}
+For each odd nonsquare $D\in R$ with $|D|>16$, set $r=\rho$.
+If $c$ is odd and clear, and $M\ne0$ is coprime to $c$, there
+is a Gaussian prime $p\equiv c\bmod M$ which is clear.
+\end{quote}
+Indeed apply it to the progression just constructed. Clearness
+of $p$ gives the required valuations outside $S$ because
+$\mathfrak l\nmid2D$ there, so Theorem~\ref{progressioncriterion}
+gives the desired splitting. We use the bound 16 so that the
+smaller determinants are already covered by the kernel proof.
+The assertion, called \texttt{ClearPrime} below, is an unproved
+sufficient condition. It does not require knowledge of the entries
+of the original matrix.
+
+\textbf{Arbitrary clear starting values.}
+For every $D,c,M$ in this last assertion there are
+$\gg_{D,c,M} X/(\log X)^{3/2}$ primes $p\equiv c\bmod M$,
+$X/2<\N p\le X$, each either clear or violating the even-valuation
+test at exactly two prime ideals. In the latter case the two have
+norms above $X^{1/2+\eta}$ for some $\eta>0$, and valuation
+one in $F(p)$.
+Write $F(t)=(D+\rho-t)^2-4D\rho$. For the primes dividing $2DM(D-\rho)$
+impose fixed unit residues at sufficiently high powers as follows.
+Where $c$ is a unit, keep $p$ close enough to $c$ that
+$F(p)/F(c)$ is a local square, also retaining the original
+progression. This is possible since $F(c)\ne0$ and preserves its
+valuation. At the remaining primes $c$ is a nonunit,
+so these primes do not divide $2M$. If such a prime divides $D$,
+avoid $0,\rho$ for $p$ in its residue field. Then both $F(p)$ and
+$F(c)$ reduce to nonzero squares and their ratio lifts to a
+square. Otherwise the prime divides $D-\rho$. Take a nonzero
+residue avoiding the roots of $F$. The prime is unramified in
+$L$, and $F(p)/F(c)$ has even valuation if the prime is inert,
+by clearness of $c$. These choices are possible since the fields
+have at least five elements. At every prescribed prime
+$F(p)/F(c)$ is now a local norm from $L$ and $p$ passes
+every clearness test at these places. Elsewhere $F(c)$ already has even valuation
+at every inert prime. Thus reciprocity for the ratio gives
+the same parity conclusion for the remaining primes. The two
+sieve estimates of Theorem~\ref{inerttwo} apply unchanged with
+this finite exceptional set and fixed refined progression.
+In particular all primes dividing the refined modulus have
+been removed from the sieve. This gives the stated count.
+In this more general setting the class need not come from
+a matrix. Even if it does, the sufficiency argument requires
+the progression constructed in Theorem~\ref{progressioncriterion}.

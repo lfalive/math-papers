@@ -1,0 +1,332 @@
+\phead{10}{Removing the content condition}
+
+The following version uses zero density and zero repulsion in place
+of the final mean estimate in Section~9. The cost is a small power
+in the sizes of the summands. We retain Theorem~\ref{matrixpower}
+for its smaller summands and weaker analytic input.
+
+\begin{thm}\label{globalpower}
+There is an absolute $\sigma_0>0$ such that for every fixed
+$0<\sigma<\sigma_0$ there is $\delta_\sigma>0$ with the following
+property. Among $T\equiv I\bmod\rho$, $X/2<|T|\le X$, at most
+$O_\sigma(X^{6-\delta_\sigma})$ fail to admit splittings with
+$Q(W)=\rho$, at least $X^{1/15}$ distinct second prime values and
+entries $O_\sigma(X^{1+\sigma})$ in both summands.
+In particular the number of unsplittable targets in the full
+box $|T|\le X$ is $O_\sigma(X^{6-\delta_\sigma})$.
+\end{thm}
+
+\begin{proof}
+\textbf{A radial prime estimate.}
+Write $\mathcal V$ for any of the uniformly smooth radial densities
+$V_\tau$ in Section~9. For a primitive finite order Hecke character
+$\chi$ of $\mathbb Q(i)$ put
+\[
+ S_\chi=\frac{\pi}{4Y^2}\sum_{p\ {\rm prime\ element}}
+       \lambda(p)\chi((p))\mathcal V(p/Y).
+\]
+Here $Y$ will lie between $X^2/2$ and $X^3$. Let $H=X^a$ where
+$a>0$ is a sufficiently small absolute constant. Use all primitive
+characters with conductor norm at most $H^2$, including the trivial
+character. There is at most one exceptional real character $\psi$
+with a real zero $\beta_1$ as specified below. Put
+$\Delta_1=\min(1,(1-\beta_1)\log X)$ when it exists and $1$
+otherwise. We use the estimate
+\begin{equation}\label{radialtotal}
+ S_\chi=\mathbf1_{\chi=1}-\mathbf1_{\chi=\psi}\,b_1+e_\chi,
+ \qquad 0\le b_1\le1-c_0\Delta_1,\qquad
+ \sum_\chi |e_\chi|\le c_0\Delta_1/20+O(X^{-1/2}).
+\end{equation}
+The exceptional term is omitted if absent. Here $c_0>0$ is absolute.
+In particular $\sum_\chi |S_\chi|=O(1)$.
+We give details to avoid presuming an individual prime ideal theorem
+with a power-saving error at these levels.
+
+Write $\mathcal V(z)=v(|z|^2)$,
+$V(s)=\pi\int_0^\infty v(u)u^{s-1}\,du$. Then $V(1)=1$.
+All prime ideals are principal. Each has four generators, with
+the same value of the radial weight and character. Therefore
+$S_\chi$ equals the sum over prime ideals with weight
+$\pi Y^{-2}(\log\N\mathfrak p)v(\N\mathfrak p/Y^2)$.
+The smoothed explicit formula gives
+\[
+ S_\chi=\mathbf1_{\chi=1}
+ -\sum_{0<\Re\omega<1} V(\omega)(Y^2)^{\omega-1}
+ +O(Y^{-1}\log^2(XH)),
+\]
+where the sum counts zeros with multiplicity. Indeed apply Mellin
+inversion to $-L'/L$ on $\Re s=2$ and move to $\Re s=-1/2$.
+The pole at one gives the first term. At zero the trivial zero or
+regular value costs $O(Y^{-2})$, and on the shifted line the functional
+equation gives a logarithmic bound for the logarithmic derivative.
+For the horizontal edges use the Hadamard product and
+\cite[Section 2.2, Lemma 2.1]{tzrepel}. At $2+it$ the real-part
+formula there gives $O(\log(H(2+|t|)))$ zeros within one unit
+of the ordinate $t$, counting multiplicities. Choose heights
+tending to both infinities at distance
+$\gg1/\log(H(2+|t|))$ from all zero ordinates. Subtracting
+logarithmic derivatives of the Hadamard product at $2+it$
+and $s$ of the same height, the terms of distance at least one
+are bounded by summing inverse squares over unit intervals.
+The near terms cost $O(\log^2(H(2+|t|)))$ in total.
+The rapid decay $V(s)\ll_j(1+|\Im s|)^{-j}$ on this strip makes
+the edges negligible. Removing prime powers costs
+$O(Y^{-1}\log^2 X)$ by the ideal count.
+There are $O(H^4)$ characters by the ray class size.
+Zeros with $\Re\omega<1/2$ or $|\Im\omega|>H$ contribute
+$O(X^{-1})$ in total, using the unit-interval bound
+$O(\log(H(2+|\Im\omega|)))$ per character and taking $j$
+large after fixing $a$.
+
+We record precisely the density and repulsion inputs.
+The log-free estimate \cite[Theorem 1.2]{tzlarge} for $n=1$ over
+the fixed field applies simultaneously to these primitive characters.
+They are trivial on the positive reals at infinity and have analytic
+conductor $O(H^2)$. Thus for an absolute $C$ the count of zeros
+with $|\Im\omega|\le H$ and $(1-\Re\omega)\log H\le u$ is
+$O(e^{Cu})$ for $u\ge0$. In that theorem take the conductor cutoff
+to be a sufficiently large constant times $H^2$, height $H$ and
+real-part threshold $\max(0,1-(u+1)/\log H)$. This avoids any
+endpoint issue with the strict inequality in its zero count.
+Even a multiplicity factor $O(1+u)$ is harmless, by
+\cite[Lemma 2.5]{tzrepel} applied within distance
+$(u+1)/\log H$ of $1+1/\log H+i\Im\omega$ when that distance is
+at most one, and the unit-interval estimate otherwise.
+
+We use the zero-free region in the form of the zero assertion
+in \cite[Theorem 2.3.1]{kai}. Across the above primitive characters
+there is at most one zero with $|\Im\omega|\le H$ and
+$(1-\Re\omega)\log H<c_1$ for a sufficiently small absolute
+$c_1>0$. It is simple, real and belongs to a nontrivial real
+character. To spell out uniformity across conductors and the
+treatment of the pole of the trivial character, here is a direct
+verification. Write
+$A_\chi(s,t)=-\Re(L'/L)(s+it,\chi)$ for real $1<s\le2$. By
+\cite[Lemma 2.1]{tzrepel}, for $|t|\le2H$ and conductors of norm
+at most $H^4$,
+\[
+ A_\chi(s,t)\le
+ \mathbf1_{\chi\ {\rm principal}}\Re\frac1{s-1+it}
+ -\sum_\omega\Re\frac1{s+it-\omega}+O(\log H).
+\]
+The zeros in this bound are the nontrivial zeros of the associated
+primitive character. It holds also for products of two characters
+taken modulo the least common multiple, since omitted Euler
+factors cost $O(\log H)$.
+
+Take $s=1+c/\log H$ with $c>0$ small and $c_1=c/10$. Positivity
+of $3+4\cos x+\cos(2x)$ gives
+$3A_1(s,0)+4A_\chi(s,t)+A_{\chi^2}(s,2t)\ge0$ by Euler products,
+with missing prime factors also contributing nonnegatively.
+For a putative zero $\omega$ take $t=\Im\omega$. Its negative
+term has magnitude at least $(40/11)(\log H)/c$. If $\chi$ is
+nonreal or $|t|\ge 10c/\log H$, the pole terms together are at
+most $(3+4/101+1/401)(\log H)/c$, a contradiction for small
+$c$. This leaves real characters and small $|t|$. The trivial
+character has no zeros near its fixed pole.
+
+Now use $s=1+100c/\log H$. Two zeros still under consideration
+for the same character, counted with multiplicity, contradict
+$A_1(s,0)+A_\chi(s,0)\ge0$. Each contributes at least
+$0.009(\log H)/c$ against a single pole term $0.01(\log H)/c$.
+This excludes conjugate nonreal zeros as well. For distinct real
+primitive characters $\chi,\chi'$ use
+$A_1+A_\chi+A_{\chi'}+A_{\chi\chi'}\ge0$ at $(s,0)$, by
+multiplying the two nonnegative Euler coefficients
+$1+\chi(\mathfrak p)^j$ and $1+\chi'(\mathfrak p)^j$.
+Again there is just one pole since $\chi\chi'$ is nonprincipal.
+This proves the assertion.
+
+If the exceptional zero exists, set $\lambda_1=(1-\beta_1)\log H$.
+For every other zero in the indicated range with $\Re\omega\ge1/2$,
+\cite[Theorem 1.2]{tzrepel} gives
+\[
+ (1-\Re\omega)\log H\ \ge\
+ \max(c_1,c_2\log(c_3/\lambda_1))
+\]
+for absolute positive constants $c_2,c_3$. Apply it with height
+$H$ and the least common multiple as modulus. Its norm is at
+most $H^4$, so both the logarithm multiplying $1-\beta_1$ and
+the denominator in the cited repulsion estimate are $O(\log H)$.
+Inducing characters to this modulus adds no zeros in the open strip.
+We apply repulsion only to zeros other than the specified one.
+
+If $u_0$ denotes this lower bound, or $c_1$ in the absence of
+an exceptional zero, split $u\ge u_0$ into intervals of length
+one starting at $u_0$. The density estimate and
+$|V(\omega)|\ll1$ bound the remaining total zero contribution by
+\[
+ \ll \sum_{m\ge0}\exp\{C(u_0+m+1)-3(u_0+m)/a\}.
+\]
+By making $a$ sufficiently small this is at most
+$c_0\Delta_1/20$ uniformly. For example the maximum in $u_0$
+is at least half the sum of $c_1$ and
+$c_2\max(0,\log(c_3/\lambda_1))$, so the bound is an arbitrarily
+small constant times $\min(1,\lambda_1)$, which is at most
+$\Delta_1$ since $\lambda_1=a(1-\beta_1)\log X$ and $a<1$.
+The exceptional term equals $b_1=V(\beta_1)(Y^2)^{\beta_1-1}$.
+The density is nonnegative of mass one with fixed support away
+from zero. Thus $b_1\le\exp(-3(1-\beta_1)\log X)$ for large $X$,
+and one can use $c_0=1/2$. This proves \eqref{radialtotal}.
+
+We also use a crude polynomial lower bound
+\begin{equation}\label{crudelower}
+ 1-\beta_1\gg (\N\mathfrak f_\psi)^{-3/2}.
+\end{equation}
+For completeness, a nontrivial real primitive ray character
+corresponds to a quadratic extension of $\mathbb Q(i)$ with relative
+discriminant $\mathfrak f_\psi$ by class field theory and the
+conductor-discriminant formula \cite[Theorem 3.27]{milne}.
+Its zeta function is $\zeta_{\mathbb Q(i)}(s)L(s,\psi)$.
+The analytic class number formula \cite[Theorem 19.12]{classres}
+gives $L(1,\psi)\gg(\N\mathfrak f_\psi)^{-1/2}$.
+The absolute discriminant is $16\N\mathfrak f_\psi$, the number
+of roots of unity in degree four is bounded, and the rank-one
+regulator is bounded below by the unit separation argument in
+Theorem~\ref{three}. For $3/4\le s\le1$ the derivative is
+$O(\N\mathfrak f_\psi)$. Indeed the sum of the ideal coefficients of
+$L(s,\psi)$ up to norm $t$ is
+$O(\sqrt{t\N\mathfrak f_\psi}+\N\mathfrak f_\psi)$ by counting
+generators in each residue in a disk and cancelling the common
+area term. More precisely each coset of $\mathfrak f_\psi$ has
+boundary error $O(1+\sqrt{t/\N\mathfrak f_\psi})$ by tiling with
+the squares of this principal ideal. Divide the element sum by
+four for the ideal sum. Partial summation with the logarithm gives the derivative
+bound. The mean value theorem proves \eqref{crudelower}.
+
+\textbf{Evaluating the coefficients of the prime sums.}
+Fix $a$ as above, decreasing it to be below $1/10000$.
+Use Section~9 up to \eqref{majorweighted} with
+\[
+ H=X^a,\qquad J=\lfloor X^{(1+\sigma)/28}\rfloor,\qquad
+ P=J^{28},\qquad Y=XP .
+\]
+All Fourier estimates before \eqref{majorweighted} still give
+fixed power savings uniform for sufficiently small $\sigma$.
+More explicitly the inner minor factor $H^{-1/40}$ allows
+$\kappa=a/100$. Fix $13\eta<\kappa$ and then the Weyl saving
+$\kappa'$ as there. The proof gives a fixed $\kappa''>0$ in the
+mean square bound uniformly for $X/2\le P\le X^2$. In the inner
+major part $H^7\log P/J$ saves a fixed power and $YH/P^2$
+grows by a power when $\sigma<a/2$. Choose $\sigma_0$ below
+$a/100,\kappa''/10$ and below one tenth the saving in the major
+estimate. These choices depend only on fixed constants.
+
+Put $\zeta=\sigma/1000$ and restrict temporarily to
+$\N\mathfrak g(T)\le X^\zeta$. Larger content costs at most
+$O(X^{6-2\zeta})$ triples, by summing
+$O(X^6/(\N I)^3)$ over ideals $I$ of norm between $X^\zeta$
+and $O(X^2)$ and using lattice counting.
+The displacement in \eqref{majorweighted} now costs a total of
+$O(X^{-\sigma+2\zeta+o(1)})$. Indeed $|D+\rho|/Y\ll X^{-\sigma}$
+and the weight bound there gives
+$\sum_{\mathfrak f}^{*}(\N\mathfrak f)^{-1}\sum_y|K_{\mathfrak f}(T,y)|
+\le X^{2\zeta+o(1)}$.
+In particular the radial character estimate applies without
+any angular twists.
+
+Let $\mathfrak S=\prod_{\mathfrak p}(1+g_{\mathfrak p})$.
+We have $\mathfrak S\gg(\log\log X)^{-C_2}$ and the same
+absolute tail estimate as in Section~9, since the ideal of
+exceptional primes there still has polynomially bounded norm.
+Expanding the unit-residue sums in \eqref{majorweighted} gives
+\[
+ \frac4\pi\sum_{\chi} S_\chi\,C_\chi(T)
+\]
+after the displacement error. Indeed the indicator of a unit
+class $p\equiv y\bmod\mathfrak f$ expands as
+$\varphi(\mathfrak f)^{-1}\sum_{\chi\bmod\mathfrak f}
+\chi(p)\overline{\chi(y)}$. Characters nontrivial on the four
+units give zero against the radial sum. The remaining characters
+are exactly the ray characters, since $R$ is principal and there
+are no real places. For a primitive ray character we use
+$\chi(y)=\chi((y))$ on the units modulo its conductor.
+Inducing it at larger moduli leaves the relevant prime sum
+unchanged since the prime norms exceed the modulus norms.
+The outer character sum can run over all primitive conductors
+of norm at most $H^2$, with absent coefficients set to zero. For a primitive character of conductor $\mathfrak m$,
+write
+\[
+ c_\chi(T)=
+ \frac1{\varphi(\mathfrak m)}
+   \sum_{y\bmod\mathfrak m}^{\times}
+      K_{\mathfrak m}(T,y)\overline{\chi(y)} .
+\]
+For the trivial character set $c_1(T)=1$.
+At a prime power $\mathfrak p^k$, $k>1$, the local kernel
+annihilates characters induced from any lower power, since they are
+constant on lifts of unit residues. At a new prime to the first
+power it has mean $g_{\mathfrak p}$ against the trivial character.
+With $d(\mathfrak f)$ the least positive rational integer
+in $\mathfrak f$, the product rule therefore gives
+\[
+ C_\chi(T)=c_\chi(T)
+ \sum_{\substack{\mathfrak d\ {\rm squarefree},\ (\mathfrak d,\mathfrak m)=1\\
+       d(\mathfrak d\mathfrak m)\le H}}
+            \prod_{\mathfrak p\mid\mathfrak d}g_{\mathfrak p}.
+\]
+At each power exactly dividing the primitive conductor the local
+character is primitive. The subtracted term in the lift difference
+has zero character sum. Hence the local factor of $c_\chi$ is the
+expectation of the conjugate character on $F_T$, extended by zero
+on nonunits, divided by $1-1/n$. Its modulus is bounded by
+$1+g_{\mathfrak p}$, since
+$\mathbb P(\mathfrak p\nmid F_T)/(1-1/n)
+=(1-\nu_1(0))/(1-1/n)=1+g_{\mathfrak p}$.
+Thus the infinite completion of $C_\chi$
+is bounded in modulus by $\mathfrak S$ and equals $\mathfrak S$
+for the trivial character.
+
+For $\N\mathfrak m\le H^{1/2}$ every missing $\mathfrak d$ has
+norm greater than $H^{1/2}$, so completion costs
+$O(H^{-1/6}X^{o(1)})$ uniformly. To see this, use
+$\mathbf1_{\N\mathfrak d>H^{1/2}}
+\le H^{-1/6}(\N\mathfrak d)^{1/3}$ and the absolute product
+of Section~9. This product also bounds $|c_\chi(T)|$.
+For all conductors we also have
+\[
+ |C_\chi(T)|\le X^{2\zeta+o(1)}(\N\mathfrak m)^{-2/3}.
+\]
+Indeed use the bound on $\sum|K_{\mathfrak m}|$ and
+$b(\mathfrak m)\le(\N\mathfrak m)^{1/3+o(1)}$ from its definition,
+and the absolute Euler product for the other factors.
+In particular for $\N\mathfrak m>H^{1/2}$ the bound is
+$O(X^{2\zeta+o(1)}H^{-1/3})=O(H^{-1/6}X^{o(1)})$.
+Thus every coefficient has modulus at most
+$\mathfrak S+O(H^{-1/6}X^{o(1)})$. The trivial coefficient
+itself equals $\mathfrak S+O(H^{-1/6}X^{o(1)})$.
+
+If there is no exceptional character, \eqref{radialtotal} gives
+a main term $\gg\mathfrak S$. The same conclusion holds if its
+conductor norm is at least $X^{6\zeta}$, since its coefficient
+is then $O(X^{-2\zeta+o(1)})$. Otherwise
+$\Delta_1\gg X^{-9\zeta}$ by \eqref{crudelower}. In this case
+take real parts and use $|C_\psi|\le\mathfrak S+O(H^{-1/6}X^{o(1)})$.
+Even with the unfavorable sign, the trivial term less the exceptional
+term has size at least $c_0\Delta_1\mathfrak S$ up to this power
+error, while
+\[
+ \left|\sum_\chi e_\chi C_\chi(T)\right|
+ \le \left(\frac{c_0\Delta_1}{20}+O(X^{-1/2})\right)
+          \left(\mathfrak S+O(H^{-1/6}X^{o(1)})\right).
+\]
+The completion error $H^{-1/6}X^{o(1)}$ and displacement error
+$X^{-\sigma+2\zeta+o(1)}$ are $o(X^{-9\zeta}\mathfrak S)$,
+since $a/6>9\zeta$ and $\sigma>11\zeta$. The power error in the
+Fourier approximation satisfies the same comparison by the choice
+of $\sigma_0$. In all cases the major contribution is
+$\gg P X^{-9\zeta}\mathfrak S$.
+
+By the mean square bound for the minor contribution, the number
+of targets where it exceeds $P X^{-11\zeta}$ in absolute value
+is $O(P^6 X^{22\zeta-\kappa''})$. This saves a fixed power
+relative to $X^6$ since $6\sigma+22\zeta<\kappa''$. We may take
+$0<\delta_\sigma<\min(2\zeta,\kappa''-6\sigma-22\zeta,1)$.
+After the prime weight and multiplicity bounds, the number of
+distinct second values outside the exceptions is
+$\gg J^2 X^{-9\zeta}\mathfrak S/\log X>X^{1/15}$.
+This proves the shell assertion. Sum over dyadic shells with
+a fixed $\sigma$ and use Corollary~\ref{seven} outside the
+identity class for the last assertion. The bounded region below
+the shell threshold contributes only $O_\sigma(1)$ targets.
+\end{proof}

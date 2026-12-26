@@ -10,7 +10,7 @@ For a citation, use the paper’s citation file, the version containing the resu
 
 [All topics](README.md#papers) · [中文索引](README.md#chinese)
 
-[Integer sets and additive sequences / 整数集与加法序列](#topic-sets) · [Discrete geometry / 离散几何](#topic-geometry) · [Sieves and Fourier analysis / 筛法与傅里叶分析](#topic-sieves) · [Probability and graph theory / 概率与图论](#topic-graphs) · [Sidon selections and Golomb rulers / Sidon 选点与哥隆尺](#topic-rulers) · [Goldbach representations / 哥德巴赫表示](#topic-goldbach)
+[Integer sets and additive sequences / 整数集与加法序列](#topic-sets) · [Discrete geometry / 离散几何](#topic-geometry) · [Sieves and Fourier analysis / 筛法与傅里叶分析](#topic-sieves) · [Quadratic rings / 二次整数环](#topic-quadratic) · [Probability and graph theory / 概率与图论](#topic-graphs) · [Sidon selections and Golomb rulers / Sidon 选点与哥隆尺](#topic-rulers) · [Goldbach representations / 哥德巴赫表示](#topic-goldbach)
 
 <a id="topic-sets"></a>
 
@@ -169,6 +169,22 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac/paper/prime-hankel/paper.pdf) | 2026-12-19 | [10:30:37](https://github.com/lfalive/math-papers/commit/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac) | 10:30:44 | Uniform fourth-trace estimates for short prime Hankel bands and a grid rectangle bound.<br>给出短带素数 Hankel 矩阵的统一四阶迹估计和网格矩形计数界。 |
 
+<a id="topic-quadratic"></a>
+
+## Quadratic rings · 二次整数环
+
+[Reading guide](topics/quadratic.md) · [中文导读](topics/quadratic.md#chinese) · [All topics](#topics)
+
+<a id="gaussian-trace"></a>
+
+### [Traceless splittings with Gaussian prime determinants](paper/gaussian-trace/README.md)
+
+[高斯整数上行列式为素元的零迹分解](paper/gaussian-trace/README.zh.md)
+
+The draft of 20 December 2026 was unpublished. The first public preprint of 26 December adds Section 17A on obstructions to rational and bivariate polynomial parametrizations.
+
+2026 年 12 月 20 日初稿未公开。12 月 26 日首次公开为预印本，加入第 17A 节的有理参数和二元多项式构造障碍。
+
 <a id="topic-graphs"></a>
 
 ## Probability and graph theory · 概率与图论
@@ -211,6 +227,9 @@ First draft on 26 December 2026. The first public preprint includes the tree pro
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) | 2026-12-20 | [01:19:45](https://github.com/lfalive/math-papers/commit/269a381e90c3f27cdc4302474dbe628e3a67ccf9) | 01:19:46 | A 2-domination bound using degree multiplicity proves Graffiti.pc 389a for first quartile degree at least 17.<br>度数最大重数给出二重支配界，覆盖 Graffiti.pc 389a 中第一四分位度数至少 17 的情形。 |
 | [Revision](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf) | 2026-12-26 | [18:25:11](https://github.com/lfalive/math-papers/commit/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d) | 18:25:16 | Adds $q\le4$ and $q=16$ for both conventions. At $q=15$ this covers graphs without four-cycles and graphs with pairwise edge-disjoint short cycles.<br>两版均新增 $q\le4$ 与 $q=16$。第 15 档覆盖无四边形图及短环两两边不交的图。 |
+| [Second revision](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf) | 2026-12-26 | [19:00:04](https://github.com/lfalive/math-papers/commit/e3df0d0272cf402e58650ec958ff1487766eb857) | 19:00:13 | Appendix B adds Theorem 25 and a complete Lean proof of Corollary 2 for every $q\ge17$.<br>附录 B 加入定理 25 和 $q\ge17$ 的推论 2 完整 Lean 证明。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination) · [GitHub push 56766570094](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `a0adb2fa2d090030f14a1eecad7713739ff9035c10df68c4f5b38ad64a52e464`
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination) · [GitHub push 56762463893](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9d8981d18c4a67740c24cd833209adbf87095770cc25de4ed5d0bc865b319f9d`
 

@@ -1,0 +1,588 @@
+\phead{15B}{Counting attainable almost-prime values}
+
+For a fixed target the two-factor theorem of Section~6A gives
+$\gg\sqrt X/\log X$ distinct attainable second values.
+The much larger count of Section~15 includes primes failing the
+integral test. We now obtain the larger order for \emph{attainable}
+values by allowing more prime factors.
+
+\renewcommand{\thesupp}{15B}
+\begin{supp}\label{roughvalues}
+Fix $T\equiv I\bmod\rho$ with $D=Q(T)$ nonsquare, and fix any
+$r$ associated to $\rho$. There are
+$\gg_{T,r} X/(\log X)^{3/2}$ distinct $c\in R$ for which
+\[
+ \begin{gathered}
+  Q(W)=r,\qquad Q(T-W)=c\qquad\text{for some integral }W,\\
+  X/2<\N c<X,\qquad \N c=q_1\cdots q_j,\qquad 1\le j\le7,
+ \end{gathered}
+\]
+where the $q_i$ are distinct rational primes congruent to one
+modulo four and each greater than $X^{0.018}$.
+
+For any fixed $0<\delta<1$ the number of attainable $c$ of
+norm at most $X$ with all prime ideal factors of norm greater
+than $X^\delta$ is $O_{T,r,\delta}(X/(\log X)^{3/2})$, without
+a restriction on the number of factors.
+
+For $r=\rho$ and every reduced class in the assertion \textup{\texttt{ClearPrime}}
+of Section~15 containing a clear starting value, the same lower
+bound and factor restrictions hold for clear elements in that
+class, with constants depending on the fixed data.
+\end{supp}
+
+The lower and upper bounds give the order of magnitude at
+$\delta=0.018$. Different witnesses for the same $c$ count only once. No primality assertion for $c$ follows.
+
+\begin{proof}
+For the upper bound take $\xi<\delta$ sufficiently small in
+\eqref{localupper} with $U=1$. Each attainable value under
+consideration passes those tests by necessity in
+Theorem~\ref{progressioncriterion}.
+
+\textbf{Fixed residue conditions.}
+For the lower bound start with the reduced progression of
+Theorem~\ref{progressioncriterion} and keep
+\[
+                  F(c)=(D+r-c)^2-4Dr .
+\]
+Its discriminant $16Dr$ has odd valuation at $\rho$, so $F$
+is irreducible over $K_0$. Enlarge $S$ by the primes of the
+progression modulus and the fixed exceptional primes needed in
+the root calculation of Section~6A. The auxiliary primes
+$\mathfrak l_C$ of Section~14 split in $L=K_0(\sqrt D)$,
+so no inert condition is needed there. At any other new prime
+impose a nonzero residue for $c$ avoiding the roots of $F$
+if the prime is inert in $L$. At most three residues are
+forbidden and the residue fields have size at least five.
+Thus in the refined progression $c=c_0+Bv$, $c$ is a unit at
+every prime in $S$ and the inert parity and criterion outside
+$S$ are unchanged. For the assertion about arbitrary clear
+classes use the last construction in Section~15 before this
+refinement. Only parity and clearness are needed in that case.
+
+Use a smooth weight $0\le W_0\le1$ of positive integral,
+supported in a fixed compact disk such that
+$W_0(v/\sqrt X)\ne0$ implies $X/2<\N c<0.9X$ for large $X$.
+This is possible by taking the disk inside
+$1/2<|Bw|^2<0.9$. Then $\N F(c)<X^2$ for large $X$.
+Write $M_0=X\int_{\mathbb C} W_0$ and $\mathcal L=\log X$.
+Outside $S$ the two roots of $F$ exist exactly when the prime
+is inert in both $L,E$ or split in both. They are distinct
+and nonzero. Use $\mathcal B$ for the former set as in Section~15.
+Each of these two sets has density $1/4$ with the Mertens estimate
+\eqref{quarter}. The inert factors outside $S$ of $F(c)$ are
+precisely its factors from $\mathcal B$.
+
+\textbf{Mixed distribution.}
+Let $m,n$ be coprime squarefree ideals supported outside $S$.
+In the first variable impose $m\mid(F(c))$. At every prime
+of $n$ prescribe a set of at most three residues of $c$,
+which may include zero and either or both roots of $F$.
+Write $\mathcal R(m,n)$ for the weighted count minus $M_0$
+times the product of the local proportions. For fixed
+$\mu,\nu\ge0$ satisfying
+\[
+               \mu<1,\qquad 7\mu+12\nu<8
+\]
+and coefficients bounded by $X^{o(1)}$, we have for some $\epsilon>0$
+\[
+ \left|\sum_{\substack{\N m\le X^\mu,\ \N n\le X^\nu\\(m,n)=1}}
+         a_m b_n\mathcal R(m,n)\right|\ll X^{1-\epsilon}.
+ \tag{15B.1}\label{mixedrough}
+\]
+One may use $b_{n,w}$ for individual choices of the combined
+residue $w$ modulo $n$, with the same uniform bound and the
+corresponding density $1/\N n$ per choice.
+
+Indeed use Section~6A with parameter norm scale $x=X$ and
+polynomial $F(c_0+Bv)$. The proofs up to \eqref{completep2}
+use the parameter scale only. The exceptional primes can be
+chosen before the refinement because the determinant forms and
+their fixed constants there are computed for $F$ before the
+affine change. Outside $S$ the change permutes the residue
+classes. There are at most $3^{\omega(n)}=X^{o(1)}$ choices
+for $w$. In the second moment the individual coefficients
+are independent of the coordinates of $m$ and are bounded
+absolutely after expansion.
+
+The only modified local estimate is at a prime $\pi$ dividing
+$n$ but not $n'$ or $h$ or the first root coordinate, and
+symmetrically for $n'$. In the notation of Section~6A write
+$c_1,d_1$ for the two root coordinates to avoid confusion with
+the second value $c$. The rational part of the phase as a
+function of $d_1$ is a nonzero scalar times
+\[
+                         \frac{g c_1w-T}{m},
+\]
+where $T$ here is the linear form in \eqref{rootparam}.
+The numerator is linear with nonzero slope and the quadratic
+denominator has two distinct geometric roots. At least one simple
+pole survives, also after adding the linear twist from completion.
+In particular no nonzero scalar multiple is of the form
+$h_1^p-h_1+\mathrm{constant}$ in residue characteristic $p$.
+The finite-field Weil bound for rational functions
+\cite[Theorem~1.1]{cp} is $O(\sqrt{\N\pi})$ since the degrees are
+bounded. Omitting a possible removable pole costs at most one.
+This includes the case in which the denominator is irreducible
+over the residue field.
+
+The other local estimates, the common-divisor sums and the
+diagonal are unchanged. The resulting exponents after
+Cauchy--Schwarz are bounded by
+\[
+             \max\big\{(1+\mu)/2,\ 7\mu/8+3\nu/2\big\}
+                          +2\eta+o(1).
+\]
+Taking the frequency slack $\eta$ small proves \eqref{mixedrough}.
+We will also use absolute errors for combined squarefree moduli
+$k$ of norm at most $X^{1-\epsilon}$. Indeed counting the
+individual residue classes by lattice cells costs at most
+$X^{o(1)}(1+\sqrt{X/\N k})$ per modulus, giving a power saving
+after summation. This remains true for a divisor-bounded number
+of allocations of its primes.
+
+\textbf{Two sifting systems.}
+Outside $S$ write $n=\N\mathfrak p$ in local formulas and put
+\[
+ g_c(\mathfrak p)=1/n,\qquad
+ g_F(\mathfrak p)=2\mathbf1_{\mathfrak p\in\mathcal B}/n.
+\]
+The first test forbids $c=0$ in the residue field, the second
+the two roots of $F$ at a prime in $\mathcal B$. These tests
+are disjoint at a single prime. Extend the functions
+multiplicatively on squarefree ideals. For fixed $v>0$ the
+individual products satisfy
+\[
+ \begin{aligned}
+ V_c(X^v)&=\prod_{\substack{\mathfrak p\notin S\\n\le X^v}}
+       (1-g_c(\mathfrak p))\sim C_c/(v\mathcal L),\\
+ V_F(X^v)&=\prod_{\substack{\mathfrak p\notin S\\n\le X^v}}
+       (1-g_F(\mathfrak p))\sim C_F/\sqrt{v\mathcal L}.
+ \end{aligned}
+\]
+This follows from \eqref{quarter} and its all-prime version.
+The correction for the joint tests is
+\[
+ J=\prod_{\mathfrak p\in\mathcal B}
+           \frac{1-3/n}{(1-1/n)(1-2/n)}>0
+\]
+by absolute convergence. Fix the exponents
+\[
+ d=0.018,\quad b=0.083,\quad t=0.936,\quad
+ v_0=0.9999,\quad \alpha=0.84
+\]
+and normalize counts throughout by
+\[
+        H=\frac{M_0 C_c C_F J\,e^\gamma\,2\sqrt{e^\gamma/\pi}}
+                         {d\mathcal L^{3/2}} .
+\]
+
+Use the pointwise upper and lower linear sieve weights
+\cite{ford,opera} for the $c$-test and write
+$\ell(s)=f_*(s)/s$, $U(s)=F_*(s)/s$ with the normalization of
+Section~6A. At cutoff $X^d$ and level $X^b$ the weight sums
+in the independent divisibility model are bounded below and
+above respectively by
+\[
+ V_c(X^d)e^\gamma\bigl(\ell(b/d)+o(1)\bigr),\qquad
+ V_c(X^d)e^\gamma\bigl(U(b/d)+o(1)\bigr).
+\]
+Equivalently one can first work with arbitrarily small fixed
+tolerance and take the limit. For the $F$-test use
+\cite[Lemma~1]{fi78}, indexing by rational primes as in Section~15.
+The ratio $g_F/(1-g_F)$ is $2/(n-2)$ on $\mathcal B$,
+so \eqref{quarter} verifies the required half-dimensional
+hypothesis. At cutoff $X^t$ and level $X^v$ with $0<v/t\le2$
+the upper coefficient per unit of initial mass is
+\[
+        \frac{2C_F\sqrt{e^\gamma/\pi}}{\sqrt{v\mathcal L}}(1+o(1)).
+\]
+For $1<v/t\le2$ the lower coefficient has the additional
+factor
+\[
+        \operatorname{arctanh}\sqrt{1-t/v}.
+\]
+These constants follow by integrating (2.3)--(2.4) of
+\cite{fi78} as in Section~15. Both estimates have an additional
+error bounded by the sum of absolute remainders. Nonnegative
+weights are allowed by rational approximation and repetition.
+In both sieves a bound on products of the assigned primes
+translates into the same bound on ideal norms up to $X^{o(1)}$.
+We leave fixed slack in each application and take limits where
+necessary.
+
+\textbf{Separating the two tests above small primes.}
+We detail the reduction to the independent models used for the
+initial lower bound and the later estimate with five marked
+divisors. First impose both tests exactly through
+$w=\mathcal L^{100}$, with density
+\[
+ V_0=\prod_{\substack{\mathfrak p\notin S\\ n\le w}}
+                          (1-g_c(\mathfrak p)-g_F(\mathfrak p)).
+\]
+Consider separated sums in \eqref{mixedrough} on primes above $w$,
+with bounded sieve coefficients, allowing fixed powers of
+$\log w$ and a bounded number of marked divisors of norm $>X^d$.
+The tests at primes dividing $m$ and $n$ are respectively those
+counted by $g_F$ and $g_c$. Here $n$ again denotes the second
+ideal variable. The model for these sums uses the product
+$M_0 V_0 g_F(m)g_c(n)$ even when $m,n$ have a common prime.
+
+To justify the model, first restrict to coprime $m,n$. Expand
+the joint small-prime indicator by inclusion--exclusion through
+$k=\lceil C\log\mathcal L\rceil$ terms, meaning products of at
+most $k$ primes. The pointwise error is bounded by the next
+elementary symmetric sum of the forbidden indicators.
+Every extra modulus has norm at most $w^{k+1}=X^{o(1)}$ and may
+be absorbed into $n$, since its support is disjoint from both
+larger variables. There are at most three residue choices at
+each such prime. Apply \eqref{mixedrough} to the expansion and
+to the error majorant, taking absolute coefficients in the two
+variables for the latter. The same argument works under the
+absolute lattice bound when the total modulus is small enough.
+
+The tail of the model costs less than any fixed negative power
+of $\mathcal L$. Indeed the sum of the two densities through $w$
+is $O(\log\log w)$ and the elementary symmetric sum of order
+$k+1$ is bounded by the corresponding power divided by $(k+1)!$.
+The remaining absolute model sums cost at most
+$O(\mathcal L^{3/2}(\log w)^{O(1)})$ by the two Euler products.
+Any bounded number of marks above $X^d$ introduces bounded
+multiplicity, since all relevant norms are polynomial in $X$.
+For a shared prime the actual term vanishes by disjointness of
+the forbidden residues. Restoring the noncoprime terms to the model
+costs, after division by $M_0$, at most
+\[
+ \ll \mathcal L^{3/2}(\log w)^{O(1)}
+                \sum_{\N\mathfrak p>w}(\N\mathfrak p)^{-2}
+       \ll \mathcal L^{-50}.
+\]
+Crucially we may choose signs on $m$ \emph{after} summing over
+$n$. This gives the sum of absolute errors in the $F$-variable
+required by the half-dimensional sieve after imposing a
+nonnegative weighting in the $c$-variable.
+
+To retain the fixed local density hypotheses of both sieves,
+adjoin independent auxiliary divisibility indicators at all
+omitted primes through $w$, using their original probabilities
+in each separate test. For the linear sieve, average its
+pointwise weights over these auxiliary indicators and divide
+by $V_c(w)$. The resulting weights still majorize and minorize
+the survivor indicator on primes above $w$. Removing the small
+divisors only reduces the support levels. The coefficients grow
+by at most a power of $\log w$, since the sum of the products
+of their probabilities is bounded by the corresponding Euler
+product. For the half-dimensional sieve apply the inequality
+on the enlarged finite probability space and divide by $V_F(w)$.
+Its absolute remainders likewise increase by at most a power
+of $\log w$. We therefore retain the full sieve constants with
+the joint correction
+\[
+                V_0/(V_c(w)V_F(w))=J+o(1).
+\]
+The total mass used in the half-dimensional estimate may be
+replaced by its model mass. The discrepancy is the error at
+$m=1$, multiplied at worst by
+$\sum_{\N m\le X}g_F(m)\ll\sqrt{\mathcal L}$
+on squarefree ideals. This also handles a nonnegative weight
+with very small mass.
+
+\textbf{An initial lower bound.}
+Require no prime divisors of $c$ through $X^d$ and no prime
+divisors of $F(c)$ in $\mathcal B$ through $X^t$. Following
+the joint small-prime tests, use the upper and lower linear
+weights $U_c,L_c$ at level $X^b$. Both $U_c$ and $U_c-L_c$
+are nonnegative. Sum the first against the indicator of survival
+in the $F$-test using the lower half-dimensional sieve at level
+$X^{v_0}$, and subtract the second against the same indicator
+using the upper half-dimensional sieve at that level.
+This bounds the desired count from below since the difference
+of the two weights is $L_c$. The mixed estimate applies since
+$v_0<1$ and $7v_0+12b=7.9953<8$.
+
+In the resulting model the coefficient of the upper weight
+mass is proportional to
+$\operatorname{arctanh}\sqrt{1-t/v_0}-1<0$, so we use its
+\emph{upper} estimate. The coefficient of the lower weight
+mass is positive. Consequently the lower limit after division
+by $H$ is at least
+\[
+ G=\frac{\ell(b/d)
+       -(1-\operatorname{arctanh}\sqrt{1-t/v_0})\,U(b/d)}
+                   {\sqrt{v_0}}.
+ \tag{15B.2}\label{roughstart}
+\]
+
+\textbf{An upper sieve for a large inert divisor.}
+If a survivor still has a factor of $F(c)$ in $\mathcal B$,
+the number of such factors counted with multiplicity is even,
+by Section~14. Since $\N F(c)<X^2$, a least such prime
+$\mathfrak l$ satisfies
+\[
+               t<u=\log\N\mathfrak l/\mathcal L<1.
+\]
+Fix a small $\sigma>0$ with $2\sigma<d$. First take
+$t<u\le1-\sigma$ and partition this interval into fixed narrow
+bins. In a bin of upper endpoint $u_1$ count every marked
+$\mathfrak l$ in the bin, dropping the minimality restriction.
+In a Selberg upper sieve on the other variables put
+\[
+            h=h(u_1),\qquad h(u)=b+\tfrac7{12}(1-u).
+\]
+The forbidden proportions at primes outside $S$ are now
+\[
+       g(\mathfrak p)=g_c(\mathfrak p)\mathbf1_{n\le X^d}
+                    +g_F(\mathfrak p)\mathbf1_{n\le X^t}.
+\]
+The linear combination here counts a union of disjoint residues.
+In this estimate there is no preliminary small-prime cutoff.
+
+Use the Selberg square as in Section~15, supported before
+squaring on squarefree ideals of norm at most $X^{h/2}$.
+Its main cost per unit of marked mass is $1/\mathcal G(h)$, where
+\[
+ \mathcal G(h)=
+    \sum_{\substack{\N j\le X^{h/2}\\j\ {\rm squarefree}}}
+       \prod_{\mathfrak p\mid j}\frac{g(\mathfrak p)}
+                                      {1-g(\mathfrak p)}
+\]
+and $g$ is zero on $S$. The coefficients before squaring are
+bounded by $\prod_{\mathfrak p\mid j}(1-g(\mathfrak p))^{-1}$,
+as follows by inversion in the Selberg square of Section~15.
+After squaring the coefficient at an ideal of norm at most
+$X^h$ is still divisor-bounded. This ideal is coprime to the
+mark since $h<t$. The coefficients are common to the whole bin.
+Sum over the marked primes using \eqref{mixedrough} with
+$\mu=u_1$, $\nu=h$. The two inequalities there hold since
+$u_1\le1-\sigma$ and $7u_1+12h=7+12b<8$. We use cancellation
+in the second variable here. Taking absolute errors separately
+for its individual moduli would lose this estimate.
+
+\textbf{The Selberg denominator.}
+First replace $g$ by $g_\infty=g_c+g_F$ without cutoffs off
+$S$, and write $a_j$ for the corresponding summand, zero on
+nonsquarefree ideals. We claim that as $y\to\infty$,
+\[
+ S_\infty(y):=\sum_{\N j\le y} a_j
+       \sim \frac{(\log y)^{3/2}}
+           {\Gamma(5/2)e^{3\gamma/2} C_c C_F J}.
+ \tag{15B.3}\label{roughsel}
+\]
+Indeed the full product of $1-g_\infty$ through $y$ is
+asymptotic to $C_c C_F J/(\log y)^{3/2}$. For $s>0$ put
+$\mathcal D(s)=\sum_j a_j(\N j)^{-s}$. As $s\downarrow0$,
+\[
+ \log\mathcal D(s)=
+ \sum_{\mathfrak p}(\N\mathfrak p)^{-s}
+           \log(1+a_{\mathfrak p})+o(1).
+\]
+The difference at each prime tends to zero and is bounded by
+$O((\N\mathfrak p)^{-2})$. The partial sums of
+$\log(1+a_{\mathfrak p})$ through $y$ equal
+$\tfrac32\log\log y-\log(C_c C_F J)+o(1)$.
+Partial summation and
+$\int_0^\infty e^{-v}\log v\,dv=-\gamma$ therefore give
+\[
+             \mathcal D(s)\sim C_*s^{-3/2},\qquad
+             C_*=\frac{e^{-3\gamma/2}}{C_c C_F J}.
+\]
+
+For completeness, the positive-coefficient Tauberian step can
+be seen by placing mass $a_j z_j/(C_*Y^{3/2})$ at
+$z_j=(\N j)^{-1/Y}$ in $[0,1]$, with $Y=\log y$.
+The moment of each integer order $k\ge0$ tends to
+$(k+1)^{-3/2}$ by applying the last estimate at $(k+1)/Y$.
+These are the moments of
+$(-\log z)^{1/2}\,dz/\Gamma(3/2)$.
+Polynomial approximation gives weak convergence, and the limiting
+measure has no atom at $e^{-1}$. Integrating
+$z^{-1}\mathbf1_{z\ge e^{-1}}$ gives $1/\Gamma(5/2)$ in the
+limit, proving \eqref{roughsel}.
+
+Put $w=h/2<t$. For $\N\mathfrak p\le X^w$ the only restriction
+to restore is the cutoff $X^d$ in the $c$-test.
+For $\N\mathfrak p>X^d$ the decrease in $g/(1-g)$ is
+$1/\N\mathfrak p+O((\N\mathfrak p)^{-2})$.
+Bound the total decrease by marking one changed factor and
+using the full sum on its cofactor. This gives
+\[
+ \begin{aligned}
+ \frac{\mathcal G(h)}{S_\infty(X^w)}
+ &\ge 1-
+ \sum_{X^d<\N\mathfrak p\le X^w}
+  \frac{S_\infty(X^w/\N\mathfrak p)}
+       {\N\mathfrak p\, S_\infty(X^w)}+o(1)\\
+ &=P(h)+o(1),\qquad
+ P(h)=1-\int_{2d/h}^1\frac{(1-v)^{3/2}}v\,dv .
+ \end{aligned}
+\]
+For the last step use \eqref{roughsel} and prime ideal partial
+summation. Near the upper endpoint the Euler product bound
+$S_\infty(y)\ll(1+\log y)^{3/2}$ suffices. The function $P$
+is positive on this interval, as verified below.
+
+Each prime $\mathfrak l$ in the bin has marked mass
+$2M_0/\N\mathfrak l$. Sum over the bins using \eqref{quarter}
+and then let the mesh tend to zero. In units of $H$, the upper
+cost of this range is at most
+\[
+ I=\int_t^1\frac{3\pi}{2\sqrt2}\,
+             \frac{d\,du}{2u\,h(u)^{3/2}P(h(u))},
+ \tag{15B.4}\label{roughlarge}
+\]
+where we have increased the endpoint to one in the integral.
+The two roots on a set of density $1/4$ contribute $du/(2u)$.
+The numerical factor is
+$\Gamma(5/2)2^{3/2}/(2/\sqrt\pi)=3\pi/(2\sqrt2)$.
+
+\textbf{The endpoint without distribution at level one.}
+Suppose the least prime from $\mathcal B$ dividing $F(c)$
+has $u>1-\sigma$. There are at least two such factors counted
+with multiplicity. Their product has norm exceeding
+$X^{2-2\sigma}$, so every remaining prime factor has norm at
+most $X^{2\sigma}$. Drop the marked prime entirely. Sift on
+the original progression, excluding zero for $c$ through $X^d$
+and the two roots of $F$ on $\mathcal B$ through $X^d$.
+In addition exclude the two roots at primes split in both
+extensions in the range $(X^{2\sigma},X^d]$.
+
+Use the elementary Selberg upper bound of Section~15 with
+support through $X^{0.20}$ before squaring. The expected log
+norm of the squarefree divisor in its Euler product is at most
+$2d\mathcal L+O_{T,r}(1)$, since the two kinds of root primes
+together have density $1/2$. Markov's inequality retains a fixed
+positive fraction of the unrestricted product. The lattice
+errors for moduli through $X^{0.40}$ save a power of $X$.
+The extra restriction at the primes split in both fields gives
+a factor asymptotic to $\sqrt{2\sigma/d}$ by the analogue of
+\eqref{quarter}. This costs $O(\sqrt\sigma\,H)$ with an implied
+constant independent of small fixed $\sigma$, for $X$ sufficiently
+large in terms of $\sigma$. In particular the use of
+\eqref{mixedrough} stops strictly before level one.
+
+After these deletions no prime of $\mathcal B$ divides $F(c)$.
+By Theorem~\ref{progressioncriterion} all the remaining $c$
+are attainable. With an arbitrary clear starting class they are
+clear by the fixed local conditions and the same exclusion.
+
+\textbf{Removing square factors of the rational norm.}
+A repeated rational prime in $\N c$ requires either divisibility
+of $c$ by a rational prime $p$, or divisibility by the square
+of a prime above a split $p$. The ramified prime has already
+been excluded. In these cases $X^{d/2}<p\le\sqrt X$ by the
+small-prime condition on $c$. The lattice count per ideal is
+$O(X/p^2)$, since its norm is $p^2$. Summation costs
+$O(X^{1-d/2})=o(H)$. Each remaining norm is a product of
+distinct split rational primes above $X^d$.
+
+\textbf{Five marked prime divisors.}
+Suppose $c$ has at least eight distinct prime factors. For each
+ordered tuple of five distinct factors put
+\[
+  u_i=\log\N\mathfrak p_i/\mathcal L,\qquad
+  s=\sum_{i=1}^5 u_i,\qquad \omega=(1-s/\alpha)_+ .
+\]
+The sum of these weights is at least
+\[
+                  (8)_5\bigl(1-5/(8\alpha)\bigr)>0,\qquad
+                  (8)_5=8\cdot7\cdot6\cdot5\cdot4.
+\]
+Indeed choose any eight factors. Their exponents sum to at most
+one. A uniformly chosen ordered five-tuple from them has mean
+exponent sum at most $5/8$, and $\omega\ge1-s/\alpha$.
+
+For an upper bound on the weighted tuple sum retain just the
+initial tests on $c$ through $X^d$ and on $F(c)$ through $X^t$.
+Split the region $u_i>d$, $s<\alpha$ into fixed fine boxes,
+allowing an upper cover at the boundary. In each box use an
+upper linear sieve for $c$ at level $X^{4d}$ in addition to
+the five marked divisors. Its weight is nonnegative, so we
+can use the upper half-dimensional sieve on the $F$-side at
+level
+\[
+      X^{1-4d-s_{\max}-\epsilon},
+\]
+where $s_{\max}$ is the sum of the upper endpoints. With
+sufficiently fine boxes and small fixed $\epsilon>0$ the
+exponent is positive since $4d+\alpha<1$. Its ratio to $t$
+is less than two. The marks all exceed $X^d$. The number of
+ways to extract five of them from any combined $c$-modulus
+is bounded in terms of $d$. The separation of the two tests
+above small primes works as before. This time absolute lattice
+errors suffice, since the combined modulus has norm at most
+$X^{1-\epsilon/2}$ including the small-prime expansion and
+the indexing losses.
+
+Use the lower endpoints for the weight and the upper endpoints
+in the loss of level. Each mark contributes $du_i/u_i$ in the
+limit by prime ideal partial summation. Repeated prime ideals
+may be dropped in the main term at negligible cost since
+$\sum_{\N\mathfrak p>X^d}(\N\mathfrak p)^{-2}=o(1)$.
+Let the mesh and then $\epsilon$ tend to zero. After dividing
+by the lower weight per excluded value the upper cost in units
+of $H$ is
+\[
+ J_5=
+ \frac{U(4)}{(8)_5(1-5/(8\alpha))}
+ \int_{\substack{u_i\ge d\\s\le\alpha}}
+       \frac{1-s/\alpha}{\sqrt{1-4d-s}}
+                      \prod_{i=1}^5\frac{du_i}{u_i}.
+ \tag{15B.5}\label{roughmarks}
+\]
+The denominator under the square root stays bounded away from
+zero. The calculation only counts marked divisors by congruences,
+so no independence of the large prime factors of one element
+is needed.
+
+\textbf{Directed numerical bounds.}
+In \texttt{RoughValues.py} the mesh is $1/K$ for $K=10^5$ and
+the integer scale is $S_0=10^{14}$. The three bounds are
+\[
+ \begin{aligned}
+ G&\ge 14018554212247/S_0,&
+ I&\le 8428696302672/S_0,&
+ J_5&\le 4730696435649/S_0.
+ \end{aligned}
+\]
+For \eqref{roughstart} use the directed delay recurrence of
+Section~6A. Bound $\operatorname{arctanh}x$ below by
+$x+x^3/3+x^5/5$, with $x=\sqrt{1-t/v_0}$ rounded down.
+The numerator is positive even with these bounds, so dropping
+$1/\sqrt{v_0}$ preserves the lower estimate.
+
+For \eqref{roughlarge} take left endpoints for $u$ and $P(h(u))$
+and the right endpoint for $h(u)^{3/2}$ in the denominator.
+Indeed $h$ decreases, and $P(h(u))$ increases. With
+$z=1-2d/h$ the subtracted integral in $P(h)$ equals
+\[
+  2\sqrt z \sum_{j\ge0}\frac{z^{j+2}}{2j+5}.
+\]
+Keep the first 24 terms and bound the remaining series inside
+the sum by $z^{26}/(53(1-z))$. This gives a positive lower
+bound for $P$ throughout. Use $\pi<22/7$ in the numerator.
+
+Finally put $H_0(v)=1$ for $v\ge0$, and for $j\ge1$ define
+\[
+ H_j(v)=\int_{\substack{u_i\ge d\\\sum_{i=1}^j u_i\le v}}
+                   \prod_{i=1}^j\frac{du_i}{u_i}.
+\]
+On $v>jd$ we have $v H_j'(v)=jH_{j-1}(v-d)$ by writing $v$
+as the sum of the coordinates on the boundary and using symmetry.
+Integrate from $jd$ with the right endpoint in the increasing
+numerator and the left endpoint in the denominator. At $j=5$
+insert the remaining weight in \eqref{roughmarks}, taking its
+numerator on the left and denominator on the right.
+All rounding is outwards in integer arithmetic.
+
+Consequently
+\[
+             G-I-J_5\ \ge\ \frac{859161473926}{10^{14}}
+                              >\frac1{125}.
+\]
+First choose $\sigma$ small enough to absorb the endpoint cost,
+then take the fixed tolerances and mesh errors small enough
+to leave a positive margin. The surviving weight is $\gg H$.
+Each parameter $v$ contributes at most one and gives a different
+$c$, which proves both lower bounds.
+\end{proof}

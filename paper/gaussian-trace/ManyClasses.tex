@@ -1,0 +1,295 @@
+\phead{16A}{Many conjugacy classes with the same local data}
+
+Can the obstruction of Section~16 persist for arbitrarily large
+determinants, even if another integral matrix of the same determinant
+realizes the prescribed pair? In fact it can persist in many distinct
+integral conjugacy classes. In these classes a splitting exists, but
+every splitting has to use a large odd prime.
+
+\renewcommand{\thesupp}{16A}
+\begin{supp}\label{familyclasses}
+Fix $0<\epsilon<2/3$, set $a=2/3-\epsilon/2$ and $P=H^a$.
+For every sufficiently large $H$ there are
+$\gg_\epsilon H^2/\log H$ distinct odd nonsquares $D$ of modulus
+$\asymp H^2$ with the following property. For each $D$ there are
+$\gg_\epsilon P/(\log H)^2$ pairwise $\mathrm{GL}_2(R)$-inequivalent
+matrices $T\equiv I\bmod \rho$ of height $|T|\asymp H$ with
+$Q(T)=D$ satisfying all three assertions below.
+\begin{enumerate}
+\item The equations $Q(W)=\rho$, $Q(T-W)=3$ are soluble at every
+localization at a prime and modulo every nonzero ideal, but have no
+integral solution.
+\item There is an integral splitting with $Q(W)=\rho$ and $Q(T-W)$
+an odd prime of norm in $(H^2P,2H^2P]$.
+\item In every integral prime splitting, the unique odd prime value
+has norm greater than $H^{2/3-\epsilon}$.
+\end{enumerate}
+Each such $D$ also has a representative $T_0\equiv I\bmod\rho$ with
+$Q(T_0)=D$ realizing $(\rho,3)$ integrally.
+\end{supp}
+
+The height is the maximum entry modulus. The bound in the theorem
+concerns the target. We impose no height bound on its summands.
+Section~15A has a different advantage, giving many distinct prime
+values per target on a fixed slice.
+
+\begin{proof}
+Write $K=\mathbb Q(i)$, $r=\rho$ and $C=r+3=4+i$.
+Here $3$ is inert over $\mathbb Q$ and $\N C=17$.
+
+\textbf{A change of lattice.}
+Choose odd $t\in CR$ of modulus $\asymp H$. Put
+\[
+ T_0=(t,2,C-t^2)=(0,1,r)+(t,1,3-t^2),\qquad
+ D=2C-t^2.
+\]
+Both $T_0\equiv I\bmod\rho$ and $Q(T_0)=D$ are immediate.
+The odd number $D$ is nonsquare for $H$ large. Indeed if $D=y^2$
+then $(y-it)(y+it)=2C$, allowing only finitely many $t$.
+
+Take one generator $\pi$ of a prime ideal with $P<\N\pi\le2P$.
+Suppose we have $k\in R$ for which $\lambda=t+2k$ satisfies
+$\lambda^2\equiv D\bmod\pi$ and $\pi\nmid\lambda$. Then
+\[
+ B_\pi=\begin{pmatrix}1&0\\k&\pi\end{pmatrix},\qquad
+ V=\frac{C-t^2-2kt-2k^2}{\pi},\qquad
+ T_\pi=B_\pi^{-1}T_0B_\pi=(\lambda,2\pi,V).
+\]
+Since $2\pi V=D-\lambda^2$, this is integral. Also $V$ is even
+by its numerator and $T_\pi\equiv I\bmod\rho$.
+
+Away from $(\pi)$ the matrix $B_\pi$ is invertible. At $(\pi)$
+use the intertwining matrix
+\[
+ U=B_\pi^{-1}\big(T_0+(\lambda+\pi u)I\big),\qquad
+ \det U=\frac{(\lambda+\pi u)^2-D}{\pi}.
+\]
+The lower row is $(V-ku,u)$ and the upper row is integral. Modulo
+$\pi$ the determinant has nonzero linear coefficient $2\lambda$,
+so some $u$ makes it a unit locally. Thus $T_\pi$ and $T_0$ are
+locally conjugate everywhere. Transport the displayed splitting of
+$T_0$ and combine its local images by the Chinese remainder theorem
+for each prescribed modulus. This gives both congruences at once.
+
+For $x^2\equiv r\bmod\pi$ set $\delta=k-x$. A different splitting
+is given by
+\[
+ W=(x,\pi,(r-x^2)/\pi),\qquad Q(W)=r,\qquad
+ Q(T_\pi-W)=3+2\delta(t+\delta).
+ \tag{16A.1}\label{familyprime}
+\]
+We will make the last value prime. Replacing $k$ by $k+\pi u$
+amounts to multiplying $B_\pi$ on the right by
+$\left(\begin{smallmatrix}1&0\\ u&1\end{smallmatrix}\right)$.
+Transport both summands by the same conjugation. Rounding on the
+lattice $2\pi R$ allows $|\lambda-it|\ll|\pi|$. Now
+$2\pi V=2C+(it)^2-\lambda^2$ gives $|V|\ll H$ and
+$|\lambda|\asymp H$, proving the stated height bound.
+
+\textbf{Different primes give different classes.}
+Fix $t$. If $T_\pi U=U T_{\pi'}$ for a unimodular $U$ and two
+distinct prime ideals, the integral matrix
+$B_\pi U\operatorname{adj}(B_{\pi'})$ commutes with $T_0$ and has
+determinant $\eta\pi\pi'$ for a unit $\eta\in R^\times$.
+The centralizer over $K$ is $K[I,T_0]$ since $T_0$ has irreducible
+quadratic minimal polynomial. The commuting matrix is
+$(x I+y T_0)/2$, where $x$ is its trace and $y$ its upper right
+entry. In particular $x,y\in R$ and
+\[
+ x^2-D y^2=4\eta\pi\pi'.
+\]
+
+Set $s=it$ and choose a square root of $D=s^2+2C$ such that
+$|s+\sqrt D|\asymp H$. Write $E=s+\sqrt D$, so the norm to $K$
+is $-2C$. In the order $R[\sqrt D]$ the element
+\[
+ \frac{E^2}{2C}=1+\frac{s^2}{C}+\frac{s}{C}\sqrt D
+\]
+is a unit of norm one since $C\mid t$. Put $M=|E|/\sqrt{|2C|}
+\asymp H$. In the two embeddings over $K$ the normalized absolute
+values for $E$ are $M$ and $M^{-1}$. If the absolute values of
+$x+y\sqrt D$ are $b_1,b_2$, take $2j+e$, $j\in\Z$, $e\in\{0,1\}$,
+nearest to $\log(b_2/b_1)/(2\log M)$. Then
+\[
+ x'+y'\sqrt D=(x+y\sqrt D)\left(\frac{E^2}{2C}\right)^j E^e
+       \in R[\sqrt D]
+\]
+has both absolute values $\ll\sqrt{b_1b_2 M}\ll\sqrt{PH}$.
+Subtracting the two conjugates gives $|y'|\ll\sqrt{P/H}<1$.
+But $y'=0$ would make $4\eta\pi\pi'(-2C)^e$ a square, contrary
+to its valuation one at $(\pi)$ for large $H$.
+
+\textbf{How many classes can realize one pair?}
+For any odd nonsquare $D$ of modulus $\asymp H^2$, fix an associate
+$r'$ of $\rho$ and $0<\N p\le H^2$. We show that the number of
+integral conjugacy classes of $T$ with $Q(T)=D$ realizing $(r',p)$
+is $O_\nu(H^\nu)$ for each fixed $\nu>0$, uniformly in these data.
+It suffices to count simultaneous conjugacy classes of pairs $(T,W)$.
+
+First fix $W$ with $Q(W)=r'$. Write $\theta=\sqrt{r'}$ and
+$L=K(\theta)$. The relation $W^2=r'I$ identifies $K^2$ with a
+one-dimensional vector space over $L$, with $W$ acting by $\theta$.
+The order $R[\theta]$ is maximal. Its discriminant $4r'$ is a unit
+at the odd places. At $\rho$ the polynomial is Eisenstein and, with
+the valuation of $\theta$ normalized to one, the nonzero terms
+of $a+b\theta$ for $a,b\in K$ have opposite valuation parity.
+Thus integrality there forces integrality of both coefficients.
+The original lattice gives a fractional ideal of this maximal order.
+By finiteness of its class group there are only finitely many choices
+up to multiplication by $L^\times$. Fix a representative $J$ of each,
+with a fixed $R$-basis.
+
+Write $\overline{\phantom b}$ here for conjugation over $K$.
+Every trace-zero $K$-linear endomorphism of $L$ is of the form
+\[
+ T(v)=A\theta v+b\bar v,\qquad A\in K,\quad b\in L .
+\]
+Indeed multiplication and multiplication after conjugation span the
+endomorphisms as complementary two-dimensional spaces over $K$.
+The latter maps have trace zero. Squaring $T$ and $T-W$ gives
+\[
+ 2r'A=D+r'-p=h,\qquad b\bar b=D-\frac{h^2}{4r'}\ne0.
+\]
+The last inequality follows because $4r'D$ has odd valuation at
+$\rho$. A fixed nonzero $c_J\in R$ makes $c_Jb$ integral for all
+$T$ preserving $J$, by clearing denominators of the fixed linear
+map from matrices in its chosen basis to $b$. We can take
+$2r'\mid c_J$. The principal ideal $(c_Jb)$ divides the ideal of
+$c_J^2(D-h^2/(4r'))$ in $L$. Its absolute norm is bounded by
+a fixed power of $H$. The elementary divisor bound in this fixed
+degree-four field gives $O_\nu(H^\nu)$ possibilities. For example,
+over each rational prime there are at most four prime ideals,
+so a fixed power of the rational divisor bound suffices.
+
+For a fixed principal ideal the possible $b$ differ by units of norm
+one over $K$. Multiplication by any such unit $u$ preserves $J$ and
+commutes with $W$. Conjugating $T$ by this multiplication replaces
+$b$ by $bu^2$. The group of norm-one units is finitely generated
+by Dirichlet's theorem \cite{units}, hence finite modulo squares.
+This proves the claim, uniformly since only four values of $r'$
+and finitely many lattices $J$ occur.
+
+\textbf{Counting split targets.}
+Choose one generator for each prime ideal $(\pi)$ with
+$P<\N\pi\le2P$ split in $K(\sqrt r)$, omitting the primes over
+$6C$. There are $\gg P/\log P$ choices by the prime ideal theorem
+in fixed ray classes, as in Section~15. Fix a root $x_\pi$ of $r$
+in the residue field. In that field count pairs satisfying
+\[
+ \lambda_0^2+t_0^2=2C,\qquad \lambda_0\ne0.
+\]
+There are $\N\pi+O(1)$, since the factors
+$\lambda_0\pm it_0$ have fixed nonzero product and determine the
+pair. Set $\delta_0=(\lambda_0-t_0)/2-x_\pi$. Omit $\delta_0=0$
+and omit
+\[
+ 3+2\delta_0(t_0+\delta_0)=(\lambda_0-x_\pi)^2=0 .
+\]
+Each exclusion cuts the conic by a line and costs $O(1)$ points.
+For the same reason each given $\delta_0$ occurs at most twice.
+
+Choose a single lift for each $\delta_0$ with
+\[
+ \delta\equiv0\bmod C,\qquad
+ \delta\equiv1\bmod3,\qquad \delta\equiv\delta_0\bmod\pi,
+ \qquad |\delta|\asymp\sqrt P.
+\]
+Indeed a translated lattice $3C\pi R$ has a representative within
+$|3C\pi|/\sqrt2$ of zero. Adding twice the generator gives both
+size bounds. Let $t$ vary subject to
+\[
+ t\equiv t_0\bmod\pi,\qquad t\equiv0\bmod C,\qquad t\equiv1\bmod\rho.
+\]
+Then $p=3+2\delta(t+\delta)$ runs bijectively over one residue
+class modulo $\mathfrak m=(2\delta C\rho\pi)$. This class is
+reduced. At primes dividing $\delta$ it is $3$, a unit there
+since $3\nmid\delta$. These primes include the divisor of $C$.
+It is odd and is nonzero modulo $\pi$ by construction. Lift
+$x_\pi$ to $x\in R$ and take $k=x+\delta$. The required residue
+of $\lambda$ is then $\lambda_0$, so \eqref{familyprime} applies.
+
+Put $Y=H^2P$. A prime $p$ in the class with $Y<\N p\le2Y$
+gives $|t|\asymp H$ by the formula for $p$, since
+$|\delta|\asymp\sqrt P=o(H)$. There are $\gg P^2/\log P$
+classes counted with multiplicity. Their moduli have norm
+$\asymp P^2$ and bounded multiplicity as ideals. Indeed each
+has only boundedly many prime divisors of norm $>P$. Once
+$(\pi)$ is specified the modulus fixes $\delta$ up to a unit,
+and the residue $\delta_0$ accounts for at most two pairs.
+
+Since $2a<1+a/2$, the norms of these moduli are
+$O(Y^{1/2-c})$ for some $c=c(\epsilon)>0$.
+Huxley's theorem \cite[Theorem~2.2]{akbary} applies at both
+endpoints. By the generator count of Section~15 the main term per
+class is
+\[
+ \frac{4(\operatorname{Li}(2Y)-\operatorname{Li}(Y))}
+ {\varphi(\mathfrak m)}\gg\frac{Y}{P^2\log Y}.
+\]
+The sum of the absolute errors, even with our bounded multiplicities,
+is $O_{\epsilon,A}(Y/(\log Y)^A)$ for every fixed $A$.
+Taking $A>2$ leaves $\gg_\epsilon H^2P/(\log H)^2$ triples
+$(t,\pi,\lambda_0)$. At fixed $t,\pi$ there are at most two
+choices of $\lambda_0$. Thus there are as many pairs $(t,\pi)$
+up to a constant.
+
+There are $O(H^2)$ possible $t$, each with $O_\epsilon(P/\log H)$
+primes. Discard $t$ with fewer than $c_\epsilon P/(\log H)^2$
+distinct primes for a sufficiently small positive $c_\epsilon$.
+At least a fixed fraction of the pairs remains, on
+$\gg_\epsilon H^2/\log H$ different $t$. At most two give the
+same $D$. For each retained $D$, fix one such $t$ and use one
+matrix for each of its primes. These classes are inequivalent
+and all have the splitting \eqref{familyprime} with a prime of the
+required norm.
+
+Finally, by Proposition~\ref{parity} any splitting uses exactly
+one associate of $\rho$. Taking $0<\nu<\epsilon/2$, the class
+bound above excludes at most
+\[
+ O_\nu(H^{2/3-\epsilon+\nu})
+       =o_\epsilon(P/(\log H)^2)
+\]
+classes per $D$ that admit \emph{any} odd prime of norm at most
+$H^{2/3-\epsilon}$. This removes, in particular, every class
+realizing $(r,3)$ for large $H$. All the retained classes satisfy
+the three assertions, and $T_0$ supplies the complementary class.
+\end{proof}
+
+\textbf{An explicit comparison.}
+For a small example take $t=-1+4i=iC$, $k=-1-2i$, $\pi=1+6i$.
+Then
+\[
+ D=23+10i,\qquad T_0=(t,2,C-t^2),\qquad T_\pi=(-3,2+12i,1-i).
+\]
+Here $\N D=629$ is nonsquare, $\N\pi=37$ and $\lambda=-3$ is
+a unit modulo $\pi$. The pair $(\rho,3)$ works integrally for
+$T_0$ and locally for $T_\pi$. For $T_\pi$ the integral choice
+$W=(-3-i,1+6i,-1+i)$ gives the alternative pair
+$(\rho,13+10i)$, the second norm being the rational prime $269$.
+
+To exclude $(\rho,3)$ integrally for $T_\pi$, transpose it so that
+$u=1-i$. Now $h=21+11i$ and $K=660-536i$ in the notation of
+Section~12. Use $s=5+i$, $l=-1$, so $s^2-Dl^2=1$ and
+$A=s^2+Dl^2=47+20i$, $B=sl=-5-i$. For a solution minimizing
+$\N w$, the descent of Section~16 gives
+\[
+ (2\N A-3)(\N w)^2\le2\N(B^2K)=977355392<5215\cdot433^2,
+ \qquad 2\N A-3=5215.
+\]
+It follows successively that
+\[
+ \begin{aligned}
+ \N w&\le432,\\
+ (\N y)^2&\le2\N K+2\N(4D)\cdot432^2=3757813664<61302^2,\\
+ \N(2D)\,\N a&\le 2\cdot61301+2\N(uh)=124850<50\N(2D).
+ \end{aligned}
+\]
+For the $149$ Gaussian integers with $\N a\le49$, test
+$Z=Da^2-uha+u^2\rho$. A solution would give $Z=w^2$. Only
+two choices give $\N Z=n^2$ with $n$ a nonnegative integer,
+and neither gives $2(n+\operatorname{Re}Z)$ square, as would
+be required by $2(n+\operatorname{Re}Z)=(2\operatorname{Re}w)^2$.
+This proves nonexistence for that pair. The individual example
+and the rejection test have Lean proofs. The asymptotic family in
+Theorem~\ref{familyclasses} is a paper argument.

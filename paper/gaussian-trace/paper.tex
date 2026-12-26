@@ -1,0 +1,470 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Traceless splittings with Gaussian prime determinants},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace GAUSSIAN INTEGERS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{supp}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\phead}[2]{\section*{\color{ink}#1\enspace #2}%
+  \addcontentsline{toc}{section}{#1 #2}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathrm N}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\rhop}{(\rho)}
+\newcommand{\upstream}{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/489e07855e437a55eb5760ed3e3204f866c2d5dd/lean/Conjectures/Goldbach/AntoMatSltwoEisensteinPrimeDetUniversalConjecture}
+\linespread{1.1}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}Traceless splittings with Gaussian\\prime determinants\par}
+\medskip
+{\large lfalive}\hfill{\small First draft 20 December 2026, first public preprint 26 December 2026}
+\medskip
+
+\textbf{Abstract.}
+We ask when a traceless Gaussian integer matrix $T$ of order two
+splits into two traceless matrices with prime determinants. Write
+$Q=-\det$ and $\rho=1+i$. A splitting exists whenever
+$T\not\equiv I\bmod\rho$ or $Q(T)$ is a square.
+In the remaining case two effects occur.
+
+First, even for the fixed prime pair $(\rho,3)$ there are integral
+conjugacy classes with the same $Q$-value and the same local data
+but different answers. For $0<\epsilon<2/3$ and every sufficiently
+large $H$, there are $\gg_\epsilon H^2/\log H$ nonsquare $Q$-values,
+each with $\gg_\epsilon H^{2/3-\epsilon/2}/(\log H)^2$ inequivalent
+targets of height $\asymp H$ realizing this pair locally everywhere
+but never integrally. All these targets split with another pair,
+and every splitting uses an odd prime of norm $>H^{2/3-\epsilon}$.
+
+Second, for each remaining target we obtain $\gg_T\sqrt X/\log X$
+distinct second norms in $(X/3,X]$ with first value $\rho$.
+Each norm is a product of at most two distinct split rational primes
+above $X^{1/8}$. With up to seven factors above $X^{0.018}$ we
+obtain $\gg_T X/(\log X)^{3/2}$ attainable second values,
+the correct order at this cutoff. A single prime is still open.
+For each $\epsilon>0$ all but $O(X^{6-\delta})$ targets in the
+identity class of heights $(X/2,X]$ have splittings of height $O(X)$
+with first value $\rho$ and at least $X^{1-\epsilon}$ distinct second
+primes, for an absolute $\delta>0$. We also obtain a power saving
+on each slice in this class with fixed diagonal and fixed nonzero upper entry.
+A progression criterion and a half-dimensional sieve reduce a
+pointwise test to separating candidates with zero or two inert
+obstructions. In the identity class Lean covers $|\det T|\le16$
+and an external calculation reaches $4096$. The unrestricted
+assertion remains open. Section~17A shows why a change of
+parameters does not suffice. With first value fixed at $\rho$, a
+nonconstant second value in one rational parameter has even degree.
+Every polynomial family with quadratic second value in two parameters
+factors through one affine-linear form.
+
+\phead{1}{The restriction on the two traces}
+Write $R=\Z[i]$, $\rho=1+i$ and $\N(w)=w\bar w$. Use coordinates
+\[
+ A(z,u,v)=\begin{pmatrix}z&u\\v&-z\end{pmatrix},
+ \qquad Q(z,u,v)=-\det A(z,u,v)=z^2+uv.
+\]
+We identify each triple with its matrix. Multiplication by a unit preserves
+primality. Thus we seek $A=X+Y$ with $Q(X),Q(Y)$ prime in $R$.
+Neither distinctness nor a choice of associates is required. The words
+\emph{even} and \emph{odd} refer to reduction in $R/\rhop=\F_2$.
+
+In the full matrix ring, Hu's criterion \cite[Theorem 3.1]{hu} gives
+a decomposition of a nonzero $2\times2$ matrix over a principal ideal
+domain with determinants $p,q$ precisely when the gcd of the entries
+divides $p-q$. In particular we can prescribe $p=q$. The trace
+restriction on both summands changes this conclusion.
+
+\begin{prop}\label{parity}
+If $A\equiv I\bmod\rho$, any decomposition with prime determinants has
+exactly one determinant associated to $\rho$.
+\end{prop}
+\begin{proof}
+Here $z$ is odd and $u,v$ are even. For $X=(t,a,c)$, reduction gives
+$Q(X)\equiv t+ac$ and $Q(A-X)\equiv 1+t+ac$. Exactly one vanishes.
+The only prime elements vanishing in this field are the associates of
+$\rho$.
+\end{proof}
+
+\phead{2}{A quadratic condition in the other seven classes}
+The Eisenstein integer argument in \cite{eis} uses a change of basis
+to make the upper entry a multiple of $2$. It then takes both upper
+entries equal to half the target entry. That construction uses the
+bijectivity of squaring modulo $2$ in the field of four elements.
+In $R/(2)$ the class of $\rho$ is nonzero and squares to zero. We
+instead take one upper entry equal to $1$.
+
+\begin{lem}\label{normal}
+Suppose $A\ne0$ and $A\not\equiv I\bmod\rho$. Transposition and
+conjugation by unimodular matrices reduce the problem to one with
+$u\notin\{0,1\}$ and either $u$ odd or $z,u,v$ all even.
+\end{lem}
+\begin{proof}
+Each operation is invertible, preserves trace zero and preserves $Q$.
+If some off-diagonal entry is odd, transpose as needed. When $u=1$,
+conjugate by $\operatorname{diag}(1,-1)$ to replace $u$ by $-1$.
+If both off-diagonal entries are even, so is $z$.
+We may again transpose if needed. When both off-diagonal entries vanish,
+the diagonal parameter $z$ is nonzero. Conjugation by
+$\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ gives
+lower entry $2z\ne0$, which transposition brings to the upper position.
+\end{proof}
+
+For $A=0$ we can take $X=(0,1,p)$ and $Y=-X$ for any prime $p$.
+For a normalized nonzero target define
+\[
+ b=u-1,\qquad t=z-1-bs,\qquad
+ H(s)=t^2+v+2s+bs^2 .
+\]
+Its leading coefficient is $b^2+b=bu\ne0$.
+
+\begin{prop}\label{reduction}
+There is a splitting with first upper entry $1$ and second diagonal
+parameter congruent to $1$ modulo $b$ if and only if there are
+$p,y,s\in R$ satisfying
+\begin{equation}\label{pair}
+ p+y=H(s),\qquad p,\ 1+by\ \text{prime}.
+\end{equation}
+For every fixed $s$ and every nonzero ideal $\q$, there are $p,y$
+with $p+y=H(s)$ such that both displayed elements are invertible modulo
+$\q$.
+\end{prop}
+\begin{proof}
+Set $X=(t,1,p-t^2)$ and $Y=(1+bs,b,v-p+t^2)$. They sum to $A$ and
+\[
+ Q(X)=p,\qquad Q(Y)=1+b\bigl(H(s)-p\bigr)=1+by.
+\]
+Conversely, for such a splitting write the second diagonal parameter
+as $1+bs$ and take $p=Q(X)$ and $y=H(s)-p$. The same identities apply.
+
+To check invertibility, work modulo each prime ideal dividing $\q$.
+We must avoid $p=0$ and, when $b$ is invertible, $p=H(s)+b^{-1}$.
+A field of more than two elements always leaves a choice. The only
+prime ideal of norm two is $\rhop$, since $(2)=\rhop^2$. If $u$ is
+odd then $b$ is even, so $p=1$ works modulo $\rho$. If all entries
+are even then $b\equiv1$ and
+$H(s)\equiv(1+s)^2+s^2=1$. Again $p=1$ works.
+Use the Chinese remainder theorem and take $y=H(s)-p$.
+\end{proof}
+
+\phead{3}{Prime counts in the two variables}
+Let $\varphi(\q)=|(R/\q)^\times|$. For $C$ an open convex set contained
+in the disk $|w|<T$, any fixed $B>1$, any nonzero ideal $\q$ of norm
+less than $(\log T)^B$ and any reduced class $a\bmod\q$, we use
+\begin{equation}\label{mitsui}
+ \sum_{\substack{\pi'\in C\ \mathrm{prime}\\ \pi'\equiv a\bmod\q}}
+ \log\N(\pi')=\frac{4\,\area(C)}{\pi\varphi(\q)}
+   + O_B\bigl(T^2\exp(-c_B\sqrt{\log T})\bigr).
+\end{equation}
+Here $c_B>0$. This is Mitsui's theorem in the form of
+Kai \cite[Theorem 1.2.1]{kai} for $\mathbb Q(i)$. The class number and
+regulator are one, there is one complex place and there are four units.
+The sum runs over elements and counts associates individually.
+The error uses the enclosing radius. It need not be small relative
+to the area of an arbitrarily thin set.
+
+For $b\ne0$ fixed, the substitution $w=1+by$ maps the class $a\bmod\q$
+bijectively to $1+ba\bmod b\q$. It multiplies area by $\N(b)$.
+When the new class is reduced, the corresponding sum over $y\in C$,
+with weight $\log\N(1+by)$ on prime values, has main term
+\[
+ \frac{4\N(b)\,\area(C)}{\pi\varphi(b\q)}.
+\]
+Indeed the enclosing radius can be taken to be $1+|b|T$ and we may
+increase $B$ by one for sufficiently large $T$. This argument allows
+$\q$ and $(b)$ to have common prime factors. In a nonreduced class
+a prime element must generate a prime ideal dividing the modulus.
+The total weight in such a class is at most four times the logarithm
+of the norm of the modulus.
+
+\textbf{Related results.}
+Kai's simultaneous theorem \cite{linear} concerns affine-linear
+patterns in number fields. The polynomial pattern theorem of Tao and
+Ziegler \cite{tz} concerns rational primes. In \eqref{pair} we seek
+Gaussian primes and the second prime expression after eliminating $y$
+is quadratic in $s$. We use only the single-prime estimate
+\eqref{mitsui} and prove the required correlation below.
+
+\input{Correlation}
+\input{Exceptional}
+\input{AlmostPrime}
+\input{TwoFactors}
+\input{Slices}
+\input{Ambient}
+\input{PowerSaving}
+\input{AllContents}
+\input{ShortHeight}
+\input{SlicePower}
+\input{Orbits}
+\input{Inert}
+\input{HalfSieve}
+\input{Clear}
+\input{LargePrime}
+\input{RoughValues}
+\input{LocalFailure}
+\input{ManyClasses}
+\input{Bounded}
+\input{Sections.tex}
+
+\phead{18}{Scope of verification}
+
+\textbf{Reduction of the original question.}
+For each target $T$ in the identity class with $D$ nonsquare,
+the remaining assertion asks for at least one associate $r$ of
+$\rho$ and a prime $p$ satisfying \eqref{cone}. The parity
+restriction forces this $p$ to be odd. In \texttt{Pell.lean},
+\texttt{full\_iff} proves the equivalence of the universal
+splitting assertion with this statement, called \texttt{Remainder},
+given the hypotheses \texttt{Correlation} and \texttt{Progression}.
+The two hypotheses are supplied on paper as follows.
+
+In \texttt{Reduction.lean} the identities \texttt{traceless\_det}
+and \texttt{split\_iff\_determinants} give the matrix interpretation
+of \texttt{Split}. The lemmas \texttt{parity} and \texttt{forced} treat
+Proposition~\ref{parity}, and \texttt{pair\_iff} handles the
+restricted splitting in Proposition~\ref{reduction}.
+The hypothesis \texttt{Correlation} of \texttt{regular\_split}
+asks for a solution of \eqref{pair} for each normalized triple.
+Theorem~\ref{correlation} supplies this via the local calculation
+of Proposition~\ref{reduction}. In \texttt{Square.lean},
+\texttt{square\_split} covers the square case assuming
+\texttt{Progression}, the existence of a prime in every reduced
+residue class. This follows from \eqref{mitsui}.
+
+\textbf{The sufficient quadratic condition.}
+In \texttt{Quadratic.lean}, \texttt{GoodQuadratic} requires
+a nonzero leading coefficient, a nonsquare discriminant in $R$
+and no fixed prime divisor. The declaration
+\texttt{quadratic\_exists} gives one such quadratic as in
+Proposition~\ref{quadratic} when $v\ne\rho$. The declaration
+\texttt{exceptional\_quadratic} handles the sign change when needed
+and deduces a splitting assuming \texttt{QuadraticPrimes}, the
+hypothesis that every such quadratic takes a prime value.
+The declaration \texttt{via\_quadratics} combines this with the two
+earlier hypotheses. The prime-value hypothesis remains open.
+
+\textbf{Parametrizations and local obstructions.}
+Four files in \texttt{lean/} contain nine additional axiom checks.
+\texttt{Admissibility.lean} and \texttt{InertResidualObstruction.lean}
+verify Proposition~\ref{sectionslocal} and the norm identity.
+\texttt{NoLinearResidual.lean} proves polynomial degree parity.
+\texttt{RationalObstruction.lean} excludes the normalized
+$p=D+r-2X$ over $K(X)$ when $D,r,Dr$ are nonsquare, with a Gaussian
+specialization for prime $r\nmid D$. The norm argument for arbitrary
+odd rational degree and Proposition~\ref{sectionsbinary} are paper
+proofs. Section~17A and these four files were added on
+26 December 2026 for this first public preprint. The initial
+draft of 20 December remained unpublished.
+
+\textbf{Additional identities and examples.}
+In \texttt{Pell.lean}, \texttt{cone\_iff} proves the equivalence
+in \eqref{cone}. The declarations \texttt{transport} and
+\texttt{pell\_formula} verify the conjugation and its coordinate
+formulas. The declarations \texttt{slice\_formula} and
+\texttt{quadratic\_split} check the substitution in Section 7
+and the sufficiency of a prime value in Section 5.
+The examples in Section 12 are covered by \texttt{example\_pos},
+\texttt{rejected\_prime} and \texttt{example\_neg}.
+The last uses the reduction modulo 25. The declaration
+\texttt{obstruct} checks the implication from a local obstruction
+of the type used in Theorem~\ref{nolist}.
+
+\textbf{Bounded determinants.}
+In \texttt{Bounded.lean}, \texttt{reduce\_target} supplies
+the reduction for nonzero $D$. For the identity class,
+\texttt{bounded\_iff}, \texttt{normalized\_iff} and
+\texttt{region\_bounds} cover the equivalence at a given norm
+bound, normalization by units and the bounds used in the
+enumeration. In \texttt{Finite.lean}, \texttt{norm\_prime} and
+\texttt{attempt\_correct} justify accepted witnesses.
+The declarations \texttt{sound} and \texttt{determinant16}
+then prove the finite test sufficient and conclude the assertion
+for $|\det T|\le16$ in the identity class. The accompanying
+module \texttt{GaussianAudit.lean} checks the axiom dependencies
+of 63 declarations in ten files. Including the four files
+for Section~17A gives 72 checks across 15 modules in all.
+
+\textbf{Inert primes.}
+In \texttt{Inert.lean}, \texttt{inert\_vanish} and
+\texttt{inert\_even} prove the valuation step for the norm
+form. The result \texttt{match\_clear} proves necessity of
+\texttt{Clear} for every match. Given \texttt{Correlation},
+\texttt{Progression}, \texttt{ProgressionCriterion} and
+\texttt{ClearPrime}, the declaration \texttt{via\_inert}
+proves the original assertion. Section 15 supplies the third
+hypothesis on paper by exhibiting an attained value in the
+progression of Theorem~\ref{progressioncriterion}. The fourth
+hypothesis remains open.
+
+In \texttt{LocalExample.lean}, \texttt{values} gives the prime
+and parameter checks. The declarations \texttt{quadratic\_bound}
+and \texttt{parameter\_bound} supply the finite bounds in
+Theorem~\ref{localfailure}. The declaration \texttt{impossible}
+proves nonexistence of an integral solution using both directions
+of the norm-one action and a kernel computation.
+The declaration \texttt{everywhere} supplies a solution with
+denominator coprime to any one prescribed prime.
+The theorem \texttt{modulo\_every\_ideal} proves simultaneous
+solubility of both congruences modulo every nonzero ideal.
+It invokes \texttt{Family.patch} in \texttt{LocalFamily.lean},
+whose private lemmas \texttt{blend} and \texttt{combine} implement
+the prime-power decomposition and the quadratic identity of
+Section~16.
+The declarations \texttt{no\_inert\_obstruction} and
+\texttt{other\_pair} prove clearness and a successful alternative
+pair, respectively.
+
+\textbf{Comparing integral classes.}
+In \texttt{LocalFamily.lean}, \texttt{same\_value},
+\texttt{original\_match} and \texttt{shifted\_match} give the shared
+$D$, the original pair and the alternative values
+\eqref{familyprime} of Section~16A.
+The declarations \texttt{scaled\_match}, \texttt{coprime\_lifts}
+and \texttt{all\_ideals} obtain the simultaneous congruences
+by a second choice of intertwiner. Its denominator is
+$\pi+2\lambda b-2Vb^2$. The choices $b=1,-1$ differ in
+denominator by $4\lambda$, so one gives a denominator coprime
+to the one at $b=0$, namely $\pi$.
+In \texttt{NoMatch.lean}, \texttt{descent},
+\texttt{test\_of\_square} and \texttt{no\_match} justify the
+finite rejection criterion. A passing square test by itself does
+not prove a match. The declaration
+\texttt{Sample.same\_different} gives the explicit comparison at
+$D=23+10i$, including the universal quantifier over nonzero
+ideals, nonexistence for the prescribed pair, and a splitting
+with another pair. The prime checks and alternative values are
+in \texttt{Sample.data} and \texttt{Sample.realized}.
+
+\textbf{Limits of formalization.}
+The analytic estimates, infinitude and irreducibility of the
+quadratic family, sieving and square-divisor bounds, existence of
+the unit, the orbit bound and infinitude along the orbit,
+Theorems~\ref{nolist}, \ref{progressioncriterion},
+\ref{inerttwo}, \ref{expensivesecond}, \ref{roughvalues}, \ref{twofactors}
+and~\ref{familyclasses}, and Proposition~\ref{offlist} are paper
+arguments. The integer scripts \texttt{TwoFactorBounds.py} and
+\texttt{RoughValues.py} enclose the sieve constants in
+\eqref{marginp2} and Section~15B. The distribution estimates
+are not verified by these checks. The counts from \texttt{FixedPair.py},
+\texttt{Representatives.c} and \texttt{Solve.py} are external
+computations. Theorems~\ref{slice}, \ref{ambient},
+\ref{matrixpower}, \ref{globalpower}, \ref{shortmany} and
+\ref{pslice} allow their exceptional sets to vary with $X$.
+The uniform exponents in Theorems~\ref{shortmany}(1) and
+\ref{pslice} come with ineffective thresholds by \eqref{siegslice}. They do not guarantee a splitting for an arbitrary
+prescribed target.
+
+\textbf{Publication status.}
+This preprint has not undergone peer review. OpenAI Codex assisted
+with the mathematics, writing and verification.
+
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\raggedright
+\bibitem{hu} W. Hu,
+\href{https://www.wemath.cn/huwei/paper/Hu-0511.pdf}{Goldbach's problem
+in the matrix ring over a principal ideal domain},
+\emph{Northeast. Math. J.} \textbf{21} (2005), 355--364.
+\bibitem{eis} Goldbach Proofs,
+\href{\upstream.lean}{Splitting traceless Eisenstein matrices into two
+with prime determinant}. Lean sources,
+\href{\upstream/Matrix.lean}{Matrix},
+\href{\upstream/Reduction.lean}{Reduction} and
+\href{\upstream/Differences.lean}{Differences},
+revision \texttt{489e07855e43}.
+\bibitem{kai} W. Kai,
+\href{https://arxiv.org/abs/2209.11816v3}{Notes on Mitsui's Prime
+Number Theorem with Siegel zeros}, arXiv:2209.11816v3 (2026).
+\bibitem{linear} W. Kai,
+\href{https://arxiv.org/abs/2306.16983v5}{Linear patterns of prime elements
+in number fields}, arXiv:2306.16983v5.
+\bibitem{tz} T. Tao and T. Ziegler,
+\href{https://doi.org/10.1017/fmp.2017.3}{Polynomial patterns in the primes},
+\emph{Forum Math. Pi} \textbf{6} (2018), e1.
+\bibitem{mertens} S. R. Garcia and E. S. Lee,
+\href{https://arxiv.org/pdf/2007.10313v4\#page=2}{Unconditional
+explicit Mertens' theorems for number fields and Dedekind zeta
+residue bounds}, arXiv:2007.10313v4 (2021), Theorem 1.
+\bibitem{ford} K. Ford,
+\href{https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf\#page=3}{Sieve
+methods, lecture notes, Part 6}, Theorem LS.
+\bibitem{akbary} A. Akbary,
+\href{https://www.cs.uleth.ca/~akbary/greatestrevised3.pdf\#page=4}{On the
+greatest prime divisor of $N_p$}, Theorem 2.2, p.~4.
+\bibitem{tzlarge} J. Thorner and A. Zaman,
+\href{https://arxiv.org/pdf/1906.07717v6\#page=3}{An unconditional
+$\mathrm{GL}_n$ large sieve}, arXiv:1906.07717v6 (2021),
+Theorem 1.2.
+\bibitem{tzrepel} J. Thorner and A. Zaman,
+\href{https://arxiv.org/pdf/1510.08086v1\#page=5}{Explicit results
+on the distribution of zeros of Hecke $L$-functions},
+arXiv:1510.08086v1 (2015), Theorem 1.2 and Section 2.
+\bibitem{milne} J. S. Milne,
+\href{https://www.math.mcgill.ca/darmon/courses/18-19/cft/refs/milne.pdf\#page=169}{Class
+field theory}, version 4.02 (2013), Theorem 3.27.
+\bibitem{classres} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.785/2016fa/LectureNotes19.pdf\#page=8}{The
+analytic class number formula}, MIT 18.785, Fall 2016, Lecture 19,
+Theorem 19.12.
+\bibitem{units} K. Conrad,
+\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/unittheorem.pdf}{Dirichlet's
+unit theorem}, Theorem 1.1.
+\bibitem{chebotarev} A. V. Sutherland,
+\href{https://math.mit.edu/classes/18.785/2021fa/LectureNotes28.pdf}{Global
+class field theory, the Chebotarev density theorem},
+MIT 18.785, Fall 2021, Lecture 28, Theorem 28.9.
+\bibitem{cftnorm} J. S. Milne,
+\href{https://www.jmilne.org/math/CourseNotes/CFTc.pdf\#page=243}{Class
+field theory}, version 4.03 (2020), I.1.1, II.1.23, V.3.5--3.7,
+V.5.3 and VIII.3.1.
+\bibitem{fi78} J. Friedlander and H. Iwaniec,
+\href{https://doi.org/10.1007/BF02545740}{Quadratic polynomials
+and quadratic forms}, \emph{Acta Math.} \textbf{141} (1978),
+Lemma 1, pp.~3--4.
+\bibitem{iwbinary} H. Iwaniec,
+\href{https://doi.org/10.4064/aa-24-5-435-459}{Primes represented by
+quadratic polynomials in two variables}, \emph{Acta Arith.}
+\textbf{24} (1974), 435--459.
+\bibitem{iwquad} H. Iwaniec,
+\href{https://doi.org/10.1007/BF01578070}{Almost-primes represented
+by quadratic polynomials}, \emph{Invent. Math.} \textbf{47} (1978),
+171--188.
+\bibitem{iwsieve} H. Iwaniec,
+\href{https://doi.org/10.4064/aa-37-1-307-320}{A new form of the error
+term in the linear sieve}, \emph{Acta Arith.} \textbf{37} (1980),
+307--320, Theorem 1.
+\bibitem{lemke} R. J. Lemke Oliver,
+\href{https://lemkeoliver.github.io/papers/04-Quadratic.pdf\#page=4}{Almost-primes
+represented by quadratic polynomials}, \emph{Acta Arith.}
+\textbf{151} (2012), 241--261, Lemma 2.
+\bibitem{bm} R. W. Bruggeman and Y. Motohashi,
+\href{https://arxiv.org/pdf/math/0205066v1\#page=30}{Sum formula for
+Kloosterman sums and fourth moment of the Dedekind zeta-function
+over the Gaussian number field}, arXiv:math/0205066v1 (2002), (8.14).
+\bibitem{cp} T. Cochrane and C. Pinner,
+\href{https://www.math.ksu.edu/~cochrane/research/stepmix.pdf\#page=3}{Using
+Stepanov's method for exponential sums involving rational functions},
+\emph{J. Number Theory} \textbf{116} (2006), 270--292, Theorem 1.1.
+\bibitem{opera} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. \textbf{57}
+(2010), Chapter 11.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+N(Q) <= 16777216. First Q = 1+i. Both norms rational primes.
+representatives 6017624537 triangular 10302180 verified 6017624537 trials 37554232618
+second family 304
+maximum 1044 of 2024 at (45,30) (0,0) (-5,7)

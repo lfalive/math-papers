@@ -1,0 +1,237 @@
+\phead{15}{At most two outstanding inert primes}
+
+Retain the notation and the progression of
+Theorem~\ref{progressioncriterion}. Call a prime ideal
+$\mathfrak l\notin S$ an obstruction at $p$ if it is inert
+in $L/K_0$ and $\operatorname{ord}_{\mathfrak l}F(p)$ is odd.
+
+\begin{thm}\label{inerttwo}
+For every fixed $T,r$ as in Theorem~\ref{progressioncriterion}
+there is $\eta>0$ such that for all sufficiently large $X$
+there are
+\[
+                    \gg_{T,r} X/(\log X)^{3/2}
+\]
+distinct Gaussian primes $p\equiv p_*\bmod M$, $X/2<\N p\le X$,
+for which every prime outside $S$ inert in $L$ dividing $F(p)$
+has norm greater than $X^{1/2+\eta}$.
+For each such candidate there are either no obstructions or
+exactly two distinct obstructions, each then occurring to
+exponent one. In the first case the target splits with
+values $r,p$. In the second it cannot split with these values.
+The lower bound counts both kinds together.
+
+Over \emph{all} Gaussian primes of norm at most $X$, the number
+of distinct attainable second primes for this fixed first value
+is $O_{T,r}(X/(\log X)^{3/2})$. In particular they have relative
+density zero among Gaussian primes, also after taking the union
+over the four first values.
+\end{thm}
+
+\begin{proof}
+Outside $S$ a prime inert in $L$ can divide $F(p)$ only if
+also inert in $E$, since the discriminant $16Dr$ of $F$ must
+be a square in the residue field. Denote the set of primes
+inert in both by $\mathcal B$, omitting $S$. At each
+$\mathfrak l\in\mathcal B$ there are precisely two simple roots
+of $F$ in the residue field, both units since $F(0)=(D-r)^2$. No such prime divides
+the progression modulus, by its construction.
+Write $n=\N\mathfrak l$ in local formulas. We use
+\begin{equation}\label{quarter}
+ \sum_{\mathfrak l\in\mathcal B,\ n\le t}\frac{\log n}{n}
+                 =\frac14\log t+O_{T,r}(1).
+\end{equation}
+Indeed the two quadratic ray characters are independent since
+$L\ne E$. The four sign pairs each occupy a quarter of the
+classes modulo a common defining modulus. Apply the prime ideal theorem in
+the finitely many fixed ray classes of a common modulus and
+partial summation. For example Theorem~2.2 of \cite{akbary}
+gives an error $O_{T,r}(t/(\log t)^4)$ in the unweighted counts.
+We also use the same estimate with coefficient one for all primes.
+
+\textbf{An elementary upper bound.}
+Consider Gaussian integers $p$ with $\N p\le X$. We may either
+impose no progression, writing $U=1$, or fix any one class
+modulo an ideal $\mathfrak l_0$ of norm $U\le X^{0.52}$, where
+$\mathfrak l_0$ is a prime of norm at least $X^{0.45}$.
+At each prime $\mathfrak l\notin S$ of norm at most $X^\xi$,
+exclude the residue zero modulo $\mathfrak l$ and, for
+$\mathfrak l\in\mathcal B$, also the residues with
+$\operatorname{ord}_{\mathfrak l} F(p)=1$.
+Here $\xi>0$ is a sufficiently small fixed constant.
+The forbidden proportion modulo $\mathfrak l^2$ is
+\[
+ g(\mathfrak l)=\frac1n+
+        \mathbf1_{\mathfrak l\in\mathcal B}\frac{2(n-1)}{n^2},
+\]
+by simple lifting. All these proportions are strictly between
+zero and one. We claim the number surviving is
+\begin{equation}\label{localupper}
+ \ll_{T,r} \frac{X}{U(\log X)^{3/2}}
+             +X^{0.04}(\sqrt{X/U}+1).
+\end{equation}
+
+Here are details of the upper sieve. Use squarefree ideals $d$
+on the indicated primes, extend $g$ multiplicatively, and put
+$h(d)=\prod_{\mathfrak l\mid d}\frac{g(\mathfrak l)}{1-g(\mathfrak l)}$.
+The intersection of the forbidden events for $d$ has size
+\[
+ \frac{\pi X}{U}g(d)
+    +O\left(3^{\omega(d)}\big(\sqrt{X/U}+\N d\big)\right).
+\]
+Indeed there are at most $3^{\omega(d)}\N d$ classes modulo
+$d^2$, each combined with the initial class by the Chinese
+remainder theorem. Count lattice cells of side $\sqrt U\,\N d$.
+Write $Z=X^{1/100}$ and $G=\sum_{\N d\le Z}h(d)$.
+For the Selberg square use real weights $\lambda_d$ supported
+on $\N d\le Z$ defined by
+\[
+ \sum_{d:\,j\mid d}\lambda_d g(d)=\mu(j)h(j)/G
+                        \quad(\N j\le Z).
+\]
+Divisor inversion gives $\lambda_1=1$ and
+$|\lambda_d|\le h(d)/g(d)\ll(\log X)^{O(1)}$ by Mertens.
+Squaring the sum of weights over $d$ whose events all occur
+majorizes the survivor indicator. Its main quadratic form is
+\[
+ \sum_{d,e}\lambda_d\lambda_e g([d,e])
+ =\sum_j\frac{1}{h(j)}
+             \left(\sum_{j\mid d}\lambda_d g(d)\right)^2
+ =G^{-1},
+\]
+using $1/g((d,e))=\sum_{j\mid(d,e)}1/h(j)$.
+The sum of errors gives the second term in \eqref{localupper}
+since there are $O(Z^2)$ pairs and $\N[d,e]\le Z^2$.
+In this estimate the polylogarithms and $3^{\omega([d,e])}=X^{o(1)}$
+are absorbed using $Z^2\le\sqrt{X/U}$.
+Finally the unrestricted product of $1+h(\mathfrak l)$ is
+$\asymp_{T,r}(\log X)^{3/2}$ by \eqref{quarter} and partial
+summation. With the weights normalized by that product,
+the expectation of $\log\N d$ is
+$\sum g(\mathfrak l)\log n=\tfrac32\xi\log X+O_{T,r}(1)$.
+For sufficiently small $\xi$ at least half the mass lies
+below $Z$ by Markov's inequality. This proves \eqref{localupper}.
+
+The upper bound for attainable primes now follows with $U=1$.
+Indeed, primes of norm greater than $X^\xi$ having no obstruction
+survive. The primes of smaller or equal norm cost $O(X^\xi)$. The prime ideal theorem and
+the four generators per prime ideal give the density conclusion.
+
+\textbf{A half-dimensional lower bound.}
+Take $0<\eta<1/100$ small and fixed for the moment. Start with
+Gaussian primes $p$ of norm in $(X/2,X]$ in our progression.
+We first remove every $p$ for which $F(p)$ has a factor in
+$\mathcal B$ of norm at most $X^{1/2-\eta}$, irrespective of
+multiplicity. For squarefree $d$ on $\mathcal B$ the count with
+$d\mid (F(p))$ is
+\[
+ A\,g_0(d)+R_d,\qquad
+ A=\frac{4(\operatorname{Li}(X)-\operatorname{Li}(X/2))}
+          {\varphi(M)},\qquad
+ g_0(d)=\prod_{\mathfrak l\mid d}\frac2{n-1}.
+\]
+For any fixed $C$,
+\[
+ \sum_{\N d\le X^{1/2-\eta/4}}|R_d|
+                  \ll_{C,\eta,T,r} X(\log X)^{-C}.
+\]
+In fact the $2^{\omega(d)}$ unit residue classes are taken modulo
+$Md$. Since $M$ is fixed and $(M,d)=1$, the distinct moduli
+are below both levels in Huxley's theorem
+\cite[Theorem 2.2]{akbary} at $X$ and $X/2$ for large $X$.
+As in Section~9 this applies to elements in full norm annuli.
+If $t$ is the number of unit residues at this modulus, each
+prime ideal in the ray class contributes $4/t$ generators to
+a given element class, and the ray class number is
+$\varphi(Md)/t$. Here $1\le t\le4$, so we get the factor
+four in the main term and an arbitrary logarithmic saving in
+the sum of maximum discrepancies $E_d$ per element class.
+By lattice counting and Mertens we also have
+$E_d\ll_{T,r} X\log X/\N d$. Thus
+\[
+ \left(\sum_d |R_d|\right)^2
+ \le\left(\sum_d E_d\right)
+       \left(\sum_d 4^{\omega(d)}E_d\right)
+ \ll_{T,r} X(\log X)^5\sum_d E_d
+\]
+on the stated range, using the Euler product bound
+$\sum_{\N d\le X}4^{\omega(d)}/\N d\ll(\log X)^4$
+on squarefree ideals. This proves the required saving.
+
+We use the half-dimensional sieve \cite[Lemma 1]{fi78}.
+To detail its indexing, assign the $j$th Gaussian prime ideal
+in order of norm, ties broken arbitrarily, to the $j$th rational
+prime $q_j$. The prime ideal and prime number theorems give
+$q_j=n_j(1+O((\log n_j)^{-2}))$, where $n_j$ is the ideal norm.
+This follows by comparing the counting functions at
+$n_j(1\pm(\log n_j)^{-2})$ with errors $O(n_j/(\log n_j)^5)$.
+For each $p$ in our sequence form the product of the assigned
+primes for ideals in $\mathcal B$ dividing $(F(p))$, with each
+ideal used once. Keep one entry of the sequence for each $p$,
+including repeated products. Use $A$ as the sieve mass and the
+multiplicative function given on primes by
+$\varrho(q_j)=q_j g_0(\mathfrak l_j)$ for $\mathfrak l_j\in\mathcal B$,
+zero otherwise. Thus $0\le\varrho(q_j)<q_j$ and condition (1.2)
+of \cite{fi78} reads
+\[
+ \sum_{q_j\le z,\ \mathfrak l_j\in\mathcal B}
+        \frac{g_0(\mathfrak l_j)}{1-g_0(\mathfrak l_j)}\log q_j
+                 =\tfrac12\log z+O_{T,r}(1).
+\]
+Indeed the ratio is $2/(n_j-3)$, and \eqref{quarter} gives
+this formula, since the logarithm replacement has summable
+error and the endpoint changes by a bounded factor.
+Use $z$ between the last assigned prime for $n_j\le X^{1/2-\eta}$
+and the next one, and level $y=X^{1/2-\eta/2}$.
+Then $z=X^{1/2-\eta+o(1)}$. Every squarefree product of
+assigned primes up to $y$ corresponds to an ideal of norm
+at most $X^{1/2-\eta/4}$ for large $X$. For any fixed
+$\epsilon>0$ one has $n_j\le q_j^{1+\epsilon}$ with finitely
+many exceptions, costing a fixed factor by squarefreeness.
+This verifies the absolute remainder condition.
+
+The lower sieve function satisfies $f(s)\gg\sqrt{s-1}$
+for $1<s<1.1$. Indeed (2.3)--(2.4) in \cite{fi78} give
+\[
+ \sqrt s\,f(s)=\sqrt{e^\gamma/\pi}
+                 \int_1^s\frac{dt}{\sqrt{t(t-1)}}.
+\]
+Here $s=\log y/\log z$ tends to
+$(1/2-\eta/2)/(1/2-\eta)$. By \eqref{quarter} the sifting
+product is $\asymp_{T,r}(\log X)^{-1/2}$ uniformly for these
+cutoffs. The lower sieve gives $A$ times this product times
+$f(s)+O((\log y)^{-1/5})$, less the absolute remainders.
+Thus for each fixed sufficiently small $\eta$ the survivor count is
+\[
+                 \gg_{T,r}\sqrt\eta\, X/(\log X)^{3/2},
+\]
+with constant independent of $\eta$ and threshold allowed to
+depend on it.
+
+\textbf{Extending the cutoff.}
+If a survivor has a factor $\mathfrak l_0\in\mathcal B$ in
+$X^{1/2-\eta}<U\le X^{1/2+\eta}$, it is in one of two classes
+modulo $\mathfrak l_0$ and survives the small tests of
+\eqref{localupper}. Summing that bound over the interval costs
+\[
+     O_{T,r}\big((\eta+o(1)) X/(\log X)^{3/2}\big).
+\]
+Indeed the reciprocal norm sum is $O(\eta)+o(1)$ by
+\eqref{quarter}, and the sum of the error terms is $O(X^{0.83})$
+since $U\ge X^{0.49}$ and there are $O(X^{0.51})$ ideals in
+the interval. Choose $\eta$ small
+enough in terms of the two constants. This leaves the claimed
+order of magnitude above the enlarged cutoff.
+Since $\N F(p)\ll_{T,r} X^2$, there are at most three remaining
+inert factors outside $S$, counted with multiplicity.
+Their total multiplicity is even by
+Theorem~\ref{progressioncriterion}. Hence it is zero or two,
+with a repeated prime causing no obstruction. This proves the
+theorem.
+\end{proof}
+
+The two possible distinct obstructions still matter. The argument
+does not show that any one of the surviving primes has neither
+of them. If this happens for even one $p$, the integral criterion
+and Theorem~\ref{orbit} give infinitely many splittings for this
+target with the same two prime values.

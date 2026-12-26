@@ -1,0 +1,78 @@
+\phead{16}{A prescribed pair soluble locally but not integrally}
+
+\begin{thm}\label{localfailure}
+Take $T=(1,1+i,-5-i)$, $r=\rho=1+i$ and $p=-7-2i$.
+Both prescribed values are Gaussian primes of norms $2$ and $53$. The equations
+$Q(W)=r$, $Q(T-W)=p$ have a solution over the localization of
+$R$ at every prime, and modulo every nonzero ideal of $R$, but
+have no solution in $R$. The same target does admit a different
+pair of prime values.
+\end{thm}
+
+\begin{proof}
+Here $D=-3-6i$ is nonsquare since $\N D=45$ is not a square,
+$h=5-3i$, $F(p)=4+6i=1-D$ and $K=-12+8i$ in the notation of
+Theorem~\ref{orbit}. Thus $p$ is clear for $(D,r)$, since at
+each odd divisor of $F(p)$ the element $D$ is a square.
+There are two explicit solutions over $\mathbb Q(i)$
+\[
+       W_3=\tfrac13(2+2i,i,1-9i),\qquad
+       W_5=\tfrac15(-3+i,-4+3i,1-7i).
+\]
+Direct substitution gives
+\[
+ \begin{aligned}
+ (Q(3W_3),Q(3T-3W_3))&=(9+9i,-63-18i),\\
+ (Q(5W_5),Q(5T-5W_5))&=(25+25i,-175-50i).
+ \end{aligned}
+\]
+Since $2\cdot3-5=1$, at least one denominator is invertible in
+each localization. For a simultaneous solution modulo an arbitrary
+nonzero ideal $(m)$ write $m=3^j k$ with $3\nmid k$. Since $3$ is
+prime in $R$, choose $s_0,t_0$ with
+$3^{j+1}s_0+5kt_0=1$. Then $U=3^j s_0$, $V=kt_0$ satisfy
+$3U+5V=1$ and $m\mid UV$. Put $W=U(3W_3)+V(5W_5)$.
+In the expansion of $Q(W)$ the mixed term vanishes modulo $m$,
+leaving $(9U^2+25V^2)r\equiv r$. The same calculation for
+$T-W=U(3T-3W_3)+V(5T-5W_5)$ gives $Q(T-W)\equiv p$.
+Both congruences thus hold for a single integral triple.
+
+For the integral obstruction take $s=5-3i$, $l=2+i$.
+Then $s^2-Dl^2=1$. Put $A=s^2+Dl^2=31-60i$ and $B=sl=13-i$.
+Assume an integral solution and minimize $n=\N w$ in
+\eqref{cone} over all such solutions. The two transformations
+of Theorem~\ref{orbit} with $l$ and $-l$ show that
+$P_\pm=\N (Aw\pm By)\ge n$. Hence
+\begin{align*}
+ P_++P_-&=2\N (Aw)+2\N (By)\ge9122n,\\
+ 9121n^2&\le P_+P_-=\N (w^2-B^2K)\le2n^2+12022400 .
+\end{align*}
+Indeed $\N A=4561$ and
+$(P_+-n)(P_--n)\ge0$ gives $P_+P_-\ge n(P_++P_-)-n^2$.
+For the upper bound use $A^2-4DB^2=1$,
+$y^2-4Dw^2=K$, $\N (B^2K)=6011200$ and
+$\N(x-x')\le2\N x+2\N x'$. In particular $n\le37$.
+Now $(\N y)^2=\N (K+4Dw^2)\le416+1440n^2$, so $\N y\le1410$ and
+$180\N a=\N (y+uh)\le2\N y+136$, giving $\N a\le17$.
+
+The two disks have disjoint images under the required maps
+\[
+  \{(2Da-uh)^2: \N a\le17\}\ \cap\
+  \{K+4Dw^2:\N w\le37\}=\varnothing .
+\]
+This is a finite integer comparison. Enumerate the real and
+imaginary coordinates from $-4$ to $4$ and $-6$ to $6$,
+respectively for the two disks, retain the norm bounds and
+compare the displayed expressions. The $57$ choices of $a$
+give $57$ values and the $121$ choices of $w$ give $61$ values.
+Disjointness is also checked by the Lean kernel. Since $y=2Da-uh$ this contradicts
+\eqref{cone}.
+Finally $W=(-3,-i,-1-8i)$ gives $r=\rho$ and second value
+$-2-i$ of norm five.
+\end{proof}
+
+Thus even testing all residue rings does not decide an arbitrary
+prescribed pair by local solvability. The extra split primes in
+Theorem~\ref{progressioncriterion} serve to overcome an actual
+integrality issue. For this target the unrestricted splitting assertion holds by
+the explicit second pair above.

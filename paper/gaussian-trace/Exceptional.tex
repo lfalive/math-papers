@@ -1,0 +1,118 @@
+\phead{5}{The class of the identity}
+
+Assume now that $z$ is odd and $u,v$ even. Put $D=z^2+uv$, which
+is odd. We can resolve the entire square case, and can place the
+rest in a restricted prime-values problem.
+
+\begin{thm}\label{square}
+If $D$ is a square in $R$, the target in this class has infinitely
+many splittings. One $Q$-value can be fixed equal to $\rho$.
+\end{thm}
+\begin{proof}
+The characteristic polynomial $T^2-D$ splits over $\mathbb Q(i)$.
+Take a nonzero eigenvector over this field, clear denominators
+and divide out its coordinate gcd. The resulting primitive column
+extends to a unimodular basis by B\'ezout. Use it as the second column.
+In this basis the target has the form $(z,0,v)$ with renamed entries.
+It still reduces to $I$, so $z$ is odd and nonzero and $v$ is even.
+
+Choose $t_0$ by the Chinese remainder theorem as follows. Take it to
+be $1$ modulo $\rho$ and $0$ at every prime dividing $z^2-\rho$.
+At each prime dividing $z$ take $t_0=0$ if $v\ne1$ in the residue
+field, and $t_0=1$ otherwise. The three sets of primes are finite
+and disjoint since $z$ is odd and $z^2-\rho$ is odd and nonzero.
+Write $a=\rho-t_0^2$ and
+$h=z^2+\rho-2zt_0-av$. Then $a$ and $h$ are odd, and $a\ne0$.
+At primes dividing $z$, the respective pairs $(a,h)$ reduce to
+$(\rho,\rho(1-v))$ or $(i,1)$, both with nonzero components.
+If a prime divides $a$ and $h$, then $0=h=(z-t_0)^2$ in its residue
+field, so it divides $z^2-\rho$. The prescribed zero for $t_0$
+there would force it to divide $\rho$, a contradiction. Thus
+$(h,2za)=1$.
+
+For $w\in R$ put $t=t_0+aw$ and $c=1-2t_0 w-aw^2$. Then
+\[
+ Q(t,a,c)=\rho,\qquad Q(z-t,-a,v-c)=h-2zaw .
+\]
+The latter progression is a reduced class modulo the nonzero ideal
+$(2za)$. Applying \eqref{mitsui} to growing disks gives infinitely
+many prime elements in this class. Conjugate back to the original
+basis.
+\end{proof}
+
+\begin{prop}\label{quadratic}
+For every remaining target one can construct infinitely many distinct
+primitive irreducible quadratics over $R$, each without a fixed prime
+divisor, such that any prime value of any one of them yields a splitting.
+\end{prop}
+\begin{proof}
+Here $v\ne0$ since $D$ is nonsquare. Also $v\ne\rho$ can be ensured
+by changing the signs of both off-diagonal entries if necessary.
+Conjugating by $\left(\begin{smallmatrix}1&-k\\0&1\end{smallmatrix}\right)$
+gives
+\[
+ z'=z-kv,\qquad u'=u+2zk-vk^2,\qquad v'=v .
+\]
+In particular $D$ is unchanged and $z'$ is odd, $u'$ even.
+Since $D$ is nonsquare, $u'\ne0$. Set
+\[
+ F_k(t)=u't^2-2z't+(z')^2+(u'-1)(v-\rho).
+\]
+The triple $(t,1,\rho-t^2)$ has $Q$-value $\rho$ and its complement
+has $Q$-value $F_k(t)$. The discriminant of $F_k$ is
+\[
+ 4(1-u')(D-\rho u').
+\]
+
+At each odd prime dividing $v-\rho$ impose $z-kv=1$ in the residue
+field. This is possible as $v\equiv\rho\ne0$ there. No odd prime
+can now divide all coefficients, since it would divide $u',z'$ and
+$v-\rho$. At $\rho$ the value is always odd. All other residue
+fields have more than two elements, so a nonzero polynomial of degree
+at most two cannot vanish on the entire field. This proves primitivity
+and rules out a fixed prime divisor.
+
+To impose irreducibility, write $g(k)=1-u-2zk+vk^2$. It has
+discriminant $4(D-v)\ne0$, since $D$ is odd and $v$ even.
+Choose an odd prime $\ell$ dividing some value $g(k_0)$, avoiding
+$v(v-\rho)(D-v)(D-\rho)$. Such primes are infinite in number.
+Indeed for any proposed finite list with product $m$ take
+$d=g(0)\ne0$. Then $g(dm n)/d$ is integral, congruent to $1$
+modulo every listed prime and unbounded in norm for $n\in\Z$.
+A prime divisor of a nonunit nonzero such value is outside the list.
+
+The root $k_0$ is simple modulo $\ell$, as both $v$ and the
+discriminant are nonzero modulo $\ell$. Among the lifts $k_0+\ell j$
+modulo $\ell^2$, exactly one is still a root, by the linear congruence
+$g(k_0)/\ell+jg'(k_0)\equiv0\bmod\ell$. Fix any other lift and
+combine it with the previous conditions by the Chinese remainder
+theorem. Then $\ell$ divides $1-u'$ exactly once, and does not
+divide $D-\rho u'$ because $u'\equiv1\bmod\ell$. The discriminant
+is nonsquare in $\mathbb Q(i)$ by its odd valuation. This proves
+irreducibility by the quadratic formula and primitivity. The progression
+for $k$ gives infinitely many leading
+coefficients since $v\ne0$.
+\end{proof}
+
+\textbf{An individual nonsquare example.}
+Take $(z,u,v)=(1,-\rho,-\rho)$, so $D=1+2i$ has norm $5$ and is
+nonsquare. In this case we can use $k=0$ directly. The polynomial is
+\[
+ F_0(t)=-\rho t^2-2t+3+6i,\qquad F_0(-1)=4+5i.
+\]
+The norm of the latter value is $41$, a rational prime. In coordinates
+the splitting is
+\[
+ (1,-\rho,-\rho)=(-1,1,i)+(2,-2-i,-1-2i).
+\]
+Indeed the two $Q$-values are $\rho$ and $4+5i$.
+
+\textbf{Open case.}
+Proposition~\ref{quadratic} gives a sufficient condition.
+The problem is to find, for each remaining target, at least one
+choice of $k,t$ yielding a prime, or to construct a splitting outside
+this family. Irreducibility and the absence of a fixed prime divisor
+give no such value by the arguments here. In Theorem~\ref{correlation}
+the prime weights are on two linear variables linked by a quadratic
+shift. Here the first prime is fixed and the other expression is
+quadratic in $t$.

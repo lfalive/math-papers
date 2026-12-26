@@ -1,0 +1,301 @@
+\phead{11A}{A power saving with two prescribed entries}
+
+We strengthen the exceptional set estimate in Section~7. A single slice could
+lie entirely within the exceptions of the full-box theorems.
+Here the unramified local factors have errors of order $1/n$
+even at generic primes. To control the sign of the truncated
+main term we multiply it by the square of a short sum for its
+inverse square root.
+
+\begin{thm}\label{pslice}
+There is an absolute $\delta>0$ with the following property.
+Fix an odd $z$, a nonzero even $u$ and $\epsilon>0$.
+For all sufficiently large $X$ depending on $z,u,\epsilon$,
+all but $O_{z,u}(X^{2-\delta})$ even $v$ with $|v|\le X$
+admit at least $X^{1-\epsilon}$ distinct second prime values
+of modulus $\asymp_{z,u} X$ with $Q(W)=\rho$ and entries
+$O_{z,u}(X)$ in both summands.
+\end{thm}
+
+\begin{proof}
+\textbf{Radial input.}
+We use \eqref{radialtotal} with $Y=X$, replacing the base parameter
+of Section~10 by $\sqrt X$. Thus $H=X^\gamma$ with
+$2\gamma$ playing the role of $a$ there. Take $0<2\gamma<1/10000$
+sufficiently small. The zero estimate includes conductors of
+norm at most $H^2$ and has absolute error $O(X^{-1/4})$ in
+addition to its term proportional to $\Delta_1$. Here
+$\Delta_1=\min(1,(1-\beta_1)\log\sqrt X)$ in the exceptional
+case and $\Delta_1=1$ otherwise. We will use the ineffective estimate
+\begin{equation}\label{siegslice}
+                  \Delta_1\gg_\epsilon X^{-\epsilon}
+                        \qquad(\epsilon>0).
+\end{equation}
+Indeed write $F$ for the conductor norm of the nontrivial real
+character $\psi$. For any fixed $e>0$ and sufficiently large
+$t\ge\exp(F^e)$ the prime ideal count twisted by $\psi$ is
+$O_e(t/(\log t)^3)$, by summing \cite[Theorem 2.2]{akbary}
+over $O(F)$ ray classes with increased logarithmic saving.
+The common main term cancels. By partial summation above this
+cutoff and the prime ideal theorem below, the absolute value
+of $L'/L(\sigma,\psi)$ for $1<\sigma\le2$ is $O_e(1+F^e)$.
+Prime powers cost a bounded amount. The real-part formula in
+Section~10 at height zero, with its logarithmic error
+$O(\log(2F))$, now implies $(1-\beta_1)^{-1}\ll_e 1+F^e$
+by letting $\sigma$ decrease to one. Since $F\le H^2$ and
+$e>0$ is arbitrary this proves \eqref{siegslice}.
+The argument works for any fixed polynomial bound on $F$,
+including the scale in Section~11.
+
+For part (1) of Theorem~\ref{shortmany} fix any admissible
+$\zeta>0$ there, independently of $\epsilon$. The major lower
+bound in Sections~10 and~11 before substituting \eqref{crudelower}
+is $\gg P\Delta_1\mathfrak S$ up to fixed power errors. By
+\eqref{siegslice}, applied with the corresponding scale there,
+it dominates $P X^{-11\zeta}$ and exceeds $P X^{-\epsilon/2}$
+for every fixed $\epsilon>0$ for large $X$. The count after
+dividing by the log weight and removing repeats therefore has
+the stated strengthening, with fixed exceptional exponent.
+
+\textbf{Major and minor boxes for a slice.}
+Use the finitely many lifts and polynomial of Section~7.
+Fix one lift and write $P(s)=As^2+Bs+C$, $A=ua\ne0$, $b=u-a\ne0$.
+The lower bounds are needed only for the even $v$ assigned
+to this lift. Constants in the rest of the proof may depend on
+this lift and on $z,u$. Use $t=v/X$ for the normalized lower
+entry, and place on $s/\sqrt X$ the weight
+\[
+        w_t(x)=\tfrac12 |2Ax|^2\mathcal V(Ax^2+bt)
+\]
+where $\mathcal V(w)=R_b^{-2}\mathcal V_*(w/R_b)$,
+$R_b=3(|b|+1)$ and $\mathcal V_*$ is a fixed smooth radial
+probability density supported in $1<|w|<2$. Its Mellin
+transform as in Section~10 is multiplied by $R_b^{2s-2}$
+under this dilation. This has modulus at most one on
+$0\le\Re s\le1$, so the choice of $\gamma$ there is absolute.
+Only constants on the shifted lines and the starting threshold
+need depend on $b$.
+
+As in Section~11, the weight $w_t$ has uniformly bounded support
+away from zero and pushforward $\mathcal V$ under $x\mapsto Ax^2+bt$
+for $|t|\le1$ and throughout a neighborhood of that disk. Indeed
+$\tfrac12|2Ax|^2$ is half the real Jacobian and the map covers
+the annulus twice. Thus $|P(s)+bv|\asymp X$ on the support.
+Use a smooth compactly supported prime weight away from zero,
+equal to one both on $\operatorname{supp}\mathcal V$ and at
+all these scaled values, for example on $R_b/2\le |w|\le3R_b$. As in Section~7 write $F(\alpha)$ for the
+prime sum and $V_t$ for the sum with phase $-P(s)$, now with
+the new weight.
+
+Use boxes of sup radius $H/X$ about additive characters of ideal
+conductor norm at most $H$. The denominators are at most $H$,
+so the spacing $H^{-2}$ makes the boxes disjoint. These are
+norm cutoffs in place of the least-denominator cutoffs of
+Section~7. Off the boxes we have $|V_t|\ll X H^{-c}$ with
+$c=1/100$.
+Indeed they include all boxes of denominator at most $\sqrt H$
+and radius $\sqrt H/X$. Use the two directions $1,1+i$ and
+the interval bound of Section~4 with length $O(\sqrt X)$
+and Dirichlet limit $\lfloor X/H^{1/4}\rfloor$.
+An interval sum of modulus $\gg\sqrt X H^{-1/100}$ forces
+denominator at most $H^{1/10}$ for large $X$. Otherwise its
+square is
+$O(XH^{-1/10}+\sqrt X\log X+XH^{-1/4}\log X)$
+by the interval bound there. The two rows then
+give a common denominator $O_A(H^{1/5})$ and error
+$O_A(H^{1/4}/X)$. Partial summation costs only a fixed bound
+on the $C^1$ norm of the weight. The minor integral at $bv$
+therefore has mean square sum over $|v|\le X$ at most
+$O(X^4 H^{-2c}\log^2 X)$ by Parseval, as $v\mapsto bv$ is
+injective. To account for the varying weight first expand it in
+a Fourier series in $t$ with a smooth cutoff as in Section~11.
+Apply this estimate to each fixed coefficient with the summable
+$C^1$ norm bounds and use the $\ell^2$ triangle inequality.
+
+At a major center $\theta$ of conductor $f$, write
+$\alpha=\theta+\beta/X$. Approximate the sum over $s$ by its
+integral on each residue as in Section~9. Each class modulo
+$f$ has normalized cell area $\N f/X$ and mesh
+$O(\sqrt{\N f/X})=O(H/\sqrt X)$. The phase derivatives are
+$O(H)$. The replacement of $P(s)+bv$ in the continuous
+part by $X(Ax^2+bt)$ costs $O(H/\sqrt X)$ per unit mass.
+With $O(H^2)$ centers, box area $O(H^2/X^2)$ and
+$|F|\ll X^2\log X$, the total error divided by $X$ is
+$O(H^6\log X/\sqrt X)$. Extend the continuous integral by
+rapid decay. Indeed the continuous integral over $x$ is
+$\int \mathcal V(w)e(-\beta\cdot w)\,dw$ by the pushforward.
+Extending the integral over $\beta$ to the plane therefore
+costs $O_j(H^2\log X\cdot H^{-j})$ after normalization for
+arbitrary $j$. Fourier inversion gives the major contribution
+divided by $X$, up to a fixed power error, as
+\begin{gather*}
+ \sum_{\N f\le H}\ \sum_{y\bmod f} K_f(v,y)
+   \frac1{X^2}\sum_{p\equiv y\bmod f}
+                      \lambda(p)\mathcal V(p/X),\\
+ K_f(v,y)=\sum_{\operatorname{cond}\theta=f}
+          \mathbb E_{s\bmod f}\chi_\theta(P(s)+bv-y).
+\end{gather*}
+Throughout this section $d,e,f,m$ in conductor and divisor sums
+are integral ideals. We use $\chi_\theta(w)=e(\theta\cdot w)$
+for the additive character. The sign is immaterial after summing
+over the whole conductor. The remaining primes have norms
+$\asymp X^2$ and thus are coprime to $f$.
+
+\textbf{Arithmetic coefficients.}
+The expansion by primitive finite ray characters in Section~10
+gives this last expression as $(4/\pi)\sum_\chi S_\chi C_\chi(v)$,
+where the conductor $m$ of $\chi$ has $\N m\le H$, and
+\begin{align*}
+ c_\chi(v)&=\frac{\N m}{\varphi(m)}
+       \mathbb E_{s\bmod m}\overline{\chi(P(s)+bv)},\\
+ C_\chi(v)&=c_\chi(v)
+      \sum_{\substack{\N d\le H/\N m\\(d,m)=1}}
+         \mu^2(d)\prod_{\mathfrak p\mid d}g_{\mathfrak p}(v).
+\end{align*}
+Here $g_{\mathfrak p}=(1-r_{\mathfrak p}(v))/(n-1)$ is the
+signed factor from Section~7, with $n=\N\mathfrak p$.
+For the trivial character take $m=R$ and $c_1(v)=1$.
+Set $C_\chi=0$ if $H<\N m\le H^2$.
+At a ramified prime only the term at the exact conductor
+survives the lift difference. The character is extended by zero
+on nonunits. Hence
+$|c_\chi|\le L_m:=\prod_{\mathfrak p\mid m}(1+g_{\mathfrak p})$.
+Write $S(v)$ for $C_1(v)$ of the trivial character and use
+the normalized $\ell^2$ norm
+$\|G\|^2=X^{-2}\sum_{|v|\le X}|G(v)|^2$.
+
+For $\N m\le H^{1/4}$, multiplying the sum over $d$ by $L_m$
+produces a subsum of $S(v)$, since $d$ is multiplied only by
+divisors of the radical of $m$. Every squarefree ideal of norm
+at most $H^{3/4}$ occurs in that expansion. Thus the omitted
+part has indices of norm greater than $H^{3/4}$.
+Its contribution has norm $\ll H^{-1/4}$. To see this, separate
+the finitely many prime divisors of $2Ab$ by the triangle
+inequality and bound their factors by constants. The remaining
+products are orthogonal under complete averaging since
+each $g_{\mathfrak p}$ has mean zero there. Their squared
+sum costs $\ll\sum_{\N d\gg H^{3/4}}1/\varphi(d)^2\ll H^{-2/3}$
+by the convergent product with weight $(\N d)^{8/9}$.
+For incomplete averaging, the normalized disk sum of a term
+periodic modulo an ideal of norm $U\le H^2$ differs from
+$\pi$ times its complete mean by $O(\sqrt U/X)$ times its
+supremum. This follows by counting boundary cells of side
+$\sqrt U$. Here each index has norm at most $H$.
+Mertens as in Section~7 gives
+$\sum_{\N d\le H}\mu^2(d)/\varphi(d)\ll\log H$ by the Euler
+product. Thus the squared sum has additional error at most
+$O(H(\log H)^2/X)$. Consequently, on admissible $v$ where
+$L_m>0$,
+\[
+          |C_\chi(v)|\le |S(v)|+E_\chi(v),\qquad
+                \|E_\chi\|\ll H^{-1/4}.
+\]
+
+For $\N m>H^{1/4}$ we have $\|C_\chi\|\ll H^{-1/10}$.
+Indeed $s\mapsto P(s)\bmod m$ has normalized exponential sums
+at primitive additive frequencies of modulus at most
+$\sqrt{\N((2A),m)/\N m}$. Square the modulus and difference
+in $s$. Only differences $h$ with $2Ah=0\bmod m$ survive,
+and their number is $\N((2A),m)$, the norm of the gcd ideal.
+The additive Fourier expansion of a primitive multiplicative
+character modulo $m$ is supported at primitive frequencies.
+For a proper divisor $f\mid m$, choose a unit modulo $m$
+congruent to $1$ modulo $f$ on which the character is
+nontrivial. Such a unit exists by primitivity and surjectivity
+of reduction on units. Multiplication by it leaves each additive
+phase of conductor $f$ unchanged and forces the coefficient to
+vanish. Parseval over all translations
+of $P$ now gives mean square $O_A(1/\N m)$ for the character
+average before its prefactor. Translating by $bv$ costs a factor
+at most $\N(b)$ by the kernel size. Incomplete averaging of this
+nonnegative square costs only a bounded factor, by counting
+representatives of each class. Both $\N m/\varphi(m)$ and the
+absolute sum over $d$ are bounded by fixed powers of $\log H$.
+This proves the bound. In particular we may use the last
+displayed inequality for these characters too with
+$E_\chi=|C_\chi|$ and norm $\ll H^{-1/10}$.
+
+\textbf{Positivity of the truncated sum.}
+Let $\mathcal E$ be the primes dividing $2Ab$. For ideals supported
+outside $\mathcal E$ put $g(d)=\prod_{\mathfrak p^k\parallel d}
+g_{\mathfrak p}(v)^k$, and write
+\[
+  R_H(v)=\sum_{\substack{\N d\le H\\(d,\mathcal E)=1}}
+       g(d)\prod_{\mathfrak p^k\parallel d}\binom{-1/2}{k}.
+\]
+Its absolute size is $O((\log H)^{C_0})$ by Mertens and
+$|g_{\mathfrak p}|\le1/(n-1)$, $n=\N\mathfrak p\ge5$. In fact
+$|\binom{-1/2}{k}|\le1$, and the unrestricted product of
+$(1-1/(n-1))^{-1}$ up to $H$ is $O(\log H)$ by the version
+of Mertens proved in Section~7. Thus $C_0=1$ suffices.
+Let $S^*(v)$ be $S(v)$ with the primes in $\mathcal E$ excluded.
+In $S^* R_H^2$ all coefficients through norm $H$ except the
+constant cancel, by the formal identity
+$(1+x)((1+x)^{-1/2})^2=1$. Remaining terms are supported
+in $H<\N d\le H^3$ with coefficient at most $\tau_3(d)$ in
+absolute value, where $\tau_3$ counts ordered triples of ideals
+of that product. Under complete averaging the square expansion
+has mean zero unless every prime in the product $de$ of the two
+indices occurs at least twice. The absolute sum of surviving
+means is
+\[
+ \ll H^{-1/2}
+ \prod_{\mathfrak p\notin\mathcal E}
+   \left(1+\sum_{k\ge2}\binom{k+5}{5}
+                     \left(\frac{n^{1/4}}{n-1}\right)^k\right)
+ \ll H^{-1/2}.
+\]
+Here $(\N d\,\N e)^{1/4}>H^{1/2}$. The binomial coefficient
+counts allocations of $k$ among the six factors in the two
+triples. The product converges since each local correction
+is $O(n^{-3/2})$.
+The periods in the squared sum have norm $\le H^6$, and
+the sum of supremum bounds, including coefficients, is
+$(\log H)^{O(1)}$ by the same majorant without the norm twist
+and with $k=1$ allowed. Thus incomplete averaging gives
+$\|S^*R_H^2-1\|\ll H^{-1/4}$ for small $\gamma$.
+Also
+$\|S-S^*\prod_{\mathfrak p\in\mathcal E}(1+g_{\mathfrak p})\|
+\ll H^{-1/4}$ by the squarefree estimate for the fixed
+exceptional primes. Indeed the terms to remove have norm greater than $H$
+and, after removing factors in $\mathcal E$, greater than
+$H/\prod_{\mathfrak p\in\mathcal E}\N\mathfrak p$.
+The factors from $\mathcal E$ are uniformly positive on
+admissible $v$. All $g_{\mathfrak p}$ and $R_H$ are real.
+Except for $O(X^2H^{-1/2})$ values, Chebyshev's inequality gives
+$S^*R_H^2\ge1/2$, so $S^*\gg(\log H)^{-2}$ there.
+Applying the same inequality to the second discrepancy at
+a sufficiently small constant times $(\log H)^{-2}$ yields
+$S(v)\gg(\log H)^{-C_3}$ with $C_3=2$ except for
+$O(X^2H^{-1/2}(\log H)^4)=O(X^2H^{-1/4})$ admissible $v$.
+
+\textbf{Conclusion.}
+The exceptional coefficient and the remaining nontrivial
+characters together have contribution in absolute value at most
+\[
+ \big(1-\tfrac12c_0\Delta_1\big)S(v)
+          +\sum_{\chi\ne1}|S_\chi|E_\chi(v)
+\]
+where $S(v)>0$, by \eqref{radialtotal} and \eqref{siegslice}.
+The trivial term is $S(v)$ up to error at most
+$c_0\Delta_1 S(v)/10$. The norm of the last sum is
+$\ll H^{-1/10}$ by the triangle inequality and
+$\sum|S_\chi|\ll1$. Thus the major contribution is
+$\gg X\Delta_1(\log H)^{-C_3}$ outside a further exceptional
+set. Explicitly, \eqref{siegslice} with exponent $\gamma/400$
+gives $\Delta_1(\log H)^{-C_3}\gg H^{-1/400}(\log H)^{-C_3}$.
+This dominates $H^{-1/200}$. Use the latter threshold for
+the weighted error sum and for the minor integral divided by
+$X$. The two Chebyshev bounds cost respectively
+\[
+ O(X^2 H^{-1/5+1/100}),\qquad
+ O(X^2 H^{-2c+1/100}\log^2 X).
+\]
+Since $c=1/100$, we may take $\delta=\gamma/200$, an absolute
+constant. Sum over the finitely many lifts. Each parameter costs
+$O_{z,u}(\log X)$ in weight, and each prime comes from at most
+two parameters as $A\ne0$. Using \eqref{siegslice} again,
+now with exponent $\epsilon/2$, proves the desired count.
+Finally $|s|\ll_{z,u}\sqrt X$ on the support, so the formulas
+in Section~7 give entries $O_{z,u}(X)$ for both summands.
+\end{proof}

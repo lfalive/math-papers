@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace"]
 
 [[require]]
 name = "mathlib"
@@ -149,3 +149,9 @@ roots = ["TwoDirections", "Conjugate", "DenseStack"]
 name = "ParityFour"
 srcDir = "paper/total-colours/lean"
 roots = ["FourColors"]
+
+[[lean_lib]]
+name = "GaussianTrace"
+srcDir = "paper/gaussian-trace/lean"
+roots = ["Admissibility", "GaussianAudit", "InertResidualObstruction", "NoLinearResidual", "RationalObstruction"]
+moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true", "-DmaxSynthPendingDepth=3", "-DmaxHeartbeats=4000000"]

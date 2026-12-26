@@ -1,0 +1,173 @@
+\phead{12}{An exact test for prescribed prime values}
+
+Let $T=(z,u,v)\equiv I\bmod\rho$ and suppose $D=Q(T)$ is nonsquare.
+In particular $uD\ne0$. We no longer restrict the shape of the
+first summand. After interchanging summands if necessary,
+Proposition~\ref{parity} allows us to fix an associate $r$ of $\rho$ and an odd
+Gaussian prime $p$ as candidate values. Write
+\[
+ h=D+r-p,\qquad K=u^2(h^2-4Dr).
+\]
+Here $K\ne0$, since $D$ is odd and the $\rho$-adic valuation of
+$4Dr$ is five.
+
+\begin{thm}\label{orbit}
+The ordered pair of values $(Q(X),Q(T-X))=(r,p)$ is attained if
+and only if there are $y,w\in R$ satisfying
+\begin{equation}\label{cone}
+ \begin{gathered}
+ y^2-4Dw^2=K,\\
+ a=\frac{y+uh}{2D}\in R,\qquad x=\frac{w+za}{u}\in R,\qquad
+ c=\frac{h-2zx-va}{u}\in R.
+ \end{gathered}
+\end{equation}
+If it is attained, there are infinitely many splittings with these same
+values. For any $s,l\in R$ with $s^2-Dl^2=1$ and
+$\N(s)+|D|\N(l)>1$, it suffices to test
+\begin{equation}\label{bound}
+ \N(w)\le \frac{|K|}{8}
+ \left(\frac{\N(s)+1}{|D|}+\N(l)\right).
+\end{equation}
+Such $s,l$ exist.
+\end{thm}
+\begin{proof}
+For $X=(x,a,c)$ write $H=2zx+uc+va$, $w=ux-za$, $y=2Da-uH$.
+Expansion gives $H=D+Q(X)-Q(T-X)$ and
+$y^2-4Dw^2=u^2(H^2-4D Q(X))$.
+These identities prove both directions of \eqref{cone}, since
+the three divisions recover $H=h$ and cancellation uses $uD\ne0$.
+
+Choose a square root of $D$ in $\C$. The field $\mathbb Q(i,\sqrt D)$
+has degree four and two pairs of complex places. Indeed a square root
+in $\mathbb Q(i)$ would lie in $R$ by integral closedness.
+The four elements $1,i,\sqrt D,i\sqrt D$ form an integral
+basis of the order $R[\sqrt D]$ as a $\Z$-module. Its unit rank
+is $0+2-1=1$ by Dirichlet's unit theorem for orders
+\cite[Theorem 1.1]{units}. The relative norm of any unit is a
+Gaussian unit. Taking the fourth power of one of infinite order
+therefore gives $s+l\sqrt D$ of relative norm one and infinite
+order. If both conjugates over
+$\mathbb Q(i)$ had modulus one, all four complex embeddings would
+have modulus one, and its powers would lie in a bounded part of
+the embedded lattice. This contradicts infinite order. Thus we
+may choose $s,l$ as asserted. For any such pair write
+$E=\max\{|s+l\sqrt D|,|s-l\sqrt D|\}>1$. Their moduli have product one, and
+$E^2+E^{-2}=2(\N(s)+|D|\N(l))$.
+
+The determinant-one matrix $B=sI+lT$ commutes with $T$ and has
+inverse $sI-lT$ since $T^2=DI$. Replace $X$ by $BXB^{-1}$.
+This preserves integrality,
+trace and both values. Direct multiplication sends
+\[
+ (y,w)\longmapsto
+ \big((s^2+Dl^2)y-4Dslw,\ (s^2+Dl^2)w-sly\big).
+\]
+Hence $y\pm2\sqrt D\,w$ are multiplied by $(s\mp l\sqrt D)^2$.
+Their product $K$ is nonzero, so iterating produces distinct
+splittings. Taking all integer powers of $B$ changes the logarithm
+of the first modulus by multiples of $2\log E$. It can therefore
+be placed within $\log E$ of $\tfrac12\log|K|$, putting the
+first modulus between $\sqrt{|K|}/E$ and $E\sqrt{|K|}$.
+The sum of the two moduli is then at most
+$(E+E^{-1})\sqrt{|K|}$. Their difference as complex numbers
+is $4\sqrt D\,w$. Squaring the resulting upper bound gives
+\eqref{bound}. Each tested $w$ leaves just the square roots of
+$K+4Dw^2$ and the three exact divisions.
+\end{proof}
+
+\textbf{Multiplicity and distinct primes.}
+The infinity in Theorem~\ref{orbit} fixes both values. In
+Theorem~\ref{slice} we can also count distinct second prime values.
+Indeed, for a fixed admissible $v$ and the chosen lift, the
+polynomial $P(s)+bv$ has degree two with leading coefficient
+$ua\ne0$. Each value occurs for at most two choices of $s$.
+Thus under the same exceptions there are
+$\gg_{z,u} X/(\log X\log\log X)$ distinct second prime values
+of modulus $\asymp_{z,u}X$, all with first value $\rho$.
+
+\textbf{The decision procedure.}
+A generator of the unit group is unnecessary. Enumerating
+$l\in R$ by increasing coordinate bounds and testing the Gaussian
+square roots of $1+Dl^2$ must eventually produce an admissible
+$(s,l)$. The script \texttt{FixedPair.py} also accepts a supplied
+unit. If its unit search is capped and finds none, it reports
+the pair undecided. Given a unit, take $d=\lfloor |D|\rfloor\ge1$
+and $n=\lceil |K|\rceil$. The integer bound
+\[
+ \N(w)\le \left\lfloor
+ \frac{n(\N(s)+1+d\N(l))}{8d}\right\rfloor
+\]
+includes every $w$ required by \eqref{bound}. This avoids
+floating point arithmetic, though the search can be large.
+
+\textbf{An accepted and a rejected pair.}
+Take $T=(1,1+i,1-i)$, so $D=3$ and $(s,l)=(2,1)$ works.
+The triple $(0,1,1+i)$ realizes $(\rho,3)$. For
+$(\rho,1+2i)$ we get $K=36-8i$. Sending $i$ to $7$ in
+$\Z/25\Z$ is a ring map since $7^2\equiv-1\bmod 25$. Thus \eqref{cone}
+would imply
+\[
+ y^2-12w^2\equiv 5\pmod{25}.
+\]
+Since $2$ is a nonsquare modulo $5$, both variables would vanish
+modulo $5$, a contradiction. Independently, the integer test
+exhausts $\N(w)\le12$ for this pair. Of the 96 odd Gaussian primes
+of norm at most 100, counting associates, the script finds that
+41 work for this $T$ and $r=\rho$. This last count is a finite
+computation.
+
+\phead{13}{No finite choice of the second prime suffices}
+
+\begin{thm}\label{nolist}
+For any finite set $\mathcal P$ of Gaussian primes there is an
+entire residue class of even $v$ modulo a nonzero Gaussian ideal such that $(1,\rho,v)$ has
+nonsquare $D$ and has no splitting with its odd $Q$-value in
+$\mathcal P$. Infinitely many targets in this class do split.
+\end{thm}
+\begin{proof}
+We may enlarge the set to include at least one odd prime.
+For each odd $p\in\mathcal P$ and each of the four choices of $r$,
+select a different odd prime $\ell$ not dividing $rp(r-p)$ such that
+both $r$ and $p$ are nonsquares modulo $\ell$. Indeed the two square
+classes are independent by their valuations at $\rho$ and $p$.
+In the resulting biquadratic extension
+$\mathbb Q(i,\sqrt r,\sqrt p)/\mathbb Q(i)$ the automorphism
+changing both signs forms a singleton conjugacy class.
+By Chebotarev \cite[Theorem 28.9]{chebotarev}, the unramified
+prime ideals with this Frobenius have Dirichlet density $1/4$.
+Away from $2rp$ the reductions of both square roots are nonzero
+and moved by Frobenius, so neither root belongs to the base
+residue field. We can thus avoid the finite exclusions and
+choose generators $\ell$ of pairwise distinct prime ideals.
+
+In the residue field choose $\lambda^2=p/r$, possible because the
+quotient of two nonsquares is a square. The two distinct roots
+of
+\[
+ f(d)=(d+r-p)^2-4dr
+\]
+are $r(1\pm\lambda)^2$, both nonzero nonsquares. Prescribe $D$
+to be one root modulo $\ell$ and avoid the unique lift to a root
+modulo $\ell^2$. This makes $f(D)$ divisible by $\ell$ exactly
+once. Since $D=1+\rho v$, these congruences and $v=0\bmod\rho$
+give a single class modulo $(\rho\prod\ell^2)$ by the Chinese
+remainder theorem. For each chosen root $d$ the derivative
+$f'(d)=\pm4r\lambda$ is nonzero modulo $\ell$, so the excluded
+lift is unique by the linear expansion of $f(d+\ell j)$ modulo
+$\ell^2$.
+In \eqref{cone}, reduction modulo $\ell$ would force both $y$ and
+$w$ to vanish, since $D$ is a nonsquare there. The left side would
+then vanish modulo $\ell^2$, while $u^2 f(D)$ would not.
+This rules out every listed choice and ensures $D$ is nonsquare.
+This fixed class contains $\gg_{\mathcal P}X^2$ values of $v$
+in the disk $|v|\le X$ by lattice counting. Apply
+Theorem~\ref{slice} with $z=1,u=\rho$ to conclude that all but
+$o_{\mathcal P}(X^2)$ of them have splittings outside the list.
+\end{proof}
+
+Thus a counterexample in this class would have to fail the test
+for all four $r$ and every odd prime $p$. The finite radius in
+Theorem~\ref{orbit} applies to one prescribed pair. It does not
+supply a uniform bound on $\N(p)$. In fact, taking $\mathcal P$
+to contain all primes up to any prescribed norm shows that no
+bound independent of $T$ can suffice.

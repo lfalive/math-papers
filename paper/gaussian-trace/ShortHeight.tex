@@ -1,0 +1,194 @@
+\phead{11}{Linear height and distinct second primes}
+
+Two refinements give a common size bound for the two summands
+and much larger sets of second primes. We allow the parameter
+weights to depend smoothly on the target and count coincidences
+of prime values over all targets.
+
+\begin{thm}\label{shortmany}
+In the shell $X/2<|T|\le X$, $T\equiv I\bmod\rho$, require
+$Q(W)=\rho$ and $Q(T-W)$ prime, with both summands of size
+$O(X)$. The following lower bounds count \emph{distinct} second
+prime values.
+\begin{enumerate}
+\item There is an absolute $\delta>0$ such that, for each
+fixed $\epsilon>0$ and all sufficiently large $X$ depending on
+$\epsilon$, the count is at least $X^{1-\epsilon}$ apart from
+$O(X^{6-\delta})$ exceptions.
+\item For fixed $A\ge0$, if $\N\mathfrak g(T)\le(\log X)^A$, the count is
+$\gg X/(\log X\,(\log\log X)^{C_2})$ outside
+$O_A(X^{6-\delta_0})$ exceptions for an absolute $\delta_0>0$,
+with $C_2$ as in Section~9.
+\item On the entire box $|T|\le X$ in the identity class, with
+the exceptional set bound of Theorem~\ref{ambient}, both the
+number of splittings and the number of distinct second prime
+values are $\gg X/(\log X\,(\log\log X)^3)$.
+\end{enumerate}
+In the first two assertions the counted primes can all be taken
+of modulus $\asymp X^2$, with absolute constants.
+\end{thm}
+
+\begin{proof}
+\textbf{Centering the density.}
+Take the fourteen parameters of Section~9 with
+$J=\lfloor X^{1/28}\rfloor$, $P=J^{28}$, $Y=XP$.
+In the normalized variables write $r$ for the first upper
+unipotent parameter and $q$ for the remaining thirteen complex
+coordinates. Thus
+\[
+ h_\tau(r,q)=r^2 h_\tau(1,q),\qquad
+ d_X(\tau)=\frac{X^2 Q(\tau)+\rho}{Y}.
+\]
+For $\tau$ in the shell $1/2\le|\tau|\le1$ and its sufficiently
+small neighborhood we have $|d_X|\le 4$ for large $X$.
+Fix a smooth radial nonnegative probability density $\mathcal V$
+supported in $6<|z|<7$ on $\mathbb C$.
+As $h_\tau$ is nonzero, at each point of the shell choose
+a small patch and a nonnegative smooth probability density
+$\psi(q)$ supported in a compact set where all individual
+coordinates and $|h_\tau(1,q)|$ are bounded above and away
+from zero throughout the patch. Use a finite cover.
+On a smaller patch take the weight
+\[
+ w_{X,\tau}(r,q)=\tfrac12\psi(q)|2r h_\tau(1,q)|^2
+              \mathcal V\big(d_X(\tau)+r^2h_\tau(1,q)\big).
+\]
+For each fixed $q$ on this support the complex quadratic map
+in $r$ has exactly two inverse images of each point of
+$\operatorname{supp}\mathcal V$. The squared modulus of its
+derivative is its real Jacobian. Thus the weight has mass one,
+and its pushforward by $d_X+h_\tau$ is exactly $\mathcal V$.
+All coordinates, including $r$, have moduli bounded above and
+away from zero. The support and all derivative bounds are
+uniform in $X$. Multiply by a smooth cutoff in $\tau$ on the
+larger patch, equal to one on the smaller one. We take enough
+patches that the smaller patches cover the shell.
+
+\textbf{Minor and major estimates.}
+On a fixed large cube containing the support in $\tau$ in its
+interior, extend the cutoff weight periodically and expand in
+a Fourier series in the six real coordinates of $\tau$.
+For every fixed order $j$ the $C^j$ norms in $(r,q)$ of the
+coefficients of frequency $k\in\Z^6$ are
+$O_j((1+|k|)^{-10})$ by integration by parts.
+For each coefficient the minor estimates in Section~9 apply
+with a fixed weight independent of $T$, possibly complex.
+Indeed the only weight bounds for $\widehat{\mathcal A}$
+there are the trivial estimate and partial summation along
+lines, both linear in a bound on the $C^1$ norm. The support
+is fixed, so one product cutoff $w_1$ for $\mathcal B$ suffices.
+Also take $w_0$ equal to one both on $Q(\operatorname{supp}w_1)$
+and throughout the disk of radius $15$. This covers the recovered
+support since $Y/P^2=X/P\to1$.
+Multiplication by the corresponding Fourier phase at $\tau=T/X$
+preserves the $\ell^2$ norm. The triangle inequality and
+summability therefore give the same mean square estimate
+$O(P^8 X^{-\kappa''})$ on the shell, for the appropriate
+$\kappa''$ of Section~9 or~10.
+
+The major estimate is pointwise. Use the normalized phase
+$d_X+h_\tau$ in the Riemann sum. The previous error
+$O(PH^2/J)$ per box is unchanged, since the derivatives
+are bounded uniformly. Inversion gives \eqref{majorweighted}
+with $\mathcal V(p/Y)$ in place of $V_\tau((p-D-\rho)/Y)$.
+In particular there is no displacement error. All other power
+savings apply since $YH/P^2\asymp H$.
+For the second assertion Section~9 now gives at least
+$\gg X/(\log X\,(\log\log X)^{C_2})$ parameter choices with
+a prime value. The support condition and the error $O(Y/J)$
+in the polynomial imply that their prime moduli are $\asymp Y$.
+
+For the first assertion use $H=X^a$ with $a$ the small exponent
+of Section~10, chosen to work for the present density too.
+Keep that section's $\sigma_0$, fix
+$0<\zeta<\sigma_0/1000$ independently of $\epsilon$ and discard contents
+of norm exceeding $X^\zeta$. The coefficient argument and
+\eqref{radialtotal} apply to the fixed density $\mathcal V$.
+All comparisons involving $\zeta$ remain valid, since the only
+error requiring $P/X$ to grow was the displacement just removed.
+In detail the conductor completion error is $X^{-a/6+o(1)}$,
+and the coefficient bound for larger conductors is
+$X^{2\zeta-a/3+o(1)}$. These are smaller than the possible
+loss $X^{-9\zeta}\mathfrak S$.
+The content and minor exclusions cost
+$O(X^{6-2\zeta}+X^{6+22\zeta-\kappa''})$.
+For the stronger count retain the factor $\Delta_1$ in
+Section~10. The ineffective lower bound \eqref{siegslice}
+proved in Section~11A applies also at this scale. Thus the
+major lower bound $\gg P\Delta_1\mathfrak S$ dominates all
+fixed power errors, including the minor threshold $P X^{-11\zeta}$.
+This gives $\gg X\Delta_1\mathfrak S/\log X$ parameter choices.
+
+\textbf{Bounded multiplicity of the first summand.}
+We prove that on the enlarged support with every unscaled
+parameter of modulus $\asymp J$, each $W$ has only $O(1)$
+parameter preimages, independently of the target.
+Set $B=(I+N)G$ so $W=BR_0B^{-1}$. Write $g_{ij}$ for
+the entries of $G$. By the alternating word and its leading
+terms,
+\[
+ |g_{11}|\asymp J^{12},\qquad
+ |g_{12}|+|g_{21}|+|g_{22}|\ll J^{11}.
+\]
+Consequently $|B_{21}|\asymp J^{14}$, $|B_{11}|\ll J^{14}$
+and the second column is $O(J^{13})$.
+If $B'$ gives the same $W$, then $B^{-1}B'$ is an integral
+matrix commuting with $R_0$. On each of its two fixed eigenlines
+spanned by $(1,\pm\sqrt\rho)^{\rm t}$ for $R_0$, both $B$ and
+$B'$ map the indicated vector to a vector of size $\asymp J^{14}$.
+Hence the two eigenvalues of $B^{-1}B'$ are bounded. In this
+fixed basis the matrix is diagonal, so its integral entries are
+bounded. There are only $O(1)$ possibilities for $B'$.
+
+Fix $B$. As
+\[
+ \frac{B_{11}}{B_{21}}-\frac{s}{t}
+      =\frac{t g_{11}-s g_{21}}{t B_{21}}=O(J^{-2}),
+\]
+only $O(1)$ different slopes $s/t$ occur. Any two different
+ones have separation $\gg J^{-2}$ by the integral cross product.
+If two choices $(s,t),(s',t')$ have the same slope $r$,
+then $N'N=0$ and $G'=(I+N-N')G$. In particular
+\[
+ g'_{21}-g_{21}=(t^2-t'^2)(g_{11}-r g_{21}).
+\]
+The left side is $O(J^{11})$ whereas $|g_{11}-r g_{21}|
+\asymp J^{12}$. Integrality forces $t^2=t'^2$ for large $J$.
+The slope now leaves only a simultaneous sign, and $G$ is fixed.
+Finally if the twelve block parameters in order are $c_1,\ldots,c_{12}$,
+then $g_{11}/g_{21}=c_1+1/(c_2+\cdots+1/c_{12})$
+in continued fraction notation, by acting on the first basis
+vector from right to left. Each tail differs from its first
+entry by $O(1/J)$ by backward induction. Recover each entry
+uniquely as the nearest Gaussian integer, inverting the remainder
+until the last one. This proves the multiplicity claim.
+
+\textbf{Coincidences of second values.}
+There are $O(X)$ possible $W$ in the union of the parameter
+supports over all targets. For two distinct such $W,W'$ the
+condition $Q(T-W)=Q(T-W')$ is exactly
+\[
+                \operatorname{tr}(T(W-W'))=0 .
+\]
+It is a nonzero complex linear equation in the three Gaussian
+entries of $T$, so at most $O(X^4)$ targets in the box satisfy
+it. Thus the total number of unordered coincidences over all
+targets, even before requiring primality, is $O(X^6)$.
+Discard $O(X^{11/2})$ targets having more than $X^{1/2}$
+coincidences each. For the rest at most $X^{1/2}$ is lost
+when passing from distinct matrices to distinct second values,
+since $k-1\le\binom{k}{2}$ for every positive multiplicity $k$.
+In the first assertion \eqref{siegslice} gives
+$\Delta_1\gg_\epsilon X^{-\min(\epsilon/2,1/4)}$, and
+$\mathfrak S\gg(\log\log X)^{-C_2}$. Thus after division by
+the absolute multiplicity bound and subtraction of $X^{1/2}$,
+at least $X^{1-\epsilon}$ values remain. One can take
+$0<\delta<\min(2\zeta,\kappa''-22\zeta,1/2)$. For the second
+assertion, subtracting $X^{1/2}$ also leaves the stated order,
+and one may decrease the exponent of Section~9 to be at most
+$1/2$.
+Exactly the same count with the at most $J^4\le X$ matrices
+in the quartic construction of Section~8 proves the third
+assertion using its lower bound for distinct $W$, since
+$X^{11/2}=O_A(X^6/(\log X)^A)$ for every fixed $A>0$.
+\end{proof}

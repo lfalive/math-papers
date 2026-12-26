@@ -1,0 +1,310 @@
+\phead{8}{Simultaneous variation of the three entries}
+
+We now allow all three entries to grow at the same rate. A fixed
+slice estimate with constants depending on two of them does not
+by itself imply this result. We use two successive Fourier estimates,
+first for primes on the ternary form and then for translations by a
+polynomial family of fixed determinant.
+
+\begin{thm}\label{ambient}
+Fix $A>0$. Among $T=(z,u,v)\equiv I\bmod\rho$ with
+$\max(|z|,|u|,|v|)\le X$, all but $O_A(X^6/(\log X)^A)$ have
+splittings $T=W+Y$ with $Q(W)=\rho$, $Q(Y)$ prime and all entries
+of $W,Y$ of modulus $O(X)$. For each such nonexceptional $T$,
+\[
+ \#\{W\}\gg \frac{X}{\log X\,(\log\log X)^3},\qquad
+ \#\{Q(Y)\}\gg \frac{\sqrt X}{\log X\,(\log\log X)^3}.
+\]
+The constants in these two lower bounds are absolute.
+\end{thm}
+
+\begin{proof}
+\textbf{A polynomial family.}
+Identify the triples with their matrices and put
+\[
+ R_0=\begin{pmatrix}0&1\\\rho&0\end{pmatrix},\quad
+ N=\binom{s}{t}(t,-s),\quad h=t^2-\rho s^2,\qquad
+ W(s,t)=(I+N)R_0(I-N).
+\]
+Here $N^2=0$, so $Q(W)=\rho$. The three entries are
+\begin{equation}\label{quarticfamily}
+ -\rho s^2-t^2-hst,\qquad 1+2st+hs^2,\qquad
+ \rho-2\rho st-ht^2 .
+\end{equation}
+Write these entries as $(x,a,b)$. They determine $h^2=2\rho-b-\rho a$
+and $2x=-h(a+1)+(h^2-4\rho)s^2$.
+There are at most two choices of $h$. Since $\rho$ is not a square
+in $\mathbb Q(i)$, $h^2-4\rho\ne0$. Each choice determines $s^2$
+and $t^2=h+\rho s^2$, giving at most eight preimages in all. The highest degree part of $Q(T-W)$ is
+\[
+ (t^2-\rho s^2)(2zst+ut^2-vs^2).
+\]
+It is nonzero for every $T\ne0$ in characteristic zero. Consequently,
+in a box with $O(J^2)$ Gaussian choices per variable each value
+of $Q(T-W)$ has $O(J^2)$ parameter preimages. This follows by fixing one variable,
+allowing at most four exceptional choices where the polynomial in
+the other variable vanishes identically.
+
+Write $J=\lfloor X^{1/4}\rfloor$, $M=J^4\asymp X$, $L=\log X$.
+Let $\mathcal A(W)$ count the pairs $(s,t)$ giving $W$ with the
+four integral coordinates of $s,t$ in $[1,J]$, so
+$\sum_W\mathcal A(W)=M$. On the six-dimensional real torus use
+$\widehat f(\alpha)=\sum_Y f(Y)e(\alpha\cdot Y)$, with the same
+coordinate dot product as before. Let $\mathcal B(Y)=w(Y/X)\lambda(Q(Y))$,
+where $w$ is a product of three smooth compactly supported weights
+between zero and one, equal to one on a sufficiently large fixed
+box to have $w((T-W)/X)=1$ throughout our ranges.
+We estimate $(\mathcal A*\mathcal B)(T)$.
+
+\textbf{The minor boxes for the polynomial family.}
+Write $H=L^B$ with $B$ sufficiently large.
+The major boxes are centered at rational $\eta$ of least common
+denominator at most $H$ and have sup radius $H/X$. They are
+disjoint for large $X$. Given $E>1$, increasing $B=B(E)$ if
+necessary, we claim
+\begin{equation}\label{ambientweyl}
+ \sup_{\rm minor}|\widehat{\mathcal A}|\ll M L^{-E}.
+\end{equation}
+Consider the three directions in $(s,t)$ given by $(1,0),(0,1),(1,1)$
+and also those directions multiplied by $2+i$. The quartic leading
+vectors of $W$ in the first three directions form a complex basis
+by \eqref{quarticfamily}. The other three are their multiples by
+$(2+i)^4$, which is nonreal. Together they form a real basis with
+integral coordinates. Along any of these fixed directions there are
+$O(J^3)$ integer lines with intervals of length at most $J$.
+A violation of the claimed bound gives in each direction an interval
+sum of size $\gg JL^{-E}$ with leading coefficient $\gamma$ equal
+to the dot product of $\alpha$ and the corresponding vector.
+
+We detail the required logarithmic form of Weyl differencing. For
+such an interval sum $S$, iterating the differencing
+inequality (three successive differences) gives
+\[
+ |S|^8\ll J^7+J^4\sum_{m\le J^3}\tau_3(m)
+           \min(J,\|24m\gamma\|^{-1}).
+\]
+Indeed expand the square as a sum over one difference, apply
+Cauchy--Schwarz before each further differencing, and bound the
+final linear sums by geometric series. The terms with a zero
+difference cost $O(J^7)$. Here $\tau_k$ is the ordered divisor
+function. We have $\sum_{m\le Y}\tau_3(m)^2\ll Y\log^8(2Y)$ since
+$\tau_3^2\le\tau_9$ prime power by prime power. A pair of ordered
+factorizations of a prime power into three determines the margins
+of a nonnegative integral $3$ by $3$ table, and every pair of
+such margins has at least one table. If $24\gamma$ is within
+$q^{-2}$ of a reduced fraction of denominator $q$, the sum of the
+squares of the minimum factors above is
+$\ll(1+J^3/q)(J^2+qJ)$. To see this use blocks of length
+$\max(1,\lfloor q/2\rfloor)$ with circular spacing at least $1/(2q)$
+and sum the truncated inverse squares. Thus
+\[
+ (|S|/J)^8\ll J^{-1}+L^4(q^{-1}+J^{-1}+q/J^4)^{1/2}.
+\]
+Dirichlet approximation with limit $\lfloor J^4/L^{C}\rfloor$,
+$C=20E+20$, forces $q\ll L^{16E+8}$ and an error
+$O(L^C/J^4)$. Invert the six fixed rows, taking a common denominator
+using their determinant, $24$ and the six denominators. This puts
+$\alpha$ in a major box for sufficiently large $B$, proving
+\eqref{ambientweyl}. In particular Parseval bounds the sum over $T$
+of squared minor errors by
+\begin{equation}\label{minorambient}
+ O(M^2 X^6 L^{2-2E}),
+\end{equation}
+since $\sum|\mathcal B|^2\ll X^6 L^2$.
+
+\textbf{A prime-weighted Fourier estimate on the ternary form.}
+For a rational center $\eta$ let $\mathfrak d$ be its conductor,
+the least common multiple of the three coordinate conductors.
+Use the notation $\chi_\eta(Y)=e(\eta\cdot Y)$ for its character.
+At a prime ideal of norm $n$ put
+\[
+ k_{\mathfrak p}(Y)=
+       \frac{\mathbf1_{Q(Y)\ne0\bmod\mathfrak p}}{1-1/n}-1.
+\]
+For squarefree $\mathfrak d$ put
+\[
+ C(\eta)=\mathbb E_{Y\bmod\mathfrak d}\,
+    \chi_\eta(Y)\prod_{\mathfrak p\mid\mathfrak d} k_{\mathfrak p}(Y).
+\]
+For other conductors put $C(\eta)=0$, and use $C(0)=1$.
+We claim, uniformly on the major boxes and for arbitrary $D_0>0$,
+\begin{equation}\label{Bmajor}
+ \widehat{\mathcal B}(\eta+\beta)
+ =\frac4\pi X^6 C(\eta)\int_{\mathbb R^6}w(y)e(X\beta\cdot y)\,dy
+     + O_{B,D_0}(X^6 L^{-D_0}).
+\end{equation}
+
+Use an inner two-dimensional Fourier integral. Take smooth compactly
+supported $w_0$ identically one on the image under $Q$ of the support
+of $w$. Write
+\[
+ U(\xi)=\sum_p \lambda(p)w_0(p/X^2)e(-\xi\cdot p),\quad
+ V(\xi)=\sum_Y w(Y/X)e((\eta+\beta)\cdot Y+\xi\cdot Q(Y)).
+\]
+The desired sum is $\int U V$. The weight product splits $V=V_1V_2$
+according to $Q=x^2+ab$. We have $\|U\|_2\ll X^2 L$ and
+$\|V_2\|_2\ll X^2 L^2$. For the latter bound count pairs with
+equal products. The zero product contributes $O(X^4)$, and the
+multiplicity for a nonzero product $d$ is at most $4\tau((d))$.
+Here $\tau$ counts ideal divisors. The sum of its squares up to
+ideal norm $O(X^4)$ is $O(X^4L^3)$ by $\tau^2\le\tau_4$.
+Indeed there are $O(U)$ ideals of norm at most $U$ for $U\ge1$,
+by counting generators. Sum over three ideals with reciprocal norm
+weights and use this bound for the fourth. Each product ideal $(d)$
+accounts for four associates.
+
+Take inner major boxes of radius $L^K/X^2$ at denominator at most
+$L^K$ with $K>B$ sufficiently large in terms of $D_0$.
+On their complement $|V_1|\ll X^2 L^{-D_0-5}$ by the two-direction
+quadratic argument of Section 4 (directions $1,1+i$).
+In detail, in each direction a large sum gives an interval sum
+$\gg X L^{-D_0-5}$ by partial summation on parallel lines, since
+the smooth weight has bounded variation along each line. Any
+additional linear phase is absorbed into the interval polynomial.
+Apply the differencing estimate there with denominator limit
+$\lfloor X^2/L^{4D_0+30}\rfloor$. For the two leading coefficients $\gamma_j$ the resulting
+denominators for $2\gamma_j$ are $\ll L^{2D_0+10}$. The combined
+denominator is $\ll L^{4D_0+20}$ and the approximation error is
+$O(L^{4D_0+30}/X^2)$. Thus $K>4D_0+31$ suffices to put $\xi$
+in an inner major box. The inner minor contribution to \eqref{Bmajor}
+is therefore within the indicated error.
+
+At each inner center $\theta$ of conductor $\mathfrak f$, write
+$\xi=\theta+\gamma$. Apply \eqref{mitsui} as in Section 4 to obtain,
+for arbitrarily large $D_1$ chosen after $K$,
+\[
+ U(\theta+\gamma)=\frac4\pi X^4\,
+ \frac{\mu(\mathfrak f)}{\varphi(\mathfrak f)}
+ \int_{\mathbb R^2} w_0(x)e(-X^2\gamma\cdot x)\,dx
+ +O(X^4L^{-D_1}).
+\]
+Here $\mu$ is the ideal M\"obius function. The conductor has norm
+$\le L^{2K}$, so the prime estimate with exponent $2K+2$ applies,
+using the smooth-weight subdivision of Section 7. The average
+over the units is $\mu(\mathfrak f)/\varphi(\mathfrak f)$
+by the prime-power calculation of Section 4. Take $D_1>D_0+5K+1$.
+Since $|V|\ll X^6$, the total error over $O(L^{3K})$ centers of area
+$O(L^{2K}/X^4)$ each is $O(X^6 L^{-D_0})$. Rapid decay permits
+extension of each integral to the full plane with the same accuracy. Fourier inversion recovers
+$w_0(Q(Y)/X^2)=1$. Thus apart from the constant $4/\pi$, each
+center contributes
+\[
+ \frac{\mu(\mathfrak f)}{\varphi(\mathfrak f)}
+ \sum_Y w(Y/X)e(\beta\cdot Y)\chi_\eta(Y)\chi_\theta(Q(Y)).
+\]
+Replace the last two characters by their complete joint average,
+and the remaining sum by its integral. Indeed they are periodic
+modulo a rational integer $\le HL^K$. On each coset this is
+a Riemann sum with normalized error
+$O(HL^K(1+H)/X)$ after summing over cosets. Even after summation over all centers this costs
+$O(X^6 L^{-D_0})$.
+
+All characters with the same $\mathfrak f$ occur together, since
+the least denominator is the positive generator of
+$\mathfrak f\cap\mathbb Z$. After summing over them for squarefree
+$\mathfrak f$, finite-field orthogonality replaces
+$\mu(\mathfrak f)\chi_\theta(Q(Y))/\varphi(\mathfrak f)$ in
+aggregate by $\prod_{\mathfrak p\mid\mathfrak f} k_{\mathfrak p}(Y)$.
+This product is periodic modulo $\mathfrak f$, so the joint
+average vanishes unless $\mathfrak d\mid\mathfrak f$.
+Each $k_{\mathfrak p}$ has mean zero, since $Q=0$ has exactly
+$n(n-1)+n=n^2$ solutions, separating $a\ne0$ and $a=0$.
+By the Chinese remainder theorem no prime of $\mathfrak f$
+can then be absent from $\mathfrak d$ in a nonzero average.
+Only $\mathfrak f=\mathfrak d$ remains, present whenever squarefree
+because $K>B$. This proves \eqref{Bmajor}.
+
+\textbf{Outer major boxes and positivity.}
+Multiply \eqref{Bmajor} by $\widehat{\mathcal A}(\eta+\beta)
+e(-(\eta+\beta)\cdot T)$ and integrate. There are $O(H^7)$ centers.
+Each box has volume $O(H^6/X^6)$. By $|\widehat{\mathcal A}|\le M$,
+taking $D_0>13B+E+1$ makes the total error $O(ML^{-E})$.
+Rapid decay of the Fourier transform of $w$ permits extending
+each main integral to $\mathbb R^6$ at the same cost. Inversion recovers
+$w((T-W)/X)=1$ for each summand.
+The mean of $\chi_\eta(W(s,t))$ over our parameter box differs
+from the complete mean by $O(H/J)$, by partition into residue
+classes. Its total cost is $O(MH^8/J)$ since $|C(\eta)|\le1$.
+For a squarefree ideal $\mathfrak d$, sum over all
+$\chi_\eta$ of exact conductor $\mathfrak d$. In this sum we may
+include all characters modulo $\mathfrak d$ using the formula
+for $C$ with the full product at $\mathfrak d$, since the added
+characters have zero average against that product.
+Orthogonality in $Y$ therefore evaluates it at $Y=T-W$. We obtain
+the major contribution
+\[
+ \frac4\pi M S_H(T)+O(ML^{-E}),\qquad
+ S_H(T)=\sum_{\mathfrak d}^{*}
+        \prod_{\mathfrak p\mid\mathfrak d}g_{\mathfrak p}(T),
+ \qquad
+ g_{\mathfrak p}(T)=\mathbb E_{s,t\bmod\mathfrak p}
+                         k_{\mathfrak p}(T-W(s,t)).
+\]
+The star selects squarefree ideals whose least rational denominator
+is at most $H$.
+
+For $T\equiv I\bmod\rho$ the factor $1+g_{\rhop}(T)$ is two
+by the parity identity. For odd $\mathfrak p$ the polynomial
+$Q(T-W)$ is nonzero modulo $\mathfrak p$, by its degree-four
+part when $T\ne0\bmod\mathfrak p$ and by its constant value $\rho$
+otherwise. Its number of zeros is at most $4n$, by the degree
+bound for a polynomial over a field. As $n\ge5$,
+\[
+ 1+g_{\mathfrak p}(T)\ge 1-\frac{3}{n-1}>0,\qquad
+ |g_{\mathfrak p}(T)|\le\frac{3}{n-1}.
+\]
+Thus $P_H(T)=\prod_{n\le H^2}(1+g_{\mathfrak p}(T))\gg
+(\log H)^{-3}$ on our class by Mertens \cite[Theorem 1]{mertens},
+using $\log(1-3/(n-1))=-3/n+O(1/n^2)$ for $n\ge5$.
+Every $g_{\mathfrak p}$
+has mean zero in the full $T$ space over its residue field.
+
+For completeness, truncate the expansion of $P_H$ at degree
+$\lceil3\log H\rceil$. The discarded part is $O(H^{-3})$ by
+the exponential series, since the sum of the suprema is
+$O(1+\log\log H)$. Every term in $S_H$ survives, having ideal
+norm at most $H^2$ and at least two per prime factor. Remaining
+terms have norm greater than $H$, since the least denominator
+divides the norm. Their distinct products are mutually orthogonal
+on complete residue systems by the zero means. The mean square
+of their sum is
+\[
+ \ll H^{-1/2}\prod_{\mathfrak p}
+    \left(1+\sqrt n\,\sup_T|g_{\mathfrak p}(T)|^2\right)
+ \ll H^{-1/2}.
+\]
+This bound holds over the full six-dimensional integral cube
+of side $2X$ centered at zero up to $O(X^{-1+o(1)})$ in the
+normalized mean. Indeed there are $X^{o(1)}$ pairs of terms and
+their periods are bounded by $H^{O(\log H)}=X^{o(1)}$.
+We may bound exceptions inside the identity class by the total
+number in the cube.
+
+To obtain an absolute lower bound, compare $P_H$ with $P_L$ as
+in Section 7, taking $B>1$. For $T$ in the identity class,
+\[
+ \log(P_H(T)/P_L(T))=Z(T)+O(L^{-2}),\qquad
+ Z(T)=\sum_{L^2<n\le H^2}g_{\mathfrak p}(T).
+\]
+The mean of $|Z|^{2m}$ over the full cube is
+$O_m(L^{-2m})+O_{m,B}(X^{-1+o(1)})$ for every fixed positive integer
+$m$. Indeed each prime appearing exactly once has mean zero under
+complete averaging. A prime appearing $j\ge2$ times costs
+$O_j(L^{2-2j})\ll_j L^{-j}$ upon summation over its possible norms.
+As in the mean square estimate, the number of terms and their
+periods are $X^{o(1)}$. Thus with $2m>A$ we may discard
+$O_A(X^6L^{-A})$ targets and assume $|Z|\le1$. In the identity
+class this gives $P_H\ge e^{-2}P_L\gg(\log L)^{-3}$ with an
+absolute constant.
+
+Choose $E>A+10$, then $B>2A+2$ sufficiently large for
+\eqref{ambientweyl}. At a sufficiently small absolute multiple of
+$(\log L)^{-3}$, the discrepancy $P_H-S_H$ costs at most
+$O_A(X^6(\log L)^6 H^{-1/2})$ further targets by Chebyshev's
+inequality. At the corresponding scale $M(\log L)^{-3}$,
+\eqref{minorambient} costs $O_A(X^6(\log L)^6 L^{2-2E})$ targets.
+Thus $(\mathcal A*\mathcal B)(T)\gg M(\log L)^{-3}$ outside
+$O_A(X^6 L^{-A})$ exceptions in the stated class. Each weight
+is $O(L)$. Dividing the resulting parameter count by eight for
+$W$ or by $O(J^2)$ for $Q(T-W)$ proves the two bounds.
+\end{proof}

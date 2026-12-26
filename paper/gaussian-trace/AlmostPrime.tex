@@ -1,0 +1,207 @@
+\phead{6}{A pointwise bound on the number of prime factors}
+
+For every target in Proposition~\ref{quadratic} we can prescribe
+the first value $\rho$ and bound the number of prime factors of
+the second. The constants may depend on the target and on the
+chosen polynomial. The argument does not force a single prime.
+
+\begin{thm}\label{three}
+Fix any polynomial $F=F_k$ from Proposition~\ref{quadratic}.
+For all sufficiently large $X$ there are $\gg_F \sqrt X/\log X$
+distinct values $F(t)$ for which
+\[
+ X/3<\N(F(t))\le X,\qquad \N(F(t))=q_1\cdots q_j,\quad 1\le j\le3,
+\]
+where the $q_i$ are distinct rational primes, each greater than
+$X^{1/8}$ and congruent to $1$ modulo $4$.
+Thus each such target is the sum of two traceless matrices
+with first $Q$-value $\rho$ and second $Q$-value a product of
+at most three Gaussian primes. The same lower bound holds
+for the number of distinct second norms.
+\end{thm}
+
+\begin{proof}
+Only the facts that $F(t)=At^2+Bt+C$ is irreducible over $\mathbb Q(i)$
+and has no fixed prime divisor will be used. Write
+$\Delta=B^2-4AC\ne0$. Choose a fixed small open disk $U$ in $\C$
+on whose closure $1/2<|A w^2|^2<3/4$. For $t\in R\cap X^{1/4}U$ the
+required size bounds hold when $X$ is large, by the uniform
+estimate $F(t)/\sqrt X=A(t/X^{1/4})^2+O_F(X^{-1/4})$. Put
+$M=\area(U)\sqrt X$. For a Gaussian prime ideal $\mathfrak p$
+let $r(\mathfrak p)$ count the roots modulo $\mathfrak p$ and
+put $g(\mathfrak p)=r(\mathfrak p)/\N\mathfrak p<1$.
+The reduction is never the zero polynomial, so
+$r(\mathfrak p)\le2$. Extend both functions multiplicatively
+to squarefree ideals. The number of parameters with $\mathfrak d\mid
+(F(t))$ is
+\[
+ Mg(\mathfrak d)+
+ O_F\left(r(\mathfrak d)(1+X^{1/4}/\sqrt{\N\mathfrak d})\right).
+\]
+Indeed each residue class is a translated rotated square lattice.
+The sum of absolute errors for $\N\mathfrak d\le X^\theta$,
+$\theta=49/100$, is $O_F((X^\theta+X^{1/4+\theta/2})\log X)$.
+This follows by majorizing $r$ by the ideal divisor function and
+summing over pairs of ideals. Indeed the sum of the divisor
+function up to norm $Y$ is $O(Y\log(2Y))$ by the ideal count
+$O(Y)$ and a reciprocal sum, and partial summation handles the
+factor $(\N\mathfrak d)^{-1/2}$. The larger exponent in this
+error is $0.495<1/2$.
+
+For all primes outside $2A\Delta$ the root count is the number of
+relative degree-one primes above $\mathfrak p$ in
+$\mathbb Q(i,\sqrt\Delta)$, by the quadratic formula and splitting
+of unramified primes. The remaining relative degree-two primes
+contribute a convergent reciprocal sum with tail $O(Y^{-1/2})$
+beyond norm $Y$. Thus the number-field Mertens theorem
+\cite[Theorem 1, (B1)--(B2)]{mertens} applied in the quartic field gives
+\[
+ \sum_{\N\mathfrak p\le Y}g(\mathfrak p)
+    =\log\log Y+c_F+O_F(1/\log Y).
+\]
+In particular $V(Y)=\prod_{\N\mathfrak p\le Y}(1-g(\mathfrak p))
+\sim c'_F/\log Y$ with $c'_F>0$, and the dimension-one product
+bound has relative error $O_F(1/\log w)$ on norm intervals $[w,Y]$.
+
+\textbf{The weighted sieve.}
+Apply the linear sieve \cite[Theorem LS]{ford} with absolute
+remainders. For precision, assign the Gaussian prime ideals in
+order of norm to successive rational primes. The assigned prime of
+$\mathfrak p$ is $\N\mathfrak p(1+O((\log\N\mathfrak p)^{-2}))$
+by the prime number theorem in progressions modulo four and the
+ordinary prime number theorem. This preserves the dimension-one
+bound. For each $t$ sieve the product of assigned primes corresponding
+to the distinct prime ideal divisors of $(F(t))$. The sequence
+counts each parameter once, allowing repeated integer products. To use norm level $D$ divide it
+by the maximum of $\N\mathfrak e$ divided by the product of its
+assigned primes for squarefree $\mathfrak e$ with assigned product
+at most $X$. This maximum is $X^{o(1)}$, since for every $\epsilon>0$
+all but finitely many assigned primes $p$ satisfy
+$\N\mathfrak p\le p^{1+\epsilon}$. The resulting sieve parameter
+changes by $o(1)$.
+
+Write $d=1/8$, $b=1/3$. Sift out ideals up to $X^d$.
+On the remaining parameters use the weight
+\[
+ 1-\sum_{\substack{\mathfrak p\mid(F(t))\\ \N\mathfrak p\le X^b}}
+            \left(1-\frac{\log\N\mathfrak p}{b\log X}\right).
+\]
+This is at most one. If there are at least four distinct Gaussian
+prime factors, extending the subtracted sum to all of them
+only adds nonpositive terms. The extended sum is at least
+$4-1/b=1$ by $\N(F(t))\le X$. Use the lower sieve at level $X^\theta$ for
+the unmarked term. For the terms with a marked prime of norm
+$X^s$, use the upper sieve at level $X^{\theta-s}$ after imposing
+that divisibility. The marked prime exceeds the sifting cutoff,
+so each product in the summed remainders occurs at most once.
+The parameters are $\theta/d+o(1)$ and $(\theta-s)/d+o(1)$
+respectively. The first lies between two and four, the latter
+between one and three. On those ranges the linear sieve functions
+are $2e^\gamma\log(u-1)/u$ and $2e^\gamma/u$ respectively.
+The main mass at a marked prime is $M g(\mathfrak p)$ and
+the sieve product remains $V(X^d)$. Errors in the upper
+sieve multipliers are uniform on this compact range and
+$\sum_{X^d<\N\mathfrak p\le X^b}g(\mathfrak p)=O_F(1)$.
+Partial summation of the Mertens estimate gives a lower bound
+for the weight sum, divided by $2e^\gamma d M V(X^d)/\theta$, of
+\[
+ \log\frac{\theta-d}{d}
+ -\int_d^b\frac{\theta(1-s/b)}{\theta-s}\,\frac{ds}{s}-o(1)
+ \ \ge\ \log\frac{\theta-d}{b}-o(1)>0,
+\]
+since $\theta>b$ and $\theta-d>b$. The number of parameters
+with at most three distinct Gaussian prime factors therefore has
+the required order of magnitude as a lower bound.
+
+\textbf{Removing square divisors of the rational norm.}
+It suffices to remove the parameters with $\pi^2\mid F(t)$ for
+a Gaussian prime $\pi$ or $q\mid F(t)$ for a rational prime $q$.
+The latter condition includes both inert factors and pairs of
+conjugate split factors. The ramified prime has already been removed.
+All primes below are larger than the fixed exceptional primes
+when $X$ is large.
+
+First consider $X^d<\N\pi\le X^{3/8}$. There are at most two roots
+modulo $\pi^2$, by simple lifting. The lattice estimate summed over
+these primes is
+\[
+ O_F\left(X^{1/2-d}+X^{1/4}\log X+X^{3/8}\right).
+\]
+For $X^{d/2}<q\le X^{3/8}$ the identical lattice estimate, with at
+most four classes modulo $(q)$, gives
+$O_F(X^{1/2-d/2}+X^{1/4}\log X+X^{3/8})$.
+No smaller $q$ can occur by the sieve.
+
+\textbf{Large Gaussian prime squares.}
+For $\N\pi>X^{3/8}$ write $F(t)=m\pi^2$. Then $0<\N m\le X^{1/4}$.
+With $w=2At+B$ the equation is
+\[
+ w^2-4Am\pi^2=\Delta.
+\]
+For each $m$ there are $O_F(\log X)$ solutions in our size range.
+If $4Am$ is a square in $\mathbb Q(i)$, its root is in $R$
+by integral closedness, so factor in $R$ and use the finitely
+many divisors of $\Delta$ up to the four units. Otherwise in the integers of the quadratic extension
+of $\mathbb Q(i)$, the ideal generated by $w+\sqrt{4Am}\,\pi$
+divides $(\Delta)$. The number of such ideal divisors is bounded
+in terms of $\Delta$ alone since the absolute degree is four and
+the norm of $(\Delta)$ there is $\N(\Delta)^2$.
+Both relative conjugates have modulus $O_F(X^{1/4})$, since
+$|\sqrt{4Am}\,\pi|^2=|4AF(t)|$. By their
+product each is bounded below by a constant times $X^{-1/4}$.
+Generators of one ideal differ by units. The logarithms of their
+moduli are uniformly separated apart from roots of unity.
+Indeed the two relative absolute values of a unit have product one.
+If one is between $1/2$ and $2$, all conjugates have modulus at
+most two. There are only finitely many such algebraic integers
+of degree at most four by bounding the coefficients of their
+minimal polynomials. Those having all conjugates of modulus one
+are roots of unity by applying the same finiteness to their powers.
+Consequently each unit logarithm occurs with bounded multiplicity,
+and distinct logarithms have separation bounded below independently
+of the field. This proves the uniform logarithmic bound. The
+generator determines both coefficients uniquely in the nonsquare
+case. As there are $O(X^{1/4})$ choices for $m$, this range costs
+$O_F(X^{1/4}\log X)$ parameters.
+
+\textbf{Large rational prime divisors.}
+For $q>X^{3/8}$ write $F(t)=m q$ so $0<\N m\le X^{1/4}$ again.
+Set $4Am=r+is$, $w=x+iy$ with rational integer coordinates. Taking
+imaginary parts after multiplication by $r-is$ gives
+\[
+ -s x^2+2rxy+s y^2=c,\qquad c=\operatorname{Im}((r-is)\Delta).
+\]
+Suppose first that $c\ne0$. For $s=0$ we have $2rxy=c$ with
+$r\ne0$, so we just count divisors of $c$. If $s\ne0$ then
+\[
+ (s x-r y)^2-(r^2+s^2)y^2=-s c.
+\]
+Write $n=r^2+s^2$. For $n$ nonsquare the algebraic integer
+$(sx-ry)+y\sqrt n$ determines $x,y$ and has norm $-sc$.
+Apply the same ideal-divisor and unit argument in the real
+quadratic field. Both real embeddings have modulus
+$O_F(X^{3/8})$ and hence modulus $\gg_F X^{-3/8}$ since
+$sc$ is a nonzero integer. The number of ideal divisors of
+$(sc)$ is at most $\tau(|sc|)^2$ by prime factorization in
+degree two, where $\tau$ counts positive integer divisors.
+For $n$ square use ordinary factorization in $\Z$. Since
+$|s|,|c|\ll_F X^{1/8}$, the elementary divisor bound gives
+$O_{F,\epsilon}(X^\epsilon)$ solutions per $m$ in all cases
+with $c\ne0$, including the logarithmic cost of units.
+The coordinates $x,y$ determine $t$, and $q$ is then fixed by
+$F(t)=mq$. The total here is $O_{F,\epsilon}(X^{1/4+\epsilon})$.
+
+Finally $c=0$ restricts $m$ to a fixed real line since $A\Delta\ne0$,
+giving $O_F(X^{1/8})$ choices. For each, the nonzero homogeneous
+quadratic form in $x,y$ vanishes on at most two lines through zero.
+Each contains $O_F(X^{1/4})$ lattice points in range, so this
+case costs $O_F(X^{3/8})$.
+
+All exclusions together are $o_F(\sqrt X/\log X)$. The surviving
+norms are squarefree and supported on split primes. Each $F(t)$
+has at most two preimages. For any one surviving norm there
+are at most $4\cdot2^3$ Gaussian integers, by the four units and
+the two conjugate choices over each split prime. The substitution
+of Proposition~\ref{quadratic}, followed by the inverse change of
+basis, gives the asserted matrices.
+\end{proof}

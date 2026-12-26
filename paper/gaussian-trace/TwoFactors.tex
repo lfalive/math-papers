@@ -1,0 +1,450 @@
+\phead{6A}{Two prime factors by root dispersion}
+
+The argument in Section~6 used an absolute sum of remainders and a
+level smaller than the number of parameters. To reduce the number of
+factors by one we use cancellation between different root classes.
+The model over $\Z$ is Iwaniec's treatment of irreducible quadratics
+\cite{iwquad}, also developed by Lemke Oliver \cite{lemke}.
+We give the root parametrization and the dispersion estimate over
+$R=\Z[i]$ below. The rational quadratic theorem alone does not give
+a conclusion for Gaussian inputs.
+
+\renewcommand{\thesupp}{6A}
+\begin{supp}\label{twofactors}
+Let $F\in R[t]$ be a fixed quadratic irreducible over $\mathbb Q(i)$
+with no fixed Gaussian prime divisor. For all sufficiently large $X$
+there are $\gg_F\sqrt X/\log X$ distinct norms
+\[
+ X/3<\N(F(t))\le X,\qquad
+ \N(F(t))=q_1\cdots q_j,\qquad 1\le j\le2,
+\]
+where the $q_i$ are distinct rational primes, each larger than
+$X^{1/8}$ and congruent to $1$ modulo $4$.
+The same lower bound holds for distinct values. In particular,
+for every target of Proposition~\ref{quadratic} we may take first
+value $\rho$ and second value a product of at most two Gaussian
+primes with these norm restrictions.
+\end{supp}
+
+\begin{proof}
+Put $x=\sqrt X$. We use a fixed arithmetic progression
+$t_0+B R$ chosen below. Write $G(t)=F(t_0+Bt)$ and take a smooth
+function $0\le W\le1$ of positive integral with compact support in
+a small disk on which
+$1/2<|A B^2 w^2|^2<3/4$, with $A$ the leading coefficient of $F$.
+We can take the disk inside $B^{-1}U$ for the disk $U$ of Section~6.
+Then on the support of $W(t/\sqrt x)$, for $x$ large,
+$t_0+Bt\in X^{1/4}U$ and $X/3<\N(G(t))<X$.
+
+\textbf{The needed cancellation.}
+For any nonzero integral ideal $\mathfrak d$ of $R$ let
+$r(\mathfrak d)$ count the roots of $G$ modulo $\mathfrak d$ and put
+\[
+ \mathcal R(\mathfrak d)=
+ \sum_{\mathfrak d\mid(G(t))} W(t/\sqrt x)
+ - x\!\left(\int_{\C}W\right)\frac{r(\mathfrak d)}{\N\mathfrak d}.
+\]
+All complex integrals here use ordinary area. We identify an ideal of
+$R$ with a generator in divisibility and norm notation. For any fixed
+$0<\sigma<1$, some $c_\sigma>0$ gives
+\[
+ \left|\sum_{\substack{\N m\le x^{1-\sigma},\ \N n\le x^{83/1000}\\
+                  (m,n)=1}}a_m b_n\,\mathcal R(mn)\right|
+        \ll x^{1-c_\sigma}.
+ \tag{6A.1}\label{dispgauss}
+\]
+The coefficients are supported on squarefree ideals coprime to $B$
+and are uniformly $x^{o(1)}$, which allows any fixed divisor bound.
+The constants may depend on $F,W,\sigma$ and the coefficient bounds.
+We prove this estimate before applying the sieve.
+
+\textbf{Parametrizing roots.}
+Let $K=\mathbb Q(i)$, let $\theta_0$ be a root of $F$, and let
+$\mathcal O$ be the ring of integers of $L=K(\theta_0)$. We have
+$\mathcal O=R+R\omega$ since $\mathcal O/R$ is a torsion-free
+rank-one module over the principal ideal domain $R$.
+Write $g_0\theta_0=a\omega+b_0$ with $a,b_0,g_0\in R$,
+$a g_0\ne0$. Then $\theta=(\theta_0-t_0)/B$ satisfies
+\[
+ g\theta=a\omega+b,\qquad g=g_0 B,\qquad b=b_0-g_0t_0 .
+\]
+Choose one integral ideal $J$ in each ideal class of $\mathcal O$
+and an $R$-basis $e_1,e_2$ of $J^{-1}$. For $\alpha\in J$ write
+\[
+ \alpha e_1=A_1+c\omega,\qquad \alpha e_2=A_2+d\omega.
+\]
+The map $\alpha\mapsto(c,d)$ is a bijection $J\to R^2$.
+Indeed, the coefficient of $\omega$ in a product gives a perfect
+pairing on $\mathcal O$, of determinant $-1$ in the basis
+$1,\omega$. The dual of $J^{-1}$ for this pairing is $J$.
+For if the pairing of $\alpha$ with $J^{-1}$ is integral,
+test against all $\mathcal O$-multiples of each member to obtain
+$\alpha J^{-1}\subseteq\mathcal O$. The converse is immediate.
+
+Thus the $A_j$ are fixed $R$-linear forms in $(c,d)$. The determinant
+\[
+ m=A_1d-A_2c
+\]
+is a fixed nonzero scalar multiple of $\N_{L/K}\alpha$ and hence
+an irreducible binary quadratic over $K$. In particular the
+coefficient $A_1(0,1)$ of $d$ in $A_1$ is nonzero. Both orders of
+the basis will be used, interchanging $c,d$ and changing the sign
+of $m$. Write $T=bc-a A_1$. Taking relative norms of
+$T-gc\theta=-a(A_1+c\omega)$ gives the polynomial identity
+\[
+ (gc)^2 G\big(T/(gc)\big)
+   =A B^2 a^2\N_{L/K}(\alpha e_1)=C_J m .
+ \tag{6A.2}\label{rootparam}
+\]
+Here and below constants with subscript $J$ may depend on the order
+of the basis.
+
+We now specify $B$. Include in this product the primes dividing
+$2a g_0 A\operatorname{disc}(F)$ and the primes in the numerators
+or denominators of the nonzero fixed scalars just used, including
+$A_1(0,1)$, the discriminant of the determinant form, and
+$\N_{L/K}(\alpha e_1)/m$ for each basis order. This list is finite
+and independent of $t_0,B$. All primes in $C_J$ are then covered
+as well. Choose $t_0$ by the Chinese remainder theorem so that
+$F(t_0)$ is a unit at every prime in $B$. Thus $G$ has no roots at
+these primes. Elsewhere the root counts agree with those for $F$.
+
+A root $v$ modulo $(m)$ prime to $B$ gives an ideal $I$ of
+$\mathcal O$ with quotient $R/(m)$ by evaluating $\theta$ at $v$.
+Indeed away from $B$ the affine change between $\omega$ and $\theta$
+is invertible, and the leading coefficient of $G$ is a unit.
+Choose $J$ so that $IJ=(\alpha)$, giving $I=\alpha J^{-1}$.
+The determinant of the two displayed columns generates the index
+ideal of $I$, so we may take that determinant as $m$.
+The pair $(c,d)$ is primitive. Otherwise a prime $\pi$ dividing
+both gives $\alpha\in\pi J$ by the bijection, so $I\subseteq\pi\mathcal O$.
+The quotient would then surject onto the two-dimensional space
+$\mathcal O/\pi\mathcal O$ over $R/(\pi)$, contrary to cyclicity.
+Since $m\equiv A_1(0,1)d^2\bmod c$ and $(m,B)=1$, also $(c,m)=1$.
+Reducing $\alpha e_1$ modulo $I$ gives
+\[
+                         v\equiv T/(gc)\pmod m .
+\]
+Conversely a primitive pair with $(m,B)=1$ gives this root by
+\eqref{rootparam}. For either basis order a pair specifies just
+one ideal and root.
+
+For $\N m\asymp M$, multiply $\alpha$ by a suitable unit of
+$\mathcal O$ so that its two absolute values over $K$ are both
+$\asymp M^{1/4}$. Their product is $\asymp\sqrt M$ and the field
+has two complex places and unit rank one \cite{units}.
+The fixed change of coordinates then gives
+$\max(|c|,|d|)\asymp Y=M^{1/4}$. By interchanging the basis vectors
+we can arrange $|c|\asymp Y$. Thus in a nonnegative sum over
+$(m,v)$ we can majorize by the sum over both basis orders of the
+finitely many $J$, and all primitive pairs with $(m,B)=1$, using
+a fixed smooth nonnegative weight in $(c/Y,d/Y)$, at least one
+on the required compact region and supported where
+\[
+                 |c|\asymp Y,\quad |d|\ll Y,\quad |m|\asymp Y^2 .
+\]
+We may drop the squarefreeness restriction on $m$ in this majorant.
+
+\textbf{Poisson summation and the second moment.}
+Split the two ranges in \eqref{dispgauss} into dyadic norm
+intervals of scales $M,N$. Put $Z=x/M\gg x^\sigma$. Denote
+the additive character $\exp(2\pi i\operatorname{Re}z)$ by $e(z)$
+and use $\widehat W(\xi)=\int W(z)e(-z\xi)\,dz$. The lattice
+$R$ is self-dual for this pairing. Fix generators for $n$ and,
+for the moment, for $m$. By Poisson summation and the Chinese
+remainder theorem, the contribution for the root $v$ modulo $m$ is
+\[
+ \mathcal B(m,v)=\sum_{(n,m)=1} b_n
+ \sum_{G(w)\equiv0\ (n)}
+ \sum_{0\ne h\in R}
+ \frac{x}{\N(mn)}\widehat W\!\left(\frac{\sqrt x\,h}{mn}\right)
+ e\!\left(\frac{h v n^{-1}}m+\frac{h w m^{-1}}n\right).
+\]
+Here each inverse is taken modulo the denominator in its term.
+The omitted zero frequency is precisely the expected count in
+$\mathcal R$. Smooth decay permits truncation at
+\[
+                 |h|\le H=x^\eta\sqrt{N/Z}
+\]
+with error $O(x^{-A'})$ for any fixed $A'>0$ and any fixed small
+$\eta>0$. Indeed beyond this cutoff the Fourier argument has
+modulus $\gg x^\eta$, and an arbitrarily high decay exponent
+absorbs the polynomial number of moduli and roots and the frequency
+tail. If $H<1$ there is nothing left. The radial cutoff ensures
+invariance under changing the generator of $m$ by a unit, by rotating
+$h$. After removing a factor $Z/N$, the smooth amplitude and all
+its fixed-order derivatives in $m/\sqrt M$ on its annulus are bounded
+uniformly by Schwartz decay.
+
+Cauchy--Schwarz bounds the square of the dyadic sum by
+\[
+             M x^{o(1)}\sum_{m,v}|\mathcal B(m,v)|^2
+\]
+up to the negligible truncation error, since $r(m)\le2^{\omega(m)}$
+on squarefree ideals. Apply the positive majorant just obtained to
+the second moment. It involves $O(Y^4)=O(M)$ coordinate pairs and
+replaces the dyadic boundary in $m$ by a smooth cutoff.
+
+Open the square, using $n,n'$, roots $w,w'$ and frequencies $h,h'$.
+For a generator $q$ of the least common multiple of $(n),(n')$ put
+\[
+ \kappa=hq/n-h'q/n',\qquad
+ \lambda=h(q/n)w-h'(q/n')w'.
+\]
+If $\kappa=0$, then $hn'=h'n$. For given $h,n'$, the product
+is a nonzero Gaussian integer of polynomial norm and has
+$x^{o(1)}$ factorizations. The number of choices, including the
+roots, is therefore $\ll NH^2 x^{o(1)}$. The contribution of
+this diagonal to the second moment is
+\[
+ \ll M(Z/N)^2NH^2 x^{o(1)}=x^{1+2\eta+o(1)} .
+\]
+
+\textbf{Completion when $\kappa\ne0$.}
+The two phases combine to
+$e(\kappa vq^{-1}/m+\lambda m^{-1}/q)$. Using $v\equiv T/(gc)$
+and reciprocity between $m$ and $gcq$ gives
+\[
+ e\!\left(\frac{(\lambda gc-\kappa T)m^{-1}}{gcq}\right)
+ e\!\left(\frac{\kappa T}{gcqm}\right).
+\]
+The inverses of $m$ here are modulo $gcq$. The second phase is
+smooth with all fixed-order derivatives in $d/Y$ bounded on the
+support. Indeed $|\kappa/q|\ll H/\sqrt N=x^\eta/\sqrt Z$,
+$|T/c|\ll1$ and $|m|\asymp Y^2$, and we take $\eta<\sigma/4$.
+The same bounds hold for the scaled derivatives of the factors
+$T/c$ and $1/m$.
+
+For each $c$ complete the $d$-sum modulo $L_0=B g c q$. The
+conditions $(d,c)=1$ and $(m,Bq)=1$ are periodic and included
+in the complete sum. They imply $(m,gcq)=1$ as above.
+After extracting $(Z/N)^2$ the cost of completion is bounded
+by a constant times the maximum absolute complete sum with an
+additive twist $e(jd/L_0)$, $j\in R$. Indeed Poisson summation
+of the remaining smooth function gives a total multiplier
+\[
+ \ll\frac{Y^2}{\N L_0}
+      \sum_{j\in R}(1+Y|j|/|L_0|)^{-4}\ll1
+\]
+because $|L_0|\gg Y$.
+
+Factor $c=c_0c_1$, where $c_1$ is supported on the primes of $Bgq$
+and $(c_0,Bgq)=1$. The complete sum factors locally.
+Modulo $c_0$, we have $m\equiv A_1d$, $T\equiv-a A_1$ and both
+$A_1$ and $d$ are units. Up to a unit multiplier the inverse term
+in the numerator is $\kappa d^{-1}$. The Gaussian Kloosterman bound
+\cite[(8.14)]{bm} gives a contribution
+\[
+               \ll x^{o(1)}\sqrt{\N c_0\,\N(c_0,\kappa)},
+\]
+where $\N(u,v)$ denotes the norm of the gcd ideal. The estimate
+includes arbitrary additive twists and powers of primes.
+
+Consider a prime $\pi\mid q$ with $\pi\nmid c$ that divides $n$
+but not $n'$ or $h$. The variable part of the untwisted phase
+modulo $\pi$ is a unit multiple of
+\[
+                    \frac{gcw-T}{m}.
+\]
+As a polynomial in $d$, the numerator is nonconstant linear
+and $m$ has degree two. By \eqref{rootparam}, $m$ has distinct
+roots here, since $G$ has the simple root $w$ and the coefficient of
+$d$ in $T$ is a unit. Exactly one linear factor cancels. The remaining
+rational function is a nonzero constant divided by a linear
+polynomial. Including the twist, a translation gives a Kloosterman
+sum with at most one extra point removed, costing $O(\sqrt{\N\pi})$.
+The same argument applies with primes dividing only $n'$ and
+not $h'$. Use trivial bounds for the other primes in $q$, for
+the powers in $c_1$, and for the fixed factor $Bg$. Since $q$ is
+squarefree, this gives the following bound for the complete sum,
+including overlaps between $c_1$ and $q$,
+\[
+ \ll x^{o(1)}
+ \sqrt{\N c_0\,\N(c_0,\kappa)}\,\N c_1
+ \sqrt{\N q\,\N(n,n')\,\N(n,h)\,\N(n',h')\,\N(c,q)} .
+ \tag{6A.3}\label{completep2}
+\]
+No statistical assumption on the roots was used.
+
+\textbf{Averaging the common divisors.}
+Extract $\sqrt{\N c}\ll Y$ from \eqref{completep2}.
+The remaining factors depending on $c$ are
+$\sqrt{\N(c_0,\kappa)\,\N c_1\,\N(c_1,q)}$.
+Bound the first square root by
+$\sum_{j\mid\kappa,\,j\mid c_0}\sqrt{\N j}$, summing over ideals.
+Here $(j,c_1)=1$, so the number of nonzero $c$ in the disk
+divisible by $c_1j$ is $O(Y^2/\N(c_1j))$. Furthermore
+\[
+ \sum_{j\mid\kappa}(\N j)^{-1/2}=x^{o(1)},\qquad
+ \sum_{c_1\ {\rm supported\ on}\ Bgq}
+    \frac{\sqrt{\N(c_1,q)}}{\sqrt{\N c_1}}=x^{o(1)} .
+\]
+The first uses $\kappa\ne0$ and the divisor bound. The second
+is an Euler product with bounded local factors and $o(\log x)$
+distinct primes. Using $\N q\,\N(n,n')=\N n\,\N n'$ now bounds
+the sum over $c$ by
+\[
+ \ll M^{3/4} x^{o(1)} N\sqrt{\N(n,h)\N(n',h')}.
+\]
+The same divisor estimate gives
+$\sum_{0<|h|\le H}\sqrt{\N(n,h)}\ll H^2x^{o(1)}$.
+On summing over $n,n'$, their roots and both frequencies,
+the off-diagonal part of the second moment is therefore
+\[
+ \ll M^{3/4}N(Z/N)^2N^2H^4 x^{o(1)}
+      =M^{3/4} N^3 x^{4\eta+o(1)} .
+\]
+After Cauchy--Schwarz the two contributions give exponents at most
+\[
+ \max\{1-\sigma/2,\ 7/8+3\cdot0.083/2\}+2\eta+o(1)
+ =\max\{1-\sigma/2,\ 0.9995\}+2\eta+o(1).
+\]
+Choosing $\eta$ sufficiently small in terms of $\sigma$ absorbs
+the dyadic factors and proves \eqref{dispgauss}.
+
+\textbf{Linear sieve with bilinear error.}
+Use Iwaniec's form of the dimension-one sieve with bilinear
+remainders \cite[Theorem~1]{iwsieve}. The formulation of
+\cite[Lemma~2]{lemke} displays the two separate coefficients
+and the squarefree product condition. For clarity we state how
+the hypotheses and the levels are used.
+
+Assign prime ideals to ordinary primes in norm order as in
+Section~6. If $\mathfrak p$ is assigned to $\ell$, take the sieve
+density $\omega(\ell)/\ell=r(\mathfrak p)/\N\mathfrak p$,
+zero at the excluded primes. This is strictly below one and
+the dimension-one product bound follows from Section~6, since
+we have changed only the finitely many local densities in $B$.
+We sieve the squarefree product of the assigned labels of all
+prime ideals dividing a value of $G$. Finite nonnegative weights
+on these products are permitted by the sieve inequalities, or by
+rational approximation after taking integer multiplicities.
+Take the cutoff just after the last assigned prime in the indicated
+norm range, including all ties. Each bound on a squarefree product
+of assigned primes converts to a bound on the corresponding ideal
+norm with a factor $x^{o(1)}$.
+
+For sifting cutoff $z$ and factor levels $M_1,M_2$, put
+$s=\log(M_1M_2)/\log z$. The sieve gives the mass times $V(z)$
+times the lower or upper linear sieve function $f(s)$ or $F(s)$,
+up to an arbitrarily small fixed tolerance in the multiplier
+for $x$ large. Here $V$ denotes the product for $G$ and both
+factor levels tend to infinity. The error uses a bounded number
+for fixed tolerance of sums with bounded separate coefficients
+on $m<M_1$, $n<M_2$ and $mn$ dividing the product of sieving primes,
+in the assigned labels. In particular $(m,n)=1$. We can allow
+arbitrarily small fixed inflations in these level bounds.
+When necessary one can use actual mass instead of model mass.
+Their difference is controlled below with $n=1$ and the cost of
+replacing the mass in all remainders is only a power of $\log x$,
+by the product bound for the densities.
+
+Return to norm cutoffs and put
+\[
+ a_*=1.082,\qquad d_*=\tfrac14,\qquad h_0=\tfrac1{2000},
+       \qquad z=x^{d_*}.
+\]
+On values with all prime ideal factors of norm $>z$ use the weight
+\[
+ 1-2h_0-
+ \sum_{\substack{\mathfrak p\mid(G(t))\\
+            z<\N\mathfrak p\le x^{1-h_0}}}
+ (1-u_{\mathfrak p}),\qquad
+ u_{\mathfrak p}=\frac{\log\N\mathfrak p}{\log x}.
+\]
+If there are at least three distinct factors, summing $1-u_{\mathfrak p}$
+over all distinct factors gives at least $3-\log(\N G(t))/\log x\ge1$.
+The omitted factors with $u_{\mathfrak p}\ge1$ contribute
+nonpositively. At most two omitted factors have
+$1-h_0<u_{\mathfrak p}<1$. Thus the weight is nonpositive on
+such values and is always at most one.
+
+Use the lower sieve with levels $x^{0.9998}$ and $x^{0.0822}$
+for the unmarked term, whose model mass is $x\int W$.
+For the negative term partition $(d_*,1-h_0]$ into fixed small
+intervals. In each interval with right endpoint $b_*$ apply the
+upper sieve \emph{once}, to the full sequence weighted additionally
+by the sum of $1-u_{\mathfrak p}$ over marked divisors in this
+interval. Its model mass is
+\[
+ x\!\left(\int W\right)\sum_{\mathfrak p\ {\rm in\ interval}}
+       (1-u_{\mathfrak p})\,\frac{r(\mathfrak p)}{\N\mathfrak p}.
+\]
+Since marked primes lie above $z$, the remainder at any sifting
+product $e$ is
+$\sum_{\mathfrak p}(1-u_{\mathfrak p})\mathcal R(\mathfrak p e)$
+with the same interval restriction. Use levels
+$x^{0.9998-b_*}$ and $x^{0.0822}$. Both grow since $b_*\le0.9995$.
+Absorb $\mathfrak p$ into the first coefficient of the bilinear
+remainder by convolution. Its norm range after convolution is
+at most $x^{0.9998+o(1)}$ and the coefficient remains divisor-bounded.
+The second range stays within $x^{0.0822+o(1)}$. Taking any
+additional exponent losses below $0.00005$ per factor, we may use
+\eqref{dispgauss} with $\sigma=0.0001$ for both kinds of sums.
+It applies also to the model-mass errors with $n=1$.
+Thus we have a power saving for every fixed partition and tolerance.
+
+Write $f_*(s)=s e^{-\gamma}f(s)$ and $F_*(s)=s e^{-\gamma}F(s)$,
+with $F(s)$ here denoting the upper sieve function. In any upper
+estimate with $s<2.3$ first lower the sifting cutoff to
+$(M_1M_2)^{1/2.3}$. This gives a majorant. Since $F_*(s)=2$
+for $s\le3$ and $V(y)\sim c'_G/\log y$, it has exactly the same
+limiting coefficient after normalization. The lower sieve uses
+$a_*/d_*>2$.
+
+By partial summation of the Mertens formula of Section~6 the marked
+prime masses converge to $du/u$ for the density sum in the variable
+$u=u_{\mathfrak p}$. Let $x$ tend to infinity first and then let
+the mesh and tolerance tend to zero. The arguments on the compact
+range are continuous, so the upper sums converge. The liminf of
+the weighted total divided by $x(\int W)V(x^{d_*})e^\gamma d_*$
+is at least
+\[
+ (1-2h_0)\frac{f_*(a_*/d_*)}{a_*}
+ -\int_{d_*}^{1-h_0}
+   \frac{(1-u)F_*((a_*-u)/d_*)}{u(a_*-u)}\,du .
+ \tag{6A.4}\label{marginp2}
+\]
+
+\textbf{A directed enclosure.}
+The script \texttt{TwoFactorBounds.py} uses mesh $1/K_0$ with
+$K_0=10^5$, scale $S=10^{14}$, $D_0=K_0d_*$ and $A_0=K_0a_*$.
+Start with $f_*=0$ and $F_*=2$ through argument two. In the
+variable $i$ the derivatives after that point are
+\[
+ \frac{d}{di} f_*(i/D_0)=
+       \frac{F_*((i-D_0)/D_0)}{i-D_0},\qquad
+ \frac{d}{di} F_*(i/D_0)=
+       \frac{f_*((i-D_0)/D_0)}{i-D_0}.
+\]
+Both numerators increase weakly. On each unit cell use the left
+numerator and right denominator, rounding down for a lower bound.
+Reverse these choices and round up for an upper bound. For the
+integral in \eqref{marginp2} use the left endpoint for the
+numerator and $u$, and the right endpoint for $a_*-u$.
+In particular the cell starting at $i/K_0$ costs at most
+\[
+ \frac{(K_0-i)F_*((A_0-i)/D_0)}{i(A_0-i-1)} .
+\]
+The enclosure gives a lower bound on \eqref{marginp2} of
+\[
+ \frac{222168781680194-221554202178726}{10^{14}}
+ =\frac{614579501468}{10^{14}}>\frac1{200}.
+\]
+This checks only the constants. The analytic estimates above are
+paper arguments.
+
+It follows that $\gg_F x/\log x$ parameters remain with at most
+two distinct prime ideal factors, since $0\le W\le1$. The discarded
+small factors are precisely those up to $x^{1/4}=X^{1/8}$.
+Apply the square-divisor exclusions of Section~6 to the original
+polynomial on $X^{1/4}U$, which contains all the selected inputs.
+The loss is $o_F(\sqrt X/\log X)$. The remaining norms are products
+of at most two distinct split rational primes. There are at most
+two preimages of each value and at most $4\cdot 2^2$ Gaussian
+integers per such norm. This proves the theorem.
+\end{proof}
+
+The conclusion leaves open the possibility that all these values
+have exactly two prime ideal factors. A prime value for every target
+would still require another argument.

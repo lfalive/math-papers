@@ -1,0 +1,159 @@
+\phead{7}{Almost every lower entry in the remaining class}
+
+\begin{thm}\label{slice}
+Fix an odd Gaussian integer $z$ and a nonzero even Gaussian integer $u$.
+For any $D_0>0$, all but $O_{z,u,D_0}(X^2/(\log X)^{D_0})$
+even $v\in R$ with $|v|\le X$ have a splitting. In fact each
+nonexceptional $v$ here has $\gg_{z,u}X/(\log X\log\log X)$ distinct splittings
+with the first $Q$-value equal to $\rho$.
+\end{thm}
+
+\begin{proof}
+We now vary $v$, allowing the auxiliary choice of $t_0$ to depend
+on finitely many residue classes of $v$. Put $a=\rho-t_0^2$, $t=t_0+as$, $c=1-2t_0s-as^2$. Then $Q(t,a,c)=\rho$ and
+\begin{align*}
+ Q(z-t,u-a,v-c)
+ &= P(s)+b v,\\
+ P(s)&=ua s^2+2(ut_0-za)s+z^2+\rho-2zt_0-u,\qquad b=u-a.
+\end{align*}
+Choose $t_0$ to be $1$ at $\rho$. At each odd prime dividing both
+$u$ and $z$ choose $t_0=0$ if $v\ne1$ in its residue field, and
+$t_0=1$ otherwise. Choose $t_0=0$ at the other odd divisors of $u$.
+For each pattern of these choices take a single simultaneous lift.
+There are finitely many such lifts to use as $v$ varies, and both
+$a$ and $b$ are odd. The polynomial $P(s)+bv$ has no fixed prime
+divisor for the corresponding $v$. Its values are odd. At odd primes
+dividing $a$ but not $u$, the linear coefficient is nonzero. At
+odd divisors of $u$ we have $a\ne0$ in the residue field, and
+either the linear coefficient is nonzero or the constant reduces
+to $\rho-av\ne0$. All other fields have size greater than the degree
+and nonzero leading coefficient.
+
+Fix one lift. Write $L=\log X$, $T=L^B$, where $B$ can be taken as
+large as required in terms of $D_0$. Fix an open unit square $S$
+translated far enough that $P(s)+bv$ stays a distance $\gg X$
+from zero for $s\in\sqrt X S$, $|v|\le X$. Take a smooth
+nonnegative function $w\le1$ on the plane supported in a compact
+set away from zero and identically one at all $(P(s)+bv)/X$
+in this range for large $X$. Use $\lambda$ from Section 4,
+with $P$ now denoting the polynomial and $T$ the cutoff. Put
+\[
+ F(\alpha)=\sum_{p\in R}\lambda(p)w(p/X)e(\alpha\cdot p),
+ \qquad
+ V(\alpha)=\sum_{s\in R\cap\sqrt X S} e(-\alpha\cdot P(s)).
+\]
+The weighted count is the coefficient of $FV$ at $bv$.
+Use the boxes of Section 4 with denominator cutoff $T$ and radius
+$T/X$. Off these boxes $|V|\ll X L^{-E}$ for any fixed $E>1$ if
+$B$ is large enough. Indeed, use the coefficient $ua\ne0$ in
+the two directions $1$ and $1+i$ and use
+$\lfloor X/L^{4E+4}\rfloor$ for the denominator limit, which
+forces both one-dimensional denominators to be $\le L^{2E+2}$
+if the sum is large. Inverting the two rows then gives a common
+denominator $\ll_{z,u} L^{4E+4}$ and error $\ll_{z,u}L^{4E+4}/X$.
+Since $b$ is odd and hence nonzero, Parseval bounds the sum
+over $v$ of squared errors from these minor arcs by
+\[
+ \int_{\rm minor}|FV|^2\ll X^4 L^{2-2E}.
+\]
+
+At a major center $\theta$ with character $\chi$ of conductor
+$\q$, the normalized prime multiplier is $4U_\chi/\pi$ as in
+Section 4, now with the smooth integral
+$\int w(x)e(\beta\cdot x)\,dx$ at $\theta+\beta/X$. Apply
+\eqref{mitsui} with exponent $2B+2$ and subdivide the support
+of the weight finely enough to save $L^{-E-5B-2}$ in the normalized
+error, as in Section 4.
+Sum over $s$ before Fourier inversion. The rapid decay allows
+extending the integral in $\beta$ to the whole plane with a saving
+of any log power even after summing the $O(T^3)$ boxes. The value
+recovered is $w((P(s)+bv)/X)=1$. Replacing the sum of the remaining
+characters over $s$ by $X$ times their mean modulo $\q$ costs
+$O(\sqrt X T+T^2)$ per center by splitting modulo the rational
+denominator. Hence up to $O(X L^{-E})$ the major coefficient is
+$4X/\pi$ times a conductor sum $S_T(v)$. It has only squarefree
+conductors and groups all those of least denominator $\le T$.
+
+Write $n=\N\mathfrak p$ and
+$r_{\mathfrak p}(v)=\#\{s\bmod\mathfrak p:P(s)+bv=0\bmod\mathfrak p\}$.
+By the same finite-field orthogonality the coefficient for squarefree
+$\q$ is the product over its primes of
+\[
+ g_{\mathfrak p}(v)=\frac{1-r_{\mathfrak p}(v)}{n-1}.
+\]
+We compare $S_T(v)$ with the product
+$M_T(v)=\prod_{n\le T^2}(1+g_{\mathfrak p}(v))$.
+At primes dividing $2uab$ the factors are positive for the admissible
+$v$ of this lift and bounded below by a fixed positive number.
+Elsewhere $|g_{\mathfrak p}|\le 1/(n-1)$, so Mertens gives
+$M_T(v)\gg_{z,u} 1/\log T$. Indeed,
+$\sum_{\N\mathfrak p\le R_0}(\N\mathfrak p)^{-1}
+=\log\log R_0+O(1)$ follows by partial summation from
+\eqref{mitsui} at the unit modulus, dividing by four associates. At the latter primes the mean of
+$g_{\mathfrak p}(v)$ over $v\bmod\mathfrak p$ is zero, since each
+$s$ determines exactly one $v$.
+
+We record the truncation argument because convergence of a
+pointwise infinite product is unnecessary. Expand $M_T$ through
+degree $k=\lceil 3\log T\rceil$. The absolute omitted tail is
+$O(T^{-3})$ for large $T$, by the exponential series with argument
+$\sum_{n\le T^2}\sup_v |g_{\mathfrak p}(v)|=O(1+\log\log T)$.
+Every term in $S_T$ is present since its norm is at most $T^2$
+and $k\ge2\log T/\log 2$. All remaining terms have norm $>T$
+because the least denominator divides the norm. Separate the
+finitely many subsets of the exceptional primes dividing $2uab$.
+After removing these factors the remaining norms are $\gg T$.
+For each fixed subset the remaining distinct products are mutually
+orthogonal under averaging over common residue classes by the zero
+mean and the Chinese remainder theorem. Their total mean square
+is at most
+\[
+ \sum_{\N\q\gg T}\frac{1}{\varphi(\q)^2}\ll T^{-1/2},
+\]
+by the convergent Euler product after multiplying the summands by
+$(\N\q)^{1/2}$. Multiplying back the bounded exceptional factors
+and using Cauchy--Schwarz over the fixed number of subsets preserves
+this order.
+
+These estimates also hold on $|v|\le X$ up to $O(X^{-1+o(1)})$
+after normalization. Indeed each pair of truncated terms has
+a common modulus of norm $\le T^{4k}=X^{o(1)}$ and there are only
+$X^{o(1)}$ pairs. Counting in each residue via boundary squares,
+or via its rational modulus of size at most that norm, gives this
+error. Here and below the averages can be taken over the full disk
+before restricting to the admissible $v$ of this lift.
+
+To keep the constant in the lower bound independent of $D_0$,
+compare $M_T$ with $M_L$, taking $B>1$. Put
+\[
+ A(v)=\sum_{L^2<\N\mathfrak p\le T^2}g_{\mathfrak p}(v).
+\]
+All the primes here avoid $2uab$ for large $X$. There are at most
+two prime ideals of any given norm, so
+$\log(M_T/M_L)=A(v)+O(L^{-2})$ on the admissible set.
+For fixed positive integral $m$ the mean of $|A(v)|^{2m}$ on the
+disk is
+\[
+ \ll_m L^{-2m}+O_{m,B}(X^{-1+o(1)}).
+\]
+Indeed expand the moment, again replacing disk averages by residue
+averages, with $X^{o(1)}$ terms and moduli. A prime appearing just
+once gives zero by the Chinese remainder theorem. For a prime of
+multiplicity $j\ge2$, summing the suprema of $|g_{\mathfrak p}|^j$
+over this range costs $O_j(L^{2-2j})=O_j(L^{-j})$.
+Multiplying over the blocks of any partition of the $2m$ positions
+proves the estimate. Except for $O_{m,B}(X^2 L^{-2m})$ values,
+$|A(v)|\le1$. Thus for the admissible values left we have
+$M_T\ge e^{-2} M_L\gg_{z,u}1/\log L$.
+
+At a sufficiently small fixed multiple of the scale $1/\log L$,
+the discrepancy $M_T-S_T$ loses at most
+$O(X^2(\log L)^2 T^{-1/2})$ values by the mean square bound.
+The minor arcs at the corresponding scale $X/\log L$ lose at most
+$O(X^2 L^{2-2E}(\log L)^2)$ values. Choose first $2m>D_0$ and
+$2E>D_0+3$, then $B>2D_0+2$ sufficiently large for the minor
+estimate. The remaining admissible $v$ have weighted count
+$\gg_{z,u}X/\log L$. Each weight is $O(\log X)$ and $s\mapsto t$
+is injective, giving the asserted bound after a finite union
+over the lifts.
+\end{proof}

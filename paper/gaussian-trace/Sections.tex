@@ -1,0 +1,123 @@
+\phead{17A}{How much can a parametrization achieve?}
+
+The construction in Section~5 makes the second value a quadratic in
+one variable. Could a different parametrization make it linear, or
+produce a genuinely binary quadratic? We first separate two questions
+about congruences, then give obstructions over the field itself.
+
+\begin{prop}\label{sectionslocal}
+Let $T\equiv I\bmod\rho$ and prescribe $Q(W)=\rho$. For every nonzero
+$d\in R$ some integral $W$ makes $Q(T-W)$ coprime to $d$. On the other
+hand, for $T=(1,\rho,\rho)$ no such $W$ realizes a second value
+$p\equiv 2+2i\bmod 9$.
+\end{prop}
+
+\begin{proof}
+Put $c=\rho-t^2$ and
+\[
+ W(s,t)=(-t-sc,\,1-2st-s^2c,\,c).
+\]
+Direct substitution gives $Q(W)=\rho$. The second value is odd.
+At an odd prime consider $(s,t)=(0,0),(0,\pm1),(\pm1,0)$.
+Along the two axes the second values are respectively
+\[
+  D+\rho-u\rho-v+2zt+ut^2,\qquad
+  D+\rho-u\rho-v+2z\rho s+v\rho s^2 .
+\]
+If all five values vanished, both quadratics would vanish identically
+in the residue field, forcing $z=u=v=0$ and then $\rho=0$. Choose
+one successful pair at each prime dividing $d$ and use the Chinese
+remainder theorem on both coordinates.
+
+For the exclusion, allow any fixed $r=Q(W)$ and set
+$C=D+r-p=2zx+uc+va$ for $W=(x,a,c)$. Expansion gives
+\begin{equation}\label{sectionsnorm}
+ (2Da-uC)^2-D\big(2(ux-za)\big)^2 = u^2(C^2-4Dr).
+\end{equation}
+A prime not dividing $u$ at which $D$ is nonsquare must divide both
+terms inside the squares on the left if it divides $C^2-4Dr$.
+Consequently its square divides $C^2-4Dr$. For the stated target
+$D=1+2i$ is nonsquare modulo $3$, since its norm in
+$\mathbb F_9/\mathbb F_3$ is $2$. Yet the specified class gives
+$C^2-4D\rho\equiv 3-12i\bmod 9$, a multiple of $3$ but not of $9$.
+\end{proof}
+
+In particular there are prime elements passing any fixed finite set of
+necessary congruence tests. Take their combined modulus as $d$ and
+use \eqref{mitsui} in the reduced class just constructed. This says
+nothing about the infinitely many inert places of Section~14.
+
+\begin{prop}\label{sectionsodd}
+Over a field $K$ of characteristic zero let $D=Q(T)$ and $r$ be
+nonsquares. Suppose $W\in K(t)^3$ and $Q(W)=r$. If $p=Q(T-W)$ is
+nonconstant, its degree as a rational map is even.
+\end{prop}
+
+\begin{proof}
+Write $X=(D+r-p)/2$. The map degree is
+$n=[K(t):K(X)]$. Indeed, writing $X=A(t)/B(t)$ in lowest terms,
+$A(Y)-XB(Y)$ is irreducible by coprimality and linearity in $X$,
+and has degree $\max(\deg A,\deg B)$ in $Y$.
+Since $u\ne0$, equation~\eqref{sectionsnorm} shows that $X^2-Dr$
+is a norm from $K(t)(\sqrt D)$ to $K(t)$.
+
+In contrast, it is not a norm from $K(X)(\sqrt D)$ to $K(X)$.
+If $Dr$ is nonsquare, then $X^2-Dr$ stays irreducible over
+$K(\sqrt D)$, since a square root of $Dr$ of the form $a+b\sqrt D$
+would force $ab=0$, making $Dr$ or $r$ a square in $K$.
+The order of a norm at this polynomial is therefore even, as the two
+conjugate factors have equal orders. If $Dr$ is square, use either
+simple linear factor instead.
+
+Taking the norm all the way down to $K(X)$ by the two towers through
+$K(t)$ and $K(X)(\sqrt D)$ shows that $(X^2-Dr)^n$ is a norm for the
+latter quadratic extension. Every square is such a norm, so odd $n$
+would make $X^2-Dr$ a norm as well.
+\end{proof}
+
+For $K=\mathbb Q(i)$, $T$ in the remaining class and $r$ associated
+to $\rho$, all three of $D,r,Dr$ are nonsquare. Thus allowing
+denominators does not give a linear progression of second values.
+The parameter degree two in Section~5 is minimal.
+
+\begin{prop}\label{sectionsbinary}
+With the same hypotheses on $K,D,r$, let $W\in K[s,t]^3$ satisfy
+$Q(W)=r$. If $Q(T-W)$ has total degree at most two, all three
+coordinates of $W$ are polynomials in a single affine-linear form.
+\end{prop}
+
+\begin{proof}
+Suppose the largest degree of a coordinate is $e>0$, and let
+$W_e=(x_e,a_e,c_e)$ be its homogeneous part of degree $e$. Then
+$Q(W_e)=0$. If $e>2$, the degree bound forces
+$2zx_e+uc_e+va_e=0$. These two equations imply
+$(ux_e-za_e)^2=Da_e^2$. As $D$ stays nonsquare in $K(s,t)$ by
+unique factorization, and $u\ne0$, this would give $W_e=0$.
+Hence $e\le2$. For $e=1$ the two coefficient vectors span a totally
+isotropic subspace of a nondegenerate ternary form, of dimension
+at most one, which proves the claim in this case.
+
+Consider $e=2$. If $W_2$ has a fixed direction, conjugate its
+nonzero constant nilpotent matrix to the upper elementary matrix.
+Then $W_2=(0,h,0)$ with $h\ne0$. The cubic equation is $hc_1=0$,
+so $c=c_0$ is constant. It is nonzero as $r$ is nonsquare. Now
+$x$ is affine-linear and $a=(r-x^2)/c_0$.
+
+Otherwise $a_2\ne0$. Write $x_2/a_2=g/f$ with coprime homogeneous
+$f,g$ of the same degree. Since $c_2/a_2=-g^2/f^2$, we have
+$f^2\mid a_2$, so $f,g$ are independent linear forms. Taking
+them as coordinates yields $W_2=\lambda(st,s^2,-t^2)$ for
+$\lambda\in K^\times$. If $x_1=As+Bt$, the cubic equation
+$2stx_1+s^2c_1-t^2a_1=0$ gives $a_1=2Bs$ and $c_1=-2At$.
+Translating to $s+B/\lambda,t+A/\lambda$ leaves only the leading
+part and a constant vector. The coefficients of $s^2,st,t^2$ in
+the new quadratic equation force this vector to vanish. This
+contradicts $Q(W)=r\ne0$.
+\end{proof}
+
+Iwaniec's theorem \cite{iwbinary} concerns integer polynomials that
+depend essentially on two variables. The Gaussian setting already
+requires different arithmetic input. Proposition~\ref{sectionsbinary}
+also rules out this essential dependence over $K$ for a quadratic
+residual obtained by a polynomial section. Neither obstruction
+rules out higher even degrees or prime values at individual arguments.

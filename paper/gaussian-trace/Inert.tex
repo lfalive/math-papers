@@ -1,0 +1,215 @@
+\phead{14}{An integral criterion on a progression}
+
+Fix an arbitrary $T\equiv I\bmod\rho$ with nonsquare $D=Q(T)$,
+and any associate $r$ of $\rho$. Put
+\[
+ K_0=\mathbb Q(i),\qquad L=K_0(\sqrt D),\qquad E=K_0(\sqrt r),
+ \qquad F(p)=(D+r-p)^2-4Dr .
+\]
+The extensions $L,E$ are quadratic. The $\rho$-adic valuation
+of $Dr$ is one, so $Dr$ is nonsquare. Hence $L\ne E$ and $F$
+has no root in $K_0$.
+The following assertion deals with a whole progression of possible
+second values. Its integrality clause is important, since solving
+a norm equation over the field alone does not generally produce
+an integral matrix.
+
+\begin{thm}\label{progressioncriterion}
+There are a finite set $S$ of prime ideals of $R$, containing those
+dividing $2Du(D-r)$, and a progression $p\equiv p_*\bmod M$
+in $R$ with $M\ne0$, $(p_*,M)=1$, depending on $T,r$, such
+that the following are equivalent for every element $p$ of
+the progression, whether prime or composite.
+\begin{enumerate}
+\item There is a traceless integral matrix $W$ with
+$Q(W)=r$, $Q(T-W)=p$.
+\item For every prime $\mathfrak l\notin S$ inert in $L/K_0$,
+the valuation of $F(p)$ at $\mathfrak l$ is even.
+\end{enumerate}
+Moreover, the number of inert prime ideals outside $S$ at which
+$F(p)$ has odd valuation is even for every $p$ in this progression.
+The implication from (1) to (2) holds for every $p\in R$.
+\end{thm}
+
+\begin{proof}
+The two fields have different roles. Norms from $L$ determine
+whether the representation exists over $K_0$. Norms from $E$
+control the correction of denominators in that representation.
+We use local and global reciprocity in the forms of
+\cite[I.1.1 and V.5.3]{cftnorm}. Let $\iota$ be the involution of
+$L/K_0$. Identify $K_0^2$ with $L$ using the basis
+$e_2,Te_2$ in the domain and $1,\sqrt D$ in the range.
+The determinant of the first basis is $-u\ne0$. The action of $T$
+becomes multiplication by $\sqrt D$. Every traceless endomorphism
+has the unique form
+\[
+ W(x)=a\sqrt D\,x+b\,\iota(x),\qquad a\in K_0,\quad b\in L .
+\]
+In the basis $1,\sqrt D$ and for $b=b_1+b_2\sqrt D$ this map
+has matrix
+\[
+ \begin{pmatrix}
+ b_1&D(a-b_2)\\a+b_2&-b_1
+ \end{pmatrix}.
+\]
+Thus the three parameters are uniquely determined.
+Since $W^2=(Da^2+b\iota(b))I$ and
+$\operatorname{tr}(TW)=2Da=D+Q(W)-Q(T-W)$,
+the requirements on the two values become
+\begin{equation}\label{normform}
+ a=\frac{D+r-p}{2D},\qquad b\,\iota(b)=q(p):=-\frac{F(p)}{4D}.
+\end{equation}
+Let $S$ consist of the primes over $2Du(D-r)$.
+Outside $S$, the integral lattice is the maximal local order of
+$L$ since the basis change is invertible and the discriminant
+$4D$ is a unit. For integral $p$ the first coefficient is integral,
+and so the matrix is integral there exactly when $b$ is integral,
+as is also seen by evaluation at $1$. Inert primes thus give
+the necessary condition.
+
+\textbf{Prescribing the places in $S$.}
+Write $R_r=\left(\begin{smallmatrix}0&1\\r&0\end{smallmatrix}\right)$.
+Choose $W_0$ conjugate to $R_r$ by a matrix in $\mathrm{SL}_2(R)$
+so that $p_0=Q(T-W_0)$ is a unit at every prime of $S$.
+At $\rho$ this holds automatically since
+$Q(T-W_0)\equiv1+Q(W_0)\equiv1$. In an odd residue field
+all traceless matrices of $Q$-value $r$ form one such orbit,
+as in Section~9. If $T=0$ in the field then $p_0=r$ there.
+Otherwise the trace pairing with $T$ is nonconstant on this
+orbit. In coordinates $(x,c,(r-x^2)/c)$, $c\ne0$, it is
+$2zx+u(r-x^2)/c+vc$. For $u$ or $z$ nonzero vary $x$, and
+otherwise vary $c$. The residue fields have size at least five.
+Lift the required simultaneous conjugators by the Chinese
+remainder theorem, expressing each as a product of elementary
+unipotents by elimination over the field, with entries zero at
+the other places.
+
+Denote the second coefficient of $W_0$ by $b_0$, nonzero
+by \eqref{normform}. For $p$ sufficiently close to $p_0$ at $S$,
+$q(p)/q(p_0)$ is a square near one at every such place, by
+Hensel's lemma. This includes the place over $2$ since one can
+take the valuation of $q(p)/q(p_0)-1$ greater than twice that of
+$2$ and arbitrarily large. Multiplying $b_0$ by such a local
+square root provides local norm solutions close to $b_0$.
+The coefficient $a$ is also close to its original value, so
+the matrices remain integral by openness. We shrink these neighborhoods as needed below, always
+by fixed congruences. In particular any sufficiently close solution
+matrix is locally conjugate to $R_r$ by a matrix of determinant
+in the local norm group from $E$. Indeed conjugate first by the
+inverse of the fixed conjugator of $W_0$. For $W$ now close to
+$R_r$, the columns $We_2,e_2$ form a conjugator from $R_r$ to
+$W$ by $W^2=rI$. Its determinant is near one, hence a square and a norm from $E$.
+The original conjugator of $W_0$ has determinant one.
+
+For any $p$ in these neighborhoods, $q(p)$ is a local norm from
+$L$ at $S$, at the complex place and at all split primes.
+Outside $S$ at an inert prime its local norm character is
+$(-1)^j$ with $j=\operatorname{ord}_{\mathfrak l}F(p)$ by unramified
+local reciprocity. The product formula for these characters gives
+the parity assertion.
+
+\textbf{Preparing extra split primes.}
+Choose an $\iota$-invariant modulus $\mathfrak m$ in $L$ supported
+over all primes above $S$, with exponents sufficiently large for
+the two uses below.
+First it is divisible by the conductor of $LE/L$ (unramified
+outside these places). Write $H$ for the ray class group and
+$\chi:H\longrightarrow\{\pm1\}$ for the Artin character of $LE/L$,
+which therefore factors through $H$ by \cite[V.3.5--3.7]{cftnorm}.
+Second, multiplying a local solution $b$ sufficiently close to
+$b_0$ by $c/\iota(c)$ with $c\equiv1\bmod\mathfrak m$ must
+preserve integrality of the matrix at $S$. This follows by
+continuity on fixed compact neighborhoods of $b_0$.
+
+For every $C\in\ker\chi$, choose a prime $\mathfrak P_C$ of
+$L$ in class $C$, above a prime $\mathfrak l_C\notin S$ split
+in $L/K_0$, with all the $\mathfrak l_C$ different.
+Such primes have positive Dirichlet density before imposing the
+splitting in $L/K_0$, by Chebotarev \cite[Theorem 28.9]{chebotarev}
+in the ray class field of $L$.
+Primes of residue degree two over $K_0$ have Dirichlet density
+zero, by convergence of the sum of inverse squared norms.
+We also omit the finitely many ramified primes. As
+$\chi(C)=1$, the prime $\mathfrak P_C$ splits in $LE/L$.
+Its residue degree over $\mathfrak l_C$ is one, so the
+Frobenius on $E/K_0$ is trivial too.
+Consequently $F$ has two distinct unit roots modulo
+$\mathfrak l_C$, using $\mathfrak l_C\nmid 2Dr(D-r)$.
+Prescribe one such root as $p$ modulo $\mathfrak l_C$.
+Together with the conditions at $S$ these congruences give
+the promised reduced progression by the Chinese remainder theorem.
+In particular every prime dividing the modulus outside $S$
+splits in both $L$ and $E$.
+
+\textbf{From a rational solution to an integral one.}
+Assume the even-valuation condition. By the local tests above
+and the Hasse norm theorem \cite[VIII.3.1]{cftnorm} for the
+cyclic extension $L/K_0$,
+there is $b\in L^\times$ of norm $q(p)$. It may be chosen as
+close as necessary to the local solutions at $S$. Indeed the
+local ratios have norm one and are $c/\iota(c)$ by Hilbert 90
+\cite[II.1.23]{cftnorm}. In the split algebra, the ratio
+$(t,t^{-1})$ is obtained from $c=(t,1)$. Approximate these $c$ simultaneously
+by one element of $L$ by weak approximation and modify $b$
+by the corresponding norm-one ratio.
+
+Take an integral ideal $J$ away from $S$ having relative norm
+the part of $(q(p))$ away from $S$. At each inert prime the
+exponent upstairs is forced to be half that downstairs.
+At each split prime distribute the exponent in any way between
+the two places, subject to assigning at least one to
+$\iota\mathfrak P_C$ above every $\mathfrak l_C$. This is
+possible by the imposed congruences. Away from $S$ we have
+\[
+ J=(b)\mathfrak A/(\iota\mathfrak A)
+\]
+for some fractional ideal $\mathfrak A$ supported over split
+primes outside $S$, since the quotient has opposite exponents
+at each split pair. Here and below comparisons of ideals with
+$(b)$ omit all places above $S$.
+
+We claim that $\chi(\mathfrak A)=1$.
+The rational matrix $W$ furnished by $b$ is conjugate to
+$R_r$ by some $B\in\mathrm{GL}_2(K_0)$ since its characteristic
+polynomial is irreducible. Put $\Delta=\det B$. At each place
+the determinant of a conjugator is fixed modulo norms from $E$.
+Indeed two conjugators differ on the right by a unit of the centralizer
+algebra $K_0[R_r]\simeq E$ after base change, with determinant
+its norm. Thus at $S$ the determinant has trivial local norm
+character by the neighborhood condition. Outside $S$ only primes
+inert in $E$ need examination. At such a prime every integral
+$W$ with characteristic polynomial $x^2-r$ has a conjugator
+in $\mathrm{GL}_2$ of the local integer ring. Indeed the
+polynomial is irreducible modulo the prime, so $We_2,e_2$
+are independent there.
+
+At a prime inert in both $E$ and $L$, $b$ is already integral,
+so $\operatorname{ord}_{\mathfrak l}\Delta$ is even.
+At a prime inert in $E$ but split in $L$, $F(p)$ is a unit
+because $Dr$ is a nonsquare in the residue field. Write
+$(m_1,m_2)$ for the two exponents of $\mathfrak A$ there.
+Both exponents of $J$ vanish. In the split algebra choose
+a local element $c$ of valuations $(m_1,m_2)$. Conjugating
+$W$ by multiplication by $c$ gives coefficient $bc/\iota(c)$,
+now integral. The conjugator has changed determinant by a factor
+of valuation $m_1+m_2$. Hence
+\[
+ \operatorname{ord}_{\mathfrak l}\Delta\equiv m_1+m_2\pmod2 .
+\]
+The local character of $\Delta$ at this prime is therefore the
+contribution of the pair to $\chi(\mathfrak A)$. Both primes
+over $\mathfrak l$ are inert in $LE/L$, so this contribution
+is $(-1)^{m_1+m_2}$. At primes split in $E$ both characters
+are trivial. At the complex place there is no obstruction.
+Thus the product of the local norm characters of $\Delta$ for
+$E/K_0$ equals $\chi(\mathfrak A)$, and is one by global
+reciprocity.
+
+Now use the prepared prime for $C=[\mathfrak A]^{-1}\in\ker\chi$.
+There is $c\in L^\times$ with $(c)=\mathfrak A\mathfrak P_C$
+and $c\equiv1\bmod\mathfrak m$, by the ray class definition.
+Replace $b$ by $bc/\iota(c)$. The norm stays fixed, the matrix
+is integral at $S$ by the choice of $\mathfrak m$, and the ideal
+away from $S$ is $J\mathfrak P_C/(\iota\mathfrak P_C)$,
+integral by the reserved exponent. This proves sufficiency.
+\end{proof}

@@ -1,0 +1,172 @@
+\phead{4}{A quadratic correlation over the Gaussian integers}
+
+We temporarily use $A$ for a leading coefficient. In this section
+the polynomial $H$ may be any quadratic over $R$.
+
+\begin{thm}\label{correlation}
+Fix $b\ne0$ in $R$ and $H(s)=As^2+Bs+C\in R[s]$ with $A\ne0$.
+Suppose that for each nonzero prime ideal some $s,p$ modulo that
+ideal make $p(1+b(H(s)-p))$ nonzero. Then \eqref{pair} has infinitely many
+solutions with both prime norms tending to infinity.
+\end{thm}
+
+\begin{proof}
+Identify $R$ with $\Z^2$. Write $e(t)=\exp(2\pi i t)$ and use the real
+coordinate dot product. Let $S=(0,1)^2$. Translate this open square
+along the positive real axis by $2|A|+3$ to obtain $Y$. Since
+$|Aw^2|\le 2|A|$ on $\overline S$, we can choose an open bounded
+rectangle $P$ in the left half-plane with $0\notin\overline P$
+containing $\{Aw^2-y:w\in\overline S,y\in\overline Y\}$.
+Take $X=M^2$ for large integers $M$ and $L=\log X$.
+For $\alpha\in\mathbb R^2/\Z^2$ put
+\begin{align*}
+ F(\alpha)&=\sum_{p\in R\cap XP}\lambda(p)e(\alpha\cdot p),\\
+ G(\alpha)&=\sum_{y\in R\cap XY}\lambda(1+by)e(\alpha\cdot y),\\
+ T(\alpha)&=\sum_{s\in R\cap MS}e(-\alpha\cdot H(s)),
+\end{align*}
+where $\lambda$ equals log norm on prime elements and zero elsewhere.
+By orthogonality the integral of $FGT$ for probability Haar measure
+counts solutions of \eqref{pair} in these boxes, with weight
+$\log\N(p)\log\N(1+by)$. We show it is asymptotic to a
+positive constant times $X^3$. Constants in estimates may depend on
+$H,b$ and the fixed boxes.
+
+\textbf{Minor arcs.}
+Take major boxes of sup radius $L^{100}/X$ about the rational
+points of least common denominator at most $L^{100}$. These are
+disjoint for large $X$ by the spacing $L^{-200}$. Off these boxes
+we have $|T|\le X L^{-4}$. Indeed on lines parallel to $1$ or $1+i$
+the phase up to sign is a quadratic with respective leading
+coefficients $\gamma_1=\alpha\cdot A$ and
+$\gamma_2=\alpha\cdot(2iA)$. Each direction gives at most $2M$
+intervals of length at most $M$. If $|T|>XL^{-4}$ each direction
+has an interval sum of modulus greater than $M/(2L^4)$.
+
+Approximate $2\gamma_j$ by a reduced $a/q$ with
+$q\le D=\lfloor M^2/L^{20}\rfloor$ and error at most $1/(qD)$ by
+Dirichlet approximation. An interval sum $U$ as above satisfies
+\[
+ |U|^2\ll M+\sum_{1\le h\le M}
+  \min(M,\|2h\gamma_j\|_{\mathbb R/\Z}^{-1})
+ \ll M+(1+M/q)(M+q\log(2q)).
+\]
+The first bound follows by expanding the square and summing a
+geometric progression at each gap. Within a block of
+$\max(1,\lfloor q/2\rfloor)$ consecutive gaps the phases have spacing
+at least $1/(2q)$ on the circle by comparison with $a/q$.
+Ordering distances to zero gives the second bound. If $q>L^{10}$,
+the right side is $O(M^2/L^{10}+M L+M^2/L^{19})$ since $q\le D$.
+This contradicts $|U|^2>M^2/(4L^8)$ for large $M$.
+Thus both denominators are at most $L^{10}$. The two rows $A,2iA$ have
+integer determinant $2\N(A)$. Solving the two approximations
+places $\alpha$ within $O_A(L^{20}/X)$ of a rational point of
+denominator at most $4\N(A)L^{20}$, proving the claim.
+By Parseval $\int |F|^2+\int |G|^2=O(X^2L^2)$ using the maximum
+weight. Cauchy--Schwarz bounds the minor contribution by
+$O(X^3 L^{-2})$.
+
+\textbf{Major boxes.}
+Write $\alpha=\theta+\beta/X$ and
+$\chi(w)=e(\theta\cdot w)$. Its conductor is the ideal
+$\q=\{a\in R:\chi(ar)=1\ \forall r\in R\}$. If the least denominator
+is $d=d(\theta)$, then $(d)\subseteq\q$ and $\N\q\le d^2\le L^{200}$.
+Let $U_\chi$ be
+the mean of $\chi$ over units mod $\q$, $V_\chi$ its mean over
+$y\bmod\q$ with $1+by$ a unit there, and $W_\chi$ the mean of
+$\overline{\chi(H(s))}$ over all $s\bmod\q$. For the trivial
+character all three means are one. Put
+\[
+ I_D(\beta)=\int_D e(\beta\cdot w)\,dw,\qquad
+ J(\beta)=\int_S e(-\beta\cdot Aw^2)\,dw,\qquad c=4/\pi .
+\]
+Uniformly on these boxes, for every fixed $K>0$,
+\begin{align*}
+ X^{-2}F(\alpha)&=c\,U_\chi I_P(\beta)+O_K(L^{-K}),\\
+ X^{-2}G(\alpha)&=c\,\frac{\N(b)}{\varphi((b))}\,
+                   V_\chi I_Y(\beta)+O_K(L^{-K}),\\
+ X^{-1}T(\alpha)&= W_\chi J(\beta)+O_K(L^{-K}).
+\end{align*}
+Indeed, the allowed $y$ classes correspond to the units modulo
+$b\q$ reducing to $1$ modulo $(b)$. By the Chinese remainder theorem
+and surjectivity of reduction on units for prime powers, their
+number is $\varphi(b\q)/\varphi((b))$.
+Subdivide the fixed boxes into rectangles of mesh
+$O(L^{-K-110})$ to freeze each continuous phase. Its variation costs
+$O(L^{-K-10})$ before multiplication by weights, and the total
+normalized weight is $O(L)$. Apply \eqref{mitsui} and its affine
+version with enclosing radius a fixed multiple of $X$ and exponent
+$202$ on each dilated rectangle and each reduced residue class.
+Nonreduced classes contribute only $O(\log(2\N(b\q)))$ per class
+before normalization. The number
+of terms is polynomial in $L$, absorbed by the exponential error.
+Boundaries contain at most $O(X)$ lattice points per rectangle for
+the prime sums. For $T$, split into classes modulo $(d)$ and use
+$H(s)/X=A(s/M)^2+O(1/M)$. The per-class rectangle count differs
+from area divided by $d^2$ in the original coordinates by
+$O(M/d+1)$. The average over $s\bmod(d)$ equals the average modulo
+$\q$, since the quotient map has equal fibers and the phase at
+$\theta$ factors through it. After normalization these errors are
+$O_K(L^{-K})$.
+
+There are $O(L^{300})$ centers, each contributing an integration
+area $O(L^{200})$ in the $\beta$ coordinates. After the Jacobian
+$X^{-2}$ and with $K=600$, the full integral divided by $X^3$ is
+\[
+ c^2\frac{\N(b)}{\varphi((b))}
+ \sum_{d(\theta)\le L^{100}} U_\chi V_\chi W_\chi
+ \int_{\|\beta\|_\infty\le L^{100}} I_P I_Y J\,d\beta +o(1).
+\]
+The integral converges absolutely by Plancherel and Cauchy--Schwarz.
+Fourier inversion of the continuous convolution
+$\mathbf1_P*\mathbf1_Y$ gives its limit as
+$\int_S(\mathbf1_P*\mathbf1_Y)(Aw^2)\,dw=1$ by the choice of boxes.
+
+\textbf{The series.}
+Group by conductor before taking the limit. Indeed $m\in\Z$ lies
+in $\q$ exactly when $\chi(m)=\chi(mi)=1$, or equivalently
+$m\theta\in\Z^2$. Thus $d$ is the least positive integer in $\q$.
+Every additive character of exact conductor $\q$ occurs once when
+$d$ is admitted, by evaluating it on $1$ and $i$.
+By the Chinese remainder theorem the sum of $U_\chi V_\chi W_\chi$
+for exact conductor is multiplicative. A prime power of exponent
+at least two gives zero, since the units are unions of full fibers
+over the preceding power and a primitive character sums to zero on
+each such fiber. A prime dividing $b$ gives zero for $V_\chi$ at
+conductor that prime, since all $y$ are allowed.
+
+For a prime ideal $\mathfrak p\nmid(b)$ put $n=\N\mathfrak p$ and let
+$r$ be the number of roots of $H(s)+b^{-1}$ in $R/\mathfrak p$.
+Each nontrivial additive character on this field has
+$U_\chi=-1/(n-1)$ and $V_\chi=-\chi(-b^{-1})/(n-1)$.
+Summing over them and averaging over $s$ gives
+\[
+ \frac{1}{(n-1)^2}\frac1n
+ \sum_s\big(n\mathbf1_{H(s)+b^{-1}=0}-1\big)
+   =\frac{r-1}{(n-1)^2}.
+\]
+Except at the finitely many divisors of $(A)$ we have $r\le2$.
+Thus the series of conductor sums converges absolutely. Indeed
+$\sum_{\mathfrak p}(\N\mathfrak p)^{-2}<\infty$ by comparison with
+$\sum_{0\ne w\in R}|w|^{-4}$, using principality. Its limit is
+\[
+ \prod_{\mathfrak p\nmid(b)}
+ \left(1+\frac{r_{\mathfrak p}-1}{(\N\mathfrak p-1)^2}\right)>0.
+\]
+Only a field of two elements with $r=0$ could give a zero factor.
+There $p$ must be $1$ and $1+b(H(s)-p)$ must be $1$, forcing
+$H(s)=1=-b^{-1}$, contrary to $r=0$. This proves the asymptotic.
+Both prime norms are comparable to $X^2$ by construction.
+\end{proof}
+
+\begin{cor}\label{seven}
+Every target outside the class $I\bmod\rho$ has infinitely
+many splittings with both prime norms arbitrarily large.
+\end{cor}
+\begin{proof}
+For $A=0$ take the construction in Section 2 with $p$ ranging over
+primes of increasing norm, which exist by \eqref{mitsui}. For $A\ne0$
+in the normalization of Lemma~\ref{normal}, the leading coefficient
+is $u(u-1)\ne0$. The residue check in Section 2 applies for every $s$.
+The construction gives distinct splittings along a sequence with
+strictly increasing norms. Undoing the changes preserves both norms.
+\end{proof}

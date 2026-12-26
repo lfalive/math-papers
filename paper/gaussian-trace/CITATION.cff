@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "First public preprint on 26 December 2026. See VERSIONS.md for the exact edition and permanent link."
+type: software
+version: "2026.12.26"
+date-released: 2026-12-26
+title: "Verification materials for Traceless splittings with Gaussian prime determinants"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "Gaussian integers"
+  - "traceless matrices"
+  - "local-global principle"
+  - "prime determinants"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Traceless splittings with Gaussian prime determinants"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/gaussian-trace/paper.pdf"

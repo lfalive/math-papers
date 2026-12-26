@@ -2,7 +2,7 @@
 
 lfalive · 26 December 2026 · Revised preprint · [Versions](../../VERSIONS.md#odd-projections) · [Citation](CITATION.cff) · [中文](README.zh.md)
 
-[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
+[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Unequal layers](FourHeights.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
 
 Let $P\subset\mathbb R^2$ and $K\subset\mathbb R$ be finite and nonempty. An odd projection of $P\times K$ is a nonzero linear functional taking an odd number of **distinct** values. Each value counts one occupied parallel plane. The [construction of Kalmanovich and Nivasch](https://arxiv.org/abs/2612.11566v1) uses scaled copies of a base and counts occupied parallel lines. This manuscript treats identical layers, including stacks over their eight-point planar example.
 
@@ -18,15 +18,28 @@ Theorem 7 ranks unordered pairs of heights by the absolute value of a normalized
 
 The [Lean proof](lean/TwoDirections.lean) covers arbitrary finite heights when **all** collinear triples have at most two directions. The [matching criterion](lean/StackRatio.lean) also covers $|M|\le1$ for at least two heights. The full planar characterization, the extension to $|M\cup A|\le2$ and the product corollary are paper arguments. Arbitrary finite sets in three dimensions remain outside this result.
 
-Run these commands from the repository root with Python 3.10 or later. The first checks the Section 4 examples and compares both conditions in Theorem 3 on all 65,345 noncollinear subsets of a four-by-four grid. They coincide on every subset, with 211 positive instances. The third command checks the example of Section 9 and 80,325 instances of the identity. The fourth verifies 55 modules and 128 axiom reports across the [planar](checks/Planar.zip), [height](checks/Heights.zip) and [consecutive-pair](checks/Consecutive.zip) archives. The last command recompiles from scratch with the pinned Lean and Mathlib dependencies.
+For different layers, [Sections 10–18](FourHeights.tex) give three further results.
+
+* Every finite nonempty set covered by two planes has an odd projection. They may intersect. In particular three exceptions to a single plane are allowed. In the 36-point example the 630 pairs determine 109 directions and none is unique.
+* Consider four parallel layers with singleton outer layers. In a counterexample there would be an ordering of the layers with successive gaps $a,b,c$ such that $a<b<a+c$. For each edge of the first inner hull let $d$ be the rational rank of differences of points of that layer on the edge. Then $(b/a)^{2d}$ would be an integer. This rules out, for example, all choices of the two intermediate layers at gaps $3,4,3$.
+* If each inner layer consists entirely of vertices of its own convex hull, every choice of the gaps works. The first contact reduces the possible ratios to $2$ and $\sqrt2$. In the latter case a second contact would force a supporting edge through the origin in normalized coordinates, contradicting the strict first-contact comparison.
+
+The [two-plane proof](swing/lean/ThreeAway.lean), [long middle gap](swing/lean/LongMiddle.lean) $b\ge a+c$, and [width restrictions](swing/lean/Wide.lean) have Lean proofs. The arithmetic obstruction and the convex-position theorem are paper results. The [denominator step](contact/lean/Iterate.lean) and the [second contact](contact/lean/SecondContact.lean) are formalized with explicit hypotheses. The latter uses a symmetric opposite relation, even slope counts, the formulas for projected heights and two directions with prescribed extrema. The geometric derivation of those data is on paper.
+
+Run these commands from the repository root with Python 3.10 or later. The first checks the Section 4 examples and compares both conditions in Theorem 3 on all 65,345 noncollinear subsets of a four-by-four grid. They coincide on every subset, with 211 positive instances. The third command checks the example of Section 9 and 80,325 instances of the identity. The fourth verifies 55 modules and 128 axiom reports across the [planar](checks/Planar.zip), [height](checks/Heights.zip) and [consecutive-pair](checks/Consecutive.zip) archives. The new [layer](swing/checks/Swing.zip) and [contact](contact/checks/Contact.zip) archives add 21 modules with 38 checks and five modules with 15 checks. In the first archive the public module name `FirstTurn` replaces `Turn` to avoid a name collision. The script checks the exact rename and its one import. Each `--replay` command rebuilds one group from source.
 
 ~~~sh
 python -B paper/odd-projections/examples.py --grid
 python -B paper/odd-projections/FieldExamples.py
 python -B paper/odd-projections/Consecutive.py
 python -B paper/odd-projections/verify.py
-lake build OddProjection
+python -B paper/odd-projections/FourHeights.py
+python -B paper/odd-projections/swing/verify.py
+python -B paper/odd-projections/contact/verify.py
+lake build OddProjection LayersSweep Contacts
 lake env python -B paper/odd-projections/verify.py --replay
+lake env python -B paper/odd-projections/swing/verify.py --replay
+lake env python -B paper/odd-projections/contact/verify.py --replay
 ~~~
 
-The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. This revision of 26 December adds Sections 8 and 9 with a new criterion and a Lean proof. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.
+The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. The first revision added Sections 8 and 9 on consecutive gaps. The second adds Sections 10–18 on two planes and four unequal layers. Both revisions are dated 26 December. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.

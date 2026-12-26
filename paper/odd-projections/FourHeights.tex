@@ -1,0 +1,512 @@
+\newpage
+\titlepart{A cover by two planes}
+
+We now allow different horizontal sections and also consider
+covers by planes that need not be parallel.
+
+\begin{thm}\label{twoplane}
+Every finite nonempty set $S\subset\R^3$ covered by two affine planes
+has an odd projection. In particular this holds if at most three
+points lie off a plane, and hence whenever $\abs S\le6$.
+\end{thm}
+
+\begin{proof}
+One plane suffices if a nonzero functional is constant on $S$.
+If the planes are parallel and both are used, project in any nonzero
+horizontal direction, taking the common normal as vertical. Varying
+the vertical coefficient translates one projected set relative to the
+other. The sets may be made disjoint or may be brought into contact
+at just their extreme values. These counts differ by one.
+
+For intersecting planes take affine functions $f,g$ vanishing on the
+respective planes, with linearly independent linear parts. Their joint
+image is contained in the coordinate axes. Write it as
+\[
+ (A\times\{0\})\cup(\{0\}\times B),\qquad 0\notin B,
+\]
+assigning the origin to $A$ if present. If either axis alone suffices
+to contain the image we are done. Otherwise we may assume that both
+$f$ and $g$ have even image size. Thus $A^*=A\setminus\{0\}$ and
+$B$ both have odd cardinality.
+
+Partition $A^*\times B$ by the value $x/y$. At least one class has
+odd size. For its nonzero ratio $t$ that size is $\abs{A\cap tB}$,
+whereas this intersection is empty at any nonzero ratio outside the
+finite list. The corresponding counts $\abs{A\cup tB}$ have
+opposite parity. The linear part of $f+tg$ is nonzero in each case
+and subtracting a constant preserves image size.
+
+Any three points are coplanar. Covering the exceptions by a second
+plane gives the two consequences.
+\end{proof}
+
+Kalmanovich and Nivasch~\cite[Lemma 7.2 and Proposition 7.3]{KN1}
+give the parallel-line and parallel-plane results using a direction
+determined by just one pair. The intersecting case above also handles
+sets without such a direction. For example, take
+\[
+ X=\{\pm1,\pm2,4,\pm8,\pm16\},\qquad
+ U=\{(1,0,i),(0,1,i):i=0,1\}.
+\]
+On the $36$ points $XU=\{xu:x\in X,u\in U\}$, the sum of the first
+two coordinates has nine values, and every nonzero projection has
+at least nine since $U$ spans. No direction comes from just one pair.
+On each ray line this is clear. Between two distinct lines, the
+direction depends on the ratio of the scalars, and every ratio occurs
+at least twice. In the terminology of~\cite[Lemma 2.1]{KN2},
+$X/4$ is a lifting set.
+
+\newpage
+\titlepart{Four heights and the first contact}
+
+Let $P_i\subset\R^2$ be finite and nonempty for $0\le i\le3$, and let
+$S=\bigcup_{i=0}^3P_i\times\{h_i\}$ with $h_0<h_1<h_2<h_3$.
+Write $a,b,c$ for the successive gaps in that order.
+
+\begin{thm}\label{wide}
+Suppose $P_0,P_3$ are singletons. If $b\ge a+c$ the set $S$ has
+an odd projection. More precisely, in an all-even example both
+inner layers must be noncollinear, and after possibly reversing
+the layers the following hold.
+\[
+ a<b<a+c,\qquad
+ K_2-K_1=\frac ba(K_1-p_0),
+ \quad K_i=\operatorname{conv} P_i,\quad P_0=\{p_0\}.
+\]
+Here the left side is a Minkowski difference, the set of all
+differences $x_2-x_1$.
+\end{thm}
+
+For each unit vector $u$ in the plane, let $U_i,L_i$ be the maximum
+and minimum of $u\cdot x$ on $P_i$. Set
+\[
+ R_i=\frac{U_i-L_{i+1}}{h_{i+1}-h_i},\quad 0\le i<3.
+\]
+For the functional $(x,z)\mapsto u\cdot x+t z$ layer $i$ projects
+into $I_i(t)=[L_i+t h_i,U_i+t h_i]$. Above the largest $R_i$ these
+intervals are disjoint and in order. At the largest $R_i$, each
+maximizing index contributes exactly one identification of adjacent
+endpoints. This remains true if three endpoints coincide, since
+appending each new layer in order subtracts one when it touches
+the preceding one. For an all-even set there must be exactly
+two maximizing indices. As $u$ varies on the unit circle the
+nonmaximizing index is locally constant, hence constant.
+
+\textbf{Why the middle index must maximize.}
+Suppose $R_0=R_2>R_1$ everywhere. Put $t=R_1(u)$, so the two
+inner intervals meet at one endpoint. The two outer values
+are strictly inside their respective adjacent inner intervals.
+For instance $R_0(u)>t$ puts the first value above the lower
+endpoint of $I_1(t)$, and
+\[
+ R_0(-u)>R_1(-u)\ge -R_1(u)
+\]
+puts it below the upper endpoint. The other side is symmetric.
+The inner contact has removed one value from the separated count.
+Thus exactly one outer point must coincide with an actual value
+in the adjacent layer.
+
+\newpage
+\titlepart{A restriction on the two inner layers}
+
+For each side the directions giving such a coincidence form a
+closed set by continuity and finiteness. Each is nonempty.
+Indeed, for the first side choose a point minimizing the
+projection on $P_1$ at $u$. Follow this same point continuously
+to $-u$, always using $t=R_1$. At the end it maximizes the
+projection on $P_1$. The outer value stays strictly between
+the extremes, so the two coincide along the way. Apply the
+same argument on $P_2$. The two closed sets cannot be disjoint
+and cover the circle. This proves the claim about the middle index.
+
+After reversing the layers if necessary we now have
+$R_0=R_1>R_2$ in every direction. The identity
+\[
+ L_2-U_1=(b/a)(L_1-u\cdot p_0)
+\]
+gives equality of the two convex sets in Theorem~\ref{wide} by
+their minimum support functions. Add each comparison of ratios
+to the one at $-u$ and put $w_i=U_i-L_i$. We obtain
+\[
+ \frac{w_1}{a}=\frac{w_1+w_2}{b}>\frac{w_2}{c}.
+\]
+Consequently $w_1>0$ in every direction, $b\ge a$ and $b<a+c$.
+Equality $b=a$ would force $w_2=0$ in every direction, so only
+three points lie off the plane of $P_1$. Theorem~\ref{twoplane}
+excludes this. Hence $b>a$ and $w_2>0$ in every direction.
+This proves Theorem~\ref{wide}. \hfill$\square$
+
+\textbf{A stronger arithmetic obstruction.}
+Use the ordering just chosen and put $\rho=b/a$.
+The next result does not require the points of either layer to
+have algebraic coordinates.
+
+\begin{thm}\label{radical}
+In an all-even example as in Theorem~\ref{wide}, take any edge of
+$K_1$. Let $A$ be the points of $P_1$ on that edge and let
+$d=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}(A-A)$.
+Then
+\[
+             \rho^{2d}\ \text{is an integer greater than one},
+             \qquad 1\le d\le\abs A-1.
+\]
+In particular, $b/a$ must be an integer if it is rational.
+\end{thm}
+
+Thus with equal outer gaps and any rational ratio of middle to
+outer gap, an odd projection always exists. Indeed this would
+require an integer strictly between one and two. More generally
+one may test both possible orders of the layers independently.
+If $b/a$ and $b/c$ are transcendental, both orders fail.
+
+\newpage
+\titlepart{Parity at an exposed edge}
+
+Translate the bottom point to the origin. Choose $u$ exposing
+the edge of Theorem~\ref{radical} as a minimum face. Write
+$A,B$ for the points of $P_1$ at the minimum and maximum in
+direction $u$, and $C,D$ for the corresponding subsets of $P_2$.
+Each letter denotes only the points actually present on the face.
+
+For a finite set $E$ in a real vector space write
+$[E]=\sum_{x\in E}X^x$. Multiply by adding exponents and count
+coefficients modulo two. Write $rE$ for the dilation of $E$ by
+$r$. The key identities are
+\begin{equation}\label{eq:faces}
+        [\rho A]=[C][-B],\qquad [\rho B]=[D][-A].
+\end{equation}
+To prove the first, use the slope $t_*=R_0(u)=R_1(u)>R_2(u)$.
+The only cross-layer identifications are between the bottom point
+and $A$, and between $B$ and $C$. These groups of identifications
+are disjoint since $w_1>0$. Finiteness ensures that in some
+neighbourhood of $(u,t_*)$ no other cross-layer identification
+is possible.
+
+Perturb $u$ slightly to $u'$ separating all points within
+each layer and separating distinct vectors in $\rho A\cup(C-B)$.
+All these conditions exclude just finitely many directions.
+For each $v$ in this union choose
+\[
+                       t=-u'\cdot v/b .
+\]
+For $u'=u$ every such expression gives $t_*$, so we can keep
+all these slopes in the chosen neighbourhood. At this $t$
+the number of merged pairs is exactly
+\[
+     1_{\rho A}(v)+\#\{(z,y)\in C\times B:z-y=v\}.
+\]
+There are no triple mergers. Subtracting this number from
+the separated count gives an even count, hence the displayed
+integer is even. This proves the first identity, and $-u$
+gives the second.
+
+Dilate the first identity by $\rho$ and use the reflected
+second identity. With $\lambda=\rho^2$ this gives
+\begin{equation}\label{eq:div}
+                 [\lambda A]=[A][\rho C][-D].
+\end{equation}
+In particular $[A]$ divides $[\lambda^j A]$ for every positive
+integer $j$, by successive dilation and multiplication.
+The passage to a power of $\lambda$ is important when the
+coordinates have rational rank greater than one.
+
+\newpage
+\titlepart{Dilation and the rational rank of an edge}
+
+\begin{lem}\label{poly}
+Let $A$ be a finite subset of a real vector space with at least
+two members. Suppose $\lambda>1$ and $[A]$ divides $[\lambda A]$
+with a finite quotient in the algebra of Section~13. Write
+$d=\dim_{\mathbb Q}\operatorname{span}_{\mathbb Q}(A-A)$.
+Then $\lambda^d$ is an integer.
+\end{lem}
+
+\begin{proof}
+Write $[\lambda A]=[A][H]$ for some finite nonempty $H$.
+Take a rational basis of the span of all exponents involved,
+replacing them by their coordinate vectors in $\mathbb Q^m$
+and then viewing these in $\R^m$. For any two nonzero sums
+the convex hull of the support of the product is the Minkowski
+sum of the two support hulls. Indeed, a generic real linear
+functional has a unique maximizing exponent in each factor.
+Their sum cannot cancel. Taking limits gives the assertion for
+every functional.
+
+Put $V=\operatorname{span}_{\mathbb Q}(A-A)$. The direction
+space of the support hull of $[\lambda A]$ contains that of
+$[A]$, so $\lambda V$ contains $V$. Here the inclusion descends
+to the rationals by row reduction. The two dimensions coincide,
+and multiplication by $\lambda$ on $V$ therefore has an
+invertible rational matrix $T$. Translate the hull of $A$
+by one of its points to get a full-dimensional polytope $P$
+in the real coordinate space of $V$. The hull identity gives
+\[
+                              TP=P+Q
+\]
+for a suitable polytope $Q$ in the same space.
+
+Every edge direction of $P$ is an edge direction of $P+Q$.
+For $d=1$ this is automatic. Otherwise choose a functional
+exposing the edge, generic among such functionals. The exposed
+face of $Q$ is a point or a parallel segment, since any
+nonparallel difference of vertices of $Q$ imposes a proper
+hyperplane condition within the annihilator of the edge.
+Thus the exposed sum is a parallel edge. As $TP$ has exactly
+as many edge directions as $P$, the map $T$ permutes their
+finite set.
+
+Some positive power $T^j$ fixes an edge direction. Applying it to
+a nonzero rational vector in that direction gives a rational
+multiple of the same vector. In the original space this means
+$\lambda^j\in\mathbb Q$. Hence $T^j=\lambda^j I$ and taking
+absolute determinants gives $\lambda^d=\abs{\det T}\in\mathbb Q$.
+
+\newpage
+Write $\lambda^d=p/q$ in lowest terms, with $p,q>0$. Iterate
+the divisibility $d$ times and dilate by $q$. This gives
+$[qA]\mid[pA]$. Choose a rational linear functional on the
+rational span of these exponents, the original points and the
+exponents of the quotient. It can be chosen injective on $A$
+and scaled to be integer-valued on all these finite lists.
+Sending each exponent to its image under this functional gives
+\[
+                    f(t^q)\mid f(t^p)
+                    \qquad\text{in }\mathbb F_2[t]
+\]
+for a nonconstant $f$ with constant term one. Indeed one first
+gets divisibility for Laurent polynomials and then shifts the
+lowest exponent of the image of $[A]$ to zero. Both resulting
+polynomials have constant term one.
+
+Write $F$ for the support of $f$. If $q>1$, take $n$ with
+$q^n>\max F$. The divisibility iterates to give
+\[
+ f(t^{q^n})g(t)=f(t^{p^n}),\qquad g(0)=1 .
+\]
+Indeed, substitute $t^q$ in the preceding step, then use the
+original divisibility at $t^{p^{n-1}}$. Compare the terms whose
+exponents are divisible by $q^n$. On the right only the constant
+survives, since $(p,q)=1$. On the left they are the product of
+the first factor with the terms of $g$ in those degrees. Both
+have constant term one and the first has positive degree, so this
+product cannot be constant. Thus $q=1$.
+\end{proof}
+
+Apply Lemma~\ref{poly} to \eqref{eq:div}. The differences from
+one fixed member of $A$ generate the difference space, giving
+the claimed dimension bound. This proves Theorem~\ref{radical}.
+Every algebraic conjugate of $\rho$ has the same absolute value,
+since $\rho^{2d}$ is a positive integer.
+
+\textbf{Example.}
+Take gaps $3,4,3$. The inequalities $a<b<a+c$ permit these gaps.
+The support equation itself permits any centrally symmetric
+polygon $K_1$ centred at the origin, with $K_2=K_1/3$ and the
+outer points both over the origin. The ratio $4/3$ excludes an
+all-even set for \emph{every} choice of inner layers, including
+arbitrary interior points.
+
+\newpage
+\titlepart{When all inner points are vertices}
+
+\begin{thm}\label{vertices}
+Suppose the two outer layers are singletons and each inner layer
+consists of the vertices of its convex hull. Then $S$ has an odd projection.
+\end{thm}
+
+\textbf{Proof.} Suppose $S$ is all-even and order the layers as in
+Theorem~\ref{wide}. The inner hulls are polygons. Use $h_0=0$,
+$a=1$ and shear the horizontal coordinates by an affine function
+of height so the two outer points are over zero. This changes
+all $R_i$ by the same amount in each direction. In the notation of
+Section~13, $A$ consists of two points. By the second identity in
+\eqref{eq:faces}, the width along the edge of $[\rho B]$ is at
+least that of $[-A]$, so $B$ also has two points.
+Write $l_A,l_B$ for the lengths of these two edges.
+
+In a product of two binomials on parallel lines, the two interior
+terms cancel modulo two exactly when the two lengths are the same.
+Otherwise all four terms survive. The identities \eqref{eq:faces}
+thus give
+\[
+          \rho l_A=\abs C\,l_B,\qquad
+          \rho l_B=\abs D\,l_A.
+\]
+Here $\abs C,\abs D$ belong to $\{1,2\}$. Since $\rho>1$,
+either $\rho=2$ or $\rho=\sqrt2$.
+
+In the first case every edge of $K_1$ has an equal parallel
+opposite edge. The cyclic edge vectors in the second half of the
+boundary are the negatives of those in the first, so $K_1$ is
+centrally symmetric about some $e$. With the bottom point at
+the origin, write $K_1=e+P$ with $P=-P$. The support identity
+gives $K_2=3e+P$. Indeed support functions add under Minkowski
+addition and hence allow cancellation. The map
+$(x,z)\mapsto x-ze/a$ now takes both inner layers to the same
+centrally symmetric vertex set. Compose with any nonzero planar
+functional vanishing on the image of the single top point.
+The bottom also maps to zero. The resulting set of values is
+symmetric about zero and contains zero, a contradiction.
+
+We exclude the remaining possibility $\rho=\sqrt2$ below.
+
+\newpage
+\titlepart{A polygon without parallel edges}
+
+Assume $\rho=\sqrt2$ in the preceding argument. Exactly one
+of $C,D$ is an edge for each opposite pair of edges of $K_1$.
+Conversely every edge normal of $K_2$ occurs for $K_1$ by
+$K_2-K_1=\rho K_1$. Thus $K_2$ has no parallel edges. Let
+$V=P_2$ be its vertex set, with $n=\abs V$. There are $2n$
+vertices of $K_1$. The generic projection count $3n+2$ is
+even, so $n$ is even and $n\ge4$.
+
+In this case
+\[
+                     K_1=\rho K_2+(-K_2).
+\]
+Indeed, writing $h_K$ for the maximum support function,
+$h_{K_2}(u)=\rho h_{K_1}(u)-h_{K_1}(-u)$ and $\rho^2=2$ give
+the identity by substitution.
+
+Call $v,w\in V$ opposite if some linear functional has $v$ as
+unique maximizer and $w$ as unique minimizer on $V$. Write
+$O(v)$ for the set of opposite vertices. This relation is
+symmetric. The points of $P_1$ are precisely
+\[
+               \rho v-w,\qquad v\in V,\quad w\in O(v).
+\]
+Each such pair exposes a vertex of the Minkowski sum. Each
+vertex arises uniquely this way, by testing any generic functional
+exposing it.
+
+\begin{lem}\label{leaf}
+Some vertex $p$ of $K_2$ has just one opposite vertex $q$.
+\end{lem}
+
+\begin{proof}
+Rotate a generic functional around the circle. Each transition
+of the minimum or maximum comes from one edge. There are $n$
+transitions of each type, all distinct since no edges are parallel.
+Between consecutive transitions of the minimum, one vertex is
+the unique minimizer. If no vertex has a unique opposite, there
+must be at least one transition of the maximum in every such
+interval. So there is exactly one and the two types alternate.
+A half-turn advances $n$ transitions because the transition
+directions form antipodal pairs. It swaps minimum and maximum.
+This contradicts the evenness of $n$.
+\end{proof}
+
+We will need only the range of directions giving the minimum
+at this one vertex and one of the endpoints of that range.
+
+\newpage
+\titlepart{The second contact}
+
+For a pair of points $(x_i,h_i),(x_j,h_j)$ with $i<j$ record
+the planar vector
+\[
+                \rho\,\frac{x_j-x_i}{h_j-h_i}.
+\]
+Record it only when the open segment contains no other point
+of $S$. For fixed vector $d$, project to the plane
+by $(x,z)\mapsto x-zd/\rho$. Each fibre of size $k$ contributes
+$k-1$ records equal to $d$. The planar image is all-even since
+a nonzero functional on the plane composes with this surjection
+to a nonzero functional on space. A generic planar functional
+separates that image, so it has even size.
+As $\abs S$ is even, every vector is recorded an even number
+of times. In particular an adjacent-layer pair always contributes
+its record, even if there are other points on the same line.
+
+For layers 0 and 1 the list is $2v-\rho w$ over the ordered
+opposite pairs. For layers 1 and 2 it is
+\[
+                 z+w-\rho v,\qquad
+                 w\in O(v),\quad z\in V .
+\]
+The terms with $z=w$ cancel the first list modulo two by
+symmetry of the opposite relation. Terms with $z\in O(v)$ and
+$z\ne w$ cancel in pairs by interchanging $z,w$. Thus only
+the following lists need to be considered.
+\[
+\begin{array}{cl}
+\toprule
+\text{Layers}&\text{Vectors}\\
+\midrule
+1,2&z+w-\rho v,\quad w\in O(v),\quad z\in V\setminus O(v)\\
+2,3&-\rho v/c,\quad v\in V\\
+0,2&\rho v/(1+\rho),\quad v\in V\\
+1,3&-\rho(\rho v-w)/(\rho+c),\quad w\in O(v)\\
+0,3&0\\
+\bottomrule
+\end{array}
+\]
+The last three rows list possible records, since points on an
+open segment may suppress some of them.
+
+Take a generic planar functional $f$ minimized at $p$ from
+Lemma~\ref{leaf}. Let $q$ be its maximizer and $q'$ its
+second-highest vertex. Write $m=f(p)$, $M=f(q)$, $M'=f(q')$.
+The unique highest record in the first row is
+\[
+                          X=q+q'-\rho p.
+\]
+Indeed the two positive terms come from distinct vertices,
+and $O(p)=\{q\}$ allows exactly this choice. The second row
+has unique highest record $Z=-\rho p/c$.
+
+\newpage
+\titlepart{A contradiction at the boundary direction}
+
+We compare the remaining rows with the larger of $f(X)$ and
+$f(Z)$. The third row has maximum at most $Y=\rho M/(1+\rho)$,
+and
+\[
+ f(X)-Y=(\rho-1)(M-m)+(M'-m)>0.
+\]
+For the fourth row the upper bound is
+\[
+ \frac{\rho(M-\rho m)}{\rho+c}
+    =\frac{\rho\big(M-(\rho-1)m\big)+c f(Z)}{\rho+c}
+    <\max\{f(X),f(Z)\},
+\]
+since $M-(\rho-1)m=f(X)-(M'-m)$. The zero vector also
+falls below this maximum, as
+$(1+\rho)Y+c f(Z)=\rho(M-m)>0$.
+Every highest vector needs a second copy. Consequently $X=Z$
+as vectors, so
+\begin{equation}\label{eq:second}
+                      q+q'=\rho(1-1/c)p .
+\end{equation}
+
+This identity holds for every generic $f$ minimized at $p$.
+The maximum $q$ is fixed by Lemma~\ref{leaf}. The identity
+therefore fixes $q'$ as well. Move to an endpoint of the open
+arc of minimizing directions where the second-highest vertex
+is still unique. Such an endpoint exists. In fact the maximum
+remains unique at both endpoints by absence of parallel edges.
+The second-highest value is attained by a neighbour of $q$
+on the polygon, since the values decrease along both chains
+from the maximum to the minimum. The two neighbours can tie
+only in a pair of antipodal directions. The endpoints of the
+arc are not antipodal.
+
+At this endpoint $p$ and another vertex $p'$ are tied for the
+minimum, with $M'>m$ since $n\ge4$. All three strict comparisons
+above remain valid. The second row now gives two distinct
+highest records $-\rho p/c$ and $-\rho p'/c$. In the first
+row the only possible records at this height are
+$q+q'-\rho p$ and $q+q'-\rho p'$. The first of these is already
+equal to $-\rho p/c$, so the second must equal $-\rho p'/c$.
+Equation~\eqref{eq:second} follows with $p'$ in place of $p$.
+Subtracting gives $c=1$, hence $q'=-q$.
+
+The edge $qq'$ therefore lies on a supporting line through zero.
+Take a functional $u$ with maximum zero on that edge. With
+$h_{K_2}(u)=0$ and $c=1$ we get
+\[
+ R_0(-u)=h_{K_1}(u)=h_{K_2}(-u)=R_2(-u),
+\]
+contrary to the strict comparison of Section~12. This completes
+the proof of Theorem~\ref{vertices}. \hfill$\square$

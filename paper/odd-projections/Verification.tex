@@ -72,7 +72,41 @@ The script \texttt{Consecutive.py} checks the example of
 Section~9 and compares both sides of~\eqref{eq:consecutive}
 on 80,325 small inputs.
 
+\textbf{Different layers.}
+The archive in \texttt{swing/} has 21 modules and 38 axiom checks.
+The declarations \texttt{two\_planes\_set} and
+\texttt{exceptions\_set} in \texttt{ThreeAway.lean} prove
+Theorem~\ref{twoplane} and its exception bound.
+The declaration \texttt{singleton\_ends\_long\_middle\_set}
+proves Theorem~\ref{wide} for $b\ge a+c$.
+The proof of \texttt{ratios} in \texttt{Wide.lean} gives the
+width comparison for one order of the layers. The deduction
+$b>a$ and the support identity are paper arguments.
+\texttt{FourHeights.py} checks the 36-point example of Section~10.
+
+The archive in \texttt{contact/} has five modules and 15 axiom
+checks in the namespace \texttt{FourContact}.
+In \texttt{Iterate.lean}, \texttt{Substitution.integer}
+proves the denominator argument of Lemma~\ref{poly} for
+binary polynomials with a normalized lowest exponent.
+The lemma \texttt{Opposites.cancel} proves the cancellation
+in Section~17. The theorem \texttt{Direction.Peaks.lastGap}
+verifies the second contact argument in Sections~17 and 18,
+given a symmetric opposite relation, even record lists, the
+formulas for projected heights, and the stated extremal data
+in the two directions. Its conclusions include both record
+equalities and $c=1$.
+
+\newpage
 \textbf{Paper arguments.}
+The passage from the geometry to those hypotheses is on paper.
+This includes the face identities, the rational polytope argument,
+the choice of the two directions at a vertex and the deduction
+of even record counts. The final supporting-line contradiction
+is also on paper. Thus Theorems~\ref{radical} and~\ref{vertices}
+are not formalized in full.
+
+
 The full characterization in Theorem~\ref{cross}, the resulting
 relaxation to two directions of matching triples and progressions
 in Theorem~\ref{main}, and the product corollary are proved on
@@ -87,12 +121,13 @@ normalized height field, the planar difference-space consequence
 and the observation on swapping the sets are paper arguments.
 The file \texttt{FieldExamples.py} verifies the counts for the
 examples of Sections~5--7 by arithmetic in
-$\mathbb Q(\sqrt2,\sqrt3)$. These results do not decide the existence of arbitrary all-even sets in $\R^3$.
+$\mathbb Q(\sqrt2,\sqrt3)$. The general existence problem in $\R^3$ remains open.
 
 \textbf{Version.}
 The first public preprint of 26 December 2026 added Sections
-5--7 to a draft of the same day. This revision, also dated
-26 December, adds Sections 8 and 9 and their Lean proofs. OpenAI Codex assisted with the
+5--7 to a draft of the same day. The first revision added
+Sections 8 and 9 and their Lean proofs. The second adds
+Sections 10--18. Both revisions are dated 26 December. OpenAI Codex assisted with the
 mathematics, writing and verification. This manuscript has not
 undergone peer review.
 

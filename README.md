@@ -139,6 +139,9 @@ python -B paper/odd-projections/examples.py --grid
 python -B paper/odd-projections/FieldExamples.py
 python -B paper/odd-projections/Consecutive.py
 python -B paper/odd-projections/verify.py
+python -B paper/odd-projections/FourHeights.py
+python -B paper/odd-projections/swing/verify.py
+python -B paper/odd-projections/contact/verify.py
 python -B paper/total-colours/verify.py
 python -B paper/total-colours/scores/checks/Replay.py
 python -B paper/gaussian-trace/checks/Replay.py

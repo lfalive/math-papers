@@ -2,7 +2,7 @@
 
 lfalive · 2026-12-26 修订预印本 · [版本](../../VERSIONS.md#odd-projections) · [引用](CITATION.cff) · [English](README.md)
 
-[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [连续点对](Consecutive.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
+[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [连续点对](Consecutive.tex) · [不同层](FourHeights.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
 
 设 $P\subset\mathbb R^2$ 与 $K\subset\mathbb R$ 为非空有限集。奇数投影指某一非零线性泛函在 $P\times K$ 上的**不同取值数**为奇数，每个值对应一个被占用的平行平面。[Kalmanovich 与 Nivasch 的构造](https://arxiv.org/abs/2612.11566v1)按高度缩放底面，统计占用的平行直线。本稿研究底面不变的堆叠，包括他们给出的八点底面。
 
@@ -18,15 +18,28 @@ lfalive · 2026-12-26 修订预印本 · [版本](../../VERSIONS.md#odd-projecti
 
 [Lean 两方向证明](lean/TwoDirections.lean)覆盖**全部**共线三元组至多两种方向的底面及任意非空有限高度。[差比判据](lean/StackRatio.lean)另证至少两个高度时 $|M|\le1$ 的情形。完整的平面刻画、$|M\cup A|\le2$ 的放宽与高维乘积推论均为纸笔证明。任意三维点集仍未解决。
 
-在仓库根目录使用 Python 3.10 或更新版本。第一条命令复算第 4 节例子，并在四乘四网格的 65,345 个非共线子集上核对定理 3。两条件各有 211 个满足者，逐集相符。第三条核对第 9 节例子和恒等式的 80,325 个小输入。第四条核对[平面](checks/Planar.zip)、[高度](checks/Heights.zip)、[连续点对](checks/Consecutive.zip)三个包中的 55 个模块与 128 项公理检查。最后一条使用仓库锁定的 Lean 和 Mathlib，从空目录复编。
+[第 10 至 18 节](FourHeights.tex)允许各层不同，给出三个结论。
+
+* 两个平面能覆盖的任意非空有限点集都有奇数投影，允许两平面相交。特别地，只要除至多三点外都在一个平面上就成立。文中的 36 点例子共有 630 个点对，确定 109 个方向，没有只出现一次的方向。
+* 四个平行层的两个端层各只有一点时，反例至少要有一种排列方向，使三个相邻间距 $a,b,c$ 满足 $a<b<a+c$。取第一个内层凸包的任意一条边，以这条边上该层点的差向量在有理数域上的秩为 $d$，则 $(b/a)^{2d}$ 必为整数。例如间距为 $3,4,3$ 时，无论内层如何选点都有奇数投影。
+* 若两端仍各只有一点，且每个内层都只含自身凸包的顶点，则任意间距都成立。首次接触把间距比缩小至 $2$ 与 $\sqrt2$。对后者，第二次接触迫使归一化坐标下一条支撑边所在的直线通过原点，与首次接触的严格比较矛盾。
+
+[两平面](swing/lean/ThreeAway.lean)、[中央长间距](swing/lean/LongMiddle.lean) $b\ge a+c$ 和[宽度限制](swing/lean/Wide.lean)已有 Lean 证明。算术条件和凸位置定理是纸笔结论。Lean 另验了[排除分母](contact/lean/Iterate.lean)及[第二次接触](contact/lean/SecondContact.lean)的条件推导，后者假设对顶关系对称、各斜率计数为偶数、投影高度公式成立，并给定两个方向的极值资料。几何上如何得到这些资料仍用纸笔证明。
+
+在仓库根目录使用 Python 3.10 或更新版本。第一条命令复算第 4 节例子，并在四乘四网格的 65,345 个非共线子集上核对定理 3。两条件各有 211 个满足者，逐集相符。第三条核对第 9 节例子和恒等式的 80,325 个小输入。第四条核对[平面](checks/Planar.zip)、[高度](checks/Heights.zip)、[连续点对](checks/Consecutive.zip)三个包中的 55 个模块与 128 项公理检查。新增的[不同层](swing/checks/Swing.zip)和[接触](contact/checks/Contact.zip)两包分别有 21 个模块、38 项检查与 5 个模块、15 项检查。为避开同名模块，第一包公开源码把 `Turn` 改名为 `FirstTurn`。核验脚本逐项比对改名和一处导入。各条 `--replay` 命令分别从源码重编一组。
 
 ~~~sh
 python -B paper/odd-projections/examples.py --grid
 python -B paper/odd-projections/FieldExamples.py
 python -B paper/odd-projections/Consecutive.py
 python -B paper/odd-projections/verify.py
-lake build OddProjection
+python -B paper/odd-projections/FourHeights.py
+python -B paper/odd-projections/swing/verify.py
+python -B paper/odd-projections/contact/verify.py
+lake build OddProjection LayersSweep Contacts
 lake env python -B paper/odd-projections/verify.py --replay
+lake env python -B paper/odd-projections/swing/verify.py --replay
+lake env python -B paper/odd-projections/contact/verify.py --replay
 ~~~
 
-2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。同日公开修订版加入第 8 至 9 节的相邻间距判据和 Lean 证明。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。
+2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。同日首次修订加入第 8 至 9 节的相邻间距判据和 Lean 证明，第二次修订加入第 10 至 18 节的两平面和四层结论。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。

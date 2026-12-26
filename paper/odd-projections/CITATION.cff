@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "First public preprint and subsequent revision on 26 December 2026. The revision adds consecutive gaps. See VERSIONS.md for the exact edition and permanent link."
+message: "First public preprint and two revisions on 26 December 2026. This revision adds two planes and four unequal layers. See VERSIONS.md for the exact edition and permanent link."
 type: software
-version: "2026.12.26.2"
+version: "2026.12.26.3"
 date-released: 2026-12-26
 title: "Verification materials for Odd scalar projections of stacks over a planar set"
 authors:
@@ -19,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/3c937ddf7ff9004de774eb7cc614faa02d58b15a/paper/odd-projections/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/odd-projections/paper.pdf"

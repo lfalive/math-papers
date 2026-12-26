@@ -1,0 +1,151 @@
+\newpage\phead{38}{Restrictions on the remaining quartiles}
+
+\begin{thm}\label{lowtable}
+In any counterexample the number $a$ of vertices of degree at most
+two satisfies the following upper bounds, using the sharper bound
+where columns overlap.
+\begin{center}
+\begin{tabular}{crrrrl}
+\toprule
+$q$&$m=2$&$m=3$&$m=4$&$m\ge5$&Further restrictions\\
+\midrule
+5&4&1&1&1&$a=0$ for $m\ge8$\\
+6&4&2&1&1&\\
+7--10&4&2&2&1&\\
+11&4&2&1&1&\\
+12&3&1&1&1&\\
+13&2&1&1&1&$a=0$ for $m\ge15$\\
+14&1&1&0&0&\\
+15&0&0&0&0&\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $q=15$ one also needs $103\le n\le104$ if $m=2$,
+and $152\le n\le156$ if $m=3$.
+\end{thm}
+
+Put $N=n-a$, $D=4(q-2)+3$, $U=(D-3)m+3a$ and
+$L=qm+(m-1)a$. Then $N\le U$. Select every low vertex,
+paying at most $a$ as in Section~20. It suffices to bound the
+expected cost of the high vertices strictly below $L$.
+
+For $q=5,\ldots,15$ take the following independent sampling
+rates in order, in units of $1/1000$:
+\[
+        538,\ 484,\ 444,\ 410,\ 384,\ 362,\ 344,\ 328,\
+        314,\ 302,\ 292 .
+\]
+Replacing any low neighbour's certain inclusion by an independent
+trial at rate $p$ can only increase the expected charge. Use
+$C_d=p\alpha+\E\bar b(Z_d)$ with this $p$.
+Since $C_d$ decreases weakly, a counterexample requires
+\[
+ (m-e)a\le mB,\qquad
+ e=1+3C_D,\qquad B=\sum_{d=3}^{D-1}C_d-q .
+\]
+Here $0<e<3$ and $B>0$, so $mB/(m-e)$ decreases for $m\ge3$.
+Checking $m=24$ proves the table for $m\ge24$. For $2\le m<24$
+combine this test with $a\le2m$ and Corollary~\ref{low}.
+
+\textbf{Padded sampling.}
+For $N\le u\le U$ add dummy elements to the high vertices to get
+a set of size $u$, then sample $s$ elements uniformly. Select only
+the high vertices drawn. List the high vertices by increasing degree
+starting at $j=0$. Use $D_j=3+\lfloor j/m\rfloor$ representatives
+for vertex $j$, excluding itself. First use actual high neighbours,
+then distinct other elements representing distinct low neighbours,
+which are already selected. This is possible since $D_j$ does not
+exceed the true degree and $D_{u-1}<u$ in every test. Each row
+can choose its representatives independently. Charging also for
+dummy elements gives the upper bound
+\[
+ \alpha s+\frac1{\binom us}
+ \sum_{j=0}^{u-1}\sum_{i=0}^1\sum_{k=0}^{D_j}
+ b_i(k)\binom{D_j}k\binom{u-1-D_j}{s-i-k}.
+\]
+Here and below binomial coefficients outside their range are zero.
+The script \texttt{FewTable.py} verifies the reduction just given
+and checks 38 sufficient tests with $u=U$. The only remaining
+tuples $(q,m,a)$ violating the table occur below. In each column
+the same test works with $u=U-1$ and the displayed $s$.
+\[
+\begin{array}{crrrrrrrrrr}
+\toprule
+q&5&8&8&9&12&12&13&13&13&14\\
+m&3&3&5&5&2&3&2&15&16&2\\
+a&2&3&2&2&4&2&3&1&1&2\\
+U&42&81&126&146&92&126&97&663&707&102\\
+s&21&31&50&54&27&39&28&208&222&29\\
+\bottomrule
+\end{array}
+\]
+Thus we need only $N=U$, when counting degrees at most $q$
+forces exactly $m$ occurrences of each degree from 3 through $q$.
+For $q=15$ the padded tests $(u,m,s)=(101,2,29),(151,3,44)$
+leave one further order to exclude, $N=102,m=2$. Here each
+degree from 3 through 15 also occurs twice by the ceiling rule.
+The same root test below treats both occurrences of $N=102$.
+
+\textbf{Sampling with roots.}
+Prescribe one or two roots of degree three or four. Group the
+remaining high vertices by the subset of roots adjacent to each.
+Choose a plan with probability proportional to its positive weight.
+It specifies the selected roots and sample sizes $h_j$ for the
+groups of sizes $s_j$. Draw uniformly and independently between
+groups. The root charges are explicit, including all their low
+neighbours. Also charge $\alpha$ for each selected high vertex.
+
+Keep the actual root adjacencies in every row. The other
+representatives can be chosen as before, using only nonroots.
+For a row with $t_j$ representatives in group $j$, membership
+indicator $\delta_j$ in that group, own status $i$ and $k_j$
+hits there, the counting factor is
+\[
+       \binom{t_j}{k_j}
+       \binom{s_j-\delta_j-t_j}{h_j-i\delta_j-k_j}.
+\]
+Multiply the factors, divide by $\prod_j\binom{s_j}{h_j}$,
+sum against $b_i$ at the total number of hits including selected
+adjacent roots, then mix over plans. The verifier
+\texttt{VerifyFewRoots.py} gives all one-root plans.
+
+With one root use the first $N-1$ available degree slots, removing
+one for the root. Maximize the mixed row charge at each slot for
+each adjacency indicator. For a root with $y$ high neighbours,
+take the sum for nonadjacency and add the $y$ largest differences
+for adjacency. The large group of nonneighbours always has more
+elements than the largest slot degree. A degree-three root suffices
+for $N=42,81,102,146,707$. At $N=92,97,126$ either root degree
+suffices when $y\le2$, except for degree three with $y=2$ at
+$N=92$.
+
+\newpage\textbf{Two roots.} Use actual degrees capped at 56. The group of
+nonneighbours has at least 83 elements, so the representatives
+can always be filled. The file \texttt{FewRoots.json} supplies
+plans and nonnegative degree prices $p_d$ with $p_{56}=0$.
+In each group $i$ take the maximum $Q_i$ of the mixed row charge
+minus $p_d$ over the possible degree and group counts. For
+root degrees $r_1,r_2$ the nonroot total is at most
+\[
+ \sum_i s_i Q_i+\sum_{d=3}^{56}
+     \big(m-[d=r_1]-[d=r_2]\big)p_d .
+\]
+Use root degrees three and four. At $N=663$ the unique low
+vertex misses some root of each degree, so choose those. At
+$N=97,126$ the remaining possibilities give high neighbour
+counts $(3,3)$ or $(3,4)$. Test both adjacencies and all
+common high neighbour counts. At $N=92$, if any candidate root
+has a low neighbour, choose it. Also allow two high neighbours
+at the degree-three root.
+
+Otherwise at $N=92$ first take both degree-four vertices as
+roots. All cases pass except when their closed neighbourhoods
+agree. Then return to roots of degrees three and four.
+Only for nonadjacent roots with no common neighbours do we need
+the equality of neighbourhoods. The other degree-four vertex is
+adjacent only to the second root among the roots, and its three
+other neighbours are in that same group. Use its exact row
+charge in place of the corresponding $Q_i+p_4$.
+In all 81 profiles the total is below $L$, using upward rounding
+in units of $10^{-10}$ and 142,578 group row tests. This proves
+Theorem~\ref{lowtable}.

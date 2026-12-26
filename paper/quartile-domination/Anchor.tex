@@ -1,0 +1,434 @@
+\newpage\phead{28}{Sampling along a perfect matching}
+
+A replacement that inserts an outside vertex can support the very
+vertices it removes. Accounting for this support even when the two
+ends are nonadjacent gives a bound independent of the cycles counted
+in Section~25.
+
+\begin{thm}\label{anchor}
+For a nonempty finite simple graph of minimum degree at least three
+with a perfect matching,
+\[
+ n\le8m\quad\Longrightarrow\quad
+ \gamma_2(G)\le\frac{8186617863547}{2048000000000}m<3.9974m.
+\]
+\end{thm}
+
+\textbf{Sampling and components.}
+Choose one endpoint of every edge of a perfect matching $M$ by
+independent fair coins, forming $S$. Write $i_x=[x\in S]$, let
+$k_x$ count the neighbours in $S$ other than the mate of $x$,
+and put $K_x=k_x+1-i_x$. Thus $K_x$ counts all neighbours in $S$.
+First fix the outcome. Start with $S$, adding every outside vertex
+with $K_x\le1$. A vertex of $S$ is fixed if $k_x\le1$, and is
+otherwise a candidate of type $h_x=\min(k_x,4)$.
+
+As in Section~13, each outside vertex with $K_x=2$ gives one
+edge between its two neighbours in $S$. Denote the resulting
+loopless multigraph on $S$ by $H$, allowing parallel edges.
+Put $r_x=[\deg_H x>0]$ on $S$ and $r_x=0$ outside it. Use just
+two kinds of components as replaceable groups.
+\begin{itemize}
+\item A single isolated candidate can be deleted.
+\item A component consisting of two candidates joined by a single
+edge can be replaced by the outside vertex giving that edge.
+\end{itemize}
+Each operation saves one vertex. An outside vertex with $K_x=2$
+is now selected or keeps both its neighbours in $S$. A candidate
+$x$ removed in a replacement gains $r_x$ selected neighbours
+from its own group, even if its partner in that group is not
+adjacent to it.
+
+\textbf{Credits for the two kinds of groups.}
+Give the singleton of type $h$ a target saving $\sigma_h$ and a
+pair the target $R$. Choose nonnegative $\tau_h,\beta_h$ such that
+\begin{equation}\label{target}
+ 0<R\le\tau_h,\qquad 0\le\sigma_h-\beta_h\le R+\tau_h .
+\end{equation}
+Write $\tau(x)=\tau_{h_x}$ on candidates and zero on fixed vertices.
+
+\newpage
+The total target of replaceable groups is at least
+\begin{equation}\label{credit}
+ \sum_{x\ \mathrm{candidate}}(\sigma_{h_x}-r_x\beta_{h_x})
+ -\sum_{xy\in E(H)}(R+\tau(x)+\tau(y)).
+\end{equation}
+For an isolated vertex or a replaceable pair, use~\eqref{target}
+directly. In any nontrivial component containing a fixed vertex,
+root a spanning tree there. Each candidate receives $R+\tau(x)$
+from its parent edge. In an all-candidate component on at least
+three vertices, root a spanning tree at a vertex of tree degree
+at least two. Pay nonroots as before and give the root $2\tau(x)$
+from its child edges, enough by~\eqref{target}. In a two-vertex
+component with parallel edges, use a different edge for each
+endpoint. All unused payments are nonnegative.
+
+\textbf{Rows of requirements.}
+Use a row for each outside vertex with $K_x\ge3$ and each candidate.
+At vertex $x$ abbreviate $i=i_x$, $r=r_x$ and take any
+$K=\min(K_x,9-i)$ distinct neighbours in $S$. Their types always
+refer to their full counts. Positions belonging to fixed vertices,
+say $B$ in number, are guaranteed support. For neighbour positions,
+represent candidates in nonreplaceable components by separate
+formal singletons which always stay. Their own rows can be omitted.
+
+If $B+r\ge2$, the row is satisfied. Otherwise use the following
+rule, which is sufficient whenever the vertex itself is left out.
+\begin{itemize}
+\item In an inside row its own group is strong. If the other member
+of that group occupies a position, set $a'=1$ and remove that
+position from further consideration. Otherwise set $a'=0$.
+Thus $0\le a'\le r\le i$.
+\item The $P$ other groups occupying two positions each are strong.
+There remain $L=K-B-a'-2P$ single occurrences. These groups are
+all strong when $B+r=1$ and weak when $B+r=0$.
+\end{itemize}
+Keep a strong group or two weak groups. A lone weak group can be
+ignored. When only one strong group then remains, it must be kept.
+Such a group is always a pair. Indeed an outside row has $K\ge3$,
+so a single strong group left alone must occupy two positions.
+An inside row with a singleton of its own has $r=0$, $K\ge2$
+and always another way to satisfy the row.
+
+\newpage\phead{29}{Using the extra neighbour}
+
+Give all groups, including the formal singletons, independent
+priorities with distribution function $x^2$ for singletons and
+$x^3$ for pairs on $[0,1]$. Keep groups in decreasing priority
+order in each row until it is satisfied. Keep the union of these
+choices, all forced groups and all nonreplaceable components.
+Replace the remaining groups. This 2-dominates by the row rules
+and the treatment of outside vertices with $K_x\le2$.
+
+For a group of priority $x$ to be replaced it suffices that earlier
+groups meet every relevant row. As in Section~13, after conditioning
+on $x$ the Harris inequality bounds this probability below by a
+product. To bound a row factor, exclude the group in question.
+Count exponent three for the remaining strong pairs known from
+a double occurrence or from the own group with $r=1$, and two
+for every other strong group. With $s$ their total and $u$ the
+number of remaining weak groups, use $g_{s,u}$ of~\eqref{good}.
+A pair seen only once may receive exponent two since $x^3\le x^2$.
+
+\textbf{Integrals and prices.}
+Use four step functions $0\le Q_*\le Q_h$ for $h=2,3,4$,
+with $f_*(x)=3x^2$, $f_h(x)=2x$. The columns of
+\texttt{Anchor4.json} under \texttt{Q} give $Q_*,Q_2,Q_3,Q_4$
+in units of $10^{-10}$ on the first 119 intervals of length
+$1/120$, with final interval zero. All other stored prices use
+the same units. The method of Section~14 gives
+\[
+ R\le\int_0^1Q_*(1+\log(f_*/Q_*)),\qquad
+ \sigma_h\le\int_0^1Q_h(1+\log(f_h/Q_h))
+\]
+with the following integer numerators.
+\[
+\begin{array}{crrr}
+\toprule
+h&10^{10}\sigma_h&10^{10}\beta_h&10^{10}\tau_h\\
+\midrule
+2&2779046649&518439920&1130825828\\
+3&2525365959&191901953&1203646269\\
+4&2407563546&74068456&1203646269\\
+\bottomrule
+\end{array}
+\qquad 10^{10}R=1130498427.
+\]
+These values satisfy~\eqref{target}. Define $J_z(s,u)$ by rounding
+$\int_0^1Q_z(-\log g_{s,u})$ upwards via the trapezoidal sum
+of Section~14, to a multiple of $10^{-10}$. For $s=0,u<2$ use
+$J_*(s,u)=R$ instead, paying for a forced pair in full.
+
+\newpage
+Section~14 now guarantees the target saving minus the sum of
+these charges, in expectation over priorities. Charge $J_*$ for
+a known pair and $J_h$ for a single occurrence of type $h$.
+The latter suffices even for a pair because $Q_h\ge Q_*$.
+Charges for formal singletons and groups forced elsewhere only
+increase the bound.
+
+\textbf{A row with prescribed neighbour types.}
+The cost of a row is at most
+\begin{equation}\label{slotrow}
+ b_{i,K}-r\beta_{\min(K,4)}+
+ \sum_{y\ \mathrm{in\ positions}}\chi_{i,K}(k_y),
+\end{equation}
+where the middle term is absent outside $S$.
+The three columns in \texttt{slots0} and \texttt{slots1} give
+$\chi_{i,K}(h)$ for $h\le1,h=2,h=3$, respectively, in increasing
+order of $K$ from $3-i$ to $8-i$. Set $\chi=0$ for $h\ge4$
+or $K\ge9-i$. Hence in a truncated row one may sum over all
+neighbours in $S$.
+
+For each $i,K$ the following maximum defines $b_{i,K}$.
+Put $c(h)=\chi_{i,K}(h)$ and $c_*=\min_{2\le h\le4}c(h)$.
+Enumerate $0\le B\le K$, $0\le a'\le r\le i$ and
+$P,L\ge0$ with $2P+L=K-B-a'$. Begin with
+$r\beta_{\min(K,4)}-Bc(0)$. If $B+r\ge2$, subtract
+$(K-B)c_*$ and finish. Otherwise let
+\[
+ w=2i+r,\quad g=B+r,\quad s=w+3P+2gL,\quad u=(1-g)L.
+\]
+Here $s,u$ count all groups before excluding the target.
+Add the following contributions, omitting zero multiples.
+\begin{itemize}
+\item Each double occurrence adds $J_*(s-3,u)-2c_*$.
+\item Each single occurrence adds $-c_*$ if $u=1$, and otherwise
+\[
+ \max_{2\le h\le4}\big(J_h(s-2g,u-1+g)-c(h)\big).
+\]
+\item An inside row also adds $J_z(s-w,u)-a'c_*$, with $z=*$
+for $r=1$ and $z=\min(K,4)$ for $r=0$.
+\end{itemize}
+Taking the maximum proves~\eqref{slotrow} by subtracting the
+neighbour charges position by position. For an omitted inside row
+take $a'=P=0$ to see that its right side is nonnegative.
+
+\newpage\phead{30}{Averaging the two ends of an edge}
+
+When we subtract~\eqref{credit} from the initial size and add
+the row bounds~\eqref{slotrow}, the two terms in $r\beta$ cancel.
+The remaining edge payments in~\eqref{credit} are each represented
+at an outside vertex with $K_x=2$ by $R+2\tau_4$ and the two terms
+\[
+ \chi_{0,2}(h)=
+ \begin{cases}
+ -\tau_4,&h\le1,\\
+ \tau_{\min(h,4)}-\tau_4,&h\ge2.
+ \end{cases}
+\]
+Set all other undefined values of $\chi$ to zero. Each original
+edge $xy$ contributes the signed charge
+\begin{equation}\label{slotedge}
+ i_y\chi_{i_x,K_x}(k_y)+i_x\chi_{i_y,K_y}(k_x).
+\end{equation}
+The remaining mean cost at a vertex, conditional on $k_x=k$,
+is $F(k)$, where
+\[
+ 2F(k)=
+ \begin{cases}
+ 2,&k=0,\\
+ 1+R+2\tau_4,&k=1,\\
+ 1+b_{0,t+1}+b_{1,t}-\sigma_{\min(t,4)},&
+           k\ge2,\quad t=\min(k,8).
+ \end{cases}
+\]
+Indeed $i_x$ is a fair bit independent of $k_x$.
+For a vertex of degree $d$ seeing $j$ full matching edges
+among neighbours other than its mate,
+\begin{equation}\label{bits}
+ k_x\sim j+\operatorname{Bin}(d-1-2j,1/2).
+\end{equation}
+
+\textbf{Edges between degrees at most eleven.}
+For each $(d,j)$, the table \texttt{edge} in \texttt{Anchor4.json}
+gives three nonnegative allowances $p,u,t$ after adding $10^{-7}$
+to each stored value in actual units. They pay respectively for
+the incidence with a mate, a single occurrence from another
+matching edge, or one end of a full matching edge among the
+neighbours. We check that the mean of~\eqref{slotedge} is at
+most the sum of the two allowances.
+
+For a matching edge, average over the two endpoint choices
+$i_x=1-i_y$. Otherwise average over the four choices. At $x$
+put $\ell_x=1$ for the single-occurrence allowance $u$, and zero
+otherwise. Then $k_x=j_x+\ell_x i_y+X$, where $X$ is a sum
+of $d_x-1-2j_x-\ell_x$ distinct fair bits independent of the
+endpoint choices. Define $Y$ at $y$ in the same way.
+
+\newpage
+Among the bits shared by $X,Y$, suppose $a'$ occur equally and
+$b'$ oppositely. Then
+\[
+ X=A+B+C,\qquad Y=A+(b'-B)+D
+\]
+for independent fair binomials with trial counts $a',b'$ and
+the two residual counts. Sum~\eqref{slotedge} over these outcomes
+with binomial weights. All feasible nonnegative $a',b'$ up to
+the smaller total, and both kinds of edges, give 14911 checks.
+The allowances are nonnegative, so we may pay these amounts
+even for edges charged elsewhere. Our degree price is therefore
+\begin{equation}\label{price}
+ P_d=\max_j\{\E F(k_x)+p+(d-1-2j)u+2jt\}
+ \qquad(3\le d\le11).
+\end{equation}
+
+\textbf{Higher degrees.}
+A vertex of degree $d\ge12$ pays for both directions of every
+incident edge, discarding negative contributions in each direction.
+Put
+\[
+ U(k)=2F(k)+\sum_{i=0}^1(k+1-i)\max_{0\le h\le4}\chi_{i,k+1-i}(h),
+ \qquad V(k)=\max_{i,K}\chi_{i,K}(k).
+\]
+Both maxima allow zero. The term charged by a neighbour is
+present only when this vertex is selected. Thus the expected cost
+is at most $\frac12\E[U(k_x)+dV(k_x)]$. For $12\le d\le15$ use
+its maximum over $j$ as $P_d$. Set $P_d=0.388$ for all $d\ge16$.
+Direct substitution in~\eqref{bits} suffices through $d=20$.
+
+For $d\ge21$ put $N=d-1$, $W=\max_{7\le k\le9}U(k)$.
+Beyond nine $U$ is constant and $V$ vanishes from four on.
+For $k\le6$ the mass in~\eqref{bits} is at most $\binom Nk2^{-N}$.
+Indeed increasing $j$ by one multiplies each positive mass by
+\[
+ \frac{4(k-j)(N-j-k)}{(N-2j)(N-2j-1)}\le1,
+\]
+since $(N-2k)^2\ge N-2j$. Also $d\binom Nk2^{-N}$ decreases
+with $d$. At $d=21$ we verify
+\begin{equation}\label{tailanchor}
+ W/2+2^{-N-1}\sum_{k=0}^6\binom Nk
+ \big((U(k)-W)_+ +dV(k)\big)<0.388 .
+\end{equation}
+The prices $P_d$ are nonincreasing. Summing gives
+$\gamma_2\le\sum_xP_{d_x}\le m\sum_{d=3}^{10}P_d$ when
+$n\le8m$. The last sum is exactly the coefficient in
+Theorem~\ref{anchor}. \hfill$\square$
+
+\newpage\phead{31}{Allowing unmatched vertices}
+
+The price bound extends to arbitrary graphs with an extra cost
+for each vertex missed by a maximum matching. Let
+\[
+ \lambda=0.07003,\qquad J_d=\frac{P_d+\lambda}{1+2\lambda}
+ \quad(d\ge3).
+\]
+
+\begin{thm}\label{unmatched}
+For every finite simple graph, with $a$ vertices of degree at most two,
+\[
+ \gamma_2(G)\le a+\sum_{x:\ d_x\ge3}J_{d_x}.
+\]
+In particular, for a nonempty graph of minimum degree at least
+three with $n\le8m$, one has $\gamma_2(G)<3.997695m$.
+\end{thm}
+
+\begin{cor}\label{four}
+Both versions in Section~1 hold for $q=4$. A counterexample at
+$q=5$ must have $(n-a)/m>10.442$. At $q=6$ it must have
+$(n-a)/m>12.9187$.
+\end{cor}
+
+\textbf{Selecting a matching.}
+First suppose the minimum degree is at least three. Among maximum
+matchings take $M$ maximizing the sum of degrees of the unmatched
+vertices. These vertices are independent. Use the fair coins of
+Section~28 on matched pairs and one independent fair coin for
+each unmatched vertex. As before $i_x$ records selection and
+$k_x$ counts selected neighbours, excluding the mate if present.
+Now $K_x=k_x$ at an unmatched vertex.
+
+The rows and the deterministic estimate through~\eqref{slotedge}
+still apply. In fact the rules use only $K_x$ for outside vertices
+and rely on $k_x=K_x$ for selected vertices. In particular an
+unmatched outside vertex with $k_x\le1$ is always added. At a
+matched vertex every occurrence of an unmatched neighbour gives
+one fair bit. Its law~\eqref{bits} and all estimates on edges
+between matched vertices remain valid. A shared unmatched neighbour
+just adds one equal bit.
+
+At an unmatched vertex of degree $d$ seeing $j$ full pairs, use
+$k\sim j+\operatorname{Bin}(d-2j,1/2)$. The mean base cost is
+$F_0(k)$ with
+\[
+ 2F_0(k)=
+ \begin{cases}
+ 2,&k\le1,\\
+ 1+b_{1,2}-\sigma_2+R+2\tau_4,&k=2,\\
+ 1+b_{1,\min(k,8)}-\sigma_{\min(k,4)}+b_{0,\min(k,9)},&k\ge3.
+ \end{cases}
+\]
+
+\newpage
+\textbf{The cost of an unmatched vertex.}
+We claim it costs at most $P_d+\lambda$. For $d\ge12$ use
+$V$ as before, replacing $U$ by
+\[
+ U_0(k)=2F_0(k)+k\sum_{i=0}^1\max_{0\le h\le4}\chi_{i,k}(h).
+\]
+The expectation of $(U_0(k)+dV(k))/2$ is checked through $d=20$.
+For $d\ge21$ use~\eqref{tailanchor} with $N=d$, $U_0$ and upper
+bound $0.388+\lambda$.
+
+For $d\le11$ let $x$ be unmatched and $y$ its matched neighbour.
+If $d_y\ge12$ the edge is already paid for. Otherwise take
+$\ell=1$ if the mate of $y$ is absent from $N(x)$ and zero if
+it is present. The trial counts are now
+\[
+ k_x=j+\ell i_y+X,\qquad k_y=j_y+i_x+Y,
+\]
+where $X,Y$ have $d-2j-\ell$ and $d_y-2-2j_y$ bits respectively,
+shared as in Section~30. Average over the four endpoint choices
+and all shared and residual bits. Subtract the single-occurrence
+allowance $u$ of $y$ from this mean of~\eqref{slotedge}.
+For each $\ell$ take the maximum $L_\ell$ of the residual cost
+over all allowed $d_y,j_y$ and overlap counts, allowing zero
+for a missing incidence or a neighbour of degree above eleven.
+
+There is one useful exception. If $d=3$, $j=1$ and $\ell=0$,
+the two ends of the full pair seen by $x$ both have degree three.
+Indeed moving the matching edge to $x$ and either endpoint leaves
+the other unmatched, so its degree cannot exceed three.
+Both endpoints have $j_y=0$ since an unmatched neighbour is one
+of the two neighbours other than their mate. Thus here only use
+$(d_y,j_y)=(3,0)$ in computing $L_0$. Both incidences are certain
+and the resulting negative value is valid.
+
+Using 13357 configurations for the mixed edges gives
+\[
+ \max_j\{\E F_0(k_x)+(d-2j)L_1+2jL_0\}-P_d\le\lambda
+ \qquad(3\le d\le11).
+\]
+The largest excess, at degree three, is $1120467679/16000000000$.
+This proves the claim. If $v$ vertices are unmatched, Section~21
+gives $v=n-2|M|\le n-2\gamma_2$. Consequently
+\[
+ \gamma_2\le\sum_xP_{d_x}+\lambda(n-2\gamma_2),
+ \qquad \gamma_2\le\sum_xJ_{d_x}.
+\]
+
+\newpage\textbf{Restoring degrees after removing low vertices.}
+Now let $a>0$. Delete the low vertices and take $b$ disjoint
+copies of the remaining graph, where $b>a$ is even. If a remaining
+vertex $x$ originally had $r$ low neighbours, add a simple
+$r$-regular graph on its $b$ copies. On cyclically numbered
+copies use both offsets of each size $1,\ldots,\lfloor r/2\rfloor$
+and, for odd $r$, the opposite vertex as well. The resulting graph
+has each original high degree repeated $b$ times. The empty case
+is immediate.
+
+Take a minimum 2-dominating set of this graph. Restrict it to
+each copy and add all original low vertices in that copy.
+Every omitted vertex loses at most $r$ selected neighbours from
+other copies and gains exactly $r$ low neighbours. We obtain $b$
+2-dominating sets of $G$, so averaging proves the first claim of
+Theorem~\ref{unmatched}. For the second, $J_d$ is nonincreasing
+and $\sum_{d=3}^{10}J_d<3.997695$. \hfill$\square$
+
+\begin{proof}[Proof of Corollary~\ref{four}]
+For $q=4$ and $m\ge3$ the maximum cut in Section~9 forces
+$a=0$, $n=8m$ and $\gamma_2=4m$ in a counterexample.
+Apply Theorem~\ref{unmatched}. Alternatively use the crossing
+matching of Section~21 and Theorem~\ref{anchor}.
+For $m=2$ use the grouped sample certificate in Section~9.
+
+For $(q,s)=(5,10.442),(6,12.9187)$ we have
+\[
+ \sum_{d=3}^{2q+2}J_d+(s-2q)J_{2q+3}<q.
+\]
+If $n-a\le sm$, filling degree classes in order now gives
+$\gamma_2<a+qm\le m(q+a)$ by Theorem~\ref{unmatched}.
+\end{proof}
+
+\textbf{Arithmetic and proof status.}
+In \texttt{checks/trees}, \texttt{VerifyAnchor4.py} checks 371
+row patterns and 14911 two-endpoint configurations.
+The independent \texttt{AnchorAudit.py} uses only the same price
+file. It expands 15461 typed row patterns, adds joint bits one at a
+time, and bounds logarithms by rounding the first 29 odd-power
+terms separately at scale $10^{21}$. The tail costs less than
+one unit by $3\cdot10^{21}<59\cdot3^{59}$. Both computations give
+the same total. The script \texttt{Unmatched.py} checks the
+extension, both tails and the final inequalities. These are
+integer and rational checks. The sampling and graph arguments in
+Sections~28--31 are on paper.

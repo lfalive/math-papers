@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} GRAPH THEORY \enspace / \enspace 2-DOMINATION}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 20 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Revised preprint \enspace / \enspace 26 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -27,19 +27,21 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}A degree multiplicity bound for 2-domination\par}
 \medskip
-{\large lfalive}\hfill{\small 20 December 2026}
+{\large lfalive}\hfill{\small First preprint 20 December 2026, revised 26 December 2026}
 \medskip
 
 \textbf{Abstract.}
-We bound the 2-domination number in terms of the order of a graph,
-the largest multiplicity of a degree and the number of vertices of
-degree at most two. The bound proves Graffiti.pc Conjecture 389a
-when the first quartile of the degree sequence is at least 17.
-We prune a random set in decreasing order of the labels used to
-sample it. Each deletion may leave one exceptional neighbour to be
-repaired later. A conditional correlation estimate accounts for this
-exception, and a transversal bound accounts for shared repairs.
-An integer certificate verifies the constants.
+For a nonempty finite simple graph of minimum degree at least
+three and maximum degree multiplicity $m$, we prove that
+$n\le56m$ implies $\gamma_2<15.999m$. We replace small trees
+in an initial set and correlate the selection of adjacent vertices
+using a rounded bipartite subgraph. Together with a separate
+bound for low degrees, this proves Graffiti.pc Conjecture 389a
+for first quartile degree at least 16. At the other end, sampling
+along a maximum matching gives $\gamma_2<3.997695m$ when
+$n\le8m$. This proves the conjecture through quartile four in
+combination with a maximum cut and small-order certificates.
+The remaining range is five through fifteen.
 
 \phead{1}{The bound and the quartile condition}
 
@@ -77,6 +79,9 @@ $1,\ldots,n-1$. By Theorem~\ref{main},
 \]
 Integrality gives the assertion.
 \end{proof}
+
+Theorem~\ref{small} and Corollary~\ref{four} cover $q\le4$.
+Theorem~\ref{paired} and Corollary~\ref{sixteen} cover $q=16$.
 
 \newpage\phead{2}{The cost of repairing several vertices}
 
@@ -463,8 +468,15 @@ in Corollary~\ref{quartile}. The reader checks take the probabilistic
 inequalities or the linear bound as inputs. The graph construction,
 the deletion invariant, Lemma~\ref{repair}, the probabilistic inputs
 and the infinite tail estimate have paper proofs. Theorem~\ref{main}
-is not fully formalized. The intermediate quartiles remain outside
-the scope of this result.
+is not fully formalized. A separate Lean proof in \texttt{Large389.lean} establishes the
+quartile conclusion directly for $q\ge18$ by averaging over
+50 labels and separating the ranges $n<62m$,
+$62m\le n<63m$ and $n\ge63m$. In \texttt{Exact389.lean},
+a fixed sample and a finite comparison prove it for $q=17,m=2$
+and give necessary conditions at $q=15,16,17$.
+At the other end, \texttt{Small389.lean} proves it for $q\le3$.
+The general arguments for $q=4,16,17$ use written proofs
+and exact arithmetic.
 
 \newpage\phead{8}{Relation to other bounds}
 
@@ -472,7 +484,7 @@ DeLaVi\~na, Larson, Pepper and Waller \cite{dlpw} study upper bounds
 on 2-domination arising from Graffiti.pc. Gagarin, Poghosyan and
 Zverovich \cite{gpz} give randomized algorithms for multiple domination.
 Bujt\'as and Jask\'o \cite{bj} give constructive 2-domination bounds
-in terms of the minimum degree. A recent preprint of Qing \cite{qing}
+in terms of the minimum degree. A preprint of Qing \cite{qing}
 addresses the upper median degree in Conjecture~387. Here we use
 a cap on each degree multiplicity and explicitly pay for low vertices.
 In particular a large first quartile need not give a large minimum
@@ -485,12 +497,31 @@ and using \eqref{line} to add the gains by degree. The endpoint test
 uses the same information to bound the union in the transversal
 estimate.
 
+\input{Cuts}
+\input{Reserve}
+\newpage\input{Extension}
+\newpage\input{Trees}
+\input{TreeCosts}
+\input{Pairs}
+\input{PairCosts}
+\input{PairTotal}
+\input{LowCosts}
+\input{Marked}
+\input{ShortCycles}
+\input{Secondary}
+\input{Anchor}
+\input{Triangle}
+\input{Sparse}
+\input{Few}
+\input{Three}
+\input{TreeRoots}
+
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, writing and verification.
-This research preprint has not undergone peer review.
+This preprint has not undergone peer review.
 
 \begingroup\small
-\begin{thebibliography}{9}\raggedright\setlength{\itemsep}{3pt}
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{3pt}
 
 \bibitem{bj} C. Bujt\'as and S. Jask\'o,
 \href{https://doi.org/10.1016/j.dam.2017.05.014}
@@ -530,10 +561,25 @@ in graphs and networks}}, Discrete Appl. Math. \textbf{161} (2013), 604--611.
 Chv\'atal--McDiarmid Theorem}}, arXiv:1401.4851v1 (2014).
 
 \bibitem{qing} J. Qing,
-\href{https://arxiv.org/abs/2607.27246}
+\href{https://arxiv.org/abs/2607.27246v1}
 {\emph{The 2-Domination Number and the Upper Median Degree:
 A Proof of Graffiti.pc Conjecture 387}}, arXiv:2607.27246 (2026).
 
+\bibitem{round} R. Gandhi, S. Khuller, S. Parthasarathy and A. Srinivasan,
+\href{https://doi.org/10.1145/1147954.1147956}
+{\emph{Dependent rounding and its applications to approximation algorithms}},
+J. ACM \textbf{53} (2006), 324--360.
+
+\bibitem{harris} T. E. Harris,
+\href{https://doi.org/10.1017/S0305004100034241}
+{\emph{A lower bound for the critical probability in a certain percolation process}},
+Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20.
+\bibitem{vizing} V. G. Vizing,
+\href{https://www.tu-ilmenau.de/fileadmin/Bereiche/MN/komgra/BackMatterWiley.pdf}
+{\emph{On an estimate of the chromatic class of a $p$-graph}},
+Diskretnyi Analiz \textbf{3} (1964), 25--30.
+English translation in M. Stiebitz, D. Scheide, B. Toft and
+L. M. Favrholdt, \emph{Graph Edge Coloring}, Appendix A.1 (2012).
 \end{thebibliography}
 \endgroup
 \end{document}

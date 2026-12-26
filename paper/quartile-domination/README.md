@@ -1,6 +1,6 @@
 # A degree multiplicity bound for 2-domination
 
-lfalive · Research preprint · [First and current PDF 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
+lfalive · Revised preprint 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -20,7 +20,45 @@ $$
 \gamma_2 + 1 \le m(q+a).
 $$
 
-This proves the high-quartile case of [Graffiti.pc Conjecture 389a](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/). On orders divisible by four we use the original index $n/4$. On other orders this is the [ceiling variant](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/). No floor variant or conclusion for $q<17$ is asserted by this corollary.
+This proves the high-quartile case of [Graffiti.pc Conjecture 389a](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/). On orders divisible by four we use the original index $n/4$. On other orders this is the [ceiling variant](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/). The corollary uses the ceiling convention. It does not treat a general floor variant.
+
+## The lower quartiles
+
+The revision proves both conventions for $q\le4$ and $q\ge16$. The general cases $5\le q\le15$ remain open here. [Theorem 5](Cuts.tex) covers $q\le3$ and gives the small-multiplicity calculation at $q=4$. For $m\ge3$ a maximum cut reduces that case to $a=0$, $n=8m$ and $\gamma_2=4m$.
+
+[Theorems 18–19 and Corollary 20](Anchor.tex) rule this out. For any nonempty finite simple graph of minimum degree at least three,
+$$
+ n\le8m\quad\Longrightarrow\quad \gamma_2<3.997695m.
+$$
+With a perfect matching the bound improves to $\gamma_2<3.9974m$. A sample starts with one endpoint of each matched pair. When a replacement adds a neighbour of a removed vertex, that vertex needs only one further neighbour. For a maximum matching, vertices missed by the matching get independent coins. Their extra cost is at most $0.07003$ apiece. The degree bound extends to graphs with low vertices by restoring missing degrees across copies. It implies $(n-a)/m>10.442$ at $q=5$ and $(n-a)/m>12.9187$ at $q=6$ in any counterexample.
+
+[Section 11](Reserve.tex), [Lemma 8](Extension.tex) and [Theorem 13](Marked.tex) describe the equality case $2\gamma_2=n$ with minimum degree at least three. Every maximum cut has a perfect crossing matching. If $w$ vertices have exactly two crossing neighbours and $\tau$ is the fewest edge deletions making the graph bipartite, then $812w\ge350n-2573m$ and $576\tau\ge303n-1942m$.
+
+[Theorem 16 and Corollary 17](Secondary.tex) give separate short-cycle estimates when $n\le8m$, the minimum degree is at least three and $M$ is a perfect matching. They give $\gamma_2<3.9916m$ in the absence of four-cycles. The proof uses a second matching between pairs of $M$.
+
+## The new high-quartile threshold
+
+[Theorem 10 and Corollary 11](Pairs.tex) prove $q=16$ under both quartile conventions. More generally, for every nonempty finite simple graph of minimum degree at least three, even if disconnected,
+
+$$
+n\le56m \quad\Longrightarrow\quad \gamma_2<15.999m.
+$$
+
+An initial selection may include entire trees of $h$ vertices that can be replaced with $h-1$ outside vertices. [Theorem 9](Trees.tex) and the [cost calculation](TreeCosts.tex) improve the estimate at $q=17$ to $\gamma_2<16.893m+1.513a$ and give order restrictions for $9\le q\le15$. They also handle the $a>0$ branch at $q=16$.
+
+For $a=0$, minimizing a potential determines a set of forced vertices. We round a fractional bipartite subgraph and let opposite ends of its edges test complementary random labels. [Section 18](PairCosts.tex) controls the dependence inside each neighbourhood. [Section 19](PairTotal.tex) bounds the total expected cost. The [appendix](TreeRoots.tex) gives a separate check for $m=2,3$ using two prescribed roots in the last case.
+
+[Corollary 12](LowCosts.tex) assigns unit cost to every vertex of degree at most two. A counterexample at $q=15$ then requires $a=0$ and $50.33m<n\le52m$. At $q=14$ it requires $(n-a)/m>44.67$ and $a=0$ for $m\ge4$. At $q=17$ we obtain $\gamma_2<16.702m+1.528a$.
+
+## A short-cycle condition at quartile 15
+
+[Theorem 14 and Corollary 15](ShortCycles.tex) require $c_*>281m/131$ in a counterexample at $q=15$. Here $c_*$ counts triangles containing a vertex of degree at most 17 and four-cycles with two opposite vertices of degree at most 17. In particular this excludes all graphs of girth at least five. For minimum degree at least three and $n\le52m$, the bound is $\gamma_2<14.9438m+0.0262c_*$. A weighted version permits cycles to share the cost of deleting an arc.
+
+[Theorem 21](Triangle.tex) allows arbitrary triangles. If $c_4$ counts only the indicated four-cycles, then $\gamma_2<14.969m+0.023232c_4$. Thus $c_4>4m/3$ is necessary. An edge is marked when it lies in two counted short cycles, at least one of them a four-cycle. If $b'$ is the number of distinct endpoints of such edges, [Theorem 22](Sparse.tex) gives $\gamma_2<14.99295m+0.352b'$. A counterexample requires $b'>m/50$ and $\sum_e(t_e-1)_+>97m/1000$, where $t_e$ counts the indicated cycles through $e$.
+
+[Theorem 23](Few.tex) gives a table of bounds on the number of low vertices for $5\le q\le15$. [Corollary 24](Three.tex) sharpens it. At $q=15$ the possible orders reduce to $104$ for $m=2$ and $153$ through $156$ for $m=3$. In the version with $4\mid n$, only $104$ and $156$ remain at these multiplicities. At $q=14$ one needs $a=0$ for $m\ge3$ and at $q=13$ for $m\ge14$. These restrictions leave the general case open.
+
+The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appear in the revision of 26 December. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
 
 ## Why the deletion rule matters
 
@@ -32,13 +70,46 @@ Use Python 3.10 or later with assertions enabled. For Lean use the repository's 
 
 ~~~sh
 python paper/quartile-domination/checks/bound.py
+python -B paper/quartile-domination/checks/cuts/replay.py
+python -B paper/quartile-domination/checks/trees/Verify16.py
+python -B paper/quartile-domination/checks/trees/VerifyPairs16.py
+python -B paper/quartile-domination/checks/trees/Neighbourhoods.py
+python -B paper/quartile-domination/checks/trees/Verify15.py
+python -B paper/quartile-domination/checks/trees/VerifyGirth15.py
+python -B paper/quartile-domination/checks/trees/ShortAudit.py
+python -B paper/quartile-domination/checks/trees/VerifySecondary4.py
+python -B paper/quartile-domination/checks/trees/VerifyRows4.py
+python -B paper/quartile-domination/checks/trees/CycleAudit.py
+python -B paper/quartile-domination/checks/trees/VerifyAnchor4.py
+python -B paper/quartile-domination/checks/trees/AnchorAudit.py
+python -B paper/quartile-domination/checks/trees/Unmatched.py
+python -B paper/quartile-domination/checks/trees/VerifyTriangle15.py
+python -B paper/quartile-domination/checks/trees/TriangleAudit.py
+python -B paper/quartile-domination/checks/trees/TrianglePrices.py
+python -B paper/quartile-domination/checks/trees/VerifySparse15.py
+python -B paper/quartile-domination/checks/trees/SparseAudit.py
+python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
+python -B paper/quartile-domination/checks/trees/FewTable.py
+python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~
 
+- [Perfect matching](checks/trees/VerifyAnchor4.py) checks 371 row patterns and 14,911 edge configurations against [the price table](checks/trees/Anchor4.json). [Independent replay](checks/trees/AnchorAudit.py) expands 15,461 typed row patterns. [Unmatched vertices](checks/trees/Unmatched.py) adds 13,357 mixed edge configurations and the two order restrictions. The arguments of Sections 28–31 use paper proofs and exact arithmetic.
+- [Four-cycle prices](checks/trees/TrianglePrices.py) and [bivariate products](checks/trees/TriangleAudit.py) test 7,808 active rows, 578 covariance inequalities and 88,046 other rows. [Overlap costs](checks/trees/SparseAudit.py) use 1,026 active configurations, 19,828 marked cases and 691,186 ordinary cases. [Low-degree reduction](checks/trees/FewTable.py) and [root sampling](checks/trees/VerifyFewRoots.py) test the final table with [81 profiles](checks/trees/FewRoots.json). [Three-root sampling](checks/trees/VerifyThreeRoots.py) adds [527 profiles](checks/trees/ThreeRoots.json). Theorems 21–23 and Corollary 24 combine paper proofs with exact arithmetic.
+- [Large389](lean/Large389.lean) proves the conjectured inequality for $q\ge18$ using a different estimate. It uses 50 labels, with the final bound split at $n=62m$ and $n=63m$. [Exact389](lean/Exact389.lean) proves the case $q=17,m=2$ and constraints on possible counterexamples at $q=15,16,17$. These include $a=0$ at $q=16,17$. Neither argument takes a numerical table from Python as a premise.
+- [Small389](lean/Small389.lean) proves the $q\le3$ case. [Tight389](lean/Tight389.lean) proves the equality restrictions for $q=4,m\ge3$ and the strict crossing-degree bound in the equality case. These files and their three dependencies audit nine declarations.
+- [Second matching](checks/trees/VerifySecondary4.py), [local conditions](checks/trees/VerifyRows4.py) and [direct binary averages](checks/trees/CycleAudit.py) use [new tree weights](checks/trees/Weights4.txt) to verify the estimates in Sections 25–27. Matching and sampling arguments are on paper.
+- [Conditional sampling](checks/trees/VerifyGirth15.py) and [the independent calculation](checks/trees/ShortAudit.py) check 985 active and 89,445 other configurations. The latter keeps a separate cost allowance at each degree. The graph and independence arguments are on paper.
+- [Match389](lean/Match389.lean) checks the cover, matching and perfect matching results in four declarations. [Marked rows](checks/cuts/VerifyMarked4.py) checks 2307 local inequalities for each of two tables. Their counting argument is on paper.
+- [Extend389](lean/Extend389.lean) checks Lemma 8, its obstruction and the $3n/8$ bound in three further declarations.
+- [The tree verifier](checks/trees/Verify16.py) checks 1,885 local profiles, the [integral weights](checks/trees/Weights16.txt), all fixed sample sizes used in the proof and the [nine two-root certificates](checks/trees/Root16.json). Tree replacements, probabilistic inequalities and the reduction to local profiles have paper proofs.
+- [The dependent-sample verifier](checks/trees/VerifyPairs16.py) checks the two cost rows, rounding gains and final coefficient. [Independent subset expansion](checks/trees/Neighbourhoods.py) checks both probability polynomials on 1,447 marked graphs. Theorem 10 and Corollary 11 combine written arguments and exact arithmetic. They have no complete Lean proof here.
+- [Low-degree costs](checks/trees/Verify15.py) checks the affine inequalities for Corollary 12 and a separate single-root calculation at order 108.
+- [The cut verifier](checks/cuts/replay.py) checks the $m=2,3,4,5$ profiles, grouped samples and 2611 rational price inequalities without a solver. Run all stages in order. The exchange lemma, reassignment and probability estimates have paper proofs. The entire theorem is not formalized.
 - [bound.py](checks/bound.py) checks 211 grid points and 83,767 degree cases, including the separate test at the endpoint of the grid. It uses integers and fractions for every acceptance test. A floating logarithm proposes an integer which must pass an independent integer inequality. No parameter table or solver is required.
 - [QuartileDomination.lean](lean/QuartileDomination.lean) proves finite weighted covariance, the layer and centre averaging inequalities, the exponential estimate and the integer implication for the quartile bound.
 - [Check.lean](checks/Check.lean) combines the averaging inequalities and derives the quartile conclusion given the decimal estimate and the degree counts. It reports the axiom dependencies of seven declarations.
 - The graph construction, deletion invariant, probabilistic inputs, transversal lemma and tail estimate have paper proofs. The linear bound for graphs has no complete Lean formalization.
 
-OpenAI Codex assisted with the mathematics, writing and verification. This preprint has not been peer reviewed.
+OpenAI Codex assisted with the mathematics, writing and verification. This manuscript has not been peer reviewed.

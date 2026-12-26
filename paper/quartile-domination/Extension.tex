@@ -1,0 +1,53 @@
+\phead{12}{Prescribing the sides of a cut}
+
+The degree-three vertices in Theorem~\ref{small} must support
+specific local configurations. The following extension lemma also
+applies without any quartile condition.
+Write $d_U(v)=|N(v)\cap U|$ and $d(v)=|N(v)|$.
+
+\begin{lem}\label{extension}
+Let $A,B,R,T$ be disjoint vertex sets. Assume that every vertex in
+$B\cup R$ has at least two neighbours in $A\cup T$, and every
+vertex in $A\cup R$ has at least two neighbours in $B\cup T$.
+Let $E$ consist of the vertices outside these four sets satisfying
+\[
+ d(v)+d_T(v)\le d_R(v)+2,\qquad
+ d_{A\cup T}(v)\le1,\qquad d_{B\cup T}(v)\le1.
+\]
+Then
+\[
+ 2\gamma_2(G)+|R|\le n+|T|+|E|.
+\]
+\end{lem}
+
+\begin{proof}
+In $W=V\setminus(R\cup T)$ preassign $A$ and $B$ to opposite sides.
+Assign each remaining vertex seeing at least two neighbours in
+$B\cup T$ to the side of $A$. Among those still unassigned, send
+each seeing at least two neighbours in $A\cup T$ to the side of $B$.
+Complete the partition to $X,Y$ to maximize the number of crossing
+edges in $G[W]$ subject to these assignments.
+
+For every vertex outside the preassigned sets, moving it to the
+opposite side cannot increase the cut. It thus has at least half
+its neighbours in $W$ across the cut. Together with its neighbours
+in $T$ these give at least
+\[
+ \frac{d(v)-d_R(v)+d_T(v)}2
+\]
+neighbours. If this number is at most one, the vertex is in $E$.
+Consequently $X\cup T\cup E$ and $Y\cup T\cup E$ both 2-dominate.
+Their sizes add to $n-|R|+|T|+|E|$.
+\end{proof}
+
+If the minimum degree is at least three and $2\gamma_2=n$,
+consider a vertex $v$ for which
+there are $A,B$ satisfying Lemma~\ref{extension} with $R=\{v\}$
+and $T=\varnothing$. Since $2\gamma_2=n$, there is a vertex in
+$E$. Minimum degree three forces it to be a degree-three neighbour
+of $v$ outside both sides, with at most one neighbour on each.
+The union of the neighbourhoods of all degree-three vertices has
+size at most $3m$. Hence at most $3m=3n/8$ vertices $v$ admit any
+such choice of sides when $n=8m$. The Lean declarations
+\texttt{WoW389.Extend.extend}, \texttt{exposed\_obstruction}
+and \texttt{tight4\_limit} give these conclusions.

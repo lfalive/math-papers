@@ -1,0 +1,124 @@
+\phead{18}{Edges inside a neighbourhood}
+
+For a fixed vertex $x$ take its contribution to \eqref{fcost}
+to include the term $\alpha[x\in S]$. Put $d=d_x$, $j=d_H(x)$
+and $e_x=|E(H[N(x)])|$. First suppose $x\in X$ and split each
+label of an edge inside $N(x)$ into two independent labels.
+The neighbours are now independent. Conditional on $x$ being
+selected, its $H$-neighbours are still independent, with rate
+$p\rho'$ where $\rho'=0$ for $d\le4$ and $j=1$, and otherwise
+$\rho'=\rho$. All other neighbours still have rate $p$.
+Indeed each $H$-neighbour of $x$ is in $Y$, so the only possible
+exceptional test on such an edge is the one at $x$.
+
+The saving relative to $C_d$ is therefore
+\begin{equation}\label{saving}
+ G_{d,j}=p\big(\E\delta(Z_{d-j}+\operatorname{Bin}(j,p\rho'))
+                      -\E\delta(Z_d)\big),
+\end{equation}
+with independent summands. The rows give
+$0=G_{d,0}\le G_{d,1}\le G_{d,2}$ in each degree.
+We claim that in the actual sample the expected cost conditional
+on $H$ at an inactive vertex is no larger than under $\E_F$,
+and at an active vertex is at most
+\begin{equation}\label{localpair}
+ C_d-G_{d,j}+c_d e_x,\qquad
+ c_5=0.0061,\quad c_6=0.002,\quad c_d=0\ (d\ne5,6).
+\end{equation}
+
+\textbf{Splitting one label.}
+Fix every other label. The effect on expected cost of splitting
+a common edge label into two independent labels is zero unless
+both ends pass all their other tests. In the latter case it is
+the mixed second difference in the two selection indicators,
+multiplied by the product of the two test probabilities minus
+their joint probability of success. This factor is nonnegative.
+On an edge from $x$ to its neighbour the difference is
+$\delta(k)-\delta(k+1)\ge0$, where $k$ counts the other selected
+neighbours. On an edge between two neighbours it is
+$\Delta^2 b_i(k)$, where $i$ is the selection status of $x$ and
+$k$ counts selected neighbours other than these two.
+
+For $x\in F$, no neighbour is active and the incident selections
+are independent. For $x$ with a neighbour in $F$, we have $k\ge1$
+when splitting an edge inside its neighbourhood, since forced
+vertices have no $H$-edges. By \eqref{curvature} splitting all
+relevant labels cannot decrease its expected cost. These are
+inactive vertices. For the remaining cases both $x$ and its
+neighbours lie outside $F$.
+
+\textbf{Degree at least twelve.}
+Split edges inside $N(x)$ one at a time. When splitting $yz$,
+let $P$ be the event that $y,z$ pass their other tests. For each
+status $i$ of $x$ we have
+\begin{equation}\label{prob1}
+ \Prb(P,i,k=1)\ge 6(p/r)\Prb(P,i,k=0).
+\end{equation}
+Indeed among the neighbours exclude $y,z$, their at most two
+other $H$-neighbours and the at most two $H$-neighbours of $x$.
+At least six choices $w$ remain. For one of them let $B$ be the
+event that all neighbours other than $y,z,w$ are unselected.
+Fix every label except those used at $w$. This fixes $P$ and
+$i$. In coordinates oriented to favour selection of $w$, that
+selection and $B$ are both increasing, since the tests at other
+ends of shared edges use complementary labels. The probability
+of selecting $w$ is still $p$. The product inequality of
+Section~13 yields
+\[
+ \Prb(P,i,B,w\in S)\ge(p/r)\Prb(P,i,B,w\notin S).
+\]
+For six choices of $w$ the events on the left are disjoint. The
+events on the right all coincide with $(P,i,k=0)$. This proves
+\eqref{prob1} even if some labels were split earlier.
+
+By \eqref{curvature} and \eqref{prob1} the mean change when
+splitting $yz$ is nonnegative. After splitting every edge inside
+the neighbourhood we may use \eqref{saving} for active vertices.
+For an inactive vertex, splitting its remaining incident labels
+cannot decrease the mean either. This gives the claim in these
+degrees.
+
+\textbf{Degrees three through eleven.}
+Here $x$ is active. In degrees three and four every edge inside
+$N(x)$ was forbidden, so \eqref{saving} applies exactly.
+In degrees five through eleven there is no active neighbour of
+degree three or four by \eqref{smallcondition}. Hence all
+$H$-edges of the closed neighbourhood are ordinary.
+
+For $U\subseteq N(x)$ let $a(U)=|E(H[U])|$ and
+$t(U)=|U\cap N_H(x)|$. For $Z=|N(x)\cap S|$, expand
+$z^Z=\prod_{v\in N(x)}(1+(z-1)[v\in S])$.
+By \eqref{joint} the probability generating polynomials
+unconditionally and conditional on $x\in S$ are
+\[
+ \sum_{U\subseteq N(x)}(z-1)^{|U|}p^{|U|}\rho^{a(U)},\qquad
+ \sum_{U\subseteq N(x)}(z-1)^{|U|}p^{|U|}\rho^{a(U)+t(U)}.
+\]
+If their coefficients are $u_k,v_k$, the actual expected cost is
+\[
+ p\alpha+\sum_k u_k b_0(k)-p\sum_k v_k\delta(k).
+\]
+
+The induced subgraph of $H$ on the closed neighbourhood is a
+union of paths, even cycles and isolated vertices. If the component
+of $x$ is a path, specify the lengths on the two sides of $x$,
+allowing zero. Otherwise specify its even cycle length. List the
+types and orders of the remaining components. Allow $j=0,1,2$
+except in degrees five and six, where $j\ge1$ follows independently
+in Section~19. In each listed case evaluating the two polynomials
+gives \eqref{localpair}. The first count below uses component
+products, allowing equal-size components in either order.
+The second instead marks one vertex in each possible unmarked
+union, up to symmetry, and sums over all subsets directly.
+\[
+\begin{array}{crrrrrrr}
+\toprule
+d&5&6&7&8&9&10&11\\
+\midrule
+\text{Component rows}&25&43&93&151&236&365&552\\
+\text{Marked graphs}&25&43&93&150&234&360&542\\
+\bottomrule
+\end{array}
+\]
+Both calculations give exactly the same set of tuples
+$(j,e_x,(u_k)_k,(v_k)_k)$ in every degree. This proves the claim.

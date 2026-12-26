@@ -1,0 +1,180 @@
+\phead{11}{The distance from bipartiteness}
+
+Assume minimum degree three or more and $2\gamma_2=n$.
+Keep the crossing edges of a maximum cut.
+Its parts $A,B$ each have size $n/2$ since either
+part 2-dominates. For each vertex let $d$ be its degree and $t$ its
+crossing degree. We have $3\le d$ and $t\le d<2t$. Indeed equality
+$d=2t$ would allow a move to an unbalanced maximum cut.
+
+\textbf{An allocation inequality.}
+Take $A$ as rows, $B$ as columns, and let $P$ be as in
+Lemma~\ref{exchangecut}. A low column of degree $l\le4$ grants
+permission to at most $l-2$ adjacent rows. A row qualifies if every
+adjacent low column grants permission. This includes rows with no
+such column. Write $h$ for its number of neighbours in $P$ and put
+$w=(h-1)_+$. For every allocation,
+\begin{equation}\label{allocation}
+ \sum_{\text{qualifying rows}} w\le 2|P|,
+\end{equation}
+since otherwise the qualifying rows of positive weight give a set
+$J$ as in Lemma~\ref{exchangecut}.
+
+Give all rows independent uniform labels in $[0,1]$. Each low
+column grants its $l-2$ permissions to the highest labels. A row
+with $i,j,k$ neighbouring columns of degrees $2,3,4$ has expected
+contribution at least
+\[
+ W(t,i,j,k)=(t-L-1)_+[i=0]\int_0^1 x^{2j}(3x^2-2x^3)^k\,dx,
+ \qquad L=i+j+k .
+\]
+Indeed, given its label $x$, each degree-three column grants
+permission with probability $x^2$, and each degree-four column with
+probability $3x^2-2x^3$. These events are all decreasing in the
+other labels, so the joint probability is at least the product by
+positive association, or by applying the one-coordinate covariance
+inequality successively.
+
+\textbf{Reassigning permissions.}
+Rows meeting exactly one low column will be called single.
+Each incident row has a type $z$ and a score $\sigma$ given by
+\[
+\begin{array}{c|c|c}
+  &z&\sigma\\\hline
+ L=1 &\min(t,10)&z-2\\
+ L\ge2,\ t\le4&-t&(t-3)_+\\
+ L\ge2,\ t\ge5&-5&8
+\end{array}
+\]
+Call type $-5$ heavy. At each column reassign its permissions to
+the highest scores among the original recipients and all single
+rows, favouring original recipients in ties. The total score
+increase is a lower bound on the change of the left side
+of~\eqref{allocation}. A new recipient is single and gains at least
+its score. A displaced single loses exactly its score since its
+score was below eight. A displaced nonsingle loses at most its
+score, even if we charge that loss at each displacement. No heavy
+recipient is displaced. Denote the expected score increase at a
+column by $\Delta_0$. This is the average over the
+$\binom l{l-2}$ equally likely original sets.
+
+\textbf{Unused permissions.}
+A heavy recipient denied permission at another low column in the
+original allocation can never qualify, since nonsingle rows never
+gain permissions. We can therefore reassign its place to an
+unselected single. Only one such further reassignment per column
+will be used. All columns can perform it simultaneously.
+Write $b$ for the number of heavy neighbours, and $s_1,s_2$ for
+the two largest single scores, counted with multiplicity and padded
+with zeros. We claim the following additional expected savings.
+\[
+\begin{array}{c|c|c}
+ l&\text{original recipients}&\text{lower bound}\\\hline
+ 3&\text{one heavy}& b s_1/30\\
+ 4&\text{two heavy}& b(b-1)s_1/60\\
+ 4&\text{one heavy and one other}& b(4-b)s_2/45
+\end{array}
+\]
+The bounds already include the probabilities of the indicated
+events. The first coefficient improves to $1/15$ for one heavy and
+two single neighbours. The second improves to $13/420$ when every
+neighbour is heavy or single.
+
+To prove the table, for each heavy row $v$ fix another low column
+$C$ incident with it, independently of all labels. No single row
+from the current column can meet $C$. Condition on the label $x$
+of $v$ and put $y=1-x$. We may assume the relevant single score
+is positive.
+
+For $l=3$ the event that $v$ wins has probability $x^2$. If
+$C$ has degree four, at least two of its other rows lie outside
+the current column, and both can outrank $v$ with probability
+$y^2$. A degree-three column needs only one such row, and a
+degree-two column always denies permission. Thus each heavy
+neighbour contributes at least $s_1\int_0^1 x^2y^2\,dx=s_1/30$.
+With two singles, all other rows of $C$ are outside, giving
+denial probability at least $3y^2-2y^3$, and integral $1/15$.
+
+For $l=4$ and two heavy winners, specify the first and second
+as $g,v$ in this order. The order event has probability $yx^2$
+given $x$. Of the two rows below $v$, at most one meets $C$.
+Hence for $C$ of degree four, two of its other neighbours are
+either $g$ or outside rows, giving denial probability at least
+$y^2$. Lower degrees give the same bound. The integral is
+$\int_0^1 x^2y^3\,dx=1/60$.
+
+Suppose here that every neighbour is heavy or single. Fix $v$
+and average over the possible heavy first rows $g$. If $C$ has
+degree four and contains no other heavy row of the current column,
+the denial probability is $3y^2-2y^3$. If it contains one, this
+row is either certainly first or equally likely to be first and
+below $v$, giving probability $2y-y^2$ or
+$((2y-y^2)+y^2)/2=y$. If it contains two, one is first and
+the outside row suffices with probability $y$. For degree three,
+either $g$ suffices or an outside row does, and degree two is
+automatic. This classification is independent of $x$, so integrate
+each alternative before taking the smaller bound. Multiplying
+by $yx^2$ gives integrals at least
+$\min(13/420,1/30)=13/420$.
+
+Finally suppose one heavy row $v$ and one nonheavy row $g$ win in
+a degree-four column with at least two singles. At most one other
+neighbour of the current column meets $C$, so denial at $C$ again
+has probability at least $y^2$ independently of the required
+ordering inside the current column. The two orders have probabilities
+$yx^2$ and $x^3/3$ given $x$. After the first reassignment at most
+one single occupies a place. Replacing $v$ earns at least $s_2$,
+and $\int_0^1(yx^2+x^3/3)y^2\,dx=1/45$. Summing over the disjoint
+ordered outcomes proves the table.
+
+\textbf{An integer certificate.}
+Write $\Delta$ for $\Delta_0$ plus the applicable additional savings.
+Set $S=15120$ and $M=49376$. On each incidence from a row of type
+$z$ to a low column of degree $l$ transfer the integer
+$p(l,z)$ from column to row. The array \texttt{prices} in
+\texttt{CheckReserve.py} gives these three rows of thirteen integers.
+Use both orientations of the cut. At a vertex the row contribution is
+\[
+ R=S W(t,i,j,k)+i p(2,z)+j p(3,z)+k p(4,z),
+\]
+omitting the last three terms for $L=0$. For $t\ge5$ the column
+charge is $U=2S$. For $t\le4$ take
+\[
+ U=\max\left(\sum_{\text{incident row types }z'}p(t,z')-S\Delta\right).
+\]
+Among the $i,j,k$ neighbours of crossing degrees two, three and
+four, allow each type to have either sign. Other neighbours can
+have type $-5$ or $5,\dots,10$. The maximum thus includes the
+actual configuration. Transfers cancel in the sum of both
+orientations, and~\eqref{allocation} implies $\sum_v(R_v-U_v)\le0$.
+
+Take $f(3),\ldots,f(10)$ in order to be
+\[
+ -76914,\ -37032,\ 12344,\ 20598,\ 28158,\ 35718,\ 40465,\ 40465
+\]
+and extend constantly beyond ten. The verifier checks by rational
+arithmetic all 2611 inequalities
+\[
+ R-U+M(d-t)\ge f(d)
+\]
+for $2\le t\le10$, $i+j+k\le t$, and
+$\max(3,t)\le d\le\min(2t-1,10)$. If $t\le10<d$ use $d=10$.
+If $t>10$ and $L\le10$ use $d=t=10$, keeping the type and
+weakening the row bound. For $L>10$ eleven transfers to type $-5$
+alone cover $2S+f(10)$.
+
+When $n=8m$, monotonicity and the degree multiplicity bound give
+\[
+ 2M\tau(G)=M\sum_v(d_v-t_v)
+ \ \ge\ \sum_v f(d_v)\ \ge\ m\sum_{d=3}^{10}f(d)=63802m .
+\]
+This proves the last bound in Theorem~\ref{small}. Sections~21 and 22 improve it by using edges within the two parts of a cut.
+
+\textbf{Verification and scope.}
+In Lean, \texttt{WoW389.small}
+covers $q\le3$, and \texttt{WoW389.tight4} and
+\texttt{WoW389.strict\_across} check the equality and strict-cut
+constraints for $q=4$ under their stated hypotheses. Run
+\texttt{python checks/cuts/replay.py} from the paper directory to
+verify the grouped samples and the price inequalities. The graph
+exchange and allocation arguments are proved on paper.

@@ -1,0 +1,266 @@
+\newpage\phead{23}{Sampling when short cycles are scarce}
+
+Call a vertex eligible if it has degree at most 17. Let $c_*$ count
+triangles containing an eligible vertex and four-cycles having a
+pair of eligible opposite vertices. Count each undirected simple
+cycle once, allowing chords.
+
+\begin{thm}\label{shortcycles}
+For a nonempty finite simple graph of minimum degree at least three,
+maximum degree multiplicity $m$ and order $n\le52m$,
+\[
+ \gamma_2(G)<14.94674m+0.0262c_* .
+\]
+Hence every counterexample with $q=15$ satisfies $c_*>2m$.
+\end{thm}
+
+The last assertion follows from Corollary~\ref{low} and
+$14.94674+2(0.0262)<15$. In particular the conjecture holds at
+$q=15$ for graphs with no triangles or four-cycles. The proof
+uses a new conditional sampling rule for the active set of
+Section~16. It also gives a weighted alternative for graphs in
+which many cycles share edges.
+
+\textbf{Choosing the active set.}
+Keep \eqref{fcost}, including its two rows $b_0,b_1$, their
+difference $\delta$ and the coefficient $\alpha$. Replace the
+sampling rate by $p=57/200$, put $r=1-p$, and write
+\[
+ Z_j\sim\operatorname{Bin}(j,p),\qquad
+ \bar b=r b_0+p b_1,\qquad C_d=p\alpha+\E\bar b(Z_d).
+\]
+Sums of binomial variables always use independent copies.
+Use the credits $w_d$ and penalties $\lambda_d$ below, setting
+both to zero above degree 17.
+\[
+\begin{array}{crrrrrrrr}
+\toprule
+d&3&4&5&6&7&8&9&10\\
+10^4w_d&179&309&425&482&495&507&487&453\\
+10^4\lambda_d&69&99&125&131&121&126&117&92\\
+\midrule
+d&11&12&13&14&15&16&17&\\
+10^4w_d&438&392&343&288&239&157&81&\\
+10^4\lambda_d&98&79&70&56&45&30&22&\\
+\bottomrule
+\end{array}
+\]
+
+Choose a forced set $F$ minimizing
+$\Phi(F)=\E_F f(S)-\sum_{x\in X} w_{d_x}$ as in Section~16,
+now with $X$ the eligible vertices outside $F$ having no
+neighbour in $F$. Write $Y=V\setminus(F\cup X)$ and
+$c_u=|N(u)\cap F|$. Put
+\[
+ U_{d,c}=\alpha-\E\delta(c+Z_{d-c}),\qquad
+ T_d=U_{d,0}+w_d/r,\qquad
+ L_d=\E(\bar b(Z_{d-1})-\bar b(1+Z_{d-1}))-w_d/r .
+\]
+In the proof of~\eqref{pressure}, the conditional expected
+increase of the cost at $u$ itself is exactly $U_{d_u,c_u}$.
+Retaining this value gives
+\begin{equation}\label{shortpressure}
+ \sum_{x\in N(u)\cap X}L_{d_x}\le
+ \begin{cases}
+ T_{d_u}&u\in X,\\
+ U_{d_u,c_u}&u\in Y.
+ \end{cases}
+\end{equation}
+Direct calculation gives $L_d\ge0.069$ for $3\le d\le13$
+and $L_d\ge0.055$ for $14\le d\le17$.
+
+\textbf{Which labels may be shared.}
+Start with all edges directed from $X$ to $Y$. Delete arcs
+until the following two conditions hold for the remaining set $A$.
+\begin{enumerate}
+\item No edge of an arc belongs to a triangle.
+\item If $x\to y$ and $z\to y$ remain with $x\ne z$, then
+$y$ is the only common neighbour of $x,z$ in $G$.
+\end{enumerate}
+Each triangle requires at most two deletions. In a four-cycle
+with opposite vertices $x,z\in X$, for each of the other two
+vertices $y\in Y$ delete at least one of $x\to y,z\to y$.
+At most one pair of opposite vertices can require this action.
+Only cycles counted in $c_*$ are used. We may therefore pay at most
+\[
+ B:=\sum_{x\to y\ {\rm deleted}}\lambda_{d_x}
+ \le 2c_* \max_d\lambda_d=0.0262c_* .
+\]
+
+\textbf{The new sample.}
+Keep the forced set. Choose the members of $Y$ independently
+at rate $p$. Each $x\in X$ has $\ell$ arcs leaving it in $A$.
+Let $k$ count the selected heads. First define
+\[
+ z_\ell(k)=\min\left(1,\max\left(0,
+ \frac{p-\Prb(Z_\ell<k)}{\Prb(Z_\ell=k)}\right)\right).
+\]
+This fills the first $p$ units of the binomial distribution from
+the left, so $\E z_\ell(Z_\ell)=p$. For $\ell>0$ put
+$\tau_\ell=\E(z_\ell(Z_{\ell-1})-z_\ell(1+Z_{\ell-1}))$,
+and put $\tau_0=0$. Set
+\[
+ H_d=\begin{cases}p/r&d\le13,\\0.304&14\le d\le17,\end{cases}
+ \qquad z_{d,\ell}(k)=p+\min(1,H_d/\tau_\ell)(z_\ell(k)-p).
+\]
+Take the minimum factor as one when $\tau_\ell=0$.
+Given the choices in $Y$, select active vertices independently
+with probabilities $z_{d,\ell}(k)$. Their marginal probabilities
+are still $p$.
+
+\phead{24}{Costs under the new sample}
+
+\textbf{Active vertices.}
+Fix $x\in X$ of degree $d$ with $h$ active neighbours and
+$\ell$ outgoing arcs. An active neighbour cannot use the label of
+a neighbour of $x$ in $Y$ because that arc would lie on a triangle.
+Two active neighbours cannot use the same label in $Y$ because
+they already have $x$ as a common neighbour. Their decisions thus
+use disjoint random variables and are independent of the labels of
+all neighbours of $x$ in $Y$. The number of selected neighbours of
+$x$ still has distribution $Z_d$. The decision at $x$ itself depends
+on precisely the $\ell$ chosen inputs and a private random variable.
+
+Since $b_i=b_0-i\delta$, the saving at $x$ from the independent
+sample with the same $F$ is
+\[
+ G(d,\ell)=
+ \E\big((z_{d,\ell}(Z_\ell)-p)\delta(Z_\ell+Z_{d-\ell})\big).
+\]
+Take $L_{\min},L_{\max}$ over degrees three through 17.
+For $3\le d\le17$, $0\le h\le d$, $0\le\ell\le d-h$ and
+$hL_{\min}\le T_d$, the 985 triples satisfy
+\begin{equation}\label{shortgain}
+ G(d,\ell)+0.06\big(hL_d-\min(T_d,hL_{\max})\big)
+    +\lambda_d(d-h-\ell)\ \ge w_d.
+\end{equation}
+The restriction on $h$ follows from \eqref{shortpressure}, which
+also gives
+\[
+ \sum_{x\in X}\min(T_{d_x},h_x L_{\max})
+ \ge\sum_{x\in X}\sum_{z\in N(x)\cap X}L_{d_z}
+ =\sum_{x\in X}h_xL_{d_x}.
+\]
+Thus the middle term of \eqref{shortgain} has nonpositive sum.
+The last term charges just the deleted arcs from $x$. The total saving
+at active vertices is at least $\sum_{x\in X}w_{d_x}-B$.
+
+\textbf{Forced and other vertices.}
+Forced vertices have no active neighbours, so their costs stay
+unchanged. For $y\in Y$ put $d=d_y$ and $c=c_y$. Condition on its
+selection status $i$. As before, the active neighbours use disjoint
+random variables apart from the label of $y$ itself. This follows
+from the unique common neighbour condition. They use no label of
+another neighbour of $y$ by the condition on triangles.
+
+An active neighbour $x$ now has conditional selection probabilities
+\[
+ \eta_0=p+p\tau,\qquad \eta_1=p-r\tau,
+ \qquad \tau=\min(\tau_\ell,H_{d_x})
+\]
+if $x\to y$ remains. Indeed $r\eta_0+p\eta_1=p$ and
+$\eta_0-\eta_1=\tau$ by construction. Otherwise take $\tau=0$.
+The conditional expected charge is affine separately in each of
+these parameters, as is its average over $i$. It suffices to
+test their endpoints $0,H_{d_x}$.
+
+Let $u,v$ count neighbours using respectively the endpoints
+$p/r$ and $0.304$. Then $0.069u+0.055v\le U_{d,c}$ by
+\eqref{shortpressure}, and $u+v\le11$ since
+$U_{d,c}\le\alpha<12(0.055)$. The conditional number of selected
+neighbours has distribution
+\[
+ M_i=c+Z_{d-c-u-v}+
+   \operatorname{Bin}(u,a_i)+\operatorname{Bin}(v,a'_i),
+\]
+with $(a_0,a_1)=(57/143,0)$ and
+$(a'_0,a'_1)=(9291/25000,1691/25000)$.
+For $\varepsilon=0.00008$ the local inequality is
+\begin{equation}\label{othercost}
+ r\E b_0(M_0)+p\E b_1(M_1)
+ \le\E\bar b(c+Z_{d-c})+\varepsilon.
+\end{equation}
+For $3\le d\le79$, $[d\le17]\le c\le\min(d,22)$ and
+$0\le u+v\le d-c$ with the stated restrictions, there are 89,445
+cases. For $c\ge23$ the rows are constant. For $d\ge80$ at least
+69 neighbours are forced or sampled independently at rate $p$.
+Ignoring the others and using monotonicity bounds the left side
+by $\E\bar b(Z_{69})\le\bar b(23)+\varepsilon$.
+
+\textbf{Summation.}
+Using \eqref{fcost}, the savings and minimality of $\Phi(F)$ give
+\[
+ \gamma_2\le \Phi(F)+B+\varepsilon |Y|
+ \le \sum_{x\in V}(C_{d_x}-w_{d_x})+B+52\varepsilon m.
+\]
+The adjusted costs are positive and nonincreasing. Check through
+degree 54, after which monotonicity of $\bar b$ suffices. Thus
+\[
+ \gamma_2\le m\left(\sum_{d=3}^{54}(C_d-w_d)+52\varepsilon\right)+B
+ <14.94674m+B .
+\]
+This proves Theorem~\ref{shortcycles}.
+
+\newpage\textbf{A weighted version.}
+One may instead start with all arcs from eligible vertices, delete
+arcs to achieve the two conditions of Section~23, then restrict to
+arcs from $X$ to $Y$. If the original deletion cost is at most
+$0.05326m$, the bound still gives $\gamma_2<15m$ regardless of the
+number of short cycles containing the deleted arcs.
+
+The rational checks are in \texttt{VerifyGirth15.py} in
+\texttt{checks/trees}. For a Bernoulli variable with parameter
+$a/b$ the code replaces consecutive costs $f(j),f(j+1)$ by
+$(b-a)f(j)+af(j+1)$, retaining $b$ in the denominator. This
+computes \eqref{othercost} with integers. The conditioning and
+independence arguments are on paper.
+
+\textbf{Retaining the excess at each degree.}
+The same calculation gives a stronger estimate with no change
+in the sampling rule.
+\begin{cor}\label{shortrefinement}
+Under the hypotheses of Theorem~\ref{shortcycles},
+\[
+ \gamma_2(G)<14.9438m+B\le14.9438m+0.0262c_*
+\]
+when the deleted arcs are chosen by the cycle procedure.
+More generally any admissible deletion costing at most $0.0562m$
+gives $\gamma_2(G)<15m$. Every counterexample at $q=15$ therefore
+has $c_*>281m/131$.
+\end{cor}
+
+\begin{proof}
+For $3\le d\le79$ let $\varepsilon_d$ be the largest positive
+part of the difference in \eqref{othercost} before adding
+$\varepsilon$, taken over the feasible $c,u,v$ at that degree.
+Put $\varepsilon_d=0.00008$ for $d\ge80$ and
+$V_d=C_d-w_d+\varepsilon_d$. The sum argument above gives
+$\gamma_2\le\sum_{x\in V} V_{d_x}+B$. The exact comparisons are
+\[
+ V_3\ge V_4\ge\cdots\ge V_{79},\qquad
+ C_{79}+0.00008<V_{54},\qquad
+ \sum_{d=3}^{54} V_d<14.9438 .
+\]
+Thus degrees above 54 contribute no more per vertex than degree
+54. Apply the multiplicity bound and use
+$0.0262(281/131)=0.0562$.
+\end{proof}
+
+\textbf{Independent calculation.}
+The program \texttt{ShortAudit.py} recomputes both tables and
+the three comparisons. For \eqref{shortgain} condition on a total
+of $a$ selected neighbours. The probability of $j$ of these being
+among the $\ell$ inputs is
+$\binom\ell j\binom{d-\ell}{a-j}/\binom da$.
+For $\ell>0$ the equality
+\[
+ pr\tau_\ell=p^2-\E[Z_\ell z_\ell(Z_\ell)]/\ell
+\]
+follows by conditioning on any one input. This supplies a second
+way to compute the influence. For \eqref{othercost} the check
+multiplies the two biased binomial polynomials, evaluating each
+coefficient against the shifted ordinary binomial sum.
+The largest finite excess is below $0.00006423$ at
+$(d,c,u,v)=(15,6,9,0)$. The 69-neighbour estimate for larger
+degrees still needs the allowance $0.00008$.
+\par

@@ -154,6 +154,10 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) | 2026-12-20 | [01:19:45](https://github.com/lfalive/math-papers/commit/269a381e90c3f27cdc4302474dbe628e3a67ccf9) | 01:19:46 | A 2-domination bound using degree multiplicity proves Graffiti.pc 389a for first quartile degree at least 17.<br>度数最大重数给出二重支配界，覆盖 Graffiti.pc 389a 中第一四分位度数至少 17 的情形。 |
 
+The first archived PDF and the first public preprint are the same edition. The date of any earlier draft is unknown. The [26 December revision](paper/quartile-domination/README.md) adds Sections 9–39 and the appendix. It keeps the numbering of Theorem 1, Corollary 2 and Lemmas 3–4. Lean proves $q\le3$, $q\ge18$ and the special case $q=17,m=2$. The full arguments for $q=4,16,17$ use written proofs and exact arithmetic.
+
+可核实的首份 PDF 与首次公开预印本为同一版。更早初稿时间未核实。[12 月 26 日修订](paper/quartile-domination/README.zh.md)新增第 9 至 39 节及附录，保留定理 1、推论 2、引理 3 和 4 的编号。Lean 覆盖 $q\le3$、$q\ge18$ 与 $q=17,m=2$，第 4、16、17 档完整论证为纸笔证明与精确算术。
+
 <a id="topic-rulers"></a>
 
 ## Sidon selections and Golomb rulers · Sidon 选点与哥隆尺

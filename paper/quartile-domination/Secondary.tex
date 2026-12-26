@@ -1,0 +1,349 @@
+\newpage\phead{25}{A second matching at quartile four}
+
+Suppose $G$ is a nonempty finite simple graph of minimum degree
+at least three with $n\le8m$, and fix a perfect matching $M$.
+Write $x'$ for the mate of $x$. Count each undirected cycle
+once, allowing chords, and put
+\[
+\begin{aligned}
+ C_1^M&=\#\{\text{four-cycles with exactly one edge in }M\},\\
+ C_2^M&=\#\{\text{four-cycles with a diagonal in }M\},\\
+ T^M&=\#\{\text{triangles with an edge in }M\}.
+\end{aligned}
+\]
+The two classes of four-cycles are disjoint. Set
+$R_2=C_1^M+C_2^M/2$ and $R_1=C_1^M+T^M/2$.
+
+\begin{thm}\label{secondary}
+For each such $G,M$,
+\[
+\begin{aligned}
+ \gamma_2(G)&<\min\{3.9916m+0.04148R_2,\ 3.9932683m+0.032208R_2\},\\
+ \gamma_2(G)&<\min\{3.9786m+0.037436R_1,\ 3.9880746m+0.016448R_1\}.
+\end{aligned}
+\]
+In particular $\gamma_2<4m$ when $R_2\le209m/1000$ or
+$R_1\le29m/40$.
+\end{thm}
+
+The two thresholds use the second estimate on each line.
+For small $R_1$ or $R_2$ these estimates improve the uniform
+bound of Theorem~\ref{anchor}.
+
+\textbf{Recomputing the two costs.}
+Repeat Sections~13 and 14 with \texttt{Weights4.txt} in place
+of \texttt{Weights16.txt}. The same integral and 1885 profile
+checks give
+\[
+ I=0.2414420680,\quad I_2\ge0.1034738392,\quad
+ I_3\ge0,\quad D=0.1379682288 .
+\]
+As before $I\le3D$, $I-D\le I_2$ and $I-2D\le I_3$.
+Raise $b_1(23)$ to $b_1(22)$ and extend both rows constantly
+from index 23. With $\alpha=1-I$ the conclusion for every
+initial set $S$ is
+\begin{equation}\label{secondarycost}
+ \gamma_2(G)\le f(S)=\alpha|S|+
+ \sum_x b_{[x\in S]}(|N(x)\cap S|).
+\end{equation}
+We begin by choosing one endpoint of each matching edge by
+independent fair coins. We will improve this choice by matching
+some of the original pairs to one another.
+
+\newpage\textbf{Averaging at one vertex.}
+For $k\ge0$ put
+\[
+ Z(k)=\tfrac12(b_0(k+1)+b_1(k)),\qquad
+ Z_2(k)=\tfrac12(b_0(k+2)+b_1(k)),\qquad
+ \delta(k)=b_0(k+1)-b_1(k).
+\]
+The rows $b_0,b_1$ are nonincreasing and $b_0\ge b_1\ge0$.
+The functions $Z,Z_2$ have nonnegative second differences, as
+does $b_1$ from index one. The difference $\delta$ is nonincreasing.
+These finite checks use the adjusted row at 23.
+
+Let $J_i\sim\operatorname{Bin}(i,1/2)$. Call $x$ ordinary if
+$N(x)$ contains no complete pair of $M$. At an ordinary vertex
+of degree $d$ the $d-1$ neighbours other than its mate come
+from distinct pairs. The expected contribution in
+\eqref{secondarycost} is
+\[
+ C_d=\alpha/2+\E Z(J_{d-1}).
+\]
+At any other vertex the contribution is at most $C_d-K_d$, where
+\[
+ K_d=\tfrac14\E[Z(J_{d-3})-2Z(J_{d-3}+1)+Z(J_{d-3}+2)] .
+\]
+Indeed, beginning with $d-1$ independent trials, a complete pair
+replaces two trials by exactly one success. The first replacement
+saves $K_d$ and every further one saves a nonnegative amount.
+
+\textbf{Which pairs can share a coin?}
+Call an edge $xu$ between different pairs usable if
+\begin{enumerate}
+\item neither $xu'$ nor $x'u$ is an edge, and
+\item no vertex outside the two pairs is adjacent to both $x,u'$
+or to both $x',u$.
+\end{enumerate}
+The edge $x'u'$ may be present. Let $s_x$ be the number of
+usable edges incident with $x$. Define, for $3\le d\le10$,
+\[
+\begin{aligned}
+ P_d&=\E[Z(J_{d-1})-b_1(J_{d-1}+1)],\\
+ U_d&=\tfrac12\E[Z(J_{d-2})-Z(J_{d-2}+1)],\\
+ G_d&=\tfrac14\E[\delta(J_{d-2})-\delta(J_{d-2}+1)] .
+\end{aligned}
+\]
+These numbers are positive. The first two measure savings from
+selecting both members of a pair, the last from making the
+selections at the ends of a usable edge complementary.
+
+\newpage\phead{26}{Forcing pairs and sharing coins}
+
+Choose $c,t,\mu>0$ with $c\alpha+2t+\mu\le1$. For
+$3\le d\le10$ and $0\le h<d$ define a credit
+\begin{equation}\label{secondarycredit}
+ A(d,h)=\min\left\{
+ K_d,\ hG_d\mu,\ \frac{hG_dcU_d}{1+hG_dc},\
+ \frac{G_d(t+cP_d)}{1+cG_d}\right\}.
+\end{equation}
+For other degrees set $A(d,h)=0$. For fixed $d$ this function
+of $h$ is nondecreasing and concave, with $A(d,0)=0$. We claim
+\begin{equation}\label{secondaryrows}
+ \gamma_2(G)\le
+ \sum_{x\text{ ordinary}}\big(C_{d_x}-A(d_x,s_x)\big)
+ +\sum_{x\text{ other}}\big(C_{d_x}-A(d_x,d_x-1)\big).
+\end{equation}
+
+\textbf{An optimal set of forced pairs.}
+For a union $F$ of pairs, select all of $F$ and choose one
+endpoint by independent fair coins in each remaining pair.
+Write $\E_F$ for expectation in this experiment. Let $X$ consist
+of the ordinary vertices of degree at most ten outside $F$
+with no neighbour in $F$. Put $A_x=A(d_x,s_x)$ and minimize
+\[
+ \Phi(F)=\E_F f(S)-\sum_{x\in X}A_x
+\]
+over unions of pairs. Fix a minimizer. For a pair $Q$ outside
+$F$ let $L_Q$ be the set of vertices of $X\setminus Q$ with
+a neighbour in $Q$. Each has exactly one such neighbour.
+
+Forcing $Q$ adds one selected point, costing $\alpha$.
+At every $x\in L_Q$ a fair trial becomes a certain success,
+saving $U_{d_x}$ in the expected $b$-term. At $x\in Q\cap X$
+both $x$ and its mate become selected, saving $P_{d_x}$.
+All other $b$-terms are nonincreasing under this change, and
+the credits lost are precisely those at $L_Q$ and $Q\cap X$.
+By minimality,
+\begin{equation}\label{secondaryload}
+ \sum_{x\in L_Q}(U_{d_x}-A_x)\le
+ \alpha-\sum_{x\in Q\cap X}(P_{d_x}-A_x).
+\end{equation}
+
+At $x\in X$ give every usable edge weight
+$a_x=A_x/(s_xG_{d_x})$ in the direction away from $x$,
+setting $a_x=0$ for $s_x=0$. Formula~\eqref{secondarycredit}
+is chosen precisely so that
+\[
+ a_x\le\mu,\qquad a_x\le c(U_{d_x}-A_x),\qquad
+ s_xa_x\le t+c(P_{d_x}-A_x).
+\]
+
+\newpage\textbf{A matching between pairs.}
+Make the pairs outside $F$ the vertices of a new graph. Every
+weighted arc joins two such pairs. For two pairs take the
+maximum weight in either direction, retaining one edge of this
+weight if positive. If two different usable edges join the same
+pairs they must be $xu$ and $x'u'$. Requiring complementary
+choices at the ends of either edge imposes the same relation.
+
+At a pair $Q$ the sum of outgoing weights is at most
+$2t+c\sum_{x\in Q\cap X}(P_{d_x}-A_x)$.
+The sum of incoming weights is at most
+$c\sum_{x\in L_Q}(U_{d_x}-A_x)$, since an ordinary vertex
+has at most one neighbour in $Q$. By \eqref{secondaryload},
+the incident weights in the new graph sum to at most
+$2t+c\alpha\le1-\mu$. Each individual weight is at most $\mu$.
+
+For the rational parameters used here, choose a common denominator
+$N$ for the edge weights. Replace each edge of weight $w$ by
+$Nw$ parallel edges. The resulting loopless multigraph has maximum
+degree at most $N(1-\mu)$ and maximum multiplicity at most $N\mu$.
+By Vizing's multigraph bound~\cite{vizing} its edges admit a proper
+colouring with $N$ colours. Allow unused colours and choose one
+uniformly at random. Its edges give a matching of pairs in which
+each original edge occurs with probability exactly its weight.
+
+\textbf{The shared selections.}
+Given this matching, use one fair coin for each matched pair of
+pairs, selecting one endpoint of each original pair so that
+exactly one end of the usable edge $xu$ is selected. The remaining
+unforced pairs retain one fair coin each. All coins are independent.
+
+To bound the expectation at a fixed vertex $y$, first count both
+ends of a forced pair when both are neighbours. A complete
+unforced pair among its neighbours contributes exactly one.
+In either case we may ignore that pair's coin for this vertex.
+
+When $y$ is outside two newly matched pairs and still sees one
+trial in each, these trials are complementary. Indeed, the second
+usability condition rules out exactly the two combinations
+giving equal trials. When $y$ is itself in one of the matched
+pairs and sees one trial in the other, that trial is complementary
+to the selection at $y$ by the first usability condition.
+
+\newpage\textbf{Gain from sharing.}
+For $y\in F$ the contribution is evaluated with $b_1$ at
+arguments at least one, since the mate is selected. Otherwise
+average over the coin of $y$ and its mate. The resulting
+function of the remaining selected neighbour count is $Z$ if
+the coin is independent of those neighbours. It is $Z_2$ if
+one other neighbour has selection complementary to $y$,
+excluding that neighbour from the count. In each case any
+other complementary pair of trials may be replaced by
+independent fair trials for an upper bound, by the nonnegative
+second differences of the relevant function.
+
+Finally, with $k$ remaining selected neighbours, replacing the
+coin shared by $y$ and its other neighbour by independent coins
+increases the expected cost by
+\[
+ \tfrac12(Z(k)+Z(k+1))-Z_2(k)
+ =\tfrac14(\delta(k)-\delta(k+1))\ge0.
+\]
+The expected size of the initial selection is unchanged.
+Thus no vertex costs more in expectation than in the experiment
+defining $\E_F$. For $x\in X$, if an outgoing edge is represented
+in the new matching, the remaining count after the upper-bound
+replacements has distribution $J_{d_x-2}$. Here we use both
+the ordinary condition and the absence of forced neighbours.
+The saving is at least $G_{d_x}$. The $s_x$ targets are all
+different pairs, so their matching events are disjoint and
+each has probability at least $a_x$. The total expected saving
+is at least
+\[
+ \sum_{x\in X} s_xa_xG_{d_x}=\sum_{x\in X}A_x .
+\]
+Taking expectations in \eqref{secondarycost} gives
+$\gamma_2(G)\le\Phi(F)\le\Phi(\varnothing)$.
+At $F=\varnothing$ the nonordinary vertices already save $K_d$
+when their degree is at most ten, paying the full credit in
+\eqref{secondaryrows}. This proves the claim.
+
+\textbf{Bounding the loss of credit.}
+For $r=1,2$, take $\rho>0$ and set
+\[
+ D_d=\min\{A(d,d-r),\rho(d-r)\}.
+\]
+By monotonicity, concavity and $A(d,0)=0$, for $0\le h<d$
+\begin{equation}\label{cyclecredit}
+ A(d,h)\ge D_d-\rho(d-r-h)_+.
+\end{equation}
+For $h<d-r$, the chord from zero to $d-r$ gives the lower bound
+$hD_d/(d-r)$, which suffices. This cap on the credit lets us
+choose the cost of one lost neighbour independently of the
+largest saving available at a vertex.
+
+\newpage\phead{27}{Counting unusable edges}
+
+Use the following rational parameters in~\eqref{secondarycredit}
+and~\eqref{cyclecredit}. The last column bounds
+$\sum_{d=3}^{10}(C_d-D_d)$ strictly from above.
+\[
+\begin{array}{crrrrr}
+\toprule
+r&c&t&\mu&\rho&\text{Bound}\\
+\midrule
+2&0.930&0.0897&0.115&0.010370&3.9916\\
+1&0.900&0.1066&0.104&0.009359&3.9786\\
+2&0.95824&0.092079&0.08896&0.008052&3.9932683\\
+1&0.855&0.137216&0.077&0.004112&3.9880746\\
+\bottomrule
+\end{array}
+\]
+The adjusted prices $C_d-D_d$ are positive and nonincreasing
+through degree 11, and thereafter $D_d=0$ and $Z$ is
+nonincreasing. By $n\le8m$ and the cap $m$ on each multiplicity,
+\eqref{secondaryrows} therefore gives at most the last column
+times $m$, plus
+\begin{equation}\label{cycleloss}
+ \rho\sum_{x\text{ ordinary}}(d_x-r-s_x)_+ .
+\end{equation}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{secondary}]
+At an ordinary $x$ start with its $d_x-1$ neighbours other than
+$x'$. Failure of the first usability condition at $xu$ requires
+$x'u$ to be present, since $xu'$ would contradict ordinariness.
+There are $b_x=|N(x)\cap N(x')|$ such neighbours. For $r=1$
+their total over ordinary vertices is at most $2T^M$, charging
+the triangle $xx'u$ at either end of the matching edge.
+
+For $r=2$ one neighbour may be lost at no cost. Use
+$(b_x-1)_+\le\binom{b_x}{2}$. Each pair of common neighbours
+gives a four-cycle with diagonal $xx'$, counted at most twice.
+If both diagonals lie in $M$, no vertex of this cycle is
+ordinary. The total charge here is at most $2C_2^M$.
+
+A failure of the second condition yields a four-cycle
+containing $xu$ and exactly one of $xx',uu'$. Indeed the
+common neighbour is outside the two pairs, and the opposite
+edge cannot be a matching edge. For each such cycle only the
+two edges next to its unique matching edge can be charged,
+each in two directions. Thus these failures give at most
+$4C_1^M$ charges. The loss \eqref{cycleloss} is at most
+$4\rho R_r$, which proves both bounds.
+\end{proof}
+
+\newpage\textbf{Local conditions.}
+At a vertex $x$ let $\ell(x)$ count all triangles and four-cycles
+through $x$, allowing chords. No condition on the number of
+short cycles at a vertex of degree above six is needed below.
+
+\begin{cor}\label{localcycles}
+For $G,M$ as above, $\gamma_2<3.9993m$ if each vertex $x$
+of degree $3,4,5,6$ satisfies $\ell(x)\le\lfloor d_x/2\rfloor$.
+In particular it holds when no two cycles of length three or
+four share an edge.
+\end{cor}
+
+\begin{proof}
+For the chosen matching an ordinary
+vertex $x$ has $s_x\ge d_x-1-\ell(x)$. Indeed, each unusable
+neighbour gives a triangle or four-cycle as in the previous proof.
+The two chargeable edges of a four-cycle are disjoint, so only
+one can meet $x$.
+
+Use $(c,t,\mu)=(1.065,0.031,0.13)$. For each row of the table,
+if all ordinary vertices of degree $d$ have $s_x\ge h_d$, the
+last column is a strict upper bound for $\gamma_2(G)/m$ by
+\eqref{secondaryrows}. Each row uses the prices $C_d-A(d,h_d)$
+and the same check of monotonicity through degree 11.
+\[
+\begin{array}{ccccccccr}
+\toprule
+h_3&h_4&h_5&h_6&h_7&h_8&h_9&h_{10}&\text{Bound}\\
+\midrule
+1&1&2&2&0&0&0&0&3.9993\\
+1&2&1&0&0&0&0&0&3.9987\\
+2&1&0&0&0&0&0&0&3.9963\\
+1&1&1&2&3&3&4&4&3.9998\\
+\bottomrule
+\end{array}
+\]
+The hypothesis gives precisely the first row.
+Edge-disjoint short cycles use two distinct
+incident edges apiece at each vertex, proving the last assertion.
+\end{proof}
+
+\textbf{Arithmetic checks.}
+\texttt{VerifySecondary4.py} checks the cost properties and the
+first two cycle bounds using fixed per-neighbour prices.
+\texttt{VerifyRows4.py} checks the four local bounds.
+The script \texttt{CycleAudit.py} averages over all binary
+strings directly. It recovers $G_d$ as
+$\E Z(J_{d-1})-\E Z_2(J_{d-2})$, and $K_d$ by replacing the
+second expectation with $\E Z(1+J_{d-3})$. It verifies all
+$5\sum_{d=3}^{10}d=260$ choices of degree and usable count
+over the five sets of parameters, and every bound in Section~27.
+The arithmetic checks use exact fractions. The graph and
+probability arguments in Sections~25--27 are on paper.

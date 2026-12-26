@@ -1,0 +1,115 @@
+\newpage\phead{Appendix}{An alternative check for small multiplicities}
+
+The bound of Theorem~\ref{paired} covers every multiplicity.
+We give a separate calculation for $q=16$ that uses only
+Sections~13--15. In particular it excludes $m=2,3$ without
+rounding a subgraph or correlating adjacent tests. By Section~15
+assume $a=0$ and $54.93m<n\le56m$.
+
+\textbf{Sampling without replacement.}
+Take $S$ uniformly among sets of size $r=\lfloor0.28n+1/2\rfloor$.
+For a vertex of degree $d$ the probability of $i_v=i,k_v=k$ is
+\[
+ \binom dk\binom{n-d-1}{r-i-k}\bigg/\binom nr ,
+\]
+with out-of-range binomial coefficients taken as zero. The expected
+charge again decreases weakly with $d$, by nesting neighbourhoods
+for a common random subset. Therefore use $m$ copies of each
+degree starting from three, truncating at $n$ entries. This is
+an upper bound regardless of graphicality.
+
+For $2\le m\le10$ the resulting expectation in \eqref{treecost}
+is less than $16m$ for every integer $54.93m<n\le55m+2$.
+For $m=2$ this covers $110,111,112$, each with cost below $31.904$.
+For $m=3$ it covers $165,166,167$, each with cost below $47.922$.
+Only $n=168$ now remains to exclude $m=3$.
+
+\textbf{Two prescribed degree-four vertices.}
+
+Suppose $q=16$, $m=3$, $a=0$ and $n=168$. At least 42 degrees
+are at most 16, so degrees $3,\ldots,16$ occur exactly three
+times each. Choose two vertices of degree four as roots. Let $e$
+indicate their adjacency and $\ell$ be the number of common
+neighbours. Give the other vertices labels $i=0,1,2,3$ according
+to their adjacencies to the first and second roots, with respective
+weights one and two. The class sizes are
+\[
+ (n_0,n_1,n_2,n_3)=(166-2u-\ell,u,u,\ell),\qquad u=4-e-\ell .
+\]
+There are nine cases since $e=0,1$ and $0\le\ell\le4-e$.
+These classes specify the initial sample. The components in
+Section~13 are formed only after that sample is chosen.
+
+For each case \texttt{Root16.json} provides sampling plans
+$(x,y,h_0,h_1,h_2,h_3,w)$ mixed in proportion to positive
+integer weights $w$. Include the two roots according to the
+indicators $x,y$. Independently in each class choose $h_j$ of
+the $n_j$ vertices uniformly. The term $(1-I)|S|$ in
+\eqref{treecost} and both root charges are explicit, with
+respective neighbour counts $ey+h_1+h_3$ and $ex+h_2+h_3$.
+
+For a nonroot in class $i$, let $t_j$ count its neighbours in
+class $j$. Put $i_1=i\bmod 2$, $i_2=\lfloor i/2\rfloor$ and
+$d=i_1+i_2+\sum_j t_j$. The expected charge $P_i(t)$ of this
+vertex is computed as follows. Given a plan, $b\in\{0,1\}$ for
+its own selection and $k_j$ for the selected neighbour counts,
+the number of samples with these data is
+\[
+ \prod_{j=0}^3\binom{t_j}{k_j}
+  \binom{n_j-t_j-[i=j]}{h_j-k_j-b[i=j]} .
+\]
+Use charge $b_{b,\min(K,xi_1+yi_2+\sum k_j)}$, divide the
+weighted sum by $\prod_j\binom{n_j}{h_j}$, then average over plans.
+
+The certificate gives nonnegative degree prices $p_d$, zero
+for $d\ge58$, and antisymmetric class prices $L_{ij}=-L_{ji}$
+with $L_{i0}\ge0$. For each nonempty class compute an upper bound
+$g_i$ on
+\[
+ \max_t\left(P_i(t)-p_d-\sum_j t_j L_{ij}\right),
+ \qquad 0\le t_j\le n_j-[i=j],\quad d\ge3.
+\]
+If $d>58$, ignore $d-58$ neighbours from class zero in this row.
+There are enough since the two roots and other classes together
+contain at most ten vertices. This can only increase the expected
+charge and decrease the sum of class prices. It leaves $p_d=0$,
+so checking through degree 58 suffices.
+
+Summing these bounds, the class prices cancel on every nonroot
+edge. Each degree occurs at most three times with two degree-four
+places already used. The total charge of nonroots is at most
+\[
+ \sum_{i:n_i>0} n_i g_i + \sum_{d=3}^{58}(3-2[d=4])p_d .
+\]
+Adding $(1-I)|S|$ and the root charges in expectation gives
+the following upper bounds in units of $10^{-10}$. The two leading
+columns describe the roots.
+\[
+\begin{array}{ccrr}
+\toprule
+ e&\ell&\text{Local counts checked}&10^{10}\cdot\text{bound}\\
+\midrule
+0&0&3537&479151495458\\
+0&1&5255&478971329397\\
+0&2&4465&478708018175\\
+0&3&2438&478696831770\\
+0&4&500&478308992026\\
+1&0&2210&478148579659\\
+1&1&2831&478396828197\\
+1&2&1784&478856143041\\
+1&3&391&479560876296\\
+\bottomrule
+\end{array}
+\]
+The maximum is $47.9560876296<48$. By \eqref{treecost} there is
+a 2-dominating set of size at most 47. Thus the case $m=3$ can also be settled
+without dependent sampling.
+
+\textbf{Checking the appendix.}
+Run \texttt{python -B checks/trees/Verify16.py} in the paper directory.
+The script uses only integer and rational comparisons. Class prices
+are stored for $(1,0),(2,0),(3,0),(1,2),(1,3),(2,3)$ in that order.
+Both types of prices use scale $10^{10}$. The script rounds charges
+up after each plan and after taking a mixture. It checks the
+integrals, row types and finite samples. The replacement argument
+and the probability estimates are proved on paper.

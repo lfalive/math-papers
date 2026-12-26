@@ -1,0 +1,235 @@
+\newpage\phead{32}{Four-cycles with unrestricted triangles}
+
+Write $c_4$ for the number of four-cycles having a pair of
+opposite vertices of degree at most 17. As before we count
+undirected simple cycles and allow chords.
+
+\begin{thm}\label{countedsquares}
+Every nonempty finite simple graph with minimum degree at least
+three, maximum degree multiplicity $m$ and $n\le52m$ satisfies
+\[
+       \gamma_2<14.969m+0.023232c_4.
+\]
+In particular a counterexample at $q=15$ requires $c_4>4m/3$.
+\end{thm}
+
+Indeed Corollary~\ref{low} gives $a=0$ in such a counterexample
+and $14.969+0.023232(4/3)<15$.
+We use the potential of Section~23 with $p=57/200$ and new
+credits $w_d$. Each degree will also have a price $u_d$ attached
+to its incidences with active neighbours.
+\[
+\begin{array}{crrrrrrrr}
+\toprule
+d&3&4&5&6&7&8&9&10\\
+10^6w_d&9329&15772&34019&45679&50132&51520&50306&47925\\
+10^7u_d&84051&93853&88611&80626&70282&59538&49506&39907\\
+\midrule
+d&11&12&13&14&15&16&17&\\
+10^6w_d&44210&39711&33574&28202&22753&17076&10986&\\
+10^7u_d&31565&24409&19402&13345&8553&2916&0&\\
+\bottomrule
+\end{array}
+\]
+All credits above degree 17 vanish. Choose $F$ minimizing $\Phi$,
+with $X,Y,L,T,U$ as before. The pressure inequality
+\eqref{shortpressure} holds with the new credits. Its parameters
+satisfy
+\[
+ L_3,\ldots,L_{12}\ge0.077>T_3,\qquad
+ L_{13},\ldots,L_{17}\ge0.051.
+\]
+Thus a degree-three vertex in $X$ has active neighbours only
+of degree at least 13.
+
+\textbf{A charge that cancels on each active edge.}
+Fix $x\in X$ with degree $d$ and $h>0$ active neighbours. Each
+of their degrees belongs to
+\[
+ \mathcal D_{dh}=
+ \{j\in\{3,\ldots,17\}: L_j+(h-1)L_{\min}\le T_d,\
+                                 L_d\le T_j\}.
+\]
+The two tests use \eqref{shortpressure} at $x$ and at the
+neighbour. Put $R_{d0}=0$. For $h>0$ skip empty $\mathcal D_{dh}$
+and put
+\begin{equation}\label{transfercharge}
+ R_{dh}=\max_{s\in\mathcal S}
+ \left\{h\left(u_d-\max_{j\in\mathcal D_{dh}}(u_j-sL_j)\right)
+       -sT_d\right\}.
+\end{equation}
+Here $\mathcal S$ contains zero and the nonnegative intersection
+abscissae of any two nonparallel lines $u_j-sL_j$ in the inner
+maximum. Every tested $s$ gives
+\[
+ h\left(u_d-\max_j(u_j-sL_j)\right)-sT_d
+ \le\sum_{z\in N(x)\cap X}(u_d-u_{d_z}).
+\]
+Indeed $s\sum_{z\in N(x)\cap X}L_{d_z}\le sT_d$.
+Summing over $x$ gives $\sum_{x\in X}R_{d_x,h_x}\le0$.
+
+\newpage\textbf{Which arcs to delete.}
+Keep all arcs from $X$ to $Y$ initially. Impose two rules.
+\begin{enumerate}
+\item If $x,z\in X$ both point to $y$, their only common
+neighbour in $G$ is $y$.
+\item If $x,z\in X$ are adjacent, at most one retained arc from
+$z$ points to a neighbour of $x$. Impose this in both directions.
+\end{enumerate}
+For a pair $x,z\in X$ with at least two common neighbours, let
+$t$ count those in $Y$. If $t=1$ delete one arc to that vertex.
+If $t\ge2$ allow each of $x,z$ one arc to this set of $t$ vertices,
+with distinct heads, costing $2t-2$ deletions. Take the union
+of these deletions over the pairs. When $t=1$ one four-cycle
+pays for the deletion. When $t\ge2$, the $\binom t2$ cycles
+through two such heads pay at most two deletions each. These
+cycles cannot be charged for both diagonals since one diagonal
+has a vertex in $Y$. Thus the deletion count $b$ is at most $2c_4$.
+
+\phead{33}{The active rows with triangles}
+
+Use the sampling rule of Section~23 with the new caps
+\[
+ H_d=p/r\quad(3\le d\le12),\qquad H_d=0.263\quad(13\le d\le17).
+\]
+Fix $x\in X$ of degree $d$ with $h$ active neighbours and $\ell$
+retained arcs. By the first rule two active neighbours cannot
+use any common label since they already share $x$. By the second
+rule each active neighbour uses at most one label from $N(x)\cap Y$.
+All dependencies among neighbours of $x$ therefore form disjoint
+pairs. Each pair consists of a direct label and an active neighbour
+selected with probability $\eta_i$ given that label $i$.
+
+The expected cost is affine separately in the influences of
+the pairs. Enlarge their ranges to $[0,H]$ with $H=0.263$ for
+$d=3$ and $H=p/r$ otherwise. Use the pressure observation in
+Section~32 for $d=3$. A pair at zero becomes two independent
+trials. Consider a pair at the upper endpoint and set
+$\eta_0=p+pH$, $\eta_1=p-rH$. With $U$ counting successful
+inputs of $x$ and $V$ all selected neighbours, the generating
+polynomial for this pair is
+\[
+ P_e=r(1-\eta_0+\eta_0 V)+p U^e V(1-\eta_1+\eta_1 V),
+\]
+where $e=1$ if the direct label is an input of $x$, and $e=0$
+otherwise. If the two types occur $a',b'$ times respectively,
+the polynomial for all neighbours is
+\[
+ P_1^{a'}P_0^{b'}(r+pUV)^{\ell-a'}
+             (r+pV)^{d-\ell-a'-2b'}.
+\]
+Let $\pi_{jk}$ denote its coefficient of $U^jV^k$. The saving
+in the row at $x$ is
+\[
+ G=\E\bar b(Z_d)-
+   \sum_{j,k}\pi_{jk}\big(b_0(k)-z_{d,\ell}(j)\delta(k)\big).
+\]
+For $0\le h\le d$, omitting the impossible cases in
+\eqref{transfercharge}, take $0\le\ell\le d-h$,
+$0\le a'\le\min(h,\ell)$ and
+$0\le b'\le\min(h-a',d-h-\ell)$. The 7,808 comparisons give
+\begin{equation}\label{fourarcfee}
+ G+R_{dh}+0.011616(d-h-\ell)\ge w_d .
+\end{equation}
+The last term charges precisely the arcs deleted at $x$.
+Consequently the total saving on active rows is at least
+$\sum_{x\in X}w_{d_x}-0.011616b$.
+
+\phead{34}{Removing a dependence inside a block}
+
+Consider $y\in Y$ with degree $d$, $c$ forced neighbours and
+$h$ active neighbours. Condition on its own status $i$. The
+remaining labels used by different active neighbours are disjoint
+by the first rule. Group an active neighbour $x$ with the $t$
+direct labels from $Y\cap N(y)$ which it uses. These blocks are
+independent, and unused labels form singletons. We show that each
+$x$ can be made independent of its block, retaining its conditional
+marginal probability, with no decrease in the expected cost of $y$.
+
+Suppose $t\ge1$. Let $J\sim Z_t$ count successful labels in this
+block, and let $\omega$ be the number of successes outside the
+block, including forced neighbours. Write $\ell$ for the input
+count at $x$ and $e$ for the indicator that $x$ uses the label of
+$y$. Conditional on $J=j$ the selection probability at $x$ is
+\[
+ A(j)=\E z_{d_x,\ell}(j+ie+Z_{\ell-t-e}).
+\]
+Writing $D_i(k)=b_i(k)-b_i(k+1)$, the increase in the expected
+cost after making $x$ independent, given $\omega$, is
+\[
+ C_\omega=\operatorname{Cov}(A(J),D_i(J+\omega)).
+\]
+This follows by expanding the charge with and without the
+selection of $x$. For $\omega\ge1$, both functions of $J$ are
+nonincreasing and $C_\omega\ge0$. When $\omega=0$ is possible
+we have $c=0$ and hence $d\ge18$. For both $i$, all
+$1\le\ell\le17$, $e=0,1$ and $1\le t\le\ell-e$, the 578 tests
+give
+\begin{equation}\label{blockcov}
+       C_0+(9-t)_+(p/r)C_1\ge0 .
+\end{equation}
+The test can use $z_\ell$ without the cap since the cap multiplies
+both covariances by a common nonnegative factor. For probabilities
+$\pi_j=\Prb(J=j)$ it computes the covariance as
+\[
+   \sum_{j<k}\pi_j\pi_k(A(j)-A(k))
+                    (D_i(j+\omega)-D_i(k+\omega)).
+\]
+
+\textbf{A probability ratio.}
+We claim that
+\begin{equation}\label{ratiofour}
+ \Prb(\omega=1)\ge(9-t)_+(p/r)\Prb(\omega=0).
+\end{equation}
+It suffices to prove this when $t<9$ and $c=0$. For each of the
+$d-h-t$ direct labels outside the block, take the event of no
+successes outside and change just that label to one. This cannot
+raise the probability of selection at any other active vertex.
+With the private random variables fixed, this gives exactly one
+success. The images for distinct labels are disjoint and have
+probability ratio $p/r$ to the initial event. This remains valid
+after splitting any earlier blocks.
+
+\newpage It remains to consider $d-h<9$. We have $h\le12$ by
+$\alpha<13(0.051)$ and
+\[
+ U_{18,0}<0.557,\qquad U_{19,0}<0.568,\qquad U_{20,0}<0.578.
+\]
+Thus $d=18,19$ and $h=d-8$. At most one active neighbour
+can have degree at most 12, since $2(0.077)+8(0.051)=0.562$
+and $2(0.077)+9(0.051)=0.613$. Conditional on all remaining
+direct labels being zero, the other active neighbours are
+independent, at least eight with success probability at least
+$v=p-0.263r$. Fixing an input to zero cannot reduce this probability.
+The additional ratio for one active success is at least
+$8v/(1-v)>p/r$. If a success is certain, the zero event has
+probability zero. The extra cases have no direct successes and
+are disjoint from those counted above. This proves
+\eqref{ratiofour}. It follows from \eqref{blockcov} that
+$\E C_\omega\ge0$, as required.
+
+\textbf{Summation.}
+After all blocks have been split, use \eqref{othercost} with
+$0.077u+0.051v\le U_{d,c}$, $u+v\le12$ and the two influence
+caps of Section~33. For $3\le d\le80$ and
+$[d\le17]\le c\le\min(d,22)$ the 88,046 cases give an excess
+below $0.00000063$. Use the positive excess $\varepsilon_d$
+at each degree as in Corollary~\ref{shortrefinement}. For
+$d\ge81$ use $0.00008$ by the same 69-neighbour estimate.
+Forced rows are unchanged. With $V_d=C_d-w_d+\varepsilon_d$,
+\[
+ V_3\ge\cdots\ge V_{80}>0,\qquad C_{80}+0.00008<V_{54},\qquad
+ \sum_{d=3}^{54} V_d<14.969 .
+\]
+Summing \eqref{fourarcfee} and using minimality of $\Phi(F)$
+now gives $\gamma_2<14.969m+0.011616b$, proving
+Theorem~\ref{countedsquares}.
+
+\textbf{Arithmetic.}
+The program \texttt{TrianglePrices.py} uses
+\texttt{TriangleAudit.py} for the bivariate products and
+covariance sums. A second, coarser calculation in
+\texttt{VerifyTriangle15.py} uses one scalar transfer as in
+\eqref{shortgain} and gives $14.98164m+0.024c_4$.
+It conditions on the number of successful direct labels of
+each pair type before evaluating the remaining binomial sums.

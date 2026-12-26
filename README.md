@@ -81,6 +81,27 @@ python paper/sidon-pairs/checks/exact.py
 python paper/sidon-pairs/checks/assigned.py
 lake env lean paper/quartile-domination/checks/Check.lean
 python paper/quartile-domination/checks/bound.py
+python -B paper/quartile-domination/checks/cuts/replay.py
+python -B paper/quartile-domination/checks/trees/Verify16.py
+python -B paper/quartile-domination/checks/trees/VerifyPairs16.py
+python -B paper/quartile-domination/checks/trees/Neighbourhoods.py
+python -B paper/quartile-domination/checks/trees/Verify15.py
+python -B paper/quartile-domination/checks/trees/VerifyGirth15.py
+python -B paper/quartile-domination/checks/trees/ShortAudit.py
+python -B paper/quartile-domination/checks/trees/VerifySecondary4.py
+python -B paper/quartile-domination/checks/trees/VerifyRows4.py
+python -B paper/quartile-domination/checks/trees/CycleAudit.py
+python -B paper/quartile-domination/checks/trees/VerifyAnchor4.py
+python -B paper/quartile-domination/checks/trees/AnchorAudit.py
+python -B paper/quartile-domination/checks/trees/Unmatched.py
+python -B paper/quartile-domination/checks/trees/VerifyTriangle15.py
+python -B paper/quartile-domination/checks/trees/TriangleAudit.py
+python -B paper/quartile-domination/checks/trees/TrianglePrices.py
+python -B paper/quartile-domination/checks/trees/VerifySparse15.py
+python -B paper/quartile-domination/checks/trees/SparseAudit.py
+python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
+python -B paper/quartile-domination/checks/trees/FewTable.py
+python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
 lake env lean paper/translated-rulers/checks/Check.lean

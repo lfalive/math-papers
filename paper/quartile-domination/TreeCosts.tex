@@ -1,0 +1,121 @@
+\phead{14}{Computing the costs}
+
+Take step functions $Q_1\ge Q_2\ge Q_3\ge0$ as specified below.
+For $h=1,2,3$ the priority density is $f_h(x)=(h+1)x^h$.
+The elementary inequality $e^z\ge1+z$ gives
+\[
+ f_h(x)e^{-t}\ge Q_h(x)
+       \left(1+\log\frac{f_h(x)}{Q_h(x)}-t\right).
+\]
+Take the right side as zero wherever $Q_h=0$, and ignore endpoints
+of measure zero. With $t$ the sum of $-\log g_{s,\ell}(x)$ over
+the requirements involving one unforced eligible group, the
+product bound shows its expected saving is at least
+\[
+ I_h-\sum_{\text{its requirements}}
+        \int_0^1 Q_h(x)(-\log g_{s,\ell}(x))\,dx ,
+ \qquad
+ I_h=\int_0^1 Q_h(x)\left(1+\log\frac{f_h(x)}{Q_h(x)}\right)dx.
+\]
+Here $I_h\ge I-(h-1)D$. Charge each requirement one such integral
+for every group it involves, using $Q_j$ in place of $Q_h$.
+This may overcharge because $j\le h$. For a requirement forcing
+a single strong group charge $\max\{0,I-(j-1)D\}$ instead.
+Groups fixed elsewhere may generate redundant charges, all of
+which only increase the bound.
+
+\textbf{From requirements to rows.}
+For each $i=0,1$ and $3-i\le k\le K$, enumerate the number of
+occurrences of the own group (zero when $i=0$, at most two
+otherwise), then the numbers of other groups occurring three times
+and twice. Each remaining position gives a distinct singleton
+occurrence. Determine strengths and charges as above.
+Take the largest total charge at each $i,k$. Round upwards to
+multiples of $10^{-10}$ and replace values by their suffix maxima
+within each row. This gives $b_{i,k}$. The first values specified
+in Section~13 are unchanged. There are 1885 profiles to check.
+Summing the expected savings over eligible groups now proves
+\eqref{treecost}. Indeed the charges dominate every shortfall
+from $I-(h-1)D$ and some outcome has cost at most the expectation.
+
+\textbf{Integral bounds.}
+The file \texttt{Weights16.txt} gives the three heights in units
+of $10^{-10}$ on each of the first 159 equal intervals of length
+$1/160$. The last interval has all heights zero.
+Using $\int\log x\,dx=x\log x-x$ gives the lower bounds
+\[
+ I_1\ge0.3677426857,\qquad I_2\ge0.2308441804,\qquad
+ I_3\ge0.0939439472 .
+\]
+For every charge one can use a trapezoidal upper sum.
+To see this, write $g=g_{s,\ell}$ and $f=-g'$. This function $f$
+is positive and log-concave on $(0,1)$. For $\ell\le1$ this is
+immediate. Otherwise, with $c=s+2\ell-2$,
+\[
+ f(x)=x^{c-1}\big(\ell c-(\ell-1)(c+2)x^2\big)
+\]
+and the parenthetical factor is positive and concave there.
+The logarithmic derivative $f'/f$ is nonincreasing, hence
+\[
+ \frac{f'(x)}{f(x)}g(x)\ge\int_x^1 f'(y)\,dy=f(1)-f(x).
+\]
+Thus $(-\log g)''=(f'g+f^2)/g^2\ge0$.
+There is no need to evaluate at one because the final weight is zero.
+
+For logarithms use scaling by powers of two to reduce to arguments
+$1\le z\le2$. With $w=(z-1)/(z+1)\le1/3$, truncate
+$2\sum_{j\ge0}w^{2j+1}/(2j+1)$ after 16 terms. The tail is at most
+$3w^{33}/33$. At scale $10^{14}$, rounding each successive odd
+power down loses at most $1+1/9+\cdots=9/8$ units. An allowance
+of four units per term and one for the tail therefore suffices.
+For $w\le10^{-7}$ use $2w\le\log z\le2w/(1-w^2)$ directly.
+
+\phead{15}{Applying the two cost rows}
+
+Suppose first that $S$ is sampled independently at rate $p$.
+In \eqref{treecost} the expected cost of a degree-$d$ vertex is
+\[
+ C_d=p(1-I)+
+ \sum_{k=0}^d\binom dk p^k(1-p)^{d-k}
+ \big((1-p)b_{0,\min(k,K)}+p b_{1,\min(k,K)}\big).
+\]
+It is at most $C_0=1$ and nonincreasing in $d$, by adding one
+trial at a time. Bounding the contribution of degrees at most two
+by $a$ and using the multiplicity cap on larger degrees, for
+any integer $J\ge3$ we obtain
+\begin{equation}\label{affinetree}
+ \gamma_2(G)\le a+A(n-a)+Bm,\quad
+ A=C_J,\qquad B=\sum_{d=3}^{J-1}(C_d-A).
+\end{equation}
+The following choices give $A>0$ and $As_q+B<q$ by rational
+arithmetic.
+\[
+\begin{array}{crrrrrrrrr}
+\toprule
+q &9&10&11&12&13&14&15&16&17\\
+\midrule
+1000p&420&395&370&350&330&315&300&285&270\\
+J&25&29&33&37&42&47&52&57&63\\
+100s_q&2251&2635&3044&3481&3944&4433&4950&5493&6000\\
+\bottomrule
+\end{array}
+\]
+Since a counterexample requires $\gamma_2(G)\ge m(q+a)$ and
+$n\le4(q-2)m+4a$, necessarily
+\begin{equation}\label{strip}
+ s_qm+\frac{m-1}{A}a<n-a\le4(q-2)m+3a.
+\end{equation}
+For $q=17$ the same parameters give $60A+B<16.893$ and
+$1+3A<1.513$, so \eqref{affinetree} proves the stated estimate.
+For $q=16$ we have $1+3A<2$ and
+$56A+B-16<(1-3A)/2$. Thus
+\[
+ \gamma_2(G)-m(16+a)
+ \le (56A+B-16)m+(1+3A-m)a < 0
+ \qquad(a\ge1,\ m\ge2).
+\]
+Indeed at $a=1$ the last upper bound is strictly smaller than
+$(1+3A)(1-m/2)$, and it decreases with $a$.
+For $q=16$ this leaves only $a=0$ and $54.93m<n\le56m$ to
+consider. Inequality~\eqref{strip} proves the remaining assertions
+of Theorem~\ref{trees}. \hfill$\square$

@@ -1,0 +1,224 @@
+\phead{9}{The small quartiles}
+
+Let $\tau(G)$ be the fewest edges whose deletion leaves a bipartite
+graph. Equivalently, $\tau(G)$ counts the edges missed by a maximum
+cut. Every bipartite subgraph lies across a cut.
+
+\begin{thm}\label{small}
+The inequality $\gamma_2(G)+1\le m(q+a)$ holds for $q\le3$.
+If $q=4$, a counterexample must satisfy all of
+\[
+ a=0,\qquad n=8m,\qquad \gamma_2=4m,\qquad
+ m\ge6,\qquad \tau(G)\ge \frac{31901}{49376}m.
+\]
+Moreover, it has exactly $m$ vertices of each of degrees three and four.
+\end{thm}
+
+For the full proof at $q=4$, Section~31 uses just the maximum
+cut and the case $m=2$ below. The other small multiplicities
+and Sections~10--12 give independent arguments. The cut bound
+is strengthened in Theorem~\ref{marked} for graphs attaining
+$2\gamma_2=n$.
+
+\textbf{A maximum cut.}
+Each vertex has at least half of its neighbours across the cut, since
+moving it cannot enlarge the cut. Adding all vertices of degree at
+most two to either part gives two 2-dominating sets, so
+\[
+ 2\gamma_2\le n+a,\qquad a\le2m,\qquad m\ge2 .
+\]
+Write $T=m(q+a)$. If $q=1$ then $n\le4m$ and $a\ge1$.
+For $a\ge2$ we have $4m+a<2T$, and for $a=1$ we have $n\le4$.
+If $q=2$ then $n\le4a$ and $5a<2T$, using $a\le4$ when $m=2$.
+
+For $q=3$ we have $n+a\le4m+5a<2T$ unless $m=2,a=4,n=24$.
+In that case select eight vertices uniformly and add each
+unselected vertex with at most one selected neighbour. The probability
+of needing to add a vertex decreases with its degree. The worst
+degree list under the multiplicity bound consists of two copies of
+$1,\ldots,12$. Hence the expected number of additions is at most
+\[
+  \frac{2\sum_{d=1}^{12}\left(\binom{23-d}8+
+                    d\binom{23-d}7\right)}{\binom{24}8}
+  =\frac{4244878}{735471}<6.
+\]
+This proves $\gamma_2<14=T$.
+
+If $q=4$ and $m\ge3$, then $n+a\le8m+5a\le 2T$. Equality
+throughout is necessary for a counterexample, so $a=0$, $n=8m$
+and $\gamma_2=4m$. The quartile requires $2m$ vertices of degree
+at most four. Both degree classes are full.
+
+\textbf{Small multiplicities.}
+We describe a finite certificate proving $\gamma_2<T$ for
+$2\le m\le5$ when $q=4$. All comparisons use integers. The complete
+tables and verifier are in \texttt{checks/cuts/}.
+
+For $m=2$ we have $0\le a\le4$. For $n\le14+4a$ the cut bound or
+the following calculation suffices. Include the $a$ low vertices,
+then take a uniform sample of size $k$ from the remaining $N=n-a$.
+In increasing degree order, index the remaining vertices from
+$j=0$ and put $d_j'=\min(N-1,3+\lfloor j/2\rfloor)$. For each
+vertex we may lower-bound its selected neighbour count using
+$d_j'$ other vertices in the sample pool. To see this, retain as many
+actual neighbours in the pool as possible and replace any needed
+low neighbours by distinct unused pool vertices, since every low
+neighbour is already selected. Thus it suffices to check
+\[
+ a+k+\frac1{\binom Nk}\sum_{j=0}^{N-1}
+  \left(\binom{N-1-d_j'}k+d_j'\binom{N-1-d_j'}{k-1}\right)<T.
+\]
+Binomial coefficients outside their range are zero. The verifier
+tests $0\le k\le N$. This leaves $n=15+4a,16+4a$, where both
+degrees three and four occur twice.
+
+\textbf{Grouped samples.}
+Designate a few vertices as roots. For each subset $i$ of roots
+form a group of the $n_i$ nonroots with root neighbourhood $i$.
+The profile records the edges among the roots and the group sizes.
+Enumerate all root edges and sizes for groups with $|i|\ge2$,
+bounded by the remaining degree of each root in $i$. The singletons
+and the empty mask are then forced by the degrees and order. Drop
+negative sizes and identify permutations of roots of equal degree.
+
+A sample plan $s$ has positive integer weight $w_s$. Select a root
+set $t_s$ and, independently in each group $j$, a uniform subset
+of size $h_{sj}$. Every root must be selected or have two selected
+neighbours in every plan. Choose the plan with probability proportional
+to its weight. A nonroot in group $i$ with $v_j$ neighbours in group
+$j$ has degree $d=|i|+\sum_j v_j$. Put $L_j=n_j-[i=j]$.
+The probability $P_s(i,v)$ that it must be added equals the sum of
+coefficients of degrees below $2-|i\cap t_s|$ in
+\[
+ \prod_j
+ \frac{\binom{L_j-v_j}{h_{sj}}+
+          v_j\binom{L_j-v_j}{h_{sj}-1}X}{\binom{n_j}{h_{sj}}}.
+\]
+The factor omits the vertex itself and counts samples having zero
+or one of its neighbours. Higher terms cannot contribute.
+
+With $r_d$ roots of degree $d$, the certificate supplies nonnegative
+$b_d$, arbitrary $\ell,c_i$ and skew-symmetric $e_{ij}$. It checks
+\begin{align*}
+ \sum_s\lceil w_sP_s(i,v)\rceil
+ &\le b_d+\ell[d\le2]+c_i+\sum_j e_{ij}v_j,\\
+ \sum_s w_s\left(T-|t_s|-\sum_j h_{sj}\right)
+ &>\sum_d(m-r_d)b_d+a\ell+\sum_i n_i c_i .
+\end{align*}
+In the first line take every nonempty group and every
+$0\le v_j\le L_j$ consistent with $d\ge1$, $r_d<m$ and, if
+$a=0$, $d\ge3$. All roots have degree at least three. Summing over
+nonroots cancels the skew terms across edges and proves the expected
+size after additions is below $T$.
+
+\textbf{Coverage.}
+For $m=2$ use the two vertices of degree three, adding one of degree
+four for $n=24,28,31,32$. For $m=3$ use all three vertices of degree
+three. These require 442 and 40 profiles respectively. For $m=4$,
+of 4777 labelled profiles on all four degree-three vertices, 3444
+are covered by forgetting a root and 1330 directly. The final three
+are covered for every extension by a vertex of degree four.
+
+Forgetting a root returns it to its group and merges groups differing
+only on that root. To extend by a root of degree $d$ from group $i$,
+remove it, then distribute its $d-|i|$ other neighbours among the
+remaining groups in every feasible way. Split each group accordingly.
+This enumerates all extensions and commutes with relabelling old roots.
+
+For $m=5$ start with three roots of degree three and extend twice.
+Of the 3805 profiles up to symmetry, direct or reduced certificates
+leave 30. One has a nonempty set of roots isolated from the rest,
+contradicting connectivity. In the other 29, extend by a vertex of
+degree four. For each group, test whether every possible extension
+from that group has a certificate. The groups failing this test
+contain at most four vertices in total in each profile. Since five
+vertices have degree four, one belongs to a fully covered group.
+This last step enumerates 2435 extensions and checks 1427 certificates.
+
+\phead{10}{Exchanging rows for columns}
+
+In a bipartite graph call the two parts rows and columns. A set of
+columns covers a row if the row has at least two neighbours in the set.
+
+\begin{lem}\label{densitycut}
+If a nonempty bipartite graph has at least as many edges as the
+number of rows plus twice the number of columns, a set of columns
+covers more rows than its size.
+\end{lem}
+
+\begin{proof}
+Delete rows of degree at most one and columns of degree at most two
+until neither occurs. The inequality persists. We cannot delete all
+vertices since a graph on one vertex violates the inequality. Suppose no set of columns covers more rows than
+its size. Take the columns of a cycle, which cover at least as many
+rows. Whenever a row has just one selected neighbour, add another
+of its neighbours. Each step covers a new row, so equality persists.
+At termination the selected set $C$, of size $s$, has exactly $s$
+incident rows, all covered.
+
+Treat each row having exactly two neighbours in $C$ as an edge of
+a loopless multigraph on $C$. If $h$ other rows are incident with $C$,
+there are $s-h$ edges, hence at least $h$ tree components including
+isolated vertices. Removing a tree of order $k$ loses $k-1$ edge
+rows and therefore at least one further row. This further row has
+at most one neighbour in $C$ outside the tree and at least two inside.
+Distinct trees thus lose distinct further rows. There are exactly
+$h$ trees, and their associated rows together have at most $s+h$
+incidences in $C$. If $h>0$ the total is at most
+$2(s-h)+s+h<3s$. If $h=0$ it is $2s$. Both contradict minimum
+column degree three.
+\end{proof}
+
+\begin{lem}\label{exchangecut}
+Let $H=(A,B)$ be a spanning bipartite subgraph of minimum degree
+at least two with row set $A$. Write $P$ for the columns of degree
+at least five in $H$. Suppose $J\subseteq A$ satisfies
+\[
+ e_H(J,P)>|J|+2|P|
+\]
+and every column outside $P$ has at least two neighbours outside $J$
+in $A$. Then $\gamma_2(G)\le|A|-1$.
+\end{lem}
+
+\begin{proof}
+By Lemma~\ref{densitycut} choose a smallest $D\subseteq P$ covering
+at least $s+1$ rows of $J$, where $s=|D|$. Fix $s+1$ such rows $K$.
+Among sets of $s$ columns in $P$ covering $K$ maximize the number of
+incidences with $K$. Use this set as $D$. Each row of $K$ gives an
+edge joining any two of its neighbours in $D$. The resulting loopless
+multigraph on $D$ is connected, since otherwise a proper component
+has more edges than vertices.
+
+Suppose $b\in P\setminus D$ meets at least four rows of $K$. Colour
+four corresponding edges red and all others black. The black graph
+has $s-3$ edges, hence at least three tree components. For the union
+$U$ of any $h$ black trees with $|U|\ge2$, at least $h$ red edges
+lie inside $U$. Otherwise replacing $U$ by $b$ loses at most
+$|U|-h$ black and $h-1$ red rows. Every red row with an endpoint
+outside $U$ remains covered using $b$. This contradicts minimality.
+
+Each nontrivial black tree needs one internal red edge. Each pair of
+isolated vertices needs two, so there are at most two isolates.
+With no isolate at least five red edges are needed, counting the
+connections between trees. With two isolates the only possible
+budget is two edges between them, one inside a nontrivial tree and
+one connecting them to it. The other isolate together with the
+tree then violates the union condition. Thus there is one isolate
+$c$, two nontrivial trees and no further component. Each tree has
+one internal red edge and one red edge to $c$.
+
+In fact $c$ has exactly two neighbours among the original rows $K$.
+If a third row corresponds to an edge inside one tree, join an
+endpoint of that edge to an endpoint of the tree's internal red
+edge by a shortest black path. If the two edges coincide, $b,c$
+already cover three rows. Otherwise the path avoids the third row's
+edge. Taking its $l$ vertices together with $b,c$ covers the two rows
+of the red edges at $c$, the $l-1$ path rows and the two rows at
+the ends, hence $l+3$ rows with $l+2<s$ columns. Both cases
+contradict minimality. Replacing $c$ by $b$ now keeps $K$ covered
+and increases the incidence count, a contradiction.
+
+Every column in $P\setminus D$ therefore retains at least two
+neighbours in $A\setminus K$. The same holds outside $P$ by
+hypothesis. Hence $(A\setminus K)\cup D$ works.
+\end{proof}

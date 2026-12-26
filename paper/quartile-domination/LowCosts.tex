@@ -1,0 +1,92 @@
+\newpage\phead{20}{Allowing vertices of degree at most two}
+
+\begin{cor}\label{low}
+For $q=17$ one has $\gamma_2(G)<16.702m+1.528a$.
+At $q=15$ any counterexample has $a=0$ and $50.33m<n\le52m$.
+At $q=14$ it has $(n-a)/m>44.67$. The upper bounds on $a$ in
+that case are two for $m=2$, one for $m=3$ and zero for $m\ge4$.
+\end{cor}
+
+\begin{proof}
+In \eqref{fcost} replace the whole contribution of each vertex of
+degree at most two by one. This includes the term for its own
+selection. Since $b_0(k)\le1$ and $\alpha+b_1(k)\le1$, the
+modified cost is still an upper bound. Minimize the corresponding
+potential as in Section~16. No low vertex is active. Forcing one
+into the sample leaves its own cost unchanged and does not
+increase neighbouring costs. Constant charges of low neighbours
+also do not interfere with the comparison for any other vertex.
+Consequently \eqref{pressure} still holds. Keep the same rounding
+and selection rules, counting only vertices of degree at least
+three when applying the estimates of Section~18.
+The proof of Section~19 gives
+\[
+ \gamma_2(G)\le a+\sum_{v:d_v\ge3}(C_{d_v}-w_{d_v})+0.022532m .
+\]
+In particular, the modified sample uses the original graph, including
+its low vertices, to compute all neighbour counts.
+
+Write $R_j=C_{j+3}-w_{j+3}$ and for an integer $J\ge0$ put
+\[
+ A=R_J,\qquad B=0.022532+\sum_{j=0}^{J-1}(R_j-A).
+\]
+The values $R_j$ are nonincreasing, so
+$\gamma_2(G)\le a+A(n-a)+Bm$.
+The choices $J=44,50,60$ give respectively
+\[
+\begin{array}{rll}
+\toprule
+q&\text{Coefficient test}&\text{Additional test}\\
+\midrule
+14&44.67 A+B<14&3A<1\\
+15&50.33 A+B<15&3A<1\\
+17&60 A+B<16.702&1+3A<1.528\\
+\bottomrule
+\end{array}
+\]
+This proves the claim at 17 and gives \eqref{strip} with the
+improved values of $s_q$ at 14 and 15. At either of these
+quartiles, substituting the upper bound on $n-a$ gives
+\[
+ a\le \frac{m(4(q-2)A+B-q)}{m-1-3A}.
+\]
+For these two choices the numerator coefficient is positive and
+the quotient decreases with $m$. Checking $m=2,3,4$ yields the
+stated restrictions at 14. At 15 only $m=2$ can have $a>0$,
+when $a=1$. Then $\gamma_2(G)\ge32$ and $n\le108$. The test
+$106A+2B+1<32$ excludes $n\le107$.
+
+\newpage\textbf{A single root at order 108.}
+At least 27 vertices have degree at most 15. Hence after the
+one low vertex, each degree from 3 to 15 occurs twice. Prescribe
+one degree-three vertex as root. Return to the unmodified
+\eqref{fcost}. For the root, its three neighbours and the other
+104 vertices choose respective counts $(x,y,u)$ equal to
+$(0,2,28)$ with probability $7/15$ and $(1,0,30)$ otherwise.
+Choose uniformly without replacement within each class and
+independently between classes.
+
+The root charge is $b_x(y)$. For a nonroot of degree $d$ let
+$i$ indicate adjacency to the root, and $h$ count its neighbours
+in the three-vertex class. Given its own selection status $b$ and
+selected neighbour counts $j,k$ in the last two classes, the
+charge is $b_b(xi+j+k)$. The number of corresponding choices is
+\[
+ \binom hj\binom{3-i-h}{y-bi-j}
+ \binom{d-i-h}k\binom{104-(1-i)-(d-i-h)}{u-b(1-i)-k}.
+\]
+Divide by $\binom3y\binom{104}u$ and mix the two plans.
+Take the largest expected charge over feasible $i,h$ at each degree.
+Above degree 58 ignore enough neighbours in the last class to
+reduce to 58, which can only increase the charge.
+
+For the low vertex take the larger value for degrees one and two.
+The 106 other nonroots of degree at least three have at most one
+remaining place at degree three and two places per degree from
+4 through 57. Give the common price for degrees at least 58 a further
+106 places. Take the largest 106 prices, then include the low
+vertex, root and $\alpha|S|$ in expectation. The resulting upper
+bound is less than $31.924<32$, excluding this last case.
+All the finite tests here are reproduced by \texttt{Verify15.py}
+in \texttt{checks/trees}, after the checks of Section~19.
+\end{proof}

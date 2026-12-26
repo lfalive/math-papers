@@ -1,0 +1,134 @@
+\phead{13}{Simultaneous replacements on trees}
+
+We return to the large quartiles. Grouping selected vertices into
+components lets us pay for a replacement with a single saving for
+an entire tree. This gives a second estimate, independent of
+Theorem~\ref{main}. It improves the coefficients for $q=17$ and
+gives an order restriction in the remaining range. It will also
+supply the cost function for the proof at $q=16$.
+
+\begin{thm}\label{trees}
+If $q=17$ then
+\[
+ \gamma_2(G)<16.893m+1.513a.
+\]
+For $9\le q\le15$ every counterexample has $(n-a)/m>s_q$, where
+\[
+\begin{array}{crrrrrrr}
+\toprule
+q&9&10&11&12&13&14&15\\
+\midrule
+s_q&22.51&26.35&30.44&34.81&39.44&44.33&49.50\\
+\bottomrule
+\end{array}
+\]
+\end{thm}
+
+The starting point is a bound for an arbitrary initial set $S$.
+Write $i_v=\mathbf1_{\{v\in S\}}$, $k_v=|N(v)\cap S|$ and take
+\[
+ K=23,\qquad I=0.3677426857,\qquad D=0.1368993693 .
+\]
+We will define two nonincreasing rows $b_{i,k}$ for $i=0,1$ and
+$0\le k\le K$. The first values are
+\[
+ b_{0,0}=b_{0,1}=1,\quad b_{0,2}=I+D,\quad b_{1,0}=b_{1,1}=I .
+\]
+For the remaining values Section~14 gives a finite procedure.
+The resulting inequality is
+\begin{equation}\label{treecost}
+ \gamma_2(G)\le (1-I)|S|+\sum_{v\in V} b_{i_v,\min(k_v,K)} .
+\end{equation}
+It uses neither a degree condition nor any distribution on $S$.
+
+\textbf{Components on the selected set.}
+Start by adding every outside vertex with $k_v\le1$.
+Represent each outside vertex with $k_v=2$ by an edge joining its
+two neighbours in $S$. This gives a loopless multigraph on $S$
+with all isolated vertices retained. Call its components groups.
+A group of $h$ vertices and $e$ edges is eligible for replacement
+if it is a tree, $h\le3$, and every one of its vertices has
+$k_v\ge2$.
+
+Replacing a group removes all $h$ of its vertices and selects the
+$h-1$ outside vertices corresponding to its edges. It saves exactly
+one vertex. Every outside vertex with $k_v=2$ either becomes
+selected or keeps both neighbours. If $h\ge2$, each removed
+vertex gains at least one selected neighbour along an edge of the
+tree. The remaining requirements will be enforced simultaneously.
+
+For any group let $h'$ count its vertices with $k_v\ge2$.
+Compare the size before replacements with the right side of
+\eqref{treecost}, temporarily omitting the terms $b_{i,k}$ whose
+values are still to be specified. The saving needed from the group
+is $h'I-e(I+D)$. This is nonpositive when $e\ge h$ or $h'<h$
+since $e\ge h-1$. It is also nonpositive when $h\ge4$ since
+$I\le3D$. An eligible group needs a saving of $I-(h-1)D$ before
+accounting for the remaining terms.
+
+\textbf{Requirements at vertices.}
+Form one requirement for every outside vertex with $k_v\ge3$ and
+every inside vertex with $k_v\ge2$. Choose any $k=\min(k_v,K)$
+distinct neighbours in $S$. Group them by their components.
+To keep a group means to retain all its originally selected vertices.
+We impose a sufficient condition at each vertex, asking that one
+strong group or at least two weak groups be kept.
+
+\begin{itemize}
+\item At an outside vertex, a group occurring at least twice is
+strong. A group occurring once is weak.
+\item At an inside vertex include its own group as a strong group
+even when it has no occurrence among the chosen neighbours.
+If there is no such occurrence, classify the other groups as above.
+If there is one or more, all other groups are strong. Indeed on
+removal of its own group the vertex gains a neighbour from a tree
+edge, so one retained neighbour suffices.
+\end{itemize}
+
+A lone weak group may be ignored. A requirement with just one
+remaining strong group and no weak ones forces this group to be kept.
+If eligible, its required saving is charged directly to this
+requirement. Repeated charges are harmless. Any group occurring at
+least four times must be kept, as must an own group with at least
+three occurrences among the neighbours. Such a group is strong,
+so the whole requirement may be omitted. For uniformity we allow
+the other requirements to keep groups already known to be retained.
+
+\textbf{Random priorities.}
+Independently give each group of size $h$ a priority in $[0,1]$
+with distribution function $x^{1+\min(h,3)}$. Larger values go
+first. For each remaining requirement take the first groups in
+this order until the requirement is met. Keep the union of these
+groups, the forced groups and all ineligible groups. Replace every
+other group. The resulting set 2-dominates by construction.
+
+Condition on an eligible, unforced group having priority $x$.
+For each requirement involving this group, consider the event that
+earlier groups already suffice. This event is increasing in the
+priorities of the other groups. By the Harris product inequality~\cite{harris} the probability
+of all these events together is at least the product of their probabilities.
+Indeed for increasing functions of a single random variable the
+covariance is nonnegative, by averaging the product of their
+differences on two independent copies and dividing by two.
+Conditioning successively on the coordinates proves the inequality
+for two increasing functions on a product space. Iteration applies
+to any finite family of nonnegative increasing functions.
+
+Use as a lower bound $j$ on a group's size its number of chosen
+occurrences, adding one for an own group. In the remaining
+requirements $1\le j\le3$. Its chance of being no earlier than $x$
+is at most $x^{1+j}$. Excluding the group under consideration,
+let $s$ be the sum of $1+j$ for the strong groups and $\ell$ the
+number of weak groups. A lower bound on the success probability is
+\begin{equation}\label{good}
+ g_{s,\ell}(x)=
+ \begin{cases}
+ 1-x^s,&\ell\le1,\\
+ 1-x^{s+2\ell-2}(\ell-(\ell-1)x^2),&\ell\ge2 .
+ \end{cases}
+\end{equation}
+The subtracted quantity allows no earlier strong group and at most
+one earlier weak group. The bound follows by independence, since
+using these lower bounds on group sizes can only reduce the
+probability of success. Whenever \eqref{good} is needed, either
+$s>0$ or $\ell\ge2$.

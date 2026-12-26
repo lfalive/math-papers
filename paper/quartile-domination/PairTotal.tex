@@ -1,0 +1,95 @@
+\phead{19}{The net saving}
+
+For $d=3,\dots,16$ let $g_d$ interpolate the three values
+$G_{d,j}$ linearly between consecutive integers. It is nondecreasing.
+The rounding rule gives
+$\E G_{d,d_H(x)}=g_d(t_x)$ for every active $x$ of degree $d$.
+
+Let $a_3,a_4$ count the active neighbours of $x$ of the two indicated
+degrees. By \eqref{pressure},
+\[
+ a_3 L_3+a_4 L_4\le T_d,\qquad
+ a_i>0\ \Longrightarrow\ L_d\le T_i\quad (i=3,4).
+\]
+The number of remaining active neighbours is at most
+\[
+ z=\left\lfloor
+   \frac{T_d-a_3L_3-a_4L_4}{\min_{5\le i\le16}L_i}
+ \right\rfloor .
+\]
+Each active neighbour of degree three or four is itself unavailable
+as a right endpoint and can forbid at most two or three additional
+vertices, respectively. Thus $h_x\ge h=\max(0,d-3a_3-4a_4-z)$.
+Enumerating the nonnegative integer pairs allowed above gives
+\[
+ g_d\big(\min(2,h A_d)\big)\ge w_d-0.0023(a_3+a_4).
+\]
+In degrees five and six the same check gives $hA_d\ge1$. Hence
+the rounded degree at these vertices is at least one, justifying
+the restriction used in Section~18. This check uses only the
+rows, \eqref{pressure} and \eqref{saving}.
+By \eqref{smallcondition} every active vertex of degree three or
+four has at most one active neighbour. Summing $a_3+a_4$ over
+active vertices therefore gives at most $2m$.
+
+It remains to account for $e_x$ in \eqref{localpair}.
+If $x$ has $u$ active neighbours, every $H$-edge in $N(x)$ joins
+one of them to an inactive neighbour. The active end has
+$H$-degree at most two. For each possible inactive end the sum of
+incident probabilities from the active neighbours of $x$ is
+at most $\sum_{y\in N(x)\cap X}A_{d_y}\le2T_d/\alpha$ by
+\eqref{pressure}. Therefore
+\[
+ \E e_x\le\min\{2u,(d-u)2T_d/\alpha\},
+ \qquad 0\le u\le\left\lfloor T_d/\min_{3\le i\le16}L_i\right\rfloor .
+\]
+Taking the maximum over these integers gives at most $2$ in degree
+five and less than $2.866$ in degree six. Each degree occurs at
+most $m$ times. The total allowance per unit of multiplicity is
+thus at most
+\[
+ 2(0.0023)+2(0.0061)+2.866(0.002)=0.022532 .
+\]
+
+Apply \eqref{fcost} to each outcome of dependent sampling. The
+estimates above and the choice of $F$ give
+\[
+ \begin{aligned}
+ \gamma_2(G)&\le\Phi(F)+0.022532m\\
+ &\le\Phi(\varnothing)+0.022532m
+  =\sum_{v\in V}(C_{d_v}-w_{d_v})+0.022532m .
+ \end{aligned}
+\]
+The values $C_d-w_d$ are positive and nonincreasing for
+$d=3,\ldots,58$ by direct calculation. For larger degrees the
+same holds by monotonicity of $\bar b$ and vanishing credits.
+As $n\le56m$, the right side is at most
+\[
+ m\left(\sum_{d=3}^{58}(C_d-w_d)+0.022532\right)<15.999m.
+\]
+In fact the sum of credits is $0.216353$, the sum of the $C_d$
+is less than $16.192106$, and retaining the exact allowance gives
+a coefficient strictly below $15.998284741$. This proves
+Theorem~\ref{paired}. \hfill$\square$
+
+\textbf{Verification and scope.}
+In the directory \texttt{checks/trees}, run the following
+standard-library checks with Python 3.10 or later.
+\begin{itemize}
+\item \texttt{python -B Verify16.py} checks the cost rows,
+integral bounds and independent sampling estimates.
+\item \texttt{python -B VerifyPairs16.py} checks the dependent sample.
+\item \texttt{python -B Neighbourhoods.py} evaluates the two
+neighbourhood polynomials independently.
+\end{itemize}
+All acceptance tests use integers and fractions.
+The graph replacements, potential argument, rounding and
+probabilistic inequalities have paper proofs. Sections~13--20
+have no full Lean formalization.
+
+Sections~9--39 and the appendix first appear in the revision
+of 26 December 2026. This version preserves the numbering of
+Theorem~\ref{main} through Lemma~\ref{exception} of the preprint
+first released on 20 December. The results for $q\le4$ and $q=16$ apply to
+both quartile conventions of Section~1. The general cases
+$5\le q\le15$ remain unresolved here.

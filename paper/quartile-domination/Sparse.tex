@@ -1,0 +1,280 @@
+\newpage\phead{35}{Overlaps involving a four-cycle}
+
+Keep the two types of short cycles in Section~23. A triangle
+counts if one vertex has degree at most 17. A four-cycle counts
+if two opposite vertices have degree at most 17. Mark both ends
+of an edge if the edge lies in at least two counted cycles and
+at least one of them is a four-cycle. Let $b'$ be the number of
+marked vertices, counting each vertex once.
+
+\begin{thm}\label{overlaps}
+Under the hypotheses of Theorem~\ref{countedsquares},
+\[
+                  \gamma_2<14.99295m+0.352b' .
+\]
+Thus a counterexample at $q=15$ requires $b'>m/50$.
+\end{thm}
+
+This permits many short cycles, including many triangles through
+the same edge. We retain every arc from $X$ to $Y$.
+Use the following parameters in the construction of Section~32,
+with $R_{dh}$ again given by \eqref{transfercharge}.
+\begin{center}\small
+\begin{tabular}{crrrrrrrr}
+\toprule
+$d$&3&4&5&6&7&8&9&10\\
+$10^7w_d$&78009&211128&345825&443310&484468&489874&488001&452817\\
+$10^8u_d$&839507&938639&895821&797717&696179&595301&484337&397718\\
+\midrule
+$d$&11&12&13&14&15&16&17&\\
+$10^7w_d$&418922&354725&314825&260095&204634&150701&81275&\\
+$10^8u_d$&310318&255649&185905&112493&54652&9192&0&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Set $H_d=0.36$ for $d\le11$ and $H_d=0.265$ for $12\le d\le17$.
+The corresponding lower bounds on $L_d$ are $0.085$ and $0.055$.
+In particular each vertex of $Y$ has at most eleven active
+neighbours.
+
+\textbf{The possible blocks.}
+At an unmarked centre outside $F$, condition on the centre's
+own label if it belongs to $Y$. Two active neighbours using the
+same remaining label form a counted four-cycle with the centre.
+Neither may share any further label with another active neighbour,
+even the same one. Neither may use a direct label from a neighbour
+of the centre in $Y$. In the latter case a counted triangle and
+the four-cycle would share an edge at the centre. Thus these
+active pairs use disjoint random variables, away from every
+other block, and their common label is external.
+
+Each remaining active neighbour is grouped with the direct labels
+it uses. Those groups are disjoint. At a centre in $X$ such a
+neighbour uses at most one direct label, since two would produce
+a counted four-cycle sharing an edge with a counted triangle at
+the centre. At a centre in $Y$ this restriction is unnecessary.
+All these assertions concern only the neighbours' decisions.
+The centre's own decision when it lies in $X$ uses all direct labels.
+
+\newpage\textbf{Unmarked active rows.}
+Let $d,h$ be as in \eqref{transfercharge} and put $\ell=d-h$.
+For $h>0$ use $H=\max_{j\in\mathcal D_{dh}}H_j$ and for $h=0$
+put $H=0$. A pair of active neighbours with a common external
+label has marginals $p,p$ and covariance $pr\tau\tau'$
+for two influences in $[0,H]$. For a pair with marginals
+$s,t$ and covariance $\xi$ the polynomial for the number selected is
+\[
+ Q(s,t,\xi)=(1-s)(1-t)+\xi+(s+t-2st-2\xi)V+(st+\xi)V^2.
+\]
+As in Section~33, test the endpoints of the influence of each
+triangle pair and of the covariance of each four-cycle pair.
+If $a$ triangle pairs and $b$ four-cycle pairs use their upper
+endpoints, the generating polynomial becomes
+\[
+ P_1^a Q(p,p,prH^2)^b
+      (r+pUV)^{\ell-a}(r+pV)^{h-a-2b}.
+\]
+Here $P_1$ is computed with the present $H$. Take
+$0\le a\le\min(h,\ell)$ and $0\le2b\le h-a$. The same formula
+for $G$ now gives $G+R_{dh}\ge w_d$ in all 1,026 cases.
+
+\phead{36}{Unmarked rows outside the active set}
+
+Take an unmarked $y\in Y$ with degree $d$, $c$ forced neighbours,
+$h$ active neighbours and status $i$. First separate the active
+neighbours that use direct labels, as in Section~34. We verify
+the only change to the argument for \eqref{ratiofour}.
+
+When $c=0$ we have $d\ge18$ and $h\le11$. By
+$U_{19,0}<0.568$ and $U_{18,0}<0.557$, the only way to have
+$d-h<9$ is $(d,h)=(18,10)$. All ten active neighbours then have
+degree at least 12. Condition on the direct labels outside the
+current block all failing. Of the other nine active neighbours,
+suppose $j$ pairs share an external label. A single neighbour
+contributes at least $v/(1-v)$ to the probability ratio, where
+$v=p-0.265r$. The marginal probabilities of each pair lie
+between $v$ and $p+0.265p<1/2$. Their covariance is at most
+$(p/r)(0.265)^2$ by the calculation below. Hence their probability
+of exactly one success is at least
+\[
+           D=2v(1-v)-2(p/r)(0.265)^2 .
+\]
+The pair contributes at least $D$ to the ratio, since the
+denominator is at most one. Independence between these blocks
+adds their contributions, giving
+$jD+(9-2j)v/(1-v)>p/r$ for $0\le j\le4$. This completes
+\eqref{ratiofour} even with the pairs present.
+
+\textbf{Bounding a pair.}
+With the label of $y$ fixed at $i$, the influence of the common
+external label on a member $x$ of the pair is
+\[
+   D_i^x=\E\big[z_{d_x,\ell}(i+Z_{\ell-2})
+                    -z_{d_x,\ell}(i+1+Z_{\ell-2})\big].
+\]
+Here $\ell\ge2$. With $\tau$ the influence before fixing the
+label of $y$, we have $rD_0^x+pD_1^x=\tau$ and
+$0\le D_1^x\le\tau$, the latter checked for all $\ell$ and
+degrees. Hence $D_0^x\le\tau/r$. For a pair $x,z$, conditional
+independence given the common label gives covariance
+$prD_i^xD_i^z$, bounded above by
+\[
+ \xi_i(\tau,\tau')=
+ \begin{cases}
+ (p/r)\tau\tau'& i=0,\\
+ pr\tau\tau'& i=1 .
+ \end{cases}
+\]
+
+At fixed marginals, increasing a covariance by $\xi$ adds
+$\xi\E[\Delta^2 b_i(J)]$ to the charge, where $J$ counts
+successes outside the pair and $\Delta^2 f(k)=f(k)-2f(k+1)+f(k+2)$.
+This expectation is nonnegative by
+\[
+ \Delta^2 b_i(k)\ge0\ (k\ge1),\qquad
+ r\Delta^2 b_i(0)+6p\Delta^2 b_i(1)\ge0.
+\]
+Indeed if $c=0$, at least $d-h\ge7$ independent direct trials
+remain after splitting. They give
+$\Prb(J=1)\ge6(p/r)\Prb(J=0)$. Thus one may raise all pair
+covariances to $\xi_i$. The coefficients of $Q$ remain
+nonnegative, as checked at the endpoints of the two influences
+using separate affinity.
+
+\textbf{The finite comparison.}
+The resulting charge is affine separately in all influences.
+For endpoints $0.36$ and $0.265$ let the respective counts be
+$u,v$, so $0.085u+0.055v\le U_{d,c}$. A zero endpoint gives
+an independent trial. For each $i$ multiply the ordinary
+binomial polynomial, the individual factors with probabilities
+$\eta_i$ and the polynomials $Q(\eta_i,\eta'_i,\xi_i)$ for pairs.
+Use all possible numbers of pairs of each of the three types.
+Shift by $c$, evaluate against $b_i$, then average with weights
+$r,p$. The excess over $\E\bar b(c+Z_{d-c})$ is at most
+$0.000014$ in the 691,186 cases with $3\le d\le95$,
+$[d\le17]\le c\le\min(d,22)$ and $u+v\le d-c$.
+For $c\ge23$ the costs are constant. For $d\ge96$ the estimate
+$\E\bar b(Z_{85})-\bar b(23)\le0.000014$ suffices even when
+all active neighbours are ignored.
+
+\newpage\phead{37}{A bound at a marked vertex}
+
+Here no assumption on the pattern of shared labels is needed.
+Let $h\ge1$ be the number of active neighbours, $S$ the number
+of their successes, and $K$ the number of successes among the
+remaining neighbours including $c$ forced ones. Thus
+$K\sim c+Z_{d-c-h}$. For a centre in $Y$ condition on its
+own status $i$ and use $B_k(t)=b_i(t)$. For a centre in $X$
+use
+\[
+ B_k(t)=b_0(t)-z_{d,d-h}(k)\delta(t).
+\]
+In the latter case $c=0$ and the private random variable at the
+centre remains independent given the direct labels. Its expected
+row charge is therefore $\E B_K(K+S)$.
+
+Put $j_k=\max(1,k)$ and define
+\[
+ f(k)=\min_{0\le l\le k}
+       \frac{B_l(j_l)-B_l(j_l+h)}{h}.
+\]
+Each $B_k$ is nonincreasing, constant on $\{0,1\}$ and convex
+from one onwards. The chord bound on $[j_k,j_k+h]$ gives
+\[
+ B_k(k+S)\le B_k(k)-Sf(k)+[k=0]f(0).
+\]
+For $k=0$ use the chord at $S$ when $S\ge1$ and the trivial
+bound when $S=0$. With the other random variables fixed,
+both $S$ and $f(K)$ are nonincreasing in the independent direct
+labels. By Harris's inequality \cite{harris} and independence
+of $K$ from the fixed variables we obtain
+\begin{equation}\label{markedexpectation}
+ \E B_K(K+S)\le \E B_K(K)-\E S\cdot\E f(K)+\Prb(K=0)f(0).
+\end{equation}
+
+At an active centre $\E S=hp$. Subtracting \eqref{markedexpectation}
+from $\E\bar b(Z_d)$ gives a lower bound for $G$. The
+1,026-case calculation also tests this bound for each feasible
+$d,h$ with $h>0$, giving $G+R_{dh}+0.352\ge w_d$.
+If $h=0$, the unmarked calculation already applies.
+
+For a centre in $Y$ the conditional means of $S$ are
+$hp+pT$ and $hp-rT$, where $T$ is the sum of influences.
+Among $h$ active neighbours let $u$ count those of degree at
+most 11. We have
+\[
+   0\le T\le0.36u+0.265(h-u),\qquad
+   0.085u+0.055(h-u)\le U_{d,c}.
+\]
+Use the largest feasible $u$ and both endpoints for $T$ after
+averaging \eqref{markedexpectation} over $i$. Here the minimum
+in $f(k)$ can use $l=k$ by convexity. The 19,828 triples
+$d,c,h$ with $1\le h\le\min(11,d-c)$ in the finite range of
+Section~36 give excess less than $0.352$. Outside that range
+the same tail estimates apply.
+
+\textbf{Summation.}
+The positive costs $C_d-w_d$ are nonincreasing. Combining the
+rows, cancellation in \eqref{transfercharge}, and
+$\Phi(F)\le\Phi(\varnothing)$ gives
+\[
+ \gamma_2\le
+ m\left(\sum_{d=3}^{54}(C_d-w_d)+52(0.000014)\right)+0.352b'
+ <14.99295m+0.352b'.
+\]
+Since $14.99295+0.352/50<15$, this proves
+Theorem~\ref{overlaps}.
+
+\textbf{Arithmetic.}
+The program \texttt{SparseAudit.py} checks the two active
+estimates, the conditional ratio, the marked costs and the total.
+It calls \texttt{TriangleAudit.py} for \eqref{blockcov} and
+\texttt{VerifySparse15.py} for the unmarked comparison in
+Section~36. Running the latter on its own gives a coarser bound
+$14.99491m+0.585b$ when $b$ counts endpoints of edges shared
+by any two counted cycles.
+
+\textbf{Charging each overlap separately.}
+For each vertex $v$ make a multigraph $J_v$ on $N(v)$. Each
+counted cycle through $v$ joins its two neighbours along the
+cycle. Let $\sigma_v=|E(J_v)|-\nu(J_v)$, the number of edges
+outside a maximum matching, and let $t_e$ count cycles using $e$.
+We have
+\begin{equation}\label{pricedoverlap}
+ \gamma_2<14.99295m+
+ \sum_{v\ {\rm marked}}\min(0.352,0.03634\sigma_v).
+\end{equation}
+Indeed consider just the row of $v$, retaining the centre's
+labels. Sharing a label between two neighbours produces an edge
+of $J_v$ for each shared label, with the centre's own label
+excluded. For each such edge outside a maximum matching, if
+the dependence remains, replace one active neighbour's use of
+that label by a fresh independent copy. This removes the
+dependence and creates none. At most $\sigma_v$ replacements
+leave only pairs and singletons. Two active neighbours still
+sharing a direct label would both share it with the corresponding
+direct neighbour, violating the matching condition. The unmarked
+calculation therefore applies, with every input count unchanged.
+
+For a single replacement use the same private random variable at
+the affected neighbour. The original row can cost more only if
+this neighbour changes from unselected to selected. The original
+label must be one and the fresh label zero. Averaging over the
+other labels, including the centre's status when relevant, gives
+probability $pr\tau$ for this change. The expected difference is
+thus at most
+\[
+  pr(0.36)\max_{i,k}(b_i(k)-b_i(k+1))\le0.03634.
+\]
+These comparisons are row by row and require no common modified
+sample. This proves \eqref{pricedoverlap}.
+
+Removing an edge incident to a vertex of degree at least two in
+$J_v$ reduces the sum of positive excesses over degree one by
+at least one. Continuing to a matching gives
+$\sigma_v\le\sum_{e\ni v}(t_e-1)_+$. Therefore at $q=15$ a
+counterexample must have
+\[
+       \sum_v\sigma_v>97m/500,\qquad
+       \sum_e(t_e-1)_+>97m/1000 .
+\]

@@ -1,0 +1,248 @@
+\newpage\phead{21}{Crossing matchings and marked rows}
+
+We return to the equality constraints for $q=4$. The next statement
+strengthens the edge-deletion bound of Theorem~\ref{small}. Call a
+vertex \emph{weak} in a cut if it has exactly two crossing neighbours.
+
+\begin{thm}\label{marked}
+If the minimum degree is at least three and $2\gamma_2=n$, every
+maximum cut has a perfect matching of crossing edges. With $w$
+weak vertices, $812w\ge350n-2573m$ and
+$576\tau(G)\ge303n-1942m$. At $n=8m$ this gives
+$w\ge227m/812$ and $\tau(G)\ge241m/288$.
+\end{thm}
+
+\textbf{A matching bound.}
+For any finite simple graph, fix a partition into $A,B$ and an
+exceptional set $T$ such that $A\cup T$ and $B\cup T$ both
+2-dominate. A vertex cover of the crossing edges outside $T$,
+together with $T$, also 2-dominates. Indeed, a vertex omitted
+from the union keeps all its neighbours in the opposite part
+and all its neighbours in $T$.
+
+Consequently the bipartite graph of these crossing edges has a
+matching of size at least $\gamma_2-|T|$. To see the equality
+of minimum cover size and maximum matching size, start at unmatched
+vertices on the left of a maximum matching. Follow unmatched
+edges to the right and matched edges to the left. No unmatched
+right vertex is reachable. The unreached left and reached right
+vertices cover every edge, with one vertex per matched pair.
+
+In particular any maximum cut admits a matching of size at least
+$\gamma_2-a$ avoiding all vertices of degree at most two. Take
+these vertices as $T$ and use Section~9. When $n=2\gamma_2$ every
+partition into two 2-dominating sets has a perfect crossing matching
+by taking $T=\varnothing$. This proves the matching assertion.
+
+\textbf{Two kinds of rows.}
+Use the notation of Section~11. Thus $A,B$ have size $n/2$, $t$ is the
+crossing degree, $d$ the original degree, $s=d-t$ and $3\le d<2t$.
+A weak vertex has $d=3$ and $s=1$. Every vertex with $s\ge2$ has
+a weak crossing neighbour. Otherwise removing that vertex from its
+own part leaves a smaller 2-dominating set.
+
+Take $A$ as rows and $B$ as columns. Each low column reserves
+two adjacent rows, granting permission to all its other neighbours.
+A qualifying row has no weak column neighbour and hence $s\le1$.
+Write $h$ for its number of neighbours among the high columns $P$.
+Use two sets of qualifying rows,
+\[
+ J=\{v:s_v=0,\ h_v\ge2\},\qquad
+ M=\{v:s_v=1,\ h_v\ge1\}.
+\]
+Call these ordinary and marked rows, respectively. Each marked row
+has a unique neighbour on its own side. Two adjacent marked rows
+form a pair.
+
+When exchanging rows for $D\subseteq P$, an ordinary row to be
+removed needs two neighbours in $D$. A single marked row, or each
+of two unpaired marked rows, needs only one. Its neighbour in $A$
+cannot be ordinary, and so it stays. Two paired rows need two
+neighbours each if both are removed. Low columns retain two rows
+in every such exchange.
+
+\textbf{Components seen by marked rows.}
+Consider the bipartite graph between $J$ and $P$, including isolated
+columns. A marked row touches a component if it has a neighbour
+there. No set $D\subseteq P$ covers more than $|D|$ ordinary rows.
+Otherwise the proof of Lemma~\ref{exchangecut}, starting at a
+smallest such $D$, would contradict $\gamma_2=|A|$.
+
+\emph{No column adjacent to a marked row lies on a cycle of this graph.}
+If such a column lies on a cycle, its columns form a set $D$
+covering $|D|$ ordinary rows and meeting a fixed marked row $v$.
+Choose a smallest nonempty set of columns with these two properties
+and put $b=|D|$.
+Represent each of the $b$ ordinary rows by an edge joining two of
+its neighbours in $D$, and mark a neighbour of $v$ as the root.
+Each component of this loopless multigraph has at most as many edges
+as vertices, hence exactly as many. It is connected, since the root
+component alone would otherwise suffice.
+
+If a column $z\in P\setminus D$ meets at least four of the chosen
+$b+1$ rows, colour three corresponding ordinary edges red if $z$
+meets $v$, and four otherwise. Colour the remaining edges black.
+With $l$ red edges there are at least $l$ black tree components.
+Exclude the root component from consideration if $z$ misses $v$.
+There remain at least three eligible black trees.
+
+For the union $U$ of any $k$ eligible trees with $|U|\ge2$, at least
+$k$ red edges lie inside $U$. Otherwise $(D\setminus U)\cup\{z\}$
+still meets $v$ and loses at most $|U|-k$ black and $k-1$ red rows.
+Red edges with one end outside $U$ still give covered rows via $z$.
+This contradicts minimality of $D$.
+
+Let $j\ge3$ be the number of eligible trees and $r$ the number
+of isolates among them. Each nontrivial tree needs an internal red
+edge. Each pair of isolates needs two red edges, so $r\le2$.
+Connecting the trees uses at least $j-1$ further edges and one more
+if the root component was excluded. With two isolates, one edge
+between them is surplus to a spanning tree. Thus even without the
+root exclusion we need
+\[
+ (j-r)+(j-1)+[r=2]\ge4
+\]
+red edges. Both cases are impossible. We can now exchange the
+$b+1$ rows for $D$ because each remaining high column loses at most
+three rows. This contradiction proves the claim.
+
+\emph{At most two marked rows touch one component, and two must
+form a pair.}
+Otherwise choose two unpaired marked rows touching the same
+component. Join them by a shortest path through that component.
+With $b$ columns it has $b+1$ rows, ordinary except at its ends.
+An unused high column meeting three path rows would shorten the
+path, since one of the three must be ordinary. Exchanging the path
+rows for the path columns now saves one vertex.
+
+\emph{Two marked rows touching a component have at most one common
+neighbour there.}
+Otherwise join the nearest two common columns by a shortest
+path through the component. Its $b\ge2$ columns cover both marked
+rows and all $b-1$ ordinary path rows. An unused high column meets
+at most two ordinary path rows by shortestness. If it meets two
+and also both marked rows, taking the path to the earlier of those
+ordinary rows and then this column gives a shorter pair of common
+columns. Hence again the exchange saves a vertex.
+
+\textbf{Counting incidences.}
+In a component with $p$ columns write $T$ for the columns having
+a marked neighbour. Delete $T$, keeping all ordinary rows. All
+edges incident to $T$ were bridges by the cycle exclusion. Thus
+the number of remaining components, including isolated rows, is
+$r=1+\sum_{z\in T}(\deg_J z-1)$. Indeed deleting the incident
+edges adds one component per edge, and then we delete $|T|$ isolated
+columns. This formula also gives zero if the original component
+was a single column in $T$.
+
+By Lemma~\ref{densitycut} each remaining component with $p'$
+columns and $j'$ ordinary rows has at most $2p'+j'-1$ edges.
+Otherwise a set of columns would cover more than its size.
+Restoring the deleted columns gives, for the original component,
+\[
+ \sum_{v\in J\text{ in the component}}(h_v-1)
+ \le 2(p-|T|)-r+\sum_{z\in T}\deg_J z
+ =2p-|T|-1 .
+\]
+The marked rows have at most $|T|+1$ incidences there, and at
+most $|T|$ unless a column is adjacent to two of them. Thus
+\begin{equation}\label{markcount}
+ W_*=\sum_{v\in J}(h_v-1)+\sum_{v\in M}h_v\le2|P|.
+\end{equation}
+
+For a vertex in either part let $i,j,k$ count its crossing neighbours
+of crossing degrees two, three and four, and let $L=i+j+k$.
+Write $M_2$ for weak marked rows and $M_5$ for marked rows with
+$t\ge5$. We also have
+\begin{equation}\label{markbonus}
+ W_*+\frac12\left(|M_2|-|M_5|-\sum_{p\in P,\ L_p\ge2}i_p\right)
+ \le2|P|.
+\end{equation}
+Indeed, ignore weak marked rows adjacent to any $p\in P$ with
+$L_p\ge2$, and those paired with a member of $M_5$. Each remaining
+weak marked row touches at least one component. None of the components
+it touches can contain a column adjacent to two marked rows.
+Otherwise one is our row and the other its partner. A partner with
+$t\le4$ would give $L_p\ge2$ at the common column, and one with
+$t\ge5$ was also excluded. Each such component therefore contributes
+at least one unit of slack to~\eqref{markcount}, and meets at most
+two remaining weak marked rows.
+
+\phead{22}{Two local inequalities for a maximum cut}
+
+Use the original independent uniform labels of Section~11, with
+no reassignment. The probability that a given row qualifies is at
+least
+\[
+ R=[i=0]\int_0^1 x^{2j}(3x^2-2x^3)^k\,dx .
+\]
+Put $c=\min(t,5)$ and $(n_2,n_3,n_4,n_5)=(i,j,k,h)$. For each
+choice of $u$ below take the indicated $D,C,B$. Use skew prices
+$P_{ab}=-P_{ba}$, listing $(a,b)$ in the order
+\[
+(2,3),(2,4),(2,5),(3,4),(3,5),(4,5).
+\] The function $f$ is given
+for degrees three through ten and then stays constant.
+\[
+\begin{array}{crrrl}
+\toprule
+u&D&C&B&P_{ab}\\
+\midrule
+s&288&140&70&303,338,583,70,264,142\\
+{}[t=2]&812&210&0&336,588,770,70,238,140\\
+\bottomrule
+\end{array}
+\]
+\[
+\begin{array}{crrrrrrrr}
+\toprule
+u&f(3)&f(4)&f(5)&f(6)&f(7)&f(8)&f(9)&f(10)\\
+\midrule
+s&-528&-286&72&142&212&264&303&303\\
+{}[t=2]&-441&-336&-140&94&168&238&294&350\\
+\bottomrule
+\end{array}
+\]
+In both cases the local estimate is
+\begin{equation}\label{markprice}
+\begin{aligned}
+ f(d)\le{}& Du-\sum_{a=2}^5 n_a P_{ca}
+     -[t\ge5](2C+Bi[L\ge2])\\
+ &+[h>0]R\big(C(h-1+[s>0])
+      +B([t=2]-[t\ge5,\ s=1])\big).
+\end{aligned}
+\end{equation}
+If $s\ge2$ then $i>0$ and $R=0$. Otherwise the coefficient of $R$
+is nonnegative, so we may replace $R$ by the actual probability of
+qualifying. Sum over all vertices. The prices cancel on crossing
+edges. The remaining terms beyond $Du$ have nonpositive sum by
+taking expectations in~\eqref{markbonus} for the first table row
+and~\eqref{markcount} for the second, in both orientations.
+
+To verify~\eqref{markprice} for $d\le10$, enumerate
+$\lfloor d/2\rfloor<t\le d$ and all $i+j+k\le t$, omitting $i=0$
+if $s\ge2$. This gives 2307 cases per table row.
+If $d>10\ge t$, lowering $d$ to ten cannot increase the right side.
+If $t>10$ and $L\le10$, replace $d,t$ by ten, keeping $i,j,k$.
+Only the term $Du$ and the credit involving $R$ can change, both
+downwards or unchanged. If $t>10$ and $L>10$ use
+\[
+ 11\min(P_{25}-B,P_{35},P_{45})-2C\ge f(10).
+\]
+The two nondecreasing functions now give
+\[
+ D\sum_v u_v\ge\sum_v f(d_v)\ge
+ (n-8m)f(10)+m\sum_{d=3}^{10}f(d)
+\]
+since every degree occurs at most $m$ times. The sums
+of the table rows for $f$ are $482$ and $227$. The first bounds
+$\sum_v s_v=2\tau(G)$, and the second counts weak vertices.
+This proves Theorem~\ref{marked}.
+
+\textbf{Verification.}
+The four declarations audited in \texttt{Match389.lean} check the
+cover and matching statements, including the perfect matching
+at $q=4$ under the equality hypotheses. The marked-row argument
+is on paper. The file \texttt{VerifyMarked4.py} in
+\texttt{checks/cuts} checks its local inequalities.
+\par

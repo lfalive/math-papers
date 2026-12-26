@@ -1,6 +1,6 @@
 # 用度数的最大重数估计二重支配数
 
-lfalive · 研究预印本 · [初版与现版 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
+lfalive · 2026-12-26 修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -20,7 +20,45 @@ $$
 \gamma_2 + 1\le m(q+a).
 $$
 
-这证明了 [Graffiti.pc 猜想 389a](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) 中第一四分位度数至少为 17 的情形。当 4 整除 $n$ 时取原定义中的第 $n/4$ 项，其余情形采用[上取整约定](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/)。该推论不覆盖下取整版本的一般情形，也不处理 $q<17$。
+这证明了 [Graffiti.pc 猜想 389a](https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/) 中第一四分位度数至少为 17 的情形。当 4 整除 $n$ 时取原定义中的第 $n/4$ 项，其余情形采用[上取整约定](https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/WrittenOnTheWallII/GraphConjecture389a/)。该推论不覆盖一般的下取整版本。
+
+## 低分位的结论
+
+本次修订覆盖两版的 $q\le4$ 与 $q\ge16$。一般情形尚余 $5\le q\le15$。[定理 5](Cuts.tex)证明 $q\le3$，并用分组抽样核验 $q=4$ 的小重数。$m\ge3$ 时，最大割把第 4 档反例归约到 $a=0$、$n=8m$、$\gamma_2=4m$。
+
+[定理 18、19 与推论 20](Anchor.tex)排除这种可能。对任意最小度至少为三的非空有限简单图，都有
+$$
+ n\le8m\quad\Longrightarrow\quad\gamma_2<3.997695m.
+$$
+有完美匹配时上界加强到 $\gamma_2<3.9974m$。先在每条匹配边的两端公平地选一点。若替换操作给被删点添了一个已选邻点，该点就只需另外一个邻点。采用最大匹配时，每个未匹配点独立抽签，额外费用至多 $0.07003$。对有低度点的图，取若干份高点诱导子图并在副本间恢复度数，得到逐度数的上界。第 5、6 档反例必须分别满足 $(n-a)/m>10.442$ 和 $(n-a)/m>12.9187$。
+
+[第 11 节](Reserve.tex)、[引理 8](Extension.tex)和[定理 13](Marked.tex)讨论最小度至少三且 $2\gamma_2=n$ 的等号情形。任一最大割都有跨边完美匹配。记恰有两个跨边邻点的点数为 $w$，使图成为二分图所需最少删边数为 $\tau$，则 $812w\ge350n-2573m$ 且 $576\tau\ge303n-1942m$。
+
+[定理 16 与推论 17](Secondary.tex)在最小度至少三、$n\le8m$ 且有完美匹配时给出独立的短环估计。无四边形时得到 $\gamma_2<3.9916m$。论证对完美匹配的边再做一次匹配。
+
+## 第 16 档的证明
+
+[定理 10 和推论 11](Pairs.tex)证明了两种四分位约定下的 $q=16$。更一般地，对任意最小度至少为三的非空有限简单图，即使图不连通，也有
+
+$$
+n\le56m \quad\Longrightarrow\quad \gamma_2<15.999m.
+$$
+
+在初选集上可以用 $h-1$ 个外部点换掉树分支上的 $h$ 个点。[定理 9](Trees.tex)与[费用估计](TreeCosts.tex)把 $q=17$ 的界加强到 $\gamma_2<16.893m+1.513a$，给出 $9\le q\le15$ 的阶数限制，并处理第 16 档的 $a>0$ 情形。
+
+当 $a=0$ 时，先最小化势函数确定必选顶点，再给一个二分子图的边分配分数权重并随机取整，对每条边的两端使用互补随机标签。[第 18 节](PairCosts.tex)控制邻点之间的相关性，[第 19 节](PairTotal.tex)合并费用期望。[附录](TreeRoots.tex)另用固定大小的样本和两个指定根复验 $m=2,3$ 的情形。
+
+[推论 12](LowCosts.tex)把每个低度点的费用改为一。$q=15$ 的反例必须有 $a=0$ 且 $50.33m<n\le52m$。$q=14$ 时须 $(n-a)/m>44.67$，若 $m\ge4$ 还须 $a=0$。$q=17$ 时进一步得到 $\gamma_2<16.702m+1.528a$。
+
+## 第 15 档对短环的限制
+
+把至少含一个度数不超过 17 的顶点的三角形，以及有一对对角顶点度数都不超过 17 的四边形的总数记作 $c_*$。[定理 14 与推论 15](ShortCycles.tex)说明，若最小度至少三且 $n\le52m$，则 $\gamma_2<14.9438m+0.0262c_*$。第 15 档反例因此须有 $c_*>281m/131$。特别地，围长至少五的图都已排除。带权版本还允许很多环共用一条被删的有向边。
+
+[定理 21](Triangle.tex)允许任意数量的三角形。只计上述四边形，记数目为 $c_4$，则 $\gamma_2<14.969m+0.023232c_4$，故须有 $c_4>4m/3$。若一条边位于两个指定短环中且其中至少一个是四边形，则标记两端。记不同标记点数为 $b'$。[定理 22](Sparse.tex)给出 $\gamma_2<14.99295m+0.352b'$。反例须有 $b'>m/50$ 和 $\sum_e(t_e-1)_+>97m/1000$，其中 $t_e$ 为经过边 $e$ 的指定短环数。
+
+[定理 23](Few.tex)列出第 5 至 15 档的低度点数上界。[推论 24](Three.tex)进一步将第 15 档重数二时限制到 104 阶，重数三时限制到 153 至 156 阶。原版要求 $4\mid n$，所以这两种重数各余一阶，分别为 104 与 156。第 14 档 $m\ge3$、第 13 档 $m\ge14$ 时还须 $a=0$。一般情形仍未解决。
+
+可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。2026-12-26 修订首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。
 
 ## 删点时如何允许一个例外
 
@@ -32,13 +70,46 @@ $$
 
 ~~~sh
 python paper/quartile-domination/checks/bound.py
+python -B paper/quartile-domination/checks/cuts/replay.py
+python -B paper/quartile-domination/checks/trees/Verify16.py
+python -B paper/quartile-domination/checks/trees/VerifyPairs16.py
+python -B paper/quartile-domination/checks/trees/Neighbourhoods.py
+python -B paper/quartile-domination/checks/trees/Verify15.py
+python -B paper/quartile-domination/checks/trees/VerifyGirth15.py
+python -B paper/quartile-domination/checks/trees/ShortAudit.py
+python -B paper/quartile-domination/checks/trees/VerifySecondary4.py
+python -B paper/quartile-domination/checks/trees/VerifyRows4.py
+python -B paper/quartile-domination/checks/trees/CycleAudit.py
+python -B paper/quartile-domination/checks/trees/VerifyAnchor4.py
+python -B paper/quartile-domination/checks/trees/AnchorAudit.py
+python -B paper/quartile-domination/checks/trees/Unmatched.py
+python -B paper/quartile-domination/checks/trees/VerifyTriangle15.py
+python -B paper/quartile-domination/checks/trees/TriangleAudit.py
+python -B paper/quartile-domination/checks/trees/TrianglePrices.py
+python -B paper/quartile-domination/checks/trees/VerifySparse15.py
+python -B paper/quartile-domination/checks/trees/SparseAudit.py
+python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
+python -B paper/quartile-domination/checks/trees/FewTable.py
+python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~
 
+- [完美匹配](checks/trees/VerifyAnchor4.py)按[参数表](checks/trees/Anchor4.json)检查 371 种行型和 14,911 个边配置。[独立复算](checks/trees/AnchorAudit.py)展开 15,461 种带类型的行。[未匹配点](checks/trees/Unmatched.py)另验 13,357 个混合边配置和两档阶数限制。第 28 至 31 节为纸笔证明加精确算术。
+- [四边形定价](checks/trees/TrianglePrices.py)和[二元多项式](checks/trees/TriangleAudit.py)检查 7,808 个活跃行、578 个协方差式与 88,046 个其他行。[重叠费用](checks/trees/SparseAudit.py)检查 1,026 个活跃行、19,828 个标记行和 691,186 个普通行。[表格归约](checks/trees/FewTable.py)与[指定根抽样](checks/trees/VerifyFewRoots.py)按[81 类剖面](checks/trees/FewRoots.json)核验低度点数上界。[三根抽样](checks/trees/VerifyThreeRoots.py)另验[527 类剖面](checks/trees/ThreeRoots.json)。定理 21 至 23 与推论 24 为纸笔证明加精确算术。
+- [Large389](lean/Large389.lean) 以另一套估计证明 $q\ge18$ 的情形，使用 50 种标号，最后按 $n=62m$ 和 $n=63m$ 分段。[Exact389](lean/Exact389.lean) 证明 $q=17,m=2$，并给出 $q=15,16,17$ 时反例的必要条件，特别是后两档均须 $a=0$。这两份证明均不依赖外部数值表。
+- [Small389](lean/Small389.lean) 证明 $q\le3$。[Tight389](lean/Tight389.lean) 证明 $q=4,m\ge3$ 的等号条件和等号情形下的跨边度严格界。两个文件及三个依赖共审计 9 项声明。
+- [第二次匹配](checks/trees/VerifySecondary4.py)、[局部条件](checks/trees/VerifyRows4.py)、[逐一枚举硬币结果](checks/trees/CycleAudit.py)以[树分支新权重](checks/trees/Weights4.txt)核验第 25 至 27 节的数值。匹配和抽样论证是纸笔证明。
+- [条件抽样](checks/trees/VerifyGirth15.py)和[独立复算](checks/trees/ShortAudit.py)逐一核对 985 个活跃点配置与 89,445 个其余点配置。后者按度数分别保留额外费用。图论和条件独立性使用纸笔论证。
+- [Match389](lean/Match389.lean) 核验点覆盖、匹配和完美匹配的四项声明。[标记行核验](checks/cuts/VerifyMarked4.py)对两组参数各检查 2307 条局部不等式。标记行计数采用纸笔论证。
+- [Extend389](lean/Extend389.lean) 另核对引理 8、三度邻点限制和 $3n/8$ 界三项声明。
+- [树分支核验](checks/trees/Verify16.py) 检查 1,885 个局部行型、[积分权重](checks/trees/Weights16.txt)、证明所用的固定样本大小及[九种两根方案](checks/trees/Root16.json)。换点、概率不等式和归约至有限行型使用纸笔证明。
+- [相关抽样核验](checks/trees/VerifyPairs16.py) 检查费用差分、取整收益与最终系数。[独立子集展开](checks/trees/Neighbourhoods.py) 对 1,447 个带标记图直接复算两个概率多项式。定理 10 和推论 11 由纸笔与精确算术共同支持，尚无完整 Lean 证明。
+- [低度点费用](checks/trees/Verify15.py) 检查推论 12 的系数及 108 阶图的一根抽样。
+- [割与分组核验](checks/cuts/replay.py) 依次检查 $m=2,3,4,5$ 的全部配置覆盖、分组抽样及 2611 条有理价格不等式，无需求解器。换点引理、名额再分配和概率估计使用纸笔证明，定理 5 尚未整体形式化。
 - [bound.py](checks/bound.py) 检查 211 个网格点和 83,767 组度数情形，包括网格最右端的单独检验。程序用浮点对数提出整数候选，再用整数不等式独立复验。全部接受条件使用整数或分数，无需参数表或求解器。
 - [QuartileDomination.lean](lean/QuartileDomination.lean) 核验有限加权协方差、分层和中心条件平均、指数估计以及最后的整数推论。
 - [Check.lean](checks/Check.lean) 合并条件平均不等式，并在给定小数系数上界与度数计数的前提下推出四分位结论。共输出七项声明的公理依赖。
 - 图上的选点构造、删除过程中保留的条件、概率输入、超图横截集引理和级数尾界均有纸笔证明。图上的线性界尚未完整形式化。
 
-OpenAI Codex 协助了数学推导、写作和核验。这是一篇未经同行评审的预印本。
+OpenAI Codex 协助了数学推导、写作和核验。本稿未经同行评审。

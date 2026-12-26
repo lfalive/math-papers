@@ -1,0 +1,123 @@
+\newpage\phead{39}{Three roots and equal closed neighbourhoods}
+
+\begin{cor}\label{three}
+In Theorem~\ref{lowtable}, the upper bound on $a$ drops to zero
+at $q=13$ for $m\ge14$ and at $q=14$ for $m\ge3$.
+At $q=15$ one needs $n=104$ when $m=2$ and
+$153\le n\le156$ when $m=3$. Thus the original version with
+$4\mid n$ has only one remaining order at each of these two
+multiplicities.
+\end{cor}
+
+Keep $N,L,U$ as in Section~38. The additional exclusions needed are
+\[
+\begin{array}{cccrr}
+\toprule
+ q&m&a&N&L\\
+\midrule
+15&2&0&103&30\\
+15&3&0&152&45\\
+14&3&1&\le147&44\\
+13&14&1&\le619&195\\
+\bottomrule
+\end{array}
+\]
+For the last two lines, padded sampling with $(u,m,s)=(145,3,43)$
+and $(618,14,194)$ suffices up to the corresponding $u$. If
+$N=146$ in the third line, the ceiling rule forces three vertices
+of degree three. Choose one as root with $y$ high neighbours.
+If $y<3$ omit the root, sample $[y>0]$ high neighbours and
+42 other high vertices. For $y=3$ mix the plans $(0,2,41)$
+and $(1,0,43)$ equally. The one-root calculation gives an
+upper bound below $43.971$.
+
+We are left with the largest $N$ in each line. At $N=103,147,619$
+each degree from three to $q$ occurs exactly $m$ times. At
+$N=152$ at least 38 of the 39 available places through degree
+15 are used, so each degree from three through 15 occurs at
+least twice.
+
+\textbf{Three-root sampling.}
+Prescribe three roots and use the group count of Section~38
+with eight groups. Label the groups by the sum of weights $1,2,4$
+of the adjacent roots. Write $r=(r_1,r_2,r_3)$ for the numbers
+of high neighbours of the roots, $e=(u,v,w)$ for adjacency
+indicators of pairs $12,13,23$ and $g=(x,y,z,o)$ for the sizes
+of groups $3,5,6,7$. Groups $1,2,4$ then have sizes
+\[
+ r_1-u-v-x-y-o,\quad r_2-u-w-x-z-o,\quad r_3-v-w-y-z-o .
+\]
+Group zero contains all other nonroots of high degree. Cap the
+representative count at 54, setting $p_{54}=0$. Retain all
+adjacencies to roots and nonzero groups. Together these have
+at most 15 vertices and group zero has at least 87, so only
+the representatives in group zero need adjustment.
+
+If a nonroot in group $j$ has the same closed neighbourhood as
+root $i$, it is a true twin. We can remove it from the group
+and degree totals for the price bound while keeping it in the
+sampling population. If the plan selects root $i$ with indicator
+$a_i$ and gives the root $K_i$ selected neighbours, the twin's
+neighbour count is $K_i+a_i$ minus its own selection indicator.
+The latter has mean $h_j/s_j$, giving the exact expected cost.
+
+\newpage\textbf{Choosing the roots.}
+Normally $r=(3,3,4)$ and none has a low neighbour. Call
+$e=(1,0,0)$, $g=(2,0,0,0)$ special. Here the two cubic roots
+are true twins and their common closed neighbourhood misses
+that of the third root. For interchangeable cubic roots use the
+lexicographic order $(v,y)\le(w,z)$.
+
+At $N=152$ use every profile. At $N=619$ at least twelve
+vertices of each root degree have no low neighbour. Since a
+class of cubic true twins has size at most four, choose two
+from different classes, avoiding the special profile.
+
+At $N=147$, if a cubic vertex has a low neighbour, choose it
+first. There is only one low vertex, meeting at most two high
+vertices, so choose the remaining roots with no low neighbour.
+Use all profiles for $r=(2,3,4)$. Otherwise fix a degree-four
+root with no low neighbour and choose two cubic roots avoiding
+the special profile if possible. If impossible, all three cubic
+vertices are true twins. Charge the third one separately in
+group three.
+
+At $N=103$ try either degree-four vertex with the two cubic
+roots. If both choices are special, use a cubic root and the two
+degree-four vertices. Its twin is in group one. Now
+$e=(0,0,w)$ and $g=(0,0,z,0)$. Check every possibility except
+$(w,z)=(1,3)$.
+
+In the last case the degree-four vertices are also true twins.
+Choose roots of degrees three, four and five. The first two
+have disjoint closed neighbourhoods. Thus $e=(0,v,w)$ and
+$g=(0,y,z,0)$, with the twins of the first two roots in
+groups $1+4v,2+4w$ respectively. Here
+\[
+      v\le y\le2,\qquad w\le z\le3,\qquad v+w+y+z\le5.
+\]
+Indeed if $v=1$ then one of the two remaining neighbours
+of the first root is its twin, adjacent to the third root.
+If $v=0$, that twin cannot be a common neighbour. The same
+argument gives the bounds on $z$.
+
+\textbf{Numerical certificates.}
+The program \texttt{VerifyThreeRoots.py} generates the required
+profiles, matches them with \texttt{ThreeRoots.json} and checks
+each total with integer arithmetic. It uses the same degree
+price bound as for two roots, with the reservations for all
+roots and separately charged twins. The final column rounds
+up in units of $10^{-10}$.
+\[
+\begin{array}{rrrr}
+\toprule
+ N&\text{Profiles}&\text{Row configurations}&10^{10}\cdot\text{bound}\\
+\midrule
+103&137&1076244&299987720235\\
+147&191&883107&439996066834\\
+152&100&532369&449724538757\\
+619&99&530481&1949777809218\\
+\bottomrule
+\end{array}
+\]
+Every bound is strictly below $L$, proving Corollary~\ref{three}.

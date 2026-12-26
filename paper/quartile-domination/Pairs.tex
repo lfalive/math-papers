@@ -1,0 +1,160 @@
+\phead{16}{Choosing the initial set by a dependent sample}
+
+We prove the following general bound. It does not require a
+connected graph or a hypothesis on the quartile.
+
+\begin{thm}\label{paired}
+Let $G$ be a nonempty finite simple graph with minimum degree
+at least three and maximum degree multiplicity $m$. If $n\le56m$
+then
+\[
+ \gamma_2(G)<15.999m.
+\]
+\end{thm}
+
+\begin{cor}\label{sixteen}
+In the setting of Section~1, if $q=16$ then
+$\gamma_2(G)+1\le m(16+a)$.
+\end{cor}
+
+\begin{proof}
+For $a>0$ use the estimate at the end of Section~15.
+For $a=0$ the quartile gives $n\le56m$. Apply
+Theorem~\ref{paired} and use integrality.
+\end{proof}
+
+The independent sample in Section~15 falls just short for $a=0$.
+We will correlate the selections at opposite ends of certain
+edges. To find enough usable edges we first decide which vertices
+to force into the sample. The proof of Theorem~\ref{paired}
+occupies Sections~16--19.
+
+\textbf{A potential for the forced vertices.}
+Write $b_i(k)=b_{i,\min(k,K)}$, $\alpha=1-I=0.6322573143$ and
+$\delta=b_0-b_1$. By \eqref{treecost}, for every $S\subseteq V$
+\begin{equation}\label{fcost}
+ \gamma_2(G)\le f(S)=\alpha|S|
+   +\sum_v b_{[v\in S]}(|N(v)\cap S|).
+\end{equation}
+Use the parameters
+\[
+ Q=527/1000,\quad p=Q^2,\quad r=1-p,\quad \rho=(2Q-1)/p.
+\]
+The two rows and $\delta$ are nonnegative and nonincreasing.
+For $\Delta^2 b(k)=b(k)-2b(k+1)+b(k+2)$, direct calculation gives
+\begin{equation}\label{curvature}
+ \Delta^2 b_i(k)\ge0 \quad(k\ge1),\qquad
+ r\Delta^2 b_i(0)+6p\Delta^2 b_i(1)\ge0,\qquad i=0,1.
+\end{equation}
+
+Let $Z_d$ have distribution $\operatorname{Bin}(d,p)$ and put
+$\bar b=r b_0+p b_1$. The cost per vertex in the original
+independent sample at rate $p$ is $C_d=p\alpha+\E\bar b(Z_d)$.
+Use positive credits $w_d$ at degrees 3 through 16 as follows,
+with zero credit elsewhere.
+\[
+\begin{array}{crrrrrrr}
+\toprule
+d&3&4&5&6&7&8&9\\
+10^6w_d&10306&17168&19542&20069&20875&19988&18736\\
+\midrule
+d&10&11&12&13&14&15&16\\
+10^6w_d&17283&15740&14185&12672&11236&9898&8655\\
+\bottomrule
+\end{array}
+\]
+
+For $F\subseteq V$, write $\E_F$ for expectation with $F$ selected
+and the other vertices sampled independently at rate $p$. A vertex
+$x$ is active if $x\notin F$, it has no neighbour in $F$, and its
+degree $d_x$ is between 3 and 16. Let $X=X(F)$ be the active set.
+Choose $F$ minimizing
+\[
+ \Phi(F)=\E_F f(S)-\sum_{x\in X(F)} w_{d_x}.
+\]
+For $3\le d\le16$ define
+\[
+ T_d=\alpha-\E\delta(Z_d)+w_d/r,\qquad
+ L_d=\E\big(\bar b(Z_{d-1})-\bar b(Z_{d-1}+1)\big)-w_d/r .
+\]
+For every $u\notin F$ we claim
+\begin{equation}\label{pressure}
+ \sum_{x\in N(u)\cap X}L_{d_x}\le
+ \begin{cases}
+ T_{d_u},&u\in X,\\
+ \alpha,&u\notin X.
+ \end{cases}
+\end{equation}
+Compare $\Phi(F)$ with $\Phi(F\cup\{u\})$. Only when $u$ would
+have been absent, an event of probability $r$, can the cost change.
+The cost at $u$ then increases by
+$\alpha-\delta(|N(u)\cap S|)\le\alpha$. Its conditional mean
+increase for active $u$ is $\alpha-\E\delta(Z_{d_u})$.
+Neighbouring charges do not increase. Each active neighbour $x$
+saves $L_{d_x}+w_{d_x}/r$ in conditional expectation since its
+other neighbours are outside $F$ and sampled independently of $x$.
+The credits lost are exactly those of the active neighbours and
+of $u$ itself if active. Minimality, after division by $r$,
+proves \eqref{pressure}.
+
+Direct substitution of the rows gives
+\begin{equation}\label{smallcondition}
+ 0<A_d:=2L_d/\alpha<1,\qquad
+ \max(T_3,T_4)<\min\left\{2\min_{3\le d\le16}L_d,\
+                                  \min_{3\le d\le11}L_d\right\}.
+\end{equation}
+In particular an active vertex of degree three or four has at
+most one active neighbour, and any such neighbour has degree at
+least twelve.
+
+\phead{17}{Rounding edge weights and sampling vertices}
+
+Use edges from $X$ to $Y=V\setminus(F\cup X)$, except those whose
+ends have a common active neighbour of degree three or four.
+Let $h_x$ be the number of usable edges at $x\in X$. Give each
+such edge weight $\min(A_{d_x},2/h_x)$, assigning nothing if
+$h_x=0$. At $x$ the total weight is $t_x=\min(2,h_xA_{d_x})$.
+At each vertex of $Y$ it is at most two by \eqref{pressure}.
+
+There is a random bipartite subgraph $H$ in which every edge has
+its prescribed marginal probability and each degree equals the
+floor or ceiling of the incident weight sum. We recall the
+dependent rounding argument of \cite{round}. In the graph of
+fractional edges choose a simple even cycle if possible. Otherwise
+take a path between leaves of a nontrivial tree component.
+Alternately increase and decrease edge weights by one common
+amount. Internal sums are unchanged. Each path endpoint has just
+one fractional edge, so keeping this edge in $[0,1]$ preserves the
+original rounding interval. In either direction move until a
+weight becomes integral, choosing probabilities of the two
+directions to make the mean change zero. Each step fixes at least
+one further edge permanently. This proves the assertion by taking
+expectations, and $H$ has maximum degree at most two.
+
+\textbf{Complementary tests.}
+Conditional on $H$, assign independent uniform labels $U$ in
+$[0,1]$ to its edges. The two ends test $U$ and $1-U$ respectively,
+with threshold $Q$. A test passes below or at threshold. A vertex
+outside $F$ is selected if it passes every test assigned to it,
+with the following supplements and exceptions.
+\begin{itemize}
+\item A vertex of $H$-degree two uses just the two tests.
+\item A vertex of $H$-degree one uses one additional independent
+test at threshold $Q$. If it is active of original degree three
+or four, it uses only its edge test, with threshold changed to $p$.
+\item A vertex of $H$-degree zero uses just one independent test
+at threshold $p$.
+\end{itemize}
+All extra labels are independent of one another and of the edge
+labels. The vertices of $F$ are selected unconditionally.
+
+Each unforced vertex still has probability $p$ of being selected.
+On an ordinary edge both tests pass with probability $2Q-1$,
+a factor $\rho$ times the product of the two probabilities. On
+an exceptional edge they cannot both pass since $Q+p<1$. Thus
+for any $U\subseteq V\setminus F$,
+\begin{equation}\label{joint}
+ \Prb(U\subseteq S\mid H)=p^{|U|}\prod_{e\in E(H[U])}\rho_e,
+ \qquad \rho_e\in\{0,\rho\},
+\end{equation}
+by multiplication over independent labels.

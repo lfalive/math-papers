@@ -26,6 +26,16 @@ lfalive · 2026-12-26 预印本 · [版本](../../VERSIONS.md#total-colours) · 
 
 核验包还证明了[定理 1](lean/FourMatchingColors.lean)、[定理 5 和定理 6](lean/Fans.lean)、[带符号避值引理](lean/AvoidRows.lean)和[两条](lean/CenterGraph.lean)[相关割判据](lean/ParityMatchingSum.lean)。定理 2 合并放宽后的条件有纸笔证明。
 
+## 什么样的指定得分能够实现
+
+[定理 8](FixedTotals.tex)适用于任意有限简单图。先核对每点红蓝得分之和，排除两色同时打平的边，再扣掉因一色打平而强制指定颜色的边。假定红蓝剩余名额 $R,B$ 都非负，自由边组成 $J$。对任意点集 $S$，逐一统计外部每个点在 $J$ 中连向 $S$ 的边数，各点超出红名额的正部之和不超过 $S$ 的蓝名额之和。这项单集合判据既必要又充分。还可以等价地给自由边赋实数权重，使各点权重和落在宽度至多为一的指定区间。
+
+割判据应用了经典的度约束子图理论。论文用匹配和有向圈取整给出直接证明，允许借对角格翻转顶点颜色来处理奇圈。任意图上怎样选出满足条件的得分仍待解决。
+
+[定理 9](paper.pdf#page=16)考虑 $t$ 个不交三角形与 $3t-1$ 个独立点之间所有连边都存在的图，$t\ge2$。要求每个三角形上的三个红得分连续成段，允许各自任取起点和顺序。独立侧最大红得分最小恰好为 **2**。证明给出达到 2 的染色，也排除了部分使用独立集分层后平移得分的方案。
+
+[新增证明](scores/lean)覆盖[剩余名额判据](scores/lean/Residual.lean)、[消去第二个点集](scores/lean/OneCut.lean)、[实数权重版本](scores/lean/Intervals.lean)与[上界及其最优性](scores/lean/JoinSharp.lean)。新增的匹配模块使用 `ScoreAssign.lean`，以区分原证明中的 `lean/Assign.lean`。[第二套复验脚本](scores/checks/Replay.py)覆盖 22 个模块及 33 次公理检查。
+
 ## 复验
 
 [源码与日志归档](checks/DegreeFour.zip) · [复验脚本](verify.py) · [引用信息](CITATION.cff)
@@ -35,8 +45,10 @@ Lean 4.36.0 已从空目录重编 55 个模块。120 次公理检查只涉及 `p
 ```sh
 python -B paper/total-colours/verify.py
 lake env python -B paper/total-colours/verify.py --replay
+python -B paper/total-colours/scores/checks/Replay.py
+lake env python -B paper/total-colours/scores/checks/Replay.py --replay
 cd paper/total-colours
 tectonic paper.tex
 ```
 
-初稿、首次公开和首次标为预印本均为 2026 年 12 月 26 日。OpenAI Codex 协助完成数学推导、写作和核验。预印本尚未经同行评审。
+初稿、首次公开、首次标为预印本及给定得分修订均为 2026 年 12 月 26 日。OpenAI Codex 协助完成数学推导、写作和核验。预印本尚未经同行评审。

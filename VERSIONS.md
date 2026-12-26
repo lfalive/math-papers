@@ -312,6 +312,9 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/096ac274d68ed6f4cdafbeac5d24107ff3d759eb/paper/paired-rulers/paper.pdf) | 2026-12-18 | [22:14:59](https://github.com/lfalive/math-papers/commit/096ac274d68ed6f4cdafbeac5d24107ff3d759eb) | 22:15:01 | Exact worst-case extension cost for distinct nonzero even offsets, with extremizers.<br>给出互异非零偶偏移下的精确最坏延拓代价及等号构造。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/7534379a314aae0d5820f7a71c6103153f146622/paper/paired-rulers/paper.pdf) | 2026-12-26 | [19:47:06](https://github.com/lfalive/math-papers/commit/7534379a314aae0d5820f7a71c6103153f146622) | 19:47:12 | Simultaneous extensions in finite tests, optimal block size and residual-list bounds. The new Lean development covers 37 modules.<br>任意有限检验集上的多行延拓、最优分组数及余表上界。新增 37 个 Lean 模块。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/7534379a314aae0d5820f7a71c6103153f146622/paper/paired-rulers) · [GitHub push 56772214692](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `1b6d646af54e81ae3407145e97a8c9a42afdc9b4bedb4ea8d9eeb73ba7821978`
 
 <a id="topic-goldbach"></a>
 

@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals"]
 
 [[require]]
 name = "mathlib"
@@ -162,3 +162,8 @@ name = "ClassTwoSums"
 srcDir = "paper/class-two-sums/lean"
 roots = ["SeriesAudit"]
 moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true", "-DmaxSynthPendingDepth=3", "-DmaxHeartbeats=4000000"]
+
+[[lean_lib]]
+name = "FixedTotals"
+srcDir = "paper/total-colours/scores/lean"
+roots = ["JoinSharp"]

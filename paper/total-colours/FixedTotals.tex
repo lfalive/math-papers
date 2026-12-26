@@ -1,0 +1,146 @@
+\titlepart{An exact test for fixed scores}
+
+There is a second way to separate the difficulty of finding the scores
+from that of realizing them. In this section the graph $G$ is arbitrary.
+Prescribe nonnegative integers $r_v,b_v$ for the red and blue scores at
+each vertex, and impose the following local tests.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $r_v+b_v=d(v)+1$ at every vertex. No edge ties in both scores.
+\item An edge tying in blue must be red, and vice versa. Subtract
+the forced red and blue incidences from the respective scores to get
+$R_v,B_v$. Both must be nonnegative.
+\end{enumerate}
+Let $J$ consist of the remaining edges, on which neither score ties.
+Then $R_v+B_v=d_J(v)+1$. Write $R(T)=\sum_{v\in T}R_v$, and similarly
+for $B$. Let $e_J(S,T)$ count the edges between disjoint sets $S,T$.
+
+\begin{thm}\label{fixed}
+Under the local tests the following are equivalent.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item There is a locally irregular total colouring with these scores.
+\item For every two disjoint vertex sets $S,T$,
+\[
+                     e_J(S,T)\le B(S)+R(T).
+\]
+\item For every vertex set $S$, with $d_S(v)=\abs{N_J(v)\cap S}$,
+\[
+             \sum_{v\notin S}\max(0,d_S(v)-R_v)\le B(S).
+\]
+\item There are weights $x_e\in[0,1]$ on the undirected edges of $J$
+with $\max(0,R_v-1)\le\sum_{e\ni v}x_e\le R_v$ at every vertex.
+\end{enumerate}
+\end{thm}
+
+Condition 2 is the classical two-set factor inequality for the interval
+$[R_v-1,R_v]$. See Heinrich, Hell, Kirkpatrick and Liu~\cite{HHKL}
+for the strict-interval case and a one-set reduction. To apply the
+usual nonnegative bounds directly, first delete vertices with zero
+remaining red or blue quota, forcing all their free incidences to the
+opposite colour. For example, when $R_v=0$, subtract one from $B$
+on its neighbours. Condition 2 persists by adjoining $v$ to $T$ in
+the old inequality. The new quotas are nonnegative by the same test
+on singletons. The case $B_v=0$ is symmetric. What follows gives a
+direct proof including these extremes and explains how the vertex
+colours resolve odd cycles.
+
+\newpage
+\begin{proof}
+Fixing $S$ and maximizing $e_J(S,T)-R(T)$ over $T$ disjoint from
+$S$ gives condition 3, by taking just the vertices outside $S$
+with $d_S(v)>R_v$. Hence 2 and 3 are equivalent.
+A colouring gives 4 by taking the indicators of free red edges.
+Conversely, split each crossing edge of weight $x$ into a charge
+of $1-x$ to its endpoint in $S$ and a charge of $x$ to the endpoint
+in $T$. The totals charged are at most $B(S)$ and $R(T)$, proving 2.
+
+Assume 2. Let $A$ be the adjacency matrix of $J$ with all diagonal
+entries set to one. Write $A(X,Y)$ for the sum on $X\times Y$ and use
+bars for complements. We claim that
+\begin{equation}\label{matrixcut}
+                 R(S)\le R(T)+A(S,\overline T)
+\end{equation}
+for arbitrary $S,T$. This is 2 for disjoint sets since the row
+capacities are $R+B$. Removing their intersection from both sets
+preserves $R(S)-R(T)$ and can only decrease the matrix term. Indeed,
+put $Z=S\cap T$. The new term gains $A(S\setminus T,Z)$ but loses
+$A(Z,\overline T)$, at least as large by symmetry.
+
+For each row $v$, request $R_v$ of its allowed cells. For each column
+$v$, request $B_v$ of its allowed cells. Each cell may serve only one
+request. For rows in $S$ and columns in $T$ the available union has
+size $A(S,\overline T)+R(T)+B(T)$, so~\eqref{matrixcut} gives Hall's
+condition even for arbitrary subfamilies of requests. Total demand
+equals total capacity. Colour the row allocations red and the column
+allocations blue. The binary red matrix has row and column sums $R$
+and lies under $A$.
+
+Choose such a matrix with as few asymmetric pairs as possible. Draw an
+arc $u\to v$ for a red entry $uv$ whose transpose is blue. The resulting
+digraph is balanced and, if nonempty, contains a simple directed cycle.
+Replace its pairs by symmetric pairs in alternating colours. On an
+even cycle every affected row and column still sees one red entry on
+the cycle. On an odd cycle, use the same colour for both pairs at one
+exceptional vertex, namely the old colour of its diagonal. Then flip
+that diagonal. This restores the two sums there too. In either case
+the number of asymmetric pairs drops, a contradiction.
+
+Now the diagonal gives the vertex colours and the symmetric off-diagonal
+pairs give the free edge colours. Return the forced edges. The prescribed
+scores and every required comparison follow.
+\end{proof}
+
+The intermediate matrix may equivalently be real with entries between
+zero and $A$ and both margins $R$. Rectangle summation yields
+\eqref{matrixcut}, and the argument produces a binary symmetric witness.
+
+\newpage
+\titlepart{An obstruction to consecutive triangle scores}
+
+Deng and Qiu~\cite{DQ} use successive maximum independent sets to
+realize layer indices as total weights. On regular graphs this type
+of weighting yields a locally irregular total colouring, as explained
+in~\cite{FG}. Outside the regular case, even a separate shift on
+each equal-degree component can be too restrictive.
+
+For $t\ge2$ let $G_t$ be the join of an independent set $L$ of $3t-1$
+vertices and $t$ disjoint triangles. The degrees are $3t$ and $3t+1$,
+respectively. Here $H$ consists of the triangles and isolated vertices.
+Ask that the red scores in each triangle be three consecutive integers,
+in any order and starting anywhere, independently for each triangle.
+
+\begin{thm}\label{sharpjoin}
+Among locally irregular two-colour total colourings of $G_t$ satisfying
+this requirement, the minimum possible $\max_{v\in L}r_v$ is two.
+\end{thm}
+\begin{proof}
+Suppose $r_v\le1$ on $L$. Write $a=\sum_{v\in L}r_v$, so at most
+$a\le3t-1$ red edges run from $L$ to triangles. Whenever a triangle
+vertex has red score $r_v+1$ for $v\in L$, its blue score equals $b_v$,
+forcing a red edge from $v$.
+
+If $a=0$, each triangle score is at most three, since only the two
+internal edges and the vertex itself can be red. Three consecutive
+scores therefore include one, impossible by the forced edge rule.
+Otherwise pick a triangle receiving at most two red edges from $L$.
+It must contain score two. Indeed, omitting two would require scores
+at least $3,4,5$ and hence at least three incoming red edges.
+All $a$ vertices of score one in $L$ must send a red edge into
+this triangle. Thus $a\le2$. Every triangle now receives at most two
+red edges, so every triangle contains score two. Each score-one
+vertex in $L$ needs at least $t$ red incidences, a contradiction.
+
+To attain two, colour all of $L$ blue. Choose a special triangle on
+which just one vertex is red and all internal edges are blue. Join
+two designated vertices of $L$ by red edges to the same blue vertex
+of this triangle. This gives triangle scores $0,1,2$.
+Partition the rest of $L$ into triples, one per remaining triangle.
+Colour each remaining triangle entirely red. From its triple send
+red edges to the three triangle vertices from, respectively, one
+member, the other two members and all three members. This gives
+scores $4,5,6$. Make all other edges blue.
+
+The scores in $L$ are one for the designated vertices and two for
+the rest. All red edges have unequal red scores. The only cross
+edges tying in blue are precisely the two red edges to the special
+triangle. Within any triangle the blue scores are distinct as well.
+\end{proof}

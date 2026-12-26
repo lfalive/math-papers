@@ -8,7 +8,7 @@ In the colouring problem, each edge distinguishes its ends by counting its own c
 
 ### [Two locally irregular total colours from a cut of the same-parity edges](../paper/total-colours/README.md)
 
-Retain only the edges whose endpoint degrees in the original graph $G$ have the same parity. If the resulting graph $H$ has maximum degree at most four, then a locally irregular total colouring of $G$ with two colours exists. The degrees of $G$ can be arbitrarily large. Theorem 7 has both a paper proof and a Lean proof.
+Retain only the edges whose endpoint degrees in the original graph $G$ have the same parity. If the resulting graph $H$ has maximum degree at most four, then a locally irregular total colouring of $G$ with two colours exists. The degrees of $G$ can be arbitrarily large. The revision adds a fixed-score test on every graph and a sharp score bound on triangle joins. Theorems 7–9 have paper and Lean proofs.
 
 [Preprint](../paper/total-colours/paper.pdf) · [Lean theorem](../paper/total-colours/lean/FourColors.lean) · [Verification](../paper/total-colours/verify.py) · [Versions](../VERSIONS.md#total-colours)
 
@@ -36,7 +36,7 @@ The first preprint treats $q=d_{\lceil n/4\rceil}\ge17$ in Graffiti.pc 389a. The
 
 ### [用同奇偶边子图的割构造局部不规则二色全着色](../paper/total-colours/README.zh.md)
 
-在原图 $G$ 中只保留两端度数奇偶相同的边。若所得子图 $H$ 最大度至多四，则 $G$ 有局部不规则二色全着色，原图度数无上限。定理 7 同时有纸笔证明和 Lean 证明。
+在原图 $G$ 中只保留两端度数奇偶相同的边。若所得子图 $H$ 最大度至多四，则 $G$ 有局部不规则二色全着色，原图度数无上限。修订版补入适用于任意图的指定得分判据及三角形簇上的精确得分限制。定理 7 至 9 均有纸笔证明和 Lean 证明。
 
 [预印本](../paper/total-colours/paper.pdf) · [Lean 定理](../paper/total-colours/lean/FourColors.lean) · [复验](../paper/total-colours/verify.py) · [版本](../VERSIONS.md#total-colours)
 

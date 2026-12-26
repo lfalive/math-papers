@@ -26,6 +26,16 @@ The [paper of Flaszczyńska et al.](https://arxiv.org/abs/2603.13178v1) proves t
 
 The package also proves [Theorem 1](lean/FourMatchingColors.lean), [Theorems 5 and 6](lean/Fans.lean), [signed avoidance](lean/AvoidRows.lean) and two [related](lean/CenterGraph.lean) [cut criteria](lean/ParityMatchingSum.lean). The combined relaxation in Theorem 2 has a paper proof.
 
+## Which prescribed scores are possible?
+
+[Theorem 8](FixedTotals.tex) applies to every finite simple graph. Prescribe both scores at each vertex, check their total, rule out ties in both colours on one edge and subtract the incidences forced by ties in one colour. Let $R,B$ be the nonnegative red and blue quotas left and $J$ the free edges. For each set $S$ count the neighbours in $S$ of every outside vertex, using just $J$. The sum of the positive excesses over their red quotas must be at most the total blue quota in $S$. This single-set condition is also sufficient. A separate equivalent test uses continuous edge weights with intervals of width at most one.
+
+The cut test is an application of classical degree-constrained subgraph theory. The paper includes a direct proof by matching and rounding directed cycles. The diagonal cells let us change vertex colours on odd cycles. Finding scores for all graphs remains open here.
+
+[Theorem 9](paper.pdf#page=16) considers the join of $t$ disjoint triangles with $3t-1$ independent vertices for $t\ge2$. Require the three red scores on each triangle to be consecutive, allowing a separate starting point and order for every triangle. Then the least possible maximum red score on the independent side is **two**. The proof supplies a colouring attaining two, and excludes a family of choices based on shifted layers of independent sets.
+
+The [new proofs](scores/lean) include [the residual tests](scores/lean/Residual.lean), [elimination of the second set](scores/lean/OneCut.lean), [real weights](scores/lean/Intervals.lean) and [both halves of the exact threshold](scores/lean/JoinSharp.lean). The public version uses `ScoreAssign.lean` for the matching step to keep it separate from `lean/Assign.lean` in the earlier development. The [second replay](scores/checks/Replay.py) covers 22 modules and 33 axiom reports.
+
 ## Reproduction
 
 [Archive of proofs and diagnostics](checks/DegreeFour.zip) · [Check script](verify.py) · [Citation](CITATION.cff)
@@ -35,8 +45,10 @@ Lean 4.36.0 checked 55 modules and 120 axiom reports in a clean directory. All r
 ```sh
 python -B paper/total-colours/verify.py
 lake env python -B paper/total-colours/verify.py --replay
+python -B paper/total-colours/scores/checks/Replay.py
+lake env python -B paper/total-colours/scores/checks/Replay.py --replay
 cd paper/total-colours
 tectonic paper.tex
 ```
 
-First draft and first public preprint on 26 December 2026. OpenAI Codex assisted with the mathematics, writing and verification. This preprint has not undergone peer review.
+First draft, first public preprint and score revision on 26 December 2026. OpenAI Codex assisted with the mathematics, writing and verification. This preprint has not undergone peer review.

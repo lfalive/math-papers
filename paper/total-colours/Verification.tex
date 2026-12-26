@@ -89,6 +89,20 @@ Finally \texttt{solve\_state} uses Hall's theorem in the absence
 of a forced edge and restores earlier choices in reverse order.
 
 \newpage
+\input{FixedTotals}
+
+\newpage
+\textbf{Consequences for layering.}
+In the equal-degree components, the independent vertices are singletons
+and each triangle receives layer indices $0,1,2$. Even if the
+indices in each triangle are translated independently, keeping each
+singleton's score in $\{0,1\}$ is impossible by
+Theorem~\ref{sharpjoin}. For layers taken globally the unique first
+maximum independent set is $L$, since $3t-1>t$. Each triangle then
+gets indices $1,2,3$. The obstruction still applies after a uniform
+binary shift. These are restrictions on the proposed scores.
+The graph itself already satisfies Theorem~\ref{allfour}.
+
 \titlepart{Formal scope and sources}
 
 A Lean 4.36.0 development accompanying this preprint checks the
@@ -134,10 +148,17 @@ uses at most \texttt{propext}, \texttt{Classical.choice} and
 sources and checks the archive. The option \texttt{--replay}
 recompiles in an empty directory. The tree argument of
 Sections 9--11 is an alternative paper proof.
-The general two-colour conjecture remains open here.
+A second development, in \texttt{scores/lean}, proves
+Theorem~\ref{fixed} in \texttt{FixedTotals}. See \texttt{scoreTest},
+\texttt{oneTest}, \texttt{fractional\_scores} and
+\texttt{interval\_iff}. In its \texttt{TriangleJoin} namespace
+\texttt{cap\_iff} proves both bounds in Theorem~\ref{sharpjoin}
+for every $t\ge2$. The accompanying \texttt{scores/checks/Replay.py}
+covers 22 modules and 33 axiom audits with the same restrictions.
+Choosing feasible scores for arbitrary graphs remains open here.
 
 \textbf{Version.}
-First draft and first public preprint, 26 December 2026.
+First draft, first public preprint and revision, 26 December 2026.
 OpenAI Codex assisted with the mathematics, writing and verification.
 This preprint has not undergone peer review.
 
@@ -147,6 +168,11 @@ O. Baudon, J. Bensmail, J. Przyby\l o and M. Wo\'zniak,
 \href{https://doi.org/10.1016/j.ejc.2015.02.031}
 {On decomposing regular graphs into locally irregular subgraphs}.
 \emph{European J. Combin.} \textbf{49} (2015), 90--104.
+\bibitem{DQ}
+K. Deng and H. Qiu,
+\href{https://www.sciencedirect.com/science/article/pii/S0095895625000371}
+{The 1-2 conjecture holds for regular graphs}.
+\emph{J. Combin. Theory Ser. B} (2025).
 \bibitem{FG}
 A. Flaszczy\'nska, A. Gorzkowska, I. Grzelec, A. Onderko and
 M. Wo\'zniak,
@@ -160,4 +186,9 @@ A. Frank, L. C. Lau and J. Szab\'o,
 \href{https://cs.uwaterloo.ca/~lapchi/papers/louigi.pdf}
 {A note on degree-constrained subgraphs}, manuscript dated
 21 April 2007, Theorem 1.
+\bibitem{HHKL}
+K. Heinrich, P. Hell, D. G. Kirkpatrick and G. Liu,
+\href{https://www.sciencedirect.com/science/article/pii/0012365X9090387W}
+{A simple existence criterion for (g\textless f)-factors}.
+\emph{Discrete Math.} \textbf{85} (1990), 313--317.
 \end{thebibliography}\endgroup

@@ -1,6 +1,6 @@
 # 给定每行总和时，怎样同时延长两把哥隆尺
 
-lfalive · 研究预印本 · [初版与现版 2026-12-18](https://github.com/lfalive/math-papers/blob/096ac274d68ed6f4cdafbeac5d24107ff3d759eb/paper/paired-rulers/paper.pdf) · [版本记录](../../VERSIONS.md#paired-rulers)
+lfalive · 研究预印本 · [初版 2026-12-18](https://github.com/lfalive/math-papers/blob/096ac274d68ed6f4cdafbeac5d24107ff3d759eb/paper/paired-rulers/paper.pdf) · [修订版 2026-12-26](paper.pdf) · [版本记录](../../VERSIONS.md#paired-rulers)
 
 [英文论文](paper.pdf) · [源文件](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -10,10 +10,25 @@ lfalive · 研究预印本 · [初版与现版 2026-12-18](https://github.com/lf
 
 例如已有 26 行，分开计数会得到 17,602。旧行在一侧从相邻位置开始等距排列时，准确上限为 **17,433**。若左右各 13 行，上限降到 **17,349**。论文给出了达到等号的构造。
 
+## 同时添加多行
+
+[第 5–9 节](Blocks.tex)允许任意有限候选表和任意由有限行组成的检验集。每个检验集上，两列各自成尺。在 $m+1$ 行中先选定 $c$ 行，再一次添上其余 $h+1$ 行，其中 $h=m-c$。每行选择数严格大于
+
+$$
+m^3+m-\frac{h}{2}(3c^2+3c+2)
+$$
+
+就足够。这族上界在 $c=\lfloor 2m/3\rfloor$ 处唯一最小。证明把双变量方程的最高次系数反序配对，余下的一般方程补入辅助因子，再在候选表的笛卡尔积上使用组合零点定理。每个极小有限反例都必须满足各名次的供给上界，还要同时满足按实际同窗行组计算的限制。例如 27 个正偶数总和成递增等差数列时，结合单行节省量可将充分条件降到每行 13,421 个选择。
+
+这里的行数按整个有限子系统计算，可能远大于单个窗口的长度。对于行和间距受控的重叠区间，[窗口论文](../window-rulers/README.zh.md)有渐近阶更好的结果。
+
 ## 核验范围
 
 - [Lean 源码](lean/PairedRulers.lean) 证明了满足相应加法等式时的单侧排除上界和选取结论。[独立检查](checks/Check.lean) 用添加前后两列的 Sidon 性质重述并证明了偏移为 $2j$ 的情形。
 - 一般偏移、等号构造、最优排列和滑动窗口应用见论文。另有 [Python 整数复算](checks/extremizers.py) 覆盖 1,402 组构造，包括到 40 行的单侧和双侧例子。
 - 精确上限适用于给定两列后的单步延长。对于多步滑动窗口，文中给出充分条件。若要求每个加数均为素数，还需独立的分拆数估计。
+
+- [最佳分组](lean/BestSize.lean)合并[两行](lean/BalancedCore.lean)与[多行](lean/BlockSize.lean)延拓，核验最佳分组数及同时适用的有限反例条件。新增[核验入口](checks/Replay.py)在 Lean 4.36.0 下从空目录重编 37 个模块，完成 88 项公理检查。形式化版本允许第 $i$ 行任取 $0\le x<2i$ 的自然数候选表，以自然数为索引给定任意有限检验集。一般实数版及第 9 节的等差数列加强见纸笔证明。
+- [方向多项式整数核算](checks/directions.py)核对 274,755 个系数。当两行共同接触的旧行不超过 64 时，这项外部计算把两张余表的总大小上界再减一。
 
 复核命令见[英文说明](README.md)。本文未经同行评审。OpenAI Codex 协助推导、形式化、测试与写作，未主张首创。

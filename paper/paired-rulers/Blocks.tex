@@ -1,0 +1,296 @@
+\newpage
+\section*{5\enspace When several rows are still free}
+The sharp bound in Theorem~\ref{main} is local to one insertion. Can
+two or more rows help one another when their lists are too short for a
+greedy proof? For six rows the one-at-a-time estimate $d^3+d$ at the last
+step requires 131 choices. We will show that \emph{93 choices} per row
+suffice to build both columns, irrespective of the spacing of the totals.
+There is also an unequal-list version which takes account of the actual
+sets of rows that must be tested together.
+
+Take a finite or countable row set $I$. Each row $i$ has a total $N_i$
+and a finite nonempty list $L_i$ of real first marks. A choice $x_i\in L_i$
+determines a second mark $N_i-x_i$. On each set in a family $\mathcal W$
+of finite subsets of $I$, we require two rulers, one per column. On
+$S\subset I$ the tests are $W\cap S$ for $W\in\mathcal W$.
+We call such a choice on $S$ a solution. For the general bounds below,
+the totals may even repeat. A single test $I$ recovers the problem of
+making the two whole columns rulers when $I$ is finite.
+
+Write
+\[
+ E(c)=c^3+c,\qquad D(c)=E(c+1)-E(c)=3c^2+3c+2,
+ \qquad B(h,c)=E(c+h)-\tfrac12 hD(c).
+\]
+\begin{thm}\label{uniform}
+For $|S|=m+1$, write $m=c+h$ with $c,h\ge0$. If every $i\in S$ has
+$|L_i|>B(h,c)$, a solution exists on $S$. The unique minimum of
+$B(m-c,c)$ over integers $0\le c\le m$ occurs at $c=\floor{2m/3}$.
+Its value is $7m^3/9+O(m^2)$.
+
+If a family has no solution, there is a nonempty finite set $S$
+with no solution and all proper subsets solvable. For \emph{each} such
+$S$ and every $c+h=|S|-1$, the $(h+1)$st largest $|L_i|$ in $S$ is at most
+$B(h,c)$.
+\end{thm}
+
+Here $c$ is the number of rows chosen first and $h+1$ the number added
+in a single step. Theorem~\ref{uniform} concerns the size of a finite
+set of rows. For infinitely many overlapping tests one cannot replace
+$|S|$ by the maximum test size. The interval results of~\cite{intervals}
+achieve a substantially better asymptotic exponent for suitably spaced
+totals. The point here is the explicit finite bound, extension from a
+fixed assignment and information about individual lists in an obstruction.
+
+\newpage
+\section*{6\enspace Reversing the top coefficients}
+
+We use the following form of the Combinatorial Nullstellensatz~\cite{alon}.
+Given integers $d_i\ge0$, a real polynomial $F$ of total degree at most
+$\sum_i d_i$ with $[X^d]F\ne0$ cannot vanish on a product
+$\prod_i A_i$ of finite real sets with $|A_i|>d_i$.
+Indeed, trim each set to $d_i+1$ points. The functional
+\[
+ f\ \longmapsto\
+ \sum_{a\in A_i}f(a)\Big/\!\!\prod_{b\in A_i\setminus\{a\}}(a-b)
+\]
+in one variable vanishes on monomials of degree below $d_i$ and returns
+one in degree $d_i$, by Lagrange interpolation. Apply the functionals
+in all variables. Every monomial except $X^d$ is killed in at least
+one coordinate.
+
+\begin{thm}\label{grid}
+Consider finitely many forbidden affine equations on a finite product of
+real lists $A_i$. Partition the equations into the following groups,
+adding costs at each coordinate.
+\begin{itemize}
+\item Two equations $aX_i+bX_j=u$ and $aX_j+bX_i=v$, where
+$i\ne j$ and $a\ne0$, cost one at each of $i,j$.
+\item One equation $\sum_{i\in U}a_i X_i=u$ with nonzero linear part
+costs one at every $i\in U$.
+\end{itemize}
+If each list has size strictly greater than its cost, some choice
+avoids all the equations.
+\end{thm}
+\begin{proof}
+Two homogeneous polynomials are reverses in an exponent box $d$ if
+$Q(X)=X^dP(X^{-1})$, with reciprocal variables and both expressions
+polynomial. Boxes add under multiplication. For the first group take
+the two linear parts with $d=e_i+e_j$. For a singleton take its linear
+part and the auxiliary polynomial
+$\sum_{i\in U}a_i\prod_{j\in U\setminus\{i\}}X_j$ with $d=\mathbf1_U$.
+
+Multiply all the affine factors, including the auxiliary factors. The
+top homogeneous part is $PQ$ for the two products of linear parts and
+their reverses. Its degree is $\sum_i d_i$ for the sum of the boxes,
+and $[X^d]PQ=\sum_\alpha ([X^\alpha]P)^2>0$, since $P$ is nonzero.
+The grid result above applies.
+\end{proof}
+
+A related sum of squares for the fourth power of a Vandermonde
+polynomial appears in~\cite{rainbow}. Here reversal lets us mix
+paired equations with arbitrary other linear constraints.
+
+\newpage
+\section*{7\enspace Extension from a fixed assignment}
+Let $T,B$ be disjoint finite sets of old and new rows, with a solution
+fixed on $T$. For $i\in B$, let $A_i$ contain the choices in $L_i$
+that work when just $i$ is added. For $U\subseteq B$ put
+\[
+ V_U=\{j\in T:\ U\cup\{j\}\subseteq W
+                 \text{ for some } W\in\mathcal W\},\qquad c_U=|V_U|.
+\]
+Put $t_i=c_{\{i\}}$. The single-row count gives
+$|A_i|\ge |L_i|-E(t_i)$. In fact even if the $t_i$ rows never all
+appear together, one can count all possible old marks in one column.
+There are at most $t_i$ old marks, $\binom{t_i}{2}$ midpoints and
+$t_i\binom{t_i}{2}$ values $p+q-r$ with $p,q$ chosen as an unordered
+pair with repetitions from marks other than $r$. Doubling gives $E(t_i)$.
+
+Count a set $U$ only if some test contains it. For each $i\in B$, let
+$\lambda_i$ sum the following numbers over counted sets $U$ containing $i$.
+\[
+\begin{array}{c|ccc}
+ |U|&2&3&4\\ \hline
+ \text{cost per row}& D(c_U)/2& 6(c_U+1)&6
+\end{array}
+\]
+\begin{thm}\label{extend}
+If every $|A_i|>\lambda_i$, the solution on $T$ extends to $T\cup B$.
+Consequently, in a minimal unsuccessful $S$ every nonempty $B\subseteq S$
+has some $i\in B$ with $|L_i|\le E(t_i)+\lambda_i$, for $T=S\setminus B$.
+\end{thm}
+\begin{proof}
+A violation in a test is a repeated mark or a nontrivial equality of
+two unordered pair sums. Cancel any common term. Single-new-row
+violations are excluded by the lists $A_i$. Group the others by the
+set $U$ of new rows present after cancellation.
+
+For two new marks $x,y$ in one column, with $c=c_U$, the equations are
+\[
+ x=y,\quad x+y=p+q,\quad x-y=p-q,\quad 2x-y=p,\quad 2y-x=p,
+\]
+where $p,q$ come from the old rows in $V_U$. In the sum take unordered
+pairs with repetition, and in the difference take ordered pairs of
+distinct old rows. Their numbers, counting possible repetitions, total
+$1+\binom{c+1}{2}+c(c-1)+2c=D(c)/2$. In the second column substitute
+the two complementary marks. The linear parts then agree up to sign
+and interchange of the last two families with the reverses of the first
+column's parts. Pair them in Theorem~\ref{grid}.
+
+
+For three new marks, choose one of them, $z$. The other two sum to
+$2z$ or to $z+p$ in a violation, giving at most $3(c_U+1)$ equations
+per column. For four new marks there are three pairings per column.
+Treat each as a singleton equation. Every old row used in a test lies in
+the requisite $V_U$. This proves the extension statement. For the
+consequence, solve the proper subset $T$ by minimality. Extension
+must fail, so some $|A_i|\le\lambda_i$, as required.
+\end{proof}
+
+\newpage
+\textbf{Proof of Theorem~\ref{uniform}.}
+For $|T|=c$, $|B|=h+1$, counting every possible group gives
+\begin{align*}
+ E(t_i)+\lambda_i &\le E(c)+hD(c)/2+
+           6(c+1)\binom h2+6\binom h3\\
+ &=E(c+h)-hD(c)/2=B(h,c).
+\end{align*}
+Thus if all lists have size above $B(h,c)$, first solve any $c$
+rows greedily using $B(h,c)\ge E(c)$, then apply Theorem~\ref{extend}.
+With $m$ fixed, the gain $G(c)=(m-c)D(c)/2$ satisfies
+\[
+ 2(G(c)-G(c-1))=3c(2m-3c+1)-2,\qquad 1\le c\le m.
+\]
+This is positive exactly for $3c\le2m$, and never zero. Substitution
+gives the stated leading term.
+
+For countably many rows, if all finite subsystems have solutions, take
+solutions on the successive initial segments of an enumeration. Pass to
+an infinite subsequence making the first value constant, then to one
+making the second constant, and so on. The limiting choices satisfy
+each finite test. Thus any failure gives a minimal finite failure.
+If more than $h$ of its lists have size above $B(h,c)$, take any
+$h+1$ of them for $B$ and apply Theorem~\ref{extend}. This proves
+the rank assertion. \hfill$\square$
+
+\textbf{A six-row comparison.} The last row alone needs the bound
+$E(5)=130$. Adding two rows together uses $B(1,4)=99$, and three use
+$B(2,3)=92$. The inequalities on list size are all strict. Even when
+some lists are smaller, in a minimal failing set of six rows the second
+largest size is at most 99 and the third at most 92.
+
+\newpage
+\section*{8\enspace Unequal residual lists}
+For two new rows there is a useful supplement to the cost per coordinate.
+Suppose $A,B$ are nonempty finite real sets. If $d$ lines
+$X=m_jY+b_j$ with $m_j\ne0$ cover $A\times B$, then
+\begin{equation}\label{lines}
+ \max(|A|,|B|)\le d,\qquad |A|+|B|\le d+2.
+\end{equation}
+In case of equality in the sum, the coefficient of $Z^{|A|-1}$ in
+$P(Z)=\prod_{j=1}^d(Z-m_j)$ must vanish.
+
+Indeed the first inequality follows by fixing either coordinate. The
+top part of the product of the line equations has the coefficient
+$[Z^j]P$ at $X^jY^{d-j}$. The grid criterion implies vanishing for
+$d-|B|+1\le j\le |A|-1$. Two consecutive coefficients cannot both
+vanish. To see this, apply Descartes' rule to $P(Z)$ and $P(-Z)$.
+Together their numbers of sign changes are at least $d$ since all
+roots are real and nonzero, counting multiplicities. For two successive
+nonzero coefficients separated by $k$ degrees the two counts receive
+in total one change for odd $k$ and at most two for even $k$. The sum
+of the gaps is $d$, so no gap exceeds two. This proves~\eqref{lines}.
+
+Apply this to two distinct rows $a,b$ of a minimal failing set $S$.
+Delete both to get $T$ and solve $T$. Use the two individual residual
+lists of Section 7. Here $c=c_{\{a,b\}}$. If both lists are nonempty,
+the lines for two new marks from Section 7 must cover their product,
+and one may discard lines missing it before using~\eqref{lines}.
+Even without deleting lines, for
+\[
+ u=|L_a|-E(t_a),\qquad v=|L_b|-E(t_b)
+\]
+we obtain the following necessary conditions.
+\begin{cor}\label{unequal}
+One has $\min(u,v)\le D(c)/2$. If $u,v>0$, also
+$u+v\le D(c)+2$. In fact, for $0\le c\le64$ this last bound improves
+to $D(c)+1$ by the integer check below.
+\end{cor}
+The minimum bound follows from Theorem~\ref{extend}. Even if no
+test contains both rows, listing the two-column equations with no old
+marks only adds restrictions. For $u,v>0$ both residual lists are nonempty,
+and the $D(c)$ lines with repetitions give the sum bound by~\eqref{lines}.
+
+\newpage
+\textbf{Checking the extra unit.}
+For these $D(c)$ lines, ignoring nonzero scalar factors, the polynomial
+of directions is
+\[
+ P_c(Z)=(Z-1)^{2(1+c(c-1))}(Z+1)^{c(c+1)}
+          (Z-2)^{2c}(2Z-1)^{2c}.
+\]
+In each column equality and ordered differences have slope $1$,
+sums have slope $-1$, and the two remaining families have slopes $2$
+and $1/2$. If $u+v=D(c)+2$, the sizes of the two residual lists must
+equal $u,v$. Hence $[Z^{u-1}]P_c$ must vanish.
+
+The accompanying \texttt{directions.py} verifies that all 274,755
+coefficients, from degree zero to degree $D(c)$ for every $0\le c\le64$,
+are nonzero. Here is a short way to reproduce the calculation in
+integers. For the four displayed factors $f_j$ with exponents $e_j$
+put $U=\prod_j f_j$, $V=\sum_j e_j f'_j\prod_{i\ne j}f_i$. Then
+$UP_c'=VP_c$. Writing $p_k=[Z^k]P_c$ and using the same indexing
+for $U,V$, start at $p_0=P_c(0)$ and compute
+\[
+ U_0(k+1)p_{k+1}
+    =\sum_{j=0}^{\min(k,3)}(V_j-(k-j)U_{j+1})p_{k-j}.
+\]
+Here $U_0\ne0$. The program checks every division and also uses
+direct multiplication through $c=12$. No conclusion about the extra
+unit for larger $c$ is needed or claimed.
+
+\newpage
+\section*{9\enspace Returning to the row totals}
+The arithmetic saving in Theorem~\ref{main} can reduce the simultaneous
+threshold too. Suppose $m+1$ positive totals form an increasing arithmetic
+progression of even integers and the lists contain positive integer splits.
+Let $m=c+h$ as before. Put
+\[
+ \delta=\lceil (h+1)/2\rceil,\qquad
+ K=\floor{\max(0,c-\delta+1)^2/4}.
+\]
+\begin{cor}\label{ap}
+List sizes strictly greater than $B(h,c)-K$ suffice to choose
+two rulers on all $m+1$ rows.
+\end{cor}
+\begin{proof}
+Take the middle $c$ rows as $T$, leaving the remaining rows as evenly
+split as possible between the two ends. If $c\ge1$, the lists suffice
+to choose $T$ greedily since $B(h,c)\ge E(c)$ and
+$K\le c^2/4\le E(c)-E(c-1)$. The empty $T$ requires no choices.
+
+For any remaining row the old offsets, up to a common nonzero multiplier,
+are $d,d+1,\ldots,d+c-1$ for some $1\le d\le\delta$.
+The number of unordered pairs summing to an old offset is
+$\floor{\max(0,c-d+1)^2/4}$. Indeed after subtracting $d-1$
+from each summand we count positive unordered pairs with sum at most
+$c-d+1$. Thus Theorem~\ref{main} saves at least $K$ in the
+single-row loss for each remaining row. Using one test on all the
+rows in Theorem~\ref{extend} finishes the proof.
+\end{proof}
+
+For $m=26$, take $c=17$ and $h=9$. This gives $B(h,c)=13\,462$ and
+$K=42$, hence 13,421 choices per row suffice. This count is for
+choosing freely on all 27 rows. The sharp 17,433 exclusions on page 1
+concern a prescribed assignment of the first 26 rows.
+
+\textbf{Scope of the formal proofs.}
+The new Lean development takes arbitrary finite candidate lists of
+natural numbers $0\le x<2i$ and arbitrary tests indexed by natural
+numbers, with total $2i$ on row $i$. It includes both grid arguments,
+the extension costs, finite obstruction and rank criteria, the optimal
+split, and the two general inequalities in Corollary~\ref{unequal}.
+The proofs over arbitrary real lists and totals, Corollary~\ref{ap}
+and the interpretation of the finite integer calculation are given
+here. Neither method supplies lower bounds for lists defined by primes.

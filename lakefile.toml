@@ -21,6 +21,7 @@ srcDir = "paper/sidon-banks/lean"
 [[lean_lib]]
 name = "PairedRulers"
 srcDir = "paper/paired-rulers/lean"
+roots = ["PairedRulers", "BestSize"]
 
 [[lean_lib]]
 name = "MatchingAvoidance"

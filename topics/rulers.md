@@ -37,9 +37,9 @@ Eight slopes admit independent block translations. Without lists, stability agai
 
 ### [Extending two Golomb rulers with prescribed row sums](../paper/paired-rulers/README.md)
 
-With distinct nonzero even offsets $R$ from the new row sum, the exact worst-case number of forbidden choices is $d^3+d-C(R)$ for $d$ old rows. Each column must remain a ruler. The bound concerns a single extension.
+With distinct nonzero even offsets $R$ from the new row sum, the exact worst-case number of forbidden choices is $d^3+d-C(R)$ for $d$ old rows. Each column must remain a ruler. For $m+1$ rows, simultaneous extension gives an explicit uniform sufficient list size with leading term $7m^3/9$, plus rank bounds on minimal obstructions.
 
-[PDF](../paper/paired-rulers/paper.pdf) (4 pages) · [LaTeX](../paper/paired-rulers/paper.tex) · [Lean](../paper/paired-rulers/lean/) · [Checks](../paper/paired-rulers/checks/) · [Versions](../VERSIONS.md#paired-rulers)
+[PDF](../paper/paired-rulers/paper.pdf) (11 pages) · [LaTeX](../paper/paired-rulers/paper.tex) · [Lean](../paper/paired-rulers/lean/) · [Checks](../paper/paired-rulers/checks/) · [Versions](../VERSIONS.md#paired-rulers)
 
 ---
 
@@ -82,8 +82,8 @@ With distinct nonzero even offsets $R$ from the new row sum, the exact worst-cas
 
 ### [给定每行总和时，怎样同时延长两把哥隆尺](../paper/paired-rulers/README.zh.md)
 
-已有 $d$ 行，两列各自成尺。旧行和相对新行和的偏移组成集合 $R$，要求偏移互异且为非零偶数。再添一行时，最坏情形恰好排除 $d^3+d-C(R)$ 个选择。文中给出等号构造。
+已有 $d$ 行，两列各自成尺。旧行和相对新行和的偏移组成集合 $R$，要求偏移互异且为非零偶数。再添一行时，最坏情形恰好排除 $d^3+d-C(R)$ 个选择。文中给出等号构造。对 $m+1$ 行，同时延拓给出首项为 $7m^3/9$ 的显式统一充分界及极小反例的供给次序限制。
 
-[PDF](../paper/paired-rulers/paper.pdf) (4 页) · [源码](../paper/paired-rulers/paper.tex) · [Lean](../paper/paired-rulers/lean/) · [复核](../paper/paired-rulers/checks/) · [版本](../VERSIONS.md#paired-rulers)
+[PDF](../paper/paired-rulers/paper.pdf) (11 页) · [源码](../paper/paired-rulers/paper.tex) · [Lean](../paper/paired-rulers/lean/) · [复核](../paper/paired-rulers/checks/) · [版本](../VERSIONS.md#paired-rulers)
 
 [回到分类](../README.md#chinese) · [All topics](../README.md#papers)

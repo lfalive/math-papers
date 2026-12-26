@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PAIRED RULERS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research note \enspace / \enspace 18 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 26 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -23,7 +23,7 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}Extending two Golomb rulers\\[3pt]with prescribed row sums\par}
 \medskip
-{\large lfalive}\hfill{\small 18 December 2026}
+{\large lfalive}\hfill{\small 26 December 2026}
 \medskip
 
 \textbf{Abstract.}
@@ -33,7 +33,9 @@ columns. For distinct nonzero even offsets of the old row sums from the
 new total, we determine the exact worst-case count. The saving over two
 independent counts equals the number of unordered pairs of offsets whose
 sum is an offset or zero, with repetitions allowed. We give extremizers
-and optimize the saving for one-sided and two-sided placements.
+and optimize the saving for one-sided and two-sided placements. For simultaneous extensions we pair
+reversed coefficients in a grid polynomial. Among $m+1$ rows a
+uniform sufficient list size has leading term $7m^3/9$.
 
 \section*{1\enspace The extension problem}
 A column is a \emph{Golomb ruler} if its marks are distinct and the distances
@@ -215,6 +217,8 @@ and the corresponding Sidon extension. The general formula, sharpness,
 and placement argument are proved here. The independent Python program
 checks the construction by enumerating forbidden integers.
 
+\input{Blocks}
+
 \begin{thebibliography}{9}\setlength{\itemsep}{1pt}
 \bibitem{obr} K. O'Bryant, \emph{A complete annotated bibliography of work related
 to Sidon sequences}, Electron. J. Combin., DS11 (2004),
@@ -222,5 +226,15 @@ to Sidon sequences}, Electron. J. Combin., DS11 (2004),
 \bibitem{greedy} Y. C. Cheng, \emph{Greedy Sidon sets for linear forms},
 J. Number Theory \textbf{266} (2025),
 \href{https://doi.org/10.1016/j.jnt.2024.07.010}{doi:10.1016/j.jnt.2024.07.010}.
+\bibitem{alon} N. Alon, \emph{Combinatorial Nullstellensatz},
+Combin. Probab. Comput. \textbf{8} (1999), Theorem~1.2,
+\href{https://doi.org/10.1017/S0963548398003411}{doi:10.1017/S0963548398003411}.
+\bibitem{rainbow} A. Llad\'o and M. Miller,
+\emph{Approximate results for rainbow labelings},
+\href{https://doi.org/10.1007/s10998-016-0151-2}{doi:10.1007/s10998-016-0151-2}.
+See Lemma~9 in the
+\href{https://upcommons.upc.edu/bitstreams/33dcb8b3-ce90-4efc-a9c2-55eec29bf612/download\#page=5}{preprint}.
+\bibitem{intervals} lfalive, \emph{Simultaneous Sidon selections on
+overlapping intervals}, \href{https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf}{preprint, revision of 20 December 2026}.
 \end{thebibliography}
 \end{document}

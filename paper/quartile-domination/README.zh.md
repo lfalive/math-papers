@@ -1,6 +1,6 @@
 # 用度数的最大重数估计二重支配数
 
-lfalive · 2026-12-26 第二次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
+lfalive · 2026-12-26 第三次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -58,9 +58,15 @@ $$
 
 [定理 23](Few.tex)列出第 5 至 15 档的低度点数上界。[推论 24](Three.tex)进一步将第 15 档重数二时限制到 104 阶，重数三时限制到 153 至 156 阶。原版要求 $4\mid n$，所以这两种重数各余一阶，分别为 104 与 156。第 14 档 $m\ge3$、第 13 档 $m\ge14$ 时还须 $a=0$。一般情形仍未解决。
 
-可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日第二次修订加入定理 25 和推论 2 的完整 Lean 证明。
+可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日[第二次修订](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf)加入定理 25 和推论 2 的完整 Lean 证明。第三次修订加入定理 26，并给出定理 10 和推论 11 的完整 Lean 证明。
 
-## 第十七档及以上的完整 Lean 证明
+## 第十六档及以上的完整 Lean 证明
+
+[附录 C 定理 26](Grid16.tex)对最小度至少三、$n\le56m$ 的任意有限简单图证明 $10^6\gamma_2\le15998486m$。结合[反例须有 $a=0$](lean/Exact389.lean)的结论，排除第十六档的所有重数。[Sixteen389.lean](lean/Sixteen389.lean) 给出 `WoW389.Lottery.fiftySix`、`WoW389.sixteen` 和 `WoW389.large16`。
+
+[离散优先级](lean/Depth389.lean)得到与第 14 节相同的[树交换费用](lean/Tree389.lean)。[取整](lean/Birk389.lean)为每个顶点分配两个位置，每条边使用同一套[联合抽样规则](lean/PairLaw389.lean)。[整数递推](lean/DP389.lean)及其[正确性证明](lean/WitnessDP389.lean)用 7,479 个状态核验 728 个初始配置。[可选生成器](checks/trees/Rebuild16.py)需要 Python 3.11 或更高版本，生成结果由 Lean 内核验证，无须假定脚本本身正确。[空目录重编](checks/Replay16.py)计入[独立抽样门槛](lean/Iid389.lean)、附录 B 和[剩余情形归约](lean/Reduced389.lean)，共 149 个模块、175 项公理检查。形式化还剩 $4\le q\le15$，其中 $q=4$ 已有纸笔证明和精确算术核验。
+
+### 第十七档及以上
 
 [附录 B 定理 25](Grid17.tex) 适用于最小度至少三、$n\le60m$ 的任意非空有限简单图，无须连通。结论为 $100000\gamma_2<1699782m$。若 $q=17$ 有反例，由[定量抽样](lean/LastFixed389.lean)知 $a=0$，再由度数计数得 $n\le60m$。[Lean 定理](lean/Seventeen389.lean)因此排除所有重数。较强的纸笔系数并非这条证明的前提。
 
@@ -99,6 +105,8 @@ python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 python -B paper/quartile-domination/checks/Rebuild17.py
 lake env python -B paper/quartile-domination/checks/Replay17.py --replay
+python -B paper/quartile-domination/checks/trees/Rebuild16.py
+lake env python -B paper/quartile-domination/checks/Replay16.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~
@@ -112,7 +120,7 @@ lake env lean paper/quartile-domination/checks/Check.lean
 - [Match389](lean/Match389.lean) 核验点覆盖、匹配和完美匹配的四项声明。[标记行核验](checks/cuts/VerifyMarked4.py)对两组参数各检查 2307 条局部不等式。标记行计数采用纸笔论证。
 - [Extend389](lean/Extend389.lean) 另核对引理 8、三度邻点限制和 $3n/8$ 界三项声明。
 - [树分支核验](checks/trees/Verify16.py) 检查 1,885 个局部行型、[积分权重](checks/trees/Weights16.txt)、证明所用的固定样本大小及[九种两根方案](checks/trees/Root16.json)。换点、概率不等式和归约至有限行型使用纸笔证明。
-- [相关抽样核验](checks/trees/VerifyPairs16.py) 检查费用差分、取整收益与最终系数。[独立子集展开](checks/trees/Neighbourhoods.py) 对 1,447 个带标记图直接复算两个概率多项式。定理 10 和推论 11 由纸笔与精确算术共同支持，尚无完整 Lean 证明。
+- [相关抽样核验](checks/trees/VerifyPairs16.py) 检查费用差分、取整收益与最终系数。[独立子集展开](checks/trees/Neighbourhoods.py) 对 1,447 个带标记图直接复算两个概率多项式。第 16 至 19 节的较精细系数由纸笔与精确算术共同支持。附录 C 已在 Lean 中证明定理 10 和推论 11。
 - [低度点费用](checks/trees/Verify15.py) 检查推论 12 的系数及 108 阶图的一根抽样。
 - [割与分组核验](checks/cuts/replay.py) 依次检查 $m=2,3,4,5$ 的全部配置覆盖、分组抽样及 2611 条有理价格不等式，无需求解器。换点引理、名额再分配和概率估计使用纸笔证明，定理 5 尚未整体形式化。
 - [bound.py](checks/bound.py) 检查 211 个网格点和 83,767 组度数情形，包括网格最右端的单独检验。程序用浮点对数提出整数候选，再用整数不等式独立复验。全部接受条件使用整数或分数，无需参数表或求解器。

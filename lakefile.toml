@@ -140,6 +140,22 @@ roots = [
   "Series389", "Slice389", "Spare389", "Sparse389", "Split389",
   "Steps389", "Sweep389", "Tables389", "Tag389", "Tail389",
   "Tangent389", "Tickets389", "Transversal389", "Window389", "Witness389",
+  "Account389", "Active389", "Avail389", "Bend389", "Bin389",
+  "BinRaw389", "Birk389", "Book389", "Bridge389", "Bucket389",
+  "Budget16_389", "Calm389", "Charges389", "Column389", "Components389",
+  "Concave389", "DP389", "Degrees389", "Density389", "Depth389",
+  "Digits389", "Drawing389", "Entry389", "Erase389", "Expect389",
+  "Fees389", "Few389", "ForceCost389", "Iid389", "Inside389",
+  "Interp389", "Keep389", "Ledger16_389", "LocalNet389", "Lottery389",
+  "Mass389", "MeanPair389", "Near389", "Net389", "PairLaw389",
+  "Penalty389", "Pick389", "Plan389", "Policy389", "Pool389",
+  "Position389", "Press389", "PressureNum389", "Price389", "PricePair389",
+  "Profile389", "Prune389", "Reduced389", "RootDP389", "RoundedSlots389",
+  "Safe389", "Schedule389", "Shape389", "Side389", "Six389",
+  "Sixteen389", "Slope389", "Slots389", "SplitNet389", "SqExp389",
+  "Stair389", "Star389", "StarNum389", "Switch389", "Tags389",
+  "Trap389", "Tree389", "TypeDP389", "Wage389", "Walk389",
+  "Weights389", "WitnessDP389",
 ]
 
 [[lean_lib]]

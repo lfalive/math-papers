@@ -293,6 +293,9 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 | --- | --- | --- | --- | --- |
 | [v1](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) | 2026-12-19 | [20:46:23](https://github.com/lfalive/math-papers/commit/3131acd53280de642f76a65be00b727701c599fa) | 20:46:27 | For distinct target sums, $Ck^3/\log k$ choices suffice to select jointly Sidon pairs. Bounded difference multiplicities improve this.<br>互异目标和下，联合 Sidon 配对的充分表长为 $Ck^3/\log k$，差重数有界时更小。 |
 | [v2](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) | 2026-12-20 | [00:51:35](https://github.com/lfalive/math-papers/commit/fd854748c82ce4d2495a01a425afc18234b65f6d) | 00:51:35 | Improves this to $Ck^{17/6}(\log k)^2$, extends up to $k^{2/3}$ compatible pairs and handles graph constraints.<br>表长降至 $Ck^{17/6}(\log k)^2$，允许预设至多 $k^{2/3}$ 个相容数对，另处理图约束。 |
+| [v3](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) | 2026-12-26 | [20:22:02](https://github.com/lfalive/math-papers/commit/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08) | 20:22:09 | Theorem 7 gives an explicit cubic threshold for arbitrary finite integer lists. The proof and reserved-target refinement use 39 Lean modules.<br>定理 7 给出任意有限整数表的显式三次界。证明和预留行和的加强版使用 39 个 Lean 模块。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs) · [GitHub push 56776480899](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `d7511fd693e0fc927eabddc98fc37a2f4a010dc2aaa621d340963937fdf6850d`
 
 <a id="translated-rulers"></a>
 

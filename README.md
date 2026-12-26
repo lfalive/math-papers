@@ -108,6 +108,10 @@ python -B paper/quartile-domination/checks/trees/SparseAudit.py
 python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
 python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
+python -B paper/quartile-domination/checks/Rebuild17.py
+lake env python -B paper/quartile-domination/checks/Replay17.py --replay
+python -B paper/quartile-domination/checks/trees/Rebuild16.py
+lake env python -B paper/quartile-domination/checks/Replay16.py --replay
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
 lake env lean paper/translated-rulers/checks/Check.lean

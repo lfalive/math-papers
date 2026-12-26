@@ -1,0 +1,179 @@
+\phead{Appendix C}{A finite proof for $q=16$}
+
+\begin{thm}\label{finite16}
+For every finite simple graph of minimum degree at least three,
+\[
+ n\le56m \quad\Longrightarrow\quad
+             10^6\gamma_2(G)\le15998486m .
+\]
+\end{thm}
+
+The constant $15.998486$ gives Theorem~\ref{paired} for $m>0$.
+In a counterexample at $q=16$, the fixed-sample test
+in \texttt{Exact389.lean} gives $a=0$. The degree count then
+gives $n\le56m$, so integrality proves Corollary~\ref{sixteen}.
+Together with Appendix B, this establishes both quartile
+conventions for $q\ge16$ in Lean.
+
+We explain the changes to Sections~13--19. In particular, the
+kernel does not use the sharper decimal bound at the end of
+Section~19. The proof goes through a finite priority law for
+the tree exchanges, a single rule for edge tests, and a
+recurrence on at most eleven neighbours.
+
+\textbf{Priorities on a grid.}
+Use $N=160T$, $T=10^{18}$, and replace the continuous priority
+for a group of truncated size $h$ by a value $i/N$ of mass
+\[
+ \left(\frac iN\right)^{h+1}
+   -\left(\frac{i-1}N\right)^{h+1},\qquad 1\le i\le N.
+\]
+Only strictly larger priorities count as earlier. Exchange a
+group only when all its requirements can already be met with
+earlier groups. In each requirement touched by the exchanges,
+a group of largest exchanged priority witnesses that one
+strong group or two weak groups remain. Ties cause no loss of
+feasibility. At level $x=i/N$ the probability of being no
+earlier is exactly $x^{h+1}$. The product lower bound with
+\eqref{good} therefore still holds.
+
+The tangent inequality of Section~14 applies on each grid cell
+with density equal to $N$ times its mass. Its logarithm is
+at least the mean logarithm of the continuous density on
+the cell by concavity. The proof in \texttt{Stair389.lean} and
+\texttt{Density389.lean} uses the corresponding finite difference
+of $x\log x-x$ and telescopes over the cells.
+
+\newpage\phead{C.1}{Rounding with two slots}
+
+Set $L(x)=-\log g_{s,\ell}(x)$ in a nondegenerate requirement.
+For any interval $[u,v]=[j/160,(j+1)/160]$ with $0\le j<159$,
+convexity and $L\ge0$ give
+\[
+ \sum_{i=1}^T L\big(u+i(v-u)/T\big)
+ \le\frac{(T-1)L(u)+(T+1)L(v)}2
+ \le\frac{T+1}2\big(L(u)+L(v)\big).
+\]
+We discard the nonnegative gain on the last interval. With
+this extra factor $(T+1)/T$ in the fees, the same two
+rows in \eqref{fcost} still work. The proof checks the logarithm
+bounds by 60 integer squarings with directed rounding and
+handles the forced rows separately. The module
+\texttt{Tree389.lean} gives the result for every initial set.
+
+\textbf{Choice of the auxiliary graph.}
+Keep $Q,p,r,\rho$ and the potential of Section~16. Extend the
+active degrees to $3,\ldots,17$. Keep all the credits in degrees
+$5,\ldots,16$ and set
+\[
+ (10^6w_3,10^6w_4,10^6w_{17})=(8600,16800,1900).
+\]
+For the pressure bound \eqref{pressure} take lower bounds on
+$2L_d/\alpha$ and upper bounds on $2T_d/\alpha$ in millionths,
+as checked in \texttt{PressureNum389.lean}. Use the lower bounds
+in place of $A_d$ in the fractional plan of Section~17.
+
+The following construction suffices for the rounding. Only
+the active end needs the floor and ceiling property. At the
+other end it suffices to bound every degree by two and preserve
+edge marginals. For each vertex use two slots and for each
+possible edge $xy$ of fractional weight $z$ use a buffer.
+In a matrix with the slots and buffers indexing both axes,
+put $1-z$ on the buffer diagonal. Send $z$ from the two slots
+of $x$ to this buffer, filling the first slot to
+$\min(1,t_x)$ by splitting all its incident weights in the
+same proportion. From the buffer send $z/2$ to each slot
+of $y$. The row and column sums are at most one and those
+of the buffers equal one.
+
+\newpage\phead{C.2}{One rule for all edge tests}
+
+For this matrix $A$ append a copy of $A^\top$ in the opposite
+diagonal block and put the row and column deficits on the
+diagonals of the other two blocks. Decompose the resulting doubly
+stochastic matrix into permutation matrices. In every term with
+positive coefficient a buffer either uses its diagonal or
+connects one slot at each end of the edge. The latter event has
+probability $z$. A slot whose row sum was one must be used,
+and a slot of sum zero is unused. This gives the desired
+rounding. The construction is formalized in \texttt{Slots389.lean},
+\texttt{Birk389.lean} and \texttt{RoundedSlots389.lean}.
+
+At every auxiliary edge use the same pair of tests. Both ends
+pass with probability $2Q-1$, and each possible single end
+passes alone with probability $1-Q$. Supply independent
+tests of rate $Q$ at unused slots. Thus \eqref{joint} has the
+constant factor $\rho_e=\rho$ at every edge, including those at
+degrees three and four. The exclusions of Section~17 still
+prevent internal edges in the neighbourhoods of active vertices
+of those two degrees. In \eqref{saving} use $\rho'=\rho$.
+
+\textbf{Eliminating neighbours.}
+For degrees 5 through 11 the proof of \eqref{localpair} uses a
+recursion. Write $A$ for the remaining neighbours, $J$ for the
+auxiliary graph on $A$, and $\beta_y$ for the number of factors
+$\rho$ already imposed at $y$. The inclusion moments on $U\subseteq A$
+are
+\[
+ p^{|U|}\rho^{|E(J[U])|+\sum_{y\in U}\beta_y}.
+\]
+Let $R(A,\beta;f)$ be the mean of $f$ at the number selected in $A$.
+At any $x\in A$ put $A'=A\setminus\{x\}$ and $\beta'=\beta+1_{N_J(x)}$,
+restricting both graph and weights to $A'$ in the next step.
+With $Df(k)=f(k+1)-f(k)$ we have
+\[
+ R(A,\beta;f)=R(A',\beta;f)+p\rho^{\beta_x}R(A',\beta';Df).
+\]
+Indeed the first term ignores the indicator at $x$. For the
+correction, multiplying by this indicator adds precisely the
+factors displayed in the second term.
+
+\newpage\phead{C.3}{The finite comparison and the total}
+
+For the expected row cost apart from $p\alpha$, start with
+$f=b_0$ and all weights zero. Add $p$ times the evaluation
+starting with $f=b_1-b_0$ and one weight at each auxiliary
+neighbour of the centre. This second term accounts for the
+centre being selected. At the empty set evaluate the current
+function at zero.
+
+Since $\beta_y+d_J(y)\le2$, six types of vertex suffice. The
+recurrence records the six counts, the initial function and the
+number of forward differences taken. Choose the first occupied
+type in the order
+\[
+ (d_J,\beta)=(1,1),(1,0),(2,0),(0,2),(0,1),(0,0).
+\]
+If a degree-two vertex is chosen, its two neighbours have
+degree two. If a degree-one vertex is chosen, allow all available
+types for its neighbour with positive degree. Thus every actual
+transition is included. Taking a maximum over these choices is
+safe even when no single graph attains the maxima of both
+terms, since the two multipliers in the recursion are nonnegative.
+
+The 7,479 entries of \texttt{Book389.lean} control 728 starting
+configurations. The proof in \texttt{RootDP389.lean} gives
+\eqref{localpair} with $c_5=0.0061$, $c_6=0.002$ and zero
+elsewhere. Section~18's splitting argument handles the remaining
+large degrees. Interpolation and the same two allowances for
+internal edges as in Section~19 give
+\[
+ \begin{aligned}
+ 10^6\gamma_2&\le10^6\sum_v(C_{d_v}-w_{d_v})+22532m\\
+             &\le (15975954+22532)m=15998486m .
+ \end{aligned}
+\]
+For the last comparison use the rounded prices at degrees
+$3,\ldots,57$ at most $m$ times each, and the degree-58 price
+as a baseline. All 55 earlier prices are at least the baseline.
+This proves Theorem~\ref{finite16}. \hfill$\square$
+
+\textbf{Third revision of 26 December.}
+The declarations \texttt{Lottery.fiftySix}, \texttt{sixteen}
+and \texttt{large16} in \texttt{Sixteen389.lean} use the namespace
+\texttt{WoW389}. Including the independent bounds and reductions
+in \texttt{Reduced389.lean}, the replay covers 149 modules and
+175 axiom reports. The Lean reduction still leaves $4\le q\le15$.
+The written argument at $q=4$ reduces the open range to $5\le q\le15$.
+
+\newpage

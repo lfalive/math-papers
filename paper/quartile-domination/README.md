@@ -1,6 +1,6 @@
 # A degree multiplicity bound for 2-domination
 
-lfalive · Second revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
+lfalive · Third revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -58,9 +58,15 @@ For $a=0$, minimizing a potential determines a set of forced vertices. We round 
 
 [Theorem 23](Few.tex) gives a table of bounds on the number of low vertices for $5\le q\le15$. [Corollary 24](Three.tex) sharpens it. At $q=15$ the possible orders reduce to $104$ for $m=2$ and $153$ through $156$ for $m=3$. In the version with $4\mid n$, only $104$ and $156$ remain at these multiplicities. At $q=14$ one needs $a=0$ for $m\ge3$ and at $q=13$ for $m\ge14$. These restrictions leave the general case open.
 
-The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). This second revision adds Theorem 25 and the full Lean proof of Corollary 2. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
+The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). The [second revision](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf) added Theorem 25 and the full Lean proof of Corollary 2. The third adds Theorem 26 and proves Theorem 10 and Corollary 11 in Lean. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
 
-## A Lean proof for every first quartile degree at least 17
+## A Lean proof for every first quartile degree at least 16
+
+[Theorem 26 in Appendix C](Grid16.tex) proves $10^6\gamma_2\le15998486m$ for any finite simple graph of minimum degree at least three and $n\le56m$. It covers the entire case $q=16$ by the [reduction to $a=0$](lean/Exact389.lean). The declarations `WoW389.Lottery.fiftySix`, `WoW389.sixteen` and `WoW389.large16` are in [Sixteen389.lean](lean/Sixteen389.lean).
+
+[Finite priorities](lean/Depth389.lean) give the same [tree charges](lean/Tree389.lean) as in Section 14. The [rounding](lean/Birk389.lean) uses two slots per vertex. Every edge has the same [coupling law](lean/PairLaw389.lean). The [integer recurrence](lean/DP389.lean) and its [proof](lean/WitnessDP389.lean) check 728 initial profiles with 7,479 states. The [optional generator](checks/trees/Rebuild16.py) uses Python 3.11 or later. Its outputs are checked in Lean, with no correctness assumption on Python. The [clean replay](checks/Replay16.py) includes the independent [degree thresholds](lean/Iid389.lean), Appendix B and the [remaining cases](lean/Reduced389.lean), for a total of 149 modules and 175 axiom checks. Formal proofs leave $4\le q\le15$, and written proofs with exact arithmetic settle $q=4$.
+
+### The case $q\ge17$
 
 [Theorem 25 in Appendix B](Grid17.tex) treats any nonempty finite simple graph with $\delta\ge3$ and $n\le60m$, even if disconnected. It gives $100000\gamma_2<1699782m$. A counterexample at $q=17$ must have $a=0$ by the [fixed-sample bound](lean/LastFixed389.lean), and the degree count gives $n\le60m$. The [formal theorem](lean/Seventeen389.lean) then rules out every multiplicity. This proves the quartile assertion in Lean without requiring the stronger coefficients from the paper argument.
 
@@ -99,6 +105,8 @@ python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 python -B paper/quartile-domination/checks/Rebuild17.py
 lake env python -B paper/quartile-domination/checks/Replay17.py --replay
+python -B paper/quartile-domination/checks/trees/Rebuild16.py
+lake env python -B paper/quartile-domination/checks/Replay16.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~
@@ -112,7 +120,7 @@ lake env lean paper/quartile-domination/checks/Check.lean
 - [Match389](lean/Match389.lean) checks the cover, matching and perfect matching results in four declarations. [Marked rows](checks/cuts/VerifyMarked4.py) checks 2307 local inequalities for each of two tables. Their counting argument is on paper.
 - [Extend389](lean/Extend389.lean) checks Lemma 8, its obstruction and the $3n/8$ bound in three further declarations.
 - [The tree verifier](checks/trees/Verify16.py) checks 1,885 local profiles, the [integral weights](checks/trees/Weights16.txt), all fixed sample sizes used in the proof and the [nine two-root certificates](checks/trees/Root16.json). Tree replacements, probabilistic inequalities and the reduction to local profiles have paper proofs.
-- [The dependent-sample verifier](checks/trees/VerifyPairs16.py) checks the two cost rows, rounding gains and final coefficient. [Independent subset expansion](checks/trees/Neighbourhoods.py) checks both probability polynomials on 1,447 marked graphs. Theorem 10 and Corollary 11 combine written arguments and exact arithmetic. They have no complete Lean proof here.
+- [The dependent-sample verifier](checks/trees/VerifyPairs16.py) checks the two cost rows, rounding gains and final coefficient. [Independent subset expansion](checks/trees/Neighbourhoods.py) checks both probability polynomials on 1,447 marked graphs. Sections 16–19 give a sharper coefficient by paper proof and exact arithmetic. Appendix C proves Theorem 10 and Corollary 11 in Lean.
 - [Low-degree costs](checks/trees/Verify15.py) checks the affine inequalities for Corollary 12 and a separate single-root calculation at order 108.
 - [The cut verifier](checks/cuts/replay.py) checks the $m=2,3,4,5$ profiles, grouped samples and 2611 rational price inequalities without a solver. Run all stages in order. The exchange lemma, reassignment and probability estimates have paper proofs. The entire theorem is not formalized.
 - [bound.py](checks/bound.py) checks 211 grid points and 83,767 degree cases, including the separate test at the endpoint of the grid. It uses integers and fractions for every acceptance test. A floating logarithm proposes an integer which must pass an independent integer inequality. No parameter table or solver is required.

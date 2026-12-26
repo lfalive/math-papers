@@ -20,9 +20,9 @@ For fair $4t$-wise independent endpoint bits on $r$ disjoint edges, the largest 
 
 ### [A degree multiplicity bound for 2-domination](../paper/quartile-domination/README.md)
 
-The first preprint treats $q=d_{\lceil n/4\rceil}\ge17$ in Graffiti.pc 389a. The first revision of 26 December extends this to $q\ge16$ and $q\le4$. A second revision proves all $q\ge17$ in Lean. For minimum degree at least three, $n\le8m$ implies $\gamma_2<3.997695m$ and $n\le56m$ implies $\gamma_2<15.999m$. The revision also settles $q=15$ for all graphs without four-cycles, and for graphs with pairwise edge-disjoint triangles and four-cycles.
+The first preprint treats $q=d_{\lceil n/4\rceil}\ge17$ in Graffiti.pc 389a. The first revision of 26 December extends this to $q\ge16$ and $q\le4$. The next two revisions prove $q\ge17$ and then $q\ge16$ in Lean. For minimum degree at least three, $n\le8m$ implies $\gamma_2<3.997695m$ and $n\le56m$ implies $\gamma_2<15.999m$. The revision also settles $q=15$ for all graphs without four-cycles, and for graphs with pairwise edge-disjoint triangles and four-cycles.
 
-[PDF](../paper/quartile-domination/paper.pdf) (73 pages) · [LaTeX](../paper/quartile-domination/paper.tex) · [Lean](../paper/quartile-domination/lean/) · [Checks](../paper/quartile-domination/checks/) · [Versions](../VERSIONS.md#quartile-domination)
+[PDF](../paper/quartile-domination/paper.pdf) (77 pages) · [LaTeX](../paper/quartile-domination/paper.tex) · [Lean](../paper/quartile-domination/lean/) · [Checks](../paper/quartile-domination/checks/) · [Versions](../VERSIONS.md#quartile-domination)
 
 ---
 
@@ -48,8 +48,8 @@ The first preprint treats $q=d_{\lceil n/4\rceil}\ge17$ in Graffiti.pc 389a. The
 
 ### [用度数的最大重数估计二重支配数](../paper/quartile-domination/README.zh.md)
 
-首版覆盖 Graffiti.pc 389a 中 $q=d_{\lceil n/4\rceil}\ge17$ 的情形。12 月 26 日第一次修订覆盖 $q\ge16$ 与 $q\le4$。第二次修订用 Lean 证明所有 $q\ge17$ 的情形。对最小度至少为三的非空有限简单图，$n\le8m$ 时有 $\gamma_2<3.997695m$，$n\le56m$ 时有 $\gamma_2<15.999m$。修订稿另证明第 15 档无四边形的情形，也覆盖三角形和四边形两两边不交的图。
+首版覆盖 Graffiti.pc 389a 中 $q=d_{\lceil n/4\rceil}\ge17$ 的情形。12 月 26 日第一次修订覆盖 $q\ge16$ 与 $q\le4$。第二、三次修订依次在 Lean 中证明 $q\ge17$ 和 $q\ge16$ 的情形。对最小度至少为三的非空有限简单图，$n\le8m$ 时有 $\gamma_2<3.997695m$，$n\le56m$ 时有 $\gamma_2<15.999m$。修订稿另证明第 15 档无四边形的情形，也覆盖三角形和四边形两两边不交的图。
 
-[PDF](../paper/quartile-domination/paper.pdf) (73 页) · [源码](../paper/quartile-domination/paper.tex) · [Lean](../paper/quartile-domination/lean/) · [复核](../paper/quartile-domination/checks/) · [版本](../VERSIONS.md#quartile-domination)
+[PDF](../paper/quartile-domination/paper.pdf) (77 页) · [源码](../paper/quartile-domination/paper.tex) · [Lean](../paper/quartile-domination/lean/) · [复核](../paper/quartile-domination/checks/) · [版本](../VERSIONS.md#quartile-domination)
 
 [回到分类](../README.md#chinese) · [All topics](../README.md#papers)

@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "First public preprint and three revisions on 26 December 2026. This revision excludes all-even sets of at most eleven points in three dimensions. See VERSIONS.md for the exact edition and permanent link."
+message: "First public preprint and four revisions on 26 December 2026. The fourth revision treats an unrestricted extreme layer and four points outside a plane. See VERSIONS.md for the exact edition and permanent link."
 type: software
-version: "2026.12.26.4"
+version: "2026.12.26.5"
 date-released: 2026-12-26
 title: "Verification materials for Odd scalar projections of stacks over a planar set"
 authors:
@@ -19,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/3afe9b4eb1d7f89e4dd79fa9130239f5ffae2ad8/paper/odd-projections/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/odd-projections/paper.pdf"

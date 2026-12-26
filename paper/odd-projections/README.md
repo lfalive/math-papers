@@ -2,7 +2,11 @@
 
 lfalive · 26 December 2026 · Revised preprint · [Versions](../../VERSIONS.md#odd-projections) · [Citation](CITATION.cff) · [中文](README.zh.md)
 
-[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Unequal layers](FourHeights.tex) · [Small sets](TenPoints.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
+[Manuscript](paper.pdf) · [Main source](paper.tex) · [Shear](Shear.tex) · [Planar characterization](Diamond.tex) · [Examples](Examples.tex) · [Horizontal spans](Field.tex) · [Conjugate gaps](Embedded.tex) · [Consecutive pairs](Consecutive.tex) · [Unequal layers](FourHeights.tex) · [Small sets](TenPoints.tex) · [Extreme layers](Exceptions.tex) · [Verification and references](Verification.tex) · [Lean](lean/)
+
+**One arbitrary extreme layer.** Let a finite nonempty point set in space have lowest height $h$. Suppose that each horizontal section at $z>h$ is centrally symmetric about $p+zq$, for fixed planar vectors $p,q$. [Theorem 17](Exceptions.tex) gives a nonzero linear functional with an odd number of distinct values. The points at height $h$ are unrestricted. This is also a [Lean theorem](extreme/lean/AffineCentres.lean). If the bottom projection is asymmetric, the proof compares two opposite vertical coefficients. One gives a single contact and the other gives none.
+
+**Four points outside a plane.** [Theorem 19](Exceptions.tex) gives the same conclusion whenever a plane contains all but at most four points. After the two-plane case, the only possible layer sizes in a counterexample would be $2,1,n-4,1$ in order, up to reversal. Lemma 18 forces the segment through the pair to meet the line through the two singletons. Thus two planes suffice after all. The proof is on paper, with a [Lean check](extreme/lean/OppositeTilts.lean) of the scalar contact argument.
 
 **Theorem 16 applies to arbitrary sets of at most eleven points.** Every nonempty such set in three dimensions admits an odd scalar projection. An all-even set would have to contain at least twelve points.
 
@@ -32,7 +36,7 @@ For different layers, [Sections 10–18](FourHeights.tex) give three further res
 
 The [two-plane proof](swing/lean/ThreeAway.lean), [long middle gap](swing/lean/LongMiddle.lean) $b\ge a+c$, and [width restrictions](swing/lean/Wide.lean) have Lean proofs. The arithmetic obstruction and the convex-position theorem are paper results. The [denominator step](contact/lean/Iterate.lean) and the [second contact](contact/lean/SecondContact.lean) are formalized with explicit hypotheses. The latter uses a symmetric opposite relation, even slope counts, the formulas for projected heights and two directions with prescribed extrema. The geometric derivation of those data is on paper.
 
-Run these commands from the repository root with Python 3.10 or later. The first checks the Section 4 examples and compares both conditions in Theorem 3 on all 65,345 noncollinear subsets of a four-by-four grid. They coincide on every subset, with 211 positive instances. The third command checks the example of Section 9 and 80,325 instances of the identity. The fourth verifies 55 modules and 128 axiom reports across the [planar](checks/Planar.zip), [height](checks/Heights.zip) and [consecutive-pair](checks/Consecutive.zip) archives. The new [layer](swing/checks/Swing.zip) and [contact](contact/checks/Contact.zip) archives add 21 modules with 38 checks and five modules with 15 checks. In the first archive the public module name `FirstTurn` replaces `Turn` to avoid a name collision. The script checks the exact rename and its one import. Each `--replay` command rebuilds one group from source.
+Run these commands from the repository root with Python 3.10 or later. The first checks the Section 4 examples and compares both conditions in Theorem 3 on all 65,345 noncollinear subsets of a four-by-four grid. They coincide on every subset, with 211 positive instances. The third command checks the example of Section 9 and 80,325 instances of the identity. The fourth verifies 55 modules and 128 axiom reports across the [planar](checks/Planar.zip), [height](checks/Heights.zip) and [consecutive-pair](checks/Consecutive.zip) archives. The new [layer](swing/checks/Swing.zip) and [contact](contact/checks/Contact.zip) archives add 21 modules with 38 checks and five modules with 15 checks. In the first archive the public module name `FirstTurn` replaces `Turn` to avoid a name collision. The script checks the exact rename and its one import. The [small-set](ten/checks/) and [extreme-layer](extreme/checks/Extreme.zip) proofs bring the total to 89 modules with 193 axiom reports. Each `--replay` command rebuilds one group from source.
 
 ~~~sh
 python -B paper/odd-projections/examples.py --grid
@@ -43,11 +47,13 @@ python -B paper/odd-projections/FourHeights.py
 python -B paper/odd-projections/swing/verify.py
 python -B paper/odd-projections/contact/verify.py
 python -B paper/odd-projections/ten/verify.py
-lake build OddProjection LayersSweep Contacts SmallSpatial
+python -B paper/odd-projections/extreme/verify.py
+lake build OddProjection LayersSweep Contacts SmallSpatial ReflectedLayers
 lake env python -B paper/odd-projections/verify.py --replay
 lake env python -B paper/odd-projections/swing/verify.py --replay
 lake env python -B paper/odd-projections/contact/verify.py --replay
 lake env python -B paper/odd-projections/ten/verify.py --replay
+lake env python -B paper/odd-projections/extreme/verify.py --replay
 ~~~
 
-The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. The first revision added Sections 8 and 9 on consecutive gaps. The second added Sections 10–18 on two planes and four unequal layers. The third adds Sections 19–22 on the general size bound. All revisions are dated 26 December 2026. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.
+The draft of 26 December 2026 contained Sections 1–4. The first public preprint of the same day added Sections 5–7 on heights. The first revision added Sections 8 and 9 on consecutive gaps. The second added Sections 10–18 on two planes and four unequal layers. The third added Sections 19–22 on the general size bound. The fourth adds Sections 23–25 on an arbitrary extreme layer and four exceptions to a plane. All revisions are dated 26 December 2026. OpenAI Codex assisted with the mathematics, writing and verification. The manuscript has not undergone peer review.

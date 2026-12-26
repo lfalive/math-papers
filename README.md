@@ -145,6 +145,7 @@ python -B paper/odd-projections/FourHeights.py
 python -B paper/odd-projections/swing/verify.py
 python -B paper/odd-projections/contact/verify.py
 python -B paper/odd-projections/ten/verify.py
+python -B paper/odd-projections/extreme/verify.py
 python -B paper/total-colours/verify.py
 python -B paper/total-colours/scores/checks/Replay.py
 python -B paper/gaussian-trace/checks/Replay.py

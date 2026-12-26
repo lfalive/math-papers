@@ -2,7 +2,11 @@
 
 lfalive · 2026-12-26 修订预印本 · [版本](../../VERSIONS.md#odd-projections) · [引用](CITATION.cff) · [English](README.md)
 
-[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [连续点对](Consecutive.tex) · [不同层](FourHeights.tex) · [小点集](TenPoints.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
+[论文](paper.pdf) · [主文件](paper.tex) · [剪切](Shear.tex) · [平面刻画](Diamond.tex) · [例子](Examples.tex) · [水平差空间](Field.tex) · [共轭间距](Embedded.tex) · [连续点对](Consecutive.tex) · [不同层](FourHeights.tex) · [小点集](TenPoints.tex) · [任意端层](Exceptions.tex) · [核验范围与文献](Verification.tex) · [Lean](lean/)
+
+**任意端层。** 设三维空间中非空有限点集的最低高度为 $h$。若存在固定平面向量 $p,q$，使每个高度 $z>h$ 的水平截面都关于 $p+zq$ 中心对称，则有非零线性泛函取得奇数个不同的值。高度 $h$ 处的点集可以任取。若底层投影失去对称性，[定理 17](Exceptions.tex)比较互为相反数的两个竖直系数，其中一个恰好产生一次接触，另一个不产生接触。[Lean 证明](extreme/lean/AffineCentres.lean)涵盖整个定理。
+
+**平面外至多四点。** [定理 19](Exceptions.tex)给出另一个充分条件，只需某个平面包含除至多四点之外的全部点。排除两平面情形后，假想反例只剩层大小依次为 $2,1,n-4,1$ 的情况，允许反向排列。引理 18 迫使两点层的线段与两个单点层的连线相交，于是仍可用两个平面覆盖。这是纸笔证明，[Lean](extreme/lean/OppositeTilts.lean)核验其中的标量接触论证。
 
 **定理 16 适用于任意至多十一点的非空三维点集。** 这样的点集一定有奇数标量投影。若存在所有标量投影的取值数都为偶数的空间点集，它至少有十二点。
 
@@ -32,7 +36,7 @@ lfalive · 2026-12-26 修订预印本 · [版本](../../VERSIONS.md#odd-projecti
 
 [两平面](swing/lean/ThreeAway.lean)、[中央长间距](swing/lean/LongMiddle.lean) $b\ge a+c$ 和[宽度限制](swing/lean/Wide.lean)已有 Lean 证明。算术条件和凸位置定理是纸笔结论。Lean 另验了[排除分母](contact/lean/Iterate.lean)及[第二次接触](contact/lean/SecondContact.lean)的条件推导，后者假设对顶关系对称、各斜率计数为偶数、投影高度公式成立，并给定两个方向的极值资料。几何上如何得到这些资料仍用纸笔证明。
 
-在仓库根目录使用 Python 3.10 或更新版本。第一条命令复算第 4 节例子，并在四乘四网格的 65,345 个非共线子集上核对定理 3。两条件各有 211 个满足者，逐集相符。第三条核对第 9 节例子和恒等式的 80,325 个小输入。第四条核对[平面](checks/Planar.zip)、[高度](checks/Heights.zip)、[连续点对](checks/Consecutive.zip)三个包中的 55 个模块与 128 项公理检查。新增的[不同层](swing/checks/Swing.zip)和[接触](contact/checks/Contact.zip)两包分别有 21 个模块、38 项检查与 5 个模块、15 项检查。为避开同名模块，第一包公开源码把 `Turn` 改名为 `FirstTurn`。核验脚本逐项比对改名和一处导入。各条 `--replay` 命令分别从源码重编一组。
+在仓库根目录使用 Python 3.10 或更新版本。第一条命令复算第 4 节例子，并在四乘四网格的 65,345 个非共线子集上核对定理 3。两条件各有 211 个满足者，逐集相符。第三条核对第 9 节例子和恒等式的 80,325 个小输入。第四条核对[平面](checks/Planar.zip)、[高度](checks/Heights.zip)、[连续点对](checks/Consecutive.zip)三个包中的 55 个模块与 128 项公理检查。新增的[不同层](swing/checks/Swing.zip)和[接触](contact/checks/Contact.zip)两包分别有 21 个模块、38 项检查与 5 个模块、15 项检查。为避开同名模块，第一包公开源码把 `Turn` 改名为 `FirstTurn`。核验脚本逐项比对改名和一处导入。计入[小点集](ten/checks/)和[端层](extreme/checks/Extreme.zip)证明，共 89 个模块、193 项公理检查。各条 `--replay` 命令分别从源码重编一组。
 
 ~~~sh
 python -B paper/odd-projections/examples.py --grid
@@ -43,11 +47,13 @@ python -B paper/odd-projections/FourHeights.py
 python -B paper/odd-projections/swing/verify.py
 python -B paper/odd-projections/contact/verify.py
 python -B paper/odd-projections/ten/verify.py
-lake build OddProjection LayersSweep Contacts SmallSpatial
+python -B paper/odd-projections/extreme/verify.py
+lake build OddProjection LayersSweep Contacts SmallSpatial ReflectedLayers
 lake env python -B paper/odd-projections/verify.py --replay
 lake env python -B paper/odd-projections/swing/verify.py --replay
 lake env python -B paper/odd-projections/contact/verify.py --replay
 lake env python -B paper/odd-projections/ten/verify.py --replay
+lake env python -B paper/odd-projections/extreme/verify.py --replay
 ~~~
 
-2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。同日首次修订加入第 8 至 9 节的相邻间距判据和 Lean 证明，第二次修订加入第 10 至 18 节的两平面和四层结论。第三次修订同日加入第 19 至 22 节的一般规模下界。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。
+2026-12-26 初稿含前四节。同日修订加入第 5 至 7 节的高度条件，并首次作为预印本公开。同日首次修订加入第 8 至 9 节的相邻间距判据和 Lean 证明，第二次修订加入第 10 至 18 节的两平面和四层结论。第三次修订同日加入第 19 至 22 节的一般规模下界。第四次修订同日新增第 23 至 25 节的任意端层与平面外四点结果。OpenAI Codex 协助数学研究、写作与核验。本稿未经同行评审。

@@ -1,0 +1,144 @@
+\newpage
+\titlepart{An arbitrary extreme layer}
+
+The comparison of opposite vertical coefficients gives two
+further criteria. The first permits arbitrarily many heights.
+For a centrally symmetric set in space the central reflection
+already gives an odd projection~\cite[Section~1]{KN1}. Here we
+reflect the horizontal sections separately, keep their heights
+fixed, and impose no symmetry on one extreme section.
+
+\begin{thm}\label{halfturn}
+Let $S$ be a nonempty finite set in space at heights $z\ge h$.
+Suppose that for each occupied height $z>h$ the horizontal
+section is centrally symmetric about $p+zq$, where $p,q$
+are fixed planar vectors. The section at $h$ is arbitrary.
+Then $S$ has an odd projection.
+\end{thm}
+
+\begin{proof}
+Translate height $h$ to zero and subtract $p+zq$ from the
+horizontal coordinate, using the original value of $z$.
+If no higher points exist, use the vertical coordinate.
+Otherwise choose a nonzero horizontal functional vanishing
+at the new horizontal position of one higher point.
+
+In fact the following weaker hypotheses on a horizontal
+functional suffice. Write $A$ for its set of values at height
+zero. Let $S'$ be the pairs $(x,z)$ consisting of its value
+and the height on the remaining points. Suppose $S'$ is
+invariant under $(x,z)\mapsto(-x,z)$ and contains a pair with
+$x=0$. Put $B_t=\{x+tz:(x,z)\in S'\}$. Thus $B_{-t}=-B_t$.
+
+Let $P=A\cap(-A)$ and $U=A\setminus P$. If $U$ is empty,
+$A\cup B_0$ is symmetric and contains zero, as desired.
+Otherwise choose the sign of the horizontal functional so that
+$M=\max U$ has largest absolute value in $U$. Then
+$\min U>-M$, since $U$ contains no opposite pair. Set
+\[
+                       t=\max_{(x,z)\in S'}\frac{M-x}{z}.
+\]
+All denominators are positive. Now $\min B_t=M$ while
+$\max B_{-t}=-M$. The sets $P\cup B_t$ and $P\cup B_{-t}$
+are negatives of one another. Adding $U$ produces just one
+identification in the former and none in the latter.
+The two counts differ by one. Undoing the affine change of
+coordinates preserves the number of distinct values and the
+nonzero linear part.
+\end{proof}
+
+\newpage
+\titlepart{A pair of singleton layers}
+
+For the second criterion the central symmetry of a whole
+section can be replaced by symmetry of its convex hull.
+Now the outer layer has to supply an asymmetry.
+
+\begin{lem}\label{forcedcentre}
+Consider four layers ordered as in Section~11, with
+$R_1=R_2>R_0$ everywhere, and suppose layers 1 and 3 are
+singletons. If the set is all-even, then $b=c$.
+Shear the two singleton points to horizontal position zero.
+Both $K_0$ and $K_2$ are centrally symmetric about zero, but
+the point set $P_2$ is not.
+\end{lem}
+
+\begin{proof}
+The equal ratios and the strict inequality added to those for
+the opposite direction give $w_2/b=w_2/c>w_0/a\ge0$. Thus
+$b=c$, and we may use the heights $-1-a,-1,0,1$ as in
+Section~21. After the shear, the extreme values in layer 2
+are $-E,E$ with $E>0$ for every horizontal direction, so
+$K_2=-K_2$.
+
+Write $m,M$ for the minimum and maximum on layer 0 in that
+direction. We have $M<aE$. If $m+M\ne0$, choose the sign
+so that $m+M>0$, which gives $M>0$. Use the two vertical
+coefficients $t,-t$ with
+\[
+                         t=\frac{M+E}{1+a}\in(0,E).
+\]
+In both cases layers 1, 2 and 3 have the same combined image,
+with extrema $-E,E$, since the two singleton values exchange
+places. At coefficient $t$, layer 0 has maximum $-E$.
+At coefficient $-t$, that layer has minimum
+$m+(1+a)t=m+M+E>E$. Thus there is exactly one contact for
+one coefficient and no contact for the other, impossible.
+We conclude $m+M=0$ everywhere, so $K_0=-K_0$.
+
+Finally if the points of layer 2 themselves were centrally
+symmetric about zero, Theorem~\ref{halfturn} would apply with
+layer 0 arbitrary. This proves the lemma.
+\end{proof}
+
+The comparison only uses the distinct projected values in
+each layer. There is no requirement that the horizontal
+functional separate distinct points.
+\newpage
+\titlepart{Four exceptions to a plane}
+
+\begin{thm}\label{fouraway}
+Let $S$ be finite and nonempty in $\R^3$. If a plane contains
+all but at most four points of $S$, there is an odd projection.
+\end{thm}
+
+\begin{proof}
+By Theorem~\ref{twoplane} it suffices to treat exactly four
+exceptions. If the points on the plane lie on a line, that line
+and one exception lie on a plane, and the remaining three
+points on another. Thus we may assume the section on the
+given plane is noncollinear. Call this section $B$.
+
+Suppose there is no odd projection. The number of occupied
+parallel planes is even, at most five and at least four.
+Hence there are four layers, one containing $B$ and the others
+of sizes $2,1,1$. Denote the two-point section by $J$.
+
+As in Section~11 the same two ratios $R_i$ tie strictly above
+the third for every horizontal unit vector. Choose a direction
+perpendicular to the segment in $J$. The only layer with
+positive width in this direction is $B$. Since
+\[
+             R_i(u)+R_i(-u)
+                   =\frac{w_i(u)+w_{i+1}(u)}{h_{i+1}-h_i},
+\]
+both maximizing interfaces must be incident to $B$ and their
+height gaps must be equal. Using the displayed identity for
+every direction now shows that the two neighbours of $B$
+have identical widths. They are therefore the two singletons.
+
+Order the layers as $J$, singleton, $B$, singleton.
+Lemma~\ref{forcedcentre} shows that in the sheared coordinates
+the segment spanned by $J$ has midpoint zero. Its horizontal
+line and the vertical line of the singletons lie in one plane.
+Together with the plane of $B$ this gives a two-plane cover,
+a contradiction.
+\end{proof}
+
+\textbf{Relation to the ten-point proof.}
+This also gives another way to finish Theorem~\ref{ten}.
+After the exclusion in Section~21, the three radial lines
+have counts $3,2,2$ outside $o$. The inverse image of the
+first contains six of the ten points, so
+Theorem~\ref{fouraway} applies. Section~22 retains a different
+argument using the number of vertices of a Minkowski sum.

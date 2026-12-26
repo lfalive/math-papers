@@ -27,7 +27,7 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}A degree multiplicity bound for 2-domination\par}
 \medskip
-{\large lfalive}\hfill{\small First preprint 20 December 2026, revised three times 26 December 2026}
+{\large lfalive}\hfill{\small First preprint 20 December 2026, revised four times 26 December 2026}
 \medskip
 
 \textbf{Abstract.}
@@ -41,9 +41,8 @@ for first quartile degree at least 16. At the other end, sampling
 along a maximum matching gives $\gamma_2<3.997695m$ when
 $n\le8m$. This proves the conjecture through quartile four in
 combination with a maximum cut and small-order certificates.
-The remaining range is five through fifteen. The conclusion
-for first quartile degree at least sixteen also has a complete
-Lean proof.
+The remaining range is five through fifteen. Both proved ranges of
+quartile degrees have complete Lean proofs.
 
 \phead{1}{The bound and the quartile condition}
 
@@ -478,8 +477,7 @@ a fixed sample and a finite comparison prove it for $q=17,m=2$
 and give necessary conditions at $q=15,16,17$.
 At the other end, \texttt{Small389.lean} proves it for $q\le3$.
 Appendices B and C prove the cases $q\ge16$ in Lean.
-The general argument at $q=4$ uses a written proof and exact
-arithmetic.
+Appendix D gives a separate Lean proof for $q=4$.
 
 \newpage\phead{8}{Relation to other bounds}
 
@@ -520,6 +518,7 @@ estimate.
 \input{TreeRoots}
 \input{Grid17}
 \input{Grid16}
+\input{Grid4}
 
 \textbf{Acknowledgment.}
 OpenAI Codex assisted with the mathematics, writing and verification.

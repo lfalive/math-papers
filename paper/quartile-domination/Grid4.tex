@@ -1,0 +1,224 @@
+\phead{Appendix D}{A finite proof for $q=4$}
+
+The matching argument and the small-order sampling argument can
+both be made finite. This gives a second proof of the $q=4$
+part of Corollary~\ref{four}. In particular it does not require
+the estimates for unmatched vertices in Section~31.
+
+\begin{thm}\label{finite4}
+Let $G$ be a finite simple graph of minimum degree at least
+three. If $G$ has a perfect matching, then
+\[
+       10^{10}\gamma_2(G)\le \sum_{x\in V(G)} P^*_{d_x},
+\]
+where the prices are given below. Consequently, when $n\le8m$
+and $G$ has a perfect matching,
+\[
+         10^{10}\gamma_2(G)\le39973777303\,m.
+\]
+For every connected simple graph on $n>2$ vertices with $q=4$,
+including graphs with low-degree vertices,
+$\gamma_2(G)+1\le m(4+a)$.
+\end{thm}
+
+\textbf{Reduction to two estimates.}
+For the last assertion suppose $\gamma_2\ge m(4+a)$. The
+quartile and maximum-cut bounds give
+\[
+             2m(4+a)\le 2\gamma_2\le n+a\le8m+5a .
+\]
+If $m\ge3$ this forces $a=0$. Whenever $a=0$ we have
+$n=2\gamma_2=8m$. Both shores of a maximum cut are
+2-dominating, so the matching lemma of Section~21 gives a
+perfect matching across them. The second inequality in the
+theorem gives a contradiction. It remains to prove
+the price bound and handle $m=2$ with $a>0$.
+
+\textbf{The price bound.}
+Start with the fair endpoint choices and the group construction
+of Section~28. The schedule uses the finite priorities of
+Appendix C for $h=1,2$. Ties are handled there by allowing
+only strictly earlier groups to provide support.
+The four columns of $Q$ in Section~29 are replaced by
+functions constant on intervals of length $1/160$.
+
+\newpage\phead{D.1}{Incidences and degree prices}
+Use $10^{-10}$ as the price unit. Subdivide each of the
+120 old intervals into four. Replace each successive block
+of three small intervals by its average price rounded to the
+nearest integer. The last block has price zero. The discrete estimate
+in Appendix C with the discrete log charges verifies the same
+targets $R,\sigma_2,\sigma_3,\sigma_4$ as in Section~29.
+The same $\beta_h,\tau_h$ and edge payments work with the
+new row costs. There are 371 row patterns. The integer
+inequalities appear in \texttt{AnchorWeights389.lean}
+and \texttt{AnchorNum389.lean}.
+
+For $3\le d\le e\le11$, use the joint expansion in Section~30
+with the two ordered endpoints. At an endpoint with $j$ full
+neighbouring pairs, put $l=d-1-2j$. A matching edge leaves
+$l$ fair bits. An incidence from a single occurrence requires
+$l>0$ and leaves $l-1$ bits. An incidence from a full pair
+requires $j>0$ and leaves $l$ bits. Use either two matching
+incidences or two nonmatching incidences. With $s$ the smaller
+number of remaining bits the two shared-bit counts give
+$\binom{s+2}{2}$ choices. This yields 16,481 comparisons,
+including reversed orders at equal degrees.
+
+For $d\ge12$ use separate allowances for the two edge directions
+as in Section~30. The sum of the two conditional charges at
+$k=k_x$ for $d\ge16$ is at most
+\[
+     7920000000+(30000000000+2000000000d)\,4^{-k}.
+\]
+By \eqref{bits}, $\E 4^{-k}=4^{-j}(5/8)^{d-1-2j}\le(5/8)^{d-1}$.
+The contribution of the second term is at most $80000000$
+at $d=16$ and the bound decreases thereafter. Taking half the
+sum gives $4000000000$. Direct binomial averages up to $d=15$
+complete the table. In order from degree 3 through 11,
+\[
+ \begin{array}{rrrrr}
+7027404485&6010923513&5299228870&4804063037&4469362585\\
+4248492767&4103950586&4010351460&4010302239&
+ \end{array}
+\]
+are valid prices $P^*_d$. From degree 12 on use $4000000000$.
+The sum of the row and incidence payments bounds the mean
+final size, yielding the first inequality. The prices are
+nonincreasing. For $n\le8m$ the first eight prices each used
+$m$ times give the claimed coefficient. This gives the strict
+bound $3.9974m$ when $m>0$, with a slightly larger numerator
+at common scale than in Theorem~\ref{anchor}.
+
+\newpage\phead{D.2}{Fixing low vertices before sampling}
+
+For the remaining case $m=2$, $a>0$, a failure requires
+\[
+                  1\le a\le4,\qquad 16+3a\le n\le16+4a.
+\]
+There are at most two leaves. Fix $b=\min(a,2)$ low vertices
+including all leaves, and put this set $F$ into every sample.
+We seek a bound strictly below $8+2a$ for the average final
+size. Each sample is completed by inserting all outside vertices
+with fewer than two selected neighbours.
+
+For $n\le14+4a$ no other vertices need special treatment.
+For instance take $s=a+5$ vertices uniformly outside $F$.
+Here $b=2$. Put $N=n-2$ and form the list $L$ of $N$ degree
+lower bounds consisting of $a-2$ copies of 2 followed by
+$3,3,4,4,\ldots$ up to the required length. An upper bound is
+\[
+  2+s+\sum_{d\in L}
+     \frac{\binom{N-1-d}s+d\binom{N-1-d}{s-1}}{\binom Ns}.
+\]
+Increasing the degree or forcing a neighbour into the sample
+can only decrease the probability of insertion. For the latter
+comparison, replace a forced neighbour by an ordinary sampled
+candidate outside $F$ and different from the test vertex.
+There are enough candidates since every entry of $L$ is less
+than $N$. This gives the following direct checks, also covered
+by the certificate scheme below.
+\[
+\begin{array}{rrrc}
+\toprule
+a&n&s&\text{upper bound}\\
+\midrule
+2&22&7&23989/2040\\
+3&25&8&3305777/245157\\
+3&26&8&10186633/735471\\
+4&28&9&165886/10925\\
+4&29&9&6617971/426075\\
+4&30&9&2493494/156975\\
+\bottomrule
+\end{array}
+\]
+For $n>14+4a$ there are exactly two vertices of degree three
+and two of degree four. Indeed $\lceil n/4\rceil=a+4$
+requires at least that many vertices of degree at most four.
+
+\newpage\phead{D.3}{Root profiles and counts}
+Take the two degree-four vertices as ordered roots in this
+range. Write $e$ for their adjacency indicator and $w$ for their
+number of common neighbours outside $F$. Add any one vertex
+of degree three as a third root if neither original root
+meets $F$ and $(n,e,w)$ is one of
+\[
+  (24,1,0),\ (28,1,0),\ (28,1,3),\
+  (32,0,3),\ (32,1,0),\ (32,1,3).
+\]
+Let $r$ be the number of roots, possibly zero in the earlier
+range. Partition all vertices outside $F$ and the roots by
+their set $i$ of adjacent roots. Write $n_i$ for the class sizes.
+
+Each profile gives the graph on the roots and the $n_i$.
+For two roots these data follow from $e,w$ and the two counts
+of neighbours in $F$, each between zero and $b$. For three
+roots one first removes the third root from its old class and
+then splits each class into neighbours and nonneighbours of that
+root. Its three neighbours include its neighbours among the
+other roots and any in $F$. All nonnegative splits with these
+counts are allowed.
+
+A sampling term gives a positive integer weight $\lambda$, a
+subset $I$ of selected roots and class sizes $h_j$ to be selected.
+Every concrete choice receives the weight $\lambda$, giving
+term weight $\lambda\prod_j\binom{n_j}{h_j}$. Check each root
+directly, counting neighbours in $F$ by subtracting known
+degrees outside $F$ from its prescribed degree. Each root must
+be selected or have two selected neighbours in every term.
+
+For a test vertex in class $i$, put $L_j=n_j-[i=j]$.
+Let $v_j$ count its neighbours in class $j$. For this term form
+\[
+       \prod_j\left(\binom{L_j-v_j}{h_j}
+                 +v_j\binom{L_j-v_j}{h_j-1}X\right),
+\]
+with negative lower indices giving zero. The first two
+coefficients count choices excluding the vertex with zero
+and one selected class neighbours. Add both if it has no
+selected neighbour in $F$ or $I$, just the constant if it
+has one there, and zero otherwise. Multiply by $\lambda$.
+
+\newpage\phead{D.4}{The integer tests}
+
+Write $W$ for the sum of the term weights and $A$ for their
+sum weighted by initial sample size, including $F$ and $I$.
+Check the sum of the weighted insertion counts of each vertex
+against an allowance $c_d+f_i$ depending on its degree and class.
+It suffices to range over $0\le v_j\le L_j$. The degree is
+$|i|+\sum_j v_j$ plus the number of neighbours in $F$, and
+only zero and one neighbour there require checks.
+
+All prices are nonnegative integers. Outside $F$ and the roots
+there are no leaves, at most $a-b$ vertices of degree two,
+and at most two vertices per larger degree, less any roots
+of that degree. With these capacities $u_d$, verify
+\[
+              A+\sum_d u_d c_d + \sum_i n_i f_i
+                  < (8+2a) W.
+\]
+Some sample therefore finishes below $8+2a$, as required.
+
+The 395 rows of \texttt{Profiles4.jsonl} give 578 ordered
+profiles after including exchanges of the two degree-four
+roots. The independent program \texttt{Audit4.py} checks each
+profile and 507,615 class-neighbour vectors. The smallest
+slack after division by $W$ is
+\[
+                         \frac{42841319984576935}{52083333333333336098}.
+\]
+The decimal search margins play no part in the checks.
+\texttt{Lookup389.lean} proves that the profiles exhaust the
+possibilities. The row inequalities and coverage are both
+kernel checked. This proves Theorem~\ref{finite4}. \hfill$\square$
+
+\textbf{Fourth revision of 26 December.}
+The three declarations in namespace \texttt{WoW389} are
+\texttt{Anchor.priceSum}, \texttt{Anchor.eight} and \texttt{four}. The proof ending
+at \texttt{Fourth389.lean} uses 141 modules with 169 axiom
+reports. Combining with the earlier results in
+\texttt{Combined389.lean} gives both reductions to $5\le q\le15$
+in 226 modules with 276 reports. Each reduction still
+requires the remaining range.
+
+\newpage

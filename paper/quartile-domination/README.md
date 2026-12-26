@@ -1,6 +1,6 @@
 # A degree multiplicity bound for 2-domination
 
-lfalive · Third revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
+lfalive · Fourth revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -58,13 +58,23 @@ For $a=0$, minimizing a potential determines a set of forced vertices. We round 
 
 [Theorem 23](Few.tex) gives a table of bounds on the number of low vertices for $5\le q\le15$. [Corollary 24](Three.tex) sharpens it. At $q=15$ the possible orders reduce to $104$ for $m=2$ and $153$ through $156$ for $m=3$. In the version with $4\mid n$, only $104$ and $156$ remain at these multiplicities. At $q=14$ one needs $a=0$ for $m\ge3$ and at $q=13$ for $m\ge14$. These restrictions leave the general case open.
 
-The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). The [second revision](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf) added Theorem 25 and the full Lean proof of Corollary 2. The third adds Theorem 26 and proves Theorem 10 and Corollary 11 in Lean. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
+The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). The [second revision](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf) added Theorem 25 and the full Lean proof of Corollary 2. The [third revision](https://github.com/lfalive/math-papers/blob/e7a40a39cffe6ce8b7181ac4af2374ac447d9b84/paper/quartile-domination/paper.pdf) added Theorem 26 and proved Theorem 10 and Corollary 11 in Lean. The fourth revision adds Theorem 27 and a full Lean proof at quartile four. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
+
+## A Lean proof for all graphs at quartile four
+
+[Appendix D, Theorem 27](Grid4.tex), proves the $q=4$ assertion for both conventions. The [top-level theorem](lean/Fourth389.lean) is `WoW389.four`. It applies to every connected finite simple graph with more than two vertices and $q=4$. No hypothesis on $m$ or $a$ remains.
+
+* With minimum degree at least three and a perfect matching, [the degree prices](lean/Anchor389.lean) give $10^{10}\gamma_2\le39973777303m$ when $n\le8m$. The priority calculation uses 160 intervals, 371 row patterns and 16,481 ordered endpoint comparisons. The coefficient $3.9973777303$ is slightly larger than in Theorem 18. A [maximum cut](lean/Tight389.lean) and [matching across it](lean/Match389.lean) suffice for $a=0$ or $m\ge3$.
+* For $m=2$ and $a>0$, [fix at most two low vertices](lean/Approach389.lean), including every leaf. Use zero, two or three roots to partition the remaining vertices by adjacency. The [profile table](checks/four/Profiles4.jsonl) has 395 entries, giving 578 ordered profiles. [Kernel checks](lean/Lookup389.lean) verify coverage and the integer inequalities. [Audit4.py](checks/four/Audit4.py) separately tests the 578 profiles and 507,615 vectors of class counts. The floating-point margins are unused.
+* [Combined389.lean](lean/Combined389.lean) reduces both versions to $5\le q\le15$. The declarations `WoW389.upper_of_middle` and `WoW389.original_of_middle` assume the remaining cases. The implication is conditional.
+
+The [replay](checks/Replay4.py) covers 226 modules and 276 axiom checks. The `--only-four` option selects 141 modules and 169 checks up to `Fourth389`. Run one replay at a time. The two largest endpoint tests can each use more than 5 GB. [Rebuild4.py](checks/four/Rebuild4.py) regenerates 44 data modules in a temporary directory and compares them with the published sources. The generators require Python 3.11 or later. [Examples4.py](checks/four/Examples4.py) checks the six rows in D.2 and the incidence count in D.1.
 
 ## A Lean proof for every first quartile degree at least 16
 
 [Theorem 26 in Appendix C](Grid16.tex) proves $10^6\gamma_2\le15998486m$ for any finite simple graph of minimum degree at least three and $n\le56m$. It covers the entire case $q=16$ by the [reduction to $a=0$](lean/Exact389.lean). The declarations `WoW389.Lottery.fiftySix`, `WoW389.sixteen` and `WoW389.large16` are in [Sixteen389.lean](lean/Sixteen389.lean).
 
-[Finite priorities](lean/Depth389.lean) give the same [tree charges](lean/Tree389.lean) as in Section 14. The [rounding](lean/Birk389.lean) uses two slots per vertex. Every edge has the same [coupling law](lean/PairLaw389.lean). The [integer recurrence](lean/DP389.lean) and its [proof](lean/WitnessDP389.lean) check 728 initial profiles with 7,479 states. The [optional generator](checks/trees/Rebuild16.py) uses Python 3.11 or later. Its outputs are checked in Lean, with no correctness assumption on Python. The [clean replay](checks/Replay16.py) includes the independent [degree thresholds](lean/Iid389.lean), Appendix B and the [remaining cases](lean/Reduced389.lean), for a total of 149 modules and 175 axiom checks. Formal proofs leave $4\le q\le15$, and written proofs with exact arithmetic settle $q=4$.
+[Finite priorities](lean/Depth389.lean) give the same [tree charges](lean/Tree389.lean) as in Section 14. The [rounding](lean/Birk389.lean) uses two slots per vertex. Every edge has the same [coupling law](lean/PairLaw389.lean). The [integer recurrence](lean/DP389.lean) and its [proof](lean/WitnessDP389.lean) check 728 initial profiles with 7,479 states. The [optional generator](checks/trees/Rebuild16.py) uses Python 3.11 or later. Its outputs are checked in Lean, with no correctness assumption on Python. The [clean replay](checks/Replay16.py) includes the independent [degree thresholds](lean/Iid389.lean), Appendix B and the [remaining cases](lean/Reduced389.lean), for a total of 149 modules and 175 axiom checks. Appendix D handles $q=4$ separately.
 
 ### The case $q\ge17$
 
@@ -104,9 +114,11 @@ python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
 python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 python -B paper/quartile-domination/checks/Rebuild17.py
-lake env python -B paper/quartile-domination/checks/Replay17.py --replay
 python -B paper/quartile-domination/checks/trees/Rebuild16.py
-lake env python -B paper/quartile-domination/checks/Replay16.py --replay
+python -B paper/quartile-domination/checks/four/Rebuild4.py
+python -B paper/quartile-domination/checks/four/Audit4.py
+python -B paper/quartile-domination/checks/four/Examples4.py
+lake env python -B paper/quartile-domination/checks/Replay4.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~

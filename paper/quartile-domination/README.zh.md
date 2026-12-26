@@ -1,6 +1,6 @@
 # 用度数的最大重数估计二重支配数
 
-lfalive · 2026-12-26 第三次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
+lfalive · 2026-12-26 第四次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -58,13 +58,23 @@ $$
 
 [定理 23](Few.tex)列出第 5 至 15 档的低度点数上界。[推论 24](Three.tex)进一步将第 15 档重数二时限制到 104 阶，重数三时限制到 153 至 156 阶。原版要求 $4\mid n$，所以这两种重数各余一阶，分别为 104 与 156。第 14 档 $m\ge3$、第 13 档 $m\ge14$ 时还须 $a=0$。一般情形仍未解决。
 
-可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日[第二次修订](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf)加入定理 25 和推论 2 的完整 Lean 证明。第三次修订加入定理 26，并给出定理 10 和推论 11 的完整 Lean 证明。
+可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日[第二次修订](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf)加入定理 25 和推论 2 的完整 Lean 证明。[第三次修订](https://github.com/lfalive/math-papers/blob/e7a40a39cffe6ce8b7181ac4af2374ac447d9b84/paper/quartile-domination/paper.pdf)加入定理 26，并给出定理 10 和推论 11 的完整 Lean 证明。第四次修订加入定理 27 和第四档的完整 Lean 证明。
+
+## 第四档的完整 Lean 证明
+
+[附录 D 定理 27](Grid4.tex)同时覆盖两种分位约定的 $q=4$。[入口定理](lean/Fourth389.lean)是 `WoW389.four`，适用于顶点数大于二且第一四分位度数为四的任意有限连通简单图，对 $m$ 和 $a$ 无额外限制。
+
+* 最小度至少三且有完美匹配时，[逐度数价格](lean/Anchor389.lean)给出 $n\le8m$ 时的 $10^{10}\gamma_2\le39973777303m$。优先级核算采用 160 个区间、371 种行型及 16,481 项有序端点比较。系数 $3.9973777303$ 略大于定理 18 的系数。结合[最大割](lean/Tight389.lean)和[跨割匹配](lean/Match389.lean)即可覆盖 $a=0$ 或 $m\ge3$。
+* 对 $m=2$ 且 $a>0$ 的情况，[预先选入至多两个低度点](lean/Approach389.lean)，其中包括所有叶。另取零个、两个或三个根，将其余点按与各根的邻接关系分类。[数据表](checks/four/Profiles4.jsonl)由 395 项扩充为 578 个有序型。[内核检验](lean/Lookup389.lean)覆盖参数范围和整数不等式。[独立核算](checks/four/Audit4.py)复查全部 578 项与 507,615 个类内邻点数向量，不使用浮点余量。
+* [Combined389.lean](lean/Combined389.lean)把两道题都归约到 $5\le q\le15$。`WoW389.upper_of_middle` 和 `WoW389.original_of_middle` 仍以这一范围的结论为前提。
+
+[复编脚本](checks/Replay4.py)覆盖 226 个模块、276 项公理检查。添加 `--only-four` 可只复编至 `Fourth389` 的 141 模块、169 项检查。两个最大的端点检验各可能占用超过 5 GB，建议串行运行。[Rebuild4.py](checks/four/Rebuild4.py)在临时目录重新生成并比对 44 个模块。生成器需要 Python 3.11 或更新版本。[Examples4.py](checks/four/Examples4.py)复核 D.2 中的六行例算和 D.1 中的端点检验次数。
 
 ## 第十六档及以上的完整 Lean 证明
 
 [附录 C 定理 26](Grid16.tex)对最小度至少三、$n\le56m$ 的任意有限简单图证明 $10^6\gamma_2\le15998486m$。结合[反例须有 $a=0$](lean/Exact389.lean)的结论，排除第十六档的所有重数。[Sixteen389.lean](lean/Sixteen389.lean) 给出 `WoW389.Lottery.fiftySix`、`WoW389.sixteen` 和 `WoW389.large16`。
 
-[离散优先级](lean/Depth389.lean)得到与第 14 节相同的[树交换费用](lean/Tree389.lean)。[取整](lean/Birk389.lean)为每个顶点分配两个位置，每条边使用同一套[联合抽样规则](lean/PairLaw389.lean)。[整数递推](lean/DP389.lean)及其[正确性证明](lean/WitnessDP389.lean)用 7,479 个状态核验 728 个初始配置。[可选生成器](checks/trees/Rebuild16.py)需要 Python 3.11 或更高版本，生成结果由 Lean 内核验证，无须假定脚本本身正确。[空目录重编](checks/Replay16.py)计入[独立抽样门槛](lean/Iid389.lean)、附录 B 和[剩余情形归约](lean/Reduced389.lean)，共 149 个模块、175 项公理检查。形式化还剩 $4\le q\le15$，其中 $q=4$ 已有纸笔证明和精确算术核验。
+[离散优先级](lean/Depth389.lean)得到与第 14 节相同的[树交换费用](lean/Tree389.lean)。[取整](lean/Birk389.lean)为每个顶点分配两个位置，每条边使用同一套[联合抽样规则](lean/PairLaw389.lean)。[整数递推](lean/DP389.lean)及其[正确性证明](lean/WitnessDP389.lean)用 7,479 个状态核验 728 个初始配置。[可选生成器](checks/trees/Rebuild16.py)需要 Python 3.11 或更高版本，生成结果由 Lean 内核验证，无须假定脚本本身正确。[空目录重编](checks/Replay16.py)计入[独立抽样门槛](lean/Iid389.lean)、附录 B 和[剩余情形归约](lean/Reduced389.lean)，共 149 个模块、175 项公理检查。第四档由附录 D 另行覆盖。
 
 ### 第十七档及以上
 
@@ -104,9 +114,11 @@ python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
 python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
 python -B paper/quartile-domination/checks/Rebuild17.py
-lake env python -B paper/quartile-domination/checks/Replay17.py --replay
 python -B paper/quartile-domination/checks/trees/Rebuild16.py
-lake env python -B paper/quartile-domination/checks/Replay16.py --replay
+python -B paper/quartile-domination/checks/four/Rebuild4.py
+python -B paper/quartile-domination/checks/four/Audit4.py
+python -B paper/quartile-domination/checks/four/Examples4.py
+lake env python -B paper/quartile-domination/checks/Replay4.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~

@@ -1,0 +1,114 @@
+\newpage
+\titlepart{A weighted cut and triangles of degree-four vertices}
+
+A centre may have all its crossing neighbours on isolated edges of
+$K$. We now allow that situation. We first solve one entire
+side of the cut using only \emph{counts} of crossing edges. We leave
+one adjustable edge for every comparison on the other side.
+
+\begin{thm}\label{even}
+Suppose $\Delta(H)\le4$. If the vertices of degree four in
+$H$ induce a triangle-free graph, then
+$\operatorname{tlir}(G)\le2$.
+\end{thm}
+
+This strengthens Theorem~\ref{main}. For example, in
+$G=K_{4,4}$ we have $H=G$ and every vertex has four neighbours
+of degree four. Triangles involving a vertex of smaller $H$-degree
+are also permitted, as in the example of Section~1.
+
+\textbf{A maximum cut with a light side.}
+Give each vertex of $H$ weight two if its $H$-degree is four,
+and weight one otherwise. Choose a maximum cut of $H$ minimizing
+the sum of the weights on side $1$. Write $e(v)=o(v)-k(v)$.
+As in Section~2,
+$e(v)\ge0$ and
+\begin{equation}\label{excess}
+  e(u)+e(v)\ge2\quad\text{for }uv\in E(O).
+\end{equation}
+Call a vertex tied if $e(v)=0$, and free if $e(v)>0$.
+All vertices on side $1$ are free, since flipping a tied vertex
+preserves the cut size. Thus $k\le1$ there.
+
+Suppose $u$ lies on an edge of $K$ on side $1$. We claim $u$ has
+at least two free crossing neighbours. It has $k(u)=1$ and
+$o(u)\ge2$. If a crossing neighbour $v$ is tied, \eqref{excess}
+gives $o(u)=3$, $e(u)=2$. Flip $v$ and then $u$. Each flip
+preserves the cut size, since after the first flip $u$ becomes
+tied. The weight on side $1$ has lost two and gained the weight
+of $v$. By minimality $d_H(v)=4$.
+
+If distinct crossing neighbours $v,w$ of $u$ were both tied,
+they would thus have degree four. They cannot be adjacent by
+hypothesis. But flipping $v$ alone would leave a maximum cut
+with $e(u)=e(w)=0$ and $uw$ still crossing, contradicting
+\eqref{excess}. This proves the claim.
+
+\textbf{Assigning a distinct crossing edge to each comparison.}
+On side $0$ call a vertex narrow when $(k,o)=(1,2)$.
+Group the two ends of a $K$-edge into one block if both are narrow.
+All other vertices on this side form singleton blocks.
+Each block is incident with at most four crossing edges.
+
+For each $K$-edge on side $1$, consider the crossing edges joining
+either end to a free vertex on side $0$. There are at least four
+choices, with disjoint sets of choices for different $K$-edges
+because these edges form a matching. Any $r$ comparisons thus
+reach at least $4r$ distinct crossing edges and at least $r$
+blocks. By Hall's theorem choose one crossing edge for each
+comparison so that their blocks are distinct. Call the chosen
+edges reserved and their ends on side $0$ marked. Each marked
+vertex is free, so has $k\le1$. At most one end of a narrow pair
+is marked.
+
+\newpage
+\titlepart{Using a reserved edge without changing a score}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{even}]
+Keep the parities and colours outside $H$ prescribed in Section~3.
+Start with all edges of $K$ blue. At each vertex $v$ on side $0$
+write $b(v)$ for the blue edge count excluding $O$. We choose a
+target $x(v)$ for the number of blue edges of $O$ at $v$.
+For the moment an edge of $O$ is represented only by a unit in
+a count at its unique endpoint on side $0$.
+
+Give a marked vertex with $k=1$ a target in $[1,o-1]$.
+This interval contains $1$ since the vertex is free. An unmarked
+vertex with $k=1$ may take any target in $[0,o]$, which contains
+$0,1$. For $k=0$ and for centres set the initial target equal
+to zero. For an isolated edge $uv$ on side $0$ at least one end
+has two available targets. Otherwise both would be marked narrow
+vertices of the same block. Thus the targets can be chosen so that
+\[
+  2(b(u)+x(u))-d(u)\ne 2(b(v)+x(v))-d(v).
+\]
+By Section~3 we can colour this edge. All such pairs are disjoint.
+
+Process the centres on side $0$ as in Section~4. They are unmarked
+and have $o\ge k$. A change of one crossing edge from red to blue
+in that argument now means increasing its centre's target by one.
+Each target stays in $[0,o]$, and the targets at vertices of
+$K$-degree at most one are unchanged. In particular the marked
+vertices of $K$-degree one still have targets in $[1,o-1]$.
+All comparisons on side $0$ hold at these final targets.
+
+At an unmarked vertex take exactly the final target number of
+crossing edges blue. At a marked vertex with $k=0$ colour all
+unreserved crossing edges red. At a marked vertex with $k=1$ let
+$t$ be its total blue edge count computed using its final target
+$x$, after all decisions on $K$ on this side. If $t\equiv q(v)
+\pmod2$, choose $x-1$ unreserved crossing edges blue. Its actual
+blue edge count will be $t-1$ or $t$, giving blue score $t$ in
+either case. Otherwise choose $x$ unreserved crossing edges
+blue. The counts $t,t+1$ then both give blue score $t+1$.
+The interior bounds on $x$ ensure these choices are possible,
+and in both cases the red score is also preserved.
+
+Each comparison on side $1$ now has a reserved edge incident
+with just one of its ends. Its two choices vary that end's blue
+edge count by one without changing any other comparison on
+side $1$. Avoid \eqref{raw} and then colour the corresponding
+$K$-edge by Section~3. Colour the vertices by the parity rule.
+All side $0$ comparisons still hold, and every crossing edge
+is safe by parity. This proves the theorem.
+\end{proof}

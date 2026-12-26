@@ -1,0 +1,190 @@
+\newpage
+\titlepart{Allowing triangles of degree-four vertices}
+
+Let $D$ be the graph induced in $H$ by the vertices of $H$-degree
+four. In a triangle $uvw$ of $D$ say that $u$ has a second
+triangle if its two remaining neighbours in $H$ are adjacent
+vertices of $D$. This definition is relative to $uvw$. The two
+triangles at $u$ share only that vertex.
+
+If $u,v$ both have second triangles, put
+\[
+                    R(u,v,w)=N_H(u)\cup N_H(v).
+\]
+Call this set a region. Each region consists of vertices of $D$,
+including $u,v,w$ and at least two further vertices. The two
+pairs of remaining neighbours may overlap or coincide.
+
+\begin{thm}\label{fans}
+Suppose $\Delta(H)\le4$. Let $J$ be the subgraph of $H$ induced
+by the vertices of $H$-degree at least three. If no component
+of $J$ contains four pairwise disjoint regions, then
+$\operatorname{tlir}(G)\le2$. In particular it suffices that
+each component of $J$ contain at most 19 vertices of degree
+four in $H$.
+\end{thm}
+
+This covers $H=K_5$, where each region is the whole graph.
+It also permits arbitrarily many vertex-disjoint triangles of
+$D$ provided no two corners of any triangle have second
+triangles. For example, take disjoint copies of a triangle
+augmented by a two-edge path between the ends of each of its
+edges, the three new internal vertices being distinct. All
+degrees are even, so $H=G$. Each new vertex has degree two,
+and there are no regions.
+
+Use the weighted maximum cut of Section~5. Call the ends of
+$K$-edges on side $1$ the \emph{endpoints}. For each endpoint
+$u$ consider the set $A(u)$ of its free crossing neighbours.
+If $u$ has a tied crossing neighbour $a$, the argument of Section~5
+through the double flip still applies. Thus
+\[
+ (k(u),o(u))=(1,3),\qquad (k(a),o(a))=(2,2),
+\]
+and flipping $a$ followed by $u$ gives another maximum cut of the
+same weight on side $1$. We shall use this exchange repeatedly.
+Any two tied crossing neighbours of $u$ are adjacent. Otherwise
+flipping one alone gives a crossing edge violating \eqref{excess}.
+
+Moreover if two distinct endpoints $u,v$ share a tied crossing
+neighbour $a$, then $uv\in E(K)$. Otherwise the exchange of
+$u$ and $a$ leaves $v$ on side $1$ but decreases $e(v)$ by two.
+This contradicts strict positivity of the excess there.
+
+\textbf{The case of one free neighbour.}
+Suppose $A(u)=\{w\}$ and $k(w)>0$. Since $w$ is free, $k(w)=1$.
+The other crossing neighbours $a,b$ of $u$ are tied and adjacent.
+At least one of them, say $a$, misses $w$. Exchange $u$ and $a$.
+Then $w$ loses one crossing edge. Nonnegative excess in the new
+cut forces $o(w)=3$ in the original cut and makes $w$ tied
+in the new one.
+
+Suppose a second endpoint $v$ has $A(v)=\{w\}$. We claim that
+$uv$ is an edge of $K$. Suppose to the contrary that $u,v$
+are nonadjacent. Write $c,d$ for the two tied neighbours
+of $v$ in the original cut. The pairs $\{a,b\},\{c,d\}$ are
+disjoint, and neither $u$ nor $v$ meets a member of the other pair,
+by the shared-neighbour observation.
+
+After exchanging $u$ and $a$, vertex $v$ still has the same
+crossing neighbours. If $w$ misses both $c$ and $d$, neither
+can still be tied, since $w$ is now tied and two such neighbours
+of $v$ must be adjacent. Hence $a$ was adjacent to both $c$ and
+$d$ in the original cut, giving it three neighbours $b,c,d$ on
+side $0$. This is impossible. Thus $w$ meets at least one member
+of $\{c,d\}$, and by symmetry also one of $\{a,b\}$. This
+contradicts $k(w)=1$ and proves the claim.
+
+\newpage
+\textbf{Only three places can be overloaded.}
+Say that $w$ with $k(w)>0$ is overloaded if two distinct endpoints
+$u,v$ have $A(u)=A(v)=\{w\}$. As just shown, $uv$ is an edge
+of $K$. There cannot be a third such endpoint, since the edges
+of $K$ on side $1$ form a matching. Both $u$ and $v$ have two
+tied neighbours which are adjacent vertices of $D$. Thus
+$R(u,v,w)$ is a region.
+
+These regions for distinct overloaded vertices are disjoint.
+In each region $w$ is the only free vertex on side $0$, while
+$u,v$ lie on side $1$ and specify $w$ uniquely. The remaining
+vertices are tied on side $0$. A tied vertex shared between two
+regions would be adjacent to endpoints of two different edges
+of $K$ on side $1$, contradicting the shared-neighbour
+observation. A region is connected within $D$, so there are
+at most three overloaded vertices in each component of $J$.
+
+\textbf{Reserving crossing edges.}
+For now consider only comparisons $uv$ on side $1$ with both
+$A(u)$ and $A(v)$ nonempty. Use the blocks of Section~5 on
+side $0$, with one modification. At vertices with $k=0$ give
+each incident crossing edge a separate place. At other blocks
+keep just one place for the whole block.
+
+Count each crossing edge from an endpoint $u$ to a member of
+$A(u)$ once, and a second time if $\abs{A(u)}=1$. Each
+comparison thus contributes at least four incidences, disjoint
+from those of other comparisons. Each place receives at most
+four except at an overloaded vertex, where it receives at most five. This is clear for $k=0$. A block with any repeated
+incidence must otherwise be a single vertex with $k=1,o=3$,
+receiving at most two repetitions, and at most one unless overloaded.
+All other blocks have at most four incident crossing edges.
+
+Apply Hall's theorem separately in each component of $J$. Indeed
+each endpoint has $k=1,o\ge2$ and thus lies in $J$. Every
+place shared by two comparisons is a vertex with $k>0$ and
+$o>k$, or a pair joined by an edge with both ends narrow.
+All these vertices lie in $J$. The separate places given to edges
+at a vertex with $k=0$ cannot be shared. Consequently places
+used by different components are disjoint. If $r$ comparisons
+in one component reach $s$ places, then $4r\le4s+3$, so
+$s\ge r$. Hall's theorem reserves an edge for each of these
+comparisons at distinct places.
+
+Choose targets on side $0$ and colour its $K$-edges exactly
+as in Section~6. The only vertices marked more than once may
+have $k=0$, which have no comparison to satisfy. All marked
+vertices with $k=1$ still have interior targets. We next provide
+for each remaining comparison by arranging an interior target
+at a suitable centre.
+
+\newpage\textbf{The case of no free neighbours.}
+If $A(u)$ is empty, the three crossing neighbours $a,b,c$ are
+tied and form a triangle on side $0$. Since each has $k=2$,
+this triangle is a component of $K$. We will adjust the targets
+on that component so that at least one target is one. The
+adjustment keeps the colours of its three edges and preserves
+all the comparisons.
+
+Let $s(v)$ be the current blue score including the parity
+correction at the vertex. Each oriented edge $ij$ in the
+triangle requires
+\[
+ s(i)-s(j)-\rho_{ij}\ne0,\qquad
+ \rho_{ij}=\begin{cases}
+  0&\text{for a blue edge},\\
+  d(i)-d(j)&\text{for a red edge}.
+ \end{cases}
+\]
+Indeed the red score at $v$ is $d(v)+1-s(v)$.
+Each target lies in $\{0,1,2\}$. Resetting it to one changes
+$s(v)$ by $0$, $2$ or $-2$ by the parity rule.
+
+\titlepart{Changing targets on a triangle}
+
+We prove that a nonempty subset of the three targets can be
+reset without violating any inequality. If a score change is
+zero, reset just that target. If the three changes are equal,
+reset all three. In the remaining case write $a,b$ for vertices
+with the same change and $c$ for the one with opposite change.
+
+On $ac$ or $bc$, resetting either end alone produces the same
+change in the score difference. Say that the edge blocks a
+single reset if that change would violate its inequality. In this
+case resetting both ends is safe, since it doubles a nonzero
+change to a previously nonzero difference. If neither edge
+blocks a single reset, reset $c$ alone. If both do, reset all
+three. If just $ac$ does, try resetting $b$ alone. Should this
+fail, it is the inequality on $ab$ that fails. Resetting
+$a,c$ instead then works. The difference on $ab$ moves in the
+opposite direction, that on $ac$ changes by twice the forbidden
+increment and that on $bc$ is safe by assumption.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{fans}]
+Apply this adjustment to each triangle component that needs it.
+For each comparison still lacking a reserved edge, choose an
+endpoint with no free crossing neighbours and use its edge to
+a centre of target one on the corresponding triangle. No centre
+is used by two distinct comparisons, since endpoints sharing
+a tied neighbour belong to the same comparison. These centres
+are disjoint from the marked free vertices.
+
+At every vertex of side $0$ with a comparison and a reserved
+edge, the target $x$ is interior and the reserved edge is unique.
+Use the compensation of Section~6, which depends only on the
+total count, its parity and $1\le x\le o-1$. Thus it also
+applies at a centre with two comparisons. At a vertex with
+$k=0$ any number of reserved edges can vary independently.
+Realize the other targets as in Section~6. Each comparison on
+side $1$ has its own independent binary choice affecting just
+one of its two counts. Finish as in Section~6.
+\end{proof}

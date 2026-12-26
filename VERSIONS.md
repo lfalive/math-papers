@@ -117,6 +117,12 @@ The first draft and six revisions were prepared on 26 December 2026, covering di
 
 [平面点集的多层堆叠与奇数标量投影](paper/odd-projections/README.zh.md)
 
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/376963a36e5ea3ec574a943d01386b4b95b2d82f/paper/odd-projections/paper.pdf) | 2026-12-26 | [18:33:24](https://github.com/lfalive/math-papers/commit/376963a36e5ea3ec574a943d01386b4b95b2d82f) | 18:33:28 | Two direction tests for the base and field-degree and embedding tests for the heights. The latter apply to arbitrary finite nonempty bases.<br>底面可用两类方向判据。高度的扩张次数与复嵌入判据允许任意非空有限底面。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/376963a36e5ea3ec574a943d01386b4b95b2d82f/paper/odd-projections) · [GitHub push 56763431800](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `5f95ded4e71b2179bd06b1120a57b0a1182d5bd6044c851cbacbebd684ca6ee1`
+
 The first draft of 26 December 2026 contained the shear argument and [planar characterization](paper/odd-projections/Diamond.tex). The first public preprint adds [horizontal spans](paper/odd-projections/Field.tex) and [conjugate gaps](paper/odd-projections/Embedded.tex). The question for arbitrary finite point sets in three dimensions remains open here.
 
 2026 年 12 月 26 日初稿含剪切论证与[平面刻画](paper/odd-projections/Diamond.tex)。同日首次公开预印本加入[水平差空间](paper/odd-projections/Field.tex)和[共轭间距](paper/odd-projections/Embedded.tex)两个方向。任意三维有限点集的情形仍未解决。
@@ -165,6 +171,16 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 ## Probability and graph theory · 概率与图论
 
 [Reading guide](topics/graphs.md) · [中文导读](topics/graphs.md#chinese) · [All topics](#topics)
+
+<a id="total-colours"></a>
+
+### [Two locally irregular total colours from a cut of the same-parity edges](paper/total-colours/README.md)
+
+[用同奇偶边子图的割构造局部不规则二色全着色](paper/total-colours/README.zh.md)
+
+First draft on 26 December 2026. The first public preprint includes the tree proof in Sections 9–11 and the Lean proof by induction on the remaining matching in Section 12.
+
+2026 年 12 月 26 日完成初稿。首次公开预印本含第 9 至 11 节的树证明，以及第 12 节所述按剩余匹配归纳的 Lean 证明。
 
 <a id="matching-avoidance"></a>
 

@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Two locally irregular total colours from a cut of the same-parity edges},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} GRAPH THEORY \enspace / \enspace TOTAL COLOURINGS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\titlepart}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\linespread{1.08}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\emergencystretch=2em
+\begin{document}
+\color{ink}
+{\fontsize{21}{25}\selectfont\bfseries Two locally irregular total colours from a cut\\
+of the same-parity edges\par}
+\medskip
+{\large lfalive}\hfill{\small Preprint, 26 December 2026}
+\medskip
+
+\textbf{Abstract.}
+For a finite simple graph $G$, retain just the edges whose endpoints
+have degrees of the same parity in $G$ to form $H$. If
+$\Delta(H)\le4$, we construct a locally irregular total colouring
+of $G$ with at most two colours. We choose a maximum cut with
+one side of minimum weight. To allocate distinct crossing edges
+we first make forced choices. We keep these choices in disjoint
+trees and use paths to their leaves to control simultaneous
+changes of the cut. Hall's theorem then applies to the remaining
+edges. The degree bound also has a Lean proof, which uses a count of
+unavailable neighbours in place of the trees. A separate cut
+criterion applies to some graphs with $\Delta(H)>4$.
+
+\titlepart{The problem and the degree condition}
+
+In a colouring of the vertices and edges of $G$, the score at $v$
+in colour $c$ is the number of incident edges of colour $c$, plus
+one if $v$ itself has colour $c$. The colouring is \emph{locally
+irregular} if every edge of colour $c$ has endpoints with different
+scores in colour $c$. Write $\operatorname{tlir}(G)$ for the minimum
+number of colours needed. There is no properness requirement.
+
+Baudon, Bensmail, Przyby\l o and Wo\'zniak~\cite{BBPW} proposed that
+two colours always suffice. Flaszczy\'nska, Gorzkowska, Grzelec,
+Onderko and Wo\'zniak~\cite{FG} proved this for cacti, subcubic
+graphs and split graphs. Theorems~\ref{main}, \ref{even}, \ref{fans} and~\ref{allfour}
+include the subcubic case and allow arbitrarily large minimum
+degree in $G$.
+
+Write $d(v)=d_G(v)$ and define $H$ on $V(G)$ by
+\[
+ E(H)=\{uv\in E(G):d(u)\equiv d(v)\pmod2\}.
+\]
+All degrees used to decide which edges to retain are computed
+before any edge is removed.
+
+\begin{thm}\label{main}
+If $\Delta(H)\le4$ and every vertex of degree four in $H$ has at
+most one neighbour of degree four in $H$, then
+$\operatorname{tlir}(G)\le2$.
+\end{thm}
+
+For example, start with a complete bipartite graph whose parts
+$A,B$ have odd and even sizes respectively, with $\abs A\ge5$ and
+$\abs B\ge2$. Inside $A$ add a copy of $K_{2,3}$ and join its two
+degree-three vertices. The degrees in $A$ remain even and those
+in $B$ are odd, so $H$ consists precisely of the added edges and
+isolated vertices. Its two degree-four vertices are adjacent.
+Both parts can grow arbitrarily large. The graph has triangles
+sharing an edge and has an induced four-cycle using two of the
+three independent vertices of the added copy and two vertices
+of $B$. Thus neither the cactus nor the split graph restriction
+is needed here.
+
+\newpage
+\titlepart{A cut criterion}
+
+Fix a map $p:V(G)\to\{0,1\}$ and let $O$ and $K$ be the spanning
+subgraphs of $H$ consisting respectively of the edges crossing the
+cut of $p$ and the edges within its sides. Put $o(v)=d_O(v)$ and
+$k(v)=d_K(v)$. Call a vertex with $k(v)\ge2$ a centre. A single-edge
+component $uv$ of $K$ will be called an isolated edge.
+
+\begin{thm}\label{criterion}
+A locally irregular total colouring of $G$ with at most two colours
+exists if there is such a cut satisfying the following conditions.
+\begin{enumerate}
+\item Every centre $v$ has $o(v)\ge k(v)$, and each of its
+$O$-neighbours $w$ has $k(w)=0$.
+\item For each isolated edge $uv$ of $K$ with $\abs{d(u)-d(v)}\le2$,
+either $o(u)+o(v)\ge3$ or at least one of $u,v$ has an
+$O$-neighbour $w$ with $k(w)=0$.
+\end{enumerate}
+\end{thm}
+
+In particular if $K$ is a matching, it suffices that
+$d_H(u)+d_H(v)\ge5$ for each of its edges with
+$\abs{d(u)-d(v)}\le2$. No bound on $\Delta(H)$ is needed in
+this criterion. We first derive Theorem~\ref{main} from it.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{criterion}]
+Choose a cut maximizing $\abs{E(O)}$, then maximizing the number of
+centres. Flipping one vertex gives $k(v)\le o(v)$ everywhere.
+A centre therefore has $k(v)=o(v)=2$.
+For $vw\in E(O)$, flipping both endpoints gives
+\[
+ (o(v)-k(v))+(o(w)-k(w))\ge2,
+\]
+since flipping them separately counts the lost crossing $vw$ twice
+whereas flipping both leaves it crossing.
+
+Let $v$ be a centre. If some $O$-neighbour $w$ has $k(w)>0$, the
+last inequality forces $d_H(w)=4$. Both $K$-neighbours of $v$
+then have $H$-degree at most three by hypothesis, so neither is
+a centre. Flipping $v$ alone preserves the cut size and keeps $v$
+a centre. It loses no centre and turns $w$ into one, a contradiction.
+
+If $uv$ is an isolated edge with $o(u)+o(v)<3$, then
+$o(u)=o(v)=1$. Flip $u$. The cut size is unchanged and no centre
+is lost. Its unique former $O$-neighbour would become a centre if
+its former $K$-degree were positive. Thus it had $K$-degree zero.
+This supplies the second condition even without the degree-difference
+restriction.
+\end{proof}
+
+\input{Scores}
+\input{Verification}
+\end{document}

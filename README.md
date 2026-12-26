@@ -4,14 +4,14 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 18 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 19 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
 | [Integer sets and additive sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal sums and recovery from subset sums | 3 |
 | [Discrete geometry](topics/geometry.md) | Sharp Euclidean tour bounds in the cube and odd scalar projections of stacks | 2 |
 | [Sieves and Fourier analysis](topics/sieves.md) | Even moments on sifted sets, binary cubes and prime Hankel matrices | 3 |
-| [Probability and graph theory](topics/graphs.md) | Matching avoidance under limited independence and 2-domination by degree | 2 |
+| [Probability and graph theory](topics/graphs.md) | Locally irregular total colouring, matching avoidance and 2-domination | 3 |
 | [Sidon selections and Golomb rulers](topics/rulers.md) | Prescribed sums in one batch or overlapping windows, block shifts and one-row extensions | 4 |
 | [Goldbach representations](topics/goldbach.md) | Thin prime classes, disjoint pairs, erasures and small summands | 4 |
 
@@ -19,14 +19,14 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 
 ## 中文索引
 
-按方向查阅 18 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 19 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
 | [整数集与加法序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和与子集和恢复 | 3 |
 | [离散几何](topics/geometry.md#chinese) | 单位立方体的巡回幂和界、平面点集的多层堆叠与奇数投影 | 2 |
 | [筛法与傅里叶分析](topics/sieves.md#chinese) | 筛集上的偶次矩、异或立方体与素数 Hankel 矩阵 | 3 |
-| [概率与图论](topics/graphs.md#chinese) | 有限独立抽样下漏掉匹配的概率、度数分布与二重支配 | 2 |
+| [概率与图论](topics/graphs.md#chinese) | 局部不规则全着色、漏掉匹配的概率与二重支配 | 3 |
 | [Sidon 选点与哥隆尺](topics/rulers.md#chinese) | 单批与重叠窗口的指定行和、逐块平移与单行延拓 | 4 |
 | [哥德巴赫表示](topics/goldbach.md#chinese) | 素数稀疏分组、互不重复的配对、删除问题与小素加数 | 4 |
 
@@ -126,6 +126,7 @@ python -B paper/cube-tours/lean/check.py
 python -B paper/odd-projections/examples.py --grid
 python -B paper/odd-projections/FieldExamples.py
 python -B paper/odd-projections/verify.py
+python -B paper/total-colours/verify.py
 ```
 
 </details>

@@ -1,0 +1,163 @@
+\begin{proof}[Completion of the proof of Theorem~\ref{criterion}]
+At a centre $v$ let $m$ be the number of its $K$-neighbours earlier
+in the order. All $m$ corresponding edges are still blue, and all
+its reserved edges are still red. Use $m$ of the latter as the
+additional available edges in Lemma~\ref{local}. There are enough
+because $o(v)\ge k(v)$. For an earlier neighbour $w$ of $K$-degree
+one, use its blue score with the edge kept blue and its red score
+with the edge changed to red as the respective forbidden scores.
+No other edge at that neighbour will change.
+
+For an earlier centre $w$, use its two scores fixed when $w$ was
+processed. If $vw$ changes to red, compensate $w$ by changing one
+of its remaining reserved edges to blue. Its blue edge count is
+then unchanged, as required. When $w$ was processed, at most one
+reserved edge was used per earlier neighbour. It retained at least
+one further edge for each later neighbour. The other ends of all
+reserved edges have $K$-degree zero, so this compensation affects
+no further comparison on $K$. It is harmless for several centres
+to use edges ending at the same such vertex.
+
+The lemma fixes the scores at $v$, with the same guarantee of
+future compensation. This process decides every edge of $K$ and
+preserves all earlier comparisons. Finally colour each vertex by
+the parity rule of Section~3. All edges outside $K$ are distinguished
+by parity, proving the theorem.
+\end{proof}
+
+\input{Tilt}
+\input{Fans}
+\input{Peeling}
+
+\newpage
+\titlepart{The induction used in the formal proof}
+
+The formal proof of Theorem~\ref{allfour} dispenses with the
+trees by restricting the sets on which it tests \eqref{flipcost}.
+We describe this variant. Keep all matching edges whose endpoints
+both have a free crossing neighbour. In particular, postpone the
+choices at vertices with $k=0$, allowing one place per crossing
+edge there. A forced choice must occupy a vertex $w$ with $k(w)>0$.
+
+Let $P$ consist of the endpoints of the remaining matching edges
+in this procedure. Let $W$ be the vertices already occupied by
+forced choices. Let $D$ be the set of vertices on side $0$ with
+no crossing neighbour in $P$. For $S=A\cup B$ as in
+\eqref{flipcost}, require $A\subseteq P$ and $B\cap D=\varnothing$.
+Set
+\[
+ t(S)=\sum_{i\in S}\big(\abs{N_K(i)\cap D}+
+                   \mathbf{1}_{i\in W}\big).
+\]
+Write $L_W(S)$ for the expression for $L(A,B)$ in
+\eqref{flipcost}, with $e(w)$ replaced by zero for $w\in W$.
+The invariant \texttt{Bill} in \texttt{Load.lean} asserts
+\[
+             t(S)\le4 \quad\Longrightarrow\quad L_W(S)\ge0 .
+\]
+It holds initially because $W$ is empty. The other fields of
+\texttt{StateCut} keep track of partners and available neighbours.
+Each used vertex has $(k,o)=(1,3)$ and meets at most one
+remaining endpoint across the cut.
+
+\textbf{One step.} A forced edge $uv$ occupies $w$ and is removed.
+The new sets are $P'=P\setminus\{u,v\}$, $W'=W\cup\{w\}$ and
+$D'\supseteq D$. If $w\notin S$, the loss is unchanged and the
+old test applies since the cost can only increase. If $w\in S$,
+it must still have a neighbour in $P'$. The lemma
+\texttt{four\_children} supplies four distinct vertices in
+$D'\setminus D$ by the common-neighbour argument in Section~11.
+Each has modified excess zero and old cost at most one. Each is
+a crossing neighbour of a removed endpoint.
+
+A test of new cost at most four containing $w$ counts one for
+$w\in W'$. Thus at most three of the four vertices can be
+$K$-neighbours of vertices of $S$. Pick an unblocked vertex $x$
+and the corresponding endpoint $i\in\{u,v\}$. The old test can
+be applied to $S\cup\{x,i\}$. The cost drops by at least one on
+returning to the old state, and adding $x,i$ costs at most one
+in total. Neither creates an internal $K$-edge, and the two
+crossing edges $iw,ix$ reduce the loss by four. This pays for
+the excess of $i$ and for restoring the excess at $w$, both
+at most two. Hence
+\[
+ 0\le L_W(S\cup\{x,i\}) \le L_{W'}(S).
+\]
+This is \texttt{bill\_step} in \texttt{Retro.lean}.
+Theorem \texttt{advance} preserves the full state.
+Finally \texttt{solve\_state} uses Hall's theorem in the absence
+of a forced edge and restores earlier choices in reverse order.
+
+\newpage
+\titlepart{Formal scope and sources}
+
+A Lean 4.36.0 development accompanying this preprint checks the
+following statements for finite simple graphs. The output of
+the main theorem consists of colourings of vertices and of
+unordered pairs with values in $\operatorname{Fin}(2)$.
+Only pairs that are edges are constrained.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \texttt{ClackyTLIR.parityFourMatchingColors} proves
+Theorem~\ref{main}. The cut construction is
+\texttt{ClackyTLIR.fourMatchingCut}.
+\item \texttt{ClackyTLIR.reservoirCutTwoTotal} uses the second
+condition of Theorem~\ref{criterion} for all isolated edges, and
+asks for the low-degree alternative from each endpoint when the
+degree sum in $O$ is small. The separate
+\texttt{ClackyTLIR.parityMatchingSumTwoTotal} proves the matching
+case stated below the theorem. The combined relaxation in
+Theorem~\ref{criterion} is proved here on paper.
+\item \texttt{SignedRows.avoid\_private} establishes
+Lemma~\ref{avoid}. A form of Lemma~\ref{local} allowing additional
+fixed blue comparisons appears as
+\texttt{ClackyTLIR.multiParentLockedChoice}.
+\item In the namespace \texttt{ClackyTLIR.Split},
+\texttt{noFourTriangleColors} proves Theorem~\ref{even}.
+The allocation of distinct blocks appears in \texttt{allocate},
+and \texttt{slack} proves the compensation by the vertex colour.
+\item In the namespace \texttt{ClackyTLIR.Split},
+\texttt{localFansColors} and \texttt{localNineteenColors} prove
+both assertions in Theorem~\ref{fans}. The lemmas
+\texttt{short\_pair}, \texttt{assign\_blocks} and
+\texttt{triangle\_bits} handle coincident unique options, Hall's
+condition in each component and triangle changes.
+\item In the same namespace, \texttt{reserve\_full} supplies
+the hypothesis of \texttt{of\_optimal\_reserve}. Consequently,
+\texttt{parityFourColors} proves Theorem~\ref{allfour} with no
+further condition on $H$, and \texttt{degreeFourColors} gives
+the corollary for $\Delta(G)\le4$. See \texttt{FourColors.lean}.
+\end{itemize}
+
+The archive contains 55 modules and 120 axiom audits. Every audit
+uses at most \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. The script \texttt{verify.py} compares
+sources and checks the archive. The option \texttt{--replay}
+recompiles in an empty directory. The tree argument of
+Sections 9--11 is an alternative paper proof.
+The general two-colour conjecture remains open here.
+
+\textbf{Version.}
+First draft and first public preprint, 26 December 2026.
+OpenAI Codex assisted with the mathematics, writing and verification.
+This preprint has not undergone peer review.
+
+\begingroup\small\begin{thebibliography}{9}\setlength{\itemsep}{3pt}\raggedright
+\bibitem{BBPW}
+O. Baudon, J. Bensmail, J. Przyby\l o and M. Wo\'zniak,
+\href{https://doi.org/10.1016/j.ejc.2015.02.031}
+{On decomposing regular graphs into locally irregular subgraphs}.
+\emph{European J. Combin.} \textbf{49} (2015), 90--104.
+\bibitem{FG}
+A. Flaszczy\'nska, A. Gorzkowska, I. Grzelec, A. Onderko and
+M. Wo\'zniak,
+\href{https://doi.org/10.1016/j.disc.2026.115319}
+{Locally irregular total colorings of graphs}.
+\emph{Discrete Math.} \textbf{349} (2026), 115319.
+See also Theorem 11 in
+\href{https://arxiv.org/abs/2603.13178v1}{arXiv:2603.13178v1}.
+\bibitem{FLS}
+A. Frank, L. C. Lau and J. Szab\'o,
+\href{https://cs.uwaterloo.ca/~lapchi/papers/louigi.pdf}
+{A note on degree-constrained subgraphs}, manuscript dated
+21 April 2007, Theorem 1.
+\end{thebibliography}\endgroup

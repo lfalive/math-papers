@@ -1,0 +1,216 @@
+\newpage
+\titlepart{Removing the restriction on triangles}
+
+\begin{thm}\label{allfour}
+Let $G$ be a finite simple graph. If the edges whose endpoints
+have degrees of the same parity in $G$ form a graph $H$ with
+$\Delta(H)\le4$, then $\operatorname{tlir}(G)\le2$.
+\end{thm}
+
+We retain the cut of Section~5. The new step concerns precisely
+the overloaded places of Section~7. We give an edge its only
+possible place and remove that edge. The place may have served
+as an alternative for another edge. To continue, we must prove
+that the new shortage has the same structural consequences as
+the original one. We shall store earlier choices in disjoint
+trees and use simultaneous flips to prove this fact.
+
+\textbf{An inequality for several flips.}
+Write $\lambda$ for the weight used in Section~5. For a set of
+vertices $S$ let $\lambda(S)$ and $e(S)$ be the respective sums
+of weights and excesses $e(v)=o(v)-k(v)$. Let $i(S)$ count the
+edges of $H$ within $S$, and $i(A,B)$ those between disjoint
+sets $A,B$. For $A$ on side $1$ and $B$ on side $0$, the loss
+in crossing edges on flipping $A\cup B$ is
+\begin{equation}\label{flipcost}
+ L(A,B)=e(A)+e(B)+2i(A)+2i(B)-2i(A,B)\ge0 .
+\end{equation}
+Edges with both ends flipped need the corrections shown
+because they were counted in both individual excesses. When
+$L(A,B)=0$, minimum weight on side $1$ gives
+$\lambda(A)\le\lambda(B)$.
+
+The endpoints, as in Section~7, belong to the matching of
+$K$-edges on side $1$. They have $(k,o)=(1,2)$ or $(1,3)$
+and $e=\lambda=1$ or $2$, respectively. Recall that a tied
+crossing neighbour of an endpoint has $(k,o)=(2,2)$.
+It can meet endpoints of at most one matching edge.
+
+\textbf{Which edges need places.}
+Consider only matching edges $uv$ for which both $A(u),A(v)$
+of Section~7 are nonempty. Those with a free crossing neighbour
+$w$ satisfying $k(w)=0$ can immediately reserve a crossing edge
+to such a vertex, since its use is unrestricted. Call the remaining
+matching edges, and their endpoints, active. At an active endpoint
+every free crossing neighbour has $k=1$. As before a pair of
+adjacent narrow vertices on side $0$ gives a single place.
+
+\textbf{Making a forced choice.}
+Call a crossing neighbour closed if it is tied or its place has
+already been used by a forced choice. Other crossing neighbours
+are available. Whenever both ends $u,v$ of an active edge have
+the same unique available neighbour $w$, reserve $uw$ and remove
+$uv$ from the active matching. We prove the following invariants.
+\begin{enumerate}
+\item Every active endpoint has an available neighbour. Every
+forced choice uses a vertex $w$ with $(k,o)=(1,3)$, so no
+narrow pair is affected. At that time its two endpoints $u,v$
+also have type $(1,3)$.
+\item If $w$ still meets an active endpoint after that choice,
+record as its children the other crossing neighbours $a,b$
+of $u$ and $c,d$ of $v$. These are four distinct closed vertices
+and $ab,cd\in E(K)$. Call the two vertices within each pair
+siblings.
+\item The closed vertices still meeting active endpoints are the
+roots of vertex-disjoint trees. Tied vertices are leaves. Every
+other vertex of a tree carries its four children and a distinct
+removed matching edge.
+\end{enumerate}
+Initially the trees are single tied vertices. A used place $w$
+of type $(1,3)$ has only one possible remaining active neighbour,
+since two of its three crossing edges go to $u,v$. A tied root
+also meets endpoints of at most one active edge. Thus after a
+choice none of its four children can meet any remaining active
+endpoint. Provided the four children are distinct, the operation
+merges four disjoint trees under a new root. Discard any tree
+whose root no longer meets an active endpoint.
+
+\titlepart{Simulating tied vertices by paths}
+
+Assume the invariants at the current stage. Let $A$ consist of
+active endpoints. For $B$ on side $0$ define $L^*(A,B)$ by
+\eqref{flipcost}, replacing the excess of every closed root in
+$B$ by zero. We claim
+\begin{equation}\label{simulation}
+ L^*(A,B)\ge0,\qquad
+ L^*(A,B)=0\ \Longrightarrow\ \lambda(A)\le\lambda(B)
+\end{equation}
+when $B$ is independent in $K$ and has one of these forms.
+\begin{enumerate}
+\item One or two closed roots.
+\item One closed root and one available vertex with $k=1$.
+\item Two closed roots and one available vertex with $k=1$,
+provided each selected root has a neighbour in $K$ that is
+a root outside the selected trees.
+\end{enumerate}
+
+For each selected root that is not already tied, choose a path
+to a leaf in its tree. At each step to a child, add the child to
+$B$ and add to $A$ the former endpoint through which the child
+was recorded. This endpoint is adjacent to both parent and child.
+It creates no new edge within $A$, since we use just one endpoint
+of each removed matching edge. We choose the paths to preserve
+independence of $B$.
+
+Every internal child has $k=1$ and its only neighbour in $K$ is
+its sibling, which lies off the path. A leaf reached by a step
+also has a sibling off the path, so it has at most one other
+neighbour in $K$. Every tree needing a path has at least four
+different candidate leaves. An original vertex of $B$ can
+exclude at most its $K$-degree in leaves.
+\begin{itemize}
+\item If just one path is needed, the original root of its tree
+excludes at most one leaf and a tied root, if present, at most
+two. With just one root and an available vertex the total is
+at most two. In the third case of the claim both roots already
+use a $K$-edge outside the selected trees, so again fewer than
+four leaves are excluded.
+\item If two paths are needed, the two roots exclude at most
+two leaves in either tree. With an available vertex present, the
+roots use their only $K$-edges outside, so at most one leaf per
+tree is excluded. Choose an allowed leaf of the first tree.
+It excludes at most one additional leaf of the second, since
+its sibling belongs to the first tree.
+\end{itemize}
+Thus all choices can be made. Internal vertices on the paths
+cause no further exclusions, precisely because each has its
+sibling in an unused branch.
+
+Let $g$ be the number of paths and $l$ the total number of steps.
+Before extension the actual loss exceeds the simulated loss by
+$2g$. The new excesses come from $l$ endpoints and $l-g$
+internal children, each of excess two. There are at least $2l$
+new crossing edges between the enlarged sets. The loss after
+extension is therefore at most
+\[
+              L^*(A,B)+2g+2l+2(l-g)-4l=L^*(A,B).
+\]
+Each step adds weight two to each side, including the final
+step to a tied leaf. Applying \eqref{flipcost} to the enlarged
+sets proves both assertions of \eqref{simulation}.
+
+\titlepart{Completing the allocation}
+
+\textbf{Structure before the next choice.}
+If an active endpoint $u$ meets a closed root, apply
+\eqref{simulation} with $A=\{u\}$ and $B$ that root alone.
+Then $e(u)\ge2$, so $u$ has type $(1,3)$. Its closed crossing
+neighbours are pairwise adjacent. Indeed two nonadjacent ones
+as $B$ would give $L^*\le2-4<0$.
+
+Suppose $u$ has only one available neighbour $w$. As $o(u)\ge2$,
+it meets a closed root, hence it has two closed crossing neighbours
+$a,b$. Since $k(w)=1$, we can take $a$ nonadjacent to $w$.
+Then $A=\{u\}$ and $B=\{a,w\}$ give $0\le L^*\le2+e(w)-4$.
+Consequently $w$ has type $(1,3)$.
+
+Two endpoints $u,v$ of different active edges cannot have the
+same unique available neighbour $w$. Otherwise let $a,b$ and
+$c,d$ be their respective closed neighbours. The two pairs are
+disjoint since no closed root can meet different active edges.
+Interchange the pairs if necessary so that $w$ misses both
+$c,d$, and take $a$ nonadjacent to $w$. Since $a$ is adjacent
+to $b$ in $K$, at least one of $c,d$, say $c$, misses $a$.
+The third case of \eqref{simulation} applies with
+$A=\{u,v\}$ and $B=\{a,c,w\}$, using $b,d$ as the outside
+roots. This gives $L^*\le2+2+2-8<0$.
+
+\textbf{The induction step.}
+Consider a forced choice on $uv$ at $w$. All three have type
+$(1,3)$. Only one remaining active endpoint $y$ could lose an
+available neighbour. If such a $y$ exists, it still has another
+choice by the previous paragraph. We show that the two pairs of
+closed neighbours at $u,v$ are disjoint in this case.
+
+A common closed neighbour $z$ must be a genuine tied vertex.
+If $z$ misses $w$, use \eqref{flipcost} directly with
+$A=\{u,v,y\}$ and $B=\{w,z\}$. There is just one edge within
+$A$, none within $B$ and at least five between them. Thus
+\[
+           L(A,B)\le 8+2-10=0,\qquad
+           \lambda(A)\ge5>4=\lambda(B),
+\]
+a contradiction. Every such common vertex must therefore be a
+neighbour of $w$ in $K$, so at most one exists. If there is
+exactly one, it is adjacent in $K$ to the two different partners
+from the two pairs and also to $w$, contradicting $k(z)=2$.
+This permits the tree merger of Section~9. When there is no
+remaining neighbour $y$, no new tree is required. This closes
+the induction.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{allfour}]
+Each forced choice removes an edge, so eventually none is
+possible. For every remaining endpoint count each available
+crossing edge once and count it twice if it is the only one.
+Each matching edge gives at least four incidences. A place at a
+vertex with $(k,o)=(1,3)$ receives at most three ordinary
+incidences and at most one repetition. Indeed two repetitions
+from different matching edges were excluded above. Two from
+the same matching edge would still allow a forced choice.
+
+A narrow vertex can receive at most two incidences, with no
+repetitions by the type of a unique available neighbour.
+A pair of adjacent narrow vertices is one place and receives
+at most four. These pairs are disjoint. Consequently any $r$
+remaining matching edges reach at least $r$ available places.
+Hall's theorem supplies distinct choices. Together with the
+forced choices and those at vertices with $k=0$, this gives
+exactly the reservations needed at the start of Section~8.
+
+Endpoints with no originally free crossing neighbour were left
+out of this allocation. Their tied neighbours form triangle
+components as proved in Section~7. Apply Section~8 to supply
+their comparisons and finish the colouring. The triangle
+packing condition of Theorem~\ref{fans} was used only in the
+earlier allocation, which the present argument replaces.
+\end{proof}

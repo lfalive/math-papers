@@ -1,0 +1,130 @@
+\titlepart{Choosing colours on isolated edges}
+
+We need a Boolean avoidance lemma. For comparison, the
+forbidden-degree theorem of Shirazi and Verstra\"ete, discussed
+in \cite{FLS}, concerns unsigned incidence sums. Here a variable can
+have different signs in the two rows in which it occurs.
+
+\begin{lem}\label{avoid}
+Let $(a_{ie})$ be a finite integer matrix. Each column is nonzero
+in at most two rows. Suppose that every row has either at least
+three nonzero entries or a nonzero entry in a column zero in every
+other row. For any integers $b_i$ there exist $x_e\in\{0,1\}$
+such that
+\[
+ \sum_e a_{ie}x_e\ne b_i
+ \quad\text{for every row }i.
+\]
+\end{lem}
+
+\begin{proof}
+Take a counterexample with the fewest rows. Connect rows that
+share a nonzero column. The resulting graph is connected, since
+different components involve disjoint variables. There is no
+column private to one row. Otherwise delete that row, satisfy the
+others by minimality and choose its private variable last.
+
+Choose a row $r$ whose deletion leaves the graph connected, for
+instance a leaf of a spanning tree. There are at least two rows.
+After deleting $r$ the hypotheses still hold, so a Boolean
+assignment exists with $r$ the only failing row.
+Whenever a row is the only failure, flipping a variable with a
+nonzero coefficient in that row corrects it. The other row using
+the variable must then become the only failure, or we would have
+a solution.
+
+Among three nonzero variables in $r$ choose two for which the
+changes in its sum caused by flipping them have nonzero sum.
+Two of the three nonzero changes have the same sign. Flip the
+first, then move the unique failure along a path avoiding $r$ to
+the other row of the second variable. This may be a path of length
+zero. None of the columns used along the path affects $r$.
+Finally flip the second variable. The sum in $r$ now differs from
+its original forbidden value, and all rows are satisfied.
+\end{proof}
+
+Two entries per row would not suffice in general. The requirements
+$x+y\ne1$ and $x-y\ne0$ cannot both hold on the Boolean square.
+
+\textbf{Scores with prescribed parities.}
+Prescribe $p(v)$ as the red score parity and write
+$q(v)\equiv d(v)+1-p(v)\pmod2$ for the required blue score parity.
+With $t$ blue edges at $v$, colour the vertex itself blue exactly
+when $t\not\equiv q(v)\pmod2$. The two scores are then
+\[
+ B_v(t)=t+[t\not\equiv q(v)\pmod2],
+ \qquad R_v(t)=d(v)+1-B_v(t).
+\]
+We can defer the vertex colours until all edges are fixed.
+
+For any edge outside $H$ choose red if the endpoint values of $p$
+differ, and blue otherwise. This ensures different score parities
+in the chosen colour. Every edge of $O$ is safe in either colour
+by the same reasoning. Only edges in $K$ require direct comparisons.
+
+\textbf{The two choices for an isolated edge.}
+Begin with every edge in $K$ blue. For an isolated edge $uv$ let
+$x,y$ be the current blue edge counts at $u,v$. Failure in blue
+means $B_u(x)=B_v(y)$. If changing the edge to red would fail as
+well, $R_u(x-1)=R_v(y-1)$. Since
+\[
+ B_u(x)+B_u(x-1)=2x,\qquad B_v(y)+B_v(y-1)=2y,
+\]
+the two failures imply
+\begin{equation}\label{raw}
+ 2x-d(u)=2y-d(v).
+\end{equation}
+Moreover $\abs{x-y}\le1$ by equality in blue, so
+$\abs{d(u)-d(v)}\le2$.
+
+Reserve the $O$-edges incident with centres, initially colouring
+them red. None of them touches an endpoint of an isolated edge by
+the first condition of Theorem~\ref{criterion}. Use the remaining
+$O$-edges as Boolean variables, with one meaning blue. To avoid
+\eqref{raw} for each isolated edge with degree difference at most
+two gives one integer inequality. Each incident $O$-edge occurs
+with coefficient $2$ or $-2$, since no edge belongs to both $K$
+and $O$. Each variable occurs in at most two inequalities. By the
+second cut condition each row has at least three nonzero entries
+or has a private variable, because a vertex of $K$-degree zero
+does not belong to another isolated edge. Lemma~\ref{avoid}
+therefore applies. Each isolated edge can now be kept blue or
+changed to red to distinguish its ends. Their disjointness lets
+us make all these choices independently.
+
+\titlepart{Preserving the scores at centres}
+
+The edges of $K$ yet to decide are incident with centres.
+Process the vertices of $K$-degree at most one first and then the
+centres in any order. At each centre decide its edges to earlier
+vertices, using some of its reserved $O$-edges. We need a lemma
+that allows different comparisons at each earlier neighbour
+depending on the colour chosen for their common edge.
+
+\begin{lem}\label{local}
+Let $m$ of the $b$ blue edges at a vertex $v$ be available for
+recolouring, and suppose that $m$ further red edges are available
+for changing to blue. For each of the first $m$ edges specify one
+blue score and one red score forbidden at $v$ if that edge receives
+the corresponding colour. One can colour these $2m$ edges so that
+all $m$ comparisons hold with the prescribed score parity.
+\end{lem}
+
+\begin{proof}
+Consider the $m+1$ blue scores of parity $q(v)$ in
+$[b-m,b+m+1]$. For a proposed score $s$ mark each edge whose
+forbidden blue score is $s$, and each edge whose forbidden red
+score is $d(v)+1-s$, counting both marks if necessary.
+There are at most $2m$ marks over the whole list.
+Exactly one endpoint of the interval has the required parity.
+Either this endpoint has no mark or some other candidate has
+at most one mark. Otherwise at least $1+2m$ marks are needed.
+
+If the endpoint is unmarked, use blue edge count $b-m$ or $b+m$
+according as it is the lower or upper endpoint. If an interior
+candidate is chosen, fix the colour opposite to the single mark
+if there is one. Every integer blue edge count between $b-m+1$
+and $b+m-1$ is still attainable by choosing the remaining colours.
+At least one of $s-1,s$ is in that range and gives score $s$.
+For $m=0$ the unmarked endpoint always applies.
+\end{proof}

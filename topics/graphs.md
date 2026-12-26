@@ -4,7 +4,13 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-graphs) · [Checks](../README.md#checks)
 
-In the matching problem, a random set must avoid selecting both ends of any edge. In 2-domination, every unselected vertex must have at least two selected neighbours.
+In the colouring problem, each edge distinguishes its ends by counting its own colour at both ends. In the matching problem, a random set must avoid selecting both ends of any edge. In 2-domination, every unselected vertex must have at least two selected neighbours.
+
+### [Two locally irregular total colours from a cut of the same-parity edges](../paper/total-colours/README.md)
+
+Retain only the edges whose endpoint degrees in the original graph $G$ have the same parity. If the resulting graph $H$ has maximum degree at most four, then a locally irregular total colouring of $G$ with two colours exists. The degrees of $G$ can be arbitrarily large. Theorem 7 has both a paper proof and a Lean proof.
+
+[Preprint](../paper/total-colours/paper.pdf) · [Lean theorem](../paper/total-colours/lean/FourColors.lean) · [Verification](../paper/total-colours/verify.py) · [Versions](../VERSIONS.md#total-colours)
 
 ### [Avoiding a matching under limited independence](../paper/matching-avoidance/README.md)
 
@@ -26,7 +32,13 @@ The first preprint treats $q=d_{\lceil n/4\rceil}\ge17$ in Graffiti.pc 389a. The
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-graphs) · [复核方法](../README.md#checks)
 
-匹配问题问随机选点后，每条边都至少漏掉一个端点的概率有多大。二重支配问题问最少选多少点，才能让每个未选点至少有两个邻点入选。
+全着色要求每条边在自身颜色下区分两个端点的得分。匹配问题问随机选点后，每条边都至少漏掉一个端点的概率有多大。二重支配问题问最少选多少点，才能让每个未选点至少有两个邻点入选。
+
+### [用同奇偶边子图的割构造局部不规则二色全着色](../paper/total-colours/README.zh.md)
+
+在原图 $G$ 中只保留两端度数奇偶相同的边。若所得子图 $H$ 最大度至多四，则 $G$ 有局部不规则二色全着色，原图度数无上限。定理 7 同时有纸笔证明和 Lean 证明。
+
+[预印本](../paper/total-colours/paper.pdf) · [Lean 定理](../paper/total-colours/lean/FourColors.lean) · [复验](../paper/total-colours/verify.py) · [版本](../VERSIONS.md#total-colours)
 
 ### [有限独立性下，漏掉一个匹配中全部边的最大概率](../paper/matching-avoidance/README.zh.md)
 

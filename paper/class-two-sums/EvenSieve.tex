@@ -1,0 +1,469 @@
+\section{A transfer of the two-sided sieve}\label{transfer}
+
+Let $K$ be an imaginary quadratic field of class number two, $R$ its
+maximal order and $N$ the absolute norm, so $Na=|a|^2$ for $a\in R$.
+There are two units. Call an element
+$z$ admissible if every prime ideal of norm two divides $(z)$.
+Throughout, prime ideals are nonzero. Our application has
+$K=\mathbb Q(\sqrt{-5})$ and $z=x+y\sqrt{-5}$. The discriminant is
+$-20$. The Minkowski bound $2\sqrt{20}/\pi<3$ leaves only the unit
+ideal and $\mathfrak r=(2,1+\sqrt{-5})$ as possible class
+representatives. Here $\mathfrak r^2=(2)$ and no element has norm two,
+so the class number is indeed two. Admissibility means $x+y$ is even.
+
+\begin{thm}\label{even}
+For every admissible $z\in R$ there are infinitely many expressions
+$z=a+b$ with $a,b$ irreducible. More precisely, put $L=\log X$.
+For all sufficiently large $X$ and every admissible $z$ with
+$0<|z|\le\sqrt X/L^3$ there are
+$\gg_K X/L^2$ ordered representations with $X/2<Na,Nb\le X$.
+Both principal ideals can be required to be squarefree with every
+prime factor of norm greater than $X^{3/64}$.
+\end{thm}
+
+The case $z=0$ of the infinitude assertion follows by taking a generator
+of a principal prime ideal and its negative, using the prime ideal
+theorem in the principal class. For nonzero $z$ the proof
+uses the field-independent finite certificate of the discriminant
+$-35$ calculation \cite{disc35}. The distribution argument below
+uses a mean estimate for ray classes. No individual square-root error
+for prime ideals is assumed.
+
+\subsection{Distribution needed for the transfer}
+
+Put $\delta=3/64$, $\vartheta=4999/10000$, $Z=X^\delta$.
+Write $h(\mathfrak d)$ for the ray class number and
+$\phi(\mathfrak d)=|(R/\mathfrak d)^\times|$. In this field
+$h(\mathfrak d)=2\phi(\mathfrak d)/w(\mathfrak d)$ where
+$w(\mathfrak d)$ is the size of the image of the two units.
+We use the following standard input in the case of prime ideals.
+Huxley's mean theorem for ray classes \cite{huxley}, in the formulation
+of \cite[Theorem 2.2]{akbary}, gives, for
+$T\asymp X$ and every $A>0$,
+\[
+ \sum_{N\mathfrak d\le X^\vartheta}\max_{\mathcal C}
+ \left|\pi_K(T;\mathfrak d,\mathcal C)-
+       \frac{\mathrm{Li}(T)}{h(\mathfrak d)}\right|
+ \ll_{A,K} X L^{-A}.
+\]
+In that formulation the summands carry a factor $1/w(\mathfrak d)$,
+which is at least $1/2$. Its cutoff
+$T^{1/2}(\log T)^{-B(A)}$ exceeds $X^\vartheta$ for large $X$.
+The sum uses integral nonzero moduli and the maximum is over ray
+classes. The same theorem at smaller scales gives arbitrary log
+savings for each modulus of polylogarithmic norm. We detail the
+extension to products, since the source of a sieve need not be prime.
+
+\begin{lem}\label{source}
+On the annulus $X/2<Na\le X$ give each $a$ with all prime ideal
+factors of $(a)$ above $Z$ a bounded nonnegative weight $U(a)$ depending
+only on the multiset of ideal classes and bins of those factors.
+Use any fixed finite partition into left-open, right-closed intervals
+of $\log N\mathfrak p/L$. For this lemma divide the weight by
+$\prod_{\mathfrak p} v_{\mathfrak p}((a))!$ and continue to denote the
+result by $U(a)$. This is the convention of summing over ordered
+prime tuples and dividing by the factorial of their length. It leaves
+squarefree products unchanged. Set $U=0$ elsewhere.
+Then, with $M_U=\sum_a U(a)$,
+\[
+ \sum_{N\mathfrak d\le X^\vartheta}
+ \max_{\xi\in(R/\mathfrak d)^\times}
+ \left|\sum_{a\equiv \xi\bmod\mathfrak d}U(a)
+       -M_U/\phi(\mathfrak d)\right|
+ \ll_{A,K,U} X L^{-A}
+ \qquad(A>0).
+\]
+\end{lem}
+
+\begin{proof}
+It suffices to treat fixed ordered patterns of $k\le21$ prime ideals,
+with fixed bin and ordinary class at each position and principal
+product. Each such product has two generators. A unit residue $\xi$
+selects a single ray class in the principal ordinary class, with
+$2/w(\mathfrak d)$ generators per eligible ideal counted in the
+residue. Thus the principal-class target for ideal tuples is their
+total count times $2/h(\mathfrak d)$. Multiplying this proportion by
+$2/w(\mathfrak d)$ gives $2/\phi(\mathfrak d)$, as required for the
+two generators. For $k=1$ and large $X$ the annulus lies in a single
+fixed bin, including when $1$ is a right endpoint. Use Huxley's theorem
+at both ends and the ordinary class count, recalling
+$\sum_{N\mathfrak d\le X}1/\phi(\mathfrak d)\ll_K L$.
+This last bound follows from $N\mathfrak d/\phi(\mathfrak d)
+=\sum_{\mathfrak e\mid\mathfrak d}\mu^2(\mathfrak e)/\phi(\mathfrak e)$,
+the ideal count $O_K(T)$ up to norm $T$ and an absolutely convergent
+Euler product. We use ideal M\"obius notation throughout.
+
+For $k\ge2$, character orthogonality gives the indicated main term
+from the two ordinary class characters, except that tuples sharing
+a factor with $\mathfrak d$ are omitted. Each has a prime factor of
+norm $>Z$ dividing $\mathfrak d$. The number lost is $O_K(XL/Z)$
+per modulus before division by $h(\mathfrak d)$, by bounded tuple
+multiplicity and the ideal count. For the other characters we give
+the details of a bilinear estimate.
+
+For any $Y,T\ge1$ the primitive ray characters satisfy
+\begin{equation}\label{large}
+ \sum_{N\mathfrak f\le T}\ \sum_{\chi\bmod\mathfrak f}^{*}
+ \left|\sum_{N I\le Y} c_I\chi(I)\right|^2
+ \ll_K (Y+T^2)\sum_I|c_I|^2,
+\end{equation}
+with characters zero on noncoprime ideals. To see this, separate the
+two ordinary classes and fix an integral representative $J$ of the
+inverse class. For each $I$ choose a generator $\alpha$ of $IJ$.
+In a fixed integral basis of $J$ these points lie in a square of
+side $O_K(\sqrt Y)$. For each modulus identify $J/\mathfrak f J$
+with $R/\mathfrak f$ by a local generator of $J$ at the primes of
+$\mathfrak f$ (choose one simultaneously by the Chinese remainder
+theorem). A point is a unit in these coordinates precisely when $I$
+is coprime to $\mathfrak f$. On these points $\chi(I)$ is a constant
+of modulus one times the corresponding multiplicative residue
+character. Indeed if $\beta\in J$ is the local generator and
+$\alpha\equiv r\beta\bmod\mathfrak f J$, the quotient of $I$ by
+$(\beta)J^{-1}$ is generated by $\alpha/\beta$, locally congruent
+to $r$ modulo $\mathfrak f$. The residue character has conductor
+$\mathfrak f$ by the ray class exact sequence. Otherwise the ray
+character would be trivial on the kernel of reduction to a smaller
+modulus. Each residue character has at most two extensions.
+
+On $R/\mathfrak f$ choose an additive character of exact conductor
+$\mathfrak f$ by taking one nontrivial on the last nonzero ideal in
+each local factor. Its dilations by units run over the primitive
+additive characters. The finite Fourier transform of a primitive
+multiplicative character is supported on these dilations, and on them
+is a constant times the conjugate multiplicative character. Indeed at
+a nonunit frequency, multiplication by a unit in the kernel of
+reduction to the corresponding proper divisor leaves the phase
+fixed and can change the multiplicative character. At unit frequencies
+use a change of variable. Parseval gives modulus $\sqrt{N\mathfrak f}$
+for the unnormalized transform there. Fourier inversion followed by
+multiplicative orthogonality therefore bounds the character square
+sum for a modulus by twice the sum of squares at primitive additive
+frequencies, using $\phi(\mathfrak f)/N\mathfrak f\le1$.
+This includes the trivial modulus separately by Cauchy--Schwarz.
+
+In the dual torus of $J$ these frequencies for distinct conductors
+are distinct and their spacing is $\gg_K 1/T$. A nonzero difference
+modulo the dual lattice annihilates $\mathfrak f\mathfrak f' J$,
+so a shortest representative lies in its trace dual
+$\mathfrak D_K^{-1}(\mathfrak f\mathfrak f' J)^{-1}$ and has
+absolute value at least $c_K/\sqrt{N\mathfrak f N\mathfrak f'}$,
+by the norm of a nonzero element of a fractional ideal.
+The ordinary two-dimensional additive large sieve now gives
+\eqref{large}. Explicitly, in the dual inequality majorize the
+lattice box by a constant times a Gaussian of width $\sqrt Y$.
+Poisson summation gives a kernel bounded by
+$C_K Y\sum_{m\in\mathbb Z^2}\exp(-c_KY|\alpha-\beta-m|^2)$.
+Disjoint disks of radius $\gg_K 1/T$ give row sums $O_K(Y+T^2)$,
+which suffices by symmetry and duality.
+
+
+Write $\mathfrak d=\mathfrak f\mathfrak h$ with $\mathfrak f$ the
+conductor of a character not induced by an ordinary class character.
+For $N\mathfrak f\le L^B$, fix all but the first prime. Huxley's
+estimate on the interval for the first prime, whose endpoints if
+nonempty are at least $Z$, gives arbitrary log saving after summing
+against the primitive character in its prescribed ordinary class.
+In fact the character sums to zero on each fiber over the class
+group, and there are $O_K(L^B)$ ray classes. The interval upper
+bound is at most $X$ divided by the product norm of the other
+primes, whose reciprocal sum is $O_K(L^{k-1})$.
+Removing the coprimality restriction with $\mathfrak h$ costs at most
+$O_K(XL/Z)$ as before. Summing $1/h(\mathfrak f\mathfrak h)$ over
+$\mathfrak h$ costs $O_K(L/\phi(\mathfrak f))$ since $\phi$ is
+supermultiplicative. This proves the required bound for small
+conductors, choosing the log saving after fixing $B$.
+
+For $T<N\mathfrak f\le 2T$ above this cutoff, keep $\mathfrak h$
+fixed. Split the product into the first prime of norm $\asymp M$
+and the rest of product norm $\asymp N_0$, in dyadic intervals.
+Both lengths are $\gg Z$ and $M N_0\asymp X$ for contributing boxes.
+The coefficients on either side are bounded by $k!$, also after
+imposing coprimality with $\mathfrak h$. The annular product cutoff
+can be separated with a loss $O(L)$ by truncated Perron inversion
+at height $X^4$ on the line $1/L$, replacing each endpoint by the
+half-integer above its floor. Indeed the log distance to an endpoint
+is $\gg1/X$ on the relevant products, so the error per pair is
+$O(X^{-3})$. For the separated sums Cauchy--Schwarz and
+\eqref{large}, with $N\mathfrak f/\phi(\mathfrak f)\ll_K L$ by
+Mertens, bound the contribution of the block by
+\[
+ \ll_K\frac{L^2}{T\phi(\mathfrak h)}
+   \sqrt{X(M+T^2)(N_0+T^2)}
+ \ll_K\frac{XL^2}{\phi(\mathfrak h)}
+  (T^{-1}+Z^{-1/2}+T/\sqrt X).
+\]
+The endpoint truncation errors are negligible even summed over all
+moduli, since the character count cancels $h(\mathfrak d)^{-1}$.
+Sum over the dyadic choices and $\mathfrak h$ and take $B>A+10$.
+Here $T\le X^\vartheta$ with $\vartheta<1/2$. This proves the lemma.
+\end{proof}
+
+\subsection{The numerical input and normalization}
+
+For clarity we specify the finite data and explain how to use them
+over a different field. All bin coordinates are $t=64\log N\mathfrak p/L$.
+The bin endpoints are
+\[
+  3,5,7,9,11,13,15,17,19,21,23,25,37,55,65
+\]
+with intervals open on the left. In the first eleven bins, numbered
+from zero, digit $2j+1$ labels a principal prime ideal and $2j+2$
+a nonprincipal one. Write $c_i$ for digit counts. On rough elements
+(all factors above $Z$), use the two polynomials
+\[
+ W=\sum_{\nu} w_\nu\prod_i\binom{c_i}{\nu_i},
+ \qquad V=v_0+\sum_i v_i c_i.
+\]
+Here $w_\nu$ is the signed weight of a row of
+\texttt{Cert.terms} divided by $10^6$, with $\nu_i$ the multiplicity
+of digit $i$ in the base 32 code. The $v_i$ are the first coordinates
+of \texttt{Cert.auxiliary} divided by $10^6$,
+starting at $v_0=1199/10^6$. All $v_i$ are nonnegative, while $W$
+has terms of both signs.
+Set $W=V=0$ off the rough set. In evaluating these functions on
+a reflected argument we use a bounded extension, setting them to zero
+unless $X/8<Na\le4X$. This restriction is automatic at $a=z-x$
+for $x$ in the annulus and $X$ sufficiently large. All weights below
+are uniformly bounded because the number of factors is bounded.
+
+Call a factor pattern good if it is a single principal prime ideal
+or two nonprincipal primes. Either case forces an irreducible generator,
+since no proper nonempty subproduct is principal. Set
+\[
+ F=W_+\mathbf1_{\rm good},\quad P=W_+\mathbf1_{\rm bad},\quad
+ H=(-W)_+,\quad J=H^2/V,
+\]
+using zero when $V=0$. Thus $W=F+P-H$. On a good pattern at
+most one factor can be marked in the first eleven bins for
+sufficiently large $X$, since $25+25<64$. The constant and singleton
+weights give $H=0$ on such patterns.
+
+Let $m_U$ be the limiting mass of $U=F,P,H,J$ in units $X/(2L)$
+on the annulus, with both generators counted. The following rule
+gives it explicitly. Include weight $U$ on the principal one-prime
+pattern. For $k=2,\ldots,21$ add
+\begin{equation}\label{mass}
+ \frac{64}{k!}\int_{\substack{t_1+\cdots+t_k=64\\ t_j>3}}
+  \mathbb E(U\mid\text{even number of nonprincipal labels})
+  \frac{dt_1\cdots dt_{k-1}}{t_1\cdots t_k}.
+\end{equation}
+Here the labels before conditioning are independent fair bits.
+Indeed, using ordered tuples and the prime ideal theorem in the
+two classes gives measures $du/(2\log u)$ in the norm variable
+$u$. To justify the substitution, fix the other factors and replace
+one prime count on its interval using arbitrary log savings for the
+two endpoints as in Lemma~\ref{source}. Summing the errors with
+reciprocal weights and repeating costs $o(X/L)$. Set
+$t_j=64\log u_j/L$ for $j<k$, then use $r=\prod u_j$ as final
+variable. The last measure apart from the class factor becomes
+$64\,dr/(L t_k\prod_{j<k}u_j)$. Uniformly on $X/2<r\le X$ the
+sum of the $t_j$ tends to $64$. All coordinates stay above $3$,
+and bin boundaries have measure zero in the limiting integral.
+The length $X/2$, the principal-product probability $1/2$ and
+the two generators give exactly the stated normalization.
+Repeats cost $O_K(X/Z)$ on the annulus by summing over prime
+ideal squares. Thus the ordered-tuple convention does not change
+the result.
+
+
+For each monomial of $W$ and $V$, including the constant, take the
+list of its marked bins with multiplicity. For coordinates in these
+bins put
+\[
+ i=\left\lfloor\frac{28.9936-\sum_j t_j}{0.03}\right\rfloor,
+ \qquad s_i=1+i/100.
+\]
+The certificate support check gives $\sum_j t_j\le28$.
+In particular $0\le i\le966$, and $i=966$ for the empty list.
+Use the upper rate $1+\mathrm{slimHi}(i)/10^{10}$ and lower
+rate $1-\mathrm{slimLo}(i)/10^{10}$ from \texttt{Prices}.
+For the upper price of a polynomial, multiply each coefficient
+by the integral of the upper rate if positive and the lower rate
+if negative, against
+\[
+ \frac1{\prod_i\nu_i!}\prod_j\frac{dt_j}{2t_j}
+\]
+over the listed bins and sum. Reverse the rates for the lower
+price. Denote the lower and upper prices of $W$ by $l,h$ and
+the upper price of $V$ by $d$. These prices refer to sifted
+multiplicities, with no conditioning on total ideal class.
+
+We use the finite inequality
+\begin{equation}\label{cert}
+ l\,m_F-h(m_P+m_H)-d\,m_J\ \ge\
+ \frac{103567564151770417849836311398249}{10^{34}}>0.01035.
+\end{equation}
+We use \texttt{Disc35.model\_gap} from \texttt{VerifiedBounds.lean}.
+The model is \texttt{Disc35.Model} in \texttt{Models.lean}, with
+the data of \texttt{Certificate.lean}
+at revision \texttt{489e07855e43}. The source table counts one atom
+and $8\,984$ active words of length at least two.
+Equation \eqref{mass} groups ordered tuples into sorted bin words
+with divisor $\prod_j(\text{multiplicity of bin }j)!$. For each
+word the average is precisely the even-class average in that
+model, including the two unmarked factors being good with probability
+one half. For the prices, grouping equal digits rather than bins
+gives its divisor $2^{|\nu|}\prod_i\nu_i!$. Partition by $i$
+to obtain its translated strips. Thus only the fixed integral
+bounds are imported. The discriminant $-35$ distribution estimates
+and conclusion are not used as statements for $K$.
+
+For completeness \texttt{SieveBounds.py} checks that these rates
+enclose the usual dimension-one linear sieve lower and upper
+functions $f(s_i),F_{\rm lin}(s_i)$. It also checks the endpoint
+arithmetic of \eqref{cert} from the pinned tables. It does not
+recompute the integral enclosures. Write $A(s)=s f(s)$,
+$B(s)=s F_{\rm lin}(s)$. On $[1,2]$ these are $0,2e^\gamma$.
+For $s>2$,
+\[
+ A'(s)=B(s-1)/(s-1),\qquad B'(s)=A(s-1)/(s-1).
+\]
+This includes the constant upper numerator through $s=3$.
+Both numerators are nondecreasing. The script bounds each derivative
+on a mesh of spacing $1/200000$ by the left numerator divided by
+the right denominator and conversely, rounding outwards. It encloses
+$2e^\gamma$ using harmonic sums and rational series. At all 967
+points the required inequalities hold, including the zero lower
+rates in the initial range.
+
+\subsection{Sifting a reflection}
+
+Fix admissible $z$ in the range of Theorem~\ref{even}. Define
+\[
+ E_z=\prod_{\substack{N\mathfrak p\le Z\\\mathfrak p\nmid(z)}}
+           \left(1-\frac1{N\mathfrak p-1}\right),
+ \qquad \mathcal M=\frac{X}{2L}E_z .
+\]
+There is no zero factor, and $E_z\gg_K L^{-1}$ by Mertens for
+prime ideals, comparing with $1-1/N\mathfrak p$ away from norm two.
+The product can be greater than a fixed multiple of $1/L$, which
+is harmless. All little-oh estimates below are uniform in $z$.
+
+For $U$ any of $F,P,H,J$ and $x$ summed on the annulus we claim
+\begin{align}
+ (l\,m_U-o(1))\mathcal M &\le \sum_x U(x)W(z-x)
+ \le(h\,m_U+o(1))\mathcal M,\label{boundW}\\
+ \sum_x U(x)V(z-x)&\le(d\,m_U+o(1))\mathcal M.\label{boundV}
+\end{align}
+First use the ordered-tuple convention for $U$. For the marked
+factors of $z-x$ use distinct prime ideal divisors. The change
+from repeated factors on either side is $O_K(X/Z)$ in the final
+weighted sums, by the square count in the larger disk. Also discard
+marked primes dividing $(z)$. They are $>Z$ and there are $O_K(L)$
+of them. A hit requires such a prime to divide $(x)$, giving a loss
+$O_K(XL/Z)$. Small prime divisors of $(z)$ cannot divide $(z-x)$
+because $x$ is rough.
+
+Fix a squarefree marked ideal $D$ with appropriate digits,
+coprime to $(z)$, and impose $x\equiv z\bmod D$. Sift out
+$\mathfrak p\mid(z-x)$ up to $Z$ with $\mathfrak p\nmid(z)$.
+For a squarefree product $e$ of these primes the unsifted mass
+is
+\[
+ M_U/(\phi(D)\phi(e)) + r(De),
+\]
+with total absolute remainder bounded by Lemma~\ref{source} up to
+level $X^\vartheta$. The local probabilities are $1/(N\mathfrak p-1)$.
+The dimension-one condition holds uniformly, since for $2\le w\le y$
+\[
+ \prod_{\substack{w<N\mathfrak p\le y\\\mathfrak p\nmid(z)}}
+ \left(1-\frac1{N\mathfrak p-1}\right)^{-1}
+ \le \frac{\log y}{\log w}\left(1+O_K(1/\log w)\right).
+\]
+This follows by including omitted prime ideals in the range and
+using partial summation of the prime ideal theorem. In fact the log
+of the enlarged product is $\log\log y-\log\log w+O_K(1/\log w)$
+since each local log is $1/N\mathfrak p+O((N\mathfrak p)^{-2})$.
+
+We justify using the ordinary Rosser--Iwaniec linear sieve
+\cite[Theorem 11.12]{linearSieve}, in the absolute-remainder
+form of \cite[Theorem LS]{ford}. Order all prime ideals by norm,
+breaking ties arbitrarily. Assign the $j$th ideal $\mathfrak p_j$ to
+the $j$th rational prime $q_j$. By the two prime number theorems
+\[
+ q_j=N\mathfrak p_j\big(1+O_K((\log N\mathfrak p_j)^{-2})\big).
+\]
+Indeed the error in the counting functions relative to
+$\mathrm{Li}$ saves any fixed power of the log, and at most two
+ideals have any given prime-power norm. Thus replacing $N\mathfrak p_j$
+by $q_j$ at the two endpoints preserves the dimension bound, up to
+a change of its implied constant. The sieve can now be applied to
+the integers obtained by multiplying the distinct assigned primes
+for the sieving ideals dividing $(z-x)$, with the source weights
+and the fixed congruence modulo $D$. Unused primes have density zero.
+
+Write $q(e)$ for the squarefree integer assigned to $e$. Set
+\[
+ B_Z=\max_{q(e)\le Z^{11}}\frac{Ne}{q(e)},
+ \qquad 1\le B_Z=Z^{o(1)}.
+\]
+The empty product gives the lower bound.
+For any $\epsilon>0$, all but finitely many assigned pairs satisfy
+$N\mathfrak p_j\le q_j^{1+\epsilon}$, so squarefreeness gives
+$B_Z\ll_{K,\epsilon}Z^{11\epsilon}$. Take sieve level $Z^{s_i}/B_Z$
+and sift through the last assigned prime for $N\mathfrak p_j\le Z$.
+This cutoff is $(1+o(1))Z$, by the prime
+number theorem. Since $1.33\le s_i\le10.66$, all remainders have
+$Ne\le Z^{s_i}$ and the linear sieve parameter is $s_i+o(1)$.
+By continuity the upper and lower multipliers on $M_U E_z/\phi(D)$
+are $F_{\rm lin}(s_i)+o(1)$ and $f(s_i)-o(1)$, with an additive
+error bounded by $\sum_{Ne\le Z^{s_i}}|r(De)|$ over sieve products.
+The lower estimate for $s_i\le2$ follows from nonnegativity.
+Since
+\[
+ \log_X(ND)+\delta s_i\le 0.4999,
+\]
+all moduli are allowed. Each $De$ splits uniquely at $Z$ into
+its marked and sieve factors. The total remainder per monomial
+is therefore $o(\mathcal M)$.
+
+Summing $1/\phi(D)$ with either rate over marked ideals gives
+the price integral above up to $o(1)$. Indeed, for each class label
+and fixed interval $(a,b]$ of positive coordinates the reciprocal
+prime sum tends to $\frac12\log(b/a)$ by partial summation.
+Replacing $N\mathfrak p$ by $N\mathfrak p-1$ has negligible cost,
+as do diagonal terms and excluded primes of $(z)$.
+The boundaries of the rate strips have zero measure for nonconstant
+monomials. The empty monomial is taken directly. Finally
+$M_U=(m_U+o(1))X/(2L)$, proving \eqref{boundW} and \eqref{boundV}.
+
+
+\subsection{Closing the two-sided estimate}
+
+\begin{proof}[Proof of Theorem~\ref{even}]
+On two arguments $x,y$ write subscripts for evaluation. We have
+\[
+ F_x W_y \le F_x F_y+W_x P_y+H_x W_y+
+               \tfrac12(J_x V_y+V_x J_y).
+\]
+Indeed $2H_xH_y\le J_x V_y+V_x J_y$ by $H^2=JV$ and
+the arithmetic-geometric mean inequality. The other surplus terms
+are $P_xP_y,H_xF_y,F_xH_y$, all nonnegative.
+Sum with $y=z-x$ on the intersection of the two annuli. There
+$x\leftrightarrow y$ is a bijection. Passing from that intersection
+to the single annulus for any bounded summand costs
+$O_K((1+|z|)\sqrt X)=o(X/L^2)$ by counting lattice cells in two
+boundary strips. Apply \eqref{boundW} and \eqref{boundV} after
+interchanging the arguments where necessary. We obtain
+\[
+ \sum_{x,y} F_x F_y \ge
+ \mathcal M\big(l\,m_F-h(m_P+m_H)-d\,m_J-o(1)\big)
+ \gg_K X/L^2 .
+\]
+Here and only here the sum is over $x+y=z$ in the two annuli.
+The final inequality uses \eqref{cert} and $E_z\gg_K L^{-1}$.
+The weights are bounded,
+and repetitions cost $O_K(X/Z)$, proving the assertion.
+\end{proof}
+
+For the order $\mathbb Z[\sqrt{-5}]$ this treats every even-norm
+constant term. If $f(0)=a+b$ with these irreducibles then $a$ as
+a constant series and $f-a$ are irreducible. Indeed, a factorization
+of either series factors its constant term. At least one of the
+resulting constant terms is a unit, so that entire series factor is
+a unit. The same argument
+gives infinitely many choices for every such $f$. For large $|z|$
+taking $X=C |z|^2\log^6(2+|z|)$ with a sufficiently large absolute
+$C$ gives summands of size $O(|z|\log^3(2+|z|))$.
+When $z$ is odd the factor at $\mathfrak r$ would vanish.
+The proof supplies no such conclusion for that case.

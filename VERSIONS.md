@@ -181,9 +181,25 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 
 [高斯整数上行列式为素元的零迹分解](paper/gaussian-trace/README.zh.md)
 
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/0f9da1cf8a06886d02e8a185b08d063701660da4/paper/gaussian-trace/paper.pdf) | 2026-12-26 | [19:15:40](https://github.com/lfalive/math-papers/commit/0f9da1cf8a06886d02e8a185b08d063701660da4) | 19:15:44 | Splits outside the identity class and for square $Q$. Integral obstructions for fixed pairs, power savings and two almost-prime results. Lean covers the identity class through determinant modulus 16. C reaches 4096.<br>单位矩阵类之外和 $Q$ 为平方时的分解。指定对的整体障碍、例外集幂次节省及两项几乎素元结果。单位矩阵类中 Lean 至行列式模长 16，C 核验至 4096。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/0f9da1cf8a06886d02e8a185b08d063701660da4/paper/gaussian-trace) · [GitHub push 56768464833](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `785268a364fe09514366fddab2aa0ba9f8aa1480feace3895972ac0804f37ac2`
+
 The draft of 20 December 2026 was unpublished. The first public preprint of 26 December adds Section 17A on obstructions to rational and bivariate polynomial parametrizations.
 
 2026 年 12 月 20 日初稿未公开。12 月 26 日首次公开为预印本，加入第 17A 节的有理参数和二元多项式构造障碍。
+
+<a id="class-two-sums"></a>
+
+### [Sums of two irreducibles in imaginary quadratic rings of class number two](paper/class-two-sums/README.md)
+
+[类数为二的虚二次整数环中两个不可约元之和](paper/class-two-sums/README.zh.md)
+
+The draft of 20 December 2026 was unpublished. The first public preprint of 26 December adds Section 11C on finite coordinate squares and updates the references and verification notes.
+
+2026 年 12 月 20 日初稿未公开。12 月 26 日首次公开为预印本，加入第 11C 节的有限方框核验，补充文献与形式化范围。
 
 <a id="topic-graphs"></a>
 

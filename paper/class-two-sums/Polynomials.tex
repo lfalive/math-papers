@@ -1,0 +1,157 @@
+\section{Sparse polynomials of arbitrary fixed degree}\label{allpoly}
+
+A higher moment replaces the fourth moment used above. This
+allows two independent parameter ranges as short as fixed positive
+powers of $Y$. The prime element condition on the odd summand
+is retained. For comparison, Br\"udern and Perelli \cite{perelli} discuss
+Perelli's theorem for even positive values of integer polynomials
+under arithmetic hypotheses. Here the parameter box and both
+summands are studied in the two real coordinates of $R$.
+
+\begin{thm}\label{poly}
+Fix positive integers $d_1,d_2$ and elements $a_1,a_2\in R$
+linearly independent over $\mathbb R$ as coordinate vectors in
+the basis $1,\sqrt{-5}$. Fix $C>0$ and let
+$M_j=\lfloor Y^{1/d_j}\rfloor$. Consider any polynomial
+$H\in R[m,n]$ of the form
+\[
+ H(m,n)=a_1m^{d_1}+a_2n^{d_2}
+       +\sum_{i<d_1,\ j<d_2} b_{ij}m^i n^j
+\]
+such that $|H|\le CY$ throughout the integer box
+$|m|\le M_1,\ |n|\le M_2$. Coefficients $b_{ij}$ may depend on $Y$.
+For any fixed $A>0$, all but $O_A(M_1 M_2/(\log Y)^A)$ of
+the pairs in the box with $H(m,n)$ odd have
+$\gg Y^2/(\log Y)^2$ representations $H(m,n)=x+p$, where
+$(x)=\mathfrak r\mathfrak p$ for a nonprincipal prime ideal
+$\mathfrak p$, the element $p$ is prime, and $|x|,|p|\asymp Y$.
+Constants may depend on the fixed degrees, leading coefficients
+and $C$.
+\end{thm}
+
+\begin{cor}\label{anydegree}
+Fix any nonconstant polynomial $P\in R[t]$ of degree $d$ and
+fix $C,A>0$. Uniformly for $c\in R$ with $|c|\le CY$, among $t\in R$ with
+$|t|\le Y^{1/d}$ at most $O_{P,C,A}(Y^{2/d}/(\log Y)^A)$ can
+have a series of constant term $P(t)+c$ failing to split.
+At odd targets the stronger prime element conclusion of
+Theorem~\ref{poly} holds with the same exception bound.
+\end{cor}
+
+\begin{proof}[Proof of Theorem~\ref{poly}]
+Write $L=\log Y$ and $M=M_1 M_2$. On the two-dimensional
+coordinate torus form
+\[
+ P_\eta(\alpha)=\sum_{m,n}\eta_{mn}e(-\alpha\cdot H(m,n)),
+       \qquad |\eta_{mn}|\le1 .
+\]
+For some fixed integer $s\ge2$ we claim
+\begin{equation}\label{highmoment}
+             \int|P_\eta|^{2s}\ll M^{2s}Y^{-2} L^{C_1}.
+\end{equation}
+Expansion and orthogonality retain just the tuples for which
+two sums of $s$ values of $H$ are equal. Their weights have
+modulus at most one, so it suffices to take all $\eta_{mn}=1$.
+Write $P_1$ for this sum.
+
+For $L^{C_0}\le V\le Y^\nu$, take the union $\mathcal D(V)$
+of boxes of sup radius $V/Y$ at rational points of common
+denominator at most $V$. We show that outside this union
+$|P_1|\ll M V^{-\lambda}$ for fixed small $\nu,\lambda>0$
+and sufficiently large $C_0$. Indeed, a violation gives in
+\emph{each} direction $j$ an interval sum of length at most
+$3M_j$ and modulus $\gg M_jV^{-\lambda}$ by fixing the other
+variable. Its leading coefficient is $\gamma=-\alpha\cdot a_j$.
+If $d_j=1$, a geometric sum gives
+$\|\gamma\|\ll V^\lambda/Y$, where the norm denotes distance
+to the nearest integer.
+
+For $k=d_j\ge2$ put $N=M_j$. For a reduced approximant $b/q$
+to $k!\gamma$ with error at most $q^{-2}$ the interval sum $S$
+satisfies
+\[
+ (|S|/N)^{2^{k-1}}\ll_k
+ N^{-1}+ L^{C_k}
+ \left(q^{-1}+N^{-1}+q/N^k\right)^{1/2}.
+\]
+For clarity, $k-1$ applications of differencing and
+Cauchy--Schwarz bound the left side by a constant times
+\[
+ N^{-1}+N^{-k}\sum_{h\ll_k N^{k-1}}
+       \tau_{k-1}(h)\min(N,\|k!h\gamma\|^{-1}).
+\]
+Zero differences give the first term. The divisor function counts
+the products of the nonzero differences, with signs absorbed in
+the constant. Its square sum is $O_k(N^{k-1}L^{O_k(1)})$ since
+$\tau_j^2\le\tau_{j^2}$ (pairing two ordered factorizations
+amounts to prescribing row and column sums at each prime).
+The square sum of the minimum is
+$O_k((1+N^{k-1}/q)(N^2+qN))$, grouping the indices in intervals
+of length at most $q/2$ with spacing at least $1/(2q)$ modulo
+one and summing inverse squares (use the trivial bound if $q=1$).
+This gives the displayed inequality by Cauchy--Schwarz.
+
+Use Dirichlet approximation with $Q=\lfloor N^k/V^{1/3}\rfloor$,
+$1\le q\le Q$ and $|k!\gamma-b/q|\le 1/(qQ)$. If $q>V^{1/5}$,
+the upper bound contradicts the assumed size, on first taking
+$\nu<1/(2\max d_j)$, then
+$2^{\max d_j}\lambda<1/40$ and $C_0$ sufficiently large.
+Thus each $\gamma$ lies within $O(V^{1/3}/Y)$ of a rational
+of denominator $O(V^{1/5})$, since $N^k\asymp Y$ and the
+factorial is fixed. Inverting the integral matrix with rows
+$a_1,a_2$ costs at most its fixed absolute determinant as an
+extra denominator factor. The resulting common denominator
+$O(V^{2/5})$ and error $O(V^{1/3}/Y)$ put $\alpha$ in
+$\mathcal D(V)$ for sufficiently large $Y$.
+
+The measure of $\mathcal D(V)$ is $O(V^5/Y^2)$ by counting
+the centers. On the first union use $|P_1|\ll M$.
+Sum dyadically on the successive differences of unions, using
+$V^{-2s\lambda}$ at the lower endpoint. Beyond the last union
+use $O(Y^{-2s\nu\lambda})$ after normalization. Choosing $s$
+so $2s\lambda>5$ and $2s\nu\lambda>2$ proves \eqref{highmoment}.
+
+Apply the argument of Theorem~\ref{odd} with a fixed annulus
+separated from $|z|\le CY$. On the minor boxes H\"older's
+inequality now gives
+\[
+ \left|\int_{\rm minor}UGP_\eta\right|
+ \le \|U\|_{\infty,\rm minor}^{1/s}
+       \|U\|_2^{1-1/s}\|G\|_2\|P_\eta\|_{2s}
+ \ll_D Y^2 M L^{-D}
+\]
+for arbitrary $D$ by increasing $B$. Indeed
+$\|P_\eta\|_{2s}\ll M Y^{-1/s}L^{C_1/(2s)}$, while the minor
+supremum contributes $Y^{2/s}$ and the two second norms
+contribute $Y^{2-1/s}$ up to logarithms. Choosing the phases
+separately bounds the sum of absolute minor errors.
+The major calculation for
+each odd target is unchanged. To sum its conductor tails fix
+$n$ and use squarefree $\mathfrak e$ with $N\mathfrak e\le M_1$.
+There are $O_{a_1}(d_1^{\omega(\mathfrak e)})$ roots in $R/\mathfrak e$
+of the polynomial in $m$, by the leading coefficient. Each residue
+is visited $O(M_1/\sqrt{N\mathfrak e})$ times by the integers
+$|m|\le M_1$, using lattice separation. This gives a convergent
+Euler product with exponent $3/4+1/2=5/4$. For larger norms use
+$M_1^{-3/4}4^{\omega((H))}\ll1$ on nonzero targets, by the divisor
+bound with a sufficiently small fixed exponent. The total tail
+cost in the main coefficients is therefore $O(M T^{-1/4})$.
+With $D>A+2$ and $B/4>D$, the summed absolute discrepancy
+is $O_D(MY^2L^{-D})$. The completed main term at every odd
+target is $\gg Y^2$, so the same comparison and removal of
+weights as in Theorem~\ref{odd} prove the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{anydegree}]
+Choose $v=k+\sqrt{-5}$ with a sufficiently large fixed integer
+$k$. The coefficient of $\sqrt{-5}$ in $v^d$ is a polynomial
+in $k$ with leading term $d k^{d-1}$, so $v^d$ is nonreal.
+Since $1,v$ is a basis of $R$, write $t=m+vn$ uniquely.
+The two leading vectors of
+$P(t)+c$ are its leading coefficient and that coefficient
+times $v^d$. They are independent, and all other terms have
+degree less than $d$ in each variable. Enlarge $Y$ by a fixed
+factor to cover the disk by the parameter box, still with
+$|P(t)+c|\ll_{P,C}Y$ there. Apply Theorem~\ref{poly}, then use
+Theorem~\ref{even} for all even values and the constant-term lift.
+\end{proof}

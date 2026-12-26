@@ -1,0 +1,280 @@
+\suppsection{11A}{How often does a small constant suffice?}
+
+We now ask how large the smaller constant must be to cover a
+positive proportion of the targets. Throughout this section $X$
+bounds the \emph{norm} and $H$ bounds the smaller constant
+\emph{norm}. Write $L=\log X$, $L_2=\log\log X$ and
+$L_3=\log\log\log X$.
+
+Fix $e\in\{0,1\}$ and restrict to $z$ with
+$X/2<Nz\le X$ and $Nz\equiv e\bmod2$.
+Let $A_e(X,H)$ count those $z$ such that every series with constant
+$z$ admits a splitting into two irreducibles $g,h$ with
+$\min(Ng(0),Nh(0))\le H$. Let $B_e(X,H)$ count the targets for
+which at least one series admits such a splitting. We also consider
+$C_e(X,H)$, where one asks for two nonzero constants adding to $z$
+whose principal ideals both lie in $\mathcal S$ and whose smaller
+norm is at most $H$. By the lifting argument in Section~\ref{blocks},
+\[
+                C_e(X,H)\le A_e(X,H)\le B_e(X,H).
+\]
+
+\renewcommand{\thesupp}{11A}
+\begin{supp}\label{costthreshold}
+Suppose $H\to\infty$ with $H\le L^2$. Put
+\[
+ \mu_1=\frac{H L_2}{6L\log H},\qquad
+ \mu_0=\frac{H(\log\log H)L_2}{8L\log H}.
+\]
+For each $R_e$ among $A_e,B_e,C_e$ we have
+\[
+ \mu_e(1+o(1))-O(\mu_e^2)\ \le\ \frac{R_e(X,H)}X
+       \ \le\ \mu_e(1+o(1)),\qquad
+ \frac{R_e(X,H)}X\gg\frac{\mu_e}{1+\mu_e}.
+\]
+In particular $R_e(X,H)\sim X\mu_e$ when $\mu_e\to0$.
+The orders of magnitude of the thresholds for covering a positive
+proportion are
+\[
+            H_1=\log X,\qquad H_0=\frac{\log X}{\log\log\log X}.
+\]
+\end{supp}
+
+These thresholds concern a positive proportion. We give no
+density-one conclusion at a fixed multiple of them. The total
+number of targets for either parity is
+$\pi X/(4\sqrt5)+O(\sqrt X)$ by lattice counting.
+
+\begin{proof}
+\textbf{Counting possible constants.}
+Let $E(Z)$ and $O_1(Z)$ count the nonzero elements of even and
+odd norm at most $Z$, respectively, whose principal ideals lie in
+$\mathcal S$. We claim that
+\[
+ E(Z)\sim\frac{2Z}{3\log Z},\qquad
+ O_1(Z)\sim\frac{Z\log\log Z}{2\log Z}.
+ \tag{11A.1}\label{shapecount}
+\]
+We count elements, giving two generators for each principal ideal.
+The prime ideal theorem in the two ordinary classes follows from
+the fixed-modulus case of the estimate in Section~\ref{transfer}.
+
+For the even count the main contribution is
+$\mathfrak f\mathfrak q$ with $\mathfrak f=\mathfrak r^{2j+1}$,
+$j\ge0$, and $\mathfrak q\ne\mathfrak r$ a nonprincipal prime.
+Restrict $N\mathfrak f\le(\log Z)^2$, since the remaining geometric
+tail costs $O(Z/(\log Z)^2)$ by counting all ideals up to
+$Z/N\mathfrak f$. For the retained powers, the density $1/2$ of
+the nonprincipal class cancels the two generators. Summing gives
+the constant $\sum_{j\ge0}2^{-2j-1}=2/3$. A higher odd exponent on
+$\mathfrak q$ contributes in total $O(Z^{1/3}(\log Z)^2)$,
+and single powers of $\mathfrak r$ give $O(\log Z)$.
+In the main family we may also require $N\mathfrak q>Z^{1/10}$,
+at a cost of $O(Z^{1/10}\log Z)$.
+
+For odd constants take two distinct odd nonprincipal primes
+$\mathfrak l,\mathfrak q$ with
+$N\mathfrak l\le Z^{1/10}<N\mathfrak q$.
+Summing first over $\mathfrak q$ uses the prime ideal theorem at
+$Z/N\mathfrak l\ge Z^{9/10}$. The lower cutoff costs $O(Z^{1/5})$.
+Replacing $1/\log(Z/N\mathfrak l)$ by $1/\log Z$ costs
+$O(Z/\log Z)$ since
+$\sum_{N\mathfrak l\le Z}(\log N\mathfrak l)/N\mathfrak l\ll\log Z$.
+The main term is therefore asymptotic to
+\[
+ \frac{Z}{\log Z}
+ \sum_{\substack{N\mathfrak l\le Z^{1/10}\\
+        \mathfrak l\ {\rm odd,\ nonprincipal\ prime}}}
+                  \frac1{N\mathfrak l}
+ \sim \frac{Z\log\log Z}{2\log Z}.
+\]
+If both factors exceed $Z^{1/10}$, sum over the smaller up to
+$\sqrt Z$. The reciprocal sum over this range is bounded and
+the cost is $O(Z/\log Z)$. If both are small the cost is
+$O(Z^{1/5})$. Single prime powers give $O(Z/\log Z)$.
+For two powers with at least one exponent at least three,
+first suppose the smaller power has exponent at least three.
+Its reciprocal sum converges, and the number of prime powers
+up to $U\ge\sqrt Z$ is $O(U/\log Z)$. Otherwise the larger
+power has exponent at least three and the total is bounded by
+\[
+ \ll\sum_{N\mathfrak j\le\sqrt Z}
+         (Z/N\mathfrak j)^{1/3}\log Z\ll Z^{2/3}\log Z.
+\]
+This proves \eqref{shapecount}.
+
+\textbf{The first moment.}
+For the smaller shift $a$ let $\mathcal A$ be the restricted main
+family just counted at $Z=H$, even for odd targets and odd for
+even targets. For $b$ take the restricted odd main family at
+$Z=X$ in the annulus $X/2<Nb\le X$. The same prime ideal count
+with the shorter norm interval gives $(1+o(1))X L_2/(4L)$
+such $b$. Enforce also the annulus for $z=a+b$.
+For fixed $a$ the two annuli differ on at most
+$O(\sqrt{XH}+H+\sqrt X)$ lattice points, by comparison with the
+boundary strips. Thus, if $m(z)$ counts these restricted pairs,
+\[
+ \sum_z m(z)\sim \#\mathcal A\, XL_2/(4L)\sim X\mu_e.
+ \tag{11A.2}\label{costfirst}
+\]
+All these pairs contribute to $C_e$ after forgetting multiplicity.
+
+Conversely every splitting uses two nonzero constants with ideals
+in $\mathcal S$, or a zero constant and one such nonzero constant.
+For the upper bound on $B_e$ use \eqref{shapecount} for all these
+possibilities, with the same boundary loss for the large summand.
+In the odd case the other orientation, small odd and large even,
+has relative size $O(\log\log H/L_2)=o(1)$ since $H\le L^2$.
+In the even case the even-even term has relative size
+$O(1/((\log\log H)L_2))$. A zero constant costs
+$O(XL_2/L)=o(X\mu_e)$ in either case since $H\to\infty$.
+This proves the desired upper bound.
+
+\textbf{An elementary upper sieve.}
+For use at both scales take a disk of norm at most $Z$ in $R$
+and one residue class modulo an ideal $J$ of norm at most $Z^{1/3}$.
+At each odd prime $\mathfrak p\nmid J$ of norm at most $Z^{1/100}$
+forbid one or two distinct residues. Let $g(\mathfrak p)$ be their
+number divided by $N\mathfrak p$. Then the number avoiding all
+the forbidden residues is
+\[
+            \ll \frac{Z}{NJ}\prod_{\mathfrak p}(1-g(\mathfrak p)).
+ \tag{11A.3}\label{costsieve}
+\]
+We include a proof for uniformity in $J$ and the residues.
+
+Extend $g$ and $h(\mathfrak p)=g(\mathfrak p)/(1-g(\mathfrak p))$
+multiplicatively on squarefree products of the sieving primes.
+Let $\mathcal D$ consist of these products of norm at most $Z^{1/20}$,
+including the unit ideal. Set
+\[
+ G=\sum_{j\in\mathcal D} h(j),\qquad
+ \lambda_e=\frac{\mu(e)}{g(e)G}
+                       \sum_{\substack{j\in\mathcal D\\ e\mid j}}h(j)
+       \quad(e\in\mathcal D),
+\]
+where $\mu$ is the ideal M\"obius function. Then $\lambda_R=1$ and
+$|\lambda_e|\le h(e)/g(e)\ll(\log Z)^2$ by Mertens.
+With probability weights proportional to $h(j)$ on all squarefree
+products, the expectation of $\log Nj$ is
+\[
+ \sum_{\mathfrak p} g(\mathfrak p)\log N\mathfrak p
+               \le 2\log(Z^{1/100})+O(1).
+\]
+By Markov's inequality $G\gg\prod(1+h(\mathfrak p))$.
+
+For an element in the given class use the square of the sum of
+$\lambda_e$ over $e$ all of whose prime factors give forbidden
+residues there. This majorizes the survivor indicator. The main
+quadratic form in this square satisfies
+\[
+ \sum_{e,f\in\mathcal D}\lambda_e\lambda_f g([e,f])
+   =\sum_{j\in\mathcal D}\frac1{h(j)}
+       \left(\sum_{\substack{e\in\mathcal D\\ j\mid e}}
+                     \lambda_e g(e)\right)^2
+   =\frac1G.
+\]
+Indeed $1/g((e,f))=\sum_{j\mid(e,f)}1/h(j)$, and the inner sum
+on the right is $\mu(j)h(j)/G$ by inversion. For each least common
+multiple $d=[e,f]$ there are at most $2^{\omega(d)}$ residue
+classes modulo $Jd$. Their total area term is
+$\pi Z g(d)/(\sqrt5\,NJ)$ and the error is
+$O(2^{\omega(d)}(\sqrt{Z/(NJ\,Nd)}+1))$. The ideal lattices have
+only two similarity types, since the class number is two.
+Summing these errors with the two weights costs $O(Z^{3/5+o(1)})$,
+using $\#\mathcal D\ll Z^{1/20}$. This is absorbed in
+\eqref{costsieve}, since the product is $\gg(\log Z)^{-2}$
+and $NJ\le Z^{1/3}$.
+
+\textbf{Coincidences between two shifts.}
+For $a,a'\in\mathcal A$, $a\ne a'$, write $\Delta=a-a'$ and put
+\[
+ \mathfrak S(\Delta)=
+  \prod_{\substack{\mathfrak p\mid(\Delta)\\\mathfrak p\ne\mathfrak r}}
+                   \left(1+\frac1{N\mathfrak p-2}\right).
+\]
+We count $b,b+\Delta$ both in the restricted large family.
+First prescribe their small prime divisors $\mathfrak l,\mathfrak l'$
+of norm at most $X^{1/10}$. Distinct divisors fix one class modulo
+$J=\mathfrak l\mathfrak l'$ by the Chinese remainder theorem.
+For equal divisors one needs $\mathfrak l\mid(\Delta)$ and uses
+$J=\mathfrak l$. Sieve the two forms outside these divisors by
+\eqref{costsieve} with $Z=X$. This is necessary since the two
+remaining factors exceed $X^{1/10}$. At divisors of $\Delta$ only
+one class is forbidden. The ratio of the local factor for one
+forbidden class to that for two is $1+1/(N\mathfrak p-2)$.
+Omitting at most two odd primes changes the product by a bounded
+factor. Thus Mertens gives an upper bound
+$O(X\mathfrak S(\Delta)/(NJ L^2))$. Summing the reciprocal moduli
+costs $O(L_2^2)$, including the equal-divisor case. The pair count is
+\[
+                \ll X(L_2/L)^2\mathfrak S(\Delta).
+\]
+
+\textbf{Averaging over the small shifts.}
+We show uniformly for $a\in\mathcal A$ that
+\[
+       \sum_{\substack{a'\in\mathcal A\\a'\ne a}}
+                         \mathfrak S(a-a')\ll\#\mathcal A .
+ \tag{11A.4}\label{costavg}
+\]
+Expand the product over odd squarefree $d\mid(a-a')$ with
+coefficient $g_d=\prod_{\mathfrak p\mid d}(N\mathfrak p-2)^{-1}$.
+For $Nd>H^{1/10}$ the sum of these coefficients per nonzero
+difference is $O(H^{-1/10+o(1)})$ by $N(a-a')\le4H$ and the
+divisor bound. In fact $g_d\le3^{\omega(d)}/Nd$.
+For $Nd\le H^{1/10}$ count $a'\equiv a\bmod d$.
+
+For the even family impose divisibility by
+$\mathfrak f=\mathfrak r^{2j+1}$ of norm at most $(\log H)^2$.
+This gives one class modulo $d\mathfrak f$. The remaining prime
+factor has norm $>H^{1/10}$. Sift out the zero residue at each odd
+prime of norm at most $H^{1/100}$ outside $d$. By \eqref{costsieve}
+and Mertens this costs $O(H/(\phi(d)N\mathfrak f\log H))$.
+The sum over $\mathfrak f$ is $O(\#\mathcal A/\phi(d))$.
+
+For the odd family first fix the small prime
+$\mathfrak l\mid(a')$ of norm at most $H^{1/10}$. If
+$\mathfrak l\nmid d$, apply the same argument modulo
+$d\mathfrak l$, at cost $O(H/(\phi(d)N\mathfrak l\log H))$.
+Otherwise $\mathfrak l\mid(a)$, so there is at most one such
+small prime by the definition of $\mathcal A$. This term costs
+$O(H/(\phi(d)\log H))$ using modulus $d$. All moduli in both
+cases satisfy the required limit $H^{1/3}$. Summing gives
+$O(\#\mathcal A/\phi(d))$ again. Finally
+$\sum_d g_d/\phi(d)<\infty$ by the Euler product with local
+increments $1/((N\mathfrak p-2)(N\mathfrak p-1))$. This proves
+\eqref{costavg}.
+
+Combining the two estimates with \eqref{costfirst} yields
+\[
+ \sum_z m(z)(m(z)-1)
+       \ll X(L_2/L)^2(\#\mathcal A)^2\ll X\mu_e^2 .
+\]
+The bound $\mathbf1_{m>0}\ge m-\binom m2$ gives the first lower
+estimate. Cauchy--Schwarz with $\sum m(z)^2$ gives the second.
+Both hold already for $C_e$, completing the proof.
+\end{proof}
+
+\textbf{Consequences at the threshold.}
+For fixed $\lambda>0$ and $H=\lambda H_e$ we have
+$\mu_e\sim c_e\lambda$ with $c_1=1/6$ and $c_0=1/8$.
+Thus $R_e/X$ lies between $c_e\lambda-O(\lambda^2)+o(1)$
+and $c_e\lambda+o(1)$, and its lower limit is positive.
+For each sufficiently small fixed $\lambda>0$, subtract the upper
+bound for $B_e(X,\lambda H_e)$ from the lower bound for
+$A_e(X,2\lambda H_e)$. A positive proportion of targets of
+either parity have, simultaneously for every series above that
+constant, a minimum achievable smaller norm in
+$(\lambda H_e,2\lambda H_e]$.
+
+When $H=o(H_e)$ even $B_e(X,H)=o(X)$, by monotonicity and
+then letting $\lambda$ tend to zero. This includes bounded $H$.
+By the disk estimate of Section~\ref{sharpex} applied at radius
+$\sqrt X$, almost every target in the annulus is soluble for
+every series. Almost every target of parity $e$ therefore
+requires both constant norms to exceed any given $o(H_e)$.
+The rarer targets in Theorem~\ref{largeconstant} force a still
+larger cost. In terms of complex modulus, the two positive-proportion
+scales here are $\sqrt{\log X}$ and
+$\sqrt{\log X/\log\log\log X}$.

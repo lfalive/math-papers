@@ -1,0 +1,359 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Sums of two irreducibles in imaginary quadratic rings of class number two},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace QUADRATIC RINGS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{supp}{Theorem}
+\newcommand{\suppsection}[2]{\section*{#1\quad #2}%
+  \addcontentsline{toc}{section}{#1 #2}}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newtheorem*{cor*}{Corollary 7B}
+\newcommand{\examples}{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/728503d5a466ecd2e0747244666d487f830c2ed6/lean/Conjectures/Goldbach}
+\newcommand{\upstream}{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/489e07855e437a55eb5760ed3e3204f866c2d5dd/lean/Conjectures/Goldbach/AntoPseriesQnegThirtyfiveUniversalBinaryConjecture}
+\linespread{1.1}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}Sums of two irreducibles in imaginary\\quadratic rings of class number two\par}
+\medskip
+{\large lfalive}\hfill{\small First draft 20 December 2026, first public preprint 26 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Let $R$ be the ring of integers of an imaginary quadratic field of
+class number two. Every element divisible by all prime ideals of
+norm two has infinitely many representations as a sum of two
+irreducibles. For nonzero targets in a growing disk we give a uniform
+lower bound in an annulus. We transfer the signed weights and a finite
+integral certificate from a calculation for discriminant $-35$.
+We prove the needed distribution estimate for products of prime
+ideals using a mean theorem for ray classes and a bilinear argument.
+In $\mathbb Z[\sqrt{-5}]$ this covers every constant term of even
+norm. Among constant terms of modulus at most $Y$, at most
+$O(Y^{83/125}(\log Y)^{12})$ can admit a series which fails to split.
+For any fixed polynomial of degree $d\ge1$ translated by $O(Y)$
+and $|t|\le Y^{1/d}$, a separate argument bounds the number of
+exceptional parameters by $O(Y^{2/d-\delta})$ for some $\delta>0$.
+At the other odd values it gives at least $Y^{2-\epsilon}$
+representations with one prime summand, for every fixed $\epsilon>0$.
+At each odd target we obtain many representations in compatible
+unit classes modulo a fixed odd ideal. One summand is irreducible
+and the other has squarefree norm and at most two prime ideal
+factors. In the only remaining obstruction both are principal
+with norm $>X^{1/5}$, where both summand norms lie in $(X/2,X]$.
+
+We give an exact criterion for splitting every series above a
+constant. For an individual series, the first two coefficients
+determine whether a splitting with a given bound on the smaller
+constant norm exists. We formalize this criterion in Lean.
+At even norm, testing the two linear coefficients $5,\sqrt{-5}$
+recovers the worst cost over the fibre. At odd norm up to $T$,
+the minimum number of tests for each fixed bound $H$ is
+$\tfrac16\log_2 T-\log_2\log T+O_H(1)$.
+For targets of norm in $(X/2,X]$, the optimal orders
+of a bound on the smaller constant norm that covers a positive
+proportion are $\log X$ on odd targets and
+$\log X/\log\log\log X$ on even targets. We obtain asymptotic
+counts in the sparse range. For each $\eta>0$, almost every target
+has a representation by two irreducible elements with smaller
+norm below $\exp((\log X)^{2/3}(\log\log X)^{4/3+\eta})$.
+A distribution estimate at level
+$7/10$ would settle the remaining odd case.
+
+\section{The constant term and the parity restriction}
+
+Consider a formal power series $f$ over $\mathbb Z[\sqrt{-5}]$.
+Can it be written as the sum of two irreducible series? If its
+constant term is a sum of two irreducibles in the base ring, we
+can freely distribute all higher coefficients. For example,
+$2$ is irreducible because its norm is four and there is no element
+of norm two. It is not prime since it divides
+$(1+\sqrt{-5})(1-\sqrt{-5})$ and divides neither factor.
+This distinction allows the sieve to count pairs whose principal
+ideals each have two nonprincipal prime factors.
+
+Paran \cite{paran} gives a constant-term characterization over
+$\mathbb Z[[x]]$. Benli-G\"oral, G\"oral and Kutlu
+\cite[Theorem 3.1]{dvr} treat power series over a discrete
+valuation ring, where a series splits into two primes precisely
+when it is a nonunit. Here the coefficient ring is nonlocal and
+factorization of its nonzero elements need not be unique.
+Pollack and Troupe \cite{pt} count individual
+irreducibles in arithmetic progressions in number rings. Here we need
+a lower bound for two irreducibility conditions linked by a reflection.
+We use the two-sided weights from the discriminant $-35$ calculation
+\cite{disc35}. The numerical inequality concerns a finite model of
+factor sizes and classes. The arithmetic estimates that connect that
+model to a quadratic field are established below.
+
+\textbf{Parity and the choice of summands.}
+The examples in \cite{oddexamples} distinguish irreducibility of
+individual series and show that infinitely many odd targets can be
+sums of irreducibles even though none are sums of two prime elements.
+Our bounded criterion treats arbitrary higher coefficients, and the
+counting results control the size of the possible exceptional set.
+Odd targets in $\mathbb Z[\sqrt{-5}]$ require a different choice
+of summands. We force the even summand to have a fixed prime ideal
+factor of norm two, and one variable nonprincipal prime ideal factor.
+For the prime element on the other side we use the prime number
+theorem of Mitsui \cite{mitsui} and a minor arc estimate.
+For a power saving in the number of exceptional parameters we
+expand both prime sums using angular Hecke characters and use
+zero density and repulsion. In particular we treat polynomial
+images with $O(Y^{2/d})$ parameters for arbitrarily large fixed
+degree $d$, in a disk containing order $Y^2$ elements.
+
+\input{EvenSieve}
+\input{PrimeArcs}
+\input{OddQuadratics}
+\input{Polynomials}
+\input{SparsePower}
+\input{Blocks}
+\input{ZeroCost}
+\input{Probes}
+\input{OddChen}
+\input{Rough}
+\input{Principal}
+\input{ExceptionalSet}
+\input{Sharper}
+\input{Avoid}
+\input{ShortCost}
+\input{Tiny}
+\input{Grid}
+\section{Scope and reproducibility}
+
+\textbf{Analytic argument.}
+The proof of Theorem~\ref{even} is a mathematical argument using
+a published prime ideal mean theorem, the linear sieve, and the
+finite integral bounds in \cite{disc35}. Its transfer to other
+fields is not formalized here. No explicit threshold in $X$ is
+claimed. The arguments for odd targets in
+Sections~\ref{minorlemma}--\ref{sparsepower} and
+\ref{oddchen}--\ref{avoid} and Sections~11A--11B are independent of the
+discriminant $-35$ integral bounds. Theorems~\ref{ppower},
+\ref{oddweak}, \ref{roughen}, \ref{principalpair}, \ref{powexc},
+\ref{sharp}, \ref{largeconstant}, \ref{costthreshold} and~\ref{tiny}
+are unconditional paper arguments. The threshold in Theorem~\ref{ppower} is
+ineffective because of \eqref{siegelP}.
+Theorem~\ref{oddconditional} assumes \eqref{levelodd} for a
+prescribed odd target, which is still open. Its implication for
+all series and the extensions of Theorems~\ref{powexc}
+and~\ref{sharp} to the whole disk also use Theorem~\ref{even}.
+Likewise the even values in Corollary~\ref{anydegree} and
+Theorem~\ref{ppower} use Theorem~\ref{even}.
+
+\textbf{Finite input.}
+The Lean declaration \texttt{Disc35.model\_gap} concerns the real
+integrals of the fixed model. Its proof uses
+\texttt{ReplayData.replay\_passes}, including the enclosures for
+$8\,984$ active cells. The atom in the one-factor case contributes
+the remaining row count. We rely on this theorem at the revision
+specified below. We have not replayed the full enclosure proof
+locally or used the distribution assertions for discriminant $-35$.
+
+\textbf{Numerical checks.}
+Run \texttt{python SieveBounds.py} with Python 3 and assertions
+enabled. The script checks the SHA-256 digests of the two source
+tables. It can also read \texttt{Prices.lean} and
+\texttt{Certificate.lean} from a directory given as its argument.
+Integer and rational arithmetic verifies the two sets of 967
+linear-sieve bounds and the endpoint subtraction over 363 signed
+terms. It takes the tabulated integral endpoints as inputs.
+Independently, run \texttt{python OddBounds.py} for the
+directed integer bounds on the sieve constants in
+Sections~\ref{rough} and~\ref{sharpex}. Run
+\texttt{python PrincipalBounds.py} for the separate bounds in
+Section~\ref{principal}. These scripts verify only the numerical
+inequalities. The moment estimates in Sections~11A--11B are paper arguments.
+
+\textbf{Power series.}
+The Lean file \texttt{SeriesArithmetic.lean} proves the
+constant-term reduction \texttt{fiber5}. The file \texttt{Blocks.lean}
+supplies its ideal formulation \texttt{whole5} in
+Theorem~\ref{whole}. In the notation of Section~\ref{blocks},
+$B$ is \texttt{AtomicBlock}, and $\mathcal S,\mathcal L$ are
+\texttt{Shape} and \texttt{Slim}. The class property
+\texttt{TwoClasses} states that a product of two nonprincipal
+ideals is principal. The declaration \texttt{twoClasses5} proves it
+for $R$, and \texttt{ram\_nonprincipal} gives a nonprincipal ideal.
+The equivalences \texttt{block\_shape} and \texttt{linked\_slim}
+apply without coordinate restrictions.
+
+\textbf{The bounded criterion.}
+Lean verifies Theorem~\ref{linearcriterion}.
+In \texttt{SeriesArithmetic.lean}, \texttt{PowerNode.factor}
+lifts the factorization recursively at arbitrary positive depth.
+In \texttt{Cut.lean}, \texttt{principal\_cut} treats both
+possibilities for a principal power in \eqref{cut}.
+In \texttt{Jet.lean}, \texttt{quadratic\_realization} provides the
+irreducible quadratic with a nonzero quadratic coefficient, and
+\texttt{lead\_iff} proves the equivalence with $\mathcal S$
+and the absence of a forbidden cut.
+
+For equal valuations Lean uses a finite-ring argument. In the
+quotient $R/\mathfrak p^j$ suppose $y\mapsto y(v-y)$ attains
+every unit. Only a unit can give a unit output, so finiteness
+forces a bijection of the unit set onto itself. Symmetry at
+$1$ and $v-1$ gives $v=2$. If two is invertible it then maps
+to zero, a contradiction. Otherwise $\mathfrak p=\mathfrak r$
+and $j\ge2$ since $\mathfrak p^j$ is principal. A nonzero
+$\delta\in\mathfrak p^{j-1}/\mathfrak p^j$ has square zero.
+The two units $1$ and $1+\delta$ have equal image, another
+contradiction.
+
+The result \texttt{within\_jet} in \texttt{SeriesCost.lean}
+shows that higher coefficients do not affect the answer.
+In \texttt{Jet.lean},
+\texttt{zero\_option\_iff} and \texttt{zero\_option\_zero} handle
+the two constant cases. For each natural bound,
+\texttt{bounded\_test} proves the exact alternative
+\texttt{ZeroTest} or \texttt{ShortPair}. For odd $Nz$,
+\texttt{odd\_zero\_iff} proves the universal zero-cost criterion.
+More generally, for nonzero $z$, \texttt{uniform\_zero\_iff}
+gives the classification at both parities, and
+\texttt{within\_all\_iff} characterizes a bound valid throughout
+the fibre by \texttt{UniformZero} or \texttt{ShortPair}.
+The two-test equivalence at each bound in
+Theorem~\ref{probes} for even norm is \texttt{even\_two\_tests}.
+The matching lower bound is \texttt{no\_single\_test} at zero
+cost. For odd norm the exact finite-range formula and the
+asymptotic for each fixed bound are paper proofs, as are the
+bounds on coefficient norms in Corollary~7B.
+
+At zero cost, \texttt{no\_finite\_odd\_tests} in
+\texttt{Probes.lean} proves the impossibility of a universal
+finite list without analytic input. For each listed $c$, choose
+one nonzero difference $c\pm1$. To obtain an odd nonprincipal
+prime avoiding any finite set of primes, \texttt{np\_away}
+takes $x\equiv1+\sqrt{-5}\bmod\mathfrak r^2$ and
+$x\equiv1$ modulo the other primes to avoid. Then
+$(x)=\mathfrak r I$ with $I$ nonprincipal and prime to the
+excluded primes and $\mathfrak r$. A nonprincipal prime divisor
+of $I$ suffices. Two such choices avoiding all the selected
+differences yield the required $\mathfrak p^3\mathfrak q^3$.
+
+The external script \texttt{Blocks.py} tests nonzero pairs.
+\texttt{ZeroCost.py} includes the zero option. The correspondence
+between the programs' arithmetic and the ideal tests is not
+formalized. A negative answer from the latter program concerns
+only the given bound.
+
+The external script \texttt{SlopeTests.py} implements the
+coloring and Chinese remainder construction of
+Theorem~\ref{probes}. It minimizes list length for all bounds
+simultaneously, without minimizing coefficient size.
+For example \texttt{python -B SlopeTests.py 9261} gives the two
+coefficients $-141-49\sqrt{-5}$ and $155$ for odd norm.
+The option \texttt{--test} checks the coloring, the exact
+valuations and agreement with the zero-cost criterion at all
+$13\,031$ constants of norm at most $9261$, using the fixed
+list for even norm. The option \texttt{--balance} distributes
+the sign conditions on large vertices among the bit positions.
+The tests check edge separation for this variant as well.
+These computations are separate from Lean.
+
+The two conjuncts in Corollary~\ref{exact} are \texttt{EvenFibers}
+and \texttt{OddTest}. The declaration \texttt{exact5} gives
+the equivalence for all series. With the additional assertion on
+the constant term, the corresponding declaration is
+\texttt{constant\_and\_series5}. The proofs of these equivalences in Lean use
+neither the sieve nor Corollary~\ref{disk}. The formalization
+does not prove the two conjuncts. The seven modules in
+\texttt{lean/} have 72 axiom checks in total.
+
+\textbf{Publication status.}
+The unpublished draft of 20 December 2026 preceded this first
+public preprint, which adds Section~11C and updates the references
+and formal verification notes. OpenAI Codex assisted with the
+mathematics, writing and checks. This work has not undergone peer
+review.
+
+\clearpage
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\raggedright
+\bibitem{paran} E. Paran,
+\href{https://doi.org/10.1016/j.jnt.2019.12.019}{Twin-prime and Goldbach
+theorems for $\mathbb Z[[x]]$}, \emph{J. Number Theory} \textbf{213}
+(2020), 453--461.
+\bibitem{dvr} S. Benli-G\"oral, H. G\"oral and M. K. Kutlu,
+\href{https://rmaworkshops.com/wp-content/uploads/2026/08/Goldbach-Property.pdf\#page=23}{Some Goldbach
+representations of polynomials and formal power series},
+Theorem 3.1.
+\bibitem{pt} P. Pollack and L. Troupe,
+\href{https://doi.org/10.1017/S0004972716001325}{Two problems concerning
+irreducible elements in rings of integers of number fields},
+\emph{Bull. Aust. Math. Soc.} \textbf{96} (2017), 44--58.
+\bibitem{oddexamples} Goldbach Proofs,
+\href{\examples/AlgfPseriesZnegFiveNoncomaximalDichotomy.lean}{Two linear
+series}, \href{\examples/AntZneg5OddClassZeroBinaryPrimeSums.lean}{the
+parity obstruction to two prime summands} and
+\href{\examples/AntZneg5OddClassInfiniteIrreducibleSums.lean}{unbounded
+odd sums of two irreducibles}. Lean sources at revision
+\texttt{728503d5a466ecd2e0747244666d487f830c2ed6}.
+\bibitem{disc35} Goldbach Proofs, finite certificate for discriminant
+$-35$, Lean sources at revision
+\texttt{489e07855e437a55eb5760ed3e3204f866c2d5dd}.
+See the \href{\upstream.lean}{power-series theorem},
+\href{\upstream/VerifiedBounds.lean}{VerifiedBounds},
+\href{\upstream/Models.lean}{Models},
+\href{\upstream/Parameters.lean}{Parameters},
+\href{\upstream/ElementWeights.lean}{ElementWeights},
+\href{\upstream/Prices.lean}{Prices},
+\href{\upstream/Certificate.lean}{Certificate} and
+\href{\upstream/ReplayData.lean}{ReplayData}.
+\bibitem{huxley} M. N. Huxley,
+\href{https://doi.org/10.1112/jlms/s2-3.2.233}{The large sieve inequality
+for algebraic number fields III. Zero-density results},
+\emph{J. London Math. Soc.} (2) \textbf{3} (1971), 233--240.
+\bibitem{akbary} A. Akbary,
+\href{https://www.cs.uleth.ca/~akbary/greatestrevised3.pdf}{On the
+greatest prime divisor of $N_p$}, Theorem 2.2, p.~4.
+\bibitem{linearSieve} J. Friedlander and H. Iwaniec,
+\emph{Opera de Cribro}, Amer. Math. Soc. Colloq. Publ. \textbf{57}
+(2010), Chapter 11.
+\bibitem{ford} K. Ford,
+\href{https://ford126.web.illinois.edu/Sieve_methods_notes_part6.pdf}{Sieve
+methods, lecture notes, Part 6}, Theorem LS.
+\bibitem{mitsui} W. Kai,
+\href{https://arxiv.org/abs/2209.11816v3}{Notes on Mitsui's Prime
+Number Theorem with Siegel zeros}, arXiv:2209.11816v3 (2026),
+Theorem 1.2.1.
+\bibitem{perelli} J. Br\"udern and A. Perelli,
+\href{https://doi.org/10.1017/CBO9780511666179.006}{Goldbach
+Numbers and Uniform Distribution}, in \emph{Analytic Number Theory},
+Cambridge Univ. Press, 1997, pp.~43--52.
+\bibitem{pden} J. Thorner and A. Zaman,
+\href{https://arxiv.org/pdf/1906.07717v6\#page=3}{An unconditional
+$\mathrm{GL}_n$ large sieve}, arXiv:1906.07717v6 (2021),
+Theorem 1.2 and Section 2.1.
+\bibitem{ppowersum} J. Thorner and A. Zaman,
+\href{https://arxiv.org/pdf/1510.08086v1\#page=26}{Explicit results
+on the distribution of zeros of Hecke $L$-functions},
+arXiv:1510.08086v1 (2015), Theorem 6.1.
+\bibitem{coleman} T. Khale, C. O'Kuhn, A. Panidapu, A. Sun and
+S. Zhang, \href{https://arxiv.org/pdf/2008.09677v3\#page=10}{A
+Bombieri--Vinogradov theorem for primes in short intervals and
+small sectors}, arXiv:2008.09677v3 (2022), Theorem 2.5,
+Lemma 2.7 and (10).
+\bibitem{chenweight} J. Wang, T. Zhu and X. Song,
+\href{https://arxiv.org/abs/2612.04863v1}{The $(1+1.745928)$ Bound in
+Goldbach's Problem via a Quadratic Refinement of Chen's Weight},
+arXiv:2612.04863v1 (2026).
+\end{thebibliography}
+\end{document}

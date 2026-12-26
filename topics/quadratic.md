@@ -10,6 +10,12 @@ With both traces constrained, even a locally soluble pair of prescribed prime de
 
 [PDF](../paper/gaussian-trace/paper.pdf) · [Lean](../paper/gaussian-trace/lean/) · [Replay](../paper/gaussian-trace/checks/Replay.py) · [Versions](../VERSIONS.md#gaussian-trace)
 
+### [Sums of two irreducibles in imaginary quadratic rings of class number two](../paper/class-two-sums/README.md)
+
+In imaginary quadratic rings of class number two, all targets divisible by every prime ideal of norm two have infinitely many representations. For series over $\mathbb Z[\sqrt{-5}]$ Lean proves an exact criterion with a bound on the smaller constant norm. Pointwise existence at odd norm remains open.
+
+[PDF](../paper/class-two-sums/paper.pdf) · [Lean](../paper/class-two-sums/lean/) · [Replay](../paper/class-two-sums/checks/Replay.py) · [Versions](../VERSIONS.md#class-two-sums)
+
 ---
 
 <a id="chinese"></a>
@@ -23,5 +29,11 @@ With both traces constrained, even a locally soluble pair of prescribed prime de
 两个加数都限定零迹后，指定的素行列式对即使处处局部可解，也可能整体无解。纸笔证明覆盖模 $1+i$ 的七类目标，并对单位矩阵剩余类给出例外集的幂次节省。该类逐点存在性仍开放，Lean 覆盖行列式模长至 16，另有 C 核验至 4096。
 
 [PDF](../paper/gaussian-trace/paper.pdf) · [Lean](../paper/gaussian-trace/lean/) · [重编](../paper/gaussian-trace/checks/Replay.py) · [版本](../VERSIONS.md#gaussian-trace)
+
+### [类数为二的虚二次整数环中两个不可约元之和](../paper/class-two-sums/README.zh.md)
+
+类数为二的虚二次整数环中，被所有范数二的素理想整除的每个元素都能用无穷多对不可约元表示。对 $\mathbb Z[\sqrt{-5}]$ 上的幂级数，Lean 证明给定较小常数范数上限后的充要判据。奇范数逐点存在性仍待证明。
+
+[PDF](../paper/class-two-sums/paper.pdf) · [Lean](../paper/class-two-sums/lean/) · [重编](../paper/class-two-sums/checks/Replay.py) · [版本](../VERSIONS.md#class-two-sums)
 
 [回到分类](../README.md#chinese) · [All topics](../README.md#papers)

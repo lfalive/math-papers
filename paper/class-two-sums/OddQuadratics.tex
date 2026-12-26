@@ -1,0 +1,166 @@
+\section{Odd targets on sparse translated sets}\label{oddsection}
+
+We return to $R=\mathbb Z[\sqrt{-5}]$. Call a target odd if it
+is outside $\mathfrak r=(2,1+\sqrt{-5})$. We now require one
+summand to have ideal $\mathfrak r\mathfrak p$ with $\mathfrak p$
+prime and nonprincipal. It is an irreducible even element.
+The other summand will be a prime element. Size means complex
+absolute value, with $|z|^2=Nz$.
+
+\begin{thm}\label{odd}
+Fix $a,b\in R$, $a\ne0$, and $C>0$. Write $L=\log Y$.
+For any $c\in R$ with $|c|\le CY$, let $h(t)=at^2+bt+c$.
+Among $t\in R$ with $|t|\le\sqrt Y$ and $h(t)$ odd, all but
+$O_{a,b,C,A}(Y/L^A)$ have
+$\gg_{a,b,C} Y^2/L^2$ such representations of $h(t)$ with
+both summands of size $\asymp_{a,b,C}Y$. This holds for each
+fixed $A>0$, uniformly in the translate $c$.
+\end{thm}
+
+The exceptional set may depend on $c$. For example, $1+2t^2$ is
+always odd. In this example the targets
+have order $Y$ distinct values in a disk containing order $Y^2$
+elements. The theorem also applies simultaneously to any fixed
+finite collection of the indicated polynomials with a common
+parameter, by a union bound on the exceptional sets.
+
+\begin{proof}
+Choose a fixed $K_0>2(|a|+|b|+C+1)$.
+In addition to $U$ of Section~\ref{minorlemma}, use the sum
+\[
+ G(\alpha)=\sum_{\substack{x\in R,\ K_0Y<|x|\le 2K_0Y\\
+                  (x)=\mathfrak r\mathfrak p,\ \mathfrak p\ \mathrm{prime}}}
+ \log N\mathfrak p\,e(\alpha\cdot x).
+\]
+Choose $0\le w\le1$ with $W((h(t)-x)/Y)=1$ for all these $x,t$,
+possible by the separation of the annulus from the target disk.
+Here $W(x)=w(Nx)$ as in \eqref{majorP}. Since the ordinary class
+of $\mathfrak r$ is nontrivial, every $\mathfrak p$ in $G$ is
+nonprincipal. The coefficient of $UG$ at $h(t)$ counts the desired
+pairs with weights bounded by $O(L^2)$.
+
+\textbf{Minor boxes and additive energy.}
+For complex weights $|\eta_t|\le1$ put
+\[
+ P(\alpha)=\sum_{|t|\le\sqrt Y}\eta_t e(-\alpha\cdot h(t)).
+\]
+We claim $\int|P|^4\ll Y^2 L^3$. Indeed if
+$h(t)-h(s)=d\ne0$, then
+\[
+ (t-s)(a(t+s)+b)=d.
+\]
+There are at most $2\tau((d))$ pairs since a divisor element
+determines both factors, and there are only two units.
+For $d=0$ there are $O(Y)$ pairs since $a\ne0$. Sum their squared
+multiplicities using $|d|\ll Y$ and the divisor second moment from
+Lemma~\ref{minor}. Thus for any $D>0$ and $B$ sufficiently large,
+the sum over $t$ of the absolute minor-arc errors is
+\[
+ \le\sup_{|\eta_t|\le1}\left|\int_{\rm minor}UGP\right|
+ \ll \|U\|_{\infty,\rm minor}^{1/2}
+      \|U\|_2^{1/2}\|G\|_2\sup_{\eta}\|P\|_4
+ \ll_D Y^3 L^{-D}.
+\]
+The first inequality follows by choosing the phase of each
+$\eta_t$ separately, and both second norms are $O(YL)$ by Parseval.
+The powers of $Y$ come from H\"older's inequality with exponents
+$4,2,4$ and $\|U\|_4\le\|U\|_\infty^{1/2}\|U\|_2^{1/2}$
+on the minor arcs.
+
+\textbf{Major boxes.}
+Apply \eqref{majorP} only to $U$ and sum over $x$ before
+integrating its continuous Fourier factor. Extending the $\beta$
+integral to the full plane saves any log power by smoothness and
+the polynomial number $O(T^3)$ of centers. Inversion gives
+$W((h(t)-x)/Y)=1$. Thus the contribution for a single center is
+\[
+ c_K\frac{\mu(\mathfrak d)}{\phi(\mathfrak d)}
+ \overline{\chi(h(t))}\,G(\theta)+O_D(Y^2L^{-D-4B}).
+\]
+Only squarefree conductors remain. Put
+$\mathfrak d'=\mathfrak d/(\mathfrak d,\mathfrak r)$.
+Then for any prescribed $E>0$,
+\[
+ G(\theta)=G(0)\frac{\mu(\mathfrak d')}{\phi(\mathfrak d')}
+             +O_{B,E}(Y^2 L^{-E}),\qquad G(0)\asymp Y^2.
+\]
+Indeed the $\mathfrak r$ component is trivial on $x$. For each
+unit residue mod $\mathfrak d'$, the ray class of $\mathfrak p$
+is fixed by multiplying that of the principal residue by the inverse
+class of $\mathfrak r$. Each such ideal gives
+$2/w_{\rm im}(\mathfrak d')$ generators in the residue, where
+$w_{\rm im}$ is the size of the unit image, denoted by $w$ in
+Section~\ref{transfer}. Apply the prime ideal estimate there and
+partial summation for $K_0^2 Y^2/2<N\mathfrak p\le 2K_0^2 Y^2$.
+For large $Y$, all these prime ideals are coprime to $\mathfrak d'$.
+Thus the residues have equal main terms and their character
+average is $\mu(\mathfrak d')/\phi(\mathfrak d')$. This avoids an angular estimate for primes
+in a nonprincipal ideal. The case of the unit modulus gives the
+positive main size.
+
+Group all characters by conductor. For a prime ideal of norm $n$,
+the sum of the nontrivial characters at $z$ is
+$n\mathbf1_{\mathfrak p\mid(z)}-1$. The denominator cutoff admits
+whole conductor groups. The main coefficient divided by $c_KG(0)$
+is therefore the truncation by least denominator $\le T$ of a
+squarefree expansion with local nonconstant terms
+\[
+ u_{\mathfrak r}(z)=1\quad(z\ \mathrm{odd}),\qquad
+ u_{\mathfrak p}(z)=
+ \frac{n\mathbf1_{\mathfrak p\mid(z)}-1}{(n-1)^2}
+ \quad(\mathfrak p\ne\mathfrak r).
+\]
+For nonzero odd $z$ the completed product $\prod(1+u_{\mathfrak p}(z))$
+is absolutely convergent and bounded below by
+$2\prod_{\mathfrak p\ne\mathfrak r}(1-(N\mathfrak p-1)^{-2})>0$.
+
+\textbf{Uniform control of the conductor tail.}
+An omitted conductor has norm $>T$ since the additive order of $1$
+divides the quotient size. Weight the absolute expansion by
+$(N\mathfrak d/T)^{1/4}$. Its tail at odd $z$ is
+\[
+ \ll T^{-1/4}
+ \sum_{\mathfrak e\mid(z)}
+     \frac{\mu^2(\mathfrak e) 3^{\omega(\mathfrak e)}}
+          {(N\mathfrak e)^{3/4}},
+\]
+since the factors away from $(z)$ cost a bounded product and
+$\omega$ counts distinct prime ideal divisors.
+For $z=h(t)$ the sum on the right before the prefactor is $O(Y)$
+after summing over the eligible $t$. Indeed for squarefree ideals $\mathfrak e$ of
+norm at most $Y$ the number of roots modulo $\mathfrak e$
+is $O_a(2^{\omega(\mathfrak e)})$ by the field root bound away
+from the finitely many divisors of $(a)$. Each residue is visited
+$O(Y/N\mathfrak e)$ times by lattice spacing at least
+$\sqrt{N\mathfrak e}$. Sum the resulting convergent Euler product
+with exponent $7/4$. For larger norms use
+$\sum_{\mathfrak e\mid(z)}\mu^2(\mathfrak e)3^{\omega(\mathfrak e)}
+=4^{\omega((z))}\ll_\epsilon (Nz)^\epsilon$
+and $0<Nz\ll Y^2$. This proves the bound independently of $c$.
+
+Take $D>A+2$ and choose $B$ large enough for the minor estimate
+and $B/4>D$. The total absolute discrepancy from the positive
+completed main term on the eligible parameters is $O_D(Y^3L^{-D})$.
+At most $O_D(YL^{-D})$ parameters lose more than half the main
+term. Removing the logarithmic weights proves the result.
+\end{proof}
+
+\begin{cor}\label{disk}
+Fix $C,A>0$. All but $O_{C,A}(Y^2/L^A)$ odd $z$ with $|z|\le CY$
+have $\gg_C Y^2/L^2$ such representations by summands of size
+$\asymp_C Y$. The same bounds hold for odd $z=x+y\sqrt{-5}$ in
+the box $|x|,|y|\le Y$.
+\end{cor}
+\begin{proof}
+Replace the quadratic parameters by the odd elements in the disk
+and take $K_0>2(C+1)$. The fourth moment of the resulting weighted
+sum is $O_C(Y^6)$ by fixing three entries. Thus the total minor
+error is $O_{C,D}(Y^4 L^{-D})$. For $N\mathfrak e\le Y^2$ the zero
+residue modulo $\mathfrak e$ is visited $O_C(Y^2/N\mathfrak e)$
+times. For larger norms use the same divisor bound. This gives
+a total conductor tail of $O_C(Y^2 T^{-1/4})$ before the common
+factor $c_K G(0)$. The box lies in the disk with $C=\sqrt6$.
+\end{proof}
+
+These estimates concern growing sets of targets. An arbitrary
+fixed odd constant term might always lie in the exceptional set.

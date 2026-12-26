@@ -1,0 +1,108 @@
+\subsection{Larger prime factors and prescribed residues}\label{rough}
+
+\begin{thm}\label{roughen}
+Theorem~\ref{oddweak} holds with $X^{21/125}$ in place of
+$X^{1/8}$. In addition, for any fixed nonzero integral ideal
+$J$ coprime to $\mathfrak r$ one may prescribe
+$a\equiv c\bmod J$ and $b\equiv z-c\bmod J$ whenever both
+$c$ and $z-c$ are units modulo $J$. The implied constant and threshold may depend on $J$,
+uniformly in the target and allowed residues.
+\end{thm}
+
+\begin{proof}
+Take $d=21/125$, $b_0=117/500$ and $\theta=4999/10000$.
+The forward and reverse sieves above hold with normalization
+\[
+ H_{z,J}=\frac{X}{4L\phi(J)}d e^\gamma
+    \prod_{\substack{N\mathfrak p\le X^d\\
+                      \mathfrak p\nmid\mathfrak r(z)J}}
+              \left(1-\frac1{N\mathfrak p-1}\right).
+\]
+Indeed in the forward estimate impose the residue $c$ modulo $J$,
+and in the reverse estimate impose $z-c$ there in addition to
+the required residue modulo $\mathfrak r^2$. This divides both
+source masses by $\phi(J)$ to first order. More precisely, for
+each odd sieve modulus $D$ coprime to $J$ and $(z)$, combine
+the required residues by the Chinese remainder theorem. The
+forward estimate now uses $JD$ and the reverse estimate uses
+$\mathfrak r^2JD$. In both cases the residue is a unit, even
+when $J$ and $(z)$ have a common factor. The maximum over unit
+residues in Lemma~\ref{source} and its prime variant therefore
+applies after dividing the available level by $NJ$. All sieve
+moduli are prime to $J$, and none of its prime divisors can occur
+in either summand. The sieve parameters change by $o(1)$. In comparing
+the products at $d$ and $\theta/2$, the omitted factors from $J$
+are identical for sufficiently large $X$.
+The product is still $\gg_J 1/L$.
+
+On the sifted squarefree odd summand take the weight
+$1-\nu/2$, now with $\nu$ counting prime factors with
+$\log N\mathfrak p/L$ in $(d,b_0]$. In units of $H_{z,J}/\theta$, its sum is at least
+\[
+ A-o(1),\qquad
+ A=2\log\frac{\theta-d}d
+       -\theta\int_d^{b_0}\frac{dt}{t(\theta-t)}
+   =\log\frac{(\theta-d)(\theta-b_0)}{d b_0}.
+\]
+Here $2<\theta/d<3$ and $(\theta-b_0)/d>1$.
+The positive contributions from products of three or more factors
+have only zero or one marked factor. They have at most four
+factors in total since $d+4b_0>1$. For $j=3,4$ write $A_j$
+for twice the normalized mass of products of $j$ primes all
+above $b_0$, and $B_j$ for the mass with just one in $(d,b_0]$.
+Mass refers to the convention of the reverse estimate before
+the residue conditions. After multiplication by the weight the
+total reverse upper cost in the same units is
+$A_3+B_3+A_4+B_4+o(1)$, allowing an arbitrarily small excess
+when enclosing the exponent regions by fixed bins.
+
+For the integrals alone use $b=b_0$ as a numerical cutoff
+and put $h_b(t)=\log((t-b)/b)$ for $t>b$. Summing the ordinary ideal classes leaves
+the ordered measure divided by $j!$. A pair of exponents above
+$b$ summing to $t$ has density $2h_b(t)/t$. A pair summing to
+$s\ge b+d$ with the first in $(d,b]$ and the second above
+$b$ has density $G(s)/s$, where
+\[
+ G(s)=h_d(s)+
+ \begin{cases}
+     h_b(s)&s\le2b,\\
+    -h_b(s)&s\ge2b .
+ \end{cases}
+\]
+This follows by integrating $1/(x(s-x))$ from $d$ to
+$\min(b,s-b)$. For $s<2b$ the term $h_b(s)$ is negative.
+Integrating first over a pair above $b$ gives
+\begin{align*}
+ A_3&=\tfrac23\int_{2b}^{1-b}\frac{h_b(t)}{t(1-t)}\,dt,
+ & B_3&=\int_{1-b}^{1-d}\frac{h_b(t)}{t(1-t)}\,dt,\\
+ A_4&=\tfrac13\int_{2b}^{1-2b}\frac{h_b(t)h_b(1-t)}{t(1-t)}\,dt,
+ & B_4&=\tfrac13\int_{2b}^{1-b-d}\frac{h_b(t)G(1-t)}{t(1-t)}\,dt .
+\end{align*}
+In $B_j$ the position of the marked factor has $j$ choices.
+
+The integer enclosure in \texttt{OddBounds.py}, function
+\texttt{chen}, proves
+\[
+ A-A_3-B_3-A_4-B_4\ \ge\
+          74805999074/10^{14}>1/2000 .
+\]
+In units of $10^{-14}$ the lower bound for $A$ and upper
+bounds for $A_3,B_3,A_4,B_4$, in that order, are
+\[
+ \begin{gathered}
+ 80865166178536,\quad 42668186234808,\quad 36573389138694,\\
+ 93702863214,\quad 1455081942746 .
+ \end{gathered}
+\]
+The script uses mesh $1/10^5$. Bound logarithms from both sides by
+integrating the reciprocal with the two endpoints on each
+mesh cell, reversing bounds for negated integrals and rounding
+outwards in units of $10^{-14}$. For the upper bounds on the
+integrals take the maximum arguments for the increasing
+logarithms, minimum arguments for subtracted logarithms and
+separate lower bounds on the denominator factors. This includes
+the interval where $h_b(1-t)$ is negative. Choose the fixed bin
+excess below $1/4000$ in total. After the reverse subtraction
+the surviving positive weights are at most one and have only
+one or two factors, which proves the result.
+\end{proof}

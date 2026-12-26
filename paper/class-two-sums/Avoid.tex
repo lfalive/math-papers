@@ -1,0 +1,103 @@
+\section{How large must the smaller constant be?}\label{avoid}
+
+Return to $R=\mathbb Z[\sqrt{-5}]$ and $\mathfrak r=(2,1+\sqrt{-5})$.
+No fixed list of constants suffices, even if one can choose which
+summand uses the list. The following bound concerns soluble targets.
+
+\begin{thm}\label{largeconstant}
+Fix $0<\epsilon<1$. For all sufficiently large $Y$ there are
+at least $Y^{2-\epsilon}$ distinct odd $z\in R$ with
+$Y/2<|z|\le Y$ for which every series of constant term $z$
+is a sum of two irreducibles, yet in every such sum $g+h$ one has
+\[
+  \min\{|g(0)|,|h(0)|\}>
+   c_\epsilon\left(\frac{\log Y\log\log Y}
+                       {\log\log\log Y}\right)^{1/2}
+\]
+with some $c_\epsilon>0$. The targets can moreover be required
+to belong to any one prescribed class modulo a fixed odd ideal $J$, allowing
+the constant and threshold to depend also on $J$.
+\end{thm}
+
+\begin{proof}
+Let $B$ be the right side, with the constant to be chosen.
+A nonzero constant of an irreducible series must satisfy the
+shape condition of Section~\ref{blocks}, by the coprime
+factorization lifting lemma. Include zero as a possible
+constant. Among these candidates $a$, $|a|\le B$, the number
+of even ones is $O(B^2/\log B)$ and the number of odd ones
+is $O(B^2\log\log B/\log B)$. To see this put $Z=B^2$.
+There are $O(Z/\log Z)$ prime ideal powers of norm at most $Z$
+by the prime ideal theorem and the $O(\sqrt Z\log Z)$ bound for
+higher powers. In a product of two such powers, the smaller has norm
+$n\le\sqrt Z$, leaving $O(Z/(n\log Z))$ choices for the other.
+The sum of $1/n$ over these smaller powers is $O(\log\log Z)$
+by Mertens. Each principal ideal has two generators. In the even case
+a power of $\mathfrak r$ is compulsory. For $2^j\le\sqrt Z$
+sum $O(Z/(2^j\log Z))$ for the other prime power, and for
+$2^j>\sqrt Z$ use $O(\sqrt Z\log Z)$ in total. This proves
+the stronger even count.
+
+Write $J$ for the fixed odd modulus, allowing $J=R$.
+First choose a random residue for $z$ modulo
+\[
+ J\mathfrak r^m
+ \prod_{\substack{N\mathfrak p\le B\\
+             \mathfrak p\nmid J\mathfrak r}}\mathfrak p^2,
+       \qquad B\le2^m<2B ,
+\]
+uniformly subject to the prescribed class at $J$ and odd
+parity. We may omit any fixed initial segment of primes. For
+each $a$ call a prime in the product a hit if it divides
+$(z-a)$ to exponent exactly one. The hits for fixed $a$
+are independent with probabilities $1/n-1/n^2$,
+$n=N\mathfrak p$. By Mertens the probability of no hit is
+$O_J(1/\log B)$ and that of at most one is
+$O_J(\log\log B/\log B)$, by multiplying the first probability
+by one plus the sum of the odds of individual hits.
+For odd $a$ the probability that $z-a\in\mathfrak r^m$ is
+$2^{1-m}$.
+
+Two hits exclude the shape condition for $(z-a)$. Indeed,
+if this ideal had at most two distinct prime divisors, both
+would occur exactly once, forcing $N(z-a)\le B^2$. This is impossible on the target
+annulus for large $Y$. For odd $a$ even one hit suffices when
+$z-a\notin\mathfrak r^m$, because $\mathfrak r$ already divides
+$(z-a)$, forcing $N(z-a)\le 2^m B$ under the shape condition.
+Here $z-a$ never vanishes on the annulus. Combining the two counts above, the expected
+number of shifts not excluded by these tests is
+\[
+ \ll_J \frac{B^2}{\log B}\frac{\log\log B}{\log B}
+     +\frac{B^2\log\log B}{\log B}
+          \left(\frac1{\log B}+\frac{2}{B}\right)
+ \ll_J \frac{B^2\log\log B}{(\log B)^2}.
+\]
+Independence between different shifts is unnecessary. Fix a
+residue with at most this many remaining shifts. For each one,
+use two new primes of norms in $(B^3,2B^3]$, all distinct and
+prime to $J$, and prescribe $z-a$ to have valuation one at
+both by the Chinese remainder theorem. There are enough primes
+by the prime ideal theorem. Now even these remaining shifts
+would force $N(z-a)\le4B^6$ if the shape condition held,
+again impossible.
+
+Each new prime costs $O(\log B)$ in log norm for its square.
+The initial product costs $O(B)$ by the prime ideal theorem.
+The final ideal modulus $M$ therefore satisfies
+\[
+ \log NM\ll_J B+\frac{B^2\log\log B}{\log B}.
+\]
+Since $\log B\sim\frac12\log\log Y$ and
+$\log\log B\sim\log\log\log Y$, the second term is asymptotic
+to $2c_\epsilon^2\log Y$. We may take $c_\epsilon$ sufficiently
+small that $NM\le Y^{\epsilon/2}$.
+A coset of $M$ has $\gg Y^2/NM$ points in the annulus.
+Indeed there are only two ordinary ideal classes, so its lattice
+is a rotated and scaled copy of one of two fixed shapes and
+has cell diameter $O(\sqrt{NM})$. Discard the
+$O(Y^{83/125}(\log Y)^{12})$ possible insoluble fibers by
+Theorem~\ref{sharp}. At least $Y^{2-\epsilon}$ desired targets
+remain for large $Y$. In every representation a constant of
+size at most $B$ would be in our list while the other constant
+would fail the necessary shape test. This proves the theorem.
+\end{proof}

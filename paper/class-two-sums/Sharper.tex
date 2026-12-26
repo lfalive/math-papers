@@ -1,0 +1,230 @@
+\section{A sharper exception bound by interchanging the two sources}
+\label{sharpex}
+
+We can save an additional power by allowing a product source in
+the reverse direction of the preceding argument. The resulting
+estimate uses a narrower family of moduli than \eqref{levelodd},
+at the cost of applying the large sieve to both summands.
+
+\begin{thm}\label{sharp}
+Let $\beta=333/500$, $d=7/50$ and $L=\log X$.
+For all sufficiently large $X$, apart from at most
+$O(X^{83/250}L^{10})$ exceptions, each odd $z\in R$ with
+$|z|\le\sqrt X/L^3$ has $\gg X/L^2$ representations $z=a+b$
+with $X/2<Na,Nb\le X$, $(a)=\mathfrak r\mathfrak q$ as in
+Theorem~\ref{oddweak}, and $b$ irreducible. The ideal $(b)$ can
+be required to be squarefree with every prime factor of norm
+greater than $X^d$. Consequently the number of $|z|\le Y$ for
+which some series with constant term $z$ fails to split is
+\[
+ O\big(Y^{83/125}(\log Y)^{12}\big)=o(Y^{2/3}).
+\]
+\end{thm}
+
+\subsection{Allowing a composite source}
+
+For fixed bounded nonnegative weights on products as in
+Lemma~\ref{source}, all factors above $X^d$, one can impose
+a fixed unit residue modulo $\mathfrak r^2$. The conclusion of the
+lemma then holds with the restricted mass for odd moduli $D$
+of norm at most $F_0=X^{49/100}$. Indeed apply it on
+$\mathfrak r^2 D$, of norm $4ND\le X^\vartheta$ for large $X$,
+then use the estimate at $\mathfrak r^2$ alone and
+$\sum_{ND\le F_0}1/\phi(D)\ll L$. The two unit residues modulo
+$\mathfrak r^2$ have asymptotically equal mass. We need upper
+bounds for fixed regions of the logarithmic exponents bounded by
+linear inequalities. Enclose the regions by
+fixed finite unions of bins as in Lemma~\ref{source}, and approximate
+bounded step weights from above. We only use boundaries of measure
+zero in \eqref{mass}. Thus an arbitrarily small fixed excess in
+the limiting masses suffices. The number of bins is fixed before
+$X$ tends to infinity. A weight on repeated factors may be divided
+by the factorials as in that lemma, since after sifting their
+total contribution to bounded pair counts is $o(X/L^2)$.
+
+We explain a correction in the use of the proof of
+Theorem~\ref{powexc} for these sources. Write $U$ for a restricted
+weight, $M_U$ for its total, and use odd squarefree moduli
+$ND\le X^\beta$. Define $R_D$ and $B_f$ as there, using weights
+$U$ and mass $M_U$. The primitive large sieve estimate
+\eqref{primitiveL2} is unchanged since $\sum U^2\ll X/L$.
+Some elements may now share prime factors with the modulus.
+For a unit $x\bmod D$ write
+\[
+ R_D(x)=\sum_{f\mid D}\frac{B_f(x)}{\phi(D/f)}+E_D(x).
+\]
+For a squarefree $D$, write $A_y=\gcd((y),D)$. Then
+\begin{equation}\label{masserror}
+ \sum_{ND\le X^\beta}\max_{x\ {\rm unit}}|E_D(x)|
+ \ll X^{1-d} L^2 .
+\end{equation}
+To see this, insert one source element $y$ at a time. In the
+conductor sum add back the trivial term $1/\phi(D)$ per unit of
+weight. Extend each nontrivial residue character by zero on
+nonunits. The result per element before weighting is
+\[
+ \frac1{\phi(D)}
+ \prod_{\mathfrak p\mid D}\left(1+
+      \sum_{\substack{\chi\bmod\mathfrak p\\\chi\ne1}}
+          \chi(y)\overline{\chi(x)}\right)
+   =\frac{\mathbf1_{y\equiv x\bmod D/A_y}}{\phi(A_y)} .
+\]
+In fact a prime dividing $y$ leaves just the initial $1$,
+while at any other prime the factor is the full character sum.
+The desired contribution before subtracting the mean is
+$\mathbf1_{y\equiv x\bmod D}$. Thus the error is supported on
+$A_y\ne(1)$, in which case $NA_y>X^d$. For each fixed $A_y=A$
+the simultaneous congruences modulo $A$ and $D/A$ select at most
+one residue modulo $D$. It contains $O(X/ND)$ elements in the
+disk of radius $\sqrt X$, since $ND\le X^\beta<X$ and distinct
+points are separated by at least $\sqrt{ND}$. Summing this
+bound over $D=AJ$ gives
+\[
+ \sum_{ND\le X^\beta}\max_{x\ {\rm unit}}|E_D(x)|
+ \ll X\sum_{X^d<NA\le X^\beta}\frac1{NA\,\phi(A)}
+                   \sum_{NJ\le X^\beta}\frac1{NJ}
+ \ll X^{1-d}L^2
+\]
+by $NA/\phi(A)\ll L$ and the linear bound for the count of ideals.
+For small conductors apply the same
+divisor inversion to $R_D-E_D$ using the uniform estimate just
+proved. Thus the small terms are still negligible. The argument
+of \eqref{crowd} now gives the single-scale remainder bound $X/L^3$
+outside $O(X^{2\beta-1} L^{10})$ targets, since only the upper limit
+on $F$ changes. This applies to any fixed finite list of sources,
+including both residue restrictions. In the reverse sieve the
+appropriate residue is chosen according to $z$.
+
+\subsection{The weight and its correction}
+
+Use the forward and reverse estimates of Section~\ref{oddchen}
+at exponent $\beta$ outside these exceptions. In the reverse
+direction use the selected residue modulo $\mathfrak r^2$ on the
+source side before sieving, with odd sieve moduli. Its mass is half
+the original mass to leading order, exactly the factor used there.
+Use $H_z=d e^\gamma X E(d)/(4L)$ with $d=7/50$, asymptotically
+equivalent to the normalization in that section.
+Set
+\[
+ b_0=21/50,\qquad c_0=\beta-2d=193/500.
+\]
+On the sifted squarefree second summands, call principal prime
+factors P and nonprincipal ones N. Exponents mean $\log N\mathfrak p/L$.
+Let $P$ count P factors up to exponent $b_0$, let $P_2$ count
+unordered pairs of P factors with exponent sum at most $c_0$,
+and $N_2$ unordered pairs of N factors with exponent sum at most
+$b_0$. Use the weight
+\[
+ W=1-P+\tfrac12P_2-\tfrac13 N_2 .
+\]
+The forward lower bound for its sum divided by $H_z$ is $J_0-o(1)$,
+where $h(t)=\log((t-d)/d)$ and
+\begin{align*}
+ J_0={}&\frac{f_*(\beta/d)}{\beta}
+ -\int_d^{b_0}\frac{F_*((\beta-t)/d)}{2t(\beta-t)}\,dt\\
+ &+\int_{2d}^{c_0}\frac{h(t)f_*((\beta-t)/d)}{8t(\beta-t)}\,dt
+ -\int_{2d}^{b_0}\frac{h(t)F_*((\beta-t)/d)}{12t(\beta-t)}\,dt.
+\end{align*}
+Indeed the two-prime integrals have class and ordering factor
+$1/8$, and integration at fixed exponent sum $t$ gives $2h(t)/t$.
+Among the marked terms only the positive pair term uses the
+lower sieve. It has $(\beta-t)/d\ge2$, and both upper bounds have
+$(\beta-t)/d\ge(\beta-b_0)/d>1$. The split of the modulus at
+$X^d$ again makes the absolute remainder bound sufficient.
+Omitting marked primes dividing $(z)$ changes the limiting
+integrals by $o(1)$ uniformly, since their total reciprocal mass
+is $O(L/X^d)$.
+
+We bound the positive part on bad patterns (those other than a
+single P or two N factors) using the reverse sieve. If $1\le P\le4$
+then $1-P+\binom P2/2\le0$. For exactly five factors all marked P,
+positive weight would require at least nine marked pairs.
+Write the exponents as $t_1\le\cdots\le t_5$. Then $t_3+t_5\le c_0$,
+since otherwise both $t_3+t_5$ and $t_4+t_5$ exceed $c_0$.
+The sum is at most $3t_3+2(c_0-t_3)\le 5c_0/2<1$,
+impossible for large $X$ on our annulus. For six or seven factors
+use the upper bound $9/2$ on $W$ for all patterns. Eight factors
+are impossible.
+
+With $P=0$ and at most five factors the possible bad patterns
+are PP, PNN, NNNN and PNNNN, where every P exceeds $b_0$.
+This follows from the even number of N factors, $3b_0>1$
+and $2b_0+2d>1$. In NNNN at most three N pairs can be marked,
+since complementary exponent sums add to $1+o(1)>2b_0$.
+Thus on PNN and NNNN the positive part equals $1-N_2/3$.
+The following upper bound $J_1$ on the reverse source mass in units
+$X/(2L)$ before the residue restriction uses \eqref{mass}:
+\begin{align*}
+ J_1={}&\int_{b_0}^{1/2}\frac{dt}{2t(1-t)}
+ +\int_{2d}^{1-b_0}\frac{h(t)\,dt}{4t(1-t)}
+ +\int_{2d}^{1-2d}\frac{h(t)h(1-t)\,dt}{48t(1-t)}
+ \\[-2pt]
+ &-\int_{2d}^{b_0}
+       \left(\frac{h(t)}{12t(1-t)}
+        +\frac{h(t)h(1-t)}{24t(1-t)}\right)\,dt\\
+ &+\frac{(1-b_0-4d)^4}{24^2\cdot16\,b_0 d^4}
+   +\frac92\sum_{j=6}^7
+       \frac{(1-jd)^{j-1}}{j!(j-1)!\,d^j}.
+\end{align*}
+For PP use the smaller exponent. For PNN integrate at fixed sum
+of the two N exponents. For NNNN first group the ordered variables
+in two pairs. The factor $1/(4!\,2^3)$ and two convolutions give
+$1/48$. The subtractions use the single N pair in PNN and the
+six choices in NNNN, each with weight $1/3$.
+In PNNNN allow the full weight one and use the simplex volume
+with the P coordinate above $b_0$, four others above $d$,
+and all five possible positions of the P. The last two terms use
+only the simplex volume and the lower bounds on individual factors.
+
+\textbf{Numerical enclosure and conclusion.}
+The integer calculation in \texttt{OddBounds.py} gives
+\[
+ J_0>1.09529,\qquad (2/\beta)J_1<1.09207,\qquad
+ J_0-(2/\beta)J_1>3/1000.
+\]
+Here are details to reproduce or check the enclosures. Use mesh
+$1/K=10^{-5}$ in the exponent and round function values and
+each integral contribution outwards in units $10^{-14}$.
+For $t\le2d$ start with $f_*(t/d)=0$, $F_*(t/d)=2$.
+Above $2d$ the derivatives of these functions are
+$F_*((t-d)/d)/(t-d)$ and $f_*((t-d)/d)/(t-d)$ respectively.
+For $h$ start at $h(2d)=0$ and integrate $1/(t-d)$.
+On each mesh interval the numerator is nondecreasing, so the
+left numerator and right denominator give the lower increment,
+and the opposite choices give the upper increment. All shifted
+table entries are already available at the time they are needed.
+In the displayed integrals use separate endpoint bounds on
+each positive factor, including the reversed arguments. The
+simplex terms are added as exact rational numbers. No floating-point
+approximations are needed.
+
+For the reverse estimate sift $z-b$ up to $X^{\beta/2}$ as in
+Section~\ref{oddchen}, after imposing the selected unit residue on
+$b$. The budget in units of $H_z$ is at most $(2/\beta)J_1$,
+apart from $o(1)$ and an arbitrarily small fixed upper
+approximation error. Choose the finite bins to make this latter
+error less than $1/1000$. The weight is at most one on good
+patterns. Deducting the positive part on bad patterns therefore
+leaves $\gg H_z\gg X/L^2$ pairs with both summands irreducible.
+The number of exceptions is $O(X^{2\beta-1}L^{10})$ with
+$2\beta-1=83/250$. Taking $X=C_0Y^2(\log Y)^6$ with fixed
+$C_0>64$ and using Theorem~\ref{even} gives the claimed disk
+estimate because $10+6\cdot83/250<12$.
+\hfill$\square$
+
+\begin{cor}\label{cubics}
+Fix a cubic polynomial $P\in R[t]$ with nonzero leading
+coefficient and fix $C>0$. Uniformly for $c\in R$, $|c|\le CY$,
+at most $O_{P,C}(Y^{83/125}(\log Y)^{12})$ parameters $t\in R$
+with $|t|\le Y^{1/3}$ can have a series with constant term
+$P(t)+c$ which fails to split. Thus for almost every such
+parameter every series with this constant term splits.
+\end{cor}
+\begin{proof}
+There are $(\pi/\sqrt5+o(1))Y^{2/3}$ parameters by lattice
+counting. All images lie in a disk of radius $O_{P,C}(Y)$,
+and each image has at most three preimages. Theorem~\ref{sharp}
+therefore bounds the number of exceptional parameters as claimed,
+since $2/3-83/125=1/375>0$. The exceptional parameters may
+depend on $c$. Both parities are included.
+\end{proof}

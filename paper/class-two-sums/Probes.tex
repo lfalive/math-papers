@@ -1,0 +1,313 @@
+\suppsection{7B}{How many linear coefficients suffice?}
+
+For a series $f$ put
+\[
+ M(f)=\min_{f=g+h}\min\{Ng(0),Nh(0)\},\qquad
+ M_*(z)=\sup_{f(0)=z}M(f),
+\]
+where $g,h$ must be irreducible and the empty minimum is
+$\infty$. A nonempty finite list $C\subset R$ \emph{tests}
+a family of constants at a bound $H\ge0$ if, for each member $z$,
+\[
+ M_*(z)\le H\quad\Longleftrightarrow\quad
+ M(z+cX)\le H\quad\text{for all }c\in C .
+\]
+The list must be the same for the whole family. If it works
+simultaneously at all bounds, it recovers $M_*(z)$ as the maximum
+of the test costs, including the possibility of infinity.
+
+\renewcommand{\thesupp}{7B}
+\begin{supp}\label{probes}
+For even $Nz$, including $z=0$, one has
+\[
+ M_*(z)=\max\{M(z+5X),M(z+\sqrt{-5}\,X)\}.
+\]
+No one linear coefficient suffices for this family at all bounds.
+
+For odd $Nz\le T$, $T\ge1$, the minimum list size for all bounds
+simultaneously, without any restriction on the size of its entries,
+is
+\[
+ \max\{1,\lceil\log_2\omega_T\rceil\}
+   =\tfrac16\log_2 T-\log_2\log T+O(1)
+   \qquad(T\to\infty).
+\]
+Here $\omega_T$ is the clique number, taken to be at least one,
+of the graph with vertices the odd nonprincipal prime ideals of
+norm at most $T^{1/3}$, where distinct $\mathfrak p,\mathfrak q$
+are adjacent if $N\mathfrak p\,N\mathfrak q\le T^{1/3}$.
+
+For each fixed $H\ge0$ let $m_H(T)$ be the minimum list size
+for odd $Nz\le T$ when only this one bound is tested. Then
+\[
+ m_H(T)=\tfrac16\log_2 T-\log_2\log T+O_H(1)
+ \qquad(T\to\infty).
+\]
+In particular no finite list tests all odd targets, even at one
+prescribed bound.
+\end{supp}
+
+\begin{proof}
+By Section~7A a pair of nonzero constants passing the second
+test there settles the whole fibre at once. In its absence a test
+at $c$ passes precisely when $M(z+cX)=0$. Thus any list detecting
+universal zero cost works at every bound. For $z\ne0$, the
+criterion for universal zero cost can be written as
+\[
+ (z)\in\mathcal L\quad\text{and}\quad
+ \bigl(z\notin\mathfrak r^2\ \text{or}\
+ (z)=\mathfrak r^k\text{ for some }1\le k\le8\bigr).
+\]
+
+\textbf{Even norm.}
+At zero cost, $5$ rules out $z=0$. Outside $\mathcal S$ no
+nonzero $z$ passes even one test. For $(z)=\mathfrak r^k$ with
+$k\ge10$, $5$ fails. If
+$(z)=\mathfrak r^k\mathfrak q^j\in\mathcal S$ with $k\ge3$,
+$\sqrt{-5}$ fails. These exhaust the exceptions in Section~7A.
+
+For minimality take $z_1=32$ and $z_2=2+2\sqrt{-5}$. Then
+$(z_1)=\mathfrak r^{10}$ and
+$(z_2)=\mathfrak r^3\mathfrak q$ with $N\mathfrak q=3$,
+since $Nz_2=24$. Neither has universal zero cost. Any coefficient
+$c$ detecting failure at $z_1$ must give positive even valuations
+at $\mathfrak r$ for both $c-1,c+1$, by \eqref{cut}. Such a
+coefficient passes at $z_2$, since the only forbidden valuation
+there is one at $\mathfrak r$. This rules out a single test.
+
+\textbf{Odd norm with a cutoff.}
+For each edge take $z$ generating $\mathfrak p^3\mathfrak q^3$,
+which is principal by class number two. Then $Nz\le T$ and
+$(z)\in\mathcal S\setminus\mathcal L$. Some coefficient on the
+list must fail at bound zero. By \eqref{cut}, for this coefficient
+\[
+ v_{\mathfrak p}(c-1)=v_{\mathfrak q}(c+1)=1
+ \quad\text{or}\quad
+ v_{\mathfrak p}(c+1)=v_{\mathfrak q}(c-1)=1.
+\]
+Indeed the two signs cannot both vanish modulo the same odd
+prime. For each coefficient assign each vertex one bit according
+to which sign has valuation one there, assigning either bit if
+neither does. Adjacent vertices have different bit strings, so
+$m$ coefficients give a proper coloring with at most $2^m$
+colors.
+
+Conversely take a proper coloring by $m$-bit strings. For each bit
+position choose a coefficient by the Chinese remainder theorem,
+prescribing $c\equiv 1+\eta_{\mathfrak p}$ or
+$-1+\eta_{\mathfrak p}\bmod\mathfrak p^2$ at each vertex,
+where $\eta_{\mathfrak p}\in\mathfrak p\setminus\mathfrak p^2$.
+Every odd $(z)\in\mathcal S\setminus\mathcal L$ in range is
+supported on an edge, since each exponent is at least three.
+A bit distinguishing its two vertices forces a forbidden cut for
+each sign. Members of $\mathcal L$ pass universally, and outside
+$\mathcal S$ any test detects failure at zero cost.
+
+All vertices of norm at most $T^{1/6}$ form a clique. The others
+form an independent set, so each can reuse the color of any
+nonneighbor in that clique. Those adjacent to the whole clique
+can share one extra color, which any one of them forces.
+Thus the chromatic and clique numbers agree for a nonempty graph.
+The requirement of a nonempty list handles also a graph with no
+edges or no vertices. The prime ideal theorem in the nonprincipal
+class, obtained from Section~\ref{transfer} at modulus one, gives
+$\omega_T=\tfrac12\mathrm{Li}(T^{1/6})(1+o(1))$, as the clique
+size differs from the count below $T^{1/6}$ by at most one.
+This proves the formula.
+
+\textbf{Odd norm at a fixed bound.}
+The same coloring gives the upper bound for $m_H(T)$. To prove
+the lower bound we construct a large clique on every edge of
+which all pairs of nonzero constants fail the bound $H$.
+This allows us to use the separating bits from the zero-cost
+argument even when $H>0$.
+
+For each $0\ne b\in R$ with $Nb\le H$, choose three new odd prime
+ideals $\mathfrak l$ away from $(b)$ at which the congruence
+$8t^6\equiv b\bmod\mathfrak l$ has a unit solution.
+Indeed the integer polynomial
+\[
+ F_b(n)=N(8n^6-b)
+       =64n^{12}-8\operatorname{Tr}(b)n^6+Nb
+\]
+has infinitely many prime divisors among its values at integers.
+For any proposed finite set of primes with product $D$, take
+$n=D F_b(0)h$. As $h$ grows, $F_b(n)/F_b(0)$ is an unbounded
+integer congruent to one modulo $D$. A prime divisor outside the
+set therefore exists. Exclude also divisors of $2Nb$ and the
+rational primes used earlier. Some prime ideal above the new
+prime divides $(8n^6-b)$, and the residue of $n$ is a unit
+there. This gives the choices claimed.
+
+Write $J$ for the product of the chosen prime ideals. The Chinese
+remainder theorem gives $t\in R$ prime to $J$ with the prescribed
+residues. For the empty product take $t=1$. Consider all odd
+prime ideals $\mathfrak p$ of norm at most $T^{1/6}$ in the
+single ray class $[\mathfrak r(t)]$ modulo $J$. They are
+nonprincipal. Discard primes of norm at most $H+1$. By the
+prime ideal theorem at this fixed modulus in
+Section~\ref{transfer}, the remaining set has cardinality
+$\gg_H T^{1/6}/\log T$. For each of them write
+\[
+ \mathfrak p=\mathfrak r(\gamma_{\mathfrak p}),\qquad
+ \gamma_{\mathfrak p}\equiv t\bmod J.
+\]
+Here $\gamma_{\mathfrak p}$ is a field element and the congruence
+is taken in the local rings at the primes dividing $J$. This
+follows by multiplying a ray-principal generator of
+$\mathfrak p/(\mathfrak r(t))$ by $t$.
+
+For two distinct primes in this set take
+$v=2\gamma_{\mathfrak p}\gamma_{\mathfrak q}$ and $z=v^3$.
+Since $\mathfrak r^2=(2)$, we have $(v)=\mathfrak p\mathfrak q$.
+Thus $v$ is integral and $H<Nz=(N\mathfrak p\,N\mathfrak q)^3\le T$,
+with $Nz$ odd. Using the same ray class for both primes ensures
+$z\equiv8t^6\bmod J$. For each possible nonzero small summand
+$b$ the difference $z-b$ is nonzero and divisible by all three
+primes assigned to $b$. Hence $(z-b)\notin\mathcal S$.
+
+No pair of nonzero constants can therefore meet the bound.
+Since $(z)=\mathfrak p^3\mathfrak q^3$, universal zero cost also
+fails. A valid list at $H$ must detect failure at every such
+$z$. Each pair of vertices thus requires a separating bit as
+before, and $2^{m_H(T)}\gg_H T^{1/6}/\log T$. Taking logarithms
+proves the lower bound. These obstructions do not rule out
+splittings above $H$.
+\end{proof}
+
+\medskip
+\textbf{How large must the testing coefficients be?}
+Write $Y=T^{1/3}$. Keep $H$ for the prescribed cost bound and
+use $U$ for the upper bound on every coefficient norm $Nc$.
+Let $m(T,U)$ denote the minimum length for odd $Nz\le T$ when
+all cost bounds are tested simultaneously. Set $m(T,U)=\infty$
+if no list exists. Put $k=\max(1,\lceil\log_2\omega_T\rceil)$.
+
+\begin{cor*}
+As $T\to\infty$, the least feasible $U$ with no restriction on
+length is $\asymp Y$. For every fixed $\epsilon>0$, uniformly for
+$U\ge Y^{1+\epsilon}$,
+\[
+ m(T,U)\asymp_\epsilon \log Y+\frac{Y}{\log U}.
+\]
+These two conclusions also hold for a single fixed cost bound
+$H\ge0$, allowing constants to depend on $H$. For lists testing
+all bounds simultaneously at the unrestricted minimum length
+$k$, the least possible $\log U$ is $\asymp Y/\log Y$.
+\end{cor*}
+
+\begin{proof}
+\textbf{Lower bounds.}
+Use the ray class constructed above for fixed $H$. Allow its
+primes of norm greater than $H+1$ throughout the graph. The
+argument with $v^3$ applies on every edge. Fix one such prime
+$\mathfrak p$ of bounded norm depending only on $H$. There are
+$\gg_H Y/\log Y$ primes $\mathfrak q$ of the same class with
+\[
+ Y/(2N\mathfrak p)<N\mathfrak q\le Y/N\mathfrak p.
+\]
+Each must divide some nonzero $c-1$ or $c+1$ from the list,
+since distinguishing the edge requires valuation exactly one.
+Such a difference has norm at most $2U+2$, proving $U\gg_H Y$.
+Summing the logarithms of the prime norms gives
+$m\log(2U+2)\gg_H Y$ for length $m$, since each coefficient
+accounts for at most $2\log(2U+2)$. The earlier clique gives
+$m\gg_H\log Y$. Taking $H=0$ also gives all the required lower
+bounds for simultaneous testing, since $k\asymp\log Y$.
+
+\textbf{One coefficient per edge.}
+For a squarefree product $J$ of odd vertices, choose $g$ with
+$(g)=J$ if $J$ is principal and $(g)=\mathfrak r J$ otherwise.
+Such a generator exists since the class number is two.
+Then $Ng\le2NJ$ and $g$ has valuation exactly one at each vertex
+in $J$. Prescribe one sign per vertex, taking $c_0$ congruent
+to the chosen sign modulo that prime. Reduce $c_0$ modulo
+$(g)\subseteq J$ using a fixed fundamental parallelogram of
+$R$ scaled by $g$. This gives $Nc_0\ll NJ$.
+For $c=c_0+ng$, each vertex excludes at most one residue of the
+rational integer $n$ modulo its underlying rational prime if
+the difference from its sign must have order exactly one.
+Indeed two bad choices differ by an integer divisible by that
+prime. For a single edge prescribe opposite signs at its ends.
+One of $n=0,1,2$ works, since each odd prime ideal excludes
+at most one of those three integers. Thus $Nc\ll NJ\le Y$. Testing every edge this way proves
+the first upper bound.
+
+\textbf{The shortest list.}
+Label the clique of norms $\le\sqrt Y$ with consecutive integers
+from zero, in order of norm, using $k$ bits. Give each remaining
+vertex of norm at most $Y^{3/4}$ an admissible color as before.
+The sum of log norms for all these vertices is $O(Y^{3/4})$
+by the prime ideal theorem. A vertex of larger norm is adjacent
+only to vertices of norm at most $Y^{1/4}$. Their codes have
+$\gg\log Y$ common leading zeros, since there are
+$O(Y^{1/4})$ such vertices and
+$k=\frac12\log_2Y-\log_2\log Y+O(1)$.
+
+For each of the larger vertices prescribe just one bit equal to
+one at one of those leading positions. Leave its remaining bits
+unspecified. This distinguishes it from all neighbors.
+Assign each successive vertex to a least loaded position, with
+weight its log norm. The total weight is $O(Y)$ and the largest
+increment is $\log Y$ or less. The final weight per position
+is at most the average plus the largest increment, hence
+$O(Y/\log Y)$. At each position prescribe the indicated signs
+to exact order one modulo the squares of the specified primes.
+The product of these squares has log norm $O(Y/\log Y)$.
+Reduction as above, now modulo that product or its multiple by
+$\mathfrak r$, gives $\log U\ll Y/\log Y$ as required.
+
+\textbf{Intermediate sizes.}
+Let $W=\log U$. We may assume $W\le Y$ by monotonicity.
+Choose $\delta>0$ so small that $(1-\delta)(1+\epsilon)>1$.
+Make one bipartite group of all edges from small vertices
+($N\mathfrak p\le\sqrt Y$) to large ones. Split small-small
+edges into $k$ groups by their first differing bit, with the
+two bit values on opposite sides. In each group designate one
+side of small vertices as the neighbors and the other as
+centers. Assign opposite signs on the two sides.
+
+For a center $\mathfrak q$ place its neighbors successively
+in bundles, starting a new bundle whenever the current one
+would exceed weight
+\[
+ A_{\mathfrak q}=(1-\delta)W-\log N\mathfrak q\gg_\epsilon W.
+\]
+Weights are log norms. Each neighbor fits separately by the
+edge condition. For total neighbor weight $S_{\mathfrak q}$
+the count is $O_\epsilon(1+S_{\mathfrak q}/W)$, since any two
+consecutive bundles have combined weight exceeding the cap.
+Include the center in each bundle. The total neighbor weight
+over all groups is at most
+\[
+ \sum_{N\mathfrak p\le\sqrt Y}\log N\mathfrak p
+       \cdot O\!\left(\frac{Y}{N\mathfrak p\log Y}\right)
+ =O(Y),
+\]
+using the prime ideal theorem and partial summation. Center
+weights counted once per group total $O(Y+k\sqrt Y)$. Since
+$\log N\mathfrak q\le W$, the bundle count bound shows that
+including repetitions still costs $O_\epsilon(Y)$ in total.
+Pack whole bundles successively within each group under cap
+$(1-\delta)W$. The same consecutive-pair argument yields
+$O_\epsilon(k+Y/W)$ batches altogether.
+
+Within a batch the signs are consistent. Let $J$ be the
+product of its distinct vertices, so $\log NJ\le(1-\delta)W$.
+Use $c=c_0+ng$ as above. Each odd rational prime excludes at
+most two residues of $n$, since at most two prime ideals lie
+over it. For primes up to $aW$ choose permissible residues by
+the Chinese remainder theorem, with $a>0$ sufficiently small
+in terms of $\delta$. By Chebyshev's bound their product is
+at most $\exp(\delta W/5)$. The rational primes above $aW$
+still to consider number $O(W/\log W)$ by the bound on $NJ$.
+Among the first $\lfloor aW\rfloor$ nonnegative lifts, each such
+prime excludes at most two indices. For large $W$ an allowed
+lift thus exists with $n\le\exp(\delta W/3)$. Consequently
+\[
+ Nc\ll NJ(1+n^2)\ll \exp((1-\delta/3)W)\le U
+\]
+for sufficiently large $W$, absorbing the absolute constant in
+the last inequality. The resulting list distinguishes every
+edge, which proves the remaining upper bound.
+\end{proof}

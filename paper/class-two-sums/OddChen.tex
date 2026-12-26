@@ -1,0 +1,246 @@
+\section{A pointwise result for odd targets}\label{oddchen}
+
+Continue with $R=\mathbb Z[\sqrt{-5}]$, $\mathfrak r$ the ramified
+ideal of norm two, and $z\notin\mathfrak r$. Here $X$ is again a
+large real parameter. To get a result without an exceptional set
+of targets, we allow two prime ideal factors on the odd side.
+We use a first-moment version of
+Chen's weight and interchange the two arguments on one set of
+three-factor products. For context on refinements of Chen's weights
+over $\mathbb Z$ see \cite{chenweight}. We use no estimate from that
+paper. All factor counts below concern ideals in $R$.
+
+\begin{thm}\label{oddweak}
+For every sufficiently large $X$, uniformly for odd $z$ with
+$|z|\le\sqrt X/(\log X)^3$, there are $\gg X/(\log X)^2$ pairs
+\[
+ z=a+b,\qquad X/2<Na,Nb\le X
+\]
+in which $(a)=\mathfrak r\mathfrak q$ for a nonprincipal prime
+ideal $\mathfrak q$, and $(b)$ is squarefree with one or two
+prime factors, all of norm greater than $X^{1/8}$. In particular
+each fixed odd $z$ has infinitely many such representations.
+\end{thm}
+
+Since $N\mathfrak q>X/4$, the two nonprincipal factors of $(a)$
+are distinct for large $X$, so $a$ is irreducible. A single prime
+ideal or two nonprincipal prime ideals likewise make $b$ irreducible.
+With two factors in $(b)$ the only other possibility is a pair of
+distinct principal primes, which also fails the shape test of
+Section~\ref{blocks}. If $\mathcal F(z)$ fails, every pair counted
+here must therefore have this last form. The converse does
+not follow, since the odd test in Corollary~\ref{exact} permits
+other forms of the summands and also the alternative
+$(z)\in\mathcal L$.
+
+\subsection{The two directions of the sieve}
+
+Write $L=\log X$, $\theta=4999/10000$ and $f_{\rm lin}=f$ for
+the lower sieve function in Section~\ref{transfer}. For fixed
+$d>0$ put
+\[
+ E(d)=\prod_{\substack{N\mathfrak p\le X^d\\
+                  \mathfrak p\nmid\mathfrak r(z)}}
+              \left(1-\frac1{N\mathfrak p-1}\right),\qquad
+ H_z=\frac{X e^\gamma}{32L} E(1/8).
+\]
+Here $H_z\gg X/L^2$ and
+$H_z\sim (X/(4L))\,d e^\gamma E(d)$ for every such $d$.
+Indeed Mertens gives $E(d')/E(d)\sim d/d'$.
+The omitted divisors of $(z)$ in a range above a fixed power
+of $X$ affect this comparison by $1+o(1)$, uniformly.
+For sieve parameters define
+\[
+ f_*(s)=e^{-\gamma}s f_{\rm lin}(s),\qquad
+ F_*(s)=e^{-\gamma}s F_{\rm lin}(s).
+\]
+Thus $f_*(s)=2\log(s-1)$ on $2\le s\le4$ and $F_*(s)=2$
+on $1\le s\le3$.
+
+\textbf{Forward estimate.}
+Let $\mathcal A$ consist of all $a$ with $X/2<Na\le X$ and
+$(a)=\mathfrak r\mathfrak q$ as in Theorem~\ref{oddweak}.
+We sift $b=z-a$. The source has mass
+$M=\#\mathcal A\sim X/(4L)$ by counting $\mathfrak q$ in the nonprincipal
+class on $(X/4,X/2]$, with two generators of $\mathfrak r\mathfrak q$.
+It satisfies Lemma~\ref{source}'s distribution estimate for odd
+moduli. The proof for $k=1$ there applies after multiplying the
+required ray class by the inverse class of $\mathfrak r$. Thus
+for all $A>0$,
+\[
+ \sum_{\substack{ND\le X^\theta\\(D,\mathfrak r(z))=1}}
+ \left|\#\{a\in\mathcal A:a\equiv z\bmod D\}-\frac{M}{\phi(D)}\right|
+ \ll_A X L^{-A}.
+\]
+Here and below $D$ is a nonzero integral ideal, and
+$\mathfrak r(z)$ denotes the product of $\mathfrak r$ and $(z)$.
+No factor $\mathfrak r$ can divide $b$. Other prime divisors of
+$(z)$ can be ignored in the sieve below $X^d$ for $d<1/2$, since
+$\mathfrak q$ is large. For marked divisors of norm at most $\sqrt X$
+they cannot occur either. As in Section~\ref{transfer}, passing to
+the intersection of the annuli costs $o(H_z)$ in bounded sums.
+One can make this change after evaluating each sieve sum.
+Products with a repeated factor above $X^d$ cost $O(X^{1-d})$
+in the final counts, by summing $O(X/(N\mathfrak p)^2)$ over
+these primes. We apply the sieve before making this deletion.
+
+In units $H_z$, the number of pairs with $b$ free of prime factors
+up to $X^d$ is, for $d=1/8$, at least
+\[
+ \frac{f_*(\theta/d)}{\theta}-o(1).
+\]
+For an upper bound on this sifted set with a marked prime
+divisor of $(b)$ of exponent
+$t=\log N\mathfrak p/L$ in a fixed interval inside $[d,\theta-d)$,
+integrate
+\[
+ \frac{F_*((\theta-t)/d)}{\theta-t}\,\frac{dt}{t}.
+\]
+An $o(1)$ error is understood. There is a factor $1/2$ if its
+class is prescribed. For two distinct
+marked divisors replace $t$ in the first fraction by their sum,
+use the product of the two reciprocal measures, and divide by two
+for unordered pairs from identical ranges and classes. These
+formulas follow from the absolute-remainder argument of
+Section~\ref{transfer}, with level exponent $\theta$ less the
+sum of marked exponents, and by prime ideal partial summation.
+One may partition into fixed small boxes and take limits. Equivalently
+use the exact remaining level $X^\theta/ND$ for marked product $D$,
+with the same $X^{o(1)}$ reduction for the assigned primes. The
+sieve parameters stay in a compact range, and the new region
+boundaries have measure zero. In both applications below
+the upper sieve parameter stays strictly above one. Each
+squarefree modulus has at most
+one separation into marked primes above the cutoff and sieve primes
+below, in each sum.
+
+\textbf{Reverse estimate.}
+Let $b$ run over a product pattern of
+mass $(m+o(1))X/(2L)$ as in Lemma~\ref{source}, with factors
+above $X^{1/8}$ and the same ordered-tuple convention.
+In particular $b$ is odd. To bound how often
+$(z-b)=\mathfrak r\mathfrak q$, require first $b\equiv z\bmod
+\mathfrak r$ but $b\not\equiv z\bmod\mathfrak r^2$.
+Exactly one of the two unit residues modulo $\mathfrak r^2$ does
+this. For each odd sieve ideal $e$ the congruence $b\equiv z\bmod e$
+is imposed simultaneously, costing $1/(2\phi(e))$ of the source.
+The moduli $\mathfrak r^2 e$ have norm $4Ne$. We take
+$Ne\le X^\theta/4$ before the $X^{o(1)}$ adjustment for the
+assigned primes. Sift the odd prime divisors of $z-b$ to
+$X^{\theta/2}$, omitting divisors of $(z)$. This is a necessary
+condition and gives an upper bound
+\[
+ \left(\frac{2m}{\theta}+o(1)\right)H_z,
+\]
+since the parameter tends to two and the local product is
+$E(\theta/2)$. Indeed the leading term of the sieve bound is
+$(mX/(4L))E(\theta/2)F_{\rm lin}(2)$ with
+$F_{\rm lin}(2)=e^\gamma$. The residue condition at the ramified
+ideal accounts for the factor two between the source masses.
+
+\begin{proof}[Proof of Theorem~\ref{oddweak}]
+Take $d=1/8$. On the sifted squarefree products give weight
+$1-\nu/2$, where $\nu$ is the number of prime factors of $(b)$
+of norm at most $X^{1/3}$. If $(b)$ has at least three factors,
+the weight is nonpositive unless there are exactly three, with
+one below or at $X^{1/3}$ and two above it. Indeed three above it
+are impossible. Subtract $1/2$ on that exceptional pattern.
+The resulting weight is bounded above by the indicator in the theorem.
+The normalized mass $m$ of the exceptional pattern on the $b$ side
+is, writing $J$ locally for this integral,
+\[
+ J=\int_{1/8}^{1/3}\frac{dt}{t}
+          \int_{1/3}^{(1-t)/2}\frac{ds}{s(1-t-s)}
+   =\int_{1/7}^{1/2}\log\frac{2-w}{1+w}\,\frac{dw}{w}.
+\]
+In \eqref{mass}, divide the coordinates by 64 and sum over
+all allowed classes. There are three choices for the small factor
+and two orders for the large ones, cancelling $3!$. Ordering the
+large factors gives the displayed integral. Its inner integral is
+$\log(2-3t)/(1-t)$, followed by the substitution $w=t/(1-t)$. Apply the reverse estimate
+to this pattern. The forward estimates have $2<\theta/d<4$ and
+$1<(\theta-t)/d\le3$ on the marked interval. Hence the count,
+divided by $H_z/\theta$, is at least
+\[
+ 2\log\frac{\theta-d}{d}
+ -\theta\int_d^{1/3}\frac{dt}{t(\theta-t)}-J-o(1)
+ =\log\frac{(\theta-d)(3\theta-1)}d-J-o(1).
+\]
+The derivative of $\log((2-w)/(1+w))$ is at most $-4/3$.
+Consequently $J\le\log 2\log(7/2)-10/21<0.394$.
+The positive logarithm in the lower bound is greater than
+$0.399$, by $\log x\ge2(x-1)/(x+1)$ at $x=1.49870024$. For the upper bounds
+$\log 2<0.694$ and $\log(7/2)<1.253$ it suffices to truncate the
+positive exponential series at degree nine. The constant before
+the error is therefore greater than $0.005$.
+\end{proof}
+
+\subsection{A sufficient distribution estimate for the odd case}
+
+We isolate a stronger input which would yield many pairs with
+both summands irreducible. Fix an odd $z$ and keep the forward
+source $\mathcal A$ and its size $M$. The following estimate
+at $\alpha=7/10$ is an \emph{unproved hypothesis}.
+\begin{equation}\label{levelodd}
+ \sum_{\substack{ND\le X^\alpha,\ D\text{ squarefree}\\
+                         (D,\mathfrak r(z))=1}}
+ \left|\#\{a\in\mathcal A:a\equiv z\bmod D\}-\frac{M}{\phi(D)}\right|
+       =o_z(X/L^2).
+\end{equation}
+It is enough for this to hold on an unbounded sequence of $X$
+depending on $z$. This is an unweighted sum of absolute errors
+for just one residue per modulus. The estimate at exponent
+$\theta<1/2$ above does not imply \eqref{levelodd}.
+
+\begin{thm}\label{oddconditional}
+Under \eqref{levelodd} there are $\gg_z X/L^2$ representations
+on these annuli with $a$ as before and $b$ irreducible. If the
+hypothesis holds for each odd $z$, both universal series statements
+follow, using Theorem~\ref{even}.
+\end{thm}
+\begin{proof}
+Put $d=\alpha/4=7/40$. Use only the forward estimates, now at
+level $\alpha$ in place of $\theta$, sifting to $X^d$ and
+deleting repetitions as above. The same formulas hold with
+these new parameters. The hypothesis suffices for all the remainders
+because primes dividing $(z)$ and $\mathfrak r$ are omitted and
+the marked and sieve factors are separated by the cutoff.
+From the sifted count subtract the number of marked principal
+prime factors of $(b)$ of norm at most $\sqrt X$. Also subtract
+the number of unordered pairs of nonprincipal factors of $(b)$
+having product norm at most $\sqrt X$. This gives a minorant.
+Indeed, if there is no marked principal factor, there can be at
+most one principal prime, of norm greater than $\sqrt X$. If
+there is one and $(b)$ is composite, the remaining factors
+include two nonprincipal ones, whose product qualifies. With no
+principal factors, their total number is even. For four or more,
+the smallest two qualify since the product of their norms
+is at most $\sqrt{Nb}$. Each surviving positive weight is
+therefore attached to an irreducible $b$.
+
+The upper sieve parameters on the two marked regions lie in
+$[8/7,3]$, so there $F_*=2$, and $f_*(4)=2\log 3$.
+Prescribing a principal prime costs a factor $1/2$.
+For the unordered nonprincipal pair the factor is
+$(1/2)^2/2=1/8$. Thus the lower bound in units $H_z/\alpha$ is
+\[
+ 2\log 3-\alpha\int_d^{1/2}\frac{dt}{t(\alpha-t)}
+ -\frac{\alpha}{4}\iint_{\substack{s,t>d\\s+t\le1/2}}
+      \frac{ds\,dt}{st(\alpha-s-t)}-o_z(1).
+\]
+The first two terms give $\log(6/5)$. Integrating at fixed $s+t$
+and setting $v=2(s+t)/\alpha-1$ turns the last integral with its
+coefficient into
+\[
+ \int_0^{3/7}\frac{\log(1+2v)}{1-v^2}\,dv
+ \le -\log(1-9/49)-\frac{14}{13}\cdot\frac{9}{343}
+ < 0.177 < \log(6/5).
+\]
+Indeed $\log(1+2v)\le 2v-2v^2/(1+2v)\le 2v-14v^2/13$
+by the trapezoid bound on the reciprocal integral.
+For the numerical comparison use
+$-\log(1-x)\le x+x^2/(2(1-x))$ at $x=9/49$
+and $\log(6/5)\ge2/11$. In particular the two estimates leave
+a margin of at least $2/11-8973/50960>0.005$ before the error.
+This finishes the conditional proof.
+\end{proof}

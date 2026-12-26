@@ -1,0 +1,140 @@
+\section{A power bound on the number of odd exceptions}\label{powsection}
+
+At each scale we can bound the sum on the left of
+\eqref{levelodd} for all but a small set of targets. The source
+is independent of the target, and each target uses just one residue
+per modulus. We exploit this by counting congruences between the
+exceptional targets themselves.
+
+\begin{thm}\label{powexc}
+Put $L=\log X$. For all sufficiently large $X$, with at most
+$O(X^{2/5}L^{10})$ exceptions, every odd $z\in R$ with
+$|z|\le\sqrt X/L^3$ has $\gg X/L^2$ expressions $z=a+b$ on
+$X/2<Na,Nb\le X$ with $(a)=\mathfrak r\mathfrak q$ as in
+Theorem~\ref{oddweak} and $b$ irreducible. One may require $(b)$
+squarefree with all prime factors of norm greater than $X^{7/40}$.
+Consequently the number of $z\in R$ with $|z|\le Y$ for which
+some series with constant term $z$ fails to split is
+\[
+ O\big(Y^{4/5}(\log Y)^{13}\big).
+\]
+\end{thm}
+
+\begin{proof}
+Restrict to odd squarefree moduli of norm at most $X^\alpha$,
+$\alpha=7/10$. For any such modulus $D$ and unit residue $x$ put
+\[
+ R_D(x)=\#\{a\in\mathcal A:a\equiv x\bmod D\}-M/\phi(D).
+\]
+All source elements are coprime to every such modulus since
+$N\mathfrak q>X/4$. For a nontrivial modulus $f$ define the primitive part
+using the characters of $(R/f)^\times$ of exact conductor $f$. Put
+\[
+ B_f(x)=\frac1{\phi(f)}\sum_{\chi\bmod f}^{*}
+    \overline{\chi(x)}\sum_{a\in\mathcal A}\chi(a).
+\]
+Extend it by zero on nonunits and set $B_{(1)}=0$.
+By orthogonality and factoring each character through its conductor,
+for unit residues we have
+\[
+ R_D(x)=\sum_{f\mid D}\frac{B_f(x)}{\phi(D/f)}.
+\]
+The factors of $D$ are distinct, so the reciprocal totient in
+this divisor convolution has inverse $\mu(f)/\phi(f)$ on the
+squarefree moduli. Hence for $F_0=X^{49/100}$ and every fixed $C$,
+\[
+ \sum_{Nf\le F_0}\max_x |B_f(x)|
+ \ll L\sum_{ND\le F_0}\max_{x\ {\rm unit}}|R_D(x)|
+ \ll_C X L^{-C}.
+\]
+Here and below sums of conductors and moduli retain the preceding
+restrictions. The first inequality uses $\sum_{NJ\le X}1/\phi(J)\ll L$.
+The second is the forward source estimate of Section~\ref{oddchen}
+with the maximum over all unit residues as in Lemma~\ref{source}.
+Indeed the shift by the inverse class of $\mathfrak r$ there is
+a permutation of the ray classes for each odd modulus. With an
+extra logarithmic saving, the total contribution of these small
+conductors to the left side of \eqref{levelodd} is
+$O_C(X L^{-C})$ even after summing $1/\phi(D/f)$ over $D/f$.
+
+For $F_0\le F<X^\alpha$ write $f\sim F$ for $F<Nf\le2F$
+with the norm cutoff $X^\alpha$ still imposed. We have
+\begin{equation}\label{primitiveL2}
+ \sum_{f\sim F}\sum_{x\bmod f}|B_f(x)|^2
+ \ll \frac{X(X+F^2)}{F}.
+\end{equation}
+Indeed orthogonality gives $1/\phi(f)$ times the primitive
+character square sum. Use $1/\phi(f)\ll L/F$, $M\ll X/L$ and
+the large sieve for primitive residue characters, which gives
+\[
+ \sum_{f\sim F}\sum_{\chi\bmod f}^{*}
+   \left|\sum_{a\in\mathcal A}\chi(a)\right|^2
+ \ll (X+F^2) M .
+\]
+Use the additive-frequency argument of \eqref{large} on the
+lattice $R$ itself. At each modulus the Gauss sum calculation
+bounds the character square sum by the sum of squares over
+primitive additive frequencies, since $\phi(f)/Nf\le1$. There is no
+extension to ray characters in this application. Across moduli these frequencies are
+distinct and separated by $\gg 1/F$ on the two-dimensional
+torus. All points of $\mathcal A$ lie in a coordinate box of
+side $O(\sqrt X)$. No distribution of primes at a level above
+one half was used in \eqref{primitiveL2}.
+
+Let $\mathcal E$ be the set of odd targets in the stated disk for
+which the left side of \eqref{levelodd} exceeds $X/L^3$, and write
+$K=\#\mathcal E$. Suppose $K>0$. By the conductor expansion,
+the small-conductor estimate, $\sum_{NJ\le X}1/\phi(J)\ll L$ and
+dyadic subdivision, some $F$ as above satisfies
+\begin{equation}\label{crowd}
+ \sum_{z\in\mathcal E}\sum_{f\sim F}|B_f(z)|\gg K X/L^5 .
+\end{equation}
+In passing to this bound one may drop the coprimality conditions
+with $z$ after taking absolute values. Let $m_f(x)$ count the
+members of $\mathcal E$ in the residue $x\bmod f$. Then
+\[
+ \sum_{f\sim F}\sum_{x\bmod f}m_f(x)^2
+       \ll_\epsilon FK+K^2 X^\epsilon .
+\]
+The diagonal counts $O(F)$ ideals per target. Each off-diagonal
+ordered pair contributes at most the number of divisors of
+$(z-z')$, of norm $O(X)$, which is $O_\epsilon(X^\epsilon)$.
+For example this follows by comparison with the square of the
+ordinary divisor function of the norm.
+
+Group \eqref{crowd} by residue, apply Cauchy--Schwarz and use
+\eqref{primitiveL2}. This yields
+\[
+ K^2 X^2/L^{10}\ll_\epsilon
+       (FK+K^2 X^\epsilon)\frac{X(X+F^2)}{F}.
+\]
+With $\epsilon=1/10$ the second term is absorbed on the left since
+$X^\epsilon(1/F+F/X)L^{10}=o(1)$ throughout this range.
+Thus
+\[
+ K\ll L^{10}(1+F^2/X)\ll X^{2/5}L^{10}.
+\]
+For a target outside $\mathcal E$, the proof of
+Theorem~\ref{oddconditional} applies at this single scale. Its
+remainder sums cost $O(X/L^3)$, and its other estimates are uniform
+in the stated disk. The limit over any sequence for one fixed
+target is unnecessary for this count.
+
+Finally take $X=C_0 Y^2(\log Y)^6$ with fixed $C_0>64$,
+so $\sqrt X/L^3\sim(\sqrt{C_0}/8)Y$, and use Theorem~\ref{even} for the even targets. Irreducible
+constant summands lift for every series in the fiber. The resulting
+exponent of $\log Y$ is $10+12/5<13$.
+\end{proof}
+
+In particular the same upper bound applies to any subset of this
+disk. On an arbitrary translated lattice line with $\gg Y$ distinct
+points in the disk it is a power saving, uniformly in the translate.
+More generally the proportion of exceptions tends to zero on
+any family of $\gg Y$ distinct values in the disk. In the quadratic
+families of Theorem~\ref{odd}, all images have modulus $O_{a,b,C}(Y)$
+and each value occurs at most twice. Thus the same power bound
+holds for the number of exceptional parameters when the second
+summand need only be irreducible. Theorem~\ref{odd} imposes the
+stronger requirement that it be a prime element. The exceptional
+sets in Theorem~\ref{powexc} may still contain any particular
+unresolved target at all scales.

@@ -1,0 +1,175 @@
+\suppsection{7A}{Prescribing the linear coefficient}
+
+Keep $R=\mathbb Z[\sqrt{-5}]$ and let $X$ again be the formal
+variable. Section~\ref{blocks} asks whether an entire fibre
+splits. Here we decide whether a given series splits with a bound
+on the smaller constant norm. The distinction matters when that
+bound is zero.
+
+\renewcommand{\thesupp}{7A}
+\begin{supp}\label{linearcriterion}
+Fix $0\ne z\in R$ and $u\in R$. At each prime ideal $\mathfrak p$
+dividing $(z)$ put $k=v_{\mathfrak p}(z)$,
+$d=v_{\mathfrak p}(u)$, with $v_{\mathfrak p}(0)=\infty$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item Some irreducible series in $R[[X]]$ begins with $z+uX$.
+\item For some $0\ne w\in R$ the quadratic $z+uX+wX^2$
+is irreducible in $R[[X]]$.
+\item $(z)\in\mathcal S$, and no such $\mathfrak p$ satisfies
+\[
+  0<2d<k\quad\text{and}\quad
+  \text{at least one of }\ \mathfrak p^d,\ \mathfrak p^{k-d}
+                   \ \text{is principal}.                    \tag{7A.1}\label{cut}
+\]
+\end{enumerate}
+\end{supp}
+
+Inside $0<2d<k$, the principal-power requirement is automatic
+if $\mathfrak p$ is principal or $k$ is odd. For nonprincipal
+$\mathfrak p$ with $k$ even, it holds exactly when $d$ is even.
+
+\begin{proof}
+\textbf{A forced factorization.}
+By Section~\ref{blocks} the first condition requires
+$(z)\in\mathcal S$. If \eqref{cut} holds, write $z=ab$ with
+$v_{\mathfrak p}(a)=d$, $v_{\mathfrak p}(b)=k-d$ and
+$(a)+(b)=\mathfrak p^d$. Indeed, take a generator of whichever
+pure power in \eqref{cut} is principal, and use the complementary
+factor of $z$ for the other element.
+
+Fix any series $f=z+uX+\cdots$. We build $f=FG$ with
+$F_0=a$, $G_0=b$. After the lower coefficients are fixed,
+the equation at degree $n\ge1$ has the form
+\[
+ bF_n+aG_n=f_n-\sum_{i=1}^{n-1}F_iG_{n-i}.
+\]
+It is solvable over $R$ exactly when the right side lies in
+$\mathfrak p^d$. Choose $\xi\in\mathfrak p^{-d}
+\setminus\mathfrak p^{1-d}$ and put $(x,y)=(a\xi,-b\xi)$.
+These elements are integral, $x$ is a unit at $\mathfrak p$
+and $y\in\mathfrak p$. We may change any solution by
+$t(x,y)$ for $t\in R$.
+
+The degree-one equation is solvable and forces $G_1$ to be
+a unit at $\mathfrak p$, since $v_{\mathfrak p}(b)>d$.
+To make degree two solvable we require
+\[
+    (F_1+tx)(G_1+ty)\equiv f_2\pmod{\mathfrak p^d}.
+\]
+Modulo $\mathfrak p$ this is a linear equation of nonzero
+slope $xG_1$. A solution modulo $\mathfrak p^j$ lifts to
+one modulo $\mathfrak p^{j+1}$ by changing $t$ by an element
+of $\mathfrak p^j$. Indeed the derivative is a local unit and the
+quadratic error lies in $\mathfrak p^{2j}\subseteq\mathfrak p^{j+1}$.
+Fix the adjusted $F_1,G_1$. For $n\ge2$ changing $(F_n,G_n)$
+by $t(x,y)$ changes the internal sum at degree $n+1$ by
+$t(xG_1+yF_1)$, whose coefficient is invertible modulo
+$\mathfrak p^d$. Thus we can continue indefinitely with all
+coefficients in $R$. Both factors are nonunits. This proves the
+first condition implies the third.
+
+\textbf{Choosing the quadratic coefficient.}
+Assume the third condition. We shall choose $w$ a unit at every
+prime dividing $(z)$. If $z+uX+wX^2=FG$ with nonunit factors,
+their constants $a,b$ share some $\mathfrak p$ by
+Section~\ref{blocks}. Write
+$\alpha=v_{\mathfrak p}(a)$, $\beta=v_{\mathfrak p}(b)$, so
+$\alpha+\beta=k$. Both $F_1,G_1$ are local units since
+$F_1G_1\equiv w\bmod\mathfrak p$. For $\alpha\ne\beta$ this
+gives $d=\min(\alpha,\beta)>0$. If $(z)$ has one prime in its
+support, both corresponding powers are principal. If it has
+two, the exponent $k$ is odd and one of $d,k-d$ is even.
+This suffices for \eqref{cut}, regardless of how the second prime
+is distributed between the factors. Both cases are impossible.
+
+It remains to exclude $\alpha=\beta=j$. This can occur only
+when $(z)=\mathfrak p^{2j}$, $\mathfrak p^j$ is principal and
+$d\ge j$. Unless these conditions hold, $w=1$ suffices.
+In the local ring at $\mathfrak p$ take a uniformizer $\tau$ and
+write $z'=z/\tau^{2j}$, $u'=u/\tau^j$.
+Since $F_1G_1\equiv w\bmod\mathfrak p^j$, the unit
+$Y=(a/\tau^j)G_1$ would satisfy
+\[
+             Y(u'-Y)\equiv z'w\pmod{\mathfrak p^j}.
+\]
+Over an odd residue field the map $Y\mapsto Y(u'-Y)$ misses a
+nonzero value. Indeed it is invariant under the nontrivial
+involution $Y\mapsto u'-Y$ and takes the value zero.
+Prescribe a missed value for $z'w$ modulo $\mathfrak p$.
+
+For $\mathfrak p=\mathfrak r$ the residue field has two elements.
+If $u'$ is a local unit the left side vanishes modulo
+$\mathfrak r$, so take $w=1$. Otherwise $j\ge2$, since
+$\mathfrak r^j$ is principal and $\mathfrak r$ is not.
+The two unit classes modulo $\mathfrak r^2$ give the same unit
+value on the left. Replacing $Y$ by $Y+\eta$ with
+$\eta\in\mathfrak r$ gives a difference
+$\eta(u'-2Y)-\eta^2\in\mathfrak r^2$. Choose the other unit
+value for $z'w$. Each local prescription lifts to $R$ since
+localization at $\mathfrak p$ preserves the quotient modulo
+$\mathfrak p^j$. This proves the third condition implies the
+second. The second implies the first immediately.
+\end{proof}
+
+\textbf{Exact bounded test.}
+For $f=z+cX+\cdots$ and $H\ge0$, a splitting into
+irreducibles $g,h$ with $\min(Ng(0),Nh(0))\le H$ exists
+exactly when at least one of the following tests succeeds.
+\begin{enumerate}
+\item If $z=0$, require $c\in\{-2,0,2\}$. If $z\ne0$, require
+that $u=c-\sigma$ satisfy condition~3 of
+Theorem~\ref{linearcriterion} for some $\sigma\in\{1,-1\}$.
+\item Find $a\in R$ with $0<Na\le H$, $b=z-a\ne0$ and
+$(a),(b)\in\mathcal S$.
+\end{enumerate}
+The first test is exact for a zero constant, since its series
+must be $X$ times a unit. For $z\ne0$ use the quadratic in
+Theorem~\ref{linearcriterion} and subtract it from $f$. When
+$z=0$ take one summand to be $\pm X$ with the required sign.
+If that test fails at $z=0$, the minimum is four by $2+(-2)$ and
+the absence of nonzero nonunits of smaller norm. The second test
+follows from Section~\ref{blocks} after interchanging the two
+summands if necessary. Both tests are finite and depend only on
+$z,c,H$. Failure rules out the given bound without deciding what
+happens for larger bounds.
+
+\textbf{Zero cost throughout a fibre.}
+For $z\ne0$ every series of constant $z$ admits a splitting
+with a zero constant exactly in the following cases.
+\[
+\begin{array}{ll}
+ Nz\text{ odd}  & (z)\in\mathcal L,\\
+ Nz\text{ even} & (z)=\mathfrak r^k,\quad k\in\{2,4,6,8\},\\
+                & \text{or }(z)=\mathfrak r\mathfrak q^j,\quad
+                  j\text{ odd},\ j\ge1,\quad
+                  \mathfrak q\ne\mathfrak r\text{ nonprincipal prime}.
+\end{array}
+\]
+Indeed $(z)\in\mathcal S$ is necessary. When there is at most
+one repeated prime and it is odd, one sign avoids it in
+$c-\sigma$. If two odd primes are repeated, the Chinese remainder
+theorem imposes $v_{\mathfrak p}(c-1)=v_{\mathfrak q}(c+1)=1$,
+excluding both signs. For two primes with
+$v_{\mathfrak r}(z)\ge3$, choose $c=\sqrt{-5}$, since both
+$c\pm1$ have norm six and valuation one at $\mathfrak r$.
+
+For a pure power $\mathfrak r^k$ with $k\le8$ the only possible
+forbidden valuation is two. Both $c-1,c+1$ cannot have this
+valuation, as their quotients by two would be local units
+differing by one in residue characteristic two with residue field
+$\mathbb F_2$. For $k\ge10$, taking $c=5$ gives valuations
+four and two, excluding both signs. Finally $z=0$ fails the
+universal test, for instance at $c=1$.
+
+\textbf{Two different costs over the same constant.}
+Take $z=32$, so $(z)=\mathfrak r^{10}$. At $c=1$ one may use
+$32+X^2$ and its complement for cost zero. At $c=5$ both signs
+fail. The only nonzero nonunits of norm at most four are
+$\pm2$, and neither $30$ nor $34$ has shape $\mathcal S$.
+Indeed they each split into two coprime nonunits. The minimum is
+five, attained by $g=-\sqrt{-5}+X$. Its complement has constant
+$32+\sqrt{-5}$ of norm $3\cdot7^3$. Since the coordinates are
+coprime and the primes above three and seven are nonprincipal,
+the ideal has shape $\mathcal S$. Its linear coefficient four
+is coprime to this constant.

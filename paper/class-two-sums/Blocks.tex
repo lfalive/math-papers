@@ -1,0 +1,199 @@
+\section{An exact ideal criterion for the power series}\label{blocks}
+
+In this section $R=\mathbb Z[\sqrt{-5}]$, $\mathfrak r=(2,1+\sqrt{-5})$
+and $X$ is a formal variable. Let $\mathcal F(z)$ mean that \emph{every}
+$f\in R[[X]]$ with constant term $z$ is the sum of two irreducible
+series. We give a necessary and sufficient condition without any
+coprimality assumption on the coordinates of $z$. The constant term of an
+irreducible series can itself be reducible in $R$. Throughout,
+two elements are coprime if their generated ideals sum to $R$.
+
+Call a nonzero ideal $I$ of \emph{shape} $\mathcal S$ if
+\begin{itemize}
+\item $I=\mathfrak p^m$ with $m\ge1$, or
+\item $I=\mathfrak p^{2j+1}\mathfrak q^{2k+1}$ with
+$j,k\ge0$ and distinct nonprincipal primes $\mathfrak p,\mathfrak q$.
+\end{itemize}
+All primes in these definitions are nonzero prime ideals. In the
+first case there is no restriction on the class of $\mathfrak p$.
+Write $\mathcal L$ for the subclass obtained by requiring at least
+one exponent to be one in the second case. For a principal ideal in
+the first case, a nonprincipal $\mathfrak p$ necessarily has even
+exponent.
+
+\begin{thm}\label{whole}
+For $0\ne z\in R$, $\mathcal F(z)$ holds if and only if at least
+one of the following holds.
+\begin{enumerate}
+\item There exist $a,b\ne0$ in $R$ with $a+b=z$ and
+$(a),(b)\in\mathcal S$.
+\item $(z)\in\mathcal L$.
+\end{enumerate}
+Also $\mathcal F(0)$ holds.
+\end{thm}
+
+For example, $(3)$ is the product of two distinct nonprincipal
+primes. Indeed $t^2+5$ splits into distinct linear factors modulo
+three and no element has norm three. Thus $(27)$ belongs to
+$\mathcal S$ but not $\mathcal L$, and $(9)$ belongs to neither.
+Nevertheless $27=2+25$ satisfies the first alternative, since
+$(2)=\mathfrak r^2$ and $(25)=(\sqrt{-5})^4$, with
+$(\sqrt{-5})$ prime.
+
+\subsection{Constants of individual irreducibles}
+
+Write $B(a)$ if $a$ is a nonunit and $a=bc$ with $(b)+(c)=R$
+always forces a unit factor. Equivalently $a$ occurs as the constant
+of an irreducible series. Indeed, a coprime factorization of a
+constant lifts to a factorization of any series with this constant.
+At degree $n\ge1$ the discrepancy can be written as $c u+b v$,
+where $u,v$ are the new coefficients in the factors. A series is
+a unit exactly when its constant is a unit. Conversely if $B(a)$
+holds and the linear coefficient is coprime to $a$, any factorization
+has coprime constants by its degree-one equation, so one factor is
+a unit. In particular $a+X$ is irreducible.
+
+For $a\ne0$, $B(a)$ is equivalent to $(a)\in\mathcal S$.
+Factor $(a)$ into its full prime powers. A coprime factorization
+partitions these powers into two groups with principal products,
+and conversely generators of two such products can be adjusted by
+a unit to have product $a$. If there are two or more powers, a
+single principal power gives a forbidden partition. If none is
+principal and there are at least three, the product of any two is
+principal by class number two. Its complement is principal as
+well. The remaining possibilities are precisely $\mathcal S$.
+Here we use that a power of a prime ideal is nonprincipal exactly
+when its base is nonprincipal and its exponent odd.
+
+The condition that $a$ be a nonunit with no two coprime nonunit
+divisors, even if their product differs from $a$, is equivalent for
+$a\ne0$ to $(a)\in\mathcal L$. It implies $B(a)$. If both exponents
+in the second case exceed one, generators of $\mathfrak p^2$ and
+$\mathfrak q^2$ give forbidden divisors. Conversely two nonunit
+divisors with disjoint supports require two distinct primes, and
+each divisor must then be supported on a single prime. A
+nonprincipal prime occurring only once cannot support such a
+divisor.
+
+\subsection{Lifting a pair with nonzero constants}
+
+Suppose $a,b$ satisfy the first alternative and $f=z+cX+\cdots$.
+Choose $u$ so that $b,u$ are coprime and $a,c-u$ are coprime.
+Then $b+uX$ and $f-b-uX$ are irreducible. To make the choice,
+avoid zero at primes dividing $(b)$ and $c$ at primes dividing
+$(a)$. The Chinese remainder theorem applies, except possibly
+when $a,b\in\mathfrak r$ and $c\notin\mathfrak r$.
+
+In that case write $v$ for the $\mathfrak r$-adic valuation and
+$d=v(b)>0$. Take $u\in\mathfrak r^d$ and impose the previous
+avoidance conditions away from $\mathfrak r$. Put
+\[
+ g=b+uX+X^{d+1}.
+\]
+Then $f-g$ still has linear coefficient coprime to $a$. In a
+factorization $g=FG$ with both factors nonunits, their constants
+would share a prime by $B(b)$. Only $\mathfrak r$ is possible by
+the linear coefficient. Thus $v(F_0),v(G_0)>0$, with sum $d$.
+
+For a nonzero series $H=\sum H_nX^n$ let $j(H)$ be the largest
+index minimizing $v(H_n)+n$, taking $v(0)=+\infty$. Then
+$j(FG)=j(F)+j(G)$. Indeed at that degree exactly one product of
+coefficients attains the sum of the minima, and at every larger
+degree all terms have strictly larger weight. Since $j(g)=0$,
+both indices are zero. Thus $F_i\in\mathfrak r$ for
+$i\le v(F_0)$, and similarly for $G$. Every term in the
+degree-$(d+1)$ coefficient of $FG$ belongs to $\mathfrak r$,
+contradicting the coefficient one. This proves the first
+alternative sufficient. For $z=0$ one may use $2$ and $-2$.
+
+\subsection{The possibility of a zero constant}
+
+For a series with zero constant, irreducibility is equivalent to
+having a unit linear coefficient, by factoring out $X$. The units
+are $1,-1$. If $(z)\in\mathcal L$, try subtracting $X$ or $-X$
+from $f$. Failure for one sign gives a factorization of the
+remainder into two nonunits. Their constants must share a prime
+$\mathfrak p$ by $B(z)$, so $\mathfrak p^2\mid(z)$ and
+$c\mp1\in\mathfrak p$. There is at most one repeated prime in
+$(z)$. Failure for both signs would therefore force
+$2\in\mathfrak p$ and $\mathfrak p=\mathfrak r$. In that case
+$z=(-z)+2z$ satisfies the first alternative, since multiplying
+$(z)$ by $\mathfrak r^2$ preserves its shape when $\mathfrak r$
+is already present.
+
+For necessity assume $\mathcal F(z)$ with $z\ne0$ and no pair
+as in the first alternative. Every splitting must then use a
+zero constant, and the other constant $z$ must satisfy $B(z)$.
+If $(z)\notin\mathcal L$, its two distinct prime factors
+$\mathfrak p,\mathfrak q$ have odd exponents at least three.
+
+We claim that any series of constant $z$ and linear coefficient
+in $\mathfrak p\setminus\mathfrak p^2$ is reducible. Write
+$z=ab$ with $(a)=\mathfrak p^{2j}$, where $2j+1$ is the exponent
+of $\mathfrak p$. Then $b\in\mathfrak p\setminus\mathfrak p^2$
+and $(a)+(b)=\mathfrak p$. Choose $w,t$ with
+$wb+ta=0$, $w\in\mathfrak p$, $t\notin\mathfrak p$.
+Indeed $a\in\mathfrak p^2=b\mathfrak p+a\mathfrak p$, so
+$a=wb+va$ with $w,v\in\mathfrak p$ and we can take $t=v-1$.
+
+Construct factors $F,G$ with constants $a,b$. At each degree
+$n\ge1$ the discrepancy lies in $\mathfrak p$, initially by
+hypothesis. Solve the equation for $F_n,G_n$ exactly using
+$(a)+(b)=\mathfrak p$. At degree one this forces
+$F_1\notin\mathfrak p$ since $a\in\mathfrak p^2$. We can still add
+$s(w,t)$ to the two new coefficients without disturbing the
+product through degree $n$. This changes the next coefficient
+modulo $\mathfrak p$ by $stF_1$, the quadratic correction
+$s^2wt$ for $n=1$ vanishing there. We can therefore arrange that
+the next discrepancy belongs to $\mathfrak p$. This recursion
+produces a factorization into nonunits and proves the claim.
+
+The same claim holds at $\mathfrak q$. Choose $c$ by the Chinese
+remainder theorem so that
+\[
+ c-1\in\mathfrak p\setminus\mathfrak p^2,\qquad
+ c+1\in\mathfrak q\setminus\mathfrak q^2.
+\]
+In any splitting of $z+cX$, the summand of zero constant must have
+linear coefficient $1$ or $-1$. The other summand would be reducible
+in either case. This contradiction completes the proof of
+Theorem~\ref{whole}.
+
+\subsection{The remaining odd test}
+
+Write $\mathcal E$ for the following two possibilities for an ideal
+\[
+ (2^m)\quad(m\ge1),\qquad
+ \mathfrak r^{2j+1}\mathfrak q^{2k+1}\quad(j,k\ge0),
+\]
+where $\mathfrak q\ne\mathfrak r$ is a nonprincipal prime ideal.
+For $0\ne a\in\mathfrak r$, $(a)\in\mathcal S$ if and only if
+$(a)\in\mathcal E$. Indeed a single power of $\mathfrak r$ must
+have even exponent to be principal, and $\mathfrak r^2=(2)$.
+
+Let $\mathcal O$ denote the assertion that for every
+$z\notin\mathfrak r$, either $(z)\in\mathcal L$ or there exist
+$a\in\mathfrak r$, $b\notin\mathfrak r$ with
+\[
+ a+b=z,\qquad (a)\in\mathcal E,\quad(b)\in\mathcal S.
+\]
+Exactly one summand in a pair of nonzero constants for such $z$
+belongs to $\mathfrak r$. Hence Theorem~\ref{whole} gives the
+following equivalence.
+
+\begin{cor}\label{exact}
+The assertion that every series in $R[[X]]$ is a sum of two
+irreducible series is equivalent to
+\[
+ \bigl(\forall z\in\mathfrak r,\ \mathcal F(z)\bigr)
+ \ \land\ \mathcal O .
+\]
+The same equivalence holds if the assertion is augmented by
+requiring every series with irreducible constant to be irreducible.
+\end{cor}
+
+The extra assertion follows immediately by taking constants of
+any factorization. Theorem~\ref{even} supplies the first conjunct
+on paper. Theorem~\ref{odd} uses only the subcase $j=k=0$ of the
+two-prime pattern for $a$, with $b$ a prime element. The larger
+disjunction $\mathcal O$ remains to be proved pointwise.

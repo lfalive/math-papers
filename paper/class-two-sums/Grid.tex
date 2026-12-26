@@ -1,0 +1,62 @@
+\suppsection{11C}{A finite square of constant terms}
+
+For comparison let $j=0,1$ index the two bases
+$1,\sqrt{-5}$ and $1,(1+\sqrt{-35})/2$ respectively. Write
+\[
+      Q_j(x,y)=x^2+jxy+(5+4j)y^2
+\]
+for their norms. The second ring already has an unrestricted
+power-series theorem in \cite{disc35}. It is included here to
+compare the same elementary search on two norm forms.
+
+\textbf{Finite result.} In either ring, if the two coordinates
+of the constant term have absolute values at most $8192$, the
+series splits. This bound uses an external computation.
+For absolute values at most $112$ the declarations
+\texttt{Grid.square5} and \texttt{Grid.square35} in
+\texttt{SeriesArithmetic.lean} supply a separate Lean proof.
+
+For the larger square choose a triple $(r,d,e)$ from
+\texttt{LinePrime.c}. The program uses $e=1$ except that $e=2$
+is also allowed when $j=0$. Seek an integer $t$ with
+$|et|\le2048$ such that for $i=r+et$ both
+\[
+               F=Q_j(i,d)/e,\qquad
+               G=Q_j(x-i,y-d)
+\]
+are rational primes. The constants with these coordinates
+sum to $(x,y)$. Prime norm implies irreducibility. In the
+case of norm $2F$ a factorization into nonunits would require
+an element of norm two, impossible for $Q_0$.
+Lifting the two constants works for every series by Section~2.
+
+The code selects a line for each of the $36$ residue pairs
+of $x,y$ modulo six. It may increase $d$ by six so that $y-d$
+does not vanish. It lists in advance the values of $i$ on that
+line giving integral prime $F$, in order of increasing $|et|$,
+then accepts the first giving prime $G$.
+The line selection is just a search rule. Every accepted pair
+passes the two tests on the actual coordinates. For
+$|x|,|y|\le8192$, $|r|\le3$ and $|d|\le5$, the norm arguments
+have absolute values at most $10250$. An Eratosthenes sieve to
+$11\cdot10250^2<2^{31}-1$ therefore suffices. The bound also
+covers the component products and sums. Sieve indices and counts
+fit signed 32-bit integers.
+
+For each ring \texttt{LinePrime8.txt} records all $16385^2$
+successful tests and no misses. The largest first successful
+$|et|$ and a point attaining it in each run are
+\[
+\begin{array}{crrrr}
+\toprule
+j & |et| & (x,y) & F & G\\
+\midrule
+0 &1242&(-402,7007)&767623&246541289\\
+1 &1776&(767,7679)&3154211&524242139\\
+\bottomrule
+\end{array}
+\]
+Lean checks the two points via
+\texttt{Double.witness5} and \texttt{Double.witness35}.
+A larger first successful displacement on a particular line
+does not exclude smaller representations on other lines.

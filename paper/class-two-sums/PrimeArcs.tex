@@ -1,0 +1,144 @@
+\section{A prime exponential sum on two lattices}\label{minorlemma}
+
+In this and the next section we reset the notation for weights and
+scales. Here $R=\mathbb Z[\sqrt{-m}]$ for $m=1$ or $5$, and we use
+the basis $1,\sqrt{-m}$. Thus $N(x_1,x_2)=x_1^2+mx_2^2$.
+Write $e(t)=\exp(2\pi i t)$ and use the coordinate
+dot product on the torus $\mathbb R^2/\mathbb Z^2$. In this section
+$Y$ is a radius, $L=\log Y$ and $N$ is still absolute norm.
+Take a smooth nonnegative function $w$ compactly supported in
+$(0,\infty)$. Define
+\[
+ U(\alpha)=\sum_{\substack{p\in R\\p\ \mathrm{prime}}}
+    (\log Np)\,w(Np/Y^2)\,e(\alpha\cdot p).
+\]
+For $T=L^B$ take the major boxes of sup radius $T/Y$ around all
+points of least common denominator at most $T$. They are disjoint
+for large $Y$.
+
+\begin{lem}\label{minor}
+Given $A>0$, for $B$ sufficiently large in terms of $A$, off these
+boxes $|U(\alpha)|\ll_{A,w}Y^2 L^{-A}$.
+\end{lem}
+
+\begin{proof}
+We supply details of the bilinear argument, in particular the
+treatment of nonprincipal factors. We may sum the ideal von Mangoldt
+function $\Lambda((p))$ over nonzero elements instead. Proper prime
+powers cost $O(Y L^2)$ since the number of ideals of norm at most
+$H$ is $O(H)$ and the unit group is finite. Take $a=A+10$,
+$D=L^{400a}$ and $B\ge2000a$. On ideals of norm $\asymp Y^2$
+use Vaughan's identity in the form
+\[
+ \Lambda=\mu_{\le D}*\log
+   -\mu_{\le D}*\Lambda_{\le D}*\mathbf1
+   +(\mu_{>D}*\mathbf1)*\Lambda_{>D}.
+\]
+Here the log is log norm and convolution is on integral ideals.
+This follows from $\mu*\mathbf1$ being the convolution identity and
+$\mathbf1*\Lambda=\log$, since $\Lambda_{\le D}$ vanishes in the
+range. In each bilinear grouping only pairs of the same ordinary
+class can have principal product. Use $J=R,j=1$ for the principal
+class and $J=(2,1+\sqrt{-5}),j=2$ for the other class in the second
+ring. Then $J^2=(j)$. Write the two ideals as $(x)J^{-1},(y)J^{-1}$
+for $x,y\in J$ and sum the phase $e(\alpha\cdot(xy/j))$.
+Dividing by the number of units counts each generator once.
+Indeed any given generator of the product can be recovered by
+choosing one generator $x$ of the first ideal times $J$, then solving
+uniquely for $y$. Use a fixed integral basis in each $J$.
+
+For the first two terms fix the small ideal of norm $\le D^2$
+and a generator $x$ as above. The remaining variable $y$ ranges over
+a disk of radius $O(Y/|x|)$ in lattice coordinates. Multiplication
+by $x/j$ from $J$ to $R$ has an integral matrix $M_x$ with
+entries $O(|x|)$, determinant of absolute value $O(|x|^2)$ and
+inverse of size $O(1/|x|)$. At least one coordinate of
+$M_x^\top\alpha$ has distance greater than
+$L^{20a}|x|/Y$ from the nearest integer. Otherwise inversion would
+give a point of denominator $O(D^2)$ at distance
+$O(L^{20a}/Y)$ from $\alpha$, hence a major box. Summing on parallel lines in that
+coordinate and applying partial summation to the smooth weight
+and possible log gives
+$O(L^{1-20a}Y^2/|x|^2)$ for the inner sum. The small coefficients
+are bounded by $1$ or $\log N((x)J^{-1})$ by the divisor identity
+for $\Lambda$. Since $\sum_{NI\le D^2}(NI)^{-1}\ll L$,
+the two contributions are $O(Y^2L^{3-20a})$.
+
+In the third term use dyadic boxes of scales $M,H$ for $|x|,|y|$,
+with $M H\asymp Y$ and $M,H\gg L^{200a}$. Mellin inversion of
+$w$ separates the factors at bounded total cost, since its transform
+on the imaginary axis is integrable. The coefficients on the two
+sides have square sums $O(M^2 L^3)$ and $O(H^2 L^3)$ respectively.
+Indeed the first is bounded in modulus by the ideal divisor function
+$\tau$, and $\tau^2\le \tau_4$ prime power by prime power, with
+$\sum_{NI\le W}\tau_4(I)\ll W\log^3(2W)$ by summing the first
+three factors reciprocally. The second coefficient is bounded by
+a logarithm. Unit-modulus Mellin factors do not change the bounds.
+
+Suppose a separated sum on one such pair exceeds
+$M^2H^2 L^{-a}$ in modulus. Use Cauchy--Schwarz first in $x$,
+enlarging the remaining sum of squares to a full coordinate box
+of radius $O(M)$. Expand, and group $y-y'=d$ in a box of radius
+$O(H)$. For each $d$ the absolute coefficient sum is $O(H^2 L^3)$
+by Cauchy--Schwarz. Writing $B_\alpha d$ for the two coefficients
+in the phase $\alpha\cdot(xd/j)$ as a function of $x$, we get
+\[
+ \sum_{|d|\ll H}\prod_{\nu=1}^2
+  \min\{1,(M\|(B_\alpha d)_\nu\|_{\mathbb R/\mathbb Z})^{-1}\}
+ \gg H^2 L^{-2a-6}.
+\]
+Indeed the squared separated sum is bounded by the left side
+times $O(M^4H^2 L^6)$ using two geometric sums. Differences with
+any distance above $L^{6a}/M$ contribute $O(H^2 L^{-6a})$
+to the left side. Consequently at least $H^2 L^{-4a}$ differences satisfy
+$\|B_\alpha d\|_\infty\le L^{6a}/M$ modulo one. Two have
+a nonzero difference $d_0$ of size $O(L^{3a})$ by partitioning
+the box. The map $\alpha\mapsto B_\alpha d_0$ is the transpose
+of the integral multiplication matrix above. Inverting shows
+$\alpha=\theta+\beta$ with $\theta$ of denominator
+$q\le L^{7a}$ and $|\beta|\le L^{7a}/M$ for large $Y$.
+
+If $\beta\ne0$, the map $d\mapsto B_\beta d$ has both singular
+values comparable to $|\beta|$. Indeed it depends linearly on
+$\beta$ and has no kernel for nonzero $\beta$, by invertibility
+of multiplication by any nonzero complex number and compactness.
+The many differences found above map within $O(L^{6a}/M)$ of
+$q^{-1}\mathbb Z^2$ inside a disk of radius $O(H|\beta|)$ enlarged
+by that tolerance. Counting grid points and then counting the
+lattice points in the preimage of each small disk gives
+\[
+ H^2 L^{-4a}\ll
+ (1+qH|\beta|)^2(1+L^{6a}/(M|\beta|))^2.
+\]
+Here $q L^{6a}/M=o(1)$. On taking square roots the constant term,
+$qH|\beta|$ and $qH L^{6a}/M$ are all $o(HL^{-2a})$, since
+$M,H\gg L^{200a}$. Thus $L^{6a}/(M|\beta|)\gg HL^{-2a}$,
+giving $|\beta|\ll L^{8a}/(MH)$.
+This too is a major box, as is $\beta=0$. Summing over dyadic
+ranges proves the lemma.
+\end{proof}
+
+For later use let $\chi(x)=e(\theta\cdot x)$ have exact ideal
+conductor $\mathfrak d=\{v:\chi(vR)=1\}$ at a major center.
+The least common denominator is the least positive integer in
+$\mathfrak d$, so $N\mathfrak d\le T^2$. Write
+$W(x)=w(Nx)$ on the coordinate plane and
+$\widehat W(\beta)=\int W(x)e(\beta\cdot x)\,dx$.
+For every fixed $E>0$, uniformly for $|\beta|_\infty\le T$,
+\begin{equation}\label{majorP}
+ U(\theta+\beta/Y)=
+ c_K Y^2 \frac{\mu(\mathfrak d)}{\phi(\mathfrak d)}
+      \widehat W(\beta)+O_{B,E,w}(Y^2 L^{-E}),
+\end{equation}
+where $c_K=w_K\sqrt m/(\pi h_K)$, $w_K$ the number of units
+and $h_K$ the ordinary class number. This is Mitsui's theorem in
+the form of Kai \cite[Theorem 1.2.1]{mitsui}, with the Jacobian
+$\sqrt m$ for the chosen coordinates. Only principal prime ideals
+enter this element sum. We use an enclosing radius $O_w(Y)$ and the
+logarithmic modulus range with exponent $2B+2$. Partition a fixed enclosing
+square into boxes of side $O(L^{-B-E-5})$ and freeze both weights.
+The log-power number of residue classes and boxes is absorbed by
+the exponential error, and boundary lattice points are negligible.
+Nonunit residues contribute only primes dividing the modulus.
+The average of an exact-conductor character on units is
+$\mu(\mathfrak d)/\phi(\mathfrak d)$ by inclusion-exclusion.

@@ -1,0 +1,142 @@
+\subsection{A stronger cutoff on the remaining obstruction}\label{principal}
+
+Theorem~\ref{roughen} imposes the same threshold on every prime
+factor. A different weight can concentrate the saving on the one
+two-factor pattern that fails the test of Section~\ref{blocks}.
+
+\renewcommand{\thesupp}{8.4}
+\begin{supp}\label{principalpair}
+For the targets, annuli and prescribed residues of
+Theorems~\ref{oddweak} and~\ref{roughen} there are
+$\gg_J X/(\log X)^2$ pairs $z=a+b$ such that
+\begin{itemize}
+\item $(a)=\mathfrak r\mathfrak q$ for a nonprincipal prime ideal
+$\mathfrak q$,
+\item $Nb$ is squarefree as a rational integer and $(b)$ has one
+or two prime ideal factors, each of norm greater than $X^{9/80}$,
+\item if $(b)$ is a product of two principal prime ideals, then
+both norms are greater than $X^{1/5}$.
+\end{itemize}
+In the last case the two norms are distinct split rational primes,
+each less than $X^{4/5}$.
+\end{supp}
+
+For an odd $z$ where $\mathcal F(z)$ fails, every pair counted here
+must be of the last type. Its smaller prime norm has logarithmic
+exponent in $(1/5,1/2]$, improving $21/125$ on this particular
+obstruction. The common cutoff for all pairs in this new count
+is only $9/80$. The two theorems concern potentially different sets
+of representations.
+
+\begin{proof}
+Write $L=\log X$ and keep $\theta=4999/10000$. Set
+$d=9/80$, $b_0=1/4$, $t_0=1/5$. Use $H_{z,J}$ of
+Section~\ref{rough} at the new $d$ and the same compatible unit classes
+$a\equiv c$, $b\equiv z-c$ modulo $J$. As before,
+$H_{z,J}\gg_J X/L^2$. First sieve $(b)$ up to $X^d$.
+On the squarefree survivors mark each prime with
+$u=\log N\mathfrak p/L$ in $(d,b_0]$. Let $\nu$ be the number
+of marks and $\iota$ the number of marked principal primes with
+$u\le t_0$ for which the cofactor has no prime divisor of norm
+$\le X^{1/6}$. Use
+\[
+                     W=1-\tfrac12\nu-\tfrac12\iota .
+\]
+Two or more marks already give nonpositive weight. If $(b)$ is a
+product of two principal primes with the smaller exponent at most
+$t_0$, the larger norm exceeds $X^{1/6}$ by $Nb>X/2$. The smaller
+prime contributes to both counts, so this pattern also has
+nonpositive weight.
+
+\textbf{Lower bound before the reverse subtraction.}
+For $\nu$ apply the marked upper estimate of Section~\ref{oddchen}.
+To majorize $\iota$, impose the marked prime and restart the sieve
+for the cofactor at cutoff $X^{1/6}$, omitting the imposed prime.
+This is an upper bound even when extended to nonsquarefree inputs.
+Omitting one factor with $N\mathfrak p>X^d$ changes the local
+product by $1+o(1)$. The modulus in this sieve can now have several
+choices of imposed prime below the new cutoff. Since its norm
+apart from $J$ is at most $X^\theta$, there are at most
+$\lfloor\theta/d\rfloor$ such divisors. Thus the sum of absolute
+remainders still has arbitrary logarithmic saving. All relevant
+classes are units, and the fixed factor $J$ changes the available
+sieve parameters by $o(1)$ as in Section~\ref{rough}.
+
+In the units $H_{z,J}/\theta$, the resulting lower bound is
+\[
+ \begin{aligned}
+ A-o(1)={}& f_*(\theta/d)
+  -\frac{\theta}{2}\int_d^{b_0}
+      \frac{F_*((\theta-u)/d)}{u(\theta-u)}\,du\\
+ &-\frac{\theta}{2}\int_d^{t_0}\frac{du}{u(\theta-u)}-o(1).
+ \end{aligned}
+\]
+Here $(\theta-b_0)/d>1$ and
+$1<6(\theta-u)<3$ on the second integration range. For that term
+the value $F_*=2$ cancels the factor $1/2$ for the prescribed
+ordinary ideal class. Changing the annulus at the boundary costs
+$o(H_{z,J})$ in these bounded weights. Removing repeated factors
+from the positive term also costs $O(X^{1-d})=o(H_{z,J})$.
+
+\textbf{Removing positive weights on longer products.}
+With no mark, three factors are the only possibility among products
+of length at least three. With just one mark there are at most four
+factors in total, since every unmarked exponent exceeds $1/4$.
+The weight in the latter case is $1/2$ unless the marked prime is
+principal with $u\le t_0$, in which case it is zero.
+The reverse estimate of Section~\ref{oddchen} still applies at
+this smaller $d$, since $d>3/64$ is sufficient for
+Lemma~\ref{source}. In particular we can partition the exponent
+regions into arbitrary fixed bins and use \eqref{mass} in each.
+For a single mark and $j=3,4$ the ordinary class of that prime
+splits the mass equally. In fact, after specifying it, the other
+$j-1$ class labels have $2^{j-2}$ possibilities whose product gives
+a principal total. This is a statement about the limiting source
+masses before imposing the residue conditions.
+
+Use $A_3$ from Section~\ref{rough} at $b=b_0$. Write $B_j(q)$
+for the corresponding integral $B_j$ with the marked range
+$(q,b_0]$ in place of $(d,b_0]$. In $B_4(q)$ the variable $s=1-t$
+satisfies $b_0+q\le s\le2b_0$, so
+$G_q(s)=h_q(s)+h_{b_0}(s)$ throughout. This sum is nonnegative
+even where the second term is negative. The reverse upper cost
+in the stated units is at most
+\[
+ A_3+\tfrac12\big(B_3(d)+B_4(d)+B_3(t_0)+B_4(t_0)\big)+o(1)
+\]
+up to an arbitrarily small fixed bin excess. Indeed nonprincipal
+marks can have exponent anywhere in $(d,b_0]$, while principal
+marks must exceed $t_0$ to give positive weight.
+
+\textbf{The constant and the rational square condition.}
+The directed integer computation in \texttt{PrincipalBounds.py}
+uses mesh $10^{-5}$ and scale $10^{14}$. The first term of $A$
+has lower enclosure $247652109150832$ in these units and its
+two costs have upper enclosures $124412079237904$ and
+$41570632619373$. The five upper enclosures in the reverse cost,
+before taking half of the last four, are
+\[
+ \begin{gathered}
+ 29446278298686,\qquad80450463176954,\qquad2207027596472,\\
+ 21370687883947,\qquad90674283105 .
+ \end{gathered}
+\]
+For the sieve functions integrate the delay equations with the
+increasing numerator and denominator at opposite endpoints,
+rounding outwards at each step. The reverse integrals use the
+endpoint bounds of Section~\ref{rough}, including the reversed
+integral when a logarithm is negative. The resulting lower margin is
+$163692524630/10^{14}>1/1000$. Fix the total bin excess below
+$1/2000$. Since each remaining positive weight is at most one,
+this gives the claimed order of magnitude.
+
+For large $X$ the ramified primes have been excluded. With $(b)$
+squarefree, a repeated rational prime in $Nb$ now requires either
+an inert prime or both primes over a split rational prime.
+In either case $b\in nR$ for some rational prime
+$X^{d/2}<n\le\sqrt X$. The lattice bound for such $b$ is
+$O(X/n^2)$ per $n$, totalling $O(X^{1-d/2})=o(H_{z,J})$.
+All remaining prime ideal factors therefore have distinct split
+rational prime norms. The final upper bound follows from $Nb\le X$
+and the lower cutoff for the other factor.
+\end{proof}

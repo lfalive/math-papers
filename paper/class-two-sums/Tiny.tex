@@ -1,0 +1,452 @@
+\suppsection{11B}{A subpower bound for almost every target}
+
+Section~11A identifies the scale at which a positive proportion of
+the targets can be reached. We now cover almost every target with
+a larger bound, still below every fixed positive power of $X$ at
+the lower end of our range. This time both constants themselves
+are irreducible in $R$. Keep $L,L_2,L_3$ and $e$ from Section~11A.
+
+\renewcommand{\thesupp}{11B}
+\begin{supp}\label{tiny}
+Let $\eta,D>0$ be fixed. Uniformly for
+\[
+  \exp\!\big(L^{2/3}L_2^{4/3+\eta}\big)\le M\le X^{1/3},
+\]
+all but $O_{\eta,D}(X L^{-D})$ elements $z$ with
+$X/2<Nz\le X$ and $Nz\equiv e\bmod 2$ have
+\[
+  \gg_{\eta,D}\frac{M L_2^{\,1-e}L_3}{L\log M}
+   \quad\text{distinct representations}\quad
+        z=a+b,\qquad M/2<Na<M,
+\]
+where both $a$ and $b$ are irreducible in $R$. If also
+$\log M\ge L^{2/3+\eta}$, the factor $L_3$ may be replaced by
+$L_2$. The exceptional set may depend on $M$.
+\end{supp}
+
+Each pair works for every choice of the higher coefficients of
+the series. In the second range the lower bound has the order of
+the \emph{average} number of pairs, even when counting all nonzero
+pairs of shape $\mathcal S$ with smaller norm at most $M$.
+Indeed label the smaller summand $a$, so $Nb\le2X$ for large $X$.
+In the notation of \eqref{shapecount}, the total for odd targets
+is at most
+$E(M)O_1(2X)+O_1(M)E(2X)$ and for even targets it is at most
+$E(M)E(2X)+O_1(M)O_1(2X)$, up to a factor two for order.
+Divide by the number of targets and use $\log\log M\asymp L_2$.
+
+\begin{proof}
+We first estimate the large summand near each additive character
+of small conductor. Its frequency box has radius determined by $M$,
+much larger than $1/\sqrt X$. A mean square estimate on that larger
+box will suffice. We use only polylogarithmic conductor estimates
+for primes, with no prime-counting hypothesis in small disks.
+
+\textbf{Weights on the large summand.}
+Use smooth, nonnegative, nonzero weights of compact support.
+For one dyadic scale
+\[
+  \exp\!\big(L^{2/3}L_2^{4/3+\eta/2}\big)\le Y\le M^{1/3},
+        \qquad Z=X/Y,
+\]
+give each of the two generators $b$ of
+$\mathfrak p\mathfrak q$, with both primes nonprincipal, weight
+\[
+ B(b)=(\log N\mathfrak p)(\log N\mathfrak q)
+      w_1(N\mathfrak p/Y)w_2(N\mathfrak q/Z).
+\]
+Take $w_1$ supported in $(1,2)$ and $w_2$ in $(1/10,2)$, with
+$w_2$ positive on $[1/5,6/5]$. The smaller prime is unambiguous.
+Set $B(b)=0$ elsewhere. For $v\in\mathbb C$ put
+\[
+ k(v)=\frac1{2\pi}\int_0^\infty
+        w_1(u)w_2(|v|^2/u)\,\frac{du}{u}.
+\]
+This smooth function is supported in a fixed compact annulus
+and bounded below by a positive constant on $1/2\le|v|^2\le1$.
+
+Write $\mathrm e(t)=\exp(2\pi i t)$ and take dot products in
+the coordinates $1,\sqrt{-5}$ as in Section~\ref{minorlemma}.
+For $k$ use ordinary Euclidean area $dA$ on the complex plane,
+so $\widehat k(\beta)=\int k(v)\mathrm e(\beta\cdot v)\,dA(v)$
+with $dA(v)=\sqrt5\,dv_1\,dv_2$.
+For any fixed $B_0,D_0,C>0$ set $R_0=L^{B_0}/\sqrt M$.
+For every ideal $\mathfrak d$ with $N\mathfrak d\le L^{D_0}$
+and each unit class $h$ modulo $\mathfrak d$ we claim
+\[
+ \int_{|\beta|_\infty\le R_0}
+ \left|\sum_{b\equiv h\bmod\mathfrak d} B(b)\mathrm e(\beta\cdot b)
+     -\frac{X\widehat k(\sqrt X\beta)}{\phi(\mathfrak d)}
+ \right|^2\,d\beta\ll X L^{-C}.
+ \tag{11B.1}\label{tinybox}
+\]
+Constants in this estimate may depend on all the fixed exponents
+and weights.
+
+\textbf{A multiplicative transform.}
+On $\mathbb C^\times$ consider the signed measure
+\[
+ \nu=\frac1X\sum_{b\equiv h\bmod\mathfrak d}
+                  B(b)\delta_{b/\sqrt X}
+             -\frac{k(v)}{\phi(\mathfrak d)}\,dA(v).
+\]
+Use the group coordinates $(\log|v|^2,\arg v)$ and characters
+$(v/|v|)^m|v|^{2it}$, $m\in\mathbb Z$, $t\in\mathbb R$.
+For a fixed large $J$ smooth $\nu$ multiplicatively by a nonnegative
+kernel of Haar mass one supported within distance
+$\Delta=\sqrt{M/X}\,L^{-J}$ of the identity. Take a rescaled
+smooth bump, so its transform is
+$O_n((1+\Delta(|m|+|t|))^{-n})$ for every $n>0$.
+We shall prove that the resulting measure $\nu_\Delta$ has density
+of squared $L^2$ norm $\ll_{C'} L^{-C'}$ for every fixed $C'>0$.
+Haar measure and area have comparable densities on the common
+compact annulus.
+
+Expand $b\equiv h\bmod\mathfrak d$ by multiplicative characters
+$\chi$ of $(R/\mathfrak d)^\times$. All the prime ideals in the
+weights are prime to $\mathfrak d$ for large $X$. The two signs
+of a generator cancel unless $\chi(-1)(-1)^m=1$. With this
+compatibility the rule
+\[
+ (v)\longmapsto \chi(v)(v/|v|)^m
+\]
+is well defined on principal ideals prime to $\mathfrak d$
+and extends to a unitary Hecke character $\psi_m$. Indeed on a
+representative of the nonprincipal class coprime to $\mathfrak d$
+we can take either square root of the prescribed value on its square.
+The extensions differ by the nontrivial ordinary class character
+$\xi$. Define, with $i=1,2$ and $U=Y,Z$ respectively,
+\[
+ P_U(\psi_m,t)=\frac1U\sum_{\mathfrak l\ {\rm nonprincipal\ prime}}
+   (\log N\mathfrak l)w_i(N\mathfrak l/U)
+    \psi_m(\mathfrak l)(N\mathfrak l/U)^{it}.
+\]
+The transform of the discrete part of $\nu$ is
+\[
+ \frac2{\phi(\mathfrak d)}
+   \sum_{\substack{\chi\bmod\mathfrak d\\\chi(-1)(-1)^m=1}}
+     \overline{\chi(h)}\,P_Y(\psi_m,t)P_Z(\psi_m,t).
+\]
+This uses $YZ=X$. Both factors change sign together if one
+changes the extension.
+
+\textbf{Cancellation and mean square.}
+Uniformly for $|m|+|t|\le X^2$ and each fixed $E>0$,
+\[
+ P_U(\psi_m,t)=
+ \mathbf1_{m=0,\ \chi=1}\frac{\varepsilon_\psi}{2}
+        \int_0^\infty w_i(s)s^{it}\,ds + O_E(L^{-E}).
+ \tag{11B.2}\label{tinypnt}
+\]
+Indeed the nonprincipal condition inserts $(1-\xi)/2$ in the
+prime sum. A trivial character among $\psi_m,\psi_m\xi$ occurs
+exactly for $m=0$ and $\chi=1$. The sign $\varepsilon_\psi$ is
+one or minus one according as the first or the second is trivial.
+The main terms in the product, with the factor $2/\phi(\mathfrak d)$,
+cancel the transform of the continuous part exactly. To see the
+constant, integrate radially with
+$dA(v)=d|v|^2\,d\arg(v)/2$. At $m=0$ the transform of
+$k(v)dA(v)$ equals half the product of the two displayed integrals,
+and at $m\ne0$ it vanishes.
+
+Here are the details of \eqref{tinypnt}. Apply the smooth explicit
+formula to the primitive character inducing each of the two
+characters, with radial shift $t$. If
+$\mathcal W(s)=\int_0^\infty w_i(u)u^{s-1}\,du$, the contribution
+from a nontrivial zero $\beta+i\gamma$ after normalization is
+bounded by
+\[
+ U^{\beta-1}|\mathcal W(\beta+i(\gamma+t))|
+   \ll_n U^{\beta-1}(1+|\gamma+t|)^{-n}.
+\]
+The simple pole at one, when present, gives $\mathcal W(1+it)$.
+These expressions follow by Mellin inversion of the logarithmic
+derivative, shifting to real part $-1/4$. Stirling's formula and
+the functional equation on that line give an error
+$O(U^{-5/4}L^{O(1)})$ in this frequency range. Possible terms
+at zero cost $O(U^{-1}L^{O(1)})$. The omitted proper prime powers
+cost $O(U^{-1/2}L^2)$, and removing Euler factors at primes of
+$\mathfrak d$ is negligible by the same estimates. The local
+zero count and the contour shift are as in
+\cite[Lemma~2.7 and (10)]{coleman}. For each character the number
+of nontrivial zeros per unit interval at height $v$ is
+$O(\log(3+|m|+|v|)+\log N\mathfrak d)$. At bounded heights the
+same bound follows from the logarithmic derivative at $2+iv$
+and the gamma factor.
+
+For $|\gamma|\le3X^2$, apart from a possible exceptional real
+zero with $m=0$, Coleman's zero-free region
+\cite[Theorem~2.5]{coleman} gives
+\[
+            1-\beta\gg L^{-2/3}L_2^{-1/3}.
+\]
+Indeed the finite conductor divides $\mathfrak d$, and the
+angular index in that theorem is the type $m$ divided by the
+number of units congruent to one at the conductor, either one or
+two. Its absolute value is at most $|m|$. Use conjugation at
+negative heights and the ordinary Hecke zero-free region for
+bounded archimedean parameters. The denominator in the cited
+region is thus at most a constant times
+$\max(\log N\mathfrak d,L^{2/3}L_2^{1/3})$.
+Since $\log U\ge L^{2/3}L_2^{4/3+\eta/2}$, summing the normalized
+contributions costs
+\[
+           \ll L^{O(1)}\exp(-c L_2^{1+\eta/2}).
+\]
+Larger ordinates are negligible by the local count and rapid
+decay. At $m=0$ and $|t|\le L^2$ we can instead apply the
+ray-class Siegel--Walfisz estimate of Section~\ref{transfer}
+and partial summation. All conductor, character-count and
+derivative losses are fixed powers of $\log U$. For $|t|>L^2$
+the possible exceptional zero contributes $O_n((1+|t|)^{-n})$.
+This proves \eqref{tinypnt} without any lower bound on the distance
+of that zero from one.
+
+We need a mean square bound as well, since the frequency box
+is much too large to integrate a uniform log-power error.
+For fixed $\chi$, write the compatible types as $m=m_0+2j$,
+$m_0\in\{0,1\}$. Choose $\lambda$ on all ideals extending
+$(v)\mapsto(v/|v|)^2$, and use
+$\psi_m=\psi_{m_0}\lambda^j$. Then for $T\ge1$,
+\[
+ \sum_{\substack{|m|\le T\\m\equiv m_0\bmod2}}
+              \int_{-T}^T|P_Z(\psi_m,t)|^2\,dt
+              \ll L^2(1+T^2/Z).
+ \tag{11B.3}\label{tinymean}
+\]
+To prove this, attach to each $\mathfrak q$ in the long sum
+the point
+$(\log(N\mathfrak q/Z),\arg\lambda(\mathfrak q))$
+on the real line times the circle. A generator $v$ of
+$\mathfrak r\mathfrak q$ satisfies
+$\lambda(\mathfrak r)\lambda(\mathfrak q)=(v/|v|)^2$.
+The points have mutual distance $\gg Z^{-1/2}$, since
+$|v|\asymp\sqrt Z$ and generators $v,v'$ of distinct ideals satisfy
+$\min(|v-v'|,|v+v'|)\ge1$.
+The logarithm of the norm and doubled angle are smooth coordinates
+up to sign on this normalized annulus.
+
+Majorize the intervals in $j,t$ smoothly at scale $T$.
+After expansion, integration in $t$ and Poisson summation in $j$,
+the kernel for points at distance $d$ is
+$O(T^2(1+Td)^{-4})$. By packing, each absolute row sum is
+$O(T^2+Z)$. The sum of the squared coefficients is
+$O(L^2/Z)$ by counting all ideals on the annulus. This gives
+\eqref{tinymean} by $2|uv|\le|u|^2+|v|^2$.
+
+Subtract the main product by first replacing the short factor
+using \eqref{tinypnt}, leaving the long polynomial intact.
+Use Cauchy--Schwarz for the character average. Sum
+\eqref{tinymean} on dyadic frequency ranges with the squared
+kernel bound. This gives for the short error times the long
+polynomial a squared norm
+\[
+       \ll_E L^{-2E+2}\bigl(1+\Delta^{-2}/Z\bigr)
+       \ll_E L^{-2E+2},
+       \qquad \Delta^{-2}/Z=L^{2J}Y/M=o(1).
+\]
+The short main term times the long error costs $O_E(L^{-2E})$
+in squared norm because it is supported at $m=0$ and decays
+rapidly in $t$. Beyond $|m|+|t|=X^2$ the kernel decay alone
+suffices, since $\Delta^{-1}\le X^{1/2} L^J$ and the two
+prime sums are trivially $O(L)$ each. Multiplicative Plancherel
+proves the claimed estimate for $\nu_\Delta$.
+
+\textbf{Returning to additive frequencies.}
+Now convolve additively with a smooth mass-one bump $\Phi_s$
+of radius $s=c\sqrt{M/X}\,L^{-B_0}$. Fix $c>0$ small enough
+that its Fourier transform has modulus at least $1/2$ for
+$|\zeta|_\infty\le\sqrt X R_0$. Young's inequality gives the
+required small $L^2$ norm for $\Phi_s*\nu_\Delta$.
+On the fixed annulus the multiplicative smoothing moves each
+point by $O(\Delta)$. In any disk of radius $2s$ the total
+variation of $\nu$ is $O(L^2s^2)$ by lattice packing, since
+$Xs^2\gg1$ and $B(b)\ll L^2$. As
+$\|\nabla\Phi_s\|_\infty\ll s^{-3}$, we obtain
+\[
+ \|\Phi_s*\nu-\Phi_s*\nu_\Delta\|_\infty
+                     \ll L^2\Delta/s\ll L^{2+B_0-J}.
+\]
+Both convolutions have support of bounded area. Take $J$ large
+in terms of $B_0,C$ and use additive Plancherel. Changing variables
+$\zeta=\sqrt X\beta$ in dimension two, the left side of
+\eqref{tinybox} is at most a constant times
+$X\|\Phi_s*\nu\|_2^2$. This proves \eqref{tinybox}.
+
+\textbf{The small summand.}
+For each parity use a weight $A(a)$ supported in $M/2<Na<M$.
+For $e=1$ take the two generators of $\mathfrak r\mathfrak q$
+with $\mathfrak q$ a nonprincipal prime, giving them weight
+$(\log N\mathfrak q)w_3(Na/M)$ with $w_3$ supported in $(1/2,1)$.
+For $e=0$ use one dyadic scale
+\[
+             \exp(\sqrt{\log M})\le U\le M^{1/3},\qquad V=M/U .
+\]
+Give the two generators of $\mathfrak p\mathfrak q$ for nonprincipal
+primes the weight
+\[
+ (\log N\mathfrak p)(\log N\mathfrak q)
+            w_3(N\mathfrak p/U)w_4(N\mathfrak q/V)
+\]
+where the supports in this case lie in $(1,1.1)$ and $(0.6,0.8)$.
+Thus $Na\equiv1-e\bmod2$.
+
+The mass $A_0=\sum_a A(a)$ satisfies $A_0\asymp M$ by the prime
+ideal theorem in the nonprincipal class. For each odd ideal
+$\mathfrak d$ of norm at most any fixed power of $L$, the mass
+in each unit class is $A_0/\phi(\mathfrak d)+O_E(ML^{-E})$
+for every fixed $E$. To see this fix the first nonprincipal
+ideal $\mathfrak f$, either $\mathfrak r$ or $\mathfrak p$.
+It is prime to $\mathfrak d$. In counting $\mathfrak q$ for which
+$\mathfrak f\mathfrak q$ has a generator in a specified unit class,
+multiply the corresponding ray class by the inverse class of
+$\mathfrak f$. Sum over the unit signs as in Section~\ref{transfer}.
+Ray-class Siegel--Walfisz and smooth partial summation give the
+assertion, since each logarithm of a prime scale dominates a
+positive power of $L$. The error is uniform in $\mathfrak f$
+and can be summed with its positive weight.
+
+Set $Q=L^{2B_0}$. Consider the boxes of sup radius $R_0$ about
+the additive characters $\theta$ of exact ideal conductor
+$\mathfrak d$ with $N\mathfrak d\le Q$. There are $O(Q^2)$
+such centers, since each ideal contributes at most
+$N\mathfrak d$ and the ideal count is linear. Their common
+rational denominators are at most $Q$ individually, hence the
+boxes are disjoint since $R_0=o(Q^{-2})$. Write
+$\widehat A(\alpha)=\sum_a A(a)\mathrm e(\alpha\cdot a)$,
+and similarly for $B$. Off these boxes,
+\[
+               |\widehat A(\alpha)|\ll_E ML^{-E}
+ \tag{11B.4}\label{tinyminor}
+\]
+for $B_0$ sufficiently large in terms of $E$. Indeed the indicated
+boxes include all centers of denominator at most $L^{B_0}$, since
+$N((q))=q^2$. Use the proof of Lemma~\ref{minor} at radius
+$\sqrt M$, enlarging the requested log saving since
+$\log M\ge L^{2/3}$.
+
+For $e=0$ only the separated bilinear estimate there is needed.
+Take $(x)=\mathfrak r\mathfrak p$,
+$(y)=\mathfrak r\mathfrak q$ and $a=xy/2$ with $x,y\in\mathfrak r$.
+Both scales exceed every fixed power of $L$ and the separated
+coefficients satisfy the stated square-sum bounds.
+For $e=1$ apply the ideal Vaughan identity there to the variable
+ideal $\mathfrak q$ with $(a)=\mathfrak r\mathfrak q$. Proper
+prime powers cost $O(\sqrt M L^2)$. Group the ideals as $I,J$,
+where $IJ$ must lie in the nonprincipal class. If $I$ is principal
+take $(x)=I$, $(y)=\mathfrak r J$. Otherwise take
+$(x)=\mathfrak r I$, $(y)=J$. In each case $a=xy$, and summing
+over both signs for $x,y$ then dividing by two counts each
+generator once. One variable runs over $\mathfrak r$ and the
+other over $R$. In fixed bases multiplication still has integral
+matrix, determinant comparable to the squared modulus of the
+multiplier and inverse norm comparable to its reciprocal modulus.
+The small-factor and bilinear estimates of Lemma~\ref{minor}
+therefore both apply. This proves \eqref{tinyminor}.
+
+\textbf{Inversion and the local factors.}
+All $b$ represented by $B$ are units modulo every conductor
+under consideration. On the box at $\theta$, summing
+\eqref{tinybox} over the unit classes and using the ideal
+Ramanujan sum replaces $\widehat B(\theta+\beta)$ by
+\[
+      \frac{\mu(\mathfrak d)}{\phi(\mathfrak d)}
+                    X\widehat k(\sqrt X\beta)
+\]
+with squared integral error $O_C(XL^{-C})$ for arbitrary $C$,
+after allowing for the fixed log powers in the number of classes.
+Here $\mu$ denotes the ideal M\"obius function. Multiply by
+$\widehat A(\theta+\beta)$ and invert. The total squared coefficient
+error is $\ll_E M^2 X L^{-E}$ by Parseval. Indeed on the boxes use
+$|\widehat A|\le A_0$ and sum over all centers. Off the boxes use
+\eqref{tinyminor} and $\sum B(b)^2\ll XL^4$. Choose the desired
+minor-arc saving first, then $B_0$, and finally a sufficiently
+large saving in \eqref{tinybox}.
+
+On the model terms replace $\widehat A(\theta+\beta)$ by
+$\widehat A(\theta)$ at a pointwise cost per box
+$O(M\sqrt{M/X})$. This follows from the bound $O(M\sqrt M)$
+on its first derivatives and the integrable first moment of
+$\widehat k$. Extend the integration in $\beta$ to the plane,
+with an error smaller than $ML^{-E}$ for any fixed $E$ by
+rapid decay. The inverse integral of
+$X\widehat k(\sqrt X\beta)$ at $z$ is $\sqrt5\,k(z/\sqrt X)$
+by the area convention. Only squarefree conductors contribute.
+Write $\mathfrak d'$ for their odd part. Up to $O_E(ML^{-E})$,
+equidistribution of $A$ gives $\widehat A(\theta)$ as $A_0$
+times
+\[
+      \frac{\mu(\mathfrak d')}{\phi(\mathfrak d')}
+         \begin{cases}
+          1 & \mathfrak r\nmid\mathfrak d,\\
+          (-1)^{1-e} & \mathfrak r\mid\mathfrak d .
+         \end{cases}
+\]
+The extra factor follows from the fixed parity of $a$.
+At $\mathfrak r$ the three signs from $B$, $A$ and inversion
+multiply to $(-1)(-1)^{1-e}(-1)^e=1$.
+
+For squarefree $\mathfrak j$ let $c_{\mathfrak j}(z)$ be the
+product over $\mathfrak p\mid\mathfrak j$ of $N\mathfrak p-1$
+if $\mathfrak p\mid(z)$, and $-1$ otherwise. This is the sum
+of the additive characters of exact conductor $\mathfrak j$ at
+$-z$, by the Chinese remainder theorem. Thus the weighted count is
+\[
+ \begin{aligned}
+ \sum_{a+b=z} A(a)B(b)
+   &=\sqrt5\,k(z/\sqrt X) A_0
+       \sum_{\substack{N\mathfrak d\le Q\\
+                        \mathfrak d\ {\rm squarefree}}}
+         \frac{c_{\mathfrak d'}(z)}{\phi(\mathfrak d')^2}
+     +\mathcal E(z),\\
+ \sum_z|\mathcal E(z)|^2 &\ll_E M^2 X L^{-E},
+ \end{aligned}
+\]
+where the error sum is on the indicated annulus of parity $e$.
+All the pointwise errors above can absorb the $O(Q^2)$ centers.
+
+Extending the conductor sum to infinity gives
+\[
+       2\prod_{\mathfrak p\ne\mathfrak r}
+        \left(1+\frac{c_{\mathfrak p}(z)}
+                         {(N\mathfrak p-1)^2}\right)\gg1.
+\]
+The bound follows by replacing each numerator by $-1$.
+The absolute tail has mean $O(Q^{-1/2})$ over the targets.
+Indeed $|c_{\mathfrak j}(z)|\le
+\sum_{\mathfrak l\mid\mathfrak j,\,\mathfrak l\mid(z)}N\mathfrak l$.
+There are $O(X/N\mathfrak l)$ targets in $\mathfrak l$, none for
+$N\mathfrak l>X$. Thus the mean is at most a constant times
+\[
+    \sum_{N\mathfrak j>Q/2}\frac{\tau(\mathfrak j)}
+                                  {\phi(\mathfrak j)^2}
+       \ll Q^{-1/2},
+\]
+by the ideal divisor bound and
+$\phi(\mathfrak j)\gg_\epsilon (N\mathfrak j)^{1-\epsilon}$.
+Here the factor two in the product and the halved cutoff in the
+tail account for both choices at $\mathfrak r$.
+
+\textbf{Removing the weights.}
+By Markov's inequality, outside $O_{\eta,D}(XL^{-D})$ targets
+the weighted count is $\gg M$ in every chosen dyadic box.
+Indeed choose $E,B_0>D+4$ with the extra room required above,
+and use a union bound over $O(L^2)$ pairs of dyadic scales.
+The weight of $b$ is $O(L\log Y)$. That of $a$ is $O(\log M)$
+for odd targets and $O(\log M\log U)$ for even targets.
+The smaller prime of each two-prime product fixes its dyadic box
+by the open supports, so there is no repetition.
+Summing $1/\log Y$ over the indicated dyadic scales gives
+$\gg_\eta L_3$, since the ratio of the endpoint logarithms
+is at least $L_2^{\eta/2}/3$. If $\log M\ge L^{2/3+\eta}$,
+this sum is $\gg_\eta L_2$. In the even case the sum of
+$1/\log U$ is $\gg\log\log M\gg L_2$. Finally the product
+of two nonprincipal primes has an irreducible generator since
+neither prime is principal. This proves the theorem.
+\end{proof}
+
+In particular one may take
+$M=\exp(L^{2/3}L_2^{4/3+\eta})=X^{o(1)}$.
+This gives density one at subpower cost. It leaves open how
+close to the positive-proportion scales of Section~11A one
+can go while retaining density one.

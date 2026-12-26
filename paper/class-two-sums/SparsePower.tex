@@ -1,0 +1,551 @@
+\section{A power saving on the sparse families}\label{sparsepower}
+
+In this section we prove a quantitative strengthening of
+Theorem~\ref{poly}. We separate the cases of small and large
+exceptional conductor by varying the denominator cutoff. We
+keep all angular frequencies in the prime sums up to a small
+power, since we need a correlation at a possibly nonzero translate.
+
+\begin{thm}\label{ppower}
+Under the hypotheses of Theorem~\ref{poly} there is a
+$\delta>0$ depending only on $d_1,d_2,a_1,a_2,C$ with the
+following property. For each fixed $\epsilon>0$ and sufficiently
+large $Y$, all but $O(M_1M_2Y^{-\delta})$ of the parameter pairs
+with $H(m,n)$ odd give at least $Y^{2-\epsilon}$
+representations of the stated prime element type with both
+summands of size $\asymp Y$.
+
+In particular, for fixed $P,C$ as in Corollary~\ref{anydegree}
+there is a $\delta>0$ such that, uniformly for $c\in R$ with
+$|c|\le CY$, all but $O_{P,C}(Y^{2/d-\delta})$ of the parameters
+$t\in R$ with $|t|\le Y^{1/d}$ give a constant term $P(t)+c$
+for which every series splits. For odd values outside the
+exceptional set the same lower bound on representations holds
+for each fixed $\epsilon>0$ and sufficiently large $Y$.
+\end{thm}
+
+The exceptional parameters may depend on the translate. The
+saving can be very small and the threshold is ineffective. We
+retain Theorem~\ref{poly} for its larger representation count
+outside a larger exceptional set. In the proof write $z$ for
+the target value $H(m,n)$ and use $H$ for a cutoff.
+
+\subsection{A power cutoff}
+
+Let $H_0=Y^\alpha$ with $0<\alpha<1/1000$ sufficiently small.
+For $H=Y^b$, $0<b\le\alpha$, take as major boxes the points of
+sup distance at most $H/Y$ from additive characters of conductor
+$\mathfrak d$ with $N\mathfrak d\le H$. The centers have rational
+denominator at most $H$, so the boxes are disjoint for large $Y$.
+Indeed distinct centers are separated by at least $H^{-2}$.
+These boxes include the boxes of radius $\sqrt H/Y$ at rational
+points of denominator $q\le\sqrt H$ because $(q)\subseteq\mathfrak d$
+implies $N\mathfrak d\le q^2$.
+
+The proof of Lemma~\ref{minor} yields on the complement
+\begin{equation}\label{minorP}
+                  |U|\ll Y^2 H^{-1/10000}.
+\end{equation}
+Indeed replace the occurrences of $L^a$ in the choices of scales
+and thresholds there by $D_0=H^{1/5000}$. The small ideal cutoff
+is $D_0^{400}$ and the denominators from the first two terms
+are $O(D_0^{800})<\sqrt H$. In the bilinear term the two lengths
+are $\gg D_0^{200}$. The proof with a threshold $D_0^{-1}$ gives
+a denominator at most $D_0^7$ and distance $O(D_0^8/Y)$.
+More explicitly the difference lower bound in that proof is
+$\gg H_2^2 D_0^{-2}L^{-6}$ with $H_2$ the second bilinear
+length. Thus at least $H_2^2D_0^{-4}$ differences lie within
+the required tolerance. The two small-ideal terms are
+$O(Y^2L^3D_0^{-20})$ and the dyadic sum of the bilinear
+bounds is $O(Y^2L^2D_0^{-1})$. Here $L=\log Y$ and $b$ is
+fixed before passing to the limit. These give \eqref{minorP}
+since $D_0^{-1/2}=H^{-1/10000}$.
+
+Use smooth radial weights $0\le W_0,W_1\le1$ compactly supported
+in fixed annuli away from zero. Put $R_*=3(C+1)$, choose
+$W_1\not\equiv0$ supported on $R_*<|w|<2R_*$, and take
+$W_0=1$ throughout $R_*-C\le|w|\le2R_*+C$.
+Thus for $|z|\le CY$ we have $W_0(z/Y-w)=1$ wherever
+$W_1(w)\ne0$.
+Write $I_0=R,\ I_1=\mathfrak r$, $n_j=NI_j$ and
+\[
+ U_j(\xi)=\sum_{\substack{x\in I_j\\(x)I_j^{-1}=\mathfrak p\
+                       {\rm prime}}}
+    (\log N\mathfrak p)W_j(x/Y)e(\xi\cdot x).
+\]
+Thus $U_0$ is the sum in \eqref{minorP}. By \eqref{highmoment}
+and the same H\"older inequality as in Theorem~\ref{poly}, the
+sum of the absolute minor contributions over the parameter box is
+\begin{equation}\label{smallsparse}
+ \sum_{m,n}\left|\int_{\rm minor}U_0(\xi)U_1(\xi)
+                 e(-\xi\cdot z)\,d\xi\right|
+ \ll Y^2 M H^{-1/(20000s)},\qquad M=M_1M_2 .
+\end{equation}
+Here $s$ is fixed by \eqref{highmoment}. Both second norms
+are $O(YL)$ and the saving $H^{-1/(10000s)}$ from
+\eqref{minorP} absorbs the logarithmic losses.
+
+\subsection{Zero estimates including angular characters}
+
+Use primitive unitary Hecke characters $\chi$ of
+$K=\mathbb Q(\sqrt{-5})$, normalized to be trivial on the
+positive real subgroup at infinity. Write $k=k_\chi\in\mathbb Z$
+for the angular frequency, with convention
+$\chi((x))=\chi_f(x)(x/|x|)^k$ on elements prime to the
+conductor $f$. Use all
+\[
+                 Nf\le H_0,\quad |k|\le H_0^2,\quad
+                  |\Im\omega|\le H_0^2
+\]
+in counting nontrivial zeros $\omega$ of their $L$-functions.
+There may be one simple exceptional real zero $\beta_1$ of a
+nontrivial real character $\psi$ of frequency zero.
+Put $\Delta=\min(1,(1-\beta_1)\log Y)$ if present and $1$
+otherwise. For any prescribed $c>0$, by choosing $\alpha$
+small enough we have
+\begin{equation}\label{zerosP}
+       \sum_{\chi}\ \sum_{\omega\ne\beta_1}^{\prime}
+                Y^{\Re\omega-1}\le c\Delta^2 .
+\end{equation}
+The prime on this sum indicates the stated cutoffs. Only the
+one specified occurrence of $\beta_1$ is excluded.
+
+Here and subsequently we use the standard analytic properties
+in \cite[Section 2.1]{pden}. In our case the complex gamma
+factor is $\Gamma_{\mathbb C}(s+|k|/2)$. The conductor
+at height $t$ is $\asymp 20Nf(3+|k|+|t|)^2$ with the normalization
+of \cite[(2.2)]{pden}. Thus the analytic conductors in the family
+are $O(H_0^6)$ even at the indicated heights.
+The log-free density estimate \cite[Theorem 1.2]{pden} with
+$n=1$, conductor cutoff $O(H_0^6)$ and height $H_0^2$ gives
+$O(\exp(Cu))$ zeros with $(1-\Re\omega)\log H_0\le u$,
+$u\ge0$. These are $\mathrm{GL}_1$ characters with the required
+archimedean normalization. Use real-part threshold
+$\max(0,1-(u+1)/\log H_0)$ to handle the strict inequality
+in the zero count.
+Multiplicity can also be bounded by $O(1+u)$ from the
+real-part formula below, evaluated at real part
+$1+(1+u)/\log H_0$ at the ordinate of the zero for
+$u+1\le\log H_0$, and by the unit-interval count otherwise.
+
+We include details about repulsion to handle the angular frequencies.
+For the primitive functions and their pairwise products, possibly
+induced to a common modulus of norm at most $H_0^2$, write
+$A_\chi(\sigma,t)=-\Re(L'/L)(\sigma+it,\chi)$. For
+$1<\sigma\le2$,
+\[
+ A_\chi(\sigma,t)
+ \le \mathbf1_{\chi=1}\Re\frac1{\sigma-1+it}
+   -\sum_\omega\Re\frac1{\sigma+it-\omega}
+   +O(\log(H_0(2+|t|))).
+\]
+Here principal characters are identified by their primitive part.
+To see this, first take the primitive part. The completed
+function with the poles removed has order one and equals a
+constant of modulus one times its conjugate at $1-\bar s$.
+Consequently on the central line the logarithmic derivative
+has zero real part off the zeros. The real parts of the zero
+terms $1/(s-\omega)$ in the Hadamard formula are absolutely
+summable there and cancel in pairs $\omega,1-\bar\omega$.
+This determines the constant in the real-part formula.
+The gamma logarithmic derivative costs the indicated logarithm
+by Stirling, and removed Euler factors cost $O(\log H_0)$.
+At $\sigma=2$ we get $O(\log(H_0(2+|t|)))$ zeros per unit
+interval. At $1<\sigma\le2$ use also
+$|A_\chi|\le-\zeta_K'/\zeta_K(\sigma)\ll1/(\sigma-1)$.
+
+For a sufficiently small constant $c_1>0$ there is at most
+one zero within our height and conductor cutoffs with
+$(1-\Re\omega)\log H_0<c_1$.
+Indeed take $\sigma=1+10c_1/\log H_0$, $t=\Im\omega$, and use
+\[
+            3A_1(\sigma,0)+4A_\chi(\sigma,t)
+                         +A_{\chi^2}(\sigma,2t)\ge0
+\]
+by Euler products and $3+4\cos v+\cos(2v)\ge0$.
+In units $(\log H_0)/(10c_1)$ the negative term is at least
+$40/11$. For nonreal $\chi$ or $|t|\ge100c_1/\log H_0$
+the pole costs at most $3+4/101+1/401$. This is impossible.
+The principal character has no zero near its fixed pole.
+For real nonprincipal characters at smaller ordinates take
+$\sigma=1+1000c_1/\log H_0$. Two zeros for one character
+contradict $A_1+A_\chi\ge0$ at $t=0$, as each contributes
+more than $0.9/(\sigma-1)$. This also excludes nonreal conjugate
+zeros and multiplicity. For two different real characters use
+$A_1+A_\chi+A_{\chi'}+A_{\chi\chi'}\ge0$, where the last
+product is nonprincipal. This proves uniqueness and reality.
+
+When $\psi$ exists, put $\lambda_1=(1-\beta_1)\log H_0$.
+For any other zero $\omega$ in the family with $\Re\omega\ge1/2$
+we claim that
+\[
+ (1-\Re\omega)\log H_0\ge
+          \max(c_1,c_2\log(c_3/\lambda_1))
+\]
+with fixed $c_2,c_3>0$. Form the four functions
+\[
+ \zeta_K(s),\quad L(s,\psi),\quad
+ L(s+it,\chi),\quad L(s+it,\psi\chi),\qquad t=\Im\omega ,
+\]
+using the Euler product of the pointwise character product
+in the last factor, retaining missing factors as missing.
+The negative logarithmic derivative of their product has
+Dirichlet coefficients with nonnegative real parts, by
+$(1+\psi(\mathfrak p)^j)(1+\Re(\chi(\mathfrak p)^j
+ (N\mathfrak p)^{-ijt}))\ge0$. At $s=2$ take its derivative
+of order $2m-1$, multiply by $-1/(2m-1)!$, and use Hadamard
+factorization of the uncompleted functions after removing poles.
+These are entire of order at most one after the pole removal,
+by the completed factorization and the reciprocal gamma factors.
+The derivative kills the constant terms in the logarithmic
+derivatives. Positivity gives
+\[
+ \Re\sum_{\xi\ {\rm zero}}(2-\xi)^{-2m}
+ \le\Re\sum_{\xi\ {\rm pole}}(2-\xi)^{-2m}.
+\] Here zeros include the trivial
+ones and those of removed Euler factors, and shifts are included
+in $\xi$. Pair the pole at one with the exceptional zero. If the
+shifted pair has a pole (when $\chi=1$ or $\psi$), pair it with
+the shifted exceptional zero as well. The chosen occurrence of
+$\omega$ in the third factor is not removed in this operation.
+Each difference costs at most $2m(1-\beta_1)$ by integration.
+
+List $z_j=(2-\xi)^{-2}$ for the remaining zeros with a largest
+modulus first. Then $\sum |z_j|\ll\log H_0$ by the unit-interval
+bound, the gamma factors, and the $O(\log H_0)$ zeros per unit
+interval contributed by the removed factors. Moreover
+$|z_1|\ge(2-\Re\omega)^{-2}\ge4/9$, since the shift moves
+the chosen zero to $\Re\omega$. Apply the Lagarias--Montgomery--Odlyzko
+power sum inequality \cite[Theorem 6.1]{ppowersum} with its
+auxiliary parameter equal to one. It yields an integer
+$1\le m\le13\sum_j|z_j|/|z_1|\ll\log H_0$ with
+\[
+   4m(1-\beta_1)\ \ge\ \Re\sum z_j^m
+           \gg |z_1|^m\ge\exp(-2m(1-\Re\omega)).
+\]
+This proves the stated repulsion, including for nonzero angular
+frequency.
+
+For clarity, the standard ineffective lower bound
+\begin{equation}\label{siegelP}
+                \Delta\gg_\epsilon Y^{-\epsilon}
+                   \qquad(\epsilon>0)
+\end{equation}
+already follows from the mean theorem used in
+Section~\ref{transfer}. Write $F=Nf_\psi$ and fix any $e_0>0$.
+For $t\ge\exp(F^{e_0})$ sufficiently large,
+the prime ideal count twisted by $\psi$ is $O_{e_0}(t/\log^3 t)$.
+Indeed sum the individual ray class discrepancies in
+\cite[Theorem 2.2]{akbary} over $O(F)$ classes, increasing
+the log saving, as $F\le(\log t)^{1/e_0}$. The principal term
+cancels. Thus $|A_\psi(\sigma,0)|\ll_{e_0}1+F^{e_0}$
+uniformly for $1<\sigma\le2$, by partial summation above the
+cutoff and the prime ideal theorem below it. Prime powers give
+a bounded contribution. The real-part inequality, with its
+logarithm here $O(\log(2F))$ by the same argument, now implies
+$(1-\beta_1)^{-1}\ll_{e_0}1+F^{e_0}$ by taking $\sigma$
+down to one. This proves \eqref{siegelP}.
+
+Let $u_0$ be the above maximum if the exceptional zero occurs,
+and $c_1$ otherwise. Grouping the zeros with real part at
+least $1/2$ and $(1-\Re\omega)\log H_0\ge u_0$ in intervals
+of length one gives an upper bound
+\[
+      \ll\sum_{j\ge0}\exp(C(u_0+j+1)-(u_0+j)/\alpha).
+\]
+For sufficiently small $\alpha$ this is at most an arbitrarily
+small constant times $\min(1,\lambda_1^2)$ in the exceptional
+case, and an arbitrarily small constant otherwise. Use half of
+$u_0$ for the fixed saving and the other half for the logarithm
+of $1/\lambda_1$. Zeros to the left of the half line contribute
+$O(H_0^{7}Y^{-1/2})$. Indeed for each frequency the
+$O(H_0)$ possible conductor ideals admit $O(H_0)$ characters
+each by the ray class count, and there are $O(H_0^2)$ frequencies.
+Use the unit-interval count up to height $H_0^2$.
+This is absorbed by \eqref{siegelP}, proving
+\eqref{zerosP}.
+
+\subsection{Expansion of the two prime sums}
+
+Use coordinates $w=w_1+w_2\sqrt{-5}$ on $\mathbb C$ with
+$dw=dw_1\,dw_2$. For an ideal $e$ let $\mathcal U_j(e)$ consist
+of the generating residues of the rank-one module $I_j/e I_j$,
+equivalently those $x$ for which $(x)I_j^{-1}$ is prime to $e$.
+It has size $\phi(e)$ since $I_j$ is locally free of rank one.
+For $f=f_\chi$ and a generator $x$ modulo $f I_j$, define
+\[
+ \chi_j(x)=\chi((x)I_j^{-1})(x/|x|)^{-k_\chi}.
+\]
+Use any nonzero lift. For two lifts $x,x'$ we have
+$x'/x\equiv1\bmod f$ locally at the primes of $f$, even when
+they divide $I_j$, since $x$ generates $I_j$ there.
+Thus the definition is independent of the lift. In particular,
+$\chi_j(ux)=\chi_f(u)\chi_j(x)$ for $u$ a unit modulo $f$.
+On choosing a reference generator modulo $fI_j$, this function
+is a product of the local characters of $\chi_f$ times a
+constant of modulus one independent of all larger moduli.
+For $f=R$ it is constant on the singleton quotient. For a character $\theta$ of additive
+conductor $\mathfrak d$ put $e_j=\mathfrak d/(\mathfrak d,I_j)$
+and
+\[
+ A_j(\theta,\chi)=
+  \mathbb E_{x\in\mathcal U_j(e_j)}
+       e(\theta\cdot x)\overline{\chi_j(x)}
+                 \qquad(f\mid e_j),
+\]
+zero otherwise. Here $\theta$ is identified with its frequency.
+
+For $|\beta|_\infty\le H$ we use the expansion
+\begin{align}
+ \frac{U_j(\theta+\beta/Y)}{Y^2}
+   &=\frac{\sqrt5}{\pi n_j}
+       \sum_\chi A_j(\theta,\chi)
+        \sum_{\omega}^\dagger \epsilon_\omega
+              (Y^2/n_j)^{\omega-1}
+          \widehat V_{j,\chi,\omega}(\beta)+O(Y^{-1/2}),
+            \label{pexpansion}\\
+ V_{j,\chi,\omega}(w)&=W_j(w)
+        (w/|w|)^{-k_\chi}|w|^{2\omega-2}.\notag
+\end{align}
+The dagger includes the pole $\omega=1$ of the principal function
+with sign $+1$ and all indicated nontrivial zeros with sign $-1$,
+using the same family and height cutoffs as in \eqref{zerosP}.
+The transform uses positive exponent and the above coordinates.
+
+To check the angular signs and constants, write
+\[
+ W_j(w)e(\beta\cdot w)=\sum_{k\in\mathbb Z}g_k(|w|)(w/|w|)^k,
+ \qquad
+ g_k(r)=\frac1{2\pi}\int_0^{2\pi}
+ W_j(re^{i\phi})e(\beta\cdot re^{i\phi})e^{-ik\phi}\,d\phi .
+\]
+The dot product uses coordinates in the basis $1,\sqrt{-5}$.
+At frequency $k$ expand
+$e(\theta\cdot x)$ on the finite set of generating residues.
+A unit character $\lambda\bmod e_j$ compatible with
+$\lambda(-1)=(-1)^k$ extends on ideals by
+$(x)\mapsto\lambda(x)(x/|x|)^k$ on the principal subgroup
+prime to $e_j$. It has exactly two extensions to the ideal
+group prime to $e_j$, differing by the ordinary class character.
+Indeed that subgroup has index two and one chooses a square
+root of the prescribed value on the square of a representative.
+Equivalently use their unique primitive characters with conductor
+dividing $e_j$. On primes in our support none of the Euler
+factors at $e_j$ occur. The sum of the two extensions with
+the respective coefficients $A_j$ vanishes unless $I_j\mathfrak p$
+is principal. In the class-character twist the ratio is the
+ordinary character of $\mathfrak p I_j$. In the principal case
+the two contributions are equal. On choosing a generator $x$
+of $I_j\mathfrak p$ we have $\chi(\mathfrak p)=
+\chi_j(x)(x/|x|)^k$. The sum of
+$A_j(\theta,\chi)\chi_j(x)$ over one extension of each compatible
+$\lambda$ is the finite Fourier projection of $e(\theta\cdot x)$
+onto parity $(-1)^k$. Indeed the $x$-independent phases cancel
+between $A_j$ and $\chi_j(x)$. The factor two from the
+extensions recovers both generators $x,-x$. Thus the sum of
+$A_j(\theta,\chi)\chi(\mathfrak p)$ over the characters of
+frequency $k$ is
+\[
+ (x/|x|)^k\big(e(\theta\cdot x)+(-1)^k e(-\theta\cdot x)\big).
+\]
+This also verifies the normalization when the two generators
+agree modulo $e_j I_j$.
+
+For each such character the radial test on prime ideal norms
+is $g_k(\sqrt{N\mathfrak p/B_j})$ where $B_j=Y^2/n_j$.
+Its Mellin transform before dilation is
+\[
+ G_k(s)=\int_0^\infty g_k(\sqrt u)u^{s-1}\,du
+     =\frac{\sqrt5}{\pi}
+        \int_{\mathbb C} W_j(w)e(\beta\cdot w)
+                 (w/|w|)^{-k}|w|^{2s-2}\,dw.
+\]
+Here $u=|w|^2$ and $dw=du\,d\phi/(2\sqrt5)$. In particular,
+$B_j^\omega/Y^2=n_j^{-1}B_j^{\omega-1}$ gives the factor
+$1/n_j$ in \eqref{pexpansion}. On
+$-1/4\le\Re s\le2$ it is bounded, and for each fixed $l$
+it is $O_l((1+H)^l(1+|k|+|\Im s|)^{-l})$ by integration
+by parts in the angle or log radius.
+
+Truncate the angular expansion at $H_0^2$. Its omitted tail
+before the ideal expansion costs an arbitrary power saving by
+the same integration by parts. In fact the sum over
+$|k|>H_0^2$ at a fixed radius costs $O_l(H_0^{2-l})$, since
+$H\le H_0$ and $l$ can be taken arbitrarily large. For each retained term apply
+Mellin inversion to $-L'/L(s,\chi)G_k(s)B_j^s$ on $\Re s=2$,
+and shift to $\Re s=-1/4$. The pole and nontrivial zeros give
+the terms of \eqref{pexpansion}. A possible residue at zero
+costs $O(1)$ before normalization. On the shifted line the
+functional equation bounds the logarithmic derivative by
+$O(\log(H_0(2+|\Im s|)))$. The horizontal edges may be taken
+at heights at distance $\gg1/\log(H_0(2+|\Im s|))$ from
+zero ordinates by the unit-interval count. There the derivative
+ratio is $O(\log^2(H_0(2+|\Im s|)))$, by subtracting the
+Hadamard formula at $2+i\Im s$ and summing inverse squares for
+the distant zeros. Thus the edges disappear. Zeros beyond height
+$H_0^2$ cost an arbitrary power saving after normalization, by
+taking $l$ large depending on $\alpha$. The shifted integral
+before normalization is $O(Y^{-1/2}H_0^2\log^2 Y)$ by the
+transform bound. Removing higher prime powers costs $O(Y\log^2 Y)$
+per character. For fixed $\theta$ there are $O(H_0^3)$
+characters in use by the index-two description. These estimates
+prove the uniform error stated in \eqref{pexpansion} for small
+$\alpha$.
+
+\subsection{A uniform bound for the arithmetic factors}
+
+For $z$ odd with $|z|\le CY$ write
+\[
+ \mathcal K_H(z;\chi,\chi')=
+    \sum_{N\mathfrak d\le H}
+       \sum_{\operatorname{cond}\theta=\mathfrak d}
+       e(-\theta\cdot z)A_0(\theta,\chi)A_1(\theta,\chi').
+\]
+Denote the positive product from Theorem~\ref{odd} by
+$\mathfrak S(z)=\prod_{\mathfrak p}(1+u_{\mathfrak p}(z))\gg1$.
+Uniformly in the characters,
+\begin{equation}\label{Kabsolute}
+                   |\mathcal K_H|\ll\mathfrak S(z).
+\end{equation}
+We give the details also for the completed coefficient
+$\mathcal K_\infty$. For each finite prime $\mathfrak p$ take
+independent $x_j$ uniformly distributed among local generators of
+$I_j$ (normalized Haar measure restricted to generators).
+Write $n=N\mathfrak p$. By the Chinese remainder theorem, up to
+the constant phases in $\chi_j$, the coefficient at $\mathfrak d$
+is a product of local factors. At $\mathfrak p^m$ the factor is
+the expectation of the two conjugate local characters times
+\[
+ n^m\mathbf1_{x_0+x_1\equiv z\bmod\mathfrak p^m}
+ -n^{m-1}\mathbf1_{x_0+x_1\equiv z\bmod\mathfrak p^{m-1}}
+\]
+for $m\ge1$, and at $m=0$ simply the character expectation.
+This follows by subtracting the character sums of orders dividing
+successive ideals. If a conductor does not divide the relevant
+module modulus, the extra digits average to zero.
+
+A generating residue with a nontrivial character of local conductor
+exponent $a$ contributes only at additive level $a$ in a local
+generator coordinate. Lower levels vanish by primitivity, higher
+ones by averaging a last digit. With trivial character only levels
+zero and one can contribute. For $x_0$ the level is $m$, and
+for $x_1$ it is $m$ off $\mathfrak r$ and $\max(0,m-1)$ at
+$\mathfrak r$. Hence at any prime where at least one character
+ramifies there is at most one nonzero local term. By telescoping,
+its modulus is bounded by the unweighted density of the congruence
+at all sufficiently high levels, namely $1+u_{\mathfrak p}(z)$.
+At the other primes the two terms are precisely $1,u_{\mathfrak p}(z)$
+apart from constant phases, by counting unit residues as in
+Theorem~\ref{odd}. In particular at $\mathfrak r$ the total
+unweighted density is two for odd $z$. Replacing $1+u$ by
+$1+|u|$ over unramified primes costs a bounded factor, since the
+negative terms are $-1/(n-1)^2$ at $n\ge3$. This proves
+\eqref{Kabsolute} by summing absolute values over ideals. We also have
+$\mathfrak S(z)\ll Y^{o(1)}$ by the divisor bound, since $z$
+is nonzero and $Nz\ll Y^2$.
+
+Equivalently $\mathcal K_\infty/\mathfrak S(z)$ is the expectation
+of $\overline{\chi_0(x_0)\chi'_1(x_1)}$ under the product of
+local laws conditioned on $x_0+x_1=z$, where subscripts here
+denote the module functions. For any finite set of conductor
+digits these laws are obtained by imposing the equality modulo
+a sufficiently high power, then retaining those digits. The laws
+stabilize since the free higher digits of $x_0$ are uniform.
+More explicitly, each lift of the $x_1$ digits beyond the
+specified precision permits exactly one lift of $x_0$ preserving
+the sum. Normalization divides the telescoped local expectation
+by $1+u_{\mathfrak p}(z)$. The phases in the module functions
+are retained in this description.
+It is a probability law independent of which characters are
+tested.
+
+If $Nf_\chi,Nf_{\chi'}\le H^{1/8}$, then
+\begin{equation}\label{Ktail}
+   \mathcal K_H=\mathcal K_\infty+O(H^{-3/16}Y^{o(1)}).
+\end{equation}
+Indeed the forced part of $\mathfrak d$ at ramified primes
+has norm at most $2Nf_\chi Nf_{\chi'}\le2H^{1/4}$.
+The remaining squarefree factors of an omitted term have
+product norm greater than $H^{3/4}/2$. Weight their absolute
+terms by the fourth root of this norm. The resulting Euler
+product is $Y^{o(1)}$, as the primes dividing $(z)$ cost at
+most $\prod_{\mathfrak p\mid(z)}(1+O(n^{-3/4}))=Y^{o(1)}$
+and the rest converge absolutely. The product of the ramified
+bounds is likewise $Y^{o(1)}$.
+
+\subsection{Lower bound and conclusion}
+
+Choose $H=H_0$ unless there is an exceptional character of
+conductor norm greater than $H_0^{1/8}$. In that case choose
+$H=H_0^{1/16}$, so that this character does not occur in
+either prime sum on the major boxes. Use the zero bounds
+throughout for the original family at $H_0$.
+
+Insert \eqref{pexpansion} in the major integral for
+$U_0U_1$ at $z$, and divide the result by $Y^2$.
+There are $O(H^2)$ centers, each contributing an integral
+over $|\beta|_\infty\le H$ after rescaling. The errors are
+$O(H^4Y^{-1/2}\log^2Y)$ by the trivial bound on $U_j/Y^2$.
+For each pair of spectral terms the remaining expression is
+the product of the two fixed leading constants in
+\eqref{pexpansion}, their signs and powers, the coefficient
+$\mathcal K_H$, and
+\[
+ \int_{|\beta|_\infty\le H}
+     \widehat V_{0,\chi,\omega}(\beta)
+     \widehat V_{1,\chi',\omega'}(\beta)
+           e(-\beta\cdot z/Y)\,d\beta.
+\]
+By Cauchy--Schwarz and Plancherel this integral is $O(1)$
+independently of the zeros and the angular frequencies.
+It is essential here to integrate the product before taking
+bounds on individual frequencies. By \eqref{Kabsolute} and
+\eqref{zerosP}, all terms with a zero other than the exceptional
+one cost $O(c\Delta^2\mathfrak S(z))$ in total, since
+$|(Y^2/n_j)^{\omega-1}|\le 2Y^{\Re\omega-1}$ and the total
+absolute weight including the pole and possible exceptional
+zero is bounded.
+
+For the remaining terms use \eqref{Ktail} and extend the integrals
+to the plane, with error $O(H^{-3/16}Y^{o(1)})$ in all by uniform
+smoothness of these radial functions. Put $w_0=w$, $w_1=z/Y-w$.
+Fourier inversion and the probability description after
+\eqref{Kabsolute} give their contribution as
+\[
+ \frac{5\mathfrak S(z)}{\pi^2 n_0 n_1}
+ \int_{\mathbb C}W_0(w_0)W_1(w_1)\,
+     \mathbb E_z\prod_{j=0}^1
+       \left(1-\psi_j(x_j)
+       (Y^2 |w_j|^2/n_j)^{\beta_1-1}\right)dw.
+\]
+If no exceptional term is included both factors are one.
+Otherwise each $\psi_j$ takes real values $\pm1$, including
+its constant phase. On the supports each parenthesis is
+$\gg\Delta$ since $Y^2|w_j|^2/n_j\ge Y$ for large $Y$.
+In fact $1-\exp(-(1-\beta_1)\log Y)\ge(1-e^{-1})\Delta$.
+The integral of the two original weights is
+$\int W_1(w)\,dw>0$ uniformly over $|z|\le CY$ by the support
+choices. This yields
+a lower bound $\gg\Delta^2\mathfrak S(z)$. Choose $c$ sufficiently
+small in terms of the fixed weights first and then $\alpha$
+sufficiently small. The power errors are negligible by
+\eqref{siegelP}. We conclude that the real part of the original
+major integral is $\gg Y^2\Delta^2$ for every such odd $z$.
+
+Finally let $\kappa=\alpha/(320000s)$. In either choice of $H$,
+\eqref{smallsparse} is $O(Y^{2-\kappa}M)$.
+The number of parameter pairs losing half the major lower bound
+is $O(MY^{-\kappa}\Delta^{-2})\ll MY^{-\kappa/2}$, by
+\eqref{siegelP} with exponent $\kappa/4$.
+All remaining odd targets have $\gg Y^2\Delta^2/(\log Y)^2$
+representations after removing the prime weights. By
+\eqref{siegelP} this exceeds $Y^{2-\epsilon}$ for every fixed
+$\epsilon>0$ for large enough $Y$. In particular one may take
+$\delta=\kappa/2$ in Theorem~\ref{ppower}, decreasing it if needed.
+For the one-variable assertion use the basis $1,v$ in
+Corollary~\ref{anydegree} and enlarge $Y$ by a fixed factor
+depending on $P,C$. Then $M\asymp_{P,C}Y^{2/d}$.
+The even terms are covered by Theorem~\ref{even} and the other
+nonexceptional terms by the indicated prime representations.
+This finishes the proof.
+\hfill$\square$

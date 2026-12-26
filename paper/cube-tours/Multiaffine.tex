@@ -1,0 +1,59 @@
+\newpage\subsection*{A multiaffine bound on the continuous cube}
+
+We use one more estimate in dimensions 13 and 14. It adapts the positivity
+argument of Delsarte~\cite{D} to real coordinates. Write $e_j$ for
+the elementary symmetric polynomial of degree $j$, with $e_0=1$.
+Take $c_j\ge0$, $c_0>0$, and set
+\[
+ G(p)=\sum_{j=0}^d c_j e_j(1-2p_1,\dots,1-2p_d).
+\]
+We claim
+\begin{equation}\label{multi}
+ G(p)\le0\quad\text{whenever }p\in[0,1]^d,\ \sum p_j^2\ge dt^2
+ \qquad\Longrightarrow\qquad
+ P_d(t)\le G(0)/c_0.
+\end{equation}
+
+For two points $x,y$ of a separated set take
+$p_j=x_j+y_j-2x_jy_j$. This lies in $[0,1]$, is at least
+$|x_j-y_j|$, and satisfies
+$1-2p_j=(2x_j-1)(2y_j-1)$.
+Summed over all ordered pairs, including equal pairs, each
+$e_j$ contributes a sum of squares. With $n$ points, the total
+of $G$ is at least $c_0 n^2$. Distinct pairs give nonpositive
+terms and each diagonal term is at most $G(0)$. This proves
+\eqref{multi}.
+
+\textbf{Reducing the continuous test to finitely many points.}
+Choose a maximizer of $G$ on the indicated closed region with
+as few fractional coordinates as possible. If a coordinate is
+fractional, $\sum p_j^2=dt^2$. Otherwise varying that coordinate
+slightly both ways would force the affine dependence to be
+constant, allowing it to be increased to one.
+
+All fractional coordinates of this maximizer are equal.
+Indeed if two are distinct, call them $a,b$ and hold the rest
+fixed. By symmetry and multiaffinity,
+\[
+ G=A+B(a+b)+Cab.
+\]
+On the circle $a^2+b^2=\text{constant}$ the parameter $s=a+b$
+can vary slightly both ways since $a\ne b$. The expression is
+a quadratic in $s$ with quadratic coefficient $C/2$. A local
+maximum gives $C\le0$ and $B+Cs=0$.
+Increasing $a$ alone is feasible, so $B+Cb=-Ca\le0$. Because
+$a>0$ this gives $C=0$, hence $B=0$. Setting $a=1$ contradicts
+the choice of maximizer.
+
+It therefore suffices to test vertices of weight $m\ge dt^2$,
+and points having $m$ ones, $f$ fractional coordinates equal to
+$p=\sqrt{(dt^2-m)/f}$ and all other entries zero, where
+$m<dt^2<m+f\le d$. Let $g_m$ be the value at a vertex of weight
+$m$, the sum of $c_j$ times the coefficient of $z^j$ in
+$(1-z)^m(1+z)^{d-m}$. At a fractional test point multiaffinity
+gives the value
+\begin{equation}\label{fraction}
+ \sum_{j=0}^f \binom fj g_{m+j}p^j(1-p)^{f-j}.
+\end{equation}
+At rational $t$ and integral $c_j$ the sign can be decided by
+integer arithmetic. Section~\ref{verify} describes the certificates.

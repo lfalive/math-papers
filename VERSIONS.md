@@ -1,8 +1,8 @@
 # PDF history · 论文版本
 
-Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The data were checked on 20 December 2026. Activity feeds are temporary. The links to files and commits pin the contents.
+Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The original data were checked on 20 December 2026. Entries dated 26 December were checked that day. Each link to a push feed identifies the event by number. A dash means that no activity timestamp was verified. Activity feeds are temporary. The links to files and commits pin the contents.
 
-下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。这些记录于 2026 年 12 月 20 日核对，只说明仓库中可核实的内容与时间。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
+下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。旧记录于 2026 年 12 月 20 日核对。12 月 26 日条目在当日核对。新记录附平台活动编号，横线表示未核实活动时间。平台动态会滚动，早期事件可能无法从当前列表查到。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
 
 For a citation, use the paper’s citation file, the version containing the result and the linked commit. A change of filename or of the preprint label is identified separately. The entries describe changes within each paper, without asserting priority over other authors.
 
@@ -10,7 +10,7 @@ For a citation, use the paper’s citation file, the version containing the resu
 
 [All topics](README.md#papers) · [中文索引](README.md#chinese)
 
-[Integer sets and additive sequences / 整数集与加法序列](#topic-sets) · [Sieves and Fourier analysis / 筛法与傅里叶分析](#topic-sieves) · [Probability and graph theory / 概率与图论](#topic-graphs) · [Sidon selections and Golomb rulers / Sidon 选点与哥隆尺](#topic-rulers) · [Goldbach representations / 哥德巴赫表示](#topic-goldbach)
+[Integer sets and additive sequences / 整数集与加法序列](#topic-sets) · [Discrete geometry / 离散几何](#topic-geometry) · [Sieves and Fourier analysis / 筛法与傅里叶分析](#topic-sieves) · [Probability and graph theory / 概率与图论](#topic-graphs) · [Sidon selections and Golomb rulers / Sidon 选点与哥隆尺](#topic-rulers) · [Goldbach representations / 哥德巴赫表示](#topic-goldbach)
 
 <a id="topic-sets"></a>
 
@@ -89,6 +89,22 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) | 2026-12-19 | [10:39:43](https://github.com/lfalive/math-papers/commit/95d1968fe03a5b2aac5c91d9090cbb3359562376) | 10:39:51 | For injective coordinate lists, $32s^5 2^s+1$ choices give distinct subset sums in both coordinates. The exponential base is sharp.<br>两坐标在各表内均单射时，$32s^5 2^s+1$ 项可使两列各自的子集和互异，指数底数最优。 |
 
+<a id="topic-geometry"></a>
+
+## Discrete geometry · 离散几何
+
+[Reading guide](topics/geometry.md) · [中文导读](topics/geometry.md#chinese) · [All topics](#topics)
+
+<a id="cube-tours"></a>
+
+### [Sharp power bounds for cube tours in dimensions at least 13](paper/cube-tours/README.md)
+
+[单位立方体巡回的精确幂和界](paper/cube-tours/README.zh.md)
+
+The first draft and six revisions were prepared on 26 December 2026, covering dimensions from $24,20,18,17,16,14,13$ respectively. The [first public preprint](paper/cube-tours/paper.pdf) of that day includes the [nested-set argument](paper/cube-tours/Layers.tex) in dimension 13. A separate [Lean proof](paper/cube-tours/lean/ExplicitExactAllAdaptive28.lean) covers $d\ge28$.
+
+初稿及六次内部修订均在 2026 年 12 月 26 日完成，各稿起始维数依次为 $24,20,18,17,16,14,13$。同日[首份公开预印本](paper/cube-tours/paper.pdf)含第 13 维的[嵌套集论证](paper/cube-tours/Layers.tex)。另有[独立 Lean 证明](paper/cube-tours/lean/ExplicitExactAllAdaptive28.lean)覆盖 $d\ge28$。
+
 <a id="topic-sieves"></a>
 
 ## Sieves and Fourier analysis · 筛法与傅里叶分析
@@ -153,6 +169,9 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) | 2026-12-20 | [01:19:45](https://github.com/lfalive/math-papers/commit/269a381e90c3f27cdc4302474dbe628e3a67ccf9) | 01:19:46 | A 2-domination bound using degree multiplicity proves Graffiti.pc 389a for first quartile degree at least 17.<br>度数最大重数给出二重支配界，覆盖 Graffiti.pc 389a 中第一四分位度数至少 17 的情形。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf) | 2026-12-26 | [18:25:11](https://github.com/lfalive/math-papers/commit/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d) | 18:25:16 | Adds $q\le4$ and $q=16$ for both conventions. At $q=15$ this covers graphs without four-cycles and graphs with pairwise edge-disjoint short cycles.<br>两版均新增 $q\le4$ 与 $q=16$。第 15 档覆盖无四边形图及短环两两边不交的图。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination) · [GitHub push 56762463893](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9d8981d18c4a67740c24cd833209adbf87095770cc25de4ed5d0bc865b319f9d`
 
 The first archived PDF and the first public preprint are the same edition. The date of any earlier draft is unknown. The [26 December revision](paper/quartile-domination/README.md) adds Sections 9–39 and the appendix. It keeps the numbering of Theorem 1, Corollary 2 and Lemmas 3–4. Lean proves $q\le3$, $q\ge18$ and the special case $q=17,m=2$. The full arguments for $q=4,16,17$ use written proofs and exact arithmetic.
 

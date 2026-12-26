@@ -4,11 +4,12 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 16 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 17 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
 | [Integer sets and additive sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal sums and recovery from subset sums | 3 |
+| [Discrete geometry](topics/geometry.md) | Sharp Euclidean tour bounds for finite sets in the unit cube | 1 |
 | [Sieves and Fourier analysis](topics/sieves.md) | Even moments on sifted sets, binary cubes and prime Hankel matrices | 3 |
 | [Probability and graph theory](topics/graphs.md) | Matching avoidance under limited independence and 2-domination by degree | 2 |
 | [Sidon selections and Golomb rulers](topics/rulers.md) | Prescribed sums in one batch or overlapping windows, block shifts and one-row extensions | 4 |
@@ -18,11 +19,12 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 
 ## 中文索引
 
-按方向查阅 16 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 17 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
 | [整数集与加法序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和与子集和恢复 | 3 |
+| [离散几何](topics/geometry.md#chinese) | 单位立方体上有限点集巡回的精确幂和界 | 1 |
 | [筛法与傅里叶分析](topics/sieves.md#chinese) | 筛集上的偶次矩、异或立方体与素数 Hankel 矩阵 | 3 |
 | [概率与图论](topics/graphs.md#chinese) | 有限独立抽样下漏掉匹配的概率、度数分布与二重支配 | 2 |
 | [Sidon 选点与哥隆尺](topics/rulers.md#chinese) | 单批与重叠窗口的指定行和、逐块平移与单行延拓 | 4 |
@@ -118,6 +120,9 @@ python paper/paired-rulers/checks/extremizers.py
 lake env lean paper/sidon-erasures/checks/Check.lean
 python paper/sidon-erasures/checks/exact.py
 lake env lean paper/sidon-banks/checks/Check.lean
+python -B paper/cube-tours/verify.py
+python -B paper/cube-tours/audit.py
+python -B paper/cube-tours/lean/check.py
 ```
 
 </details>

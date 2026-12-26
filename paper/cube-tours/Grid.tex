@@ -1,0 +1,57 @@
+\subsection*{Two choices on each axis}
+
+Write $z_i=2p_i-\mathbf1$ for the separated points, so their
+coordinates lie in $[-1,1]$. Put $u=2t^2$.
+In each coordinate $j$ choose an integer $v_j\ge2$.
+Let $\mathcal F$ be a nonempty family of subsets of
+$\{1,\dots,d\}$, and let $q_j$ be the fraction of its members
+containing $j$. Suppose all $q_j\le1/4$. Set
+\[
+ h_j=(v_j-4q_j)^{-1},\qquad
+ B=\frac1d\sum_{j=1}^d h_j^2.
+\]
+We claim that whenever $B<u$,
+\begin{equation}\label{twochoices}
+ P_d(t)\le
+ \frac{\prod_{j=1}^d v_j}{\abs{\mathcal F}}\,\frac{u}{u-B}.
+\end{equation}
+
+On axis $j$ use the $v_j$ levels
+$(2l+1-v_j)h_j$, $0\le l<v_j$. These lie in $[-1,1]$.
+For a fixed $z_i$, rank the nearest and second nearest levels
+in that coordinate, breaking ties arbitrarily. A set
+$F\in\mathcal F$ specifies a grid point by using the second level
+on the coordinates in $F$ and the nearest level elsewhere.
+Distinct sets specify distinct grid points.
+
+Choose $F$ uniformly and write $h=h_j,q=q_j$.
+For a coordinate between the extreme levels, let $a\le h$ be
+its distance to the nearest one. Its mean squared error is
+\[
+ (1-q)a^2+q(2h-a)^2\le h^2
+\]
+by convexity and the two endpoint values $4qh^2,h^2$.
+Beyond the extreme levels, the distance $a$ to the nearest one
+is at most $1-(v_j-1)h=(1-4q)h$. Here the error is
+\[
+ (1-q)a^2+q(2h+a)^2 \le h^2,
+\]
+by substitution of this upper bound. Thus the mean squared error
+over the $\abs{\mathcal F}$ chosen grid points is at most $dB$.
+No independence among the coordinates is required.
+
+Apply~\eqref{tent} to the $z_i$ with $K=\R^d$, $s^2=du$.
+For each $z_i$, summing its nonnegative weight over all grid
+points gives at least $\abs{\mathcal F}(1-B/u)$ by restricting
+to the chosen points. Each grid point receives total weight at
+most one. Summing in both orders proves~\eqref{twochoices}.
+
+For the finite calculation use $v$ levels on $n$ axes and
+$v+1$ on the remaining $d-n$ axes. Take the family of all sets
+which use the second choice on $j$ axes of the first group and
+$k$ of the second, subject to $5j+3k\le H$. Increasing the weight
+of an axis with fewer levels reduces its second-choice probability,
+so its wider spacing contributes less to $B$. There are
+$\binom nj\binom{d-n}k$ sets with each allowed pair $(j,k)$.
+The probabilities in a nonempty group are the mean number of
+second choices there divided by the size of the group.

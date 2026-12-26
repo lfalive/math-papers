@@ -1,0 +1,397 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Sharp power bounds for cube tours in dimensions at least 13},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} DISCRETE GEOMETRY \enspace / \enspace EUCLIDEAN TOURS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 26 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{prop}{Proposition}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\titlepart}[1]{\section[#1]{\color{ink}#1}}
+\linespread{1.06}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\emergencystretch=2em
+\begin{document}
+\color{ink}
+{\fontsize{21}{25}\selectfont\bfseries Sharp power bounds for cube tours\\
+in dimensions at least 13\par}
+\medskip
+{\large lfalive}\hfill{\small First preprint, 26 December 2026}
+\medskip
+
+\textbf{Abstract.}
+For each integer $d\ge13$, every finite set in the unit cube admits a tour
+whose sum of $d$th powers of edge lengths is at most $2d^{d/2}$.
+Two opposite corners give equality.
+We traverse an ordered family of paths by jumping to the nearest
+available endpoint. Packing bounds control the total cost except for
+the longest jump and the closing edge. For each of these we either
+find a cheap two-edge exchange or show that all but two points
+lie in two small regions. In the latter case we construct a tour
+from paths with prescribed endpoints in the regions.
+The packing estimates use weights on a parallel body, finite grids,
+spherical directions and multiaffine polynomials on the continuous cube.
+In dimension 13 we combine the bounds at many thresholds using
+nested sets of jump sources. Fifteen dimensions use finite sums.
+A separate Lean development covers $d\ge28$.
+
+\titlepart{The constant}
+
+A tour is a cyclic enumeration of the points. We count both traversals
+when there are two points, and give sets of size at most one cost zero.
+Normalize the distance and the cost of a tour $\mathcal T$ by
+\[
+ r(x,y)=\frac{\norm{x-y}_2}{\sqrt d},
+ \qquad
+ C(\mathcal T)=\sum_{xy\in\mathcal T}r(x,y)^d .
+\]
+The diameter is now one. A single edge can thus use half of the proposed
+bound.
+
+\begin{thm}\label{main}
+For every integer $d\ge13$ and finite $X\subset[0,1]^d$ there is a tour
+of $X$ of cost at most $2$. Equivalently, for $n=\abs X\ge2$ there is
+a listing $x_1,\ldots,x_n$ with $x_{n+1}=x_1$ and
+\[
+ \sum_{i=1}^n \norm{x_i-x_{i+1}}_2^d\le 2d^{d/2}.
+\]
+For each such $d$ and each fixed $n\ge2$, the supremum over $n$-point sets
+of the minimum normalized cost is $2$.
+\end{thm}
+
+For the lower bound take $n-1$ distinct points in $[0,\epsilon]^d$
+and the remaining point at $(1,\ldots,1)$. Both edges incident to it
+cost at least $(1-\epsilon)^d$. Let $\epsilon$ tend to zero.
+
+Bollob\'as and Meir~\cite{BM} proved boundedness independently of $n$
+and proposed the sharp constant. Balogh, Clemen and Dumitrescu~\cite{BCD}
+found a counterexample in dimension three. Gordeev~\cite{G} obtained
+the asymptotic upper bound $2+o(1)$ in the present normalization.
+His use of path families minimizing squared length followed by greedy
+merges inspires our construction. We traverse entire components
+in sequence, retaining a specified endpoint.
+The general case $4\le d\le12$ lies outside Theorem~\ref{main}.
+
+\newpage\titlepart{The idea}
+
+There is a difficulty with any argument based on the number of
+long jumps. A tour on two opposite corners spends one unit in each
+direction. With many points nearby those two jumps can still use
+almost the entire budget. We want to detect this situation without
+assuming that the points are close to the vertices of the cube.
+
+Consider any cyclic order and mark a costly edge $ab$. Delete it
+and read the remaining path from $b$ to $a$. If consecutive
+points $c,d'$ are respectively close to $a,b$, replace $ab$ and
+$cd'$ by $ac$ and $bd'$. This gives a new tour.
+
+What if no such exchange is cheap? Each point must be reasonably
+close to at least one of $a,b$, by a bound on the sum of three
+squared distances. Label it by the nearer endpoint. We cannot see
+an $a$-label followed by a $b$-label, as that would give the exchange.
+So the path has a run of $b$-labels and then a run of $a$-labels.
+Even within each run a cheap exchange must fail. This forces all
+but two points into small regions about $\mathbf1-a$ and
+$\mathbf1-b$, where we can rebuild both internal paths.
+
+It therefore suffices to control the total cost except for two
+edges. We choose a forest of short paths and join them greedily.
+Sections~\ref{seed}--\ref{estimates} estimate all costs except
+the longest jump and the closing edge. Section~\ref{local} treats
+small regions and Section~\ref{finish} carries out the exchanges
+for $d\ge14$. Sections~\ref{nested} and~\ref{last13} refine the
+two estimates and the exchanges in dimension 13.
+
+\titlepart{Packing short edges}\label{seed}
+
+An anchored forest is a spanning linear forest with the chosen point
+$x$ of degree at most one. Singletons are allowed. We will also need
+Hamiltonian paths with two specified endpoints on a subset of points.
+
+\begin{lemma}\label{midpoints}
+Let a forest minimize the sum of squared Euclidean edge lengths among
+anchored forests of its size in edges. The following conclusions also
+hold for a path minimizing that sum with two prescribed endpoints.
+The edges can be oriented as $(a_i,b_i)$ so that
+\begin{equation}\label{exchange}
+ \norm{a_i-b_i}^2+\norm{a_j-b_j}^2
+ \le \norm{a_i-a_j}^2+\norm{b_i-b_j}^2
+ \quad(i\ne j).
+\end{equation}
+With $\alpha=47/100$, the open balls centered at the edge midpoints
+with radii $\alpha\norm{a_i-b_i}$ have multiplicity at most $17$.
+\end{lemma}
+
+\begin{proof}
+Join the components in any order, beginning at the anchor, to make
+one ordered path. Orient its edges forward. For two original edges
+in order, reverse the segment from $b_i$ to $a_j$. This replaces the
+two edges by $a_i a_j$ and $b_i b_j$, including the case of adjacent
+edges where the cut merely restores the original undirected edges.
+Remove the temporary joins, which persisted as undirected edges
+under reversal. The resulting forest has the same size and still
+satisfies the anchor restriction. For a prescribed path no temporary
+joins are required and the endpoints are unchanged. This proves
+\eqref{exchange}.
+
+Put $m_i=(a_i+b_i)/2$ and $v_i=(b_i-a_i)/2$. Equation~\eqref{exchange}
+says $\norm{v_i+v_j}^2\le\norm{m_i-m_j}^2$. If $y$ lies in $s>0$
+of the balls, sum over unordered pairs of these edges. We obtain
+\[
+\begin{aligned}
+ (s-2)\sum_i\norm{v_i}^2
+ &\le(s-2)\sum_i\norm{v_i}^2+\Big\|\sum_i v_i\Big\|^2\\
+ &\le\sum_{i<j}\norm{m_i-m_j}^2
+ \le s\sum_i\norm{m_i-y}^2
+ <4\alpha^2s\sum_i\norm{v_i}^2.
+\end{aligned}
+\]
+Thus $s<2/(1-4\alpha^2)<18$.
+\end{proof}
+
+Fix $L>0$. Among anchored forests minimize
+$\sum_{ab}(\norm{a-b}^2-L^2)$, breaking ties by the largest edge count.
+Every edge has length at most $L$, by deletion. Any permissible
+merge of endpoints in distinct components has length strictly greater
+than $L$, by addition. With $V_d$ the volume of the unit Euclidean
+ball, the initial normalized cost is at most
+\begin{equation}\label{seedbound}
+ S_d(L)=\frac{17}{V_d}
+       \left(\frac{1+2\alpha L}{\alpha\sqrt d}\right)^d .
+\end{equation}
+Indeed the balls of Lemma~\ref{midpoints} lie in a cube of side
+$1+2\alpha L$. Their volumes sum to at most $17$ times its volume.
+
+\titlepart{Counting greedy jumps}\label{packing}
+
+Take a nonempty set of points $Y$ in the cube. First traverse
+the component containing the anchor, beginning there. From the
+current end jump to a nearest endpoint of any unvisited component
+and traverse that component. Continue until all components have
+been visited. A singleton has just one endpoint.
+All jumps have length greater than $L$ by the initial minimization.
+The anchor is used for a jump only if it was a singleton.
+
+At every jump, all later sources and the final endpoint $y$
+are endpoints of components still unvisited at the time of choice.
+Thus each is at least the chosen jump length from its source.
+
+For $t>0$ let $P_d(t)$ be the largest size of a subset of the cube whose
+distinct points satisfy $r(u,v)>t$. The sources of all jumps of
+normalized length above $t$, together with $y$, form such a set.
+Omitting one longest jump if there is any, we have at most
+$(P_d(t)-2)_+$ remaining jumps above $t$, where $u_+=\max(0,u)$.
+For any three points, the sum of the three squared distances is at
+most $2d$, by maximizing separately in each coordinate at $0$ or $1$.
+Hence $P_d(t)\le2$ for $t\ge\sqrt{2/3}$.
+
+Write $t_0=L/\sqrt d$. If $A(t)$ bounds $(P_d(t)-2)_+$, the cost
+of the remaining jumps above $t_0$ is at most
+\begin{equation}\label{integral}
+ t_0^d A(t_0)+\int_{t_0}^{\sqrt{2/3}} A(t)\,d(t^d).
+\end{equation}
+Indeed write each cost $r^d$ as $t_0^d$ plus the integral of
+$\mathbf 1_{\{t<r\}}$ against $d(t^d)$ above $t_0$.
+When charging all jumps without omitting the longest, the same
+rule uses $P_d(t)-1$ and the normalized diameter as upper endpoint.
+
+We give seven ways of bounding $P_d(t)$, using the smallest convenient
+bound at each scale.
+
+\subsection*{Rectangular cells}
+
+If $n$ points lie in a box of squared diagonal $B$, the sum over
+unordered pairs of their squared distances is at most $n^2 B/4$.
+For a coordinate in $[0,l]$, its variance is at most
+$l\bar x-\bar x^2\le l^2/4$, proving the claim. Partition $e$ axes
+into $v+1$ equal pieces and the rest into $v$, assigning boundary
+points consistently. For positive integers $v,M$ this gives
+\begin{equation}\label{grid}
+ (M+1)\left(\frac{e}{(v+1)^2}+\frac{d-e}{v^2}\right)\le 2Mdt^2
+ \quad\Longrightarrow\quad
+ P_d(t)\le M(v+1)^e v^{d-e}.
+\end{equation}
+Indeed $M+1$ points in the same cell would contradict the pair bound.
+
+For $2t^2>1$ the whole cube gives $P_d(t)<2t^2/(2t^2-1)$.
+For $2t^2\ge1$ we also have $P_d(t)\le d+1$. Subtract the cube center.
+All distinct vectors now have strictly negative pairwise inner products.
+An affine dependence would equate two nonempty positive combinations
+on disjoint supports. Their inner product would be negative, which
+is impossible for equal vectors.
+
+\subsection*{The parallel body}
+
+We use Blichfeldt's quadratic packing weight~\cite{B}, retaining a
+correction for the distance to the containing set.
+Let $p_i$ be at mutual distances greater than $\sqrt2\,s$ in a convex
+set $K$, where $s>0$. For every $y$ the following weighted packing
+bound holds.
+\begin{equation}\label{tent}
+ \sum_i\left(1-\frac{\norm{p_i-y}^2}{s^2}\right)_+
+ \le\left(1-\frac{\operatorname{dist}(y,K)^2}{s^2}\right)_+ .
+\end{equation}
+Indeed if $n>0$ summands are positive, let $m$ be the average of
+the corresponding points. As $m\in K$,
+\[
+ \sum_i\norm{p_i-y}^2
+ =\frac1n\sum_{i<j}\norm{p_i-p_j}^2+n\norm{m-y}^2
+ \ge(n-1)s^2+n\operatorname{dist}(y,K)^2
+\]
+on this set of indices. This proves \eqref{tent}.
+
+Take $K=[0,1]^d$, $s=t\sqrt{d/2}$, and integrate over $\R^d$.
+Each summand on the left has integral $2V_d s^d/(d+2)$.
+On the right, for any fixed set of $k$ coordinates outside the cube,
+the signed excesses range over a $k$-ball of radius $s$ up to null
+boundaries, while the other coordinates contribute volume one.
+Integrating the same quadratic weight over that ball gives
+\begin{equation}\label{body}
+ P_d(t)\le\frac{d+2}{2V_d s^d}
+       \sum_{k=0}^d \binom{d}{k}\frac{2V_k s^k}{k+2},
+       \qquad V_0=1.
+\end{equation}
+
+\input{Grid}
+\subsection*{Random signs on an outer region}
+
+With $z_i,u$ as above, split off the points for which $\norm{z_i}^2\ge\tau d$,
+where $0\le\tau<1$. Write $n_{\rm out}$ for their number.
+For $0\le k\le d/2$ define
+\[
+ U_k=\sum_{j=0}^k\binom{d}{j},\qquad
+ m_k=\frac{\binom{d-1}k}{U_k},\qquad
+ B=\lambda^2+\max\{1-2\lambda m_k,\tau(1-2\lambda m_k)\}.
+\]
+Then for each $\lambda\ge0$ with $B<u$ we have
+\begin{equation}\label{sign}
+ n_{\rm out}\le\frac{2^d u}{U_k(u-B)}.
+\end{equation}
+To prove this, apply \eqref{tent} to the outer $z_i$ with
+$s^2=du$, $K=\R^d$, and $y=\lambda\eta$ for a uniformly random
+$\eta\in\{-1,1\}^d$. For a fixed $z=z_i$, condition on $\eta$
+differing from its sign in at most $k$ positions, choosing any
+signs for zero coordinates. This event has probability $U_k/2^d$.
+The conditional mean sign agreement per coordinate is $m_k$ since
+\[
+ \sum_{j=0}^k\left(1-\frac{2j}d\right)\binom{d}{j}
+ =\sum_{j=0}^k\left(\binom{d-1}{j}-\binom{d-1}{j-1}\right)
+ =\binom{d-1}{k}.
+\]
+The conditional expected squared distance is
+$\norm z^2+d\lambda^2-2\lambda m_k\norm{z}_1\le dB$, using
+$\norm{z}_1\ge\norm z^2\ge \tau d$ and $\norm z^2\le d$.
+Averaging the positive part gives at least the positive part of
+the average. This yields \eqref{sign} after summation.
+For $\tau>0$ we add a separate spherical bound for the inner part.
+
+\newpage\subsection*{A spherical weight}
+
+For $0<u=2t^2\le1$ set $a=d/2$ and $\sigma=1-u$. Lift
+$z_i/\sqrt d$ to a unit vector $p'_i\in\R^{d+1}$ by adjoining a
+nonnegative coordinate. Distinct inner products are at most $\sigma$.
+For any unit vector $y$, put $w_i=\langle y,p'_i\rangle$. Then
+\[
+ \sum_{w_i>\sqrt\sigma} (w_i^2-\sigma)\le1-\sigma.
+\]
+Indeed, on the $n$ active indices put $Z=\sum w_i^2$. Cauchy--Schwarz
+gives
+$Z^2\le\norm{\sum w_i p'_i}^2\le(1-\sigma)Z+
+\sigma(\sum w_i)^2\le(1-\sigma+n\sigma)Z$.
+
+A uniform direction on the sphere $S^d$ has first-coordinate
+density $c_d(1-w^2)^{a-1}$ on $[-1,1]$.
+Here $c_d=\Gamma((d+1)/2)/(\sqrt\pi\,\Gamma(d/2))$, by the beta
+integral. Substituting $v=1-w^2$, the expected contribution of each
+point is
+\[
+ \frac{c_d}{2}\int_0^u (u-v)v^{a-1}(1-v)^{-1/2}\,dv .
+\]
+Use any $J$ terms of the positive binomial series, and divide the
+bound on the total by $u$. This proves
+\begin{equation}\label{sphere}
+ P_d(t)\,\frac{c_d}{2}u^a
+ \sum_{j=0}^{J-1}\frac{\binom{2j}{j}u^j}{4^j(a+j)(a+j+1)}\le1.
+\end{equation}
+
+For the inner points $\norm{z_i}^2<\tau d$, use $z_i/\sqrt{\tau d}$
+in the same lift and replace $u$ everywhere in \eqref{sphere} by
+$u/\tau$, provided $u\le\tau$.
+
+\subsection*{A cubic polynomial}
+
+We give a low-degree spherical code bound in the spirit of
+Delsarte, Goethals and Seidel~\cite{DGS}.
+When $1/2\le t\le1/\sqrt2$, a separated set of at least two points
+can also be projected onto $S^{d-1}$ without an extra dimension.
+Indeed $z_i/\sqrt d$ have norm at most one and mutual distances
+strictly above one. None is zero. With two directions fixed, squared
+distance is convex in each radius, so its maximum occurs at radii
+in $\{0,1\}$. A distance exceeding one forces the maximum at $(1,1)$.
+Thus on radial projection the inner products remain at most
+$\sigma=1-2t^2$.
+
+Let $p_i'$ denote the projected unit vectors and put
+$g(x)=(x-\sigma)(x+b')^2$, where $b'\ge2\sigma$.
+If $G=(2b'-\sigma)/d-\sigma(b')^2>0$, then
+\begin{equation}\label{poly}
+ P_d(t)\le\frac{(1-\sigma)(1+b')^2}{G}.
+\end{equation}
+To see this write $x_{ij}=\langle p_i',p_j'\rangle$.
+The off-diagonal values of $g$ are nonpositive. The sums over $i,j$
+of $x_{ij}$ and $x_{ij}^3$ are nonnegative, being squared norms of
+sums of vectors and their third tensor powers. Their coefficients
+in $g$ are nonnegative. Finally $\sum_{i,j}x_{ij}^2\ge n^2/d$
+by Cauchy--Schwarz on the eigenvalues of the Gram matrix.
+Consequently $n^2G\le\sum_{i,j}g(x_{ij})\le n g(1)$, as claimed.
+
+\input{Multiaffine}
+\newpage\input{Estimates}
+\input{Corners}
+\input{Finish}
+\input{Layers}
+\input{Verification}
+
+\begin{thebibliography}{9}
+\bibitem{BM}
+B. Bollob\'as and A. Meir,
+\href{https://doi.org/10.1016/0167-6377(92)90057-A}{A travelling salesman problem in the $k$-dimensional unit cube}.
+\emph{Operations Research Letters} \textbf{11} (1992), 19--21.
+\bibitem{BCD}
+J. Balogh, F. C. Clemen and A. Dumitrescu,
+\href{https://doi.org/10.1007/s00453-024-01257-w}{On a traveling salesman problem for points in the unit cube}.
+\emph{Algorithmica} \textbf{86} (2024), 3054--3078.
+\bibitem{G}
+A. Gordeev,
+\href{https://arxiv.org/abs/2603.22010v1}{Bollob\'as--Meir TSP conjecture holds asymptotically}.
+arXiv:2603.22010v1 (2026), especially Sections 4 and 5.
+\bibitem{B}
+H. F. Blichfeldt,
+\href{https://doi.org/10.1007/BF01454863}{The minimum value of quadratic forms, and the closest packing of spheres}.
+\emph{Math. Ann.} \textbf{101} (1929), 605--608.
+\bibitem{DGS}
+P. Delsarte, J. M. Goethals and J. J. Seidel,
+\href{https://doi.org/10.1007/BF03187604}{Spherical codes and designs}.
+\emph{Geom. Dedicata} \textbf{6} (1977), 363--388.
+\bibitem{D}
+P. Delsarte,
+\href{https://users.wpi.edu/~martin/RESEARCH/philips.pdf}
+{An algebraic approach to the association schemes of coding theory}.
+\emph{Philips Research Reports Supplements} \textbf{10} (1973).
+\end{thebibliography}
+\end{document}

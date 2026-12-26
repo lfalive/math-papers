@@ -1,0 +1,92 @@
+\titlepart{Paths in a small region}\label{local}
+
+\begin{prop}\label{prescribed}
+Let $d\ge14$ and $K=12/5$. Let $U\subset[0,1]^d$ be a nonempty
+finite set in the ball $\{u:\norm{u-c}_1\le K\}$ for some
+$c\in[0,1]^d$. Then $U$ has a spanning path with any two distinct
+endpoints prescribed whose normalized cost is less than $0.160$.
+For a singleton use the trivial path.
+\end{prop}
+
+\begin{proof}
+For any $a,b\in U$ we have
+\begin{equation}\label{diameter}
+ \norm{a-b}_2^2\le \norm{a-b}_1\le 2K .
+\end{equation}
+We first record a bound for any $d$ when $U$ lies in a
+Euclidean ball of radius $\sqrt H$ with center $c'$. Take a path
+minimizing the sum of squared lengths for the prescribed endpoints.
+For an edge of length $\ell$ with midpoint $m$, the parallelogram
+identity gives $\norm{m-c'}^2\le H-\ell^2/4$. Its ball in
+Lemma~\ref{midpoints} lies within distance
+\[
+ \sqrt{H-\ell^2/4}+\alpha\ell\le\sqrt{H(1+4\alpha^2)}
+\]
+of $c'$. Since the multiplicity is at most $17$, the normalized cost
+is at most
+\begin{equation}\label{midlocal}
+ 17\left(\frac{H(1+4\alpha^2)}{\alpha^2 d}\right)^{d/2}.
+\end{equation}
+
+Set $a=K/d$ and $c'=a\mathbf1+(1-2a)c$. Then for every $u\in U$,
+\begin{equation}\label{enclosing}
+ \norm{u-c'}^2\le(1-2a)\norm{u-c}_1+da^2\le K(1-K/d).
+\end{equation}
+To see the first inequality, for each coordinate subtract the
+corresponding right side from the left. The difference is convex
+on each of $[0,c_i]$ and $[c_i,1]$ as a function of $u_i$.
+At $u_i=c_i$ the inequality holds since $|1-2c_i|\le1$.
+At zero use
+\[
+ (a+(1-2a)c_i)^2-a^2
+ =(1-2a)c_i\big(2a+(1-2a)c_i\big)\le(1-2a)c_i.
+\]
+The endpoint one follows by reflection.
+
+For $d\ge28$ use \eqref{midlocal} with $H=K(1-K/d)$. The base
+decreases with $d$ and is below one at $d=28$, where the bound is
+less than $0.160$.
+
+For $14\le d\le27$ set $w=4K(1-K/d)/d$. For $2t^2\le w$, a separated subset of $U$
+satisfies \eqref{sphere} with $u$ replaced by $2t^2/w$. Indeed
+translate by $-c'$ and divide by the radius in \eqref{enclosing}
+before lifting. For $2t^2>w$, the centered vectors have mutually
+negative inner products. Their number is at most $d+1$ and also
+at most $2t^2/(2t^2-w)$, by summing the squared distances using
+the same radius. In detail, the unordered sum for $n$ vectors
+is at most $n^2dw/4$, whereas distinct pairs contribute more
+than $dt^2$ each.
+
+Remove the intended last point, build the initial forest on the
+rest with the prescribed first point as anchor, and join components
+by the rule of Section~\ref{packing}. Here charge all jumps.
+Append the last point for cost at most $(2K/d)^{d/2}$.
+The count above threshold $t$ for jumps before appending is now
+at most the separated-set bound minus one. Take the minimum $M_i$
+of the bounds just obtained at $T_i=i/D_0$, \eqref{body}
+and, when $1/8\le T_i\le1/2$, \eqref{twochoices} with the same
+parameters as in Section~\ref{estimates}. Round down each bound. Use the same rational enclosures as in
+Section~\ref{estimates}, with $J=8$. By \eqref{diameter} the
+cost is bounded by
+\[
+ S_d(L)+(2K/d)^{d/2}
+ +D_0^{-d}\sum_{i=l}^{\lfloor D_0\sqrt{2K/d}\rfloor}(M_i-1)
+       \left((i+1)^d-\mathbf1_{\{i>l\}}i^d\right).
+\]
+The following are upper bounds in millionths. For odd $d$ bound
+$\sqrt{2K/d}$ in the appended edge by $(1+2K/d)/2$.
+\[
+\begin{array}{crrrrrrr}
+\toprule
+d&14&15&16&17&18&19&20\\
+\midrule
+\text{Cost}&157053&69821&37268&17520&8104&3769&1834\\
+\midrule
+d&21&22&23&24&25&26&27\\
+\midrule
+\text{Cost}&932&497&276&158&92&55&33\\
+\bottomrule
+\end{array}
+\]
+This gives the claimed bound in all dimensions.
+\end{proof}

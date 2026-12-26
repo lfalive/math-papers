@@ -1,0 +1,127 @@
+\newpage\titlepart{Replacing two expensive edges}\label{finish}
+
+Let $K=12/5$ as in Proposition~\ref{prescribed}. Write
+\[
+ w(x,y)=\left(\frac{\norm{x-y}^2}{d}\right)^{d/2},\qquad
+ g(s)=(1-s/d)^{d/2},\qquad E=\left(\frac{d+K}{2d}\right)^{d/2}.
+\]
+We spend at most $B$ on replacing one expensive edge, where
+\[
+ B=0.30\quad(14\le d\le27),\qquad B=0.40\quad(d\ge28).
+\]
+We will use the estimates
+\begin{equation}\label{budget}
+ E<g(K),\qquad E+g(K)<B .
+\end{equation}
+The first follows from $3K<d$. For the second, $g(K)$ increases
+with $d$ while $E$ decreases. The bounds below follow by raising
+positive quantities to integer powers and using $e^{-K/2}<0.302$.
+\[
+\begin{array}{crr}
+\toprule
+d & g(K) & E\\
+\midrule
+14,\ldots,17&0.275&0.025\\
+18,\ldots,27&0.285&0.015\\
+28,\ldots&0.302&0.001\\
+\bottomrule
+\end{array}
+\]
+
+\textbf{An exchange or a covering.}
+Consider any tour with an edge $ab$ of cost $w(a,b)>B$.
+Read the remaining path from $b$ to $a$. If any consecutive
+pair $c,d'$ along it satisfies
+\begin{equation}\label{repair}
+ w(a,c)+w(b,d')\le B ,
+\end{equation}
+remove $ab$ and $cd'$ and add $ac$ and $bd'$. This gives a new
+tour by reversing a path segment. Neither $c=b$ nor $d'=a$ is
+possible because $w(a,b)>B$.
+
+Suppose that no such pair exists. Then $\norm{a-b}^2>d-K$ by
+\eqref{budget}, and every point $z$ satisfies
+\[
+ \norm{a-z}^2+\norm{b-z}^2\le 2d-\norm{a-b}^2<d+K
+\]
+by the three-point inequality in Section~\ref{packing}. In
+particular the cost to the nearer endpoint is at most $E$.
+Label each point by its nearer endpoint, breaking ties arbitrarily.
+An $a$-label followed by a $b$-label would give an exchange
+since $2E<B$. Hence the labels form a run of $b$'s and then
+a run of $a$'s.
+
+For every point $z$ in the first run except possibly its last
+point, the next point has cost at most $E$ to $b$. Thus
+$w(a,z)>B-E>g(K)$. Likewise all but possibly the first point of
+the second run have cost greater than $g(K)$ to $b$.
+Define
+\[
+ U=\{z:w(b,z)>g(K)\},\qquad V=\{z:w(a,z)>g(K)\},
+ \qquad M=X\setminus(U\cup V).
+\]
+These sets partition $X$ since the smaller cost is at most $E$.
+We have $a\in U$, $b\in V$ and $\abs M\le2$.
+
+\newpage\textbf{Building a tour from the covering.}
+The elementary inequality
+\[
+ \abs{x_i+y_i-1}\le1-\abs{x_i-y_i}\le1-(x_i-y_i)^2
+\]
+shows that $U$ and $V$ lie in $\ell^1$ balls of radius $K$
+about $\mathbf1-b$ and $\mathbf1-a$, respectively.
+By Proposition~\ref{prescribed} each has a spanning path of cost
+less than $0.160$ with any two distinct endpoints prescribed.
+For a singleton use the same point at both ends.
+
+If $M$ contains a point $z$, use the two edges $az,zb$ of total
+cost at most $E+g(K)<B$. Use $a,b$ as endpoints of the two paths.
+Call their other endpoints $a'\in U$ and $b'\in V$. If $M=\{z\}$,
+the edge $a'b'$ closes the tour for cost at most one.
+If there is another point $z'\in M$, pass from $a'$ to $b'$ via
+$z'$. Indeed
+\[
+ \norm{a'-b'}_1
+ \ge \norm{a-b}_1-2K
+ \ge \norm{a-b}^2-2K>d-3K ,
+ \qquad
+ \norm{a'-b'}^2\ge(d-3K)^2/d>3.
+\]
+Thus the squared distances from $z'$ to $a',b'$ sum to at most
+$2d-3$. Each is at most $d$. Convexity gives a cost at most
+$1+g(3)\le1+e^{-3/2}<1.25$. In either case the tour costs less than
+$2(0.160)+0.40+1.25<2$.
+
+Finally suppose $M$ is empty. Let
+\[
+ D=\max_{x\in U,\ y\in V}(d-\norm{x-y}^2).
+\]
+Choose a pair realizing $D$ as one of the two edges joining the
+paths. Choose the remaining endpoints freely, respecting the rule
+for singletons. The two joining edges cost at most $1+g(D)$.
+For $D\ge4/5$ we have $g(D)\le e^{-2/5}<0.680$, as needed.
+
+For $0<D<4/5$, fix any point of $V$. All points of $U$ are
+within $\ell^1$ distance $D$ of its reflection in the cube center.
+There is a corresponding statement for $V$. Thus both groups
+lie in Euclidean balls of radius $\sqrt D$.
+The midpoint bound \eqref{midlocal} gives a total internal cost at most
+\[
+ 34\left(\frac{(1+4\alpha^2)D}{\alpha^2d}\right)^{d/2}
+ \le \frac{D}{4/5}\,0.320\le1-g(D).
+\]
+For the first inequality divide by $D$ and check $D=4/5$ and
+$d=14$, where the ratio is largest. The second follows by
+concavity of $1-g$ on $[0,4/5]$. If $D=0$ both sets are singletons.
+
+\textbf{Proof of Theorem~\ref{main} for $d\ge14$.}
+The assertion is immediate for at most two points. Otherwise use
+Proposition~\ref{anchor} and close the path. Mark the closing edge
+and, if there were any jumps, one longest jump. All unmarked edges
+together have cost at most $2-2B$. Process the at most two marked
+edges in turn. Ignore any already removed edge. Keep a marked edge
+of cost at most $B$. For a more expensive one try \eqref{repair}
+in the current tour. If it fails, the covering argument gives a
+tour of cost at most two directly. Otherwise the two new edges
+together cost at most $B$. Hence after both steps the total cost is
+at most $2-2B+2B=2$.\hfill$\square$

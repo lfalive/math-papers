@@ -1,0 +1,97 @@
+\newpage\titlepart{Verification and scope}\label{verify}
+
+\textbf{Rational computation.}
+Run \texttt{python -B verify.py} from the manuscript directory.
+The script constructs the bounds from the displayed parameters
+using standard-library integer and rational arithmetic.
+The printed tables are rounded upwards for display. The comparisons
+use the unrounded values. The script checks the finite estimates,
+leaving the geometric arguments to the proofs above.
+
+The functions \texttt{analytic} and \texttt{finite} check the uniform estimates, the global costs
+and the costs with prescribed endpoints.
+The grid families in \eqref{twochoices} are counted by summing
+binomial products. A grid may be discarded if another has at
+least as high a fraction of chosen points and at most as large a
+value of $B$. The sign bound uses the rational offset $B$ of
+\eqref{sign} for each pair $(\tau,k)$. For \eqref{sphere}, after
+an enclosure for the square root if required, the code multiplies
+$i^d$ by a polynomial in $i^2$ with eight rational coefficients.
+The common denominators of these coefficients and of the
+parallel-body polynomial are cleared once.
+
+\textbf{Polynomial certificates.}
+Each row of \texttt{polynomials.txt} lists $i,c_0,\dots,c_{14}$
+for \eqref{multi} at $t=i/8000$. The 587 rows require 35,895
+tests in total. The function \texttt{check} in \texttt{Cube14.py}
+first computes all $g_m$ by the binomial formula. Writing
+$p^2=r/s$ and $\nabla g_m=g_{m+1}-g_m$, it multiplies
+\eqref{fraction} by $s^{\lfloor f/2\rfloor}$ and uses the identity
+\[
+ \sum_{j=0}^f\binom fj g_{m+j}p^j(1-p)^{f-j}
+ =\sum_{j=0}^f\binom fj (\nabla^j g_m)p^j.
+\]
+Even and odd indices give an integer expression
+$A+B\sqrt{r/s}$ after scaling. Its sign is checked by comparing
+integers, squaring only after taking account of both signs.
+
+For completeness, \texttt{Search.py} gives the optional numerical
+search. With $c_0=1$, minimize
+$\sum_{j=1}^{14}\binom{14}j c_j$ over nonnegative coefficients
+satisfying the finite linear tests. Round scaled coefficients and
+decrease the constant term to leave a margin. Neither optimality
+nor any output of the numerical solver is assumed in the proof.
+\texttt{LayerSearch.py} uses linear programming with sampled
+cardinalities in \eqref{nestedbound} to find candidate rows.
+The exact tests apply to all cardinalities.
+
+\textbf{Second calculation.}
+The companion \texttt{python -B audit.py} recomputes the 52,420
+global and 42,379 local packing bounds by direct fractions.
+It counts grid subsets one coordinate at a time, tracking the
+number of choices and the total uses of each group at each
+weight. For the multiaffine tests it multiplies the factors
+$1\pm z$ to obtain the $g_m$ and bounds each term of
+\eqref{fraction} directly, using an interval of width $2^{-120}$
+for $p$. It compares all packing counts and the weighted totals
+rounded up to millionths. In dimension 13 it also enumerates the
+integer values in each maximum up to the first decrease after two.
+
+\newpage\textbf{Formal coverage.}
+The independent Lean 4.36.0 proof accompanying this paper has
+entry point \texttt{TourHigh.exact\_cube\_tour\_all\_ge28\_rpow}.
+It quantifies over finite sets of real points and uses a bijection
+from the cyclic index set. It proves the same sharp upper bound
+for $d\ge28$. The formal lemma
+\texttt{anchored\_oriented\_multiplicity47} gives the multiplicity
+estimate in Lemma~\ref{midpoints}. That proof uses a smaller
+cutoff in high dimensions, discrete packing tables and a grid
+cover of the corner groups. Here the ordered traversal, the
+exchanges and the two-region argument replace that part
+of the proof. The fifteen dimensions 13 through 27 rely on the
+written proof and exact arithmetic.
+
+\textbf{Versions.}
+The first public preprint is dated 26 December 2026.
+The following drafts were prepared privately on the same date.
+The first local draft covered $d\ge24$. The first revision added
+dimensions 20 through 23, using the distance to the cube in
+\eqref{tent}, the outer-region sign bound and the cubic polynomial.
+The second used the prescribed local path and the joint cost of
+the two long edges to add dimensions 18 and 19. The third added
+dimension 17 by averaging the two nearest grid choices on each
+axis. The fourth revision added dimension 16. Its additional
+ingredients were the multiaffine polynomials, a choice of the start
+according to its distance from the vertices, and a cutoff on the
+other jumps when the longest approaches the diameter.
+The fifth revision added dimensions 14 and 15. It replaced the
+choice of start and the analysis of the two long edges by a
+two-edge exchange and a covering argument, with a new set of
+multiaffine certificates for dimension 14. The sixth draft revision
+adds dimension 13 by combining all the long-jump thresholds,
+tightening the enclosing ball and choosing between two routes
+through the points outside the two regions.
+
+\textbf{Acknowledgment.}
+OpenAI Codex assisted with the mathematics, writing and verification.
+This preprint has not undergone peer review.

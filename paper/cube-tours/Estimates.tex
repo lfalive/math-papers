@@ -1,0 +1,190 @@
+\titlepart{The cost of the anchored path}\label{estimates}
+
+\begin{prop}\label{anchor}
+Let $d\ge14$. On a nonempty finite set $Y$ in the cube,
+traverse the components as in Section~\ref{packing}. Choose
+\[
+ L=\begin{cases}
+ \sqrt d/500 & 14\le d\le15,\\
+ \sqrt d/50  & 16\le d\le27,\\
+ 2/5         & d\ge28.
+ \end{cases}
+\]
+After omitting one longest jump, if any, the cost is at most
+$1.40$ for $14\le d\le27$ and $0.54$ for $d\ge28$.
+\end{prop}
+
+\begin{proof}
+It suffices to bound \eqref{seedbound} plus \eqref{integral}.
+We give the finite sums for the first fourteen dimensions, then estimates
+uniform in the remaining dimensions.
+
+\subsection*{Dimensions 14 through 27}
+
+Use the cutoff $t_0=L/\sqrt d$. Set $D_0=8000$ for
+$d=14$ and $D_0=4000$ for the other dimensions. Write
+$T_i=i/D_0$, $l=D_0t_0$ and $h=817D_0/1000$.
+Thus $(l,h)=(16,6536)$, $(8,3268)$ or $(80,3268)$. For $l\le i<h$ and $t=T_i$ define $N_i$ to be the least of
+the following available integer upper bounds on $P_d(t)$, rounding
+down after computing each bound.
+\begin{itemize}
+\item For $t\le0.3$, use \eqref{body}. For $1/8\le t\le1/2$,
+use \eqref{twochoices} with $2\le v\le6$, $1\le n\le d$,
+and $0\le H\le5n+3(d-n)$ integral, discarding parameters
+with some $q_j>1/4$ or with $B\ge u=2t^2$.
+\item For $u=2t^2\le1$, use \eqref{sphere} with $J=8$.
+When $t\ge0.62$, also use \eqref{poly} with $b'=j/20$ for
+$j=5,\ldots,20$ whenever its hypotheses hold.
+\item When $t\ge0.2$ and $u\le1$, take
+$\tau\in\{0,0.50,0.60,0.66,0.70,0.74,0.78,0.82,0.88\}$.
+Use \eqref{sign} for every $0\le k\le d/2$ with
+$\lambda=\min\{m_k,\max\{\tau m_k,1/(2m_k)\}\}$ and $B<u$.
+For $\tau>0$ retain the bound only if $u\le\tau$, adding
+\eqref{sphere} at $u/\tau$ with $J=8$ for the inner points.
+Round each part down before adding. For $\tau=0$ the outer
+region already contains the whole set.
+\item For $2t^2>1$, use $d+1$ and $2t^2/(2t^2-1)$. For
+$3t^2\ge2$ include the bound $2$.
+\item For $d=14$ also use \eqref{multi} with all certificates
+whose threshold is at most $t$. A bound at a smaller threshold
+remains valid at larger thresholds.
+\end{itemize}
+
+For reproducibility, the rational implementation uses
+$3.14<\pi<22/7$ and the recurrences
+\[
+ V_0=1,\quad V_1=2,\quad V_{k+2}=\frac{2\pi}{k+2}V_k,\qquad
+ c_1=1/\pi,\quad c_2=1/2,\quad c_{k+2}=\frac{k+1}{k}c_k .
+\]
+In \eqref{body} bound $V_k$ and $\sqrt{d/2}$ from above in the
+numerator, and from below in the denominator. In \eqref{seedbound} use lower bounds on
+$V_d,\sqrt d$ after writing the base of the power as
+$1/(\alpha\sqrt d)+2t_0$. Use lower bounds on $c_d$ and the square
+root in $u^a$ in \eqref{sphere}. Square roots are enclosed between
+$m/10^8$ and $(m+1)/10^8$, with
+$m=\lfloor\sqrt{10^{16}q}\rfloor$ for radicand $q$. For odd $d$,
+write $\sqrt{u/\tau}=i\sqrt{2/(\tau D_0^2)}$ before enclosing the square root, using $\tau=1$ for the full sphere bound.
+
+Since $P_d$ is nonincreasing and $T_h>\sqrt{2/3}$, a bound
+for both terms of \eqref{integral} together is
+\begin{equation}\label{finite}
+ D_0^{-d}\sum_{i=l}^{h-1}(N_i-2)
+   \left((i+1)^d-\mathbf1_{\{i>l\}}i^d\right).
+\end{equation}
+In particular the first summand includes the entire interval
+$[0,T_{l+1}]$ for the charged jumps. The following entries are upper
+bounds in millionths, rounded up separately. The last column rounds
+the total only once. The three middle columns split \eqref{finite}
+at $T_i=1/5,1/2$.
+\[
+\begin{array}{rrrrrr}
+\toprule
+d&S_d(L)&T_i<1/5&1/5\le T_i<1/2&T_i\ge1/2&
+\text{Total}\\
+\midrule
+14&11608&27978&445450&906705&1391740\\
+15&6247&13396&311583&911219&1242444\\
+16&9503&8071&218389&739296&975257\\
+17&5621&5020&157243&592835&760717\\
+18&3331&2996&113196&473101&592622\\
+19&1976&1399&80338&371220&454932\\
+20&1175&864&58434&288812&349284\\
+21&699&531&41746&225758&268734\\
+22&417&308&29507&176602&206833\\
+23&249&144&20139&137551&158082\\
+24&149&87&13995&107113&121344\\
+25&90&53&9733&82714&92588\\
+26&54&33&6884&63611&70581\\
+27&33&15&4850&48866&53763\\
+\bottomrule
+\end{array}
+\]
+The function \texttt{finite} in \texttt{verify.py} evaluates these
+sums by integer division. Each total is less than $1400000$.
+
+\subsection*{All dimensions $d\ge28$}
+
+Take $L=2/5$, $t_0=L/\sqrt d$, $\beta=\sqrt{15/28}$ and
+$a=d/2$. Here we can even use $A(t)=P_d(t)$ throughout
+\eqref{integral}. We give separate estimates for the initial cost,
+three distance ranges and the term at $t_0$.
+
+\textbf{Initial forest.}
+Formula~\eqref{seedbound} gives $S_d(L)<0.011$ at $d=28,29$.
+For a step of two dimensions the ratio is
+\[
+ \frac{S_{d+2}(L)}{S_d(L)}
+ =\frac{(1+2\alpha L)^2}{2\pi\alpha^2}
+   \left(\frac{d}{d+2}\right)^{d/2}<1 .
+\]
+Indeed $(1+2/d)^{d/2}\ge2$.
+
+\textbf{Small distances.}
+For $t_0\le t\le\beta/2$ put $q=\beta/t$, $v=\lfloor q\rfloor$.
+Choose $0\le\theta\le1$ with
+\[
+ \frac{1-\theta}{v^2}+\frac{\theta}{(v+1)^2}=\frac1{q^2}.
+\]
+Take $M=14$ and $e=\lceil d\theta\rceil$ in \eqref{grid}. For
+$h=\log(1+1/v)$ this yields
+\begin{equation}\label{mixed}
+ P_d(t)t^d\le14(1+1/v)
+       \left(\beta e^{\theta h}\sqrt{1-\theta+\theta e^{-2h}}\right)^d
+ \le14(1+1/v)\left(\frac{\beta}{1-h^2/4}\right)^d.
+\end{equation}
+To see the last step, the logarithm of
+$e^{\theta h}\sqrt{1-\theta+\theta e^{-2h}}$ has value and derivative
+zero at $h=0$, and second derivative $2p(1-p)\le1/2$ with
+$p=\theta e^{-2h}/(1-\theta+\theta e^{-2h})$.
+Hence its exponential is at most $e^{h^2/4}\le(1-h^2/4)^{-1}$.
+
+The table gives bounds on $h$, the logarithmic width
+$\int |dq|/q$, and the right side of \eqref{mixed} at $d=28$.
+The last width uses $q_*= \beta\sqrt d/L$ at $d=28$.
+\[
+\begin{array}{cccc}
+\toprule
+q & h\text{ bound}&\text{width bound}&P_{28}(t)t^{28}\text{ bound}\\
+\midrule
+{}[2,3] &0.406&0.406&0.0110\\
+{}[3,4] &0.288&0.288&0.0054\\
+{}[4,6] &0.224&0.406&0.0040\\
+{}[6,q_*]&0.155&0.480&0.0032\\
+\bottomrule
+\end{array}
+\]
+For higher $d$ the last width is at most
+$0.480+\frac12\log(d/28)\le0.480(d/28)^2$.
+Each base $\beta/(1-h^2/4)$ is below $0.77$. Since
+$d^3(0.77)^d$ decreases from $28$ onward, the small-distance integral
+in \eqref{integral} is at most
+\[
+ 28(0.406\cdot0.0110+0.288\cdot0.0054+
+        0.406\cdot0.0040+0.480\cdot0.0032)<0.260.
+\]
+The same table gives $t_0^d P_d(t_0)<0.004$.
+
+\textbf{Intermediate distances.}
+For $\beta/2\le t\le1/\sqrt2$, use \eqref{sphere} with $J=2$.
+The constant $c_d$ is nondecreasing, by integrating the coordinate
+density before normalization, and $c_{28}=14\binom{28}{14}/4^{14}>2$.
+As $u\ge15/56$, we get
+\[
+ P_d(t)t^d
+ \le \frac{a(a+1)2^{-a}}{1+au/(2(a+2))}
+ \le \frac{a(a+1)2^{-a}}{1+15/128}.
+\]
+The logarithmic width is $\frac12\log(56/15)<0.66$.
+Multiplying the last bound by $0.66d$ gives less than $0.220$
+at $28$, and decreases thereafter.
+
+\textbf{Long distances.}
+On $[1/\sqrt2,0.72]$, $[0.72,0.75]$ and $[0.75,\sqrt{2/3}]$
+use respectively $d+1$, $28$ and $9$ as bounds on $P_d(t)$.
+The contribution is at most
+\[
+ (d+1)(0.72)^d+28(0.75)^d+9(2/3)^{d/2}<0.044.
+\]
+Thus our total is less than
+$0.011+0.260+0.004+0.220+0.044=0.539<0.54$.
+\end{proof}

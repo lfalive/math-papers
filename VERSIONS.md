@@ -222,6 +222,9 @@ The draft of 20 December 2026 was unpublished. The first public preprint of 26 D
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/2f5b0e235a4d7501d859dbd3448c521f2217c74c/paper/total-colours/paper.pdf) | 2026-12-26 | [18:45:34](https://github.com/lfalive/math-papers/commit/2f5b0e235a4d7501d859dbd3448c521f2217c74c) | 18:45:37 | If the same-parity subgraph has maximum degree at most four, two colours suffice. Theorem 7 has a paper proof and a Lean proof in 55 modules.<br>只要同奇偶边子图的最大度至多四，二色即足够。定理 7 有纸笔证明和 55 模块的 Lean 证明。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/14c4f0288f3b04b7b359ba0b1a1812ec471bcc54/paper/total-colours/paper.pdf) | 2026-12-26 | [20:05:10](https://github.com/lfalive/math-papers/commit/14c4f0288f3b04b7b359ba0b1a1812ec471bcc54) | 20:05:13 | Theorems 8–9 give fixed-score tests and the exact threshold on triangle joins. The second Lean development covers 22 modules.<br>定理 8 至 9 给出指定得分判据及三角形与独立集连结图的精确界。第二组证明含 22 个 Lean 模块。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/14c4f0288f3b04b7b359ba0b1a1812ec471bcc54/paper/total-colours) · [GitHub push 56774398051](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `8bd431f140e3ab221301b0b18b1f9121cfe5cd8404e9851a8cb60142d047f1f6`
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/2f5b0e235a4d7501d859dbd3448c521f2217c74c/paper/total-colours) · [GitHub push 56764860651](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `643cbc5b3d428e0653b1c059bd4909f7e79cd74ceb987f588c379a621aa1178b`
 

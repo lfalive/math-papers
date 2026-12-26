@@ -119,6 +119,8 @@ python paper/prime-hankel/checks/exact.py
 lake env lean paper/thin-primes/checks/Check.lean
 lake env lean paper/paired-rulers/checks/Check.lean
 python paper/paired-rulers/checks/extremizers.py
+python -B paper/paired-rulers/checks/directions.py
+python -B paper/paired-rulers/checks/Replay.py
 lake env lean paper/sidon-erasures/checks/Check.lean
 python paper/sidon-erasures/checks/exact.py
 lake env lean paper/sidon-banks/checks/Check.lean
@@ -130,6 +132,7 @@ python -B paper/odd-projections/FieldExamples.py
 python -B paper/odd-projections/Consecutive.py
 python -B paper/odd-projections/verify.py
 python -B paper/total-colours/verify.py
+python -B paper/total-colours/scores/checks/Replay.py
 python -B paper/gaussian-trace/checks/Replay.py
 python -B paper/gaussian-trace/FixedPair.py --test
 python -B paper/gaussian-trace/Solve.py --test

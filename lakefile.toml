@@ -21,7 +21,16 @@ srcDir = "paper/sidon-banks/lean"
 [[lean_lib]]
 name = "PairedRulers"
 srcDir = "paper/paired-rulers/lean"
-roots = ["PairedRulers", "BestSize"]
+roots = [
+  "PairedRulers", "BestSize", "Affine", "AllCosts", "BalancedCore",
+  "BalancedLines", "BlockCore", "BlockSize", "BothShadows", "Charge",
+  "CleanMove", "Direction", "Extend", "Grid", "GridCost",
+  "Incident", "Leading", "LinearBlock", "MirrorPair", "OldPairs",
+  "PairBlock", "QuadBlock", "Quantiles", "Reciprocal", "ReverseBox",
+  "RulerBase", "RulerCore", "RulerCross", "RulerGrid", "RulerInsert",
+  "RulerJoint", "RulerLimit", "RulerResidual", "Saving", "Shadow",
+  "ThreeFour", "TripleBlock", "Variations",
+]
 
 [[lean_lib]]
 name = "MatchingAvoidance"
@@ -115,7 +124,23 @@ srcDir = "paper/window-rulers/lean"
 [[lean_lib]]
 name = "QuartileDomination"
 srcDir = "paper/quartile-domination/lean"
-roots = ["QuartileDomination", "Small389", "Tight389", "Extend389", "Match389", "Large389", "Exact389", "Seventeen389"]
+roots = [
+  "QuartileDomination", "Small389", "Tight389", "Extend389", "Match389",
+  "Large389", "Exact389", "Seventeen389", "Block389", "Both389",
+  "Bound389", "Budget389", "Cap389", "Caps389", "CardCost389",
+  "CardPrice389", "Cell389", "Certified389", "Clip389", "Curve389",
+  "Cut389", "Dense389", "Drop389", "Exception389", "Exchange389",
+  "Expense389", "Extra389", "Factors389", "Fan389", "Fixed389",
+  "Forbid389", "Force389", "Gain389", "Global389", "Grid389",
+  "HyperMatch389", "Incidence389", "Invoice389", "LastFixed389", "Ledger389",
+  "Legal389", "Lift389", "Local389", "LowCap389", "Mean389",
+  "Model389", "Nat389", "Num389", "Pad389", "Parts389",
+  "Patch389", "Quart389", "Raw389", "Red389", "Rise389",
+  "Sample389", "Save389", "Scale389", "Scrub389", "Select389",
+  "Series389", "Slice389", "Spare389", "Sparse389", "Split389",
+  "Steps389", "Sweep389", "Tables389", "Tag389", "Tail389",
+  "Tangent389", "Tickets389", "Transversal389", "Window389", "Witness389",
+]
 
 [[lean_lib]]
 name = "ClusterTag"
@@ -144,26 +169,63 @@ srcDir = "paper/window-rulers/lean"
 [[lean_lib]]
 name = "OddProjection"
 srcDir = "paper/odd-projections/lean"
-roots = ["TwoDirections", "Conjugate", "DenseStack"]
+roots = [
+  "TwoDirections", "Conjugate", "DenseStack", "ArbitraryHeightStack", "AxisBoundary",
+  "AxisBox", "AxisDiamond", "AxisDifferences", "AxisMismatch", "AxisNormalization",
+  "AxisReflection", "BareHit", "BetweenRows", "DirectionalTriple", "Divisible",
+  "DoubleFiberParity", "EightSeedStack", "ExtremeFrame", "FieldDegree", "FinitePlanarProjection",
+  "FourResidue", "GapPairCount", "GapRatioParity", "HorizontalStack", "LargeGap",
+  "LastHit", "MinimumGapStack", "Multiplicity", "NearMinimumGap", "NearMinimumGapStack",
+  "NeighborGap", "NextHit", "OneLayer", "ParallelDisplacements", "ParallelPairs",
+  "PencilCollision", "PencilExtreme", "PencilSpace", "PulseSpace", "ShearFour",
+  "ShortStep", "SomeNearGapStack", "Spanning", "Spatial", "StackAffine",
+  "StackObstruction", "StackRatio", "StackRead", "StepParity", "TripleFiberParity",
+  "Turning", "TwoClusterStack", "TwoClusterSum", "TwoLayer", "WordCount",
+]
 
 [[lean_lib]]
 name = "ParityFour"
 srcDir = "paper/total-colours/lean"
-roots = ["FourColors"]
+roots = [
+  "FourColors", "Advance", "Allocate", "Assign", "AvoidRows",
+  "Balance", "Bias", "Block", "CenterBase", "CenterCounts",
+  "CenterGraph", "CenterLocal", "CenterOrder", "Claims", "Cluster",
+  "Conflict", "Cost", "CutBase", "Distinct", "District",
+  "Fans", "FinalBank", "Five", "FlipSet", "FourCut",
+  "FourMatchingColors", "IncidenceChoice", "Load", "MatchingChoice", "MergePoint",
+  "MergeSides", "Middle", "MoveDefect", "Nineteen", "PairOffsets",
+  "ParityMatchingSum", "Plan", "Point", "PrivateCut", "RawBase",
+  "Realize", "Restore", "Retro", "Scarce", "Sides",
+  "SignedRows", "Slack", "SplitCut", "StarBase", "StarTest",
+  "Tickets", "Tight", "TriangleBits", "Turn", "Virtual",
+]
 
 [[lean_lib]]
 name = "GaussianTrace"
 srcDir = "paper/gaussian-trace/lean"
-roots = ["Admissibility", "GaussianAudit", "InertResidualObstruction", "NoLinearResidual", "RationalObstruction"]
+roots = [
+  "Admissibility", "GaussianAudit", "InertResidualObstruction", "NoLinearResidual", "RationalObstruction",
+  "Bounded", "Finite", "Inert", "LocalExample", "LocalFamily",
+  "NoMatch", "Pell", "Quadratic", "Reduction", "Square",
+]
 moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true", "-DmaxSynthPendingDepth=3", "-DmaxHeartbeats=4000000"]
 
 [[lean_lib]]
 name = "ClassTwoSums"
 srcDir = "paper/class-two-sums/lean"
-roots = ["SeriesAudit"]
+roots = [
+  "SeriesAudit", "Blocks", "Cut", "Jet", "Probes",
+  "SeriesArithmetic", "SeriesCost",
+]
 moreLeanArgs = ["-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DwarningAsError=true", "-DmaxSynthPendingDepth=3", "-DmaxHeartbeats=4000000"]
 
 [[lean_lib]]
 name = "FixedTotals"
 srcDir = "paper/total-colours/scores/lean"
-roots = ["JoinSharp"]
+roots = [
+  "JoinSharp", "Boxes", "Circuit", "Colors", "Directed",
+  "DisjointCuts", "Intervals", "JoinCapacity", "JoinColours", "JoinConsecutive",
+  "JoinPattern", "JoinScheme", "OneCut", "Paint", "Preserve",
+  "Residual", "Round", "ScoreAssign", "Scores", "Shift",
+  "TriangleJoin", "Weights",
+]

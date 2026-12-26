@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Revised preprint of 26 December 2026. First public preprint on 20 December 2026. See VERSIONS.md for permanent links."
+message: "Second revision of 26 December 2026, adding the Lean proof of Corollary 2. First public preprint on 20 December 2026. See VERSIONS.md for permanent links."
 type: software
-version: "2026.12.26"
+version: "2026.12.26.2"
 date-released: 2026-12-26
 title: "Arithmetic and Lean checks for a degree multiplicity bound for 2-domination"
 authors:

@@ -1,0 +1,162 @@
+\newpage\phead{Appendix B}{A finite proof for $q\ge17$}
+
+\begin{thm}\label{finite17}
+If $G$ is a finite nonempty simple graph of minimum degree at least
+three and $n\le60m$, then
+\[
+                 100000\gamma_2(G)<1699782m.
+\]
+\end{thm}
+
+The theorem needs no connectivity assumption. Although the
+constant $16.99782$ is less precise than the estimate obtained
+in the proof of Corollary~\ref{quartile} for connected graphs with
+$q=17$ and $a=0$, this argument is formalized throughout.
+
+\textbf{From the theorem to the quartile.} Under the hypotheses of
+Corollary~\ref{quartile}, a counterexample with $q=17$ must have
+$a=0$ by the fixed-sample estimate
+\texttt{WoW389.Fixed.top} in \texttt{LastFixed389.lean}.
+The degree count gives $n\le60m$, contradicting
+Theorem~\ref{finite17}. Together with the independent argument for
+$q\ge18$ this proves the corollary in Lean for the full range.
+We describe the formal proof of Theorem~\ref{finite17} below.
+
+\textbf{Finite sampling.} Use independent uniform labels from
+$\{0,\ldots,699\}$. The labels at least $574$ form the initial
+sample, so $p=9/50$ and $r=1-p$. Use the transversal argument of
+Lemma~\ref{repair} with $k=23$. The counting proof works for
+odd $k$ as well, with denominator $3k/2=69/2$.
+
+For each threshold $574\le t\le630$, call a vertex early if
+its label is at least $t$. For every vertex $u$ designate a
+neighbour $v$ depending on $t$ but independent of the labels.
+Require at least two early neighbours at $u$. Test each neighbour
+$y$ of $u$ by asking whether $y$ is early or has two early
+neighbours other than $u$. If all tests pass, the score is one.
+If only the test at $v$ fails, allow a score of
+$1-2\min(23,d_v)/69$ provided $v$ has no sampled neighbour other
+than possibly $u$. All other outcomes, including failure of
+the requirement at $u$, score zero.
+
+Delete each sampled vertex with label $t-1$ for $575\le t\le630$
+if its score at threshold $t$ is positive. To check any affected
+vertex, consider a deleted vertex of largest label in its closed
+neighbourhood. The early vertices used by that test survive
+there. If a vertex outside the sample loses its only selected
+neighbour, it must be the designated exception at that deletion.
+Its extra repair is covered by the deduction in the score.
+At threshold $574$ the score of an unsampled vertex gives a
+saving in the union bound for repairs. The accounting appears in
+\texttt{Scrub389}, \texttt{Invoice389} and \texttt{Ledger389}.
+
+\newpage
+\textbf{The gain at a threshold.}
+Fix $t$, write $z=t/700$ and put
+\[
+ H_j=z^j+j(1-z)z^{j-1},\quad s_d=1-H_d,\quad
+ g_d=1-zH_{d-1}.
+\]
+Choose $b_d$ satisfying
+\[
+ 0\le b_d\le1-\frac{2\min(23,d)}{69},\qquad
+ b_d(1-r^{d-1})\le1-H_{d-1}.
+\]
+The expected score at $u$ is bounded below by
+$P_u=s_{d_u}\prod_{y\sim u}g_{d_y}$ with the factor $g_{d_v}$
+replaced by $g_{d_v}+zb_{d_v}r^{d_v-1}$. The score itself
+need not increase with the labels. The proof conditions on
+the positions of sampled neighbours of $v$ other than $u$,
+uses positive association inside each cell, and compares the
+averages for consecutive numbers of sampled neighbours.
+See \texttt{Rise389}, \texttt{Cell389}, \texttt{Slice389},
+\texttt{Lift389} and \texttt{Exception389}.
+
+The following integer powers suffice for a common tangent
+estimate with parameter $a_t>0$. For each degree use positive
+$R_d,Q_d$, an integer $1\le j_d\le128$, and $\mu_d=j_d/128$,
+with
+\begin{align*}
+ R_dg_d &\le g_d+zb_dr^{d-1},&
+ Q_d^{128}&\le g_d^{j_d},\\
+ \mu_d^{j_d}(2.71829)^{128-j_d}
+    &\le R_d^{j_d}a_t^{128-j_d}.
+\end{align*}
+Designate a neighbour $v$ minimizing $j_{d_v}$ and write
+$Q_u^*=s_{d_u}\prod_{y\sim u}Q_{d_y}$.
+Then $(Q_u^*)^{128}\le P_u^{j_{d_v}}$. The lower bound becomes
+\[
+   R_{d_v}P_u\ \ge\ a_t(1+\log Q_u^*-\log a_t).
+\]
+Indeed, for $\mu=\mu_{d_v}$ the minimum over $P>0$
+of $R_{d_v}P/a_t-\mu\log P$ occurs at $P=\mu a_t/R_{d_v}$.
+The last power comparison and $e<2.71829$ give the claim
+by substitution. See \texttt{Tangent389.lean}.
+
+Multiplying all $Q_u^*$ gives the product over vertices of
+$s_dQ_d^d$. At $d\ge63$ use $b_d=0,j_d=128,R_d=1,Q_d=g_d$.
+Here $s_dg_d^d$ is nondecreasing by \texttt{Raw389.lean}. For
+$3\le d\le62$ round each factor down to a positive rational
+no larger than the common tail bound. Check that the sixty
+rounded factors have product at least $a_t^{60}$. Padding to
+$60m$ entries with ones and filling the sixty lowest degree
+classes up to multiplicity $m$ gives a lower bound $a_t^{60m}$
+on the original product. As $a_t(1-\log a_t)\le1$, the sum of
+expected scores is at least $60ma_t+n-60m$.
+
+\newpage
+\textbf{The final comparison.} Let $F_t$ be the sum of the expected
+scores at threshold $t$ and put
+\[
+ C=\sum_{d\ge3}r^d\left(67r+
+             (69-2\min(23,d))\,d(1-r)\right).
+\]
+This expression sums the costs for vertices with zero or one
+selected neighbour. In \texttt{Series389.lean}, a finite sum is
+bounded by the rational expression for the series, splitting
+at degree $23$. The repair and deletion estimate
+\texttt{raw\_bound} in \texttt{Ledger389.lean} gives
+\[
+   69\gamma_2+
+   \frac{69}{700}\sum_{t=575}^{630} F_t+2r F_{574}
+     \ \le\ (67p+2)n + m C .
+\]
+The factor $1/700$ is the chance that the label of the vertex
+being tested equals $t-1$. Its score is independent of that
+label. The factor $r$ at the first threshold similarly
+accounts for vertices outside the sample.
+
+Set $H=a_{574}$ and $B=\sum_{t=575}^{630}a_t$. Substituting
+$F_t\ge60ma_t+n-60m$ leaves a positive coefficient
+$67p+2-69\cdot56/700-2r$ on $n$. Hence $n\le60m$ gives
+\[
+ 69\gamma_2\ \le\ m\left(60(67p+2)+C
+                    -\frac{69\cdot60B}{700}-120rH\right).
+\]
+The tables yield
+\[
+      10^{12}H=184881682328,\qquad
+      10^{12}B=3479162978176.
+\]
+With these values the parenthesis is less than
+$69\cdot16.99782$. This proves Theorem~\ref{finite17}.
+
+\textbf{Verification.}
+The 57 tables in \texttt{Steps389.lean} are natural-number
+witnesses. Their inequalities and interpretation are checked by
+the Lean kernel. The optional script \texttt{Rebuild17.py}
+regenerates the tables and compares them with the source.
+No external calculation enters the theorem as a hypothesis.
+The declarations \texttt{Grid.sixty}, \texttt{seventeen} and
+\texttt{large17} in the namespace \texttt{WoW389} prove
+Theorem~\ref{finite17}, the case $q=17$ and the full range
+$q\ge17$, respectively. The module \texttt{Seventeen389.lean}
+and its imports comprise 67 modules and 75 axiom reports.
+
+\textbf{Version.}
+The first public preprint of 20 December 2026 already gave
+Corollary~\ref{quartile}. The first revision of 26 December added
+the cases $q\le4$ and $q=16$. This second revision of 26 December
+adds Appendix B and the full Lean proof of the corollary.
+
+\newpage

@@ -114,7 +114,7 @@ srcDir = "paper/window-rulers/lean"
 [[lean_lib]]
 name = "QuartileDomination"
 srcDir = "paper/quartile-domination/lean"
-roots = ["QuartileDomination", "Small389", "Tight389", "Extend389", "Match389", "Large389", "Exact389"]
+roots = ["QuartileDomination", "Small389", "Tight389", "Extend389", "Match389", "Large389", "Exact389", "Seventeen389"]
 
 [[lean_lib]]
 name = "ClusterTag"

@@ -1,6 +1,6 @@
 # 用度数的最大重数估计二重支配数
 
-lfalive · 2026-12-26 修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
+lfalive · 2026-12-26 第二次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -58,7 +58,13 @@ $$
 
 [定理 23](Few.tex)列出第 5 至 15 档的低度点数上界。[推论 24](Three.tex)进一步将第 15 档重数二时限制到 104 阶，重数三时限制到 153 至 156 阶。原版要求 $4\mid n$，所以这两种重数各余一阶，分别为 104 与 156。第 14 档 $m\ge3$、第 13 档 $m\ge14$ 时还须 $a=0$。一般情形仍未解决。
 
-可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。2026-12-26 修订首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。
+可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日第二次修订加入定理 25 和推论 2 的完整 Lean 证明。
+
+## 第十七档及以上的完整 Lean 证明
+
+[附录 B 定理 25](Grid17.tex) 适用于最小度至少三、$n\le60m$ 的任意非空有限简单图，无须连通。结论为 $100000\gamma_2<1699782m$。若 $q=17$ 有反例，由[定量抽样](lean/LastFixed389.lean)知 $a=0$，再由度数计数得 $n\le60m$。[Lean 定理](lean/Seventeen389.lean)因此排除所有重数。较强的纸笔系数并非这条证明的前提。
+
+证明用 700 个标签、57 个门槛，每点指定一个可能例外的邻点。[整数幂比较](lean/Tangent389.lean)使各项可按度数合并。[Steps389.lean](lean/Steps389.lean) 给出各行证书，[Window389.lean](lean/Window389.lean) 汇总结论。定理所需的数值比较均由内核核验。[可选生成器](checks/Rebuild17.py)能重现全部 57 张表。[空目录复编](checks/Replay17.py)覆盖该证明及其全部本地依赖，共 67 个模块、75 项公理检查，均只涉及标准公理。
 
 ## 删点时如何允许一个例外
 
@@ -91,6 +97,8 @@ python -B paper/quartile-domination/checks/trees/SparseAudit.py
 python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
 python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
+python -B paper/quartile-domination/checks/Rebuild17.py
+lake env python -B paper/quartile-domination/checks/Replay17.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~

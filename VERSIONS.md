@@ -120,6 +120,9 @@ The first draft and six revisions were prepared on 26 December 2026, covering di
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/376963a36e5ea3ec574a943d01386b4b95b2d82f/paper/odd-projections/paper.pdf) | 2026-12-26 | [18:33:24](https://github.com/lfalive/math-papers/commit/376963a36e5ea3ec574a943d01386b4b95b2d82f) | 18:33:28 | Two direction tests for the base and field-degree and embedding tests for the heights. The latter apply to arbitrary finite nonempty bases.<br>底面可用两类方向判据。高度的扩张次数与复嵌入判据允许任意非空有限底面。 |
+| [Revision](https://github.com/lfalive/math-papers/blob/3c937ddf7ff9004de774eb7cc614faa02d58b15a/paper/odd-projections/paper.pdf) | 2026-12-26 | [18:53:47](https://github.com/lfalive/math-papers/commit/3c937ddf7ff9004de774eb7cc614faa02d58b15a) | 18:53:53 | Theorem 8 and Lemma 9 use consecutive height gaps and interval interiors to obtain odd projections for arbitrary planar bases. Lean proof and an example with 45 levels.<br>定理 8 和引理 9 用相邻间距与区间内部配置检验任意平面底面的堆叠，含 Lean 证明和恰有 45 个取值的例子。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/3c937ddf7ff9004de774eb7cc614faa02d58b15a/paper/odd-projections) · [GitHub push 56765826201](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `aa673d8714cae8395eb56dcf17d4be908d9dfeb788e81ca313731c2d80c374b2`
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/376963a36e5ea3ec574a943d01386b4b95b2d82f/paper/odd-projections) · [GitHub push 56763431800](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `5f95ded4e71b2179bd06b1120a57b0a1182d5bd6044c851cbacbebd684ca6ee1`
 
@@ -211,9 +214,9 @@ First draft on 26 December 2026. The first public preprint includes the tree pro
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination) · [GitHub push 56762463893](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9d8981d18c4a67740c24cd833209adbf87095770cc25de4ed5d0bc865b319f9d`
 
-The first archived PDF and the first public preprint are the same edition. The date of any earlier draft is unknown. The [26 December revision](paper/quartile-domination/README.md) adds Sections 9–39 and the appendix. It keeps the numbering of Theorem 1, Corollary 2 and Lemmas 3–4. Lean proves $q\le3$, $q\ge18$ and the special case $q=17,m=2$. The full arguments for $q=4,16,17$ use written proofs and exact arithmetic.
+The first archived PDF and the first public preprint are the same edition. The date of any earlier draft is unknown. The [26 December revision](paper/quartile-domination/README.md) adds Sections 9–39 and the appendix. It keeps the numbering of Theorem 1, Corollary 2 and Lemmas 3–4. The first revision included Lean proofs for $q\le3$, $q\ge18$ and the special case $q=17,m=2$. The [second revision](paper/quartile-domination/Grid17.tex) adds Theorem 25 and the full Lean proof of $q\ge17$. The arguments for $q=4,16$ use written proofs and exact arithmetic.
 
-可核实的首份 PDF 与首次公开预印本为同一版。更早初稿时间未核实。[12 月 26 日修订](paper/quartile-domination/README.zh.md)新增第 9 至 39 节及附录，保留定理 1、推论 2、引理 3 和 4 的编号。Lean 覆盖 $q\le3$、$q\ge18$ 与 $q=17,m=2$，第 4、16、17 档完整论证为纸笔证明与精确算术。
+可核实的首份 PDF 与首次公开预印本为同一版。更早初稿时间未核实。[12 月 26 日修订](paper/quartile-domination/README.zh.md)新增第 9 至 39 节及附录，保留定理 1、推论 2、引理 3 和 4 的编号。第一次修订的 Lean 证明覆盖 $q\le3$、$q\ge18$ 与 $q=17,m=2$。[第二次修订](paper/quartile-domination/Grid17.tex)加入定理 25 与 $q\ge17$ 的完整 Lean 证明。第 4、16 档仍用纸笔证明与精确算术。
 
 <a id="topic-rulers"></a>
 

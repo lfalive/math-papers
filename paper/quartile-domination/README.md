@@ -1,6 +1,6 @@
 # A degree multiplicity bound for 2-domination
 
-lfalive · Revised preprint 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
+lfalive · Second revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -58,7 +58,13 @@ For $a=0$, minimizing a potential determines a set of forced vertices. We round 
 
 [Theorem 23](Few.tex) gives a table of bounds on the number of low vertices for $5\le q\le15$. [Corollary 24](Three.tex) sharpens it. At $q=15$ the possible orders reduce to $104$ for $m=2$ and $153$ through $156$ for $m=3$. In the version with $4\mid n$, only $104$ and $156$ remain at these multiplicities. At $q=14$ one needs $a=0$ for $m\ge3$ and at $q=13$ for $m\ge14$. These restrictions leave the general case open.
 
-The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appear in the revision of 26 December. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
+The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). This second revision adds Theorem 25 and the full Lean proof of Corollary 2. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
+
+## A Lean proof for every first quartile degree at least 17
+
+[Theorem 25 in Appendix B](Grid17.tex) treats any nonempty finite simple graph with $\delta\ge3$ and $n\le60m$, even if disconnected. It gives $100000\gamma_2<1699782m$. A counterexample at $q=17$ must have $a=0$ by the [fixed-sample bound](lean/LastFixed389.lean), and the degree count gives $n\le60m$. The [formal theorem](lean/Seventeen389.lean) then rules out every multiplicity. This proves the quartile assertion in Lean without requiring the stronger coefficients from the paper argument.
+
+Use 700 labels, 57 thresholds and one exceptional neighbour per vertex. [Integer powers](lean/Tangent389.lean) allow the estimates to be combined by degree. [Steps389.lean](lean/Steps389.lean) contains the witnesses and [Window389.lean](lean/Window389.lean) joins the comparisons. All calculations needed for the theorem are checked by the kernel. The [optional generator](checks/Rebuild17.py) reproduces all 57 tables. The [clean replay](checks/Replay17.py) checks the 67 modules in this proof and 75 axiom reports, all within the standard axiom set.
 
 ## Why the deletion rule matters
 
@@ -91,6 +97,8 @@ python -B paper/quartile-domination/checks/trees/SparseAudit.py
 python -B paper/quartile-domination/checks/trees/VerifyFewRoots.py
 python -B paper/quartile-domination/checks/trees/FewTable.py
 python -B paper/quartile-domination/checks/trees/VerifyThreeRoots.py
+python -B paper/quartile-domination/checks/Rebuild17.py
+lake env python -B paper/quartile-domination/checks/Replay17.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~

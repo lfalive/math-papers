@@ -1,0 +1,34 @@
+import QuotaCost389
+
+/-! Exact row checks at order 147. Reproduced by RebuildQuotas.py. -/
+namespace WoW389.Quotas
+open Pri.Arith
+
+set_option maxRecDepth 6000
+set_option maxHeartbeats 100000000
+
+def test147 : Scheme :=
+  ⟨147,3,1,45,41,43,49,51,3785689,8138350511,
+   5715290000123482700002005568000029022900000394695100005165614000065892670000825481900010206316000124964090001518814500018357138000220942130002650860300031731837000379224300004527154500054009812000644154780007682414600091640318001093509990013054161600155914471001863275580022302403500266997762003196528100038263211700457844421005474888410065407433100780430098009297015460110532421601312803000015565895160184059593002169440247025475037230297854204103465120915040078056250460400150405246292562059200487380659995423807244928409000000000000000000000000000000000⟩
+
+theorem money147 : test147.affordable := by decide +kernel
+theorem check147_0 : test147.covers 0 24 := by decide +kernel
+theorem check147_24 : test147.covers 24 24 := by decide +kernel
+theorem check147_48 : test147.covers 48 24 := by decide +kernel
+theorem check147_72 : test147.covers 72 24 := by decide +kernel
+theorem check147_96 : test147.covers 96 24 := by decide +kernel
+theorem check147_120 : test147.covers 120 24 := by decide +kernel
+theorem check147_144 : test147.covers 144 3 := by decide +kernel
+
+theorem all147 : test147.covers 0 test147.n :=
+  (test147.covers_append (test147.covers_append (test147.covers_append (test147.covers_append (test147.covers_append (test147.covers_append check147_0
+    check147_24)
+    check147_48)
+    check147_72)
+    check147_96)
+    check147_120)
+    check147_144)
+
+#print axioms money147
+#print axioms all147
+end WoW389.Quotas

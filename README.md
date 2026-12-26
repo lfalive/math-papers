@@ -115,7 +115,9 @@ python -B paper/quartile-domination/checks/trees/Rebuild16.py
 python -B paper/quartile-domination/checks/four/Rebuild4.py
 python -B paper/quartile-domination/checks/four/Examples4.py
 python -B paper/quartile-domination/checks/four/Audit4.py
-lake env python -B paper/quartile-domination/checks/Replay4.py --replay
+python -B paper/quartile-domination/checks/RebuildQuotas.py
+python -B paper/quartile-domination/checks/QuotaAudit.py
+lake env python -B paper/quartile-domination/checks/ReplayRange.py --replay
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
 lake env lean paper/translated-rulers/checks/Check.lean

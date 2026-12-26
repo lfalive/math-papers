@@ -1,0 +1,269 @@
+\phead{Appendix E}{Unused degree multiplicities}
+
+Keeping the two small degrees separate in Appendix C improves
+the price estimate. Retaining the unused part of each degree
+multiplicity then constrains the degree sequence at $q=15$.
+Write $n_d$ for the number of vertices of degree $d$.
+
+\begin{thm}\label{narrow}
+For a finite simple graph of minimum degree at least three,
+\[
+              n\le56m\quad\Longrightarrow\quad
+                 10^6\gamma_2\le15997117m.
+\]
+In the setting of Section~1 suppose $q=15$ and
+$\gamma_2\ge m(q+a)$. Then $a=0$, $50.338m<n\le52m$ and
+\begin{equation}\label{missing}
+ 176297(52m-n)+
+ \sum_{d=3}^{52}(m-n_d)(B_d^*-176297)\le292970m ,
+\end{equation}
+where $B_d^*$ are specified below. In particular $n_3>0.796m$.
+The following degrees must each occur exactly $m$ times:
+\[
+\begin{array}{c|ccc}
+ m&2&3&4\\\hline
+ d&3,\ldots,15&3,\ldots,14&3,\ldots,7 .
+\end{array}
+\]
+\end{thm}
+
+\textbf{Degree prices.}
+Use units of $1/P$ with $P=10^6$. Keep the rounded prices
+$B_d^*$ of Appendix C after deduction of the credits, using
+the degree-58 price for $d\ge58$. More explicitly, in the
+notation of Section~16 with the credits from Appendix C,
+\[
+ B_d^*=\lceil P C_{\min(d,58)}\rceil-Pw_d,\qquad
+ C_i=p\alpha+\sum_{k=0}^i
+           \binom ik p^k(1-p)^{i-k}\bar b(k).
+\]
+These are the values of
+\texttt{budget} in \texttt{PricePair389.lean}. To allow
+low degrees, replace the entire expected contribution of
+each row of degree at most two by one before minimizing the
+potential over the forced set. This is valid because every
+such contribution is at most one. The deleted terms no
+longer affect the pressure calculation. These vertices
+cannot be active, so the proof of the pressure bound using
+only the active neighbours still applies. The charges for
+all other rows are unchanged as functions of the forced set.
+Indeed a selected vertex contributes at most
+$\alpha+b_1(0)=1$, an unselected one at most $b_0(0)=1$.
+When testing a new forced vertex of active degree, one needs
+only the guaranteed decreases at its active neighbours,
+none of which are low. The constant rows therefore preserve
+the necessary inequalities and remain valid upper bounds
+after the selections are coupled.
+
+\newpage\phead{E.1}{Two distinct allowances}
+
+For an active vertex of degree $d$, let $x,y$ denote its
+numbers of active neighbours of degrees three and four.
+In the interpolation step of Section~19, with the constants
+and active degrees of Appendix C, use
+\[
+           P g_d(t_v)\ge P w_d-1012x-2219y .
+\]
+Here is the finite test of \texttt{RateLow389.lean}. Write
+$W_i,D_i$ for the rounded lower and upper pressure bounds of
+Appendix C in millionths. In each of the fifteen rows
+$d=3,\ldots,17$, take $0\le x,y\le3$ with
+\[
+ xW_3+yW_4\le D_d,\quad x>0\Rightarrow W_d\le D_3,\quad
+ y>0\Rightarrow W_d\le D_4 .
+\]
+Larger counts violate the first inequality. Since $W_i\ge216972$
+for $5\le i\le17$, use the lower bound
+\[
+ h=\max\{0,d-3x-4y-
+           \lfloor(D_d-xW_3-yW_4)/216972\rfloor\}
+\]
+on available neighbours and test at
+$t_v=\min(2,hW_d/P)$. Monotonicity suffices for larger targets.
+
+Each of $x,y$ sums to at most $m$ over active vertices,
+by the one-neighbour property of Section~19. Adding the
+unchanged internal-edge allowances gives
+$1012+2219+17932=21163$ units per copy. Thus
+\[
+ P\gamma_2\le Pa+\sum_{d\ge3}n_dB_d^*+21163m
+           \le Pa+t(n-a)+Bm.
+\]
+For the last step use $B_d^*\ge t$ at $3\le d\le J+2$ and
+$B_d^*\le t$ above that range. The exact comparisons are
+in \texttt{TrimLow389.lean}.
+\[
+\begin{array}{r|rr}
+ J&t&B=21163+\sum_{d=3}^{J+2}(B_d^*-t)\\\hline
+44&177102&6087601\\
+50&176297&6125526\\
+55&175977&6142405
+\end{array}
+\]
+The last row gives $56\cdot175977+6142405=15997117$.
+
+\newpage\phead{E.2}{Excluding the remaining low vertices}
+
+For $q=15$ use the middle row with
+$P m(15+a)\le P\gamma_2$ and $n\le52m+4a$. This gives
+\[
+ (10^6m-1528891)a\le292970m .
+\]
+For $m\ge3$ it forces $a=0$. For $m=2$ the only possibility
+with $a>0$ is $a=1$, $n=108$. Indeed with $m=2$, $a=1$
+and $n\le107$ the estimate gives at most
+$10^6+106\cdot176297+2\cdot6125526=31938534$
+in place of the necessary $32000000$.
+
+\textbf{One root.}
+In each line below the quartile count forces a vertex of
+degree three, since $n>4(a+(q-3)m)$. Use one such vertex
+as root. Choose the numbers of sample points in the root,
+its three neighbours and the other $n-4$ vertices to be
+$(0,2,y)$ or $(1,0,u)$ with relative weights $w:v$.
+Within each group draw uniformly without replacement,
+independently between groups. The last column gives strict
+upper bounds on the expected cost.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$q$&$n$&$m$&$a$&$(y,u)$&$w:v$&Rows&Bound\\
+\midrule
+15&108&2&1&$(28,30)$&$7:8$&731&31.924\\
+15&101&2&0&$(27,29)$&$19:21$&682&29.817\\
+15&102&2&0&$(27,29)$&$19:21$&689&29.9995\\
+14&103&2&2&$(27,29)$&$19:21$&696&31.831\\
+14&147&3&1&$(41,43)$&$49:51$&1004&44.974\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a nonroot row of degree $d$, write $i$ for its adjacency
+indicator to the root and $h$ for its number of neighbours
+in the second group. With quotas $(x,Y,U)$ and row membership
+indicator $e$, the number of choices with $j,k$ selected
+neighbours from the last two groups is
+\[
+ \binom hj\binom{3-i-h}{Y-ei-j}
+ \binom{d-i-h}k
+ \binom{n-4-(1-i)-(d-i-h)}{U-e(1-i)-k}.
+\]
+Use zero for infeasible indices. The row charge from
+Appendix C depends only on $e$ and $ix+j+k$. Divide by
+$\binom3Y\binom{n-4}U$ to get the probability. For a row
+not adjacent to the root, the third group has one position
+reserved for the row itself. This explains the subtraction of
+$1-i$ from the available number of places.
+
+\newpage\phead{E.3}{Accounting for missing vertices}
+
+Average each row in the two plans, then mix with the indicated
+weights. In units of $10^{-10}$, take the largest resulting
+row cost at each degree rounded up to an integer $r_d$. For
+a baseline $T$ put
+\[
+ L=\max_{d\le2}(r_d-T)_+,\qquad
+ p_d=(r_d-T)_+\quad(d\ge3).
+\]
+The nonroot rows cost at most
+$(n-1)T+aL+m\sum_{d\ge3}p_d-p_3$. The subtraction reserves a
+degree-three slot for the root. Use the $(n-a)$th largest value
+among the $r_d$ with $3\le d<n$, taking each $m$ times except
+$d=3$ taken $m-1$ times. Add the exact root cost and
+$6322573143$ units per selected vertex. This gives the bounds
+in E.2. The script \texttt{RebuildQuotas.py} constructs
+the five price tables. Lean checks every row inequality
+and the strict totals without assuming the script correct.
+For instance at $n=102$ the expectation is bounded by
+$11999764415050/400000000000<30$. In this case a bound
+rounded to the nearest hundredth would lose the conclusion.
+
+Thus $a=0$ at $q=15$. The middle row of E.1 implies
+$50.338m<n\le52m$. Retaining the actual multiplicities
+through degree 52 instead of replacing them by $m$ saves
+$\sum_{d=3}^{52}(m-n_d)(B_d^*-176297)$ units. This gives
+\eqref{missing}. For each $3\le d\le15$ the quartile count
+implies $52m-n\ge4(m-n_d)$. In degree three each missing
+vertex thus costs at least $4\cdot176297+733222=1438410$
+units, proving the stated lower bound on $n_3$.
+For $m=2$ the first term alone rules out a missing vertex
+in any of these degrees. For $m=3$ use $B_d^*-176297\ge177388$
+through degree 14, and for $m=4$ use the lower bound 472661
+through degree seven. For example, in the latter case
+one missing vertex would cost at least
+$472661+4\cdot176297=1177849>4\cdot292970$.
+This proves Theorem~\ref{narrow}.
+\hfill$\square$
+
+The last two samples of E.2 supplement the first row of E.1.
+At $q=14$ a counterexample with $(m,a)=(2,2)$ or $(3,1)$
+must have $n=104$ or $148$ respectively. Before the samples
+the same bounds also permitted $103$ or $147$.
+At $q=15$ the samples of orders 101
+and 102 show that $m=2$ requires $n\ge103$. Section~39
+gives $n=104$ by a different argument.
+
+\textbf{A consequence at $q=13$.}
+The first row of E.1 with $n\le44m+4a$ yields
+\[
+               10^6ma\le880089m+1531306a .
+\]
+If $a\ge1$, division by $a$ gives $119911m\le1531306$.
+Thus $m\ge13$ forces $a=0$. This arithmetic consequence
+of the price bound strengthens the $m\ge14$ threshold of
+Section~39.
+
+\newpage
+\phead{E.4}{A simultaneous order bound}
+
+For a counterexample in any of the remaining cases the order
+and number of low vertices satisfy
+\[
+           1000(n-a)>s_q m+\ell_q(m-1)a .
+\]
+This condition can be used together with the sharper
+small-multiplicity results on paper in Section~39.
+
+\begin{center}\small
+\begin{tabular}{r|rr|rr}
+\toprule
+$q$ & $s_q$ & $\ell_q$ & $z$ & $J$\\
+\midrule
+ 5 & 9868&2621&572500&9\\
+ 6 &12631&2893&528000&12\\
+ 7 &15659&3177&484500&15\\
+ 8 &18955&3437&450500&18\\
+ 9 &22519&3712&420000&22\\
+10 &26350&3973&394000&26\\
+11 &30447&4246&369500&30\\
+12 &34812&4503&349000&34\\
+13 &39443&4771&330000&39\\
+14 &44677&5646&\multicolumn{2}{c}{E.1, row 1}\\
+15 &50338&5672&\multicolumn{2}{c}{E.1, row 2}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first nine lines take an independent sample of density
+$z/P$ with the finite tree prices of Appendix C. Let $c_d$
+be $P$ times the expected row cost including initial selection,
+rounded up. These costs are nonincreasing in $d$. Put
+$t=c_{J+3}$, $B=\sum_{d=3}^{J+2}(c_d-t)$. The multiplicity
+bound gives $P\gamma_2\le Pa+t(n-a)+Bm$ as in E.1.
+For all eleven lines check
+\[
+        s_qt<1000(Pq-B),\qquad \ell_qt\le1000P.
+\]
+Since $\gamma_2\ge m(q+a)$, the claim follows.
+
+\textbf{Fifth revision of 26 December.}
+Theorem~\ref{narrow} is in \texttt{Narrow389.lean}, including
+\texttt{stronger56}, \texttt{fifteen\_gap} and \texttt{filled15}.
+The present table is in \texttt{Through389.lean}.
+The reductions in \texttt{Tightened389.lean} still require
+the general case at $5\le q\le15$ subject to the stated
+restrictions. The combined check covers 242 modules and
+312 axiom reports. The separate script \texttt{QuotaAudit.py}
+checks the interpolation on 37 admissible rows, the price
+schedules and the constants in this table.
+
+\newpage

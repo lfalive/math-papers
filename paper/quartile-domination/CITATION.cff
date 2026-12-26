@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "Fourth revision of 26 December 2026, adding Theorem 27 and the complete Lean proof at quartile four. First public preprint on 20 December 2026. See VERSIONS.md for permanent links."
+message: "Fifth revision of 26 December 2026, adding Theorem 28 on unused degree multiplicities and stronger bounds at quartile degree fifteen. First public preprint on 20 December 2026. See VERSIONS.md for permanent links."
 type: software
-version: "2026.12.26.4"
+version: "2026.12.26.5"
 date-released: 2026-12-26
 title: "Arithmetic and Lean checks for a degree multiplicity bound for 2-domination"
 authors:
@@ -19,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/ecdaf256e2b3617e54c60ab8803434a3d5c4a92c/paper/quartile-domination/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/quartile-domination/paper.pdf"

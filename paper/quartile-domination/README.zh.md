@@ -1,10 +1,26 @@
 # 用度数的最大重数估计二重支配数
 
-lfalive · 2026-12-26 第四次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
+lfalive · 2026-12-26 第五次修订 · [首次公开预印本 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [版本记录](../../VERSIONS.md#quartile-domination)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
 给定 $n>2$ 个顶点的有限连通简单图。选取尽可能少的顶点，使每个未选点至少有两个邻点入选。最小的入选点数记为 $\gamma_2$。令 $a$ 为度数至多为二的顶点数，$m$ 为同一种度数出现的最多次数。
+
+## $n\le56m$ 时的改进界
+
+[定理 28](Narrow.tex)加强第 19 节与附录 C 的估计。对最小度至少三的任意有限简单图，
+
+$$
+n\le56m \quad\Longrightarrow\quad 10^6\gamma_2\le15997117m.
+$$
+
+第一四分位度数为 15 的反例必须满足最小度至少三、$50.338m<n\le52m$，并有超过 $0.796m$ 个三度点。当 $m$ 为 2、3、4 时，从三度到 15、14、7 度的每个度数都须各出现 $m$ 次。[Lean 证明](lean/Narrow389.lean)将三度邻点和四度邻点分开计费。低度行费用按一计，用[一根抽样](lean/QuotaMix389.lean)排除最后一个含低度点的情形。
+
+$q=13$、$m\ge13$ 时，反例不能有低度点。这是附录 E.1 第一行费用界的算术推论。
+
+[附录 E.4 的表格](lean/Through389.lean)给出图的阶数、低度点数及最大度数重数之间的关系。[两题归约](lean/Tightened389.lean)仍需证明 $5\le q\le15$ 的剩余情形。第 39 节中对小重数更强的限制是纸笔结论。
+
+[ReplayRange.py](checks/ReplayRange.py)覆盖 242 个模块与 312 项公理检查，含此前计入的依赖。添加 `--only-range` 可只核验至 `Narrow389` 的 150 个模块、193 项检查。[RebuildQuotas.py](checks/RebuildQuotas.py)重新生成五张抽样表。[QuotaAudit.py](checks/QuotaAudit.py)另行核验 37 种插值情形、度数价格和阶数表常数。
 
 ## 结论
 
@@ -58,7 +74,7 @@ $$
 
 [定理 23](Few.tex)列出第 5 至 15 档的低度点数上界。[推论 24](Three.tex)进一步将第 15 档重数二时限制到 104 阶，重数三时限制到 153 至 156 阶。原版要求 $4\mid n$，所以这两种重数各余一阶，分别为 104 与 156。第 14 档 $m\ge3$、第 13 档 $m\ge14$ 时还须 $a=0$。一般情形仍未解决。
 
-可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日[第二次修订](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf)加入定理 25 和推论 2 的完整 Lean 证明。[第三次修订](https://github.com/lfalive/math-papers/blob/e7a40a39cffe6ce8b7181ac4af2374ac447d9b84/paper/quartile-domination/paper.pdf)加入定理 26，并给出定理 10 和推论 11 的完整 Lean 证明。第四次修订加入定理 27 和第四档的完整 Lean 证明。
+可核实的首份 PDF 与首次公开预印本均为 2026-12-20。更早的初稿日期未核实。[2026-12-26 第一次修订](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf)首次加入定理 5、9、10、13、14、16、18、19、21、22、23、引理 8 和推论 11、12、15、17、20、24。定理 1、推论 2 和引理 3、4 编号保留。同日[第二次修订](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf)加入定理 25 和推论 2 的完整 Lean 证明。[第三次修订](https://github.com/lfalive/math-papers/blob/e7a40a39cffe6ce8b7181ac4af2374ac447d9b84/paper/quartile-domination/paper.pdf)加入定理 26，并给出定理 10 和推论 11 的完整 Lean 证明。[第四次修订](https://github.com/lfalive/math-papers/blob/ecdaf256e2b3617e54c60ab8803434a3d5c4a92c/paper/quartile-domination/paper.pdf)加入定理 27 和第四档的完整 Lean 证明。第五次修订加入定理 28 的度数缺额估计及附录 E.4 的阶数表。
 
 ## 第四档的完整 Lean 证明
 
@@ -118,7 +134,9 @@ python -B paper/quartile-domination/checks/trees/Rebuild16.py
 python -B paper/quartile-domination/checks/four/Rebuild4.py
 python -B paper/quartile-domination/checks/four/Audit4.py
 python -B paper/quartile-domination/checks/four/Examples4.py
-lake env python -B paper/quartile-domination/checks/Replay4.py --replay
+python -B paper/quartile-domination/checks/RebuildQuotas.py
+python -B paper/quartile-domination/checks/QuotaAudit.py
+lake env python -B paper/quartile-domination/checks/ReplayRange.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~
@@ -132,7 +150,7 @@ lake env lean paper/quartile-domination/checks/Check.lean
 - [Match389](lean/Match389.lean) 核验点覆盖、匹配和完美匹配的四项声明。[标记行核验](checks/cuts/VerifyMarked4.py)对两组参数各检查 2307 条局部不等式。标记行计数采用纸笔论证。
 - [Extend389](lean/Extend389.lean) 另核对引理 8、三度邻点限制和 $3n/8$ 界三项声明。
 - [树分支核验](checks/trees/Verify16.py) 检查 1,885 个局部行型、[积分权重](checks/trees/Weights16.txt)、证明所用的固定样本大小及[九种两根方案](checks/trees/Root16.json)。换点、概率不等式和归约至有限行型使用纸笔证明。
-- [相关抽样核验](checks/trees/VerifyPairs16.py) 检查费用差分、取整收益与最终系数。[独立子集展开](checks/trees/Neighbourhoods.py) 对 1,447 个带标记图直接复算两个概率多项式。第 16 至 19 节的较精细系数由纸笔与精确算术共同支持。附录 C 已在 Lean 中证明定理 10 和推论 11。
+- [相关抽样核验](checks/trees/VerifyPairs16.py) 检查费用差分、取整收益与最终系数。[独立子集展开](checks/trees/Neighbourhoods.py) 对 1,447 个带标记图直接复算两个概率多项式。第 16 至 19 节以纸笔与精确算术得到比附录 C 更小的系数。附录 C 已在 Lean 中证明定理 10 和推论 11。附录 E 的系数进一步优于上述两者。
 - [低度点费用](checks/trees/Verify15.py) 检查推论 12 的系数及 108 阶图的一根抽样。
 - [割与分组核验](checks/cuts/replay.py) 依次检查 $m=2,3,4,5$ 的全部配置覆盖、分组抽样及 2611 条有理价格不等式，无需求解器。换点引理、名额再分配和概率估计使用纸笔证明，定理 5 尚未整体形式化。
 - [bound.py](checks/bound.py) 检查 211 个网格点和 83,767 组度数情形，包括网格最右端的单独检验。程序用浮点对数提出整数候选，再用整数不等式独立复验。全部接受条件使用整数或分数，无需参数表或求解器。

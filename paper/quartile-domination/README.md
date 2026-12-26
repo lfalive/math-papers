@@ -1,10 +1,26 @@
 # A degree multiplicity bound for 2-domination
 
-lfalive · Fourth revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
+lfalive · Fifth revision of 2026-12-26 · [First public preprint 2026-12-20](https://github.com/lfalive/math-papers/blob/269a381e90c3f27cdc4302474dbe628e3a67ccf9/paper/quartile-domination/paper.pdf) · [Version history](../../VERSIONS.md#quartile-domination)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
 For a finite connected simple graph on $n>2$ vertices, let $a$ be the number of vertices of degree at most two. Let $m$ be the largest number of occurrences of any one degree. The minimum size of a set in which every outside vertex has at least two neighbours is denoted by $\gamma_2$.
+
+## The improved bound at $n\le56m$
+
+[Theorem 28](Narrow.tex) improves on Section 19 and Appendix C. For every finite simple graph of minimum degree at least three,
+
+$$
+n\le56m \quad\Longrightarrow\quad 10^6\gamma_2\le15997117m.
+$$
+
+At first quartile degree 15 a counterexample has minimum degree at least three, $50.338m<n\le52m$, and more than $0.796m$ vertices of degree three. For $m=2,3,4$, respectively, all degrees from three through $15,14,7$ must occur exactly $m$ times. The [Lean proof](lean/Narrow389.lean) charges neighbours of degrees three and four separately. Replacing the cost of each low vertex by one leaves a final low-degree case eliminated by [sampling about one root](lean/QuotaMix389.lean).
+
+At $q=13$ and $m\ge13$ a counterexample cannot have a low vertex. This follows arithmetically from the first price bound in E.1.
+
+[Table E.4](lean/Through389.lean) relates order, low vertices and degree multiplicity. The [reductions](lean/Tightened389.lean) for both conventions still require a proof in the remaining cases at $5\le q\le15$. Section 39 gives stronger small-multiplicity restrictions on paper.
+
+[ReplayRange.py](checks/ReplayRange.py) covers 242 modules with 312 axiom checks including previous results. Use `--only-range` for 150 modules with 193 checks up to `Narrow389`. [RebuildQuotas.py](checks/RebuildQuotas.py) regenerates the five sampling tables. [QuotaAudit.py](checks/QuotaAudit.py) checks the 37 interpolation rows, degree prices and constants in Table E.4 independently.
 
 ## Result
 
@@ -58,7 +74,7 @@ For $a=0$, minimizing a potential determines a set of forced vertices. We round 
 
 [Theorem 23](Few.tex) gives a table of bounds on the number of low vertices for $5\le q\le15$. [Corollary 24](Three.tex) sharpens it. At $q=15$ the possible orders reduce to $104$ for $m=2$ and $153$ through $156$ for $m=3$. In the version with $4\mid n$, only $104$ and $156$ remain at these multiplicities. At $q=14$ one needs $a=0$ for $m\ge3$ and at $q=13$ for $m\ge14$. These restrictions leave the general case open.
 
-The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). The [second revision](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf) added Theorem 25 and the full Lean proof of Corollary 2. The [third revision](https://github.com/lfalive/math-papers/blob/e7a40a39cffe6ce8b7181ac4af2374ac447d9b84/paper/quartile-domination/paper.pdf) added Theorem 26 and proved Theorem 10 and Corollary 11 in Lean. The fourth revision adds Theorem 27 and a full Lean proof at quartile four. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
+The first archived PDF and first public preprint coincide on 20 December 2026. No earlier draft date is asserted. Theorems 5, 9, 10, 13, 14, 16, 18, 19, 21, 22 and 23, Lemma 8 and Corollaries 11, 12, 15, 17, 20 and 24 first appeared in the [earlier revision of 26 December](https://github.com/lfalive/math-papers/blob/cf48cf0ee1c695b173a2e766fdf6f0c55a7e749d/paper/quartile-domination/paper.pdf). The [second revision](https://github.com/lfalive/math-papers/blob/e3df0d0272cf402e58650ec958ff1487766eb857/paper/quartile-domination/paper.pdf) added Theorem 25 and the full Lean proof of Corollary 2. The [third revision](https://github.com/lfalive/math-papers/blob/e7a40a39cffe6ce8b7181ac4af2374ac447d9b84/paper/quartile-domination/paper.pdf) added Theorem 26 and proved Theorem 10 and Corollary 11 in Lean. The [fourth revision](https://github.com/lfalive/math-papers/blob/ecdaf256e2b3617e54c60ab8803434a3d5c4a92c/paper/quartile-domination/paper.pdf) added Theorem 27 and a full Lean proof at quartile four. The fifth revision adds Theorem 28 on unused degree multiplicities and the order table in E.4. The original numbers of Theorem 1, Corollary 2 and Lemmas 3–4 are unchanged.
 
 ## A Lean proof for all graphs at quartile four
 
@@ -118,7 +134,9 @@ python -B paper/quartile-domination/checks/trees/Rebuild16.py
 python -B paper/quartile-domination/checks/four/Rebuild4.py
 python -B paper/quartile-domination/checks/four/Audit4.py
 python -B paper/quartile-domination/checks/four/Examples4.py
-lake env python -B paper/quartile-domination/checks/Replay4.py --replay
+python -B paper/quartile-domination/checks/RebuildQuotas.py
+python -B paper/quartile-domination/checks/QuotaAudit.py
+lake env python -B paper/quartile-domination/checks/ReplayRange.py --replay
 lake build QuartileDomination
 lake env lean paper/quartile-domination/checks/Check.lean
 ~~~
@@ -132,7 +150,7 @@ lake env lean paper/quartile-domination/checks/Check.lean
 - [Match389](lean/Match389.lean) checks the cover, matching and perfect matching results in four declarations. [Marked rows](checks/cuts/VerifyMarked4.py) checks 2307 local inequalities for each of two tables. Their counting argument is on paper.
 - [Extend389](lean/Extend389.lean) checks Lemma 8, its obstruction and the $3n/8$ bound in three further declarations.
 - [The tree verifier](checks/trees/Verify16.py) checks 1,885 local profiles, the [integral weights](checks/trees/Weights16.txt), all fixed sample sizes used in the proof and the [nine two-root certificates](checks/trees/Root16.json). Tree replacements, probabilistic inequalities and the reduction to local profiles have paper proofs.
-- [The dependent-sample verifier](checks/trees/VerifyPairs16.py) checks the two cost rows, rounding gains and final coefficient. [Independent subset expansion](checks/trees/Neighbourhoods.py) checks both probability polynomials on 1,447 marked graphs. Sections 16–19 give a sharper coefficient by paper proof and exact arithmetic. Appendix C proves Theorem 10 and Corollary 11 in Lean.
+- [The dependent-sample verifier](checks/trees/VerifyPairs16.py) checks the two cost rows, rounding gains and final coefficient. [Independent subset expansion](checks/trees/Neighbourhoods.py) checks both probability polynomials on 1,447 marked graphs. Sections 16–19 give a sharper coefficient than Appendix C by paper proof and exact arithmetic. Appendix C proves Theorem 10 and Corollary 11 in Lean. Appendix E improves both coefficients.
 - [Low-degree costs](checks/trees/Verify15.py) checks the affine inequalities for Corollary 12 and a separate single-root calculation at order 108.
 - [The cut verifier](checks/cuts/replay.py) checks the $m=2,3,4,5$ profiles, grouped samples and 2611 rational price inequalities without a solver. Run all stages in order. The exchange lemma, reassignment and probability estimates have paper proofs. The entire theorem is not formalized.
 - [bound.py](checks/bound.py) checks 211 grid points and 83,767 degree cases, including the separate test at the endpoint of the grid. It uses integers and fractions for every acceptance test. A floating logarithm proposes an integer which must pass an independent integer inequality. No parameter table or solver is required.

@@ -23,7 +23,7 @@ def read_sources():
     result = {}
 
     def read(name):
-        if name in result or name.split(".")[0] in {"Mathlib", "Init", "Batteries", "Std", "Lean"}:
+        if name + ".lean" in result or name.split(".")[0] in {"Mathlib", "Init", "Batteries", "Std", "Lean"}:
             return
         require(re.fullmatch(r"[A-Za-z0-9_]+", name), name)
         base = MODULES if name.startswith("Twin") else SHARED

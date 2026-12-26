@@ -83,6 +83,8 @@ lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
 python -B paper/sidon-pairs/blocks/checks/Replay.py
 python -B paper/sidon-pairs/blocks/checks/Costs.py
+lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay
+python -B paper/sidon-pairs/finite/checks/PairBoundsRanked.py
 python paper/sidon-pairs/checks/exact.py
 python paper/sidon-pairs/checks/assigned.py
 lake env lean paper/quartile-domination/checks/Check.lean

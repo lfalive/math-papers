@@ -1,0 +1,716 @@
+\newgeometry{left=24mm,right=24mm,top=26mm,bottom=25mm,headheight=15pt}
+\begingroup
+\linespread{1.025}\small
+\fancyhead[L]{\small\sffamily\color{sea}PRESCRIBED SUMS \enspace / \enspace FINITE LISTS}
+\renewcommand{\thepage}{S\arabic{page}}
+\setcounter{page}{1}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{sea}#1\par}\smallskip}
+\newcommand{\topk}{\operatorname{Top}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cH}{\mathcal H}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+
+\raggedbottom
+
+\color{ink}
+{\LARGE\bfseries Estimates for simultaneous Sidon selections\par}
+{\small\sffamily\color{sea}Finite lists with prescribed sums \quad / \quad Supplement S for bands 16 to 19\par}
+\smallskip
+We isolate two estimates used to choose prime pairs with prescribed sums. The first bounds
+the total cost of two-row obstructions without enumerating batches. The second trades a
+smaller event mean against a larger first-order variance. Both estimates hold for finite
+probability spaces. For comparison, Bailleul and Riblet
+\href{https://arxiv.org/abs/2612.29225v1}{study the size of Sidon subsets of the primes}.
+Here each target must occur as a sum and the smaller prime has a prescribed bound.
+Pages S8--S11 give two score tests and a three-shift estimate. Finite applications depend on external computations in the accompanying files.
+
+\head{1 \quad Bounding the two-row cost of an arbitrary batch}
+Let $T$ be a finite set of integer targets. Row $i\in T$ has a finite set $V_i$ of $M_i>0$
+integers, closed under $x\mapsto i-x$ with no fixed point. A choice contributes both
+$x$ and $i-x$. We want all endpoints distinct and all unordered sums of two endpoints
+distinct, allowing an endpoint to be used twice.
+
+Fix $S\subseteq T$ of size $\ell\ge 2$. Delete a pair from row $i$ if twice either endpoint
+lies in $S\setminus\{i\}$. Suppose the retained lists have sizes at least $\alpha M_i$
+for a common $\alpha>0$. Sample independently and uniformly from them.
+Write $W_i=\{3x-i:x\in V_i\}$ and, for $i\ne j$, put
+\begin{align*}
+ F_{ij}&=|V_i\cap V_j|+|W_i\cap V_j|+|V_i\cap W_j|
+      +\tfrac12\#\{(x,y)\in V_i\times V_j:2(x+y)=i+j\},\\
+ n_{ij}(s)&=\#\{(x,y)\in V_i\times V_j:x+y=s,\ x\ne y\}.
+\end{align*}
+Let $\topk_r$ denote the sum of the largest $r$ entries, with $\topk_0=0$.
+Choose $m>0$ and thresholds $c_{ij}\ge0$. Define
+\[
+ C_{ij}=\frac{m}{M_i M_j}\left(F_{ij}+
+ \topk_{\ell-2}\big(\max\{n_{ij}(s),c_{ij}\}:s\in T\setminus\{i,j\}\big)\right).
+\]
+Let $B_{ij}$ be the event that, for some orientations of the two chosen pairs,
+$x=y$, $3x=i+y$, $3y=j+x$, $2(x+y)=i+j$, or $x+y\in S\setminus\{i,j\}$.
+These events address only the indicated two-row tests.
+
+\textbf{Lemma S1.} For any $i\in S$ and any $d\ge1$ distinct neighbours
+$D\subseteq(S\setminus\{i\})\cap\cH$ in a fixed class $\cH\subseteq T$,
+\[
+ \frac1d\sum_{j\in D}\PP(B_{ij})
+ \le \frac{4}{m\alpha^2 d}\topk_d\big(C_{ij}:j\in\cH\setminus\{i\}\big).
+\]
+\textit{Proof.}
+Each orientation has the same uniform law. Simultaneous reflection leaves the midpoint
+equation unchanged, so it costs only two orientations. The other tests cost at most four.
+Equal summands hitting a third target were deleted. Before division by the retained
+list sizes, each count is bounded by its original-list count. The $\ell-2$ other targets
+cost at most the inner sum. Taking the largest $d$ resulting costs proves the claim.
+The two maximizations need not be attained by the same batch. \hfill$\square$
+
+\textbf{Conditioning on previous success.}
+Let $G$ be an event on the old rows, with $\PP(G)>0$. For each $j\in D$ suppose
+$G\subseteq G_{-j}$, where $G_{-j}$ uses only the old rows other than $j$, and
+$\PP(G_{-j})\le R\,\PP(G)$. As $i$ is new, $B_{ij}$ is independent of $G_{-j}$. Thus
+$\PP(B_{ij}\mid G)\le R\,\PP(B_{ij})$. One can multiply the bound in Lemma S1
+by a common deletion ratio $R$ even though conditioning on $G$ couples the old rows.
+\newpage
+
+{\LARGE\bfseries Mean and first-order variance\par}
+\head{2 \quad A joint bound for the conditional expectation}
+Let $X_1,\ldots,X_d$ be independent, $d\ge2$. Write $\langle\cdot\rangle$ for the uniform
+average over unordered pairs $j<k$. For each pair take a nonnegative function
+$Y_{jk}(X_j,X_k)$, for instance the conditional probability of a conflict after averaging
+over an independent new row. A common positive scaling of the probabilities is allowed.
+For $r\in\{j,k\}$ set $Z_{jk,r}=\E[Y_{jk}\mid X_r]$. Assume
+\begin{align*}
+ q&=\langle\E Y_{jk}\rangle\le Q,\qquad
+ \langle\Var Y_{jk}\rangle\le U,\\
+ \tfrac12\big\langle\E Z_{jk,j}^3+\E Z_{jk,k}^3\big\rangle&\le W.
+\end{align*}
+Let $D\ge0$ have $\E D=1$. Set $D_j=\E[D\mid X_j]-1$ and
+$D_{jk}=\E[D\mid X_j,X_k]-1-D_j-D_k$. Define
+\[
+ f=\frac{2}{d}\sum_j \E D_j^2,\qquad
+ h=\big\langle\E D_{jk}^2\big\rangle,\qquad
+ M(J)=\max_{0\le t\le\min(J,U)}\{\sqrt{ft}+\sqrt{h(U-t)}\}.
+\]
+For example, $D$ can be the indicator of previous success divided by its probability.
+
+\textbf{Lemma S2.}
+Put $g(x)=2\sqrt{Wx}-2x^2$. Suppose $0<J<U$ and $c\ge0$ satisfy
+\[
+ g(x)\le J+c(Q-x)\quad(0\le x\le Q),\qquad fc^2\le4J.
+\]
+Then $\langle \E[D Y_{jk}]\rangle\le Q+M(J)$.
+
+\textit{Proof.}
+Let $t=\langle\Var Z_{jk,j}+\Var Z_{jk,k}\rangle$.
+Cauchy--Schwarz gives $\E Z^2\le\sqrt{\E Z^3\,\E Z}$ for each nonnegative $Z$.
+A second application over pairs and positions and Jensen's inequality give
+$t\le 2\sqrt{Wq}-2q^2$. The two centred single-coordinate terms of $Y_{jk}$ are
+orthogonal, so its remaining centred term has average squared norm at most $U-t$.
+
+Project $D$ onto each pair of coordinates. Its two first-order components have mean
+total squared norm $f$, since each coordinate occurs in $d-1$ pairs. Orthogonality
+and Cauchy--Schwarz therefore give
+\[
+ \big\langle\E[D Y_{jk}]\big\rangle\le q+\sqrt{ft}+\sqrt{h(U-t)}.
+\]
+If $t\le J$ the conclusion follows directly. Otherwise the second radical decreases,
+and the first increases over its value at $J$ by at most
+\[
+ (t-J)\frac{\sqrt f}{2\sqrt J}\le
+ c(Q-q)\frac{\sqrt f}{2\sqrt J}\le Q-q .
+\]
+This proves the estimate even when the true first-order variance exceeds $J$.
+\hfill$\square$
+
+\textbf{Choice of constants.}
+At $u\in(0,Q]$ with $4u\ge\sqrt{W/u}$, concavity gives the line with
+$c=4u-\sqrt{W/u}$ and $J=g(u)-c(Q-u)$. Check the two numerical conditions on
+$J$ and $fc^2$ before use. A uniform alternative is
+$\max_{x\ge0}g(x)=6(W/16)^{2/3}$, obtained at $x=(W/16)^{1/3}$.
+
+\textbf{Evaluation.}
+For $f+h>0$, the unconstrained maximizer in $[0,U]$ is $t_0=Uf/(f+h)$.
+Thus $M(J)=\sqrt{U(f+h)}$ if $t_0\le J$. Otherwise use
+$\sqrt{fJ}+\sqrt{h(U-J)}$. These formulas follow by concavity or by equality
+in Cauchy--Schwarz. When $f=h=0$ the error is zero.
+
+\textbf{Lean scope.}
+In \texttt{RankPenalty.lean}, \texttt{cubic} proves the weighted third-moment bound
+$2\E(z^2-m^2)\le g(q)$ for $z\ge 0$, $\E z=\E m=q$ and $\E z^3\le W$ under
+probability weights. Theorems \texttt{tangent} and \texttt{rounded} control the supporting
+line and outward rounding. Theorems \texttt{global\_bound}, \texttt{clip} and \texttt{split\_bound}
+give the uniform bound, clipping and both branches of the error estimate.
+The projection argument and numerical recurrence are separate.
+\newpage
+
+{\LARGE\bfseries Application to a finite interval of even targets\par}
+\head{3 \quad Inputs and scope of the calculation}
+
+Set $N=2^{19}$. Each even target $i\in[N,2N)$ has a list of prime pairs $(p,i-p)$
+with $3<p<N/2$. Both endpoints go into $V_i$. In this application the larger
+prime is strictly greater than $N/2$. Fix one nonzero residue modulo 3 and take
+$T$ to be all targets in that class. Both endpoints of each pair then have the
+same residue modulo 3. Call these rows red.
+
+In Lemma S1 take $m=4222$ and
+$c_{ij}=\lfloor119M_iM_j/4222000\rfloor$. The subclass $\cH$ has score at least
+$17/64$ in the normalization of \texttt{Parity19.md}. For each pair of rows in
+$\cH$, the third target still ranges over all of $T\setminus\{i,j\}$. The two residue
+classes contain $87\,381$ and $87\,382$ targets. Their high-score subclasses have
+$8\,251$ and $8\,479$ rows.
+
+For each $i\in\cH$, compute the mean of the largest $d$ values of
+$\lceil1000C_{ij}\rceil$ over $j\in\cH\setminus\{i\}$ and round up again.
+Selected maxima and the upper bounds used in the recurrence are shown below.
+The table records integer costs before the factor $4/(1000m\alpha^2)$.
+
+\begin{center}
+\begin{tabular}{@{}rr rrr r@{}}
+\toprule
+Red rows $\ell$ & Neighbours $d$ & Residue 1 & Residue 2 & Maximum & Bound used\\
+\midrule
+16 & 1  & 2450 & 2470 & 2470 & 2470\\
+16 & 8  & 2387 & 2390 & 2390 & 2390\\
+16 & 15 & 2362 & 2369 & 2369 & 2370\\
+\addlinespace
+17 & 1  & 2579 & 2605 & 2605 & 2610\\
+17 & 8  & 2519 & 2521 & 2521 & 2530\\
+17 & 16 & 2490 & 2498 & 2498 & 2500\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Where the remaining hypotheses enter.}
+The full recurrence also needs low-score rows, bounds for three- and four-row
+events, deletion ratios, and separate extension arguments for the other residues.
+Lemma S2 bounds the three-row contribution using estimates of $Q,U,W$ from
+the row distributions. The full input list, dependencies and reproduction commands
+are given in \texttt{Rank19.md}, Sections 1--4.
+
+\textbf{Two different experiments.}
+For 16 or 17 red rows the lower bounds for success are respectively
+$0.047351042$ and $0.001201102$ in the independent experiment on the trimmed
+red lists. In the 16-row case a separate conditional experiment extends the
+selection by three multiples of 3. Its margin $10^{-4}$ refers to that experiment
+with a failure symbol. In the 17-row case two targets of the other nonzero
+residue are handled by a difference estimate.
+
+\textbf{Consequence.}
+Writing $(A,B,C)$ for the decreasingly ordered counts in the two nonzero
+residues followed by the count of multiples of 3, these calculations cover
+$(16,0,3)$ and $(17,2,0)$. Combining them with \texttt{Palette.md} and
+\texttt{Pad19.md} gives existence for every batch of 17 targets. This finite
+application uses external integer and rational computations. A full Lean
+verification and an unrestricted result for all 19 targets remain open.
+
+\textbf{Reproduction.}
+The companion \texttt{PairBounds.py} compares all 62 rounded means for
+$\ell=16,17$ with the recurrence bounds. It checks the six displayed rows, the
+35 red-list cases and the 17 mixed extensions against the three program outputs.
+The comparison does not recompute the integer matrix products.
+\newpage
+
+{\LARGE\bfseries Full endpoint lists in three smaller intervals\par}
+\head{4 \quad Applying the variance bound across residue classes}
+
+Fix $N=2^k$ with $16\le k\le18$. Choose $\ell$ distinct even targets from
+$[N,2N)$. For each row $i$, choose independently and uniformly a prime pair
+$(p,i-p)$ with $3<p<N/2$. Use both endpoints. This experiment permits targets
+in every residue class modulo 3 and does not trim a row in response to other targets.
+
+\textbf{Numerical conclusion.}
+For every batch of the indicated size, the probability that its $2\ell$ endpoints
+are distinct and all unordered two-term sums, including doubles, are distinct
+is bounded below as follows. Each row of the table is a separate finite statement.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & Even targets in interval & Minimum required $m$ & Batch $\ell$ & Lower bound\\
+\midrule
+16 & 32\,768 & 714 & 8 & 0.056946660\\
+17 & 65\,536 & 1\,278 & 10 & 0.044675241\\
+18 & 131\,072 & 2\,328 & 13 & 0.004124491\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here $m$ is a lower bound used for the size of an endpoint list. Each admissible
+prime pair contributes two endpoints. The probabilities concern choices for a fixed
+batch. They do not measure the fraction of batches covered.
+
+\textbf{Two-row inputs.}
+With $P$ the primes in $(3,2N)$, write $P_j=j-P$.
+For distinct targets $i,j$, the three bounds used in \texttt{Whole.md} are
+\[
+ \frac{m(|V_i\cap W_j|+|W_i\cap V_j|)}{2M_iM_j}\le\pi,\qquad
+ \frac{m|V_i\cap V_j|}{M_iM_j}\le\gamma,\qquad
+ \frac{m|V_i\cap P_j|}{M_i^2}\le\beta.
+\]
+The table gives the maxima rounded up to millionths and the looser inputs in
+thousandths. The last column bounds a third moment used in the variance estimate.
+
+\begin{center}
+\begin{tabular}{@{}r rrr rrr r@{}}
+\toprule
+& \multicolumn{3}{c}{Measured maxima, times $10^6$} &
+\multicolumn{3}{c}{Inputs, times $10^3$} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$k$ & $\pi$ & $\gamma$ & $\beta$ & $\pi$ & $\gamma$ & $\beta$ & $P_*$\\
+\midrule
+16 & 37755 & 410214 & 546318 & 38 & 411 & 547 & 5954\\
+17 & 32398 & 400763 & 521930 & 33 & 401 & 522 & 1376\\
+18 & 29477 & 394886 & 506376 & 30 & 395 & 507 & 304\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Use of Lemma S2.}
+Write an odd endpoint as $2x+1$ and separate the two parities of $x$ only for
+the moment calculation. In the scaling of \texttt{Whole.md}, the three-row terms use
+$Q=R$ and $W=(10^6/m)P_*$ in Lemma S2. Without the parity calculation, taking
+$P_*=D^2$ at $k=18$ still gives a positive lower bound of $0.000117094$ for 13 rows.
+The constants $R,D$ and the four-row bounds come from \texttt{Small.md} and
+\texttt{SmallInputs.py}.
+
+\textbf{Scope.}
+These bounds use the external integer checks of \texttt{WholeRows.py} and the
+rational recurrence in \texttt{Whole.py}. Full formal verification is pending.
+The unrestricted cases start at 9, 11 and 14 targets, respectively.
+\newpage
+
+{\LARGE\bfseries Prescribing a pair with small summand 3\par}
+\head{5 \quad A sufficient condition within five remaining profiles}
+Return to $N=2^{19}$ and the notation $(A,B,C)$ of page S3. Fix a target $t$ in
+the larger nonzero residue class. In this section only, reserve the pair $(3,q)$ before
+selecting any other row. The five profiles in the table are covered whenever
+\[
+ q=t-3\ \text{is prime},\qquad 2q\ \text{is absent from the entire batch}.
+\]
+The second test prevents the double $q+q$ from occupying another row sum.
+
+\begin{center}
+\begin{tabular}{@{}rl@{}}
+\toprule
+Batch size & Profiles covered when the two tests pass\\
+\midrule
+18 & $(17,0,1)$ and $(18,0,0)$\\
+19 & $(17,0,2)$, $(17,1,1)$ and $(18,1,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two smaller profiles follow by adding one target from the opposite nonzero
+class, avoiding $2q$, and deleting the added pair after the selection. This result
+alone gives no such guarantee for $(18,0,1)$ or $(19,0,0)$ without a range restriction.
+
+\textbf{Where the saving enters.}
+For distinct ordinary targets $a,b,c$ of the same nonzero residue, take $a$ as the
+doubled position. Put $\theta=2\pi k/(2N)$. Averaging the four shifts before taking
+absolute values introduces the factor
+\[
+ \left|\cos\frac{\theta(b-a)}4\cos\frac{\theta(c-a)}4\right|
+ \le 1-\frac{H_{(b-a)/2}+H_{(c-a)/2}}4,\qquad H_u=1-\cos(\theta u).
+\]
+The inequality follows from the arithmetic mean of the two squared cosines.
+After averaging over the doubled position, the correction is valid for the full
+average over 48 choices of equation and orientation. It gives no such gain for
+an individual equation. The two row bounds are $13.63$ and $14.40$ in millionths
+before trimming. With the reserved target protected, the success probabilities
+for 17 and 16 ordinary red lists after trimming are at least $0.000534639$ and
+$0.044424974$, respectively. The remaining rows require separate estimates in
+\texttt{Cosine19.md}.
+
+\textbf{Denominators.}
+Fix the other two groups and one residue for the group of size $A$. To get a uniform
+lower bound, count only prime $q$ with $2q\ge2N$. If $b$ of the $v$ targets in this
+class pass the stronger test, the fraction of unordered $A$-subsets containing at least
+one such target is $1-\binom{v-b}{A}/\binom vA$. Percentages below are rounded down.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Target residue & $v$ & $b$ & $A=17$ & $A=18$\\
+\midrule
+1 & 87381 & 19307 & $98.566490\%$ & $98.883288\%$\\
+2 & 87382 & 19327 & $98.573555\%$ & $98.889115\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These conditional counts do not change the numbers of fully covered profiles,
+$98/100$ and $105/110$. The finite estimates rely on external computations.
+\newpage
+
+{\LARGE\bfseries Averaging shifts in a four-row test\par}
+\head{6 \quad One multiple of 3 and eighteen rows in a shorter interval}
+Again let $N=2^{19}$. Take 18 distinct even targets in $[N,2N)$, all of the
+same nonzero residue modulo 3. Let $a,b$ be the least and greatest of these
+18 targets. If
+\[
+ 2a-b\ge 3N/2=786432,
+\]
+one can add any even multiple of 3 in $[N,2N)$. The condition holds, for
+example, if $a\ge917504$. No row needs a summand 3.
+
+\textbf{A second moment estimate.}
+Let $X_1,\ldots,X_4$ be independent integer variables of finite support, with
+characteristic functions $f_i$ on $\mathbb R/\mathbb Z$. Signs may be absorbed into
+the variables. Write $r_i$ for the law of the difference of two independent copies
+of $X_i$. For an independent random integer shift $S$ with finite support, put
+$\psi(u)=\E e^{2\pi\mathrm i u S}$ and $\Delta=S-S'$ with $S'$ an independent copy.
+Let $Z=\PP(X_1+X_2+X_3+X_4=S\mid X_1,X_2)$. Then
+\[
+ \E Z^2\le\max_{\substack{i\in\{1,2\}\\j,k\in\{3,4\}}}
+ \E_\Delta\sum_t r_i(t)r_j(t)r_k(t+\Delta).
+\]
+\textit{Proof.}
+Squaring the Fourier inversion formula and averaging over $X_1,X_2$ bounds the
+left side by the normalized integral
+\[
+ \iint |f_1(u+v)f_2(u+v)|
+ \prod_{x\in\{u,v\}}\big|f_3(x)f_4(x)\psi(x)\big|\,du\,dv .
+\]
+Apply $2xy\le x^2+y^2$ to each pair of characteristic function moduli and to
+$|\psi(u)\psi(v)|$. Symmetry in $u,v$ permits keeping $|\psi(v)|^2$ throughout.
+With $g_i=|f_i|^2$, each resulting term is the integral of
+$g_i(u+v)g_j(u)g_k(v)|\psi(v)|^2$. Orthogonality and the evenness of $r_i$
+give the expression on the right, including the cases $j=k$. \hfill$\square$
+
+\textbf{Finite inputs.}
+The six shifts in \texttt{Orient19.md} have at most one repeated pair, so
+$\PP(\Delta=0)\le8/36$. In the scaling of \texttt{ShiftFour19.md}, the sum in
+the estimate is at most $601$ for zero shift by H\"older. For nonzero $\Delta$,
+separate the terms $t=0,-\Delta$ before applying H\"older to the rest. With
+$K=474$ and $G=89$, the resulting weighted upper bound is
+\[
+ \frac{8\cdot601+28\left(512+(K^2G+KG^2)/10^6\right)}{36}\le551.
+\]
+
+In \texttt{ShiftedCube.lean}, the theorem \texttt{cyclic19} establishes this real-space
+bound under the row hypotheses. For distinct half-targets in $[393216,524288)$,
+reduction modulo $2^{20}$ introduces no extra zero differences.
+
+\textbf{Scope.}
+The external calculation checks 87,381 lists. Uniform independent sampling
+without a prime 3 succeeds on the first 18 rows with probability at least
+$0.011176298$. Conditional on this success, the mixed row succeeds with probability
+at least $1/25$. The full lower bound is therefore at least $0.000447051$.
+With the range restriction, 109 of 110 profiles are covered. The remaining
+$(19,0,0)$ is covered on the shorter interval on page S7. In the full band, 105 of 110
+profiles are fully covered. Under the range restriction, \texttt{PrimeCover19.md}
+also permits prescribing $(3,t-3)$ for a majority target $t$ with $t-3$ prime.
+
+\textbf{Corollary.}
+Every batch $S$ of 18 targets with $2\min S-\max S\ge 3N/2$ admits a selection.
+For the two outstanding profiles $(17,0,1)$ and $(18,0,0)$ add a target of the
+other nonzero residue. The majority class retains the range condition. Apply
+the result for $(17,1,1)$ or $(18,1,0)$, then remove the added pair.
+\newpage
+{\LARGE\bfseries Joint moments for two rows\par}
+\head{7 \quad Terminal intervals in four finite bands}
+
+Put $N=2^k$. For $\ell\ge 3$ distinct even targets $S$ in $[N,2N)$ assume
+$2\min S-\max S\ge 3N/2$. Choose independently and uniformly from the
+prime pairs in each row with smaller prime in $(3,N/2)$. Write $L_i$ for
+the list of smaller primes in row $i$, and $m$ for a lower bound on $2|L_i|$.
+
+\textbf{Joint count.}
+For rows $i,j$, consider forbidden differences $x-y$ with $x\in L_i$, $y\in L_j$.
+The mandatory set $D_0$ contains $0,i-j$
+and, if even, $(i-j)/2$. Each further target $s$ adds $D_s=\{s-j,i-s\}$.
+Discard the midpoint and identify $s$ with $i+j-s$ whenever both occur in
+the candidate interval. At most $p=\ell-2$ distinct extra sets are needed.
+For $y$ uniform on $L_j$, put
+\[
+ z_s(y)=\sum_{d\in D_s}\mathbf1_{L_i}(y+d),\qquad
+ Y=\frac{m}{4|L_i|}\Big(z_0(y)+\sum_{s\in J}z_s(y)\Big),
+\]
+where $J$ indexes one representative per extra set needed by the batch. The conditional probability of
+a two-row obstruction is at most $4Y/m$.
+
+Write $b_s=\sum_y z_s(y)$ and $c_{st}=\sum_y z_s(y)z_t(y)$. By nonnegativity,
+\begin{align*}
+ \frac{4|L_i||L_j|}{m}\E Y
+ &\le b_0+\topk_p(b_s),\\
+ \frac{16|L_i|^2|L_j|}{m^2}\E Y^2
+ &\le c_{00}+\topk_p\Big(c_{ss}+2c_{s0}
+            +\topk_{p-1}(c_{st}:t\ne s)\Big).
+\end{align*}
+Both rankings use only extra sets. Expand the square, bound ordered cross terms
+for each $s$, then take the largest $p$ row bounds. In \texttt{JointMoment.lean}
+both moments use the threshold bound $\sum_{i\in J} f_i\le ka+\sum_i(f_i-a)_+$
+for every subset of size at most $k$ and every $a\ge 0$.
+
+\textbf{Conditioning.}
+For $d>0$ old rows, let $D_j$ be the marginal density of the old row $j$
+after conditioning on success. Write $\langle\cdot\rangle$ for the average over $j$.
+Put $v=\langle\E(D_j-1)^2\rangle$ and $\mu=\langle\E Y_j\rangle$, with $Y_j$ the
+cost above. If $\langle\E Y_j^2\rangle\le B$, Cauchy--Schwarz gives
+\[
+ \langle\E(D_j Y_j)\rangle
+ =\mu+\langle\E[(D_j-1)(Y_j-\mu)]\rangle
+ \le\mu+\sqrt{v(B-\mu^2)}.
+\]
+For $\mu\le C$ with $(1+v)C^2\le B$, substitute $C$ for $\mu$ in the upper bound.
+The bound $\sqrt{(1+v)B}$ always holds. See \texttt{capped} and \texttt{unrestricted}
+in \texttt{RankPenalty.lean} for these two scalar inequalities.
+
+\textbf{Bands 16 to 18.}
+All residues are allowed. Only the terminal bounds on $[2N-2h,2N)$ use
+the joint count. Both probability columns give lower bounds for success.
+\begin{center}
+\begin{tabular}{@{}rrr rrr@{}}
+\toprule
+$k$ & Separated size & Probability & $h$ & Terminal size & Probability\\
+\midrule
+16 & 9  & 0.043311050 & 512  & 10 & 0.000291930\\
+17 & 11 & 0.058114122 & 1024 & 12 & 0.023688125\\
+18 & 14 & 0.026246608 & 1024 & 15 & 0.012965132\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Band 19.}
+Any 19 of the 3072 even targets in $[1042432,1048576)$ admit a selection.
+For $(19,0,0)$ each nonzero residue gives 1024 candidates.
+The bounds $\E Y\le 2.42$ and $\E Y^2\le 7.02$ yield success probability at least
+$0.000387033$ via the recurrence in \texttt{Joint.md}. For the other 109 profiles
+we claim only existence here. See \texttt{Upper.md} for the three smaller bands.
+The Lean proofs leave the GPU counts and the complete recurrence unverified.
+\newpage
+{\LARGE\bfseries Seventeen rows of the same residue\par}
+\head{8 \quad Two sufficient score tests}
+
+Take $N=2^{19}$ and distinct even targets in $[N,2N)$. Take 17 targets
+of one nonzero residue modulo 3, one multiple of 3 and optionally one target
+of the other nonzero residue. In the notation of page S3 these are
+$(17,0,1)$ and $(17,1,1)$. As there, each row is a list of prime pairs
+with smaller prime in $(3,N/2)$. The endpoints on each of the first 17
+rows have one common residue, called red. Call the other nonzero endpoint
+residue blue. The multiple of 3 has one endpoint of each colour.
+
+\textbf{Finite conclusion.}
+Give the red rows integer scores $0\le s_1\le\cdots\le s_{17}\le256$
+in sorted order, as below. The desired selection exists if either test holds.
+\begin{align*}
+ {\rm I}\qquad &\sum_i s_i\le1328,\\
+ {\rm II}\qquad &\sum_i s_i\le1632,\qquad
+ (s_1,\ldots,s_7)\le(11,16,21,29,42,59,81)
+ \quad\text{coordinatewise}.
+\end{align*}
+The remaining targets are arbitrary within their residue classes.
+Neither test uses the reserved prime 3 of page S5.
+
+\textbf{Computing a score before trimming.}
+Use the full list of $M$ endpoints of a red row. Compress odd endpoints
+by $p\mapsto(p-1)/2$, with uniform distribution $\mu$ on the result.
+Write $r_\mu$ for its difference distribution, and $\mu_e$ for its restriction
+to parity $e$ without renormalization. In the conventions of
+\texttt{Parity19.md}, the first four measured quantities are
+\begin{align*}
+ E_i&=10^6\sum_t r_\mu(t)^2,&
+ D_i^2&=10^{12}\sum_t r_\mu(t)^3,\\
+ O_i&=D_i^2-10^{12}/M^3,&
+ P_i&=\max\left\{D_i^2/2,\ 4\cdot10^{12}
+               \sum_{e,t}r_{\mu_e}(t)^3\right\}.
+\end{align*}
+The last two are the weighted moment $R_i$ including the $0.11$ allowance,
+and its cosine correction $Q_i$ from page S5. Use the uncorrected $R_i$
+outside a triple of red rows. The input files and the rounding of the
+correction are specified in \texttt{Mixed17.md} and \texttt{MixedScore19.py}.
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$x$ & $E(x)$ & $D^2(x)$ & $O(x)$ & $P(x)$ & $R(x)$ & $Q(x)$\\
+\midrule
+0 & 7.4 & 84 & 74 & 48 & 13.8 & 12.8\\
+1 & 9.401 & 127.04 & 117.29 & 69.12 & 15.33 & 14.40\\
+\bottomrule
+\end{tabular}
+\end{center}
+Interpolate affinely. The score is the smallest integer $s$ for which
+all six bounds at $x=s/256$ dominate the measured values.
+Thus the sum of the normalized scores is at most $83/16$ in Test I
+and at most $51/8$ in Test II.
+
+\newpage
+{\LARGE\bfseries The order of the red rows\par}
+\head{9 \quad Absolute probabilities and arbitrary deletions}
+
+Trim all 17 red lists once, deleting a pair if a doubled endpoint
+is another red target. This costs at most 32 endpoints per list, so
+the retained fraction is at least $\alpha=4190/4222$.
+A sum of two red endpoints cannot be the prescribed sum of either
+remaining row. Sample independently on the retained lists.
+
+\textbf{Choice of the last row.}
+Let $S=83/16$ or $51/8$ according to the test.
+For $1\le d\le16$ consider any subset of $d+1$ rows.
+In Test II only $16-d$ of the original rows are omitted. Thus among
+the first $17-d$ at least one remains. If $u_j$ is the $j$th threshold
+of Test II divided by 256, extended by one for $j>7$, a row of minimum
+normalized score in this subset has score at most
+\[
+ y_*=\min\{u_{17-d},S/(d+1)\}.
+\]
+Use $u_j=1$ throughout Test I. In an absolute success bound add
+this minimum last. In bounding the probability ratio for an
+\emph{arbitrary} deletion, use $y_*=1$ regardless of the test.
+The distinction is needed when using the deletion estimate on page S1.
+
+If the last score is $y$ and the mean of the previous scores is $x$,
+then $x\le\min(1,S/d)$. For $j\le d$ we have
+\[
+ jx+y\le j\min(1,(S-y_*)/d)+y_*.
+\]
+Indeed the right side is nondecreasing in $y_*$. These bounds apply
+to every subset used in the recurrence.
+
+\textbf{Averaging six shifts.}
+For the four-row projection of page S6 put $K=10^6/4222$, $G=44.151$
+and $\varepsilon=(K^2G+KG^2)/10^6$. For $z=(2x+y)/3$ use
+\[
+ \frac{1}{\alpha^6}\min\left\{
+ D^2(z),\ \frac{8D^2(z)+28(O(z)+\varepsilon)}{36}\right\}.
+\]
+For a nonzero shift difference the exceptional terms have indices
+zero and minus that difference. All others admit the off-zero
+H\"older bound. In the proof on page S6 keep the average over $i,j,k$
+instead of taking the maximum. The incoming list has weight $1/3$,
+and each of the three old lists weight $2/9$ after averaging.
+The zero-difference coefficient can be raised to $8/36$ since
+$D^2-O\ge\varepsilon$ at both endpoints of the score interval.
+
+\textbf{Numerical inputs.}
+Use the two-row bound of \texttt{Pad19.md}, the three-row mean
+$Q(z)/\alpha^3$ and the third-moment parameter
+$W=KP((x+y)/2)/\alpha^7$ in Lemma S2. The remaining inputs are those
+of \texttt{Mixed17.py}. Page S11 gives the resulting success bounds.
+
+\newpage
+{\LARGE\bfseries Three shifts in the mixed row\par}
+\head{10 \quad A second moment without reflection symmetry}
+
+Choose the red endpoint of the mixed row uniformly from its list of
+at least 4275 choices. For three old red targets $a,b,c$, write their
+endpoints as half the target plus or minus a centred variable.
+A four-row equality determines the new red endpoint as two old
+endpoints minus a third. For each sign vector $\eta\in\{-1,1\}^3$
+the three resulting shifts are
+\[
+ (a+b-c)/2,\qquad(a+c-b)/2,\qquad(b+c-a)/2.
+\]
+They are distinct since $a,b,c$ are distinct. Thus there are 24
+equally weighted terms. We first work with the untrimmed lists,
+averaging over the old triples. Set $x=S/17$ and keep $K,G,\varepsilon$
+from page S9.
+
+\textbf{Projection on two old variables.}
+Apply the Fourier estimate on page S6 for each sign and average by
+convexity. Two independent shifts coincide with probability $1/3$.
+With the full cube-sum bound $127.04$ on the mixed list even for
+nonzero shifts, put
+\[
+ D_0=\frac{127.04+2D^2(x)}3,\qquad
+ D_1=\frac{127.04+2O(x)}3+\varepsilon,\qquad
+ D_{\rm low}^2=\frac{D_0+2D_1}{3\alpha^4}.
+\]
+The two conditioned rows incur one trimming factor each. The third
+old row occurs twice in the square. This accounts for $\alpha^{-4}$.
+
+\textbf{Projection on all three old variables.}
+Put $K_C=10^6/4275$, $G_C=42.296$, $T=18.20$ and
+$E_*=(3E(x)+9.401)/4$. For fixed $\eta$, write $Q_\eta$ for the
+average of its three terms, in the scaling of page S8. The diagonal
+and distinct-shift product bounds of \texttt{Parity19.md} give
+\[
+ \E Q_\eta^2\le(K_C E_*+2G_C T)/3 .
+\]
+Combine $\eta,-\eta$ by the inequality
+$((u+v)/2)^2\le(u^2+v^2)/2$. The mixed list need not agree with
+its reflection. This leaves four classes of signs. Distinct classes
+differ in one sign after a possible overall reversal, which is absorbed
+by reflecting the mixed distribution in that factor. The parity and
+H\"older estimate of \texttt{Parity19.md} bounds these products by
+$(D^2(x))^{1/3}69.12^{1/6}\sqrt{KT}$. In the square of the average,
+the four equal-class terms have total weight $1/4$. This gives
+\[
+ H=\frac1{\alpha^3}\left(
+ \frac{K_C E_*}{12}+\frac{G_C T}6+
+ \frac34(D^2(x))^{1/3}69.12^{1/6}\sqrt{KT}\right).
+\]
+Only three old densities now need enlargement. In \texttt{MixedSigns.lean},
+\texttt{mixed\_square} proves the averaging step given the three inner
+product bounds, and \texttt{eligible} proves the rank argument on page S9.
+
+\newpage
+{\LARGE\bfseries Extending and counting selections\par}
+\head{11 \quad Conditional and absolute guarantees}
+
+Let $w$ bound below the probability of success on all 17 red rows,
+and $\rho$ bound above the ratio after deleting any one of them to
+the original success probability. The first line retains the calculation
+of \texttt{Mixed17.py}. The second uses the sharper mixed estimate on
+page S10 and the rank restrictions in \texttt{RankedMixed.py}.
+The failure bound is conditional on success of the 17 red rows.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Test & $w$ & $\rho$ & Rectangles & Mixed failure & Margin\\
+\midrule
+I & 0.007720389 & $40000000/4461049$ & 295 & 0.9975 & $31/13680$\\
+II & 0.007715223 & $500000000/50862741$ & 1703 & 0.9995 & $91/342000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+If the last blue target is $t$, exclude the mixed pair whose blue
+endpoint $b$ satisfies $2b=t$. This costs at most $1/4275$ and
+is included in the last column. Multiplying by $w$, the first 18
+rows therefore succeed together with probability greater than
+$17/10^6$ or $2/10^6$, respectively.
+
+\textbf{The last pair.}
+We now have a Sidon set of 35 red endpoints and one blue endpoint $b$.
+For a final pure blue row with target $t$ choose $x,y=t-x$.
+Each of $x-y,x-b,y-b$ must avoid the nonzero ordered differences
+of the red set. Each expression is injective in $x$. Also exclude
+$x=b,y=b,2x=b+y,2y=b+x$. The remaining progression $2b=x+y$
+was already excluded. This suffices since red-red, red-blue and
+blue-blue sums have distinct residues. At most $3\cdot35\cdot34+4
+=3574<4222$ choices are lost. The integer-set argument is formalized
+as \texttt{last19} in \texttt{MixedLast.lean}.
+
+\textbf{What fraction of subsets is left?}
+Fix the other targets. The entries below bound the uncovered fraction
+of \emph{all} unordered 17-subsets of the indicated target residue
+in units of $10^{-9}$. The last column also counts the safe reservation
+of page S5. The denominator remains $\binom{v}{17}$.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Residue & $v$ & Test I alone & Either test & With reservation\\
+\midrule
+1 & 87381 & 53976 & 723 & 13\\
+2 & 87382 & 91262 & 1302 & 22\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $n_j$ rows of score $j$, multiply $(1+uX^j)^{n_j}$ over $j$
+in increasing order. For the extra scores $1329$ through $1632$,
+discard terms of $u$-degree below $r$ just after processing the
+$r$th threshold. Extract degree 17 and repeat after excluding
+reservable rows. \texttt{RankedCount.py} also checks this calculation
+in reverse order. These finite tests leave the full-profile counts
+$98/100$ and $105/110$ unchanged.
+
+{\footnotesize Draft of 20 December 2026, revised 21 and 26 December.
+First included in v4 of 26 December. The numerical records,
+source and verification guide accompany this supplement.
+These calculations have not undergone peer review.}
+\par\clearpage
+\endgroup

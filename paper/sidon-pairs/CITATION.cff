@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "Cite the preprint and include the proof commit for reproducibility."
 type: software
+version: "4"
+date-released: 2026-12-26
 title: "Finite incidence bounds for Sidon selections of pairs in Lean 4"
 authors:
   - name: "lfalive"
@@ -17,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/sidon-pairs/paper.pdf"

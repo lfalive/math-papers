@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "FiniteLists"]
 
 [[require]]
 name = "mathlib"
@@ -256,3 +256,8 @@ roots = [
   "TwinPrice", "TwinRank", "TwinRebate", "TwinSelect", "TwinShift",
   "TwinTable", "TwinThree", "TwinTrio", "TwinTrip", "TwinTwo",
 ]
+
+[[lean_lib]]
+name = "FiniteLists"
+srcDir = "paper/sidon-pairs/finite/lean"
+roots = ["RankPenalty", "ShiftedCube", "JointMoment", "MixedSigns", "MixedLast"]

@@ -1,6 +1,6 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -65,6 +65,35 @@ $$
 choices. In a batch of 19 rows, 36,554 choices per row suffice. Choose $c$ pairs first and the remaining $h+1$ simultaneously. The proof uses the [reversed coefficients](../paired-rulers/Blocks.tex) from the two-ruler problem, here applied to one Sidon condition on both columns together. Reserving every unfilled target throughout the proof also gives a test on the ordered list sizes of each minimal obstruction.
 
 [The integer theorem](blocks/lean/TwinIntegral.lean) translates arbitrary finite integer lists to natural lists. [The numerical bound](blocks/lean/TwinOptimal.lean) uses the simultaneous extension with [fewer one-row exclusions](blocks/lean/TwinDiscount.lean) and [paired equations](blocks/lean/TwinRebate.lean). [The rank test](blocks/lean/TwinImproved.lean) is formalized for the natural model. The [replay](blocks/checks/Replay.py) uses 25 sources here and 14 shared with [paired rulers](../paired-rulers/lean), yielding 39 modules and 82 axiom reports.
+
+## Supplement S — finite lists of prime pairs
+
+[Supplement S](paper.pdf#page=31) was drafted on 20 December, revised on 21 and 26 December and first included in v4 on 26 December. It estimates the total probability of conflicts supported on two rows and bounds the conditional mean for three-row events. The [source](finite/checks/PairBounds.tex) includes a three-shift estimate for a row without reflection symmetry. [Detailed derivations and input specifications](finite/checks/README.md) are in Chinese.
+
+Let $N=2^k$. Choose distinct even targets in $[N,2N)$. Each target must be the sum of two primes, the smaller at most $N/2$. All endpoints must be distinct and jointly Sidon, including doubles. The [prime-list estimates](finite/checks/Whole.md) give enough choices for arbitrary batches of size 8, 10, 13 and 17 for $k=16,17,18,19$, respectively. They use external computations and paper arguments. At $k=19$ we also cover all 19-target batches in $[1042432,1048576)$.
+
+**Two profiles in the full band $k=19$.** Take 17 targets in one nonzero residue class modulo 3, a multiple of 3 and at most one target in the other class. With integer scores from [S8](paper.pdf#page=38) in nondecreasing order, either of the following suffices.
+
+* The scores sum to at most 1,328.
+* They sum to at most 1,632 and the first seven are at most 11, 16, 21, 29, 42, 59, 81 respectively.
+
+For fixed other targets, combining these tests with a safe choice of the prime 3 leaves at most 13 or 22 in $10^9$ of **all unordered 17-subsets** of residue 1 or 2 uncovered, respectively. The [count](finite/checks/RankedCount.py) uses two orders of expansion. Across the full band we cover 98 of 100 residue profiles at 18 targets and 105 of 110 at 19. A partial result inside a profile does not increase these counts.
+
+### Checking the supplement
+
+Run from the repository root with Python 3.11 or newer. The last command also needs NumPy.
+
+~~~
+lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay
+python -B paper/sidon-pairs/finite/checks/PairBoundsRanked.py
+python -B paper/sidon-pairs/finite/checks/Mixed17.py
+python -B paper/sidon-pairs/finite/checks/RankedMixed.py
+python -B paper/sidon-pairs/finite/checks/Certified19.py --moments
+~~~
+
+[Five Lean files](finite/lean/) check parts of the moment and ranking arguments, and the last blue pair. They give 26 axiom reports. The numerical hypotheses and the full probabilistic argument remain outside Lean.
+
+[Replay of the numerical records](finite/checks/PairBoundsRanked.py) compares the tables with 16 archived files. The two mixed-row calculations work directly from the stated bounds. [Certified19.py](finite/checks/Certified19.py) reads a [compressed integer table](finite/checks/Scores19.tsv.gz) with one row per nonzero target residue. It recomputes all 174,763 list lengths by integer convolution and all four score histograms from the recorded indicators. The optional moment check independently tests four more indicators at eight targets. The weighted Fourier numerator remains an input. Rebuilding every raw table uses NumPy, SciPy, CUDA-enabled PyTorch and NVRTC. The [guide](finite/checks/README.md) links the generation commands and details the rounding bounds.
 
 ## Verification
 

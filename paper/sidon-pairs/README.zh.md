@@ -1,6 +1,6 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -65,6 +65,25 @@ $$
 即可。比如一批 19 行时，每行 36,554 个选择就足够。先选 $c$ 行，再同时补入其余 $h+1$ 行。这里把[双尺问题中的反序系数](../paired-rulers/Blocks.tex)用在两列全部端点共同组成一个 Sidon 集的情形。每次插入都预留所有尚未处理的行和，由此还得到每个极小反例中各名次的表长限制。
 
 [整数表定理](blocks/lean/TwinIntegral.lean)把任意有限整数表平移到自然数表。[统一界](blocks/lean/TwinOptimal.lean)采用[单行精简](blocks/lean/TwinDiscount.lean)和[两行互补](blocks/lean/TwinRebate.lean)后的同时插入证明。[反例名次判据](blocks/lean/TwinImproved.lean)在自然数表上形式化。新增[复核入口](blocks/checks/Replay.py)使用本目录的 25 个源码文件和[双尺论文](../paired-rulers/lean)的 14 个共用文件，共 39 模块、82 项公理核查。
+
+## 补充材料 S · 素数配对的有限候选表
+
+[补充材料 S](paper.pdf#page=31) 初稿写于 12 月 20 日，21 日和 26 日修订，随 12 月 26 日第四版首次公开。[正文](finite/checks/PairBounds.tex)估计二行碰撞的总概率，以条件均值控制三行事件，另给出不具反射对称性的三平移估计。[中文推导和输入说明](finite/checks/README.md)列出使用的组合界、逐行数据及定点误差。
+
+设 $N=2^k$。在 $[N,2N)$ 取互异偶数，每个偶数分拆为两个素数的和，较小的素数不超过 $N/2$。全部端点互异，所有无序两项和互异，包含自加。[有限估计](finite/checks/Whole.md)和[第 19 档的补齐证明](finite/checks/Rank19.md)对 $k=16,17,18,19$ 分别允许任取 8、10、13、17 个目标，用到纸笔论证与外部计算。第 19 档还覆盖在 $[1042432,1048576)$ 任取 19 个目标的情形。
+
+**第 19 档的两种分布。** 同一个模 3 非零余数类取 17 个目标，另取一个 3 的倍数与至多一个相反余数的目标。将前 17 行的 [S8 页整数分数](paper.pdf#page=38)从小到大排序。以下两条满足任意一条即可配对。
+
+* 分数和至多 1,328。
+* 分数和至多 1,632，且前七项分别不超过 11、16、21、29、42、59、81。
+
+固定其余目标，叠加安全预留素数 3 的方法后，余数 1 和 2 的**所有无序 17 元子集**中，未覆盖部分分别至多为十亿分之 13 和十亿分之 22。[计数程序](finite/checks/RankedCount.py)可按相反顺序交叉核对。整档中，18 项覆盖 100 种分布中的 98 种，19 项覆盖 110 种中的 105 种。分布内部的部分覆盖单独计算。
+
+### 补充材料的复核
+
+[五个 Lean 模块](finite/lean/)核验矩估计、排名论证中的若干引理和最后一对蓝端点的选择，共 26 项公理检查。数值输入及整套概率论证仍需外部核验。[操作说明](finite/checks/README.md)列出 Python 3.11 以上的复现命令，建议从[核对 16 个归档文件](finite/checks/PairBoundsRanked.py)与两次有理数递推开始。
+
+[CPU 复核](finite/checks/Certified19.py)在 [174,763 行整数表](finite/checks/Scores19.tsv.gz)上用另一模数的整数卷积重算全部端点数，并从所列指标重算四张评分频数表。附加选项 `--moments` 在 8 行独立复核其余四个指标，加权定点分子仍作为输入。复算原始整档数据另需 NumPy、SciPy、支持 CUDA 的 PyTorch 和 NVRTC。
 
 ## 核验范围
 

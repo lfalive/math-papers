@@ -1,35 +1,14 @@
-# Return times for a walk with jumps given by visit counts
+# Withdrawal of *Return times for a walk with jumps given by visit counts*
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [中文说明](README.zh.md) · [Versions](../../VERSIONS.md#visit-walk)
+[中文说明](README.zh.md) · [Version history](../../VERSIONS.md#visit-walk)
 
-## A quadratic asymptotic
+**First public preprint and withdrawal, 27 December 2026.** I withdrew this preprint from the research catalogue after finding earlier public work covering the results on [OEIS A399658](https://oeis.org/A399658). The original comparison with the OEIS entry missed those sources.
 
-Start at zero. On the $j$th visit to $x$, jump $j$ places left if $x>0$ and right otherwise. A return requires a landing on zero. Let $a(n)$ be the step of the $n$th return, with $a(0)=0$. In [OEIS A399658](https://oeis.org/A399658), Alper Ferudun [records](https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A399/A399658.seq) a lower bound $n+\lfloor(n+1)^2/4\rfloor$, an upper bound at most $n(n+1)$ and the conjecture $a(n)\ge n^2-5n$.
+Michael Archuleta [credits Alper Ferudun](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/README.md#L30-L50) with the layer process and the zero-bit argument. The following identifications use Archuleta’s public Lean sources. I could not inspect Ferudun’s separate proofs file.
 
-The comparison above uses the formulas in the linked entry. We could not inspect Ferudun’s separate [proofs file](https://oeis.org/A399658/a399658.txt), so we make no claim of novelty for the layer description or the computation method.
+* Put $i=n-m$ and $R=n+1-x$. Then $R-i\equiv-(x+m)\pmod{2m+1}$. The top seed $x=0$ corresponds to $n+1$, in the doubling orbit of $1$. In [Upper.lean](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/OeisProofs/A399658/Upper.lean), `Bad` restricts to the next interval and takes the doubling closure. This gives the least admissible cover at each layer. The minimum in the withdrawn preprint therefore follows from `return_time_exact` in [Exact.lean](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/OeisProofs/A399658/Exact.lean).
+* [Zeros.lean](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/OeisProofs/A399658/Zeros.lean) gives the binary deficit estimate and a stronger logarithmic bound. [Case 04](https://github.com/sunrulin123/lean-open-problem-results/blob/fe7b4421ec95b1bfdab26caf3f65c56c7cb53610/cases/04/README.md) improves the zero-bit estimate further.
 
-For $n\ge1$, let $z(j)$ be the number of zeros in the usual binary expansion of $j$, with $z(0)=0$. We prove
+These comparisons concern the statements and constructions. I have not rebuilt those projects. The conjectured bound $a(n)\ge n^2-5n$ remains open in these works.
 
-$$
-0\le n(n+1)-a(n)\le \sum_{j=0}^{2n-1}z(j)\le n\lceil\log_2 n\rceil.
-$$
-
-Thus $a(n)/n^2\to1$. The conjecture remains open. We give an equivalent finite extremal problem. In layer $m$, doubling modulo $2m+1$ permutes the sites $1-m,\ldots,m$ after translation by $m$. The deficit $n(n+1)-a(n)$ is the largest total size of nested invariant sets, one per layer, with zero excluded at the top. The conjecture would bound every such total by $6n$.
-
-## Verification
-
-The [walk](lean/LayerWalk.lean), [minimum cover](lean/LayerCover.lean), [binary digit bound](lean/BinaryVisit.lean), [limit](lean/LimitVisit.lean) and [maximum deficit](lean/GapVisit.lean) have Lean proofs. [LayerGrowth](lean/LayerGrowth.lean) gives a separate sufficient condition for a layer to be full. The iteration and indexing follow [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/OEIS/399658.lean). See the [Apache 2.0 license](lean/LICENSE) and attribution in LayerWalk.
-
-[Walk.py](checks/Walk.py) computes one return by downward closure. Its running time and the example at $n=8$ are paper arguments. Without an argument it compares against the first 256 direct returns and checks the example at 16384 from OEIS. These checks are independent of the proof.
-
-Run from the repository root with the [pinned dependencies](../../README.md#checks) and Python 3.10 or later. The Lean replay checks six modules and 17 axiom reports. Omitting `--replay` counts the sources and reports only.
-
-```
-lake env python -B paper/visit-walk/checks/Replay.py --replay
-python -B paper/visit-walk/checks/Walk.py
-python -B paper/visit-walk/checks/Walk.py 16384
-cd paper/visit-walk
-tectonic paper.tex
-```
-
-First draft and first public preprint on 27 December 2026 (UTC+08). OpenAI Codex assisted with the mathematics, writing and verification. This work has not undergone peer review.
+[Archived PDF](https://github.com/lfalive/math-papers/blob/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk/paper.pdf) · [Original sources and checks](https://github.com/lfalive/math-papers/tree/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk)

@@ -1,35 +1,14 @@
-# 按访问次数跳跃的整数游走何时回到零
+# 《按访问次数跳跃的整数游走何时回到零》撤稿说明
 
-[PDF](paper.pdf) · [LaTeX](paper.tex) · [Lean](lean/) · [English](README.md) · [版本](../../VERSIONS.md#visit-walk)
+[English](README.md) · [版本记录](../../VERSIONS.md#visit-walk)
 
-## 回零时间的渐近式
+**2026 年 12 月 27 日首次公开为预印本，同日撤稿。** 首版只对照了 [OEIS A399658](https://oeis.org/A399658) 条目，遗漏了已覆盖稿件主要结论的公开工作。现将此稿从研究目录撤下。
 
-从零出发，第 $j$ 次访问整数 $x$ 时，若 $x>0$ 就向左跳 $j$ 格，否则向右跳 $j$ 格。只有落在零上才算回零。记第 $n$ 次回零时的步数为 $a(n)$，约定 $a(0)=0$。Alper Ferudun 在 [OEIS A399658](https://oeis.org/A399658) 的[条目](https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A399/A399658.seq)中给出了下界 $n+\lfloor(n+1)^2/4\rfloor$ 和不超过 $n(n+1)$ 的上界，并猜测 $a(n)\ge n^2-5n$。
+据 [Michael Archuleta 的说明](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/README.md#L30-L50)，分层过程和二进制零位论证出自 Alper Ferudun。以下对照依据 Archuleta 的公开 Lean 源码。Ferudun 的独立证明附件仍未能直接查阅。
 
-对比范围限于条目列出的公式。核查时无法查阅 Ferudun 的[单独证明附件](https://oeis.org/A399658/a399658.txt)，因此不主张分层描述或计算方法为本文首创。
+* 令 $i=n-m$、$R=n+1-x$，则 $R-i\equiv-(x+m)\pmod{2m+1}$。顶层的 $x=0$ 对应 $n+1$，与 $1$ 同属一条加倍轨道。[Upper.lean](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/OeisProofs/A399658/Upper.lean) 中的 `Bad` 每层先限制到下一个区间，再取加倍闭包，得到逐层最小的可行覆盖。因此本稿的极小化公式可直接由 [Exact.lean](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/OeisProofs/A399658/Exact.lean) 的 `return_time_exact` 推出。
+* [Zeros.lean](https://github.com/londonrancher/oeis-lean-proofs/blob/1e9f15ff43f6b75f3cfcdc7d8603e12a8a60f031/OeisProofs/A399658/Zeros.lean) 已给出二进制缺量界和更强的对数估计。[Case 04](https://github.com/sunrulin123/lean-open-problem-results/blob/fe7b4421ec95b1bfdab26caf3f65c56c7cb53610/cases/04/README.md) 又加强了零位估计。
 
-设 $z(j)$ 为 $j$ 的二进制去掉前导零后的零位数，约定 $z(0)=0$。本文证明对每个 $n\ge1$，
+此次核对了这些工作的命题和构造，未重编它们的 Lean 工程。上述工作均未解决 $a(n)\ge n^2-5n$ 猜想。
 
-$$
-0\le n(n+1)-a(n)\le \sum_{j=0}^{2n-1}z(j)\le n\lceil\log_2 n\rceil.
-$$
-
-因此 $a(n)/n^2\to1$。原猜想仍待解决。本文把它化成一个等价的有限集合问题。第 $m$ 层的点为 $1-m,\ldots,m$，平移 $m$ 后按模 $2m+1$ 加倍得到一个置换。每层取一个置换不变集，要求逐层包含在下一层里且顶层不含零。差值 $n(n+1)-a(n)$ 正是这些集合总大小的最大值。猜想等价于所有这样的族总大小都不超过 $6n$。
-
-## 核验范围
-
-Lean 已证明[游走与分层](lean/LayerWalk.lean)、[最小覆盖](lean/LayerCover.lean)、[二进制误差界](lean/BinaryVisit.lean)、[渐近式](lean/LimitVisit.lean)和[差值的极大化公式](lean/GapVisit.lean)。[LayerGrowth](lean/LayerGrowth.lean) 另给出整层必满的充分条件。计步和索引沿用 [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/OEIS/399658.lean) 的约定，授权与改写说明见 [Apache 2.0](lean/LICENSE) 及 LayerWalk 文件头。
-
-[Walk.py](checks/Walk.py) 从顶层向下计算指定的回零时间。运行时间估计和 $n=8$ 的例子是纸笔推导。脚本不带参数时与直接模拟的前 256 次回零及 OEIS 中 $n=16384$ 的例子核对，证明不依赖这些计算。
-
-在仓库根目录使用[固定依赖](../../README.md#checks)及 Python 3.10 以上版本运行以下命令。Lean 重编六个模块，核对 17 项公理输出。省去 `--replay` 只检查源码及数量。
-
-```
-lake env python -B paper/visit-walk/checks/Replay.py --replay
-python -B paper/visit-walk/checks/Walk.py
-python -B paper/visit-walk/checks/Walk.py 16384
-cd paper/visit-walk
-tectonic paper.tex
-```
-
-初稿和首次公开预印本均为 2026 年 12 月 27 日（UTC+08）。OpenAI Codex 协助数学推导、写作和核验。本文未经同行评审。
+[原版 PDF](https://github.com/lfalive/math-papers/blob/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk/paper.pdf) · [原版源码和核验材料](https://github.com/lfalive/math-papers/tree/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk)

@@ -113,18 +113,6 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) | 2026-12-19 | [10:39:43](https://github.com/lfalive/math-papers/commit/95d1968fe03a5b2aac5c91d9090cbb3359562376) | 10:39:51 | For injective coordinate lists, $32s^5 2^s+1$ choices give distinct subset sums in both coordinates. The exponential base is sharp.<br>两坐标在各表内均单射时，$32s^5 2^s+1$ 项可使两列各自的子集和互异，指数底数最优。 |
 
-<a id="visit-walk"></a>
-
-### [Return times for a walk with jumps given by visit counts](paper/visit-walk/README.md)
-
-[按访问次数跳跃的整数游走何时回到零](paper/visit-walk/README.zh.md)
-
-| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
-| --- | --- | --- | --- | --- |
-| [First preprint](https://github.com/lfalive/math-papers/blob/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk/paper.pdf) | 2026-12-27 | [16:12:11](https://github.com/lfalive/math-papers/commit/5d12a1a3cbd19af32d159e5515916a6056645a6c) | 16:12:10 | For OEIS A399658, a minimum over permutation-invariant covers and a binary digit bound give $a(n)\sim n^2$. The linear error conjecture remains open.<br>分层置换不变覆盖的极小化公式和二进制误差界给出 $a(n)\sim n^2$，线性误差猜想仍待解决。 |
-
-[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk) · [GitHub push 56918921736](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9297deafe49d6698d9333e660a8a0575c3ba0598750d4857eda897dde465c159`
-
 <a id="subprime-runs"></a>
 
 ### [Prime frequencies in Conway’s subprime Fibonacci sequences](paper/subprime-runs/README.md)
@@ -440,3 +428,21 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/sidon-banks/paper.pdf) | 2026-12-17 | [23:39:49](https://github.com/lfalive/math-papers/commit/bdd2bfbc559e927b5b469424703fd0d16929a9f1) | 23:39:55 | A fixed Sidon set of small prime summands via a deterministic transfer. The analytic input assumes Dirichlet GRH.<br>借助确定性迁移选出固定的 Sidon 小素数集，解析输入依赖 Dirichlet 广义黎曼猜想。 |
+
+## Withdrawn preprints · 已撤下的预印本
+
+<a id="visit-walk"></a>
+
+### [Return times for a walk with jumps given by visit counts](paper/visit-walk/README.md)
+
+[按访问次数跳跃的整数游走何时回到零](paper/visit-walk/README.zh.md)
+
+**Withdrawn on 27 December 2026.** Earlier work covers the layer formula and binary bound. See the [withdrawal notice](paper/visit-walk/README.md) for sources and the change of coordinates.
+
+**2026 年 12 月 27 日撤稿。** 已有工作覆盖分层公式与二进制界，来源和坐标对应见[撤稿说明](paper/visit-walk/README.zh.md)。
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [Archived preprint](https://github.com/lfalive/math-papers/blob/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk/paper.pdf) | 2026-12-27 | [16:12:11](https://github.com/lfalive/math-papers/commit/5d12a1a3cbd19af32d159e5515916a6056645a6c) | 16:12:10 | For OEIS A399658, a minimum over permutation-invariant covers and a binary digit bound give $a(n)\sim n^2$. The linear error conjecture remains open.<br>分层置换不变覆盖的极小化公式和二进制误差界给出 $a(n)\sim n^2$，线性误差猜想仍待解决。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk) · [GitHub push 56918921736](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9297deafe49d6698d9333e660a8a0575c3ba0598750d4857eda897dde465c159`

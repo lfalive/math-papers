@@ -38,12 +38,6 @@ With both coordinates injective within each row of nonnegative pairs, $32s^5 2^s
 
 [PDF](../paper/twin-selections/paper.pdf) (11 pages) · [LaTeX](../paper/twin-selections/paper.tex) · [Lean](../paper/twin-selections/lean/) · [Checks](../paper/twin-selections/checks/) · [Versions](../VERSIONS.md#twin-selections)
 
-### [Return times for a walk with jumps given by visit counts](../paper/visit-walk/README.md)
-
-For [OEIS A399658](https://oeis.org/A399658), the $n$th return to zero takes $a(n)\sim n^2$ jumps. A binary digit bound gives $0\le n(n+1)-a(n)\le n\lceil\log_2 n\rceil$. The conjectured linear error remains open.
-
-[PDF](../paper/visit-walk/paper.pdf) (4 pages) · [LaTeX](../paper/visit-walk/paper.tex) · [Lean](../paper/visit-walk/lean/) · [Checks](../paper/visit-walk/checks/) · [Versions](../VERSIONS.md#visit-walk)
-
 ### [Prime frequencies in Conway’s subprime Fibonacci sequences](../paper/subprime-runs/README.md)
 
 On a positive orbit without an eventual period, the lower density of primes among odd sums is at least $0.316180751$. Runs with two prime sums give a further correction. The existence of such an orbit remains open.
@@ -91,12 +85,6 @@ On a positive orbit without an eventual period, the lower density of primes amon
 非负整数对的两个坐标在各行内分别单射时，每行有 $32s^5 2^s+1$ 个选择即足够，指数底数最优。互不相交的素数对表可改进多项式因子。
 
 [PDF](../paper/twin-selections/paper.pdf) (11 页) · [源码](../paper/twin-selections/paper.tex) · [Lean](../paper/twin-selections/lean/) · [复核](../paper/twin-selections/checks/) · [版本](../VERSIONS.md#twin-selections)
-
-### [按访问次数跳跃的整数游走何时回到零](../paper/visit-walk/README.zh.md)
-
-[OEIS A399658](https://oeis.org/A399658) 第 $n$ 次回零时的步数满足 $a(n)\sim n^2$。二进制计数给出 $0\le n(n+1)-a(n)\le n\lceil\log_2 n\rceil$。线性误差猜想仍未解决。
-
-[PDF](../paper/visit-walk/paper.pdf) (4 页) · [源码](../paper/visit-walk/paper.tex) · [Lean](../paper/visit-walk/lean/) · [复核](../paper/visit-walk/checks/) · [版本](../VERSIONS.md#visit-walk)
 
 ### [康威次素斐波那契序列中的素数频率](../paper/subprime-runs/README.zh.md)
 

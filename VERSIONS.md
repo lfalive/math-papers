@@ -245,8 +245,9 @@ The draft of 20 December 2026 was unpublished. The first public preprint of 26 D
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/cbab05a381a930b3e72c64a946244f6fdc43481c/paper/class-two-sums/paper.pdf) | 2026-12-26 | [19:26:47](https://github.com/lfalive/math-papers/commit/cbab05a381a930b3e72c64a946244f6fdc43481c) | 19:26:50 | Irreducible pairs on admissible targets. Exact series criterion over $\mathbb Z[\sqrt{-5}]$, with the odd-norm case open. Coordinate squares through 112 by Lean and 8192 by C.<br>满足局部条件的目标有不可约元分拆。$\mathbb Z[\sqrt{-5}]$ 幂级数充要判据，奇范数逐点结论仍开放。坐标方框 Lean 至 112，C 核验至 8192。 |
+| [v2](paper/class-two-sums/paper.pdf) | 2026-12-27 | — | — | Section 10A reduces the disk exponent $83/125$ to $14/25$, with cutoff $X^{1/16}$. For a fixed odd target a forward level of $2/3$ suffices and remains open. Includes two integer certificates and a Lean supplement.<br>第 10A 节把圆盘例外指数从 $83/125$ 降到 $14/25$，因子门槛为 $X^{1/16}$。固定奇目标正向分布达到 $2/3$ 级即充分，该条件仍开放。附两张整数证书及 Lean 补充证明。 |
 
-[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/cbab05a381a930b3e72c64a946244f6fdc43481c/paper/class-two-sums) · [GitHub push 56769791663](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `5d1ba8d3fa5a48b08fc493471eaa40053e5534402df3beb6e88df18d209d9517`
+[First preprint sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/cbab05a381a930b3e72c64a946244f6fdc43481c/paper/class-two-sums) · [GitHub push 56769791663](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `5d1ba8d3fa5a48b08fc493471eaa40053e5534402df3beb6e88df18d209d9517`
 
 The draft of 20 December 2026 was unpublished. The first public preprint of 26 December adds Section 11C on finite coordinate squares and updates the references and verification notes.
 

@@ -1,0 +1,262 @@
+\suppsection{10A}{A smaller exceptional set and a lower sufficient level}
+
+We retain both directions of the preceding sieve, now with different
+levels allowed in the two directions. The weight sees the ideal
+classes and the bins of up to four prime divisors at once. We give
+two choices of coefficients, each accompanied by an integer check.
+
+\renewcommand{\thesupp}{10A}
+\begin{supp}\label{cells}
+Keep $R=\mathbb Z[\sqrt{-5}]$, $\mathfrak r=(2,1+\sqrt{-5})$
+and $L=\log X$. Count representations $z=a+b$ with
+\[
+ X/2<Na,Nb\le X,\qquad
+ (a)=\mathfrak r\mathfrak q,\qquad b\ \text{irreducible},
+\]
+where $\mathfrak q$ is a nonprincipal prime ideal. Require $(b)$
+to be squarefree with all prime factors of norm exceeding $X^{1/16}$.
+\begin{enumerate}
+\item For all sufficiently large $X$, all but $O(X^{7/25}L^{10})$
+odd targets $|z|\le\sqrt X/L^3$ have $\gg X/L^2$ such
+representations. In the full disk $|z|\le Y$ at most
+$O(Y^{14/25}(\log Y)^{12})$ constants admit a nonsplitting series.
+\item For a fixed odd $z$, assume \eqref{levelodd} at exponent
+$2/3$ on an unbounded sequence of $X$. Then $z$ has
+$\gg X/L^2$ such representations for all sufficiently large $X$
+on this sequence.
+\end{enumerate}
+\end{supp}
+
+In the first assertion the exponent $14/25$ replaces $83/125$,
+with a weaker lower cutoff $X^{1/16}$ in place of $X^{7/50}$
+on the prime factors of $(b)$. The old theorem retains the larger
+cutoff. The new disk estimate also applies to the exceptional cubic
+parameters in Corollary~\ref{cubics}, by the same three-to-one
+bound. It saves $2/3-14/25=8/75$ in the power of $Y$ there.
+
+The second assertion lowers the sufficient forward exponent of
+Theorem~\ref{oddconditional}. Its distribution hypothesis is open.
+The first assertion allows a fixed target to remain exceptional
+at every scale.
+
+\textbf{Distribution estimates.}
+Write $n=32$, $d=2/n=1/16$. Let $\beta$ denote the forward level
+exponent and $\rho$ the reverse one. Put $B=n\beta$.
+The letters I and II refer to the two assertions respectively.
+\[
+\begin{array}{c@{\qquad}ccccc}
+\toprule
+ &\beta&\rho&B&\text{largest marked upper sum}&\text{rows}\\
+\midrule
+\mathrm I&16/25&16/25&20.48&18&610\\
+\mathrm {II}&2/3&4999/10000&64/3&19&850\\
+\bottomrule
+\end{array}
+\]
+
+For I apply the argument of Section~\ref{sharpex} to the
+forward source $\mathcal A$ and to the bounded nonnegative reverse
+source below with either of its two unit restrictions modulo
+$\mathfrak r^2$. The bins are fixed and $d>3/64$, as needed in
+Lemma~\ref{source}. In \eqref{masserror} the error
+$O(X^{1-d}L^2)$ saves any fixed power of $L$ against $X$.
+For $X^{49/100}\le F\le X^{16/25}$ we still have
+$X^{1/10}(1/F+F/X)L^{10}=o(1)$. Thus \eqref{crowd} and
+\eqref{primitiveL2} give the bound
+\[
+ O\big((1+X^{2\beta-1})L^{10}\big)=O(X^{7/25}L^{10})
+\]
+on the size of the union of the exceptional sets. Off that union
+each absolute remainder sum is $O(X/L^3)$.
+
+For II use the assumed forward estimate. In the reverse direction
+Lemma~\ref{source} applies directly to moduli $\mathfrak r^2 e$
+with $Ne\le X^\rho/4$, $e$ odd. On the source side the
+$\mathfrak r^2$ restriction gives mass one half to leading order.
+Only in I do we go beyond the level of Lemma~\ref{source} for
+composite sources.
+
+\textbf{Marks.}
+For each prime ideal factor of $(b)$ put
+$t=n\log N\mathfrak p/L$. On a sifted element $t>2$.
+The bin $k$ means $k<t\le k+1$. Each bin has two labels,
+$\mathrm P$ for the principal class and $\mathrm N$ for the other.
+Use digit $i=2k$ or $2k+1$ respectively, and let $c_i$ be the
+number of factors with digit $i$. The weight is
+\[
+ W(c)=1+\sum_{\nu} w_\nu\prod_i\binom{c_i}{\nu_i}.
+\]
+Use the tables \texttt{EXCEPTIONAL} and \texttt{POINTWISE} in
+\texttt{CellBounds.py} for I and II respectively, dividing their
+signed entries by $10^5$. They specify $W$. For example, the row
+$\mathrm P2\mathrm P2$ in I adds $0.99082\binom{c_4}{2}$.
+Each mark $\nu$ is a multiset of $j=\sum\nu_i$ digits with
+$1\le j\le4$. The sum of their bin upper endpoints is at most
+the value tabulated above. A single $\mathrm N$ has nonpositive
+coefficient.
+
+On the annulus, $\sum t_i=n+O(1/L)$ and there are at most
+15 factors, since each $t_i>2$. Use squarefree products and
+call one $\mathrm P$ or two $\mathrm N$ a good pattern.
+On either good pattern $W\le1$. Indeed the sole $\mathrm P$
+or the pair of $\mathrm N$'s has sum exceeding the marked range,
+and individual $\mathrm N$ terms can only decrease the weight.
+On all patterns $W$ is bounded. We subtract the positive part of
+$W$ on every bad pattern by the reverse sieve.
+
+\textbf{Forward sum.}
+Use the normalization $H_z\sim d e^\gamma X E(d)/(4L)$ from
+Section~\ref{oddchen}. For a mark $\nu$ let $k_1,\ldots,k_j$
+be its bin numbers, with multiplicity, and set
+$T=t_1+\cdots+t_j$. Take $R_\nu=f_*$ when $w_\nu>0$ and
+$R_\nu=F_*$ otherwise. In units of $H_z$, the weighted count after
+sifting $z-a$ through $X^d$ has lower bound $J_0-o(1)$, where
+\[
+ J_0=\frac{f_*(B/2)}{\beta}+
+ \sum_{\nu}\frac{w_\nu}{2^j\prod_i\nu_i!}
+ \int_{\prod_{h=1}^j(k_h,k_h+1]}
+ \frac{n\,R_\nu((B-T)/2)}{B-T}
+ \prod_{h=1}^j\frac{dt_h}{t_h}.
+\]
+
+Indeed, a marked product of norm $X^{T/n}$ leaves parameter
+$(\beta-T/n)/d=(B-T)/2$, up to $o(1)$ from the prime assignment
+in Section~\ref{transfer}. The parameters lie between $7/6$ and
+$32/3$, strictly inside $(1,11)$. For the lower sieve at parameter
+at most two use nonnegativity. Partial summation over distinct
+prime ideals gives $dt_h/(2t_h)$ for each prescribed class. Identical
+digits require division by the corresponding factorial. Repeated
+ideals in this summation cost $o(1)$ in reciprocal mass. Every
+marked and sieved modulus splits uniquely at $X^d$, so for
+each mark the absolute remainders sum to $o(H_z)$.
+
+Even the largest marked product is below $X^\beta$, whereas
+$N\mathfrak q>X/4>X^\beta$ for large $X$. Thus primes dividing
+$(z)$ cannot occur among the marked or sieved divisors of $(b)$.
+Above $X^d$ these omitted primes have reciprocal mass $O(L/X^d)$.
+After applying the sieve, passing to the intersection of the
+annuli and removing nonsquarefree products cost $o(H_z)$ in
+bounded counts, as in Section~\ref{oddchen}.
+
+\textbf{Reverse sum.}
+Give $b$ weight $\max(W(c),0)$ on bad patterns, zero otherwise,
+and use the factorial convention of Lemma~\ref{source} for repeats.
+The sieve never needs to subtract a negative value, so including
+repeats here is harmless. Before the unit restriction the mass is
+$(J_1+o(1))X/(2L)$. To compute $J_1$, sort the bin numbers
+$k_1\le\cdots\le k_j$, all at least two. Put
+$r=n-\sum k_h$ and
+\[
+ I(k)=\int_{\substack{0\le x_h\le1\\\sum x_h=r}}
+ \frac{dx_1\cdots dx_{j-1}}{\prod_{h=1}^j(k_h+x_h)}.
+\]
+The last coordinate is determined by the others. Formula
+\eqref{mass}, rescaled from 64 to $n$, gives
+\[
+ J_1=\sum_{j=2}^{15}
+ \sum_{\substack{k_1\le\cdots\le k_j\\k_1\ge2,\ 1\le r<j}}
+ \frac{n I(k)}{2^{j-1}}
+ \sum_{c}\frac{\max(W(c),0)}{\prod_i c_i!}.
+\]
+For each $k$, the inner sum uses all assignments of classes up to
+permutation within equal bins, with an even number of $\mathrm N$
+labels, omitting the good pair of two $\mathrm N$'s. There are
+$j!/\prod_i c_i!$ orderings and $2^{j-1}$ class assignments for
+ordered factors subject to the parity constraint. Sections with
+$r=0$ or $j$ have zero mass. A principal one-factor pattern is good.
+
+Require the unique unit residue modulo $\mathfrak r^2$ on the
+source $b$ for which $z-b$ is in $\mathfrak r$ but not in
+$\mathfrak r^2$. As in Section~\ref{oddchen}, sieve $z-b$ for odd
+prime factors through $X^{\rho/2}$, omitting divisors of $(z)$.
+This necessary condition has parameter $2+o(1)$. The source mass
+after restriction contributes $J_1 X/(4L)$ to leading order.
+Since $E(\rho/2)/E(d)\sim 2d/\rho$ and
+$F_{\rm lin}(2)=e^\gamma$, the reverse cost is at most
+$(2J_1/\rho+o(1))H_z$. The number of good pairs is therefore at
+least
+\[
+ \big(J_0-2J_1/\rho-o(1)\big)H_z .
+\]
+
+\textbf{Integer enclosures.}
+We give the check for both sets of marks. Let $D=8$ and put
+\[
+ p_k(x)=2\sum_{i=0}^{D-1}(1-2x)^i(2k+1)^{D-1-i}.
+\]
+Since $(k+x)p_k(x)=(2k+1)^D-(1-2x)^D$, on $0\le x\le1$
+we have
+\[
+ \frac{p_k(x)}{(2k+1)^D}\le\frac1{k+x}
+ \le \frac{p_k(x)}{(2k+1)^D-1}.
+\]
+
+For a bin list of length $j$ define coefficients $a_{\ell,m}$ by
+\[
+ \sum_{\ell,m}a_{\ell,m}u^\ell v^m=
+ \prod_{h=1}^j\left(\sum_{s=0}^1u^s
+      \sum_{q=0}^{D-1}p_{k_h}^{(q)}(s)v^q\right).
+\]
+The integral of $\prod_h p_{k_h}(x_h)$ over $[0,1]^j$ with
+$\sum x_h\le y$ equals
+\[
+ G(y)=\sum_{\ell<y,\,m}(-1)^\ell a_{\ell,m}
+                 \frac{(y-\ell)^{j+m}}{(j+m)!}.
+\]
+Indeed, use inclusion-exclusion for coordinates exceeding one.
+Translate each such coordinate down by one. Taylor expansion at
+the resulting endpoints gives factorial denominators that cancel
+those in the numerator of the monomial simplex integral.
+For $j\ge2$ differentiate at $r$ to get the section measure in
+the convention of $I(k)$. The formula is differentiable there,
+and the section integral is continuous by integration in the first
+$j-1$ coordinates. Thus $G'(r)/\prod_h((2k_h+1)^D-1)$ bounds
+$I(k)$ from above.
+
+For the forward integrals use $Q=5000$ in I and $3000$ in II,
+so $BQ$ is an integer in each case. Partition $\sum x_h$ in steps
+of $1/Q$. Each strip has polynomial integral equal to the difference
+of the two endpoint values of $G$. Divide by the corresponding
+products of denominators above. On a strip, as $T$ increases, the
+rate $R_\nu((B-T)/2)$ is nonincreasing and $1/(B-T)$ is increasing.
+Use separate endpoint bounds on the two factors, lower for positive
+terms and upper for absolute values of negative terms.
+
+Tabulate $f_*(t/2),F_*(t/2)$ on the same $t$-mesh, with
+$0,2$ up to $t=4$. Thereafter their derivatives are
+$F_*((t-2)/2)/(t-2)$ and $f_*((t-2)/2)/(t-2)$.
+For a lower increment use the left numerator and right denominator,
+and reverse these choices for an upper increment. All shifted values
+are available before each step. Round these increments and the
+bounds for the costs outwards in units of $10^{-16}$. The
+computation uses exact integers for the strip and section
+numerators and denominators.
+
+For each table the program checks the marks and enumerates
+$4\,097$ bin lists and $76\,274$ labelled bad patterns for
+the reverse sum. Here are the resulting bounds in the same units.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity and direction & I & II\\
+\midrule
+Base term of $J_0$, lower &89829903111681670&89827435294379955\\
+Positive marks, lower &53130755693593987&56403945422335366\\
+Absolute negative marks, upper &129548501668814870&141786137198076334\\
+$J_1$, upper &4281393868875477&1052313755019905\\
+$2J_1/\rho$, upper &13379355840235866&4210097039487518\\
+\midrule
+$J_0-2J_1/\rho$, lower &32801296224921&235146479151469\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The lower margins exceed $0.00328$ and $0.0235$ respectively.
+Since $H_z\gg X/L^2$ this proves the two representation estimates.
+In I take $X=C_0Y^2(\log Y)^6$ with $C_0>64$ as in
+Section~\ref{sharpex}. The resulting logarithmic exponent
+$10+6(7/25)$ is below 12. Apply Theorem~\ref{even} to the
+even targets and lift the irreducible summands for every series
+in each soluble fibre. This proves Theorem~\ref{cells}.
+\hfill$\square$

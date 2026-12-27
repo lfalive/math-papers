@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "First public preprint on 26 December 2026. See VERSIONS.md for the exact edition and permanent link."
+message: "First public preprint on 26 December 2026. Revised on 27 December 2026. See VERSIONS.md for the exact edition and permanent link."
 type: software
-version: "2026.12.26"
-date-released: 2026-12-26
+version: "2026.12.27"
+date-released: 2026-12-27
 title: "Verification materials for Sums of two irreducibles in imaginary quadratic rings of class number two"
 authors:
   - name: "lfalive"
@@ -19,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/cbab05a381a930b3e72c64a946244f6fdc43481c/paper/class-two-sums/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/class-two-sums/paper.pdf"

@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace QUADRATIC RINGS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace Revised 27 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -31,7 +31,7 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Sums of two irreducibles in imaginary\\quadratic rings of class number two\par}
 \medskip
-{\large lfalive}\hfill{\small First draft 20 December 2026, first public preprint 26 December 2026}
+{\large lfalive}\hfill{\small First posted 26 December 2026, revised 27 December 2026}
 \medskip
 
 \textbf{Abstract.}
@@ -45,7 +45,7 @@ We prove the needed distribution estimate for products of prime
 ideals using a mean theorem for ray classes and a bilinear argument.
 In $\mathbb Z[\sqrt{-5}]$ this covers every constant term of even
 norm. Among constant terms of modulus at most $Y$, at most
-$O(Y^{83/125}(\log Y)^{12})$ can admit a series which fails to split.
+$O(Y^{14/25}(\log Y)^{12})$ can admit a series which fails to split.
 For any fixed polynomial of degree $d\ge1$ translated by $O(Y)$
 and $|t|\le Y^{1/d}$, a separate argument bounds the number of
 exceptional parameters by $O(Y^{2/d-\delta})$ for some $\delta>0$.
@@ -73,7 +73,7 @@ counts in the sparse range. For each $\eta>0$, almost every target
 has a representation by two irreducible elements with smaller
 norm below $\exp((\log X)^{2/3}(\log\log X)^{4/3+\eta})$.
 A distribution estimate at level
-$7/10$ would settle the remaining odd case.
+$2/3$ for the forward source would settle the remaining odd case.
 
 \section{The constant term and the parity restriction}
 
@@ -131,6 +131,7 @@ degree $d$, in a disk containing order $Y^2$ elements.
 \input{Principal}
 \input{ExceptionalSet}
 \input{Sharper}
+\input{Cells.tex}
 \input{Avoid}
 \input{ShortCost}
 \input{Tiny}
@@ -147,13 +148,14 @@ Sections~\ref{minorlemma}--\ref{sparsepower} and
 \ref{oddchen}--\ref{avoid} and Sections~11A--11B are independent of the
 discriminant $-35$ integral bounds. Theorems~\ref{ppower},
 \ref{oddweak}, \ref{roughen}, \ref{principalpair}, \ref{powexc},
-\ref{sharp}, \ref{largeconstant}, \ref{costthreshold} and~\ref{tiny}
+\ref{sharp}, \ref{cells}(1), \ref{largeconstant}, \ref{costthreshold} and~\ref{tiny}
 are unconditional paper arguments. The threshold in Theorem~\ref{ppower} is
 ineffective because of \eqref{siegelP}.
-Theorem~\ref{oddconditional} assumes \eqref{levelodd} for a
-prescribed odd target, which is still open. Its implication for
-all series and the extensions of Theorems~\ref{powexc}
-and~\ref{sharp} to the whole disk also use Theorem~\ref{even}.
+Theorems~\ref{oddconditional} and~\ref{cells}(2) assume
+\eqref{levelodd} at exponents $7/10$ and $2/3$ respectively
+for a prescribed odd target. Both hypotheses remain open. The
+extensions to all series and to the whole disk also use
+Theorem~\ref{even} for the even targets.
 Likewise the even values in Corollary~\ref{anydegree} and
 Theorem~\ref{ppower} use Theorem~\ref{even}.
 
@@ -178,8 +180,23 @@ Independently, run \texttt{python OddBounds.py} for the
 directed integer bounds on the sieve constants in
 Sections~\ref{rough} and~\ref{sharpex}. Run
 \texttt{python PrincipalBounds.py} for the separate bounds in
-Section~\ref{principal}. These scripts verify only the numerical
+Section~\ref{principal}. For Theorem~\ref{cells} run
+\texttt{python -B CellBounds.py}. This checks both integer tables,
+including the forward integrals and reverse mass bounds.
+These scripts verify only the numerical
 inequalities. The moment estimates in Sections~11A--11B are paper arguments.
+
+\textbf{Signed weight supplement.}
+The second Lean replay in \texttt{cells/} covers the combinatorial
+inequality in Section~10A and the support of all $1\,460$ rows.
+It also proves the polynomial bounds, the expansion into truncated
+powers, its derivative for at least two bins and the resulting
+strip and section inequalities. Run \texttt{python -B cells/Replay.py
+--replay} in the same Lean environment. This includes a temporary
+table module generated from \texttt{CellBounds.py} and checks 79
+axiom reports in eight modules. The formal counting argument takes
+the numerical enclosures as hypotheses. The integer loops and the
+distribution estimates are outside this Lean proof.
 
 \textbf{Power series.}
 The Lean file \texttt{SeriesArithmetic.lean} proves the
@@ -277,14 +294,16 @@ does not prove the two conjuncts. The seven modules in
 \texttt{lean/} have 72 axiom checks in total.
 
 \textbf{Publication status.}
-The unpublished draft of 20 December 2026 preceded this first
-public preprint, which adds Section~11C and updates the references
-and formal verification notes. OpenAI Codex assisted with the
+The first public preprint of 26 December 2026 added Section~11C
+to the draft of 20 December. The revision of 27 December adds
+Section~10A and its two finite checks. The previous estimates and
+their distinct prime-factor cutoffs are retained. OpenAI Codex assisted with the
 mathematics, writing and checks. This work has not undergone peer
 review.
 
-\clearpage
+\medskip\small
 \begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
 \addcontentsline{toc}{section}{References}
 \raggedright
 \bibitem{paran} E. Paran,

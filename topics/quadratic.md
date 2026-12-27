@@ -12,9 +12,9 @@ With both traces constrained, even a locally soluble pair of prescribed prime de
 
 ### [Sums of two irreducibles in imaginary quadratic rings of class number two](../paper/class-two-sums/README.md)
 
-In imaginary quadratic rings of class number two, all targets divisible by every prime ideal of norm two have infinitely many representations. For series over $\mathbb Z[\sqrt{-5}]$ Lean proves an exact criterion with a bound on the smaller constant norm. Pointwise existence at odd norm remains open.
+In imaginary quadratic rings of class number two, all targets divisible by every prime ideal of norm two have infinitely many representations. For series over $\mathbb Z[\sqrt{-5}]$ Lean proves an exact criterion with a bound on the smaller constant norm. The number of possible exceptional constants in a disk of radius $Y$ is $O(Y^{14/25}(\log Y)^{12})$. Pointwise existence at odd norm remains open.
 
-[PDF](../paper/class-two-sums/paper.pdf) · [Lean](../paper/class-two-sums/lean/) · [Replay](../paper/class-two-sums/checks/Replay.py) · [Versions](../VERSIONS.md#class-two-sums)
+[PDF](../paper/class-two-sums/paper.pdf) · [Lean](../paper/class-two-sums/lean/) · [Replay](../paper/class-two-sums/checks/Replay.py) · [§10A](../paper/class-two-sums/cells/README.md) · [Versions](../VERSIONS.md#class-two-sums)
 
 ---
 
@@ -32,8 +32,8 @@ In imaginary quadratic rings of class number two, all targets divisible by every
 
 ### [类数为二的虚二次整数环中两个不可约元之和](../paper/class-two-sums/README.zh.md)
 
-类数为二的虚二次整数环中，被所有范数二的素理想整除的每个元素都能用无穷多对不可约元表示。对 $\mathbb Z[\sqrt{-5}]$ 上的幂级数，Lean 证明给定较小常数范数上限后的充要判据。奇范数逐点存在性仍待证明。
+类数为二的虚二次整数环中，被所有范数二的素理想整除的每个元素都能用无穷多对不可约元表示。对 $\mathbb Z[\sqrt{-5}]$ 上的幂级数，Lean 证明给定较小常数范数上限后的充要判据。半径 $Y$ 的圆盘内，常数项的可能例外数为 $O(Y^{14/25}(\log Y)^{12})$。奇范数逐点存在性仍待证明。
 
-[PDF](../paper/class-two-sums/paper.pdf) · [Lean](../paper/class-two-sums/lean/) · [重编](../paper/class-two-sums/checks/Replay.py) · [版本](../VERSIONS.md#class-two-sums)
+[PDF](../paper/class-two-sums/paper.pdf) · [Lean](../paper/class-two-sums/lean/) · [重编](../paper/class-two-sums/checks/Replay.py) · [第 10A 节](../paper/class-two-sums/cells/README.md) · [版本](../VERSIONS.md#class-two-sums)
 
 [回到分类](../README.md#chinese) · [All topics](../README.md#papers)

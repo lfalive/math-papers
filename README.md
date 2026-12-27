@@ -173,6 +173,8 @@ python -B paper/class-two-sums/ZeroCost.py --test
 python -B paper/class-two-sums/SlopeTests.py --test
 python -B paper/class-two-sums/OddBounds.py
 python -B paper/class-two-sums/PrincipalBounds.py
+python -B paper/class-two-sums/CellBounds.py
+lake env python -B paper/class-two-sums/cells/Replay.py --replay
 ```
 
 </details>

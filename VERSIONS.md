@@ -101,6 +101,14 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/5d12a1a3cbd19af32d159e5515916a6056645a6c/paper/visit-walk) · [GitHub push 56918921736](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9297deafe49d6698d9333e660a8a0575c3ba0598750d4857eda897dde465c159`
 
+<a id="subprime-runs"></a>
+
+### [Prime frequencies in Conway’s subprime Fibonacci sequences](paper/subprime-runs/README.md)
+
+[康威次素斐波那契序列中的素数频率](paper/subprime-runs/README.zh.md)
+
+[First public preprint · 首次公开预印本](paper/subprime-runs/paper.pdf) · 2026-12-27
+
 <a id="topic-geometry"></a>
 
 ## Discrete geometry · 离散几何

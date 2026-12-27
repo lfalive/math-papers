@@ -32,6 +32,12 @@ For [OEIS A399658](https://oeis.org/A399658), the $n$th return to zero takes $a(
 
 [PDF](../paper/visit-walk/paper.pdf) (4 pages) · [LaTeX](../paper/visit-walk/paper.tex) · [Lean](../paper/visit-walk/lean/) · [Checks](../paper/visit-walk/checks/) · [Versions](../VERSIONS.md#visit-walk)
 
+### [Prime frequencies in Conway’s subprime Fibonacci sequences](../paper/subprime-runs/README.md)
+
+On a positive orbit without an eventual period, the lower density of primes among odd sums is at least $0.316180751$. Runs with two prime sums give a further correction. The existence of such an orbit remains open.
+
+[PDF](../paper/subprime-runs/paper.pdf) (6 pages) · [LaTeX](../paper/subprime-runs/paper.tex) · [Lean](../paper/subprime-runs/lean/) · [Checks](../paper/subprime-runs/checks/) · [Versions](../VERSIONS.md#subprime-runs)
+
 ---
 
 <a id="chinese"></a>
@@ -67,5 +73,11 @@ For [OEIS A399658](https://oeis.org/A399658), the $n$th return to zero takes $a(
 [OEIS A399658](https://oeis.org/A399658) 第 $n$ 次回零时的步数满足 $a(n)\sim n^2$。二进制计数给出 $0\le n(n+1)-a(n)\le n\lceil\log_2 n\rceil$。线性误差猜想仍未解决。
 
 [PDF](../paper/visit-walk/paper.pdf) (4 页) · [源码](../paper/visit-walk/paper.tex) · [Lean](../paper/visit-walk/lean/) · [复核](../paper/visit-walk/checks/) · [版本](../VERSIONS.md#visit-walk)
+
+### [康威次素斐波那契序列中的素数频率](../paper/subprime-runs/README.zh.md)
+
+若正整数轨道不进入周期，奇数和中素数比例的下极限至少为 $0.316180751$。两次奇和均为素数的段还会提高下界。这类轨道是否存在仍未知。
+
+[PDF](../paper/subprime-runs/paper.pdf) (6 页) · [源码](../paper/subprime-runs/paper.tex) · [Lean](../paper/subprime-runs/lean/) · [复核](../paper/subprime-runs/checks/) · [版本](../VERSIONS.md#subprime-runs)
 
 [回到分类](../README.md#chinese) · [All topics](../README.md#papers)

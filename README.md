@@ -4,11 +4,11 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 22 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 23 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
-| [Integer sets and sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal sums, subset sums and return times | 4 |
+| [Integer sets and sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal and subset sums, return times and subprime sequences | 5 |
 | [Discrete geometry](topics/geometry.md) | Sharp Euclidean tour bounds in the cube and odd scalar projections of stacks | 2 |
 | [Sieves and Fourier analysis](topics/sieves.md) | Even moments on sifted sets, binary cubes and prime Hankel matrices | 3 |
 | [Quadratic rings](topics/quadratic.md) | Prime determinants and additive representations in quadratic rings | 2 |
@@ -20,11 +20,11 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 
 ## 中文索引
 
-按方向查阅 22 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 23 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
-| [整数集与序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和、子集和恢复与回零时间 | 4 |
+| [整数集与序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和、子集和恢复、回零时间与次素数列 | 5 |
 | [离散几何](topics/geometry.md#chinese) | 单位立方体的巡回幂和界、平面点集的多层堆叠与奇数投影 | 2 |
 | [筛法与傅里叶分析](topics/sieves.md#chinese) | 筛集上的偶次矩、异或立方体与素数 Hankel 矩阵 | 3 |
 | [二次整数环](topics/quadratic.md#chinese) | 二次整数环中的素行列式与加法表示 | 2 |
@@ -68,6 +68,8 @@ python paper/a-sequence/checks/compare.py
 python paper/a-sequence/checks/verify.py
 lake env python -B paper/visit-walk/checks/Replay.py --replay
 python -B paper/visit-walk/checks/Walk.py
+lake env python -B paper/subprime-runs/checks/Replay.py --replay
+python -B paper/subprime-runs/checks/certificate.py
 lake env lean paper/sifted-fourth/checks/Check.lean
 python paper/sifted-fourth/checks/exact.py
 python paper/sifted-fourth/checks/higher.py

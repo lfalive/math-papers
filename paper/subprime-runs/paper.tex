@@ -1,0 +1,325 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Prime frequencies in Conway's subprime Fibonacci sequences},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} INTEGER SEQUENCES \enspace / \enspace SUBPRIME RECURRENCE}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\mat}[4]{\begin{pmatrix}#1&#2\\#3&#4\end{pmatrix}}
+\newcommand{\cone}{\mathcal K}
+\linespread{1.06}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}Prime frequencies in Conway's\\subprime Fibonacci sequences\par}
+\medskip
+{\large lfalive}\hfill{\small First draft and first public preprint, 27 December 2026}
+\medskip
+
+\textbf{Abstract.}
+If a subprime Fibonacci orbit of positive integers never becomes
+periodic, at least $31.618\%$ of the odd sums must be prime in
+the sense of lower asymptotic density. We also give a correction
+for runs with two prime sums. The proof groups consecutive terms
+by their residues modulo three and uses ten linear forms. Three
+cycles of the resulting matrix system explain the constants. A
+separate rational estimate is proved in Lean.
+
+\section{Counting prime sums}
+
+Start with two positive integers. Given consecutive terms $s,t$,
+append $f(s+t)$, where $f(p)=p$ for a prime $p$, and $f(m)$ for
+composite $m$ is $m$ divided by its least prime factor. Count the
+sums tested for primality, once per step. For instance $9$ gives
+the prime term $3$ but counts as a composite sum.
+
+On any orbit that is not eventually periodic, a tail has all sums
+greater than three and breaks into runs. Each starts at an odd-even pair and has two odd sums followed
+by one or more even sums. Section~2 justifies this convention. In
+the first $N$ complete runs of such a tail, let $H_N$ count prime
+sums and $J_N$ count runs with two prime sums.
+
+\begin{thm}\label{main}
+For every such orbit and any such tail,
+\begin{equation}\label{excess}
+ H_N-2\theta N-2\eta J_N\longrightarrow+\infty,
+\end{equation}
+where $\theta=0.316180751\ldots$ and $\eta=0.086494442\ldots$
+are defined in \eqref{constants}. In particular,
+$\liminf H_N/(2N)\ge\theta$.
+\end{thm}
+
+For example, at $(7,4)$ the odd sums are $11$ and $15$. The two
+outputs are $11$ and $5$, then averaging gives $8$. This run ends
+at $(5,8)$ and contributes one to $H_N$ and zero to $J_N$.
+
+An incomplete final run changes the counts by at most two.
+The denominator here counts odd sums. Even sums can occupy an
+arbitrarily long part of the run model. We leave open whether any
+positive orbit fails to become periodic.
+
+\newpage
+\section{Runs and the earlier maximum estimate}
+
+We use the run description of Guy, Khovanova and Salazar
+\cite[Section~4]{gks}. Our sampling point is the last odd term and
+the terminating even term of their run. From this point one
+transition moves to the corresponding end of the next run.
+
+\begin{lem}\label{runs}
+On a positive orbit without an eventual period, the sum of the two
+coordinates tends to infinity. The coordinates are eventually
+coprime. After a finite initial segment the orbit passes repeatedly
+through odd-even pairs. Between successive such pairs the transition is
+\[
+ (s,t)^{\mathsf T}\longmapsto A^k(c,d)^{\mathsf T},
+ \qquad A=\mat{0}{1}{1/2}{1/2},\quad k\ge1,
+\]
+where $c=f(s+t)$ and $d=f(t+c)$ are odd. Every sampled pair in this
+tail satisfies $0<s\le2t$.
+\end{lem}
+
+\begin{proof}
+No pair repeats, so each bounded set of pairs is eventually left.
+In particular all sums on a tail exceed three. The next gcd divides
+the current gcd. A persistent common factor would make every sum
+composite and keep both terms bounded by the initial maximum.
+This gives eventual coprimality, as in \cite[Proposition~3]{gks}.
+
+Thereafter two even terms cannot be adjacent. A pair of odd terms
+is averaged until an even term appears, since permanent averaging
+would bound the orbit. An even-odd pair produces another odd term
+and hence reaches an odd-odd pair. Starting at an odd-even pair,
+the two successive sums are odd and give odd outputs $c,d$.
+Averaging then continues for some $k\ge1$ until the next odd-even
+pair. Its second coordinate, being an average, is at least half
+its first.
+\end{proof}
+
+Write P and C for prime and composite sums. The four bounds
+following \cite[Proposition~1]{gks} multiply the preceding run
+maximum by $3,2,5/3,2/3$ for PP, PC, CP and CC, respectively. With
+$h$ primes each factor is at most $(2/3)3^h$. Multiplication and
+escape therefore already give
+\[
+ \liminf\frac{H_N}{2N}\ge\frac{\log(3/2)}{2\log 3}=0.184535\ldots .
+\]
+This comparison is our deduction from their estimates.
+
+\newpage
+\section{A finite system of inequalities}
+
+Label a pair by its residues modulo $3$, identifying $(s,t)$ with
+$(-s,-t)$ for this label only. After Lemma~\ref{runs} the possible
+labels are
+\[
+ \mathrm A=(1,0),\quad \mathrm B=(0,1),\quad
+ \mathrm C=(1,1),\quad \mathrm D=(1,2).
+\]
+For each odd sum $m>3$ with residue $r$, use the following choices
+of $(u,f(m)\bmod 3)$, where $u f(m)\le m$.
+\[
+ \begin{array}{c|ccc}
+ r=0&(3,0)&(3,1)&(3,2)\\
+ r\ne0&(1,r)&(5,3-r)&(7,r)
+ \end{array}
+\]
+For $r=0$ the least prime factor is $3$. Otherwise a prime sum
+gives $u=1$. A composite sum has an odd least prime factor
+congruent to $-1$ or $1$, hence at least $5$ or $7$, respectively.
+These residues determine the quotient residue. Negating the initial
+residues gives the same choices up to sign.
+
+Apply the rule first to $s+t$ and then to $t+c$, obtaining $u,v$.
+Let $h$ count the ones among $u,v$. With
+\[
+ B_{uv}=\frac1{uv}\mat{v}{v}{1}{1+u},\qquad M=A^k B_{uv},
+\]
+the next pair is bounded coordinatewise by $M(s,t)^{\mathsf T}$.
+Its label $j$ comes from the chosen residues of $c,d$ by iterating
+$(a,b)\mapsto(b,2(a+b))$ modulo $3$ exactly $k$ times. This map
+has cube equal to the identity. The pair of chosen residues is
+nonzero. Indeed, if $c\equiv0$ then $s+t\equiv0$, forcing
+$t\not\equiv0$ and hence $d\not\equiv0$.
+
+For each label $i$ we seek a function $P_i$ that is the maximum of
+positive linear forms. On the cone $\cone=\{(s,t)^{\mathsf T}:0\le
+s\le2t\}$ we require
+\begin{equation}\label{matrix}
+ P_j(Mx)\le q_hP_i(x),\qquad (q_0,q_1,q_2)=(\alpha,\beta,\gamma).
+\end{equation}
+It suffices to check $1\le k\le6$. Indeed $8A^6=I+7A^3$.
+For $k>6$, the cases $k-6,k-3$ have the same terminal label, and
+convexity gives the result by induction.
+
+\newpage
+\section{Ten linear forms}
+
+Use $X=AB_{11}$, $Y=A^2B_{13}$, $Z=A^3B_{33}$ and $T=YX^2$.
+Explicitly,
+\[
+ X=\mat{1}{2}{1}{3/2},\quad Y=\mat{2/3}{5/6}{1/2}{3/4},
+ \quad Z=\mat{1/6}{5/12}{7/36}{29/72}.
+\]
+Let $\alpha,\beta,\tau$ be the larger roots, in order, of the
+polynomials below. Set $\gamma=\sqrt{\tau/\beta}$.
+\[
+ 72z^2-41z-1,\quad 12z^2-17z+1,\quad 48z^2-469z+1.
+\]
+The roots are the Perron eigenvalues of $Z,Y,T$ in that order.
+For one of these matrices $L$ with root $\lambda$, put
+$e(L)=(L_{21}/(\lambda-L_{11}),1)$. This is a left eigenvector.
+Define the rows
+\[
+ b=1.09335\,e(T),\quad c_*=e(Y),\quad d_*=1.2\,e(Z),
+ \qquad g=bY/\beta,\quad f_*=gX/\gamma.
+\]
+For a column $x$, define $P_i(x)=\max_{w\in U_i} wx$ using the
+rows in the table. All finite decimals denote exact rationals.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{clll}
+\toprule
+Label & \multicolumn{3}{l}{Rows of $U_i$, in order of increasing first coordinate}\\
+\midrule
+$\mathrm A$ & $(0.25476,1.15960)$ & $(0.642944,1.099657)$ & $f_*$\\
+$\mathrm B$ & $b$\\
+$\mathrm C$ & $(0.25718,1.13743)$ & $g$ & $c_*$\\
+$\mathrm D$ & $(0.42863,1.30888)$ & $d_*$ & $(0.55064,1.19414)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lem}\label{cert}
+These ten rows satisfy \eqref{matrix}.
+\end{lem}
+\begin{proof}
+For each transition $i\to j$ it suffices to bound $wM$ for each
+$w\in U_j$. Five comparisons follow from
+\[
+ d_*Z=\alpha d_*,\quad c_*Y=\beta c_*,
+ \quad bY=\beta g,\quad gX=\gamma f_*,\quad f_*X=\gamma b .
+\]
+The last identity follows from $bT=\tau b$. The five
+transitions are $\mathrm{D\to D}$, $\mathrm{C\to C}$, $\mathrm{C\to B}$,
+$\mathrm{A\to C}$ and $\mathrm{B\to A}$. Using the representatives
+of Section~3, the respective residues of $(c,d)$ are $(1,2)$,
+$(2,2)$, $(2,1)$, $(1,1)$ and $(1,2)$.
+
+\newpage
+For the remaining comparisons put $x=(r,1)^{\mathsf T}$ with
+$0\le r\le2$ by homogeneity. The zero vector is immediate.
+We give the precise rational calculation, implemented in
+\texttt{checks/certificate.py}.
+
+\begin{enumerate}
+\item For each discriminant $\Delta$ use
+$\lfloor10^{14}\sqrt{\Delta}\rfloor$ and the next integer to enclose
+the larger root by the quadratic formula. Bound $\gamma$ by taking
+the square root of the extreme ratios, rounding outward to multiples
+of $10^{-14}$. All row entries are nonincreasing in the four
+parameters $\alpha,\beta,\tau,\gamma$. Using all upper endpoints
+gives lower rows $U_i^-$, and conversely upper rows $U_i^+$.
+\item For adjacent rows $(a,b'),(c,d)$ of $U_i^-$ form the cut
+$(b'-d)/(c-a)$. Check that the slopes increase and that the cuts
+are strictly increasing between $0$ and $2$. The maximum of the
+lower rows is then linear on each resulting interval.
+\item For each remaining target row, compare the corresponding upper
+row $w^+$ at both endpoints of every interval with the lower bound
+on the right. At each distinct endpoint $r$ the test is
+\[
+ q_h^-\max_{(a,b')\in U_i^-}(ar+b')
+      -w^+M(r,1)^{\mathsf T} > 0.
+\]
+\end{enumerate}
+
+There are $4\cdot3^2\cdot6=216$ transitions, counted with
+multiplicity, and 560 target rows. After the five identities the
+1,946 endpoint tests all have slack greater than $5\cdot10^{-7}$.
+Linearity on each interval finishes the verification.
+\end{proof}
+
+\begin{prop}\label{sharp}
+For any positively homogeneous functions, positive off zero,
+satisfying \eqref{matrix} on this system with factors
+$q_0,q_1,q_2>0$, one has
+\[
+ q_0\ge\alpha,\qquad q_1\ge\beta,\qquad q_1q_2^2\ge\tau.
+\]
+\end{prop}
+\begin{proof}
+The loops at $\mathrm D$ and $\mathrm C$ use $Z$ and $Y$. The
+cycle $\mathrm{B\to A\to C\to B}$ uses $X,X,Y$. Each matrix sends
+the cone into itself. Evaluate the composed inequalities on a
+positive right eigenvector of the corresponding product. These
+vectors belong to the cone by invariance, or directly by the ratio
+$(\lambda-L_{22})/L_{21}$ of their coordinates.
+\end{proof}
+
+\newpage
+\section{From the inequalities to prime counts}
+
+The three lower bounds in Proposition~\ref{sharp} hold with equality
+for our factors. This optimality concerns the stated real matrix
+system. The transitions allow arbitrary quotient residues after
+division by three. They do not assert that an integer orbit can
+repeat any of the critical cycles indefinitely.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $P_N$ be the potential of the sampled pair after $N$ runs,
+with its actual label. It tends to infinity by Lemma~\ref{runs}
+and positivity of the finitely many coefficients. Starting far
+enough along the orbit, monotonicity in both coordinates and
+Lemma~\ref{cert} give
+\[
+ P_N\le P_0\,\alpha^N
+   \left(\frac{\beta}{\alpha}\right)^{H_N}
+   \left(\frac{\alpha\gamma}{\beta^2}\right)^{J_N}.
+\]
+The three run counts are $N-H_N+J_N,H_N-2J_N,J_N$. Put
+\begin{equation}\label{constants}
+ \theta=\frac{\log(1/\alpha)}{2\log(\beta/\alpha)},\qquad
+ \eta=\frac{\log(\beta^2/(\alpha\gamma))}{2\log(\beta/\alpha)}.
+\end{equation}
+We have $0<\alpha<1<\beta$ and $\beta^2>\alpha\gamma$.
+Taking logarithms proves \eqref{excess}. Discarding a fixed number
+of initial runs changes the excess by a bounded amount.
+\end{proof}
+
+\textbf{Verification.}
+For the displayed decimals the script bounds $\log x$ using the
+first 60 terms of $2\operatorname{arctanh}((x-1)/(x+1))$ and a
+geometric tail. A separate Lean proof uses the rational factors
+$0.592870942$, $1.355173946$ and $2.684855274$, with rows rounded to twelve
+decimal places. It constructs an infinite sequence of runs under
+the nonperiodicity assumption. For every sequence satisfying the
+run conditions and every fixed integer $K\ge0$ it proves, for all
+sufficiently large $N$,
+\[
+ 25000 H_N > 15809 N + 4324 J_N + K.
+\]
+With $r=1.0000330689$ the three factors are bounded above by
+$r^{-15809}$, $r^{9191}$ and $r^{29867}$, respectively. Multiplying
+along the orbit gives the integer assertion by escape.
+The exact algebraic certificate and Proposition~\ref{sharp} use
+the paper argument. OpenAI Codex assisted with the mathematics,
+writing and verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{gks} R. K. Guy, T. Khovanova and J. Salazar,
+\href{https://doi.org/10.4169/math.mag.87.5.323}{Conway's subprime Fibonacci sequences},
+\emph{Mathematics Magazine} \textbf{87} (2014), 323--337.
+\href{https://arxiv.org/pdf/1207.5099v2\#page=7}{Preprint, Section 4}.
+\end{thebibliography}
+\end{document}

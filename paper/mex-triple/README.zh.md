@@ -10,12 +10,16 @@ $$
 a_n-\tfrac{11}3 n,\qquad b_n-\tfrac{11}6 n,\qquad c_n-\tfrac{11}2 n.
 $$
 
-[定理 1](paper.pdf#page=1)证明了 Clark Kimberling 在 [A299634](https://oeis.org/A299634)、[A299635](https://oeis.org/A299635)、[A299636](https://oeis.org/A299636) 中列出的三条双向无界猜想，并给出同步振荡的幅度和持续长度。
+[定理 1](paper.pdf#page=1)和[定理 5](paper.pdf#page=10)定量加强了 Clark Kimberling 在 [A299634](https://oeis.org/A299634)、[A299635](https://oeis.org/A299635)、[A299636](https://oeis.org/A299636) 中列出的三条双向无界猜想，并给出同步振荡的幅度和持续长度。
 
 - 设 $2^{-\alpha}+3^{-\alpha}=1$。各条偏差均为 $O(n^\alpha/(\log n)^\gamma)$，其中 $\gamma=\alpha/(2\cdot4.116201)>0.0957$， $0.78788491<\alpha<0.78788492$。
-- 存在 $0.78788279<\sigma<0.787883$，使每个 $\lambda>9$ 都有如下保证。对所有充分大的 $M$，区间 $[M/\lambda,M]$ 内有一段连续下标，**三条偏差同时至少为** $cM^\sigma$，另有一段连续下标，**三条偏差同时至多为** $-cM^\sigma$。两段长度均不小于 $cM^{\sigma/\alpha}$，其中 $c>0$ 只依赖 $\lambda$，长度指数超过 $0.999997$。
+- 存在 $0.78788279<\sigma<0.787883$，使每个 $\lambda>1.005$ 都有如下保证。对所有充分大的 $M$，区间 $[M/\lambda,M]$ 内有一段连续下标，**三条偏差同时至少为** $cM^\sigma$，另有一段连续下标，**三条偏差同时至多为** $-cM^\sigma$。两段长度均不小于 $cM^{\sigma/\alpha}$，其中 $c>0$ 只依赖 $\lambda$，长度指数超过 $0.999997$。
 
 **是否有无穷多个精确零点仍未解决。** 偏差变号时可能跳过零。条目中另列的特定相邻差值猜想也不在这里的结论内。
+
+## 第二版的改进
+
+[第 9 节](Short.tex)把所需区间比从 $9$ 降至 $1.005$，保留振幅和段长的两个指数。证明先对平滑后的拉普拉斯变换求留数，得到间距大于 2,770 的频率。再用一个三角核在短区间上比较最大的频率项与均值，迫使正负两部分都有足够的质量。
 
 ## 双向无界的已有证明
 
@@ -41,12 +45,13 @@ $$
 
 ### Lean 核验范围
 
-[重编脚本](checks/Replay.py)从空目录重建 24 个模块，核对 61 项公理报告。
+[重编脚本](checks/Replay.py)从空目录重建 27 个模块，核对 76 项公理报告。
 
 - [KExist](lean/KExist.lean)构造贪心系统并证明唯一性。[KDelay](lean/KDelay.lean)与 [KGrowth](lean/KGrowth.lean)给出计数递推和误差界。[KHolder](lean/KHolder.lean)控制增量，[KGap](lean/KGap.lean)证明 $r\ge1$ 时有 $b_{j+r}-b_j\le6r+2$。正文只用易证的 $12r$。
 - [KSmall](lean/KSmall.lean)证明计数误差与三条偏差都是 $o(n^\alpha)$，无需有限数值计算。
 - [KLogKernel](lean/KLogKernel.lean)给出平滑和对消不等式。[KLogTransfer](lean/KLogTransfer.lean)在 `Data` 局部假设以及初值和参数限制下推出带权结论。丢番图估计、相邻收敛分数论证及具体代入由纸面证明。按第 7 节记号取 $z=\log x$，$W(t)=t^\gamma$。当 $t\ge z/2$ 时，归一后的单步误差至多 $9e^{-\alpha z/2}$，乘以 $N+p+q$ 后仍可忽略。式 (2)、(3) 给出的增量为 $O(z^{-\gamma})$，故常数足够大就满足代价假设。
 - [KStrong.quantitative](lean/KStrong.lean)在 $\alpha$ 的平衡方程、数值夹逼与 [FiniteWitness](lean/KFinite.lean) 假设下，证明定理 1 的同步长段。后者要求一个根、根的数值范围及一个有限和的下界。[KMain](lean/KMain.lean)只用这个见证条件即可推出三列双向无界。有限计算、数值夹逼、根定位和舍入误差论证在 Lean 外完成。
+- 第 9 节的 [KResidueSeed](lean/KResidueSeed.lean) 在同一见证条件下推出变换极限非零。[KSpectrum](lean/KSpectrum.lean) 用实部方程、数值范围及相位选择推导频率界，间距估计假设不同根对应不同整数对。[KTriangle](lean/KTriangle.lean) 验证两条无穷级数的界，并从观测不等式推出正负两部分的下界。移线、整数对的对应及傅里叶分析仍用纸笔证明。Lean 中完整的同步长段定理使用 $\lambda>9$。
 
 在仓库根目录使用 Python 3.10 或更高版本，保留断言。两项算术核验只用标准库。积分核验共算 1,120,000 个权重，可能需要几分钟。重编证明使用[锁定的 Lean 环境](../../README.md#checks)。
 
@@ -62,4 +67,4 @@ tectonic paper.tex
 
 三条数列均由 Kimberling 于 2018 年 4 月 17 日提出。核对所用的是 [A299634](https://github.com/oeis/oeisdata/blob/4f8efae55eb242bd19daf23c3c935f98e3160dcd/seq/A299/A299634.seq)、[A299635](https://github.com/oeis/oeisdata/blob/4f8efae55eb242bd19daf23c3c935f98e3160dcd/seq/A299/A299635.seq)、[A299636](https://github.com/oeis/oeisdata/blob/4f8efae55eb242bd19daf23c3c935f98e3160dcd/seq/A299/A299636.seq) 的固定记录，均标记为 #8。[Kimberling 与 Moses 第 108 页表 9](https://www.mathstat.dal.ca/FQ/Papers1/57-5/kimberling-moses.pdf#page=13)列出了这组递推。[Ashburn 第 6 节](https://arxiv.org/pdf/2611.36931v1#page=6)处理的是他们的例 12，连续两次取最小可用正整数，求和后还要加 $n$。
 
-初稿及首次公开预印本均为 2026 年 12 月 27 日（东八区）。OpenAI Codex 协助数学推导、写作和核验。本稿未经同行评审。
+初稿及首次公开预印本均为 2026 年 12 月 27 日（东八区）。第二版同日公开。OpenAI Codex 协助数学推导、写作和核验。本稿未经同行评审。

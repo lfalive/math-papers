@@ -341,5 +341,6 @@ roots = [
   "KDelay", "KDeviation", "KEnvelope", "KEventual", "KExist",
   "KFinite", "KGap", "KGreedy", "KGrowth", "KHolder",
   "KKernel", "KLogKernel", "KLogTransfer", "KMain", "KModulus",
-  "KNear", "KScale", "KSmall", "KStrong"
+  "KNear", "KResidueSeed", "KScale", "KSmall", "KSpectrum",
+  "KStrong", "KTriangle"
 ]

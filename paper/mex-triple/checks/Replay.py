@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 MODULES = HERE.parent / "lean"
-TARGETS = ["KGreedy", "KCount", "KDelay", "KGrowth", "KDeviation", "KKernel", "KBalance", "KScale", "KFinite", "KBlocks", "KEventual", "KExist", "KMain", "KGap", "KHolder", "KModulus", "KStrong", "KEnvelope", "KNear", "KDecay", "KCancel", "KSmall", "KLogKernel", "KLogTransfer"]
-EXPECTED = (24, 61)
+TARGETS = ["KGreedy", "KCount", "KDelay", "KGrowth", "KDeviation", "KKernel", "KBalance", "KScale", "KFinite", "KBlocks", "KEventual", "KExist", "KMain", "KGap", "KHolder", "KModulus", "KStrong", "KEnvelope", "KNear", "KDecay", "KCancel", "KSmall", "KLogKernel", "KLogTransfer", "KSpectrum", "KTriangle", "KResidueSeed"]
+EXPECTED = (27, 76)
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 

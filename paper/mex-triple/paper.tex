@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} INTEGER SEQUENCES \enspace / \enspace COMPLEMENTARY SYSTEMS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v2 \enspace / \enspace 27 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -25,19 +25,19 @@
 \begin{document}
 {\fontsize{21}{25}\selectfont\bfseries\color{ink}Oscillations in Kimberling's complementary\\sequences A299634, A299635 and A299636\par}
 \medskip
-{\large lfalive}\hfill{\small First draft and first public preprint, 27 December 2026}
+{\large lfalive}\hfill{\small First posted and revised 27 December 2026}
 \medskip
 
 \textbf{Abstract.}
-We prove three conjectures of Clark Kimberling on deviations from
-linear growth in a partition of the positive integers. All three
-deviations are unbounded in both directions. The upper and lower
-exponents we obtain differ by less than $0.000003$. A counting
-function satisfies a dilation equation with error bounded by nine.
-At a complex root of the characteristic equation we use a finite
-Mellin integral to detect oscillation. An integer computation
-certifies the nonvanishing needed for the lower bound. Comparing
-two expansion depths gives a logarithmic saving in the upper bound.
+In Kimberling's partition of the positive integers, three deviations
+from linear growth are simultaneously large and positive, and
+simultaneously large and negative, on long blocks in every
+sufficiently large interval $[M/\lambda,M]$, for fixed $\lambda>1.005$.
+The block length exponent
+exceeds $0.999997$. Our upper and lower exponents for the amplitude
+differ by less than $0.000003$. A finite Mellin integral certifies
+a nonzero residue of a smoothed Laplace transform. Frequency separation and two triangular averages
+locate both signs. The upper bound saves a power of the logarithm.
 
 \section{The three sequences}
 
@@ -79,7 +79,10 @@ deviations are at least $cM^\sigma$ and another such block where
 all three are at most $-cM^\sigma$.
 \end{thm}
 
-The length exponent $\sigma/\alpha$ exceeds $0.999997$. This proves the three two-sided unboundedness conjectures in \cite{K}.
+\textbf{Theorem~\ref{short} lowers $9$ to $1.005$.}
+The length exponent $\sigma/\alpha$ exceeds $0.999997$.
+Leshner \cite{L} previously proved two-sided unboundedness in
+\cite{K} by a related finite-window argument.
 The questions on infinitely many exact zeros remain open. A different triple
 in \cite[Example 12]{KM}, treated by Ashburn \cite[\S6]{A}, takes
 two successive minima and uses $c_n=a_n+b_n+n$.
@@ -499,7 +502,9 @@ summands, so $|T-\widehat T|<4X^2\cdot10^{-18}<1$.
 Thus $\sigma X^\sigma |I_s(X)|>0.787\cdot24999/1628>12$,
 which proves Lemma~\ref{numerical}. \hfill$\square$
 
-\textbf{Verification.}
+\input{Short.tex}
+\newpage
+\section*{Verification and chronology}
 Lean proves existence and uniqueness of the greedy system, the counting
 recursion and $o(n^\alpha)$ for all three deviations. Given the
 bracket for $\alpha$ and \texttt{FiniteWitness}, it proves the blocks
@@ -507,8 +512,33 @@ in Theorem~\ref{main}. Lean also proves the smoothing inequality and
 an abstract weighted bound under the hypotheses in
 \texttt{LogSaving.Data}. The Diophantine estimate and its application,
 the choice of parameters, numerical brackets, root location, finite
-computation and rounding analysis remain external to Lean. OpenAI Codex assisted with the mathematics, writing and
+computation and rounding analysis remain external to Lean.
+
+In Section~9, \texttt{KResidueSeed} gives the nonzero limit of
+the truncated forcing integral from \texttt{FiniteWitness}.
+Its cutoff at zero differs at finitely many points only.
+\texttt{KSpectrum} derives the phase bounds from the real part
+equation, the weight and strip bounds and the odd phase choices. It verifies \eqref{spacings}
+assuming distinct zeros have distinct integer pairs.
+\texttt{KTriangle} bounds both infinite tail sums and derives the
+two lower bounds $0.01M_T$ from the observation inequalities
+with error at most $0.005M_T$. The contour argument, the assignment
+of pairs and the derivation of the observation inequalities from
+Fourier integrals are on paper.
+
+The replay covers 27 modules and 76 axiom checks. OpenAI Codex assisted with the mathematics, writing and
 verification.
+
+The elementary argument through Section~5 gives the blocks for
+$\lambda>9$ subject to the certificate. The first preprint, dated
+27 December 2026, contained Sections 1--8. This revision on the
+same date adds Section~9 and corrects the omission of \cite{L}.
+That source proves qualitative unboundedness for each of the
+three deviations using the same dilation equation and a finite
+check at $12\,288$. We inspected the source without replaying it.
+Our estimates concern simultaneous blocks, their length and
+amplitude, and an upper bound. The check at $960\,000$ in
+Section~8 is independent of \cite{L}.
 
 \begin{thebibliography}{KM}
 \small
@@ -524,5 +554,10 @@ of Integer Sequences}, 2018.
 \bibitem[KM]{KM} Clark Kimberling and Peter J.\ C.\ Moses,
 \href{https://www.mathstat.dal.ca/FQ/Papers1/57-5/kimberling-moses.pdf#page=13}{\emph{Linear complementary equations and systems}},
 Fibonacci Quarterly \textbf{57} (2019), no.~5, 96--110.
+\bibitem[L]{L} Robert Leshner,
+\href{https://github.com/lefttosolve2/open-math-agents/blob/21d321ab98407adea6580f4e2d6c0613be961d72/proofs/oeis-a299634.lean}{Lean proof of the three discrepancy assertions for A299634--A299636},
+Open Math Agents, 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/21d321ab98407adea6580f4e2d6c0613be961d72/statements/oeis-a299634.lean}{Statement} and
+\href{https://github.com/lefttosolve2/open-math-agents/blob/8ac22e4b8099151283bad4f7aa8d6a0c796ebd09/proofs/oeis-a299635.lean#L3-L10}{attribution in the companion file}.
 \end{thebibliography}
 \end{document}

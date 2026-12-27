@@ -1,0 +1,236 @@
+\newpage
+\section{Oscillation on a short multiplicative interval}
+
+\begin{thm}\label{short}
+The conclusion of Theorem~\ref{main} holds for every
+$\lambda>1.005$, with the same $\sigma,\alpha,\gamma$.
+\end{thm}
+
+We work in logarithmic coordinates. A short average of the
+normalized count is a sum over separated frequencies plus a
+smaller error. A second average detects the largest term while
+its mean is small. Together these facts force both signs.
+
+\subsection*{The finite certificate detects a pole}
+
+Write $a=\log2$, $b=\log3$, $w=2^{-\alpha}$ and $v=3^{-\alpha}$,
+so $w+v=1$ and $0.57<w<0.58$. Put $f(t)=e^{-\alpha t}F(e^t)$
+for $t\ge0$ and $f(t)=0$ for $t<0$. Then $f$ is bounded. Set
+\[
+ E(t)=f(t)+w f(t-a)+v f(t-b),\qquad
+ D(z)=1+w e^{-az}+v e^{-bz}.
+\]
+By \eqref{dilation}, $|E(t)|\le9 e^{-\alpha t}$ for $t\ge b$.
+Also $E(t)=0$ for $t<0$. With the convention
+\[
+ \widehat h(z)=\int_{\mathbb R} h(t)e^{-zt}\,dt,
+\]
+$\widehat E$ is analytic on $\Re z>-\alpha$ and bounded on every
+closed half-plane strictly inside it and parallel to its boundary.
+For $\Re z>0$ one has $D(z)\ne0$ and
+$\widehat f(z)=\widehat E(z)/D(z)$.
+
+Let $s$ be the zero in Lemma~\ref{numerical} and
+$\zeta=s-\alpha$. Then $D(\zeta)=0$ and
+$0<\delta=-\Re\zeta=\alpha-\sigma<2.13\cdot10^{-6}$.
+Changing variables in the two shifted terms gives
+\[
+ \int_0^{\log X} E(t)e^{-\zeta t}\,dt=-I_s(X).
+\]
+Indeed their lower endpoints produce no terms because of the
+cutoff at zero. The integrals over the common range cancel by
+$D(\zeta)=0$. The tail has modulus at most $9X^{-\sigma}/\sigma$,
+whereas $|I_s(X)|>12X^{-\sigma}/\sigma$. Thus
+$\widehat E(\zeta)\ne0$.
+
+\newpage
+\subsection*{Moving the contour}
+
+Set $\eta'=2.2\cdot10^{-6}$, $\eta=2.3\cdot10^{-6}$. In the strip
+$-\eta\le\Re z\le1$ call $z=x+iy$ small if $|D(z)|<10^{-8}$.
+Then $x<10^{-4}$ since otherwise $|D(z)|\ge1-e^{-10^{-4}a}$.
+At a small point
+\[
+ w e^{-ax}(1+\cos ay)+v e^{-bx}(1+\cos by)
+ \le 10^{-8}+e^{b\eta}-1<3\cdot10^{-6}.
+\]
+Each coefficient exceeds $0.4$. Since
+$1-\cos t\ge2t^2/\pi^2$ for $|t|\le\pi$, both $ay$ and $by$
+are within $0.013$ of odd multiples of $\pi$. Two small points
+whose heights differ by at most $1.5$ must use the same two
+multiples, as $1.5b+0.026<2\pi$. On the segment joining them
+\[
+ \Re D'(z)\ge e^{-10^{-4} b}\cos(0.013)(wa+vb)>0.7.
+\]
+Hence every zero in the strip is simple. Integrating along the
+segment gives $0.7|z_1-z_2|\le|D(z_1)-D(z_2)|<2\cdot10^{-8}$.
+
+For each integer $j$ choose $y_j\in\{j,j+1/2\}$ so that the
+horizontal segment at height $y_j$ in the strip contains no
+small point. The distance bound shows that at least one choice
+works. Between heights $y_j$ and $y_{j+1}$ the same bound lets us
+choose a vertical segment at $x_j\in\{-\eta,-\eta'\}$ containing
+no small point, since $\eta-\eta'=10^{-7}$.
+
+For $h>0$ define the nonnegative triangular kernel of mass one
+\[
+ K_h(u)=h^{-1}(1-|u|/h)_+,\qquad
+ \widehat K_h(z)=\left(\frac{\sinh(hz/2)}{hz/2}\right)^2
+\]
+with the continuous value at zero. Set $\epsilon=10^{-5}$ and
+$g=K_\epsilon*f$. Uniformly throughout the strip
+$\widehat K_\epsilon(z)\ll(1+|y|)^{-2}$. Fourier inversion gives
+\[
+ g(t)=\frac1{2\pi i}\int_{1-i\infty}^{1+i\infty}
+ e^{zt}\frac{\widehat K_\epsilon(z)\widehat E(z)}{D(z)}\,dz.
+\]
+Indeed $e^{-t}g(t)$ is continuous and integrable, and the bound on
+the transform of the kernel makes its transform integrable too.
+
+\newpage
+\subsection*{An absolutely convergent residue expansion}
+
+Apply the residue theorem to $[x_j,1]+i[y_j,y_{j+1}]$ for
+consecutive $j$. The overlapping parts of the common horizontal
+sides cancel. All remaining connectors have real part at most
+$-\eta'$. For fixed $t$ the top and bottom sides contribute
+$o(1)$ as their heights tend to the two infinities. For $t\ge0$
+the integrals on the left sides and the connectors are bounded
+in total by a constant times
+$e^{-\eta't}\sum_j(1+|j|)^{-2}$, since $|D|\ge10^{-8}$ there.
+
+Let $\mathcal S$ be the zeros of $D$ inside these rectangles.
+We have
+\begin{equation}\label{residues}
+ g(t)=\sum_{z\in\mathcal S} A_z e^{zt}+O(e^{-\eta't}),\qquad
+ A_z=\frac{\widehat K_\epsilon(z)\widehat E(z)}{D'(z)} .
+\end{equation}
+Each rectangle contains at most one zero and $|D'|>0.7$ at the
+zero. Hence $\sum |A_z|<\infty$. Since $\Re z\le0$ at
+every zero, the series converges absolutely and uniformly for
+$t\ge0$. The zero $\zeta$ belongs to $\mathcal S$ because
+$\delta<\eta'$. Its coefficient is nonzero, as
+$\widehat E(\zeta)\ne0$ and the kernel transform has zeros
+only on the imaginary axis.
+
+\subsection*{Separation of the frequencies}
+
+We use
+\[
+ b^2/w+a^2/v<3.3,\quad wa+vb<0.88,\quad
+ |665b-1054a|<0.000044 .
+\]
+For the last comparison the intervals
+\[
+ 0.69314718055<a<0.69314718057,\quad
+ 1.09861228866<b<1.09861228868
+\]
+suffice. For example use the first 24 terms of
+$\log x=2\sum_{j\ge0}r^{2j+1}/(2j+1)$ with
+$r=(x-1)/(x+1)$ and majorize the tail by a geometric series.
+
+For $z=x+iy\in\mathcal S$ put $h=ay-m\pi$ and $k=by-n\pi$,
+where $m,n$ are the odd integers selected above. As $x\le0$,
+\[
+ \frac{2(wh^2+vk^2)}{\pi^2}\le w e^{-ax}+v e^{-bx}-1
+ \le\eta e^{b\eta}(wa+vb)<2.026\cdot10^{-6}.
+\]
+By Cauchy's inequality,
+\[
+ |bm-an|=\frac{|bh-ak|}{\pi}
+ \le\sqrt{(b^2/w+a^2/v)\cdot1.013\cdot10^{-6}}<0.0019.
+\]
+
+\newpage
+The half-difference of two such pairs of odd integers is integral
+and satisfies the same bound. If integers $p,q$ satisfy
+$|bp-aq|<0.0019$ and $|p|<359$, then
+\[
+ |1054p-665q|\le
+ \frac{665\cdot0.0019+359\cdot0.000044}{a}<2 .
+\]
+Since $306\cdot1054-485\cdot665=-1$, the possible pairs are
+$(0,0)$ and $\pm(306,485)$. Indeed for each right side $0,\pm1$
+the solutions differ by multiples of $(665,1054)$.
+An odd pair therefore has $|m|\ge359$. Distinct zeros cannot
+correspond to identical pairs by the derivative estimate, so the
+first component of a half-difference has modulus at least 306.
+Consequently, for distinct $z,z'\in\mathcal S$,
+\begin{equation}\label{spacings}
+ |\Im z|\ge\frac{359\pi-0.013}a>1620,\qquad
+ |\Im z-\Im z'|\ge\frac{612\pi-0.026}a>2770 .
+\end{equation}
+
+\subsection*{A large Fourier coefficient and a small mean}
+
+Take $H=0.00248$, and for large $T$ let
+\[
+ C_z=A_z e^{zT},\qquad M_T=\max_{z\in\mathcal S}|C_z|
+ \ge |A_\zeta|e^{-\delta T}>0 .
+\]
+The maximum exists by absolute summability. Write $y_*$ for
+the imaginary part of a maximizing zero. The weighted Fourier
+coefficient at real frequency $y$ is
+\begin{align*}
+ B_T(y)&=\int_{-H}^H K_H(u)g(T+u)e^{-iyu}\,du\\
+ &=\sum_{z\in\mathcal S} C_z\widehat K_H(iy-z)+O(e^{-\eta'T})
+\end{align*}
+uniformly in $y$, by \eqref{residues}. At $y=\Im z$ the kernel
+factor is real and at least one. At all other $y$ it satisfies
+\[
+ |\widehat K_H(iy-z)|\le
+ \frac{4\cosh^2(\eta H/2)}{H^2(y-\Im z)^2}
+ \le\frac{4\cdot1.00001}{H^2(y-\Im z)^2},
+\]
+since $|\sinh(x+it)|^2=\sinh^2 x+\sin^2 t$ for real $x,t$.
+
+\newpage
+On either side of $y_*$ the $j$th other frequency is at least
+$2770j$ away by \eqref{spacings}. Using
+$\sum_{j\ge1}j^{-2}\le1+1/4+1/9+1/3<1.70$ gives
+\[
+ |B_T(y_*)|\ge
+ M_T\left(1-\frac{8\cdot1.00001\cdot1.70}{(2770H)^2}\right)
+ -O(e^{-\eta'T})
+ \ge0.71M_T-O(e^{-\eta'T}).
+\]
+On either side of zero the distances are at least
+$1620+2770j$ for $j=0,1,\ldots$. The integral test gives
+\[
+ \sum_{j\ge0}\left(\frac{1620}{1620+2770j}\right)^2
+ \le1+\left(\frac{1620}{4390}\right)^2+
+ \frac{1620^2}{2770\cdot4390}<1.36 .
+\]
+It follows that
+\[
+ |B_T(0)|\le M_T\frac{8\cdot1.00001\cdot1.36}{(1620H)^2}
+ +O(e^{-\eta'T})\le0.68M_T+O(e^{-\eta'T}).
+\]
+
+Write $g_\pm=\max(\pm g,0)$, and similarly for $f$. The two
+averages $(K_H*g_\pm)(T)$ sum to at least $|B_T(y_*)|$ and
+have difference $B_T(0)$. Since $\eta'>\delta$, for large $T$
+\[
+ (K_H*K_\epsilon*f_\pm)(T)\ge(K_H*g_\pm)(T)\ge0.01M_T.
+\]
+Both kernels are nonnegative with integral one. Thus $f$ takes
+values of both signs with magnitude $\gg e^{-\delta T}$ in the
+interval of radius $R=H+\epsilon$ about $T$.
+
+\textbf{Returning to integer indices.}
+As $2R=0.00498<\log(1.005)$ we can fix $d>0$ with
+\[
+ 1/\lambda<(6d/11)e^{-R}<(6d/11)e^R<1.
+\]
+Use $T=\log(dM)$. There are points $x\in[dM e^{-R},dM e^R]$
+with $F(x)\gg M^\sigma$ and with $-F(x)\gg M^\sigma$.
+For either point $j=B(x)=6x/11+o(M)$ has slack $\gg M$ at both
+ends of $[M/\lambda,M]$. By Section~5, $b_{j-1}\le x<b_j$
+and $b_j-b_{j-1}\le12$, so $6D_b(j)=-F(x)+O(1)$.
+Since $D_a(j)=2D_b(j)+O(1)$ and $D_c=D_a+D_b$, all three
+deviations have the same sign at each of the two indices and
+magnitude $\gg M^\sigma$. Their increments over $r$ places are
+at most $337r^\alpha$ in modulus. Extending each index by
+$\floor{c_0 M^{\sigma/\alpha}}$ places to the right, with $c_0>0$
+small enough, proves Theorem~\ref{short} since $\sigma<\alpha$.
+\hfill$\square$

@@ -1,5 +1,6 @@
 # Deterministic modular convolution, Python 3 + NumPy + the CUDA runtime compiler.
 import ctypes as C, sys, os, time, math, argparse
+from contextlib import ExitStack
 import numpy as np
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
@@ -48,6 +49,15 @@ def initialize():
 def compile_module(src):
     p=V()
     api(rtc.nvrtcCreateProgram,C.byref(p),src,b'GoldEnergy.cu',0,None,None)
+    try:
+        obj=_compile_image(p)
+    finally:
+        api(rtc.nvrtcDestroyProgram,C.byref(p))
+    m=V()
+    api(cuda.cuModuleLoadData,C.byref(m),obj)
+    return m
+
+def _compile_image(p):
     # Build for the current CUDA device
     maj=C.c_int();mn=C.c_int()
     api(cuda.cuDeviceGetAttribute,C.byref(maj),75,0)
@@ -63,10 +73,7 @@ def compile_module(src):
     api(rtc.nvrtcGetCUBINSize,p,C.byref(n))
     obj=C.create_string_buffer(n.value)
     api(rtc.nvrtcGetCUBIN,p,obj)
-    api(rtc.nvrtcDestroyProgram,C.byref(p))
-    m=V()
-    api(cuda.cuModuleLoadData,C.byref(m),obj)
-    return m
+    return obj
 def put(ptr,x):
     assert x.flags.c_contiguous
     api(cuda.cuMemcpyHtoD_v2,ptr,V(x.ctypes.data),C.c_size_t(x.nbytes))
@@ -77,7 +84,12 @@ def get(ptr,x):
 def alloc(x):
     ptr=V()
     api(cuda.cuMemAlloc_v2,C.byref(ptr),C.c_size_t(x if isinstance(x,int) else x.nbytes))
-    if not isinstance(x,int):put(ptr,x)
+    if not isinstance(x,int):
+        try:
+            put(ptr,x)
+        except BaseException:
+            api(cuda.cuMemFree_v2,ptr)
+            raise
     return ptr
 def sync():api(cuda.cuCtxSynchronize)
 def roots(N):
@@ -101,19 +113,40 @@ def primebits(limit):
 class Run:
     def __init__(self,N,bound,bs,pr):
         self.N,self.bs=N,bs
-        self.mod=compile_module(source(N,bound))
-        self.F={}
-        for name in ['rows','forward1','forward2','mid','inverse2','inverse1','energy']:
-            f=V()
-            api(cuda.cuModuleGetFunction,C.byref(f),self.mod,name.encode())
-            self.F[name]=f
-        w=roots(N)
-        self.w,self.wi=alloc(w),alloc(np.roll(w[::-1],1,axis=0))
-        self.pr=alloc(pr);self.js=alloc(bs*4);self.cnt=alloc(bs*4)
-        self.data=alloc(bs*N*4);self.value=alloc(bs*8);self.peak=alloc(bs*4);self.mass=alloc(bs*8);self.third=alloc(bs*8);self.over=alloc(bs*8)
+        with ExitStack() as pending:
+            self.mod=compile_module(source(N,bound))
+            pending.callback(api,cuda.cuModuleUnload,self.mod)
+            def reserve(value):
+                ptr=alloc(value)
+                pending.callback(api,cuda.cuMemFree_v2,ptr)
+                return ptr
+            self.F={}
+            for name in ['rows','forward1','forward2','mid','inverse2','inverse1','energy']:
+                f=V()
+                api(cuda.cuModuleGetFunction,C.byref(f),self.mod,name.encode())
+                self.F[name]=f
+            w=roots(N)
+            self.w,self.wi=reserve(w),reserve(np.roll(w[::-1],1,axis=0))
+            self.pr=reserve(pr)
+            self.js=reserve(bs*4)
+            self.cnt=reserve(bs*4)
+            self.data=reserve(bs*N*4)
+            self.value=reserve(bs*8)
+            self.peak=reserve(bs*4)
+            self.mass=reserve(bs*8)
+            self.third=reserve(bs*8)
+            self.over=reserve(bs*8)
+            self._resources=pending.pop_all()
+
     def stop(self):
-        for ptr in [self.w,self.wi,self.pr,self.js,self.cnt,self.data,self.value,self.peak,self.mass,self.third,self.over]:api(cuda.cuMemFree_v2,ptr)
-        api(cuda.cuModuleUnload,self.mod)
+        self._resources.close()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self,exc_type,exc,tb):
+        self.stop()
+
     def run(self,js,profile=False):
         n=len(js)
         assert 0<n<=self.bs and self.N*n<2**32
@@ -166,29 +199,28 @@ def check_band(k,batch=64,save=None,pause=0.0):
     N=1<<k;M=N if k==20 else N//2;b=N//4;pr=primebits(N)
     assert k in (20,21,22)
     assert int(pr[:b].sum())*2<=400000
-    run=Run(M,b,batch,pr)
     total=N//2
     store=np.empty((total,5 if k==20 else 3),np.uint64)
     start=time.perf_counter()
-    for step in range(0,total,batch):
-        js=np.arange(total+step,min(N,total+step+batch),dtype=np.uint32)
-        m,e,peak,cube,over=run.run(js)
-        if np.any(m==0) or np.any(peak==0) or np.any(peak>2*m) or np.any(m%2):
-            raise ValueError(f'bad counts near {total+step}')
-        chunk=store[step:step+len(js)]
-        chunk[:,0]=m;chunk[:,1]=e;chunk[:,2]=peak
-        if k==20:
-            if np.any(m>35000):raise ArithmeticError("outside cubic range")
-            chunk[:,3]=cube;chunk[:,4]=over
-        if pause:time.sleep(pause)
-        if (step+len(js))%65536==0 or step+len(js)==total:
-            t=step+len(js)
-            x=store[:t]
-            ratios=x[:,1]/x[:,0].astype(float)**4
-            print('k',k,'checked',t,'time',round(time.perf_counter()-start,2),
-                'low',x[:,0].min(),'peak ratio x 1e6',round(float(ratios.max())*1e6,9),
-                'at',2*(total+int(ratios.argmax())),flush=True)
-    run.stop()
+    with Run(M,b,batch,pr) as run:
+        for step in range(0,total,batch):
+            js=np.arange(total+step,min(N,total+step+batch),dtype=np.uint32)
+            m,e,peak,cube,over=run.run(js)
+            if np.any(m==0) or np.any(peak==0) or np.any(peak>2*m) or np.any(m%2):
+                raise ValueError(f'bad counts near {total+step}')
+            chunk=store[step:step+len(js)]
+            chunk[:,0]=m;chunk[:,1]=e;chunk[:,2]=peak
+            if k==20:
+                if np.any(m>35000):raise ArithmeticError("outside cubic range")
+                chunk[:,3]=cube;chunk[:,4]=over
+            if pause:time.sleep(pause)
+            if (step+len(js))%65536==0 or step+len(js)==total:
+                t=step+len(js)
+                x=store[:t]
+                ratios=x[:,1]/x[:,0].astype(float)**4
+                print('k',k,'checked',t,'time',round(time.perf_counter()-start,2),
+                    'low',x[:,0].min(),'peak ratio x 1e6',round(float(ratios.max())*1e6,9),
+                    'at',2*(total+int(ratios.argmax())),flush=True)
     for i in [0,total//5,total//3,total//2,total-1]:
         check=reference(pr,i+total,b,M)
         if tuple(map(int,store[i]))!=check: raise ValueError(f"reference mismatch at {2*(i+total)}")

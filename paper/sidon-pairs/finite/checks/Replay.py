@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 MODULES = HERE.parent / "lean"
-TARGETS = ["RankPenalty","ShiftedCube","JointMoment","MixedSigns","MixedLast","CubeLoss","FourierPhase","SliceHarmonic"]
-EXPECTED = (8, 42)
+TARGETS = ["RankPenalty","ShiftedCube","JointMoment","MixedSigns","MixedLast","CubeLoss","FourierPhase","SliceHarmonic","SliceExchange","DeletionCount","MomentExtension"]
+EXPECTED = (11, 57)
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -49,7 +49,7 @@ def audit(source, log, name):
     return count
 
 
-def replay(modules):
+def replay(modules, check=False):
     version = subprocess.check_output(["lean", "--version"], text=True)
     require("611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" in version, version)
     prefix = Path(subprocess.check_output(["lean", "--print-prefix"], text=True).strip())
@@ -69,6 +69,14 @@ def replay(modules):
             log = run.stdout.decode("utf8")
             require(run.returncode == 0, (name, log))
             audits += audit(source, log, name)
+            if check:
+                checker = lean.with_name('leanchecker' + lean.suffix)
+                module = src.stem
+                r = subprocess.run([str(checker), "-v", module], cwd=tmp, env=env,
+                                   stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                output = r.stdout.decode("utf8")
+                require(r.returncode == 0 and f"replaying {module}" in output,
+                        (module, output[-1200:]))
             print(name, flush=True)
         print(f"Recompiled {len(modules)} modules with {audits} axiom reports.")
 
@@ -76,7 +84,9 @@ def replay(modules):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--replay", action="store_true")
-    if parser.parse_args().replay:
-        replay(read_sources())
+    parser.add_argument("--checker", action="store_true", help="also recheck the local modules with leanchecker")
+    opts = parser.parse_args()
+    if opts.replay or opts.checker:
+        replay(read_sources(), check=opts.checker)
     else:
         read_sources()

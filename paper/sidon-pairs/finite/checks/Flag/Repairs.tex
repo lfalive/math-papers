@@ -1,0 +1,522 @@
+\newpage
+{\LARGE\bfseries Successful deletions and shorter intervals\par}
+{\small\sffamily\color{sea}Supplement S \quad / \quad Added in v7 on 27 December 2026\par}
+\head{33 \quad A stronger selection theorem in bands 16--18}
+
+\textbf{Theorem S6.}
+Let $N=2^k$. Choose $n$ distinct even targets $S\subseteq[N,2N)$.
+The following table gives sufficient conditions for simultaneous
+representations by prime pairs with the smaller prime at most $N/2$.
+All endpoints are distinct, and all their unordered two-term sums,
+including doubles, are distinct.
+
+\begin{center}
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+$k$ & Entire band & Separated & Terminal interval & Size there\\
+\midrule
+16 & 9 & 10 & $[130048,131072)$ & 11\\
+17 &12 & 13 & $[260096,262144)$ & 14\\
+18 &15 & 16 & $[522240,524288)$ & 17\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each size is an upper limit on $n$. The separated column requires
+$2\min S-\max S\ge3N/2$ for nonempty $S$, as holds for targets in
+$[7N/4,2N)$. In band 18 one may take \emph{any eighteen} targets
+when $S\subseteq[524096,524288)$, the last 96 even integers.
+None of these assertions restricts the residues modulo three.
+
+The entry 9 is on S31. For the other nine cases at the displayed
+sizes we prove success probability at least $1/10\,000$ for
+each fixed batch. As on S31, omit the prime 3 and sample
+independently and uniformly after trimming at all targets.
+For separated batches no such trimming is needed. For smaller
+batches in a fixed interval, add targets from that interval and
+then discard their pairs. Smaller separated batches are already
+covered by the entire-band column.
+
+\textbf{Method.}
+We retain every degree in the label decomposition and count how
+many deletions repair an unsuccessful assignment. Two row
+estimates strengthen the entire-band calculations. For separated
+targets we use a shorter list of equations on the small endpoints
+and estimate the frequency of repeated shifts. S43 gives the
+rational checks, sources of the row data and scope of verification.
+The results apply to the indicated finite ranges.
+
+\newpage
+{\LARGE\bfseries All degrees of the success indicator\par}
+\head{34 \quad Two sets differing by one exchange}
+
+Use the experiment, projections and variables of S20--S24 with
+the scalings of S31. Keep the conflict constraints of S24 with
+the incoming caps to be given below. For $S$ a uniform $d$-set of
+labels, $1\le d<n$, keep the endpoint components $P_U G_S$ for
+\emph{every} size $j=|U|\le d$. Decompose each by S22, with
+$m'=n-j$ remaining labels and $D=d-j$. Write
+\[
+ \xi=k'(m'-k'+1),\qquad
+ \rho_D=1-\frac{\xi}{(D+1)(m'-D)},\qquad
+ X_{d,j,k'}=\binom dj L_{D,k'}[p_{d,k'},p_{d,k'}]_{k'} .
+\]
+Here $k'$ is harmonic degree, independent of the band index.
+Use all $0\le k'\le\min(D,m'-D)$. This gives exact
+$x_{d,j}=\sum_{k'}X_{d,j,k'}$ and the adjacent products $t_j$
+of S23 at every size $j$. For $d+1<n$ use
+$y_j=(1-j/(d+1))x_{d+1,j}$ for all $0\le j\le d$.
+For the annihilation inequality on S24 keep the original
+pooling of all $x_{d+1,j}$ with $j\ge4$ when $r=3$.
+
+Take uniform ordered $d$-sets $S,S'$ with $|S\cap S'|=d-1$,
+using identical endpoint choices at common labels. Then
+\[
+ B_d=d\E(G_S G_{S'})=\sum_{j,k'}
+     \left(d-j-\frac{\xi}{n-d}\right)X_{d,j,k'} .
+\]
+Indeed only $U\subseteq S\cap S'$ contributes to the inner
+product by endpoint orthogonality. A given $j$-subset of $S$
+avoids the removed label with probability $(d-j)/d$. Conditional
+on this, the two $D$-sets outside $U$ differ by one exchange.
+The incoming average on S23 with $R=D$ gives the factor
+$1-\xi/(D(m'-D))$. At $D=0$ there is no contribution, in agreement
+with the formula since $k'=0$.
+
+Each identity follows for vector-valued functions by summing
+the scalar identities in an orthonormal basis. We use adjacent
+Gram matrices as on S23. At a degree with no conflict vector
+the block involves only success vectors.
+
+\newpage
+{\LARGE\bfseries A conflict with two missing labels\par}
+\head{35 \quad Comparing two subset averages}
+
+Fix $r\in\{1,2,3\}$ and $\max(1,r-1)\le d\le n-2$. Take a
+uniform ordered pair of sets $S,T$ of sizes $d,r+1$ with
+$|T\setminus S|=2$. Adjoin to $S$ one of the two missing labels,
+chosen uniformly, forming $S^+$. The pair $S^+,T$ is uniform
+subject to its sizes and $|T\setminus S^+|=1$. Since
+$G_S\ge G_{S^+}$ and $F_T\ge0$, the $b$ variables of S23 satisfy
+\[
+ \E(G_S F_T)\ge \sum_{j=0}^{r}\binom rj b_{d+1,j}.
+\]
+The endpoint choices are shared wherever the sets intersect.
+
+To express the left side, take a shared $j$-set $U$ with
+$0\le j\le r-1$ and use the notation of S34 with $R=r+1-j$.
+Define
+\[
+ B_1(D)=1-\frac{\xi}{R(m'-D)},\qquad
+ B_2(D)=B_1(D)+\frac{D+1}{R-1}
+               \big(\rho_D B_1(D+1)-B_1(D)\big).
+\]
+Then
+\[
+ \E(G_S F_T)=\sum_{j,k'}\binom{r-1}{j}
+ B_2(D)L_{D,k'}[p_{d,k'},f_{r,k'}]_{k'} .
+\]
+
+To prove this, remove $U$ and lift the old function from level $D$
+to $D+1$ by averaging over one deletion. Pair the lift with the
+one-incoming average of the conflict function at level $R$.
+For the same degree the result has coefficient
+$\rho_D B_1(D+1)$ relative to the level-$D$ weight by S22--S23,
+including zero if the lift dies. Different degrees are orthogonal.
+
+The deleted label belongs to the $R$-set with probability
+$(R-1)/(D+1)$. This case leaves two missing labels. Otherwise
+one label is missing and the coefficient is $B_1(D)$ for equal
+degrees and zero across different degrees. Solving gives $B_2(D)$
+and again zero across degrees. At $D=R-2$ the first case is
+certain, and the terms in $B_1(D)$ cancel. The number of shared
+$j$-sets supplies the binomial factor.
+
+\newpage
+{\LARGE\bfseries Counting repairs\par}
+\head{36 \quad How many deletions leave a successful set?}
+
+For $e=d+1\le n$ let
+\[
+ v_r=u_rs_r\binom dr\sum_{j=0}^r\binom rj b_{d,j},
+ \qquad C=\sum_r v_r,\qquad W_*=\sum_r r v_r,
+\]
+where $1\le r\le\min(d,3)$ and $b_{d,j}$ uses this $r$.
+The union estimate of S21 gives the nonnegative slack
+$A_*=C-g_d+g_e$. We add the two inequalities
+\[
+ \boxed{\quad A_*\ \le\ W_*-(B_d-dg_e)\ \le\ 6A_*.\quad}
+\]
+
+Take a uniform $e$-set $E$ and independent endpoints on its
+rows. A support $T\subseteq E$ is active if $J_T=1$. Count each
+active support just once, regardless of how many equations it
+satisfies. If their number $m_*$ is positive, let $b_*$ be the
+size of their intersection. Exactly $b_*$ deletions of a single
+row give success. This holds because every test uses the same
+full list of reserved targets throughout. If $m_*=0$, set $b_*=0$
+and subtract the fully successful assignments separately. Thus
+\begin{align*}
+ e(g_d-g_e)&=\E b_*,&
+ e(B_d-dg_e)&=\E b_*(b_*-1),\\
+ eC&=\E(b_*m_*),&
+ eW_*&=\E\left(b_*\sum_{T\ {\rm active}}(|T|-1)\right).
+\end{align*}
+The second identity counts ordered pairs of different successful
+deletions. For the last two, the deleted label belongs to every
+active support if a deletion repairs a failing assignment. Adding
+it back charges all these supports.
+
+For $b_*>0$ we have
+\[
+ m_*-1\le\sum_{T\ {\rm active}}(|T|-1)-(b_*-1)\le6(m_*-1).
+\]
+For the lower bound reserve one support for $b_*-1$ and use
+$|T|\ge2$ for all others. For the upper bound there is equality
+at zero for one support. For two or more use
+$3m_*\le6(m_*-1)$ and $|T|\le4$.
+Multiply by $b_*$ and average to obtain the display.
+
+\newpage
+{\LARGE\bfseries The unrestricted bands\par}
+\head{37 \quad A prime at the common endpoint}
+
+Take $k=17,18$ and $n=12,15$, respectively. Start with S31--S32,
+updating $n$ in the formulas for $\alpha$, the numbers of goals
+and the incoming bounds. In both pair estimates replace $X_j$ by
+\[
+ X_j=cj(j-1)+\eta,\qquad
+ (c,\eta)=
+ \begin{cases}(.110,.060)&k=17,\\(.100,.034)&k=18.\end{cases}
+\]
+For band 17 also replace $R$ by $53.4$ throughout, as justified
+on S38. All other row inputs on S31--S32 are unchanged.
+
+For incoming target $i$ take the full untrimmed endpoint set $V_i$
+with $M_i$ entries. For distinct even goals $s,s'$ in the band
+other than $i$, set
+\[
+ A_i(s,s')=\#\{x\in V_i:x+s'-s\in V_i,\quad
+                         s-x\ \text{prime and greater than }3\}.
+\]
+The common endpoint $s-x$ in the off-diagonal terms on S24--S25
+always satisfies this restriction. The ordinary goals omit $i$.
+An extra midpoint is used only when even and absent, and differs
+from $i$. Thus the proposed bound follows from
+\[
+ \sum_{s\ne s'}\left(m A_i(s,s')/M_i^2-c\right)_+\le\eta,
+\]
+with $m$ from S31 and the sum over ordered goals.
+
+\textbf{Finite calculation.}
+Write $i=2a$ and compress endpoints by $p\mapsto(p-1)/2$.
+Reflection is $x\mapsto a-1-x$ on compressed coordinates. For
+$d=(s'-s)/2>0$ the unrestricted overlap is the convolution
+coefficient at $a-1+d$. Compute it by integer modular transform
+at length $2^{20}$ as in \texttt{GoldEnergy.py}. No sum wraps
+and no coefficient reaches the modulus.
+Only overlaps above $cM_i^2/m$ can contribute. For each
+such pair $(a,d)$, test $s=2h$, $N/2\le h<N-d$ with $h,h+d\ne a$.
+The primality test at compressed $x$ uses index $h-1-x$.
+Check every flagged pair again in uncompressed coordinates,
+sum the exact excesses and double them for the reverse order.
+Of $2\,707\,924$ candidates in band 17, 107 contribute. Of
+$10\,943\,134$ in band 18, 34 contribute.
+See \texttt{Flag/DeletionSupport.py} and \texttt{Flag/Deletion.md}.
+
+\newpage
+{\LARGE\bfseries A three-row estimate for band 17\par}
+\head{38 \quad Keeping the four phases together}
+
+Use compressed coordinates on the full list, at cyclic length
+$L=2^{19}$. With target $a$ at the doubled position, put
+$d=(b-a)/2$, $e=(c-a)/2$ for the other targets $b,c$.
+In coordinates centred on the midpoint of each pair, the four
+shifts are $\pm(b+c-2a)/4,\ \pm(c-b)/4$.
+Their phase average at $\theta=2\pi h/L$ is
+$\cos(d\theta/2)\cos(e\theta/2)$. First impose the cyclic
+equality on integer coordinates, then recenter in the exponential.
+This bounds the ordinary equality from above.
+
+Write $F_j(h)$ for the characteristic function of row $j$.
+For common positive symmetric weights $u_h$, use cosine coefficients
+$P_j(t),B_j(t)$ of
+\[
+ u_h|F_j(h)|^3,\qquad u_h^{-2}|F_j(2h)|^3,
+\]
+respectively, with normalization $1/L$. Use superscript $+$ for
+the maximum of zero and the values at $1\le t<2^{16}$.
+Both $|d|,|e|$ lie in this range. The weighted arithmetic-geometric
+mean bounds the product of the three absolute values by
+\[
+ \tfrac13\left(u_h^{-2}|F_a(2h)|^3+u_h|F_b(h)|^3+
+ u_h|F_c(h)|^3\right).
+\]
+Apply $4|\cos x\cos y|\le 2+\cos(2x)+\cos(2y)$ and average
+over the three doubled positions. The resulting bound is the
+average over the three labels $j$ of
+\[
+ \big(2P_j(0)+B_j(0)+2P_j^++B_j^+\big)/6.
+\]
+
+The check in \texttt{Flag/DeletionPhase.py} uses weights with
+denominator 4096 in $[1/4,4]$ and the two passes of
+\texttt{Phase19.cu}. Use the error analysis of
+\texttt{Phase19.md}, Section 5, with the same transform length,
+weight range and total row mass one. Round each coefficient
+upward in units $10^{-12}$ with an additional 1000 units for
+error. The largest weighted numerator before this allowance is
+$319955134$. Thus $(319955134+6000)/(6\cdot10^6)<53.4$ in
+first-moment units. Keep $T=79.4$ for individual directions.
+
+\newpage
+{\LARGE\bfseries Separated targets\par}
+\head{39 \quad One endpoint per representation}
+
+Let $a=\min S$, $b=\max S$ and $2a-b\ge3N/2$.
+Write $x_i<N/2$ for the small endpoint of row $i$, so the other
+endpoint is $i-x_i$. The strict inequality holds because $N/2$
+is a nonprime power of two. Two small endpoints sum to less than
+$N$. A mixed sum is strictly between $a-N/2$ and $b+N/2$, and
+two large endpoints sum to more than $2a-N$. Thus the three
+ranges are disjoint even in the boundary case. No double can be
+a target. The test $3x=i+y$ is impossible since for small $x$,
+$3x<3N/2\le i$, and for large $x=i-x_i$,
+$3x-i=2i-3x_i>b$.
+
+For a triple with $i$ doubled and for a signed partition of
+a quadruple the shifts are now
+\begin{align*}
+ 2x_i-x_j-x_l&\in\{0,2i-j-l,i-j,i-l\},\\
+ x_i+x_j-x_l-x_h&\in\{0,i+j-l-h,i-l,i-h,j-l,j-h\}.
+\end{align*}
+The first two shifts in each line compare sums of two small or
+two large endpoints. The others compare mixed sums after moving
+terms. There are 12 and 18 equations over all doubled positions
+or partitions. In the units of S20 their averages have factors
+$1/4,3/8$. The indicators depend only on unordered pairs.
+Sampling one small endpoint instead of a uniform orientation
+has no effect, also on conditioning in a row.
+
+\textbf{Pair bounds for separated batches.}
+Use the \emph{original} values $m,\gamma,\beta,X_j$ of S31 and
+S32 with the new $n$, $\alpha=1$ and $\pi_0=0$. The ordinary and
+midpoint costs give
+\begin{align*}
+ c(d)&=\sqrt{(\gamma+(1-\gamma)/d)((n-1)\beta+X_{n-1})}
+                +\beta/2,\\
+ Z&=c(n-1)+(X_{n-1}+X_n)/2.
+\end{align*}
+Use $\mu_1\le c(n-1)$, $z_{1,0}\le c(1)\mu_1$,
+$Z_{1,1}\le Z$ and incoming cap $c(d)$. We next replace $c,Z$
+for the shorter intervals only. The new computations of S37--S38
+are not needed in the separated cases.
+
+\newpage
+{\LARGE\bfseries Pair costs on terminal intervals\par}
+\head{40 \quad Extending an estimate to more goals}
+
+In each row of the table on S33 take the indicated terminal
+interval. The following bounds of \texttt{Joint.md}, Section 2,
+apply to batches of size $l$. They bound the first and second
+moments of the pair cost for each ordered pair of rows.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$&$l$&$n$&$c_0$&$Z_0$\\
+\midrule
+16&10&11&1.563&3.096\\
+17&12&14&1.751&3.843\\
+18&15&17&1.922&4.539\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Indeed for new target $i$ and old target $j$, equality of small
+or large endpoints and the midpoint test use mandatory shifts
+$0,i-j,(i-j)/2$ in $x_i-x_j$, keeping only even shifts. An
+external goal $s$ gives $\{s-j,i-s\}$. Ignore duplicates and
+assign each distinct external shift set to one representative
+label, using zero for its duplicates. Coincident shifts within
+one set already belong to the midpoint. For old small endpoint
+$y$ each shift $d$ contributes the indicator of $y+d$ belonging
+to the new small list. Call the sum of the indicators $V(y)$.
+The normalized cost is bounded by $mV(y)/(4m_i)$ for incoming
+small-list length $m_i$.
+
+Keep the mandatory shifts, and average over uniform $(l-2)$-subsets
+of the $n-2$ external labels. Each representative occurs with
+probability $1/\rho$ for $\rho=(n-2)/(l-2)$. By nonnegativity
+the full $V$ is at most $\rho$ times this subset average. Each sampled sum is bounded
+by the sum with all its distinct shifts counted. Apply Jensen to its square. Hence use
+$c(d)=\rho c_0$ and $Z=\rho^2 Z_0$ in S39.
+
+\textbf{The last 96 rows.}
+For band 18 on $[524096,524288)$ take $n=18$ directly.
+The exact pair calculation of \texttt{Flag/Terminal18.py} gives
+$c(d)=1.322$ for $d<17$, $c(17)=1.218$ and $Z=2.030$.
+For each ordered pair use the largest sixteen external column
+sums for the first moment. For the second, include the mandatory
+diagonal and the sixteen largest charges, each the external
+diagonal plus twice its product with the mandatory column and
+its fifteen largest other external products. This bounds the
+square by nonnegativity. Round each pair upward in thousandths
+and average the largest seventeen results per incoming row for
+the last two constants. See \texttt{Flag/Window18.md}.
+
+\newpage
+{\LARGE\bfseries Small endpoint moments\par}
+\head{41 \quad Row inputs and repeated shifts}
+
+Use $K=10^6/m_0$ with small-list length at least $m_0$.
+Write $O$ for the noncentral cubic sum bound. In the units of
+S31, \texttt{Upper.md} supplies the separated (S) and terminal
+(T) data, with the exceptions below. W denotes the last 96 rows.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Band&$m_0$&$E$&$D^2$&$O$&$R$&$T$&$G$&$P$\\
+\midrule
+16 S&357&168&54344&34500&290&378&629&54344\\
+16 T&368&165&51867&33688&280&369&587&51867\\
+17 S&639&82&11700&8500&135&177&339&11700\\
+17 T&654&81&11689&8240&123&177&307&7724\\
+18 S,T&1164&40&2618&2061&65&84&174&2618\\
+18 W&1205&39.01&2504&1971&51.1&84&148&1557\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For 17 T and 18 W only the single-equation bound $T$ is taken
+from \texttt{Upper.md}. The scripts \texttt{Flag/Terminal17.py}
+and \texttt{Flag/Terminal18.py} check all 1024 and 96 rows.
+They count differences, including within the two parity classes
+of $(p-1)/2$, using integers. Apply \texttt{Parity19.md} with
+$P\ge\max\{4h,D^2/2\}$ for the sum $h$ of the cubic sums on
+these classes, keeping the original denominators. Where $P=D^2$
+use the unrestricted convolution estimate directly.
+
+For $R$ use S38 on the small list. The four shifts in S39 are
+the sums of one element from each of $\{0,i-j\}$ and $\{0,i-l\}$.
+Thus their phase average in compressed coordinates has the
+same absolute cosine product even without reflection symmetry.
+Use lengths $2^{16},2^{17}$ and cosine indices below $1024,96$.
+The scripts use explicit radix-two butterflies with the same
+error allowance as S38. Adding 6000 to the respective maxima
+$669956685,303136381$ and dividing by $6\cdot10^6$ gives less
+than $123,51.1$ respectively.
+
+Put $d=n-1$. For triples with a fixed incoming row the fraction
+of doubled positions with a repeated shift is at most
+\[
+ p_3=\frac{\lfloor d/2\rfloor+d-1}{3\binom d2}.
+\]
+A repeat requires the doubled target to be the midpoint. At most
+$\lfloor d/2\rfloor$ pairs centre at the fixed row, and at most
+$d-1$ have an old centre since a farthest old row cannot be the
+centre. For quadruples a repeat requires equal target sums. Two
+old labels determine the partner of the fixed row, giving at most
+$p_4=\binom d2/\binom d3=3/(d-2)$.
+
+\newpage
+{\LARGE\bfseries From individual equations to supports\par}
+\head{42 \quad Conditional moments in the separated cases}
+
+Use caps $q=R/4$ and $e=3E/8$ for supports of size three and
+four, respectively, by S39. Thus $\mu_2\le q,\ \mu_3\le e$,
+$z_{2,0}\le q\mu_2$ and $z_{3,0}\le e\mu_3$. The factors
+$1/4,3/8$ enter squared in the following second moments:
+\begin{align*}
+ Z_{2,1}&\le\sqrt{KPR}/16,\\
+ Z_{2,2}&\le\left(KR/4+3(K^2G^2P)^{1/3}/4+p_3 KT/8\right)/16.
+\end{align*}
+For the first, conditional on one endpoint the equation probability
+is a two-row convolution. Each attainable index determines at
+most one value of the fixed endpoint. As on S29 the third moment
+of the conditional average is bounded by $KP$ before applying
+the factor $1/4$. Use Cauchy with first moment $R$.
+For the second, average over four shifts as in \texttt{Orient19.md}.
+The four diagonal terms use the actual mean and the atom bound
+$K$. Different shifts use the cubic estimate of S29. At most
+two extra ordered terms agree in a repeated case. Charge them
+also at $KT$, with frequency at most $p_3$.
+
+For four rows put $A_0=O+KG(K+G)/10^6$. Use
+\begin{align*}
+ Z_{3,2}&\le\frac{(6+2p_4)D^2+(30-2p_4)A_0}{256},\\
+ Z_{3,3}&\le\frac9{64}\left(
+  \frac{(6+2p_4)KE+(30-2p_4)GT}{108}
+  +\frac23(D^2)^{1/3}P^{1/6}\sqrt{KT}\right).
+\end{align*}
+On average at most $6+2p_4$ of the 36 ordered shift pairs agree.
+For $Z_{3,2}$ use \texttt{ShiftFour19.md}. The triple correlation
+of difference laws costs $D^2$ for equal shifts. Otherwise separate
+the two possible zero arguments, giving $A_0\le D^2$ by
+H\"older on nonzero arguments. For $Z_{3,3}$ one third of sign
+pairings agree. Use $KE$ or $GT$ according as shifts agree or
+differ, with $KE\ge GT$. The maximum of the full and even-frequency
+cubic means in \texttt{UpperInputs.py} controls triples of both
+coefficient types $(1,1,1)$ and $(2,1,1)$ by H\"older.
+For different pairings the signs may
+be reflected to disagree in one old variable. Sum over that
+variable. The resulting kernel has mass at most $T$ and is
+bounded by $K$ times a convolution on one parity, with cubic
+cap $P$ in the stated units. Interpolate with the mass bound
+and apply H\"older against the two other rows' sum law of cubic
+cap $D^2$. Details are in \texttt{Flag/Separated.md}, Section 4.
+
+\newpage
+{\LARGE\bfseries Nine rational certificates\par}
+\head{43 \quad Reproducing Theorem S6}
+
+Use the scaling of S31 and the residual bound of S30. Each
+success mass is at most one. The three mean coordinates in
+the solver are $\mu_1,\mu_2/(2a),\mu_3/(2a)$,
+$a=2^{19-k}$. The moment caps give modulus at most 20 for
+them. For each $r$, $Z_{r,r}/s_r^2\le5$ by direct substitution.
+Thus the scaled Gram entries have modulus at most five by
+Cauchy. The program checks these comparisons with upward
+rounding of any required square and cube roots. The bound 20
+therefore remains valid for every variable.
+
+In \texttt{finite/checks/Flag} use Python with assertions enabled.
+The final tests \texttt{Deletion.py}, \texttt{Separated.py} and
+\texttt{Window18.py} use exact rational arithmetic and their own
+integer multipliers. In the table, A denotes the entire band.
+The last column bounds $10^9g_n$ from below.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Band&$n$&Variables&Blocks&Multipliers&Bound\\
+\midrule
+17 A&12&805&265&2057&2463670\\
+18 A&15&1262&463&3031&1043080\\
+16 S&10&572&170&1514&36175316\\
+16 T&11&682&214&1776&13174664\\
+17 S&13&942&323&2359&2435854\\
+17 T&14&1094&389&2683&1004764\\
+18 S&16&1447&546&3404&10048077\\
+18 T&17&1650&638&3804&8623712\\
+18 W&18&1872&740&4232&501939\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries in the last column exceed $10^5$. This proves
+Theorem S6. \hfill$\square$
+
+The final tests assume the row bounds. For the new inputs run
+\texttt{DeletionSupport.py}, \texttt{DeletionPhase.py},
+\texttt{Terminal17.py} and \texttt{Terminal18.py}. For the earlier
+inputs see \texttt{Small.md}, \texttt{Whole.md}, \texttt{Upper.md}
+and \texttt{Joint.md} and the dependencies given there.
+
+\textbf{Formal verification.}
+\texttt{SliceExchange.lean} verifies the scalar exchange and
+two-missing-label identities on S34--S35.
+\texttt{DeletionCount.lean} verifies the combinatorial counts
+and their weighted inequalities on S36.
+\texttt{MomentExtension.lean} proves the moment enlargement of
+S40. The endpoint projections, combined Gram constraints, row
+computations, rounding bounds and numerical conclusions of
+Theorem S6 remain outside Lean.

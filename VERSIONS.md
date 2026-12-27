@@ -194,7 +194,11 @@ The first draft of 26 December 2026 contained the shear argument and [planar cha
 
 [几乎所有无迹二阶整矩阵的素行列式分解](paper/prime-determinants/README.zh.md)
 
-[First public preprint · 首次公开预印本](paper/prime-determinants/paper.pdf) · 2026-12-27
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/d3d79745ed40fd3b00095ab0c1095c3423f9d644/paper/prime-determinants/paper.pdf) | 2026-12-27 | [19:25:56](https://github.com/lfalive/math-papers/commit/d3d79745ed40fd3b00095ab0c1095c3423f9d644) | 19:25:57 | Outside $O_A(H^3/(\log H)^A)$ targets one can prescribe every allowed prime determinant up to $(\log H)^2$ and obtain many larger primes. Individual results cover seven parity classes and all split targets. The general identity class remains open.<br>在 $O_A(H^3/(\log H)^A)$ 个可能例外之外，可在 $(\log H)^2$ 内任意指定满足条件的首个素数，并得到许多更大的第二素数。七个模二类及所有特征多项式分裂的情形有逐点结论。模二单位类的一般情形仍未解决。 |
+
+[Sources and references · 当版源码与参考文献](https://github.com/lfalive/math-papers/tree/d3d79745ed40fd3b00095ab0c1095c3423f9d644/paper/prime-determinants) · [GitHub push 56941371532](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `43e97b4ee4eac3968be243b6dab5762839d2bd2a3d804c2b1c675637a1167af4`
 
 <a id="sifted-fourth"></a>
 

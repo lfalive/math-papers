@@ -416,9 +416,13 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 
 [素数对上的平行四边形方程](paper/prime-parallelogram/README.zh.md)
 
-First draft and first preprint dated 27 December 2026. [PDF](paper/prime-parallelogram/paper.pdf) · [Sources and checks](paper/prime-parallelogram/)
+First draft and first public preprint on 27 December 2026. 初稿和首次公开预印本日期均为 2026 年 12 月 27 日。
 
-初稿和首版预印本日期均为 2026 年 12 月 27 日。[PDF](paper/prime-parallelogram/paper.pdf) · [源码与复核](paper/prime-parallelogram/)
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf) | 2026-12-27 | [22:11:48](https://github.com/lfalive/math-papers/commit/b09fd1eb5752491857f4267c9534f92d21c96cf4) | 22:12:37 | Two multiplicative solutions for distinct primes. One diagonal test with $f(0)=0$ selects the square. Sparse tests and a seven-edge path bound for almost all targets. Lean checks the classification assuming two sieve lemmas proved on paper.<br>不同素数的方程有两个乘性解。规定 $f(0)=0$ 后加一道对角方程即可选出平方函数。另证稀疏检验定理和几乎所有目标的七步路径界。Lean 已在两条纸笔筛法引理的前提下核验乘性分类。 |
+
+[Sources and checks · 当版源码与复核](https://github.com/lfalive/math-papers/tree/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram) · [GitHub push 56962179513](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `a50d041bad060b470e5e94ff38921e7704407c7d03ce9470737941d55f5b3db6`
 
 <a id="thin-primes"></a>
 

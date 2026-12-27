@@ -433,6 +433,18 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 [v2 sources and checks · 第二版源码与复核](https://github.com/lfalive/math-papers/tree/72e09c1ed6b98336cf65fd6b0ddc502142614562/paper/prime-parallelogram) · [GitHub push 56964413054](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `f0d4a8826725f806d90e53807969f1d61229235b0a34a38dd946f8664b193755`
 
+<a id="prime-translates"></a>
+
+### [Avoiding logarithmically many prime translates](paper/prime-translates/README.md)
+
+[对数多个素数平移的遗漏下界](paper/prime-translates/README.zh.md)
+
+First draft and first public preprint on 27 December 2026. 初稿和首次公开预印本日期均为 2026 年 12 月 27 日。
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [v1](paper/prime-translates/paper.pdf) | 2026-12-27 | — | — | Doubly exponential lower bounds with coefficients $2$ and $4C_2$, degree estimates, optimal mean and equality for dense pools under random sampling. Lean verifies the continuous variational and finite residue results.<br>双指数下界的内层系数为 $2$ 与 $4C_2$。另证阶数界、随机选取的最优平均遗漏率及正密度池取等条件。Lean 核验连续变分与有限剩余类部分。 |
+
 <a id="thin-primes"></a>
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)

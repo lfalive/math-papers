@@ -1,0 +1,350 @@
+\section{The optimum for random subsets}
+
+We now vary the pool of eligible prime summands and choose the
+subset uniformly from that pool. The best limiting missed fraction
+in this model has a singly exponential dependence on $K$.
+This fact places a constraint on deterministic bounds. It supplies
+no lower bound for an exceptional individual choice.
+
+For $K>0$ let
+\begin{equation}\label{laplace}
+ m(K)=\tfrac12\E\exp(-K\Sigma),\qquad
+ \Sigma=2C_2\prod_{r>2}\left(1+\frac1{r-2}\right)^{Y_r},
+\end{equation}
+where the $Y_r$ for odd primes $r$ are independent Bernoulli
+variables with $\Pr(Y_r=1)=1/r$. The product converges almost
+surely by summability of the expected logarithms.
+
+\begin{thm}\label{opt}
+Let $\mathcal P_X$ be any set of $N$ odd primes at most $X$,
+with $N/\log X\to\infty$. Choose $\mathcal B$ uniformly among its
+$k$-element subsets, where $k\sim K\log X$ for fixed $K>0$.
+Write
+\[
+ Z=X^{-1}\#\{2X<n\le3X:\ n\text{ even},
+        \ n-p\text{ composite for every }p\in\mathcal B\}.
+\]
+Then $\liminf_{X\to\infty}\E Z\ge m(K)$ and for each $\eps>0$
+\[
+ \Pr\{|Z-\E Z|>\eps\}\ll X^{-c(K,\eps)}\qquad(c(K,\eps)>0).
+\]
+If $Z\to m(K)$ in probability, the pool is asymptotically uniform
+on the reduced classes modulo each fixed squarefree integer. This
+condition is also sufficient when $N\ge c_0X/\log X$ for some
+fixed $c_0>0$. In particular the pool of all odd primes up to $X$
+attains the lower bound. As $K\to\infty$,
+\[
+ m(K)\sim\frac{\exp(-\gamma_{\rm E}-2C_2K)}{\log K},
+\]
+with $\gamma_{\rm E}$ Euler's constant.
+\end{thm}
+
+The singular-series transform in \eqref{laplace}, with normalization
+adjusted for parity, also occurs in Aquila \cite[Theorems 1--2]{Small}.
+There the small summands form a deterministic initial segment, and
+attainment of the bound is related to a mean-square problem for
+primes in short intervals. Here the summands are sampled from a pool.
+The optimization and its equality condition concern the distribution
+of that pool.
+
+\newpage
+\subsection*{Sampling and concentration}
+In this section $L=\log X$ and $\E_e$ averages over even $n$
+in $(2X,3X]$. Put
+\[
+ s(n)=\frac L N\sum_{p\in\mathcal P_X}\ind_{n-p\ {\rm prime}},
+ \qquad F(t)=\ee^{-Kt}.
+\]
+Sampling without replacement gives
+\begin{equation}\label{samp}
+ \E Z=\tfrac12\E_e F(s(n))+o(1).
+\end{equation}
+Indeed the probability of missing a given target is between
+$(1-x/(1-k/N))_+^k$ and $(1-x)^k$ for $x=s(n)/L$,
+by multiplying successive conditional probabilities up to a
+possible zero. Both bounds differ uniformly from $F(s(n))$
+by $o(1)$. This follows first on a bounded range of $s(n)$ by
+$k/N=o(1)$, and on its complement by monotonicity, on sending
+the bound to infinity.
+
+Changing one member of $\mathcal B$ affects $O(X/L)$ targets by the
+prime number theorem. Expose a uniform ordered sample one draw at a
+time. At each step couple the continuations for two possible next
+members by transposing them in the remaining draws. The final sets
+differ by at most one replacement, so the oscillation of the
+conditional mean is $O(1/L)$. The martingale bounded differences
+inequality gives the asserted tail since $k=O_K(L)$.
+
+\subsection*{Two averages over fixed residue classes}
+For fixed $y\ge3$ write $D=\prod_{r\le y}r$, over primes,
+$U_D=(\Z/D\Z)^\times$ and
+\[
+ c_D(a)=\frac D{\varphi(D)}\ind_{(a,D)=1},\qquad
+ u_D(a)=\frac1N\sum_{p\in\mathcal P_X}c_D(a-p),\qquad
+ v_D(a)=\frac1{\varphi(D)}\sum_{b\in U_D}c_D(a-b).
+\]
+Write $\E_D$ for a uniform average over even classes $a$ modulo $D$.
+The mean of $s(n)$ conditional on $n\equiv a\bmod D$ is
+$u_D(a)+o(1)$, by the prime number theorem in fixed progressions
+over $(2X-p,3X-p]$, uniformly in $p\le X$. Let $u'_D$ use the
+empirical law of the pool restricted and renormalized on $U_D$.
+This changes $u_D$ by $o(1)$ since at most $\pi(y)$ elements
+are removed. Convexity gives
+\begin{equation}\label{jensen}
+ \E Z\ge\tfrac12\E_D F(u'_D)+o(1)
+       \ge\tfrac12\E_D F(v_D)+o(1).
+\end{equation}
+
+\newpage
+To see the second inequality, partition the even classes into
+orbits under multiplication by $U_D$. These are specified by the
+set of odd prime divisors of $D$ at which $a$ is nonzero.
+The average of $u'_D$ on each orbit equals the common value of
+$v_D$ there. Indeed, averaging $c_D(ta-b)$ over $t\in U_D$
+amounts to averaging $c_D(a-t^{-1}b)$, for each unit $b$.
+
+By the Chinese remainder theorem, $v_D$ under $\E_D$ has the law of
+\[
+ 2\prod_{2<r\le y}\left(1-\frac1{(r-1)^2}\right)
+                  \left(1+\frac1{r-2}\right)^{Y_r}.
+\]
+Each odd local factor equals $r/(r-1)$ when $a=0\bmod r$
+and $r(r-2)/(r-1)^2$ otherwise. Its mean is $1$ and its second
+moment is $1+(r-1)^{-3}$. Thus $\sup_D\E_D v_D^2<\infty$.
+With the variables in \eqref{laplace} the displayed product converges
+almost surely to $\Sigma$. Take the lower limit as $X\to\infty$
+in \eqref{jensen}, then let $y\to\infty$ by bounded convergence.
+
+\subsection*{A gap for nonuniform pools}
+Suppose the reduced classes of some fixed squarefree modulus are
+not asymptotically uniform. After passage to a subsequence, for
+a fixed initial product $D_0$ divisible by that modulus the laws on
+$U_{D_0}$ stay a positive distance from uniform. On the orbit
+where $a$ is nonzero at every odd coordinate the map from these
+laws to $u'_{D_0}$ is injective. Up to a scalar its matrix is the
+tensor product over odd $r\mid D_0$ of $J-I$ of size $r-1$
+with $J$ the all-ones matrix. Each has inverse $J/(r-2)-I$.
+The parity coordinate contributes a scalar only. Compactness gives
+$\E_{D_0}|u'_{D_0}-v_{D_0}|\ge\delta$ for some $\delta>0$.
+
+For every fixed larger $D$, conditional averaging onto classes
+modulo $D_0$ sends $u'_D$ to $u'_{D_0}+o(1)$ and $v_D$ to
+$v_{D_0}$. Indeed each omitted coordinate of $c_D$ has mean one
+and the extra primes excluded from the pool are negligible.
+Hence for large $X$ on the subsequence, writing $u=u'_D$, $v=v_D$,
+\[
+ \E_D |u-v|\ge\delta/2,\qquad
+ \E_D[|u-v|\ind_{v>T}]\le 2\E_D[v\ind_{v>T}]\ll T^{-1}.
+\]
+The second inequality uses nonnegativity, orbit averaging and the
+uniform second moment bound.
+
+\newpage
+Choose $T$ large independently of $D$. The part where $v\le T$
+and $|u-v|\ge\delta/8$ contributes at least $\delta/8$ to the
+first absolute moment. On $x\ge0$, $0\le t\le T$,
+$|x-t|\ge\delta/8$, we have
+\[
+ F(x)-F(t)-F'(t)(x-t)\ge c|x-t|
+\]
+for some $c=c(K,T,\delta)>0$. The ratio is strictly positive
+on compact sets and tends uniformly to $-F'(t)>0$ as
+$x\to\infty$. The linear term averages to zero on each orbit.
+Thus the second inequality of \eqref{jensen} gains at least
+$c\delta/16$ independently of $D$. Letting $y\to\infty$ rules
+out convergence in probability to $m(K)$ since $Z$ is bounded.
+
+\subsection*{A mean-square estimate uniform over dense pools}
+Assume $N\ge c_0 X/L$. We claim that uniformly over all such pools,
+\begin{equation}\label{ms}
+ \lim_{y\to\infty}\limsup_{X\to\infty}
+   \E_e |s(n)-u_D(n)|^2=0.
+\end{equation}
+This requires no distribution hypothesis on the pool. Put
+$a(m)=L\ind_{m\ {\rm prime}}$, $R(m)=a(m)-c_D(m)$ and
+\[
+ T(p,p')=X^{-1}\sum_{2X<n\le3X}R(n-p)R(n-p').
+\]
+Bound the sum of squares over even $n$ by the sum over both
+parities, expand and apply Cauchy--Schwarz over $\mathcal P_X^2$.
+Since $a(p)=L$ on the pool and $N L\ge c_0 X$, the left
+average in \eqref{ms} is
+\[
+ \ll_{c_0}\left(X^{-2}\sum_{1\le p,p'\le X}
+                  a(p)a(p')T(p,p')^2\right)^{1/2}.
+\]
+The quantity under the root expands into sixteen signed terms on
+the box $(p,p',n,n')\in(0,X]^2\times(2X,3X]^2$, with forms
+\begin{equation}\label{forms}
+ p,\quad p',\quad n-p,\quad n-p',\quad n'-p,\quad n'-p'.
+\end{equation}
+The first two carry $a$ and each of the last four carries either
+$a$ or $-c_D$.
+
+\newpage
+For fixed $D$ split the box into classes modulo $D$ and apply the
+linear equations theorem of Green and Tao
+\cite[Corollary 1.7]{GT} to the forms carrying $a$. Complexity
+at most one suffices. At $p$ use the two classes
+$\{p',n-p',n'-p'\}$ and $\{n-p,n'-p\}$. At $n-p$ isolate
+$n-p'$ and put all other forms except $n-p$ together. Neither
+class spans the chosen linear part in either case. Symmetry covers
+the remaining forms, and the partitions restrict to every sublist.
+Substitution into residue classes only multiplies the linear parts
+by $D$ and adds bounded constants. Each box is convex and the
+forms are positive there.
+
+To use the von Mangoldt version, prime powers of exponent at least
+two contribute $o(1)$ after division by $X^4$ since a specified
+value of a form has $O(X^3)$ preimages. Discard values below
+$X/L^{10}$ at cost $O_D(L^{-4})$ by the trivial bound. On the
+rest $\log m=L+O(\log L)$, so replacing $\log m$ by $L$ on prime
+values costs $o(1)$ using the bounded normalized positive main
+terms. A form in a nonunit class can take prime values only among
+divisors of $D$, with negligible contribution.
+
+For any sublist $J$ of \eqref{forms} let
+\[
+ \beta_r(J)=\E_{\mathbf z\in(\Z/r\Z)^4}
+                \prod_{\ell\in J}\frac{r\ind_{\ell(\mathbf z)\ne0}}{r-1}.
+\]
+Write $J_*$ for the whole list. If $J$ is the sublist carrying
+$a$, then, apart from its sign, the main term is
+\[
+ \prod_{r\le y}\beta_r(J_*)\prod_{r>y}\beta_r(J).
+\]
+Indeed, at $r\mid D$ the unit restrictions and weights $r/(r-1)$
+agree for both choices after summing over residue classes.
+At $r>y$ the substitution is invertible and only the prime forms
+remain. Pairwise linear independence modulo $r$ gives
+$\beta_r(J)=1+O(r^{-2})$ uniformly by the first two terms of
+inclusion-exclusion. The first product is bounded independently
+of $y$, and every tail product is $1+O(1/y)$. The signs sum to
+zero. This proves \eqref{ms} by first sending $X$ to infinity.
+
+Consequently if the pool is asymptotically uniform, then
+$u_D=v_D+o(1)$ for each fixed $D$. The Lipschitz bound for $F$
+on $[0,\infty)$, \eqref{samp} and \eqref{ms} yield
+$\E Z\to m(K)$. Concentration completes the sufficiency proof.
+The prime number theorem in fixed progressions supplies the
+hypotheses for the full pool.
+
+\newpage
+\subsection*{The scale in \texorpdfstring{$K$}{K} and a numerical consequence}
+Let $K\to\infty$. Require first that $Y_r=0$ for $2<r\le K\log K$.
+By Mertens' product theorem the event has probability asymptotic
+to $2\ee^{-\gamma_{\rm E}}/\log K$. On this event the remaining
+product multiplying $2C_2$ in \eqref{laplace} has expectation
+$1+O(1/(K\log K))$, by comparison with
+$\sum_{n>K\log K}1/(n(n-2))$. Conditional Jensen gives the
+required lower asymptotic. For the upper bound extract the factor
+$\ee^{-2C_2K}$. Any $Y_r=1$ for $r\le K/\log K$ costs an extra
+factor at most $K^{-2C_2}$. On the complement use Mertens'
+theorem again. This proves Theorem~\ref{opt}.
+
+\begin{cor}\label{constant}
+Suppose that for every fixed $K\ge1$ and all sufficiently large
+$X$ the conclusion of Corollary~\ref{gb} holds with lower bound
+$X\exp(-AK)$. Then $A\ge-\log m(1)>2.46$.
+\end{cor}
+\begin{proof}
+Take $K=1$ and $k=\lfloor\log X\rfloor$ in the full pool.
+Theorem~\ref{opt} gives $\ee^{-A}\le m(1)$. We record a finite
+rational calculation for the second inequality. With $\tau=33/25$,
+\[
+ 2C_2\ \ge\ 2\!\prod_{2<r\le5000}
+       \left(1-\frac1{(r-1)^2}\right)\frac{4999}{5000}>\tau,
+\]
+where the tail uses all integers above $5000$.
+Put $c=\tau(1+Y_3)(1+Y_5/3)$. Since
+$\Sigma\ge c(1+\sum_{7\le r\le199}Y_r/(r-2))$, we have
+\[
+ m(1)\le\tfrac12\E_{Y_3,Y_5}\!\left[
+ \ee^{-c}\prod_{7\le r\le199}
+       \left(1-\frac{1-\ee^{-c/(r-2)}}r\right)\right]
+ <0.08541<\ee^{-2.46}.
+\]
+For the four terms of the expectation use
+$\ee^{-x}\le1/P(x)$ for $x\ge0$, with
+$P(x)=\sum_{j=0}^{16}x^j/j!$. At $x=2.46$ use
+$\ee^x\le P(x)+x^{17}/(17!(1-x/18))$.
+The script \texttt{FiniteBound.py} checks both strict comparisons
+and the estimate for $2C_2$.
+\end{proof}
+
+\newpage
+\subsection*{What can happen in sparse pools}
+
+The density condition in the sufficiency assertion of
+Theorem~\ref{opt} cannot in general be lowered by any factor
+tending to zero. Even convergence to the largest possible missed
+fraction is compatible with every fixed-modulus test.
+
+\begin{cor}
+Fix $K>0$ and any function $\alpha(X)\to0$ with $\alpha>0$.
+Every number in $[m(K),1/2]$ occurs as a limit in probability
+of $Z$ for some pools which are asymptotically uniform on all
+fixed squarefree moduli and satisfy
+\[
+ N/\log X\to\infty,\qquad
+ \alpha(X)X/\log X\le N=o(X/\log X).
+\]
+\end{cor}
+
+\begin{proof}
+Fix $t\in[0,1]$. Choose finite nonempty sets $R_j$ of primes
+larger than $\max(2,j)$ with
+\[
+ t_j=\prod_{r\in R_j}(1-1/r)\longrightarrow t,\qquad
+ Q_j=\prod_{r\in R_j}r.
+\]
+This follows from divergence of the sum of prime reciprocals
+and the vanishing size of each logarithmic step. For $t=1$ one
+prime per set suffices. For fixed $j$ take all odd primes at most
+$X$ congruent to $1$ modulo $Q_j$. This has fixed relative density
+$1/\varphi(Q_j)>0$ and is uniform in the limit on reduced classes
+for each squarefree modulus up to $j$.
+
+For this fixed pool rule, \eqref{samp} and \eqref{ms} compute
+$\lim_{X\to\infty}\E Z$ from $\tfrac12\E_D F(u_D)$, taking
+$X\to\infty$ before $y\to\infty$. For $D$ divisible by $Q_j$,
+the limiting pool law fixes the coordinates in $R_j$ and is
+uniform on the other unit coordinates, by the prime number theorem
+in fixed progressions. Hence the intensity is zero if any
+$a\equiv1\bmod r$ for $r\in R_j$, an event of probability $1-t_j$.
+On the complement these coordinates together contribute $1/t_j$.
+The limiting mean is therefore
+\[
+ z_j=\frac{1-t_j}2+\frac{t_j}2\E\exp(-K\Sigma_j/t_j),
+\]
+where $\Sigma_j$ omits the odd local factors at $R_j$ from the
+product for $\Sigma$, including their factors in $C_2$.
+
+\newpage
+The local products converge absolutely almost surely, so
+$\Sigma_j\to\Sigma$ almost surely under the same coupling.
+Bounded convergence gives
+\[
+ z_j\to
+ \begin{cases}
+ (1-t)/2+t\,m(K/t), & t>0,\\
+ 1/2, & t=0.
+ \end{cases}
+\]
+This is a continuous function of $t$ with endpoint values $1/2$
+and $m(K)$.
+
+Choose increasing thresholds $X_j\to\infty$ and use rule $j$ on
+$[X_j,X_{j+1})$. They may be taken so large that for all $X\ge X_j$
+under this rule, the mean differs from $z_j$ by at most $1/j$,
+the total variation errors for all moduli in question up to $j$
+are at most $1/j$, and
+\[
+ N/\log X\ge j,\qquad
+ \alpha(X)\le \frac1{2\varphi(Q_j)}
+ \le\frac{N\log X}X\le\frac2{\varphi(Q_j)}.
+\]
+Since $\varphi(Q_j)\to\infty$, the size conditions follow.
+Concentration from Theorem~\ref{opt} gives convergence in
+probability to the prescribed value.
+\end{proof}

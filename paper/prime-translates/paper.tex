@@ -1,0 +1,822 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Avoiding logarithmically many prime translates},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace PRIME TRANSLATES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\di}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ord}{\mathcal O}
+\linespread{1.05}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{16.2}{20}\selectfont\bfseries\color{ink} Avoiding logarithmically many prime translates\par}
+\vspace{7pt}
+{\large lfalive}\hfill{\small First posted 27 December 2026}
+
+\begin{abstract}
+In every sufficiently long interval of $H$ integers, logarithmically
+many translates of the primes miss a positive fraction of the interval.
+We give a quantitative refinement of a theorem of Aquila. For at most
+$C\log H$ shifts of polynomial diameter the missed fraction is at least
+$\exp\{-D_\gamma(1+C)\exp(2C)\}$. At each missed position all the
+shifts may be required to have prime divisors at most $H^\gamma$.
+For shifts by odd primes and even targets, the coefficient $2$ becomes
+$4C_2$, with $C_2$ the twin prime constant.
+We use a squared divisor weight and estimate its product with two
+additional divisor sums. This allows the support bound to approach
+one half. We also determine, up to an absolute factor, the degree
+needed for the underlying variational inequality in that range.
+For a random subset of prime shifts we obtain the optimal limiting
+missed fraction and characterize equality for pools of positive
+relative density.
+\end{abstract}
+
+\section{The bound and a Goldbach application}
+
+Throughout, logarithms are natural and primes are positive. For
+$D>0$ put
+\[
+ \Delta_D(C)=\exp\{-D(1+C)\ee^{2C}\}.
+\]
+\begin{thm}\label{avoid}
+For every $\gamma>0$ there exists $D_\gamma>0$ with the following
+property. Fix $C\ge1$, $A>0$ and let $H$ be a sufficiently large
+integer in terms of $A,C,\gamma$. Let $I$ be any interval of $H$
+consecutive integers and $S$ any set of at most $C\log H$ integers
+of diameter at most $H^A$. At least
+\[
+ H\Delta_{D_\gamma}(C)
+\]
+integers $n\in I$ have the property that, for every $s\in S$, $n+s$
+is not prime and has a prime divisor at most $H^\gamma$.
+For $n$ of a specified parity the bound $H\Delta_{D_\gamma}(2C)$
+holds with a possible enlargement of $D_\gamma$.
+\end{thm}
+
+\begin{cor}\label{gb}
+For an absolute $D>0$, each fixed $K\ge1$ and sufficiently large $X$,
+any set $\mathcal P$ of at most $K\log X$ odd primes up to $X$ misses
+at least
+\[
+ X\exp\{-D(1+K)\ee^{4C_2 K}\}
+\]
+even integers $n$ in $(2X,3X]$, in the sense that none of these
+integers is a sum of a member of $\mathcal P$ and a prime.
+Here $C_2=\prod_{r>2,\ r\ \mathrm{prime}}(1-1/(r-1)^2)$.
+\end{cor}
+
+\newpage
+The parity part of Theorem~\ref{avoid} alone would give coefficient
+$4$ in place of $4C_2$ in Corollary~\ref{gb}.
+We exploit that the shifts are negatives of primes to reduce
+the local mean in the residue classes used for the proof.
+The bound concerns representations using a prescribed small set
+of summands. It allows other Goldbach representations at every
+one of the missed targets.
+
+\subsection*{Earlier results and the size of the improvement}
+Ding, Li and Zhang \cite[Theorem 1.1 and Corollary 1.1]{DLZ}
+proved a positive proportion estimate for a more general class
+of linear forms, and proved Ruzsa's density-one conjecture for
+additive complements of the primes. Aquila
+\cite[Theorem 2 and Section 7]{Aquila} obtained the interval,
+small-divisor and residue-class versions for translates.
+In particular the requirement that all translates simultaneously
+avoid primes and have small divisors already occurs there.
+
+For this problem \cite[Theorem 2]{Aquila} gives a proportion
+$\exp\{-\exp(K_\gamma(1+C))\}$, with a large coefficient in
+the construction of \cite[Sections 5--6]{Aquila}. The present
+bound is still doubly exponential. Its double logarithm satisfies
+\[
+ \log\log(1/\Delta_{D_\gamma}(C))=2C+\log(1+C)+\log D_\gamma.
+\]
+The coefficient $2$ here is an upper bound on the cost of proving
+a uniform estimate. We do not know its optimal value. In particular
+the argument does not give a singly exponential missed fraction.
+The threshold on $H$ can be very large. The estimates are for
+each fixed $C$, with no uniformity as $C$ grows with $H$.
+
+\subsection*{Method}
+Our starting point is cancellation of divisor sums between adjacent
+dimensions, as in \cite[Proposition 4.2]{OpenAI}, \cite{DLZ}
+and \cite[Section 4]{Aquila}. A squared weight $Z^2$ detects positions
+with no rough translate. Using a bound for the full fourth moment to
+remove the weight would require four copies of the support budget.
+Instead we write $Z$ as a Fourier integral of elementary symmetric
+polynomials. We control the linear and quadratic expressions needed
+to bound these polynomials under the measure weighted by $Z^2$.
+The extra two divisor variables have very small support.
+This leaves almost half of the available support for each copy of $Z$.
+Section 7 gives a matching degree estimate for this
+variational problem using \cite[Corollary 6.4]{PM}.
+
+\newpage
+\section{Divisor averages}
+
+Write $L=\log H$, $w=\lfloor L/\sqrt{\log L}\rfloor$,
+$W=\prod_{p\le w}p$ and $h=W/(\varphi(W)L)$. For a residue $a\bmod W$
+let
+\[
+ T=\{s\in S:(a+s,W)=1\},\qquad m=|T|,\quad \lambda=hm,\qquad
+ UY=\frac WH\sum_{\substack{n\in I\\n\equiv a\bmod W}}Y(n).
+\]
+For each $s$ outside $T$ the required divisor already exists, since
+$w\le H^\gamma$. The mean of $\lambda$ over all $a$ is
+$|S|/L\le C$. Over one parity it is at most $2C$.
+Let $C_*=C$ or $2C$ respectively and take
+\[
+ M=\max\{M_0,C_*+1\},
+\]
+where $M_0$ is sufficiently large in terms of $\gamma$. At least
+a fraction $1/M$ of the classes under consideration have
+$\lambda\le M$ by Markov's inequality. Fix any such class.
+
+For $F$ smooth on the positive orthant including its faces, with
+a smooth compact extension, and for an ordered list of shifts
+$\mathbf s$ from $T$, put
+\[
+ \D_F(n,\mathbf s)=
+ \sum_{\substack{d_i\ge1\\d_i\mid n+s_i}}
+ \left(\prod_i\mu(d_i)\right)
+ F\left(\frac{\log d_1}L,\ldots,\frac{\log d_j}L\right).
+\]
+Here $\mu(d)$ denotes the M\"obius function. A variable $d_i$ is
+called a slot. We allow repeated shifts. A support budget $b_F$
+means $F(x)=0$ on the orthant when $\sum x_i>b_F$. In dimension
+zero use a scalar with budget zero.
+
+\begin{lem}[Divisor moments]\label{mom}
+Take finitely many fixed tests $F_\ell$ of fixed dimensions with
+$\sum b_{F_\ell}<1$. Group their slots by equal shift, into $t$
+blocks. Uniformly in the interval, class and eligible shifts,
+\[
+ U\prod_\ell\D_{F_\ell}=h^t(\mathfrak C+o(1)).
+\]
+The coefficient depends only on the tests and the partition
+of the slots. To obtain it one may remove a singleton slot by
+taking the negative partial derivative at zero. For a two-slot
+block take the negative partial derivatives in both slots, set
+the coordinates to a common $x\ge0$, and integrate in $x$.
+These operations are valid even if larger blocks remain.
+\end{lem}
+
+\newpage
+\begin{proof}
+This is \cite[Lemma 3, its proof and the paragraph following
+it]{Aquila}. We detail what is used for the last assertion.
+The prime number theorem and Mertens' product estimate give
+$W=H^{o(1)}$, $h\asymp\log w/L\to0$. We have
+$\log w=o(\sqrt L)$ and
+$\log(2+\operatorname{diam} S)=o(w\log w)$.
+For fixed total dimension $r$ and $b=\sum b_{F_\ell}<1$,
+\[
+ W H^b(1+bL)^r/H=o(h^t).
+\]
+These are precisely the scale and counting conditions at the end of
+\cite[Section 3]{Aquila}. For the empty set of shifts the assertion
+of the theorem is immediate and we can take $S$ nonempty here.
+
+For each test take a compact smooth extension of
+$\ee^{\sum x_i}F_\ell(x)$ and its Fourier transform with sign $+$
+and factor $(2\pi)^{-\dim F_\ell}$. Denoting that transform by
+$\widehat\Psi_\ell$, and writing $z_i=1+\mathrm i y_i$, the kernel
+calculation following \cite[(3.3)]{Aquila} gives
+\begin{equation}\label{kernel}
+ \mathfrak C=\int_{\R^r}
+ \prod_\ell\widehat\Psi_\ell(y_\ell)
+ \prod_{\text{blocks }B}
+ \prod_{\varnothing\ne E\subseteq B}
+ \left(\sum_{i\in E}z_i\right)^{(-1)^{|E|+1}}\di y,
+\end{equation}
+where $y_\ell$ denotes the frequency vector for test $\ell$.
+The linearity of this formula also allows complex tests.
+All denominators have real part at least one before taking products,
+so the kernel grows at most polynomially. A singleton contributes
+$z_i$, giving the derivative stated above. A pair contributes
+\[
+ \frac{z_i z_j}{z_i+z_j}
+   =\int_0^\infty z_i z_j\ee^{-x(z_i+z_j)}\di x .
+\]
+The rapid Fourier decay and $\ee^{-2x}$ justify integrating these
+frequencies first. Fourier inversion differentiates the original
+tests, evaluated at the common argument $x$. The remaining Fourier
+transforms are in the other coordinates, with the exponential
+factor for those coordinates alone. This gives the stated rules
+without restrictions on the other blocks.
+\end{proof}
+
+We will use one consequence of \eqref{kernel} in fixed dimension.
+For at most six slots in blocks of size at most four the numerator
+has degree at most $48$. For tests supported after extension in a
+fixed box, the integral is bounded by an absolute constant times
+the product of the suprema of their derivatives up to order $64$,
+including order zero. Indeed, integration by parts gives decay
+$(1+|y_\ell|)^{-64}$ in each vector separately.
+
+\newpage
+\section{Deleting a shift}
+
+Let $0<\delta<\gamma$, and take a smooth real test $G$ with $G(0)=1$
+and $G(x)=0$ for $x\ge\delta$. Put $c_G=\int_0^\infty (G')^2$.
+Suppose $2\rho+2\delta<1$. For $1\le j\le k$ take symmetric real
+smooth functions $f_j$ supported on $\sum x_i\le\rho$ and $0\le x_i\le\delta$ for each
+coordinate, vanishing near the coordinate faces. Take a scalar
+$f_0$ and set $f_{k+1}=0$. Define
+\[
+ F_j(x)=\int_{t_i\ge x_i\ \forall i}f_j(t)\di t,\qquad
+ \A f_{j+1}(x)=\int_0^\infty f_{j+1}(x,t)\di t
+\]
+with $F_0=f_0$. The cumulative integrals extend smoothly to all real
+coordinates by extending $f_j$ by zero and then multiplying the
+integrals by a smooth cutoff in each negative coordinate. Define
+\begin{align}
+ Z&=\sum_{j=0}^k\;\sum_{\substack{V\subseteq T\\|V|=j}}\D_{F_j}(n,V),\nonumber\\
+ W_0&=\sum_{j=0}^k\frac{\lambda^j}{j!}\|f_j\|_2^2,\qquad
+ V_0=\lambda\sum_{j=0}^k\frac{\lambda^j}{j!}
+              \|f_j+\A f_{j+1}\|_2^2. \label{func}
+\end{align}
+The norms are on the orthants, or ordinary absolute value for scalars.
+By the calculation of \cite[Lemma 4]{Aquila}, with the two support
+parameters separated, we have
+\begin{equation}\label{delete}
+ UZ^2=W_0+o(1),\qquad
+ U(Z^2\ind_{\{\text{some rough shift in }T\}})\le c_G V_0+o(1).
+\end{equation}
+Here a shift $s$ is rough when $n+s$ has no prime divisor up to
+$H^\delta$. We recall the proof to check the support requirements.
+
+In the square, different subsets yield a singleton, whose partial
+derivative at zero vanishes. Equal subsets give $\|f_j\|_2^2$.
+For a fixed rough $s$, the coordinate bound $x_i\le\delta$
+on $f_j$, inherited by $F_j$, forces $d_i\le H^\delta$, hence
+$d_i=1$ in each nonzero term containing $s$. Thus $Z$ equals $Z_s$, the same
+sum on $T\setminus\{s\}$ using $F_j+F_{j+1}(\cdot,0)$. Also
+$\D_G(n,s)=1$. Hence the second integrand in \eqref{delete}
+is at most $\sum_s Z_s^2\D_G(n,s)^2$. The two $G$ slots contribute
+$c_G$. The other matched slots yield the squared norms in $V_0$.
+The multiplicities are $h^j\binom mj$ and
+$h^{j+1}m\binom{m-1}j$, within $O_{M,k}(h)$ of
+$\lambda^j/j!$ and $\lambda^{j+1}/j!$, respectively, with zero
+counts when impossible. Each $t$-block pattern has at most $m^t$
+assignments, so all errors sum to $o(1)$ for fixed $M,k$.
+
+\newpage
+\section{One family for all intensities up to $M$}
+
+Set
+\[
+ \rho=\tfrac12-\tfrac2M,\qquad \delta=1/M,\qquad
+ u=b/M,\qquad R=2M+100,\qquad z=u\ee^{-R},
+\]
+where $0<b<1$ is a sufficiently small absolute constant. Increase
+$M_0$ so that $\delta<\gamma$. Choose $G(x)=G_*(Mx)$ with
+$G_*$ fixed, smooth, equal to one at zero and vanishing from one
+onwards. Thus $c_G=cM$ for an absolute $c>0$. The parameters
+satisfy $2\rho+2\delta<1$ and $2\rho+2u<1$.
+
+Choose a nonnegative smooth $\psi$ supported on $[z,u]$, bounded by
+one and equal to one on $[2z,u/2]$. Set
+\[
+ I_g=\int\frac{\psi(t)}t\di t,\qquad
+ g(t)=\frac{\psi(t)}{I_g t},\qquad B=\int g^2,\qquad
+ k=\left\lceil \ee^R/b\right\rceil .
+\]
+Then
+\begin{gather}
+ I_g\ge R-2,\quad \int g=1,\quad \int tg\le u/I_g,\quad
+ \int tg^2\le1/I_g,\nonumber\\
+ B\le1/(I_g^2z),\qquad \mu=\lambda B\le k/4 .\label{profile}
+\end{gather}
+The last inequality uses $\lambda\le M$ and $I_g\ge2M$.
+Using fixed smooth steps rescaled to the two transitions gives
+$\|g^{(r)}\|_\infty\le\exp(O_r(M))$ for every fixed order $r$.
+
+\paragraph{A smooth cutoff.}
+We need a smooth real $\chi$ supported on $[-1,\rho]$ such that on
+$[0,\infty)$
+\[
+ (\rho-1/M-s)_+\le\chi(s)\le(\rho-s)_+,\qquad |\chi'(s)|\le1.
+\]
+We also require $\|\chi^{(r)}\|_\infty\le D(DM)^r(r!)^2$
+for an absolute $D$ and all $r\ge0$.
+Take a probability density $\tau$ proportional to
+$\exp(-1/t-1/(1-t))$ on $(0,1)$ and zero elsewhere.
+For $d=\min(t,1-t)$, Cauchy's formula on a circle of radius $d/2$
+gives a bound $D r!(2/d)^r\ee^{-c_0/d}$ for an absolute $c_0>0$.
+Maximization gives $D^{r+1}(r!)^2$ after enlarging $D$.
+Use
+\[
+ \chi(s)=\left(\int_{-\infty}^{s+1}\tau(t)\di t\right)
+         \int_0^1(\rho-s-t/M)_+\tau(t)\di t .
+\]
+The second factor has derivative between $-1$ and $0$, and second
+derivative $M\tau(M(\rho-s))$. The product rule gives the stated
+bounds.
+
+\newpage
+\subsection*{A tapered product}
+
+For $j\ge0$ write $\alpha_j=(1-j/k)_+$. Choose
+\begin{equation}\label{taper}
+ f_j(t)=(-1)^j\alpha_j\chi\left(\sum_i t_i\right)
+                           \prod_{i=1}^j g(t_i).
+\end{equation}
+Here $u<\delta$ and $g$ vanishes outside $[z,u]$, so the individual
+coordinate condition in Section 3 holds. Also $f_0=\chi(0)$ and $f_j=0$ for $j\ge k$. In particular one
+family works for the whole range $0\le\lambda\le M$.
+For $J$ Poisson of mean $\mu$ let $S_J$ be a sum of $J$ independent
+marks of density $g^2/B$, independent of $J$ before summation.
+Then
+\[
+ \ee^{-\mu}W_0=\E[\alpha_J^2\chi(S_J)^2],\qquad
+ \E S_J=\lambda\int tg^2\le M/I_g .
+\]
+Since $\alpha_j$ decreases, conditioning on $J$ and shifting the
+Poisson series gives
+\[
+ \E[\alpha_J S_J]=\E[\alpha_{J+1}]\E S_J
+          \le \E[\alpha_J]\E S_J .
+\]
+Also $\E[\alpha_J]\ge1-\mu/k\ge3/4$. By Jensen, for large $M$,
+\begin{align*}
+ \sqrt{\ee^{-\mu}W_0}
+ &\ge \E[\alpha_J\chi(S_J)]\\
+ &\ge \tfrac34\left(\tfrac12-\tfrac3M-\frac M{2M+98}\right)\ge1/M .
+\end{align*}
+
+In $f_j+\A f_{j+1}$ remove the signed product of the first $j$
+copies of $g$. At $s=\sum t_i$ the remaining factor has modulus
+\[
+ \left|\alpha_j\chi(s)-\alpha_{j+1}\int g(t)\chi(s+t)\di t\right|
+ \le \rho/k+u/I_g.
+\]
+This uses the Lipschitz constant one, $\int g=1$ and
+$|\alpha_j-\alpha_{j+1}|\le1/k$. Consequently
+\[
+ V_0\le M\ee^\mu(\rho/k+u/I_g)^2 .
+\]
+For sufficiently small absolute $b$ and sufficiently large $M_0$
+the bounds give
+\begin{equation}\label{margin}
+ W_0\ge\ee^\mu/M^2,\qquad c_G V_0\le\ee^\mu/(16M^2).
+\end{equation}
+Only the first moment of the sum of marks entered the argument.
+The choice $R=2M+100$ puts that mean a distance of order $1/M$
+below the edge of the simplex. The small upper endpoint $u$ then
+controls the loss from translating the cutoff.
+
+\newpage
+\section{Two additional divisor variables}
+
+For $v\in\R$, define
+\begin{align*}
+ P_v(x)&=\int_x^\infty g(t)\ee^{\mathrm i vt}\di t,\qquad
+ u_s(v)=\D_{P_v}(n,s),\\
+ A(v)&=\sum_{s\in T}u_s(v),\qquad
+ \omega(v)=\exp\left(-\frac{\log^2(2+v^2)}M\right).
+\end{align*}
+Primes on functions of $v$ will mean differentiation in $v$.
+Put
+\[
+ Q(n)=\int_{\R}\omega(v)
+  \left(|A(v)|^2+|A'(v)|^2+
+       \sum_{s\in T}\big(|u_s(v)|^2+|u_s'(v)|^2\big)\right)\di v .
+\]
+Both $\rho$ and $u$ depend on $M$. In bounds $\exp(O(M))$ below
+the constant is absolute, with $b$ fixed once and for all.
+All $o(1)$ errors tend to zero for each fixed $M$ as $H\to\infty$.
+
+\begin{prop}\label{extra}
+For $H$ sufficiently large,
+\[
+ U(Z^2Q)\le\ee^\mu\exp(O(M)).
+\]
+\end{prop}
+
+\begin{proof}
+First integrate in $v$. For $e=0,1$ form the two-variable test
+\[
+ B_e(x,y)=\int_{\R}\omega(v)
+     (\partial_v^e P_v)(x)\overline{(\partial_v^e P_v)(y)}\di v.
+\]
+We have the exact expression
+\[
+ Q=\sum_{e=0}^1\left(
+      \sum_{s,t\in T}\D_{B_e}(n,(s,t))
+      +\sum_{s\in T}\D_{B_e}(n,(s,s))\right).
+\]
+All sums at each $n$ are finite by support. Each $B_e$ has budget
+$2u$ and has a smooth compact extension. For each fixed integer $r\ge0$
+\[
+ \int_{\R}(1+|v|)^r\omega(v)\di v\le\exp(O_r(M)).
+\]
+For instance $2+v^2\ge1+|v|$, so putting $y=\log(1+|v|)$ reduces
+this to integrating $2\exp((r+1)y-y^2/M)$ on $[0,\infty)$.
+Completing the square suffices. This proves that the derivatives
+of $B_e$ of each fixed order $r$ are bounded by $\exp(O_r(M))$,
+using \eqref{profile} and the derivative bounds on $g$. Extend
+constantly in negative arguments near zero and multiply by a
+fixed cutoff there. Each partial derivative in one coordinate
+vanishes when that coordinate is zero, since $g$ vanishes near zero.
+
+\newpage
+\paragraph{Common slots.}
+Apply Lemma~\ref{mom} to the product of $B_e$ with two tests from
+$Z$, of total budget at most $2u+2\rho<1$. Call the $d$ distinct
+shifts among $s,t$ marked, so $d=1$ or $2$. Outside the marked
+shifts the two subsets from $Z$ must coincide for the coefficient
+to be nonzero. Otherwise a singleton gives a derivative at zero
+of a cumulative integral, zero by \eqref{taper}. An unpaired
+singleton of the probe $B_e$ gives zero as well. There is no
+condition here on the multiplicities at the other shifts.
+
+Let the two subsets be $J\cup L_1,J\cup L_2$, where $J$ contains
+$j$ unmarked shifts and the $L_i$ contain only marked shifts.
+For each slot pair from $J$, first apply the pair rule of
+Lemma~\ref{mom}. Write $x=(x_1,\ldots,x_j)$ for the common
+coordinates. If $\ell=|L_i|$, this gives from test $i$, before
+integration in $x$, the factor
+\[
+ (-1)^{j+\ell}\alpha_{j+\ell}
+ \left(\prod_{r=1}^j g(x_r)\right) H_{\ell,x}(y),\qquad
+ H_{\ell,x}(y)=\int_{t_i\ge y_i}
+ \chi\left(\sum_{r=1}^j x_r+\sum_{i=1}^\ell t_i\right)
+                    \prod_{i=1}^\ell g(t_i)\di t .
+\]
+Here $\ell\le2$ and the integral for $\ell=0$ means
+$\chi(\sum x_r)$. The functions $H_{\ell,x}$ have smooth compact
+extensions supported on $[-1,u]^\ell$ with derivative bounds
+$\exp(O_r(M))$ of each fixed order $r$, uniformly in $j,x$.
+Indeed, insert a fixed cutoff below zero in each remaining
+coordinate. Differentiation at a lower limit evaluates the
+integrand there. Further derivatives act on $g$, the cutoff
+or a translate of $\chi$, and any undifferentiated $g$ integrates
+to one on the whole line. This is the step that keeps the constant
+independent of the number of unmarked pairs.
+
+\paragraph{Marked slots.}
+When $s=t$ the only remaining block has two slots from $B_e$ and
+zero, one or two from the cumulative integrals. When $s\ne t$,
+each remaining block has one probe slot and at most two further
+slots. Thus there are at most six remaining slots, in blocks of
+size at most four. The fixed-dimensional consequence of
+\eqref{kernel} bounds the remaining integral for the three tests
+$B_e,H_{|L_1|,x},H_{|L_2|,x}$ by $\exp(O(M))$. Integrating the
+product $\prod_r g(x_r)^2$ gives the coefficient bound
+$\exp(O(M))B^j$. All integrations used to obtain the common-slot
+formula are absolutely convergent for each fixed $M,k$.
+
+\newpage
+\paragraph{Summation.}
+For each $d=1,2$ there are at most $m^d$ assignments of the
+marked shifts, apart from the two copies of the diagonal. There
+are at most $16$ choices for $L_1,L_2$. The common unmarked set
+has at most $m^j/j!$ choices. Multiplying the coefficient by
+$h^{j+d}$ and summing gives at most
+\[
+ \exp(O(M))(\lambda+\lambda^2)
+             \sum_{j=0}^k\frac{\mu^j}{j!}.
+\]
+All errors total $o(1)$, since the number of patterns is fixed
+for fixed $M$ and the number of assignments per pattern with
+$t$ blocks is at most $m^t$. This proves the proposition.
+\end{proof}
+
+\section{Removing the weight}
+
+Take $D_1$ sufficiently large. Proposition~\ref{extra} yields
+\[
+ U(Z^2\ind_{\{Q>\exp(D_1 M)\}})\le\ee^\mu/(16M^2).
+\]
+Consider any position with $Q\le\exp(D_1 M)$. For a complex
+function $Y$ of class $C^1$,
+\[
+ |Y(v)|^2\le 2\int_v^{v+1}(|Y(t)|^2+|Y'(t)|^2)\di t
+\]
+by the fundamental theorem of calculus and Cauchy--Schwarz.
+Apply this to $A$ and every $u_s$. Using the minimum of $\omega$
+on that interval gives
+\begin{equation}\label{point}
+ |A(v)|^2+\sum_s|u_s(v)|^2
+  \le\exp\left(O\left(M+\frac{\log^2(2+|v|)}M\right)\right).
+\end{equation}
+The factor $1/M$ in the frequency weight keeps this an $\exp(O(M))$
+bound throughout an exponentially large interval.
+
+Use $\widehat\chi(v)=\int\chi(x)\ee^{-\mathrm i vx}\di x$.
+Fourier inversion of the radial cutoff in \eqref{taper} gives
+\begin{equation}\label{sym}
+ Z=\frac1{2\pi}\int_{\R}\widehat\chi(v)
+       \sum_{j=0}^k(-1)^j\alpha_j
+           e_j\big((u_s(v))_{s\in T}\big)\di v ,
+\end{equation}
+where $e_j$ is the elementary symmetric polynomial, with
+$e_0=1$ and $e_j=0$ for $j>m$. Indeed after inversion each
+upper integral factors into the $P_v$ in its individual
+coordinates. The divisor variables in this expression are
+bounded by $H^u$, so all sums are finite. In particular the
+interchange does not require uniformity of a divisor-sum
+asymptotic in the frequency.
+
+\newpage
+For each $v$ set
+\[
+ r=\left(1+|A(v)|+\left(\sum_s|u_s(v)|^2\right)^{1/2}\right)^{-1}.
+\]
+When $|y|=r$, we have
+\[
+ \left|\prod_s(1+yu_s(v))\right|
+ \le \exp\left(\Re(yA(v))+\tfrac12|y|^2\sum_s|u_s(v)|^2\right)
+ \le \ee^{3/2},
+\]
+using $|1+z|^2\le\exp(2\Re z+|z|^2)$. By Cauchy's coefficient
+estimate the sum in \eqref{sym} is bounded by
+\[
+ (k+1)\ee^{3/2}r^{-k}
+ \le\exp\left(D_2 k\left(M+\frac{\log^2(2+|v|)}M\right)\right)
+\]
+for an absolute $D_2$, by \eqref{point}. The Gevrey derivative
+bound for $\chi$ gives
+\[
+ |\widehat\chi(v)|\ll\exp(-c_1\sqrt{|v|/M})
+\]
+for an absolute $c_1>0$. Indeed integrate by parts $j$ times
+and choose $j$ the integer part of a small constant times
+$\sqrt{|v|/M}$, using $j!\le j^j$ for positive $j$.
+
+Since $\log k=2M+O(1)$, the part of \eqref{sym} with $|v|\le Mk^4$
+is bounded by $\exp(O(kM))$. Beyond $Mk^4$ the logarithm of the
+polynomial bound is at most $(c_1/2)\sqrt{|v|/M}$ for large $M$.
+This holds at the boundary since $kM=o(k^2)$, and
+$\log^2(2+x)/\sqrt x$ decreases there and thereafter. Integrating
+the resulting exponential tail costs $O(M)$. Thus
+\[
+ |Z|\le\exp(O(kM)).
+\]
+
+\begin{proof}[Completion of the proof of Theorem~\ref{avoid}]
+By \eqref{delete}, \eqref{margin} and the exceptional $Q$ estimate,
+the positions with $Q\le\exp(D_1M)$ and no rough shift retain
+$Z^2$-mass at least $\ee^\mu/(2M^2)$ under $U$. Their unweighted
+$U$-mass is therefore at least $\exp(-O(kM))$. Each shift has a
+prime divisor at most $H^\gamma$, in fact at most $H^\delta$
+for sufficiently large $H$. Summing over at least $W/(2M)$
+classes gives at least $H\exp(-O(kM))$ such positions.
+There are at most $|S|H^\delta=o(H)$ positions where a translate
+is itself a positive prime at most $H^\delta$. Discard them.
+Since $kM\ll_\gamma(1+C_*)\ee^{2C_*}$, the assertion follows.
+\end{proof}
+
+\newpage
+\subsection*{Shifts by primes}
+
+\begin{proof}[Proof of Corollary~\ref{gb}]
+Take $I=(2X,3X]\cap\Z$, $H=\lfloor3X\rfloor-\lfloor2X\rfloor$,
+$S=-\mathcal P$, $A=2$, $\gamma=1/4$. Thus $X\le H^2$,
+$H\ge X/2$ and $|S|\le(K+1)\log H$ for $X$ sufficiently large.
+All products indexed by $r$ in what follows run over primes.
+
+Put $y=\lceil K\rceil+3$. Once $w\ge y$, restrict $a$ to be even
+and nonzero modulo each $2<r\le y$. The fraction of these classes
+among all classes modulo $W$ is
+\[
+ \frac12\prod_{2<r\le y}(1-1/r)\ge\frac1{2y},
+\]
+by comparison with the product over all integers from $2$ to $y$.
+Choose $a$ uniformly among the restricted classes.
+
+If $p\in\mathcal P$ exceeds $y$, it has nonzero residue at every
+odd prime up to $y$. Thus the probability that $r\nmid a-p$
+is $(r-2)/(r-1)$ there. At primes $y<r\le w$ it is $1-1/r$
+even if $r=p$. At $2$ the condition holds automatically.
+Independence by the Chinese remainder theorem gives
+\[
+ h\Pr((a-p,W)=1)
+   =\frac2L C_2(y),\qquad
+ C_2(y)=\prod_{2<r\le y}\left(1-\frac1{(r-1)^2}\right).
+\]
+There are at most $\pi(y)$ other shifts, each adding at most
+$h=o(1)$ to the intensity. Since
+\[
+ 0\le C_2(y)-C_2\le\sum_{j\ge y}j^{-2}\le1/(y-1),
+\]
+we obtain
+\[
+ \E\lambda\le 2(K+1)C_2(y)+o(1)
+           \le 2C_2 K+4+o(1).
+\]
+With $M=\max(M_0,2C_2K+6)$, at least a fraction $1/M$ of the
+restricted classes satisfy $\lambda\le M$. In each of these classes
+the proof of Theorem~\ref{avoid} gives $U$-mass at least
+$\exp(-O(kM))$ where every translate has a prime divisor up to
+$H^\delta$. Each $n-p>X$ there is composite. The factor
+$1/(2yM)$ in the class count is absorbed in the final bound,
+since $kM\ll (1+K)\ee^{4C_2K}$.
+\end{proof}
+
+\newpage
+\section{The degree needed for cancellation}
+
+For the functionals in \eqref{func} there is a converse estimate.
+Here degree means the largest allowed dimension of a nonzero test.
+We drop the individual coordinate restriction $t_i\le\delta$ of Section 3.
+
+\begin{thm}\label{rank}
+Let $\lambda>0$, $0<\eta\le\lambda$ and $\rho>0$. For any
+symmetric family as in \eqref{func} supported on the respective
+simplices $\sum t_i\le\rho$, if $W_0>0$ and $V_0\le\eta W_0$ then
+\[
+ \log(k+1)\ge\frac{(\sqrt\lambda-\sqrt\eta)^2}{\rho}-1 .
+\]
+\end{thm}
+
+\begin{proof}
+Rescaling the simplex inequality \cite[Corollary 6.4]{PM} gives
+for $j\ge2$
+\[
+ j\|\A f_j\|_2^2\le
+   \rho\frac{j\log j}{j-1}\|f_j\|_2^2 .
+\]
+Indeed, for the integral in coordinate $i$ use weighted
+Cauchy--Schwarz with denominator $\rho-\sum t_\ell+jt_i$.
+With other coordinates fixed, the integral of its reciprocal
+over the permitted interval is $\log(j)/(j-1)$ whenever the
+interval has positive length. The sum over $i$ of the denominators
+is $j\rho$, and symmetry makes each coordinate norm the same.
+For $j=1$ ordinary Cauchy--Schwarz gives the constant $\rho$.
+Since $\log j\le j-1$ for $j\ge2$,
+\[
+ \lambda\sum_{j=0}^k\frac{\lambda^j}{j!}\|\A f_{j+1}\|_2^2
+ =\sum_{j=1}^k\frac{\lambda^j}{j!}j\|\A f_j\|_2^2
+ \le\rho(1+\log(k+1))W_0 .
+\]
+The triangle inequality in the weighted direct sum now gives
+\[
+ \sqrt{\lambda W_0}\le\sqrt{V_0}+
+              \sqrt{\rho(1+\log(k+1))W_0}.
+\]
+Divide by $\sqrt{W_0}$ and rearrange.
+\end{proof}
+
+In particular take $\lambda=M$, $\eta=1/(16cM)$ for the fixed
+constant $c$ of Section 4, and $\rho\le1/2$. Necessarily
+$\log(k+1)\ge2M-O(1)$. The family \eqref{taper} attains
+$\log(k+1)\le2M+O(1)$ at $\rho=1/2-2/M$ by \eqref{margin}.
+This comparison concerns cancellation in \eqref{func}. It does
+not bound the best possible missed fraction or apply to every
+choice of sieve.
+
+\newpage
+\subsection*{A continuous version with explicit parameters}
+
+For the variational results alone one can allow continuous real
+symmetric functions on $\R^j$ with compact support, zero unless
+each coordinate is positive and their sum is less than $\rho$.
+Take all norms and coordinate integrals on the full Euclidean
+spaces. The integrals are unchanged on extending by zero from the
+orthant, and the proof of Theorem~\ref{rank} still applies.
+
+\begin{thm}\label{attain}
+For every real $M\ge100$ and $b>0$ there are an integer
+$k<\ee^{2M+100}/b+1$ and a single such continuous family for
+$\rho=1/2-2/M$, with $f_{k+1}=0$, such that
+\[
+ W_0>0,\qquad V_0\le (b^2/M)W_0\qquad(0\le\lambda\le M).
+\]
+Conversely if $b\le M$, at $\lambda=M$ the two inequalities with
+any $0<\rho\le1/2$ require $k+1\ge\ee^{2M-4b-1}$.
+\end{thm}
+\begin{proof}
+Use $k,u,z,R$ of Section 4, now allowing arbitrary $b>0$.
+Take the continuous piecewise linear cutoff $\psi$ with values
+$0,1,1,0$ at $z,2z,u/2,u$, respectively, zero outside this
+interval. Normalize $g$ as before. Use \eqref{taper} with the
+exact positive part $\chi(s)=(\rho-s)_+$.
+
+For completeness the calculation can use only finite sums. Give
+$j=0,\ldots,k$ probabilities proportional to $\mu^j/j!$, of total
+unnormalized mass $P=\sum_{j=0}^k\mu^j/j!$. Define $J,S_J$ as
+in Section 4 with this law for $J$. Then $\E J\le\mu$ and
+\[
+ \E[\alpha_J S_J]\le\E[\alpha_J]\,\lambda\int tg^2,\qquad
+ \E[\alpha_J]\ge1-\mu/k\ge1/2.
+\]
+The first inequality follows by shifting the finite sum one step
+and using $\alpha_{j+1}\le\alpha_j$. Here \eqref{profile} remains
+valid. In particular
+\[
+ \rho-\lambda\int tg^2\ge
+      \tfrac12-\tfrac2M-\frac M{2M+96}\ge 2/M.
+\]
+Thus $\sqrt{W_0/P}\ge\E[\alpha_J\chi(S_J)]\ge1/M$.
+The error estimate for consecutive dimensions gives
+\[
+ V_0\le MP(\rho/k+u/I_g)^2\le b^2P/M^3,
+\]
+since $I_g\ge 2M$ and $\rho/k\le b/(2M^2)$.
+The converse follows from Theorem~\ref{rank} with $\eta=b^2/M$,
+using $2(\sqrt M-b/\sqrt M)^2\ge 2M-4b$.
+\end{proof}
+
+The continuous trials serve only for the variational comparison.
+The proof of Theorem~\ref{avoid} uses the smooth profiles, the
+individual coordinate bound and Fourier decay of Section 4.
+
+\newpage
+\input{Typical}
+
+\section*{Verification and scope}
+
+Theorem~\ref{avoid} uses the divisor moments of \cite{Aquila}.
+The support and uniformity checks for that input are in Section 2.
+The estimates on marked slots and the removal of the weight are
+in Sections 5 and 6. The interval and Goldbach estimates, including
+the divisor asymptotics and the construction with smooth cutoffs,
+are paper proofs.
+
+\paragraph{Formal verification.}
+The accompanying Lean 4.36.0 development checks
+Theorems~\ref{rank} and~\ref{attain} in the continuous formulation.
+In the namespace \texttt{Bank}, the functionals in \eqref{func}
+are \texttt{mass} and \texttt{defect}. The operator integrates
+the first coordinate, equivalent by symmetry to the last.
+\texttt{BRank.lean} contains \texttt{rank\_bound}.
+The proof checks the simplex inequality by integration along one
+coordinate, followed by symmetry and summation with factorial
+weights. \texttt{BAttain.lean} contains \texttt{attainable} and
+\texttt{necessary}. Its construction uses the piecewise linear
+cutoff and exact positive part of Theorem~\ref{attain}, expressed
+by finite sums. It makes no smoothness assertion.
+
+For Theorem~\ref{opt} the files \texttt{BShell.lean} and
+\texttt{BOptimal.lean} check the finite product model of the
+second Jensen inequality in \eqref{jensen}. They prove optimality
+on each orbit, and characterize equality on the orbit with every
+odd coordinate nonzero. The factor $D/\varphi(D)$ is absorbed
+into $K$, with inactive coordinates repeated equally often.
+The probabilistic and number-theoretic arguments and the limiting
+gap are paper proofs.
+
+Run \texttt{lake env python -B lean/verify.py --replay} in a
+matching Mathlib environment. The script compiles 17 modules,
+checks 102 declarations for axiom dependencies and replays the
+local declarations.
+
+\textit{Acknowledgment.} The author used OpenAI Codex in the
+mathematical investigation, checking and preparation of the manuscript.
+This is a research preprint and has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{DLZ} Y. Ding, H. Li and Z. Zhang,
+\href{https://arxiv.org/abs/2612.11137v2}{Almost additive complements
+and cancellation between divisor sums of adjacent dimensions},
+arXiv:2612.11137v2 (2026).
+
+\bibitem{Aquila} W. Aquila,
+\href{https://hexagonmath.org/pdf/2612.00379v2}{On Ruzsa's
+density-one conjecture for additive complements of the primes},
+Hexagon 2612.00379v2 (2026).
+
+\bibitem{Small} W. Aquila,
+\href{https://hexagonmath.org/pdf/2612.01859v1}{Small prime summands
+in binary Goldbach representations}, Hexagon 2612.01859v1 (2026).
+
+\bibitem{GT} B. Green and T. Tao,
+\href{https://arxiv.org/abs/math/0606088}{Linear equations in primes},
+Ann. of Math. (2) \textbf{171} (2010), 1753--1850.
+
+\bibitem{OpenAI} OpenAI,
+\href{https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Positive-lower-density-of-large-prime-gaps-September-25-2026/main.pdf}{Positive lower density of large prime gaps},
+preprint (2026).
+
+\bibitem{PM} D. H. J. Polymath,
+\href{https://doi.org/10.1186/s40687-014-0012-7}{Variants of the Selberg sieve,
+and bounded intervals containing many primes},
+Res. Math. Sci. \textbf{1} (2014), article 12.
+\end{thebibliography}
+\end{document}

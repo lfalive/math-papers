@@ -463,7 +463,9 @@ First draft and first public preprint on 28 December 2026. 初稿和首次公开
 
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
-| [v1](paper/common-summands/paper.pdf) | 2026-12-28 | — | — | Shared prime summands for growing sets of shifts. For fixed size in a progression, a positive proportion attain the order of the mean uniformly in the modulus. Lean verifies the sieve, selection and transfers from five published statements.<br>多项平移的共同素数加数。固定项数时，等差数列中正比例的子集达到均值量级，比较常数与模数无关。Lean 核验上界筛、选取及五条公开命题的转移。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/fb321938e2dc210e0438e716e7a3413c5634a783/paper/common-summands/paper.pdf) | 2026-12-28 | [00:28:12](https://github.com/lfalive/math-papers/commit/fb321938e2dc210e0438e716e7a3413c5634a783) | 00:28:16 | Shared prime summands for growing sets of shifts. For fixed size in a progression, a positive proportion attain the order of the mean uniformly in the modulus. Lean verifies the sieve, selection and transfers from five published statements.<br>多项平移的共同素数加数。固定项数时，等差数列中正比例的子集达到均值量级，比较常数与模数无关。Lean 核验上界筛、选取及五条公开命题的转移。 |
+
+[v1 sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/fb321938e2dc210e0438e716e7a3413c5634a783/paper/common-summands) · [GitHub push 56980062857](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `6abee73175b2f4de19ab584b326363d4a5727cc35c7472d9b8b77d30f7efc608`
 
 <a id="thin-primes"></a>
 

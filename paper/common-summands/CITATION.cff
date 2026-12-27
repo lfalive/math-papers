@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "First preprint on 28 December 2026. See VERSIONS.md for the PDF history."
+message: "Corrected 28 December 2026. The cited proof of the first analytic input uses Dirichlet GRH. See VERSIONS.md for the PDF history."
 type: dataset
-version: "1"
+version: "2"
 date-released: 2026-12-28
 title: "Manuscript and checks for Common prime summands for shifted Goldbach problems"
 authors:
@@ -18,4 +18,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/fb321938e2dc210e0438e716e7a3413c5634a783/paper/common-summands/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/common-summands/paper.pdf"

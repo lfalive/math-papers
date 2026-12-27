@@ -1,10 +1,12 @@
 # Common prime summands for shifted Goldbach problems
 
-**lfalive** · First preprint, 28 December 2026 · [中文说明](README.zh.md) · [PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+**lfalive** · Corrected v2, 28 December 2026 · [中文说明](README.zh.md) · [PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+
+**Correction to v1.** Theorems 1–2 and Corollaries 1–2 assume both exceptional set estimates in Section 2. This applies to arbitrary sets and progressions alike. The cited proof of the rough composite estimate uses the generalized Riemann hypothesis for Dirichlet $L$-functions (GRH). See [the use of the hypothesis](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet/Part038.lean#L19) and [its identification as GRH](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet/Character1.lean#L17). The first preprint cited both estimates but omitted this dependency. The sieve and selection bound given a set meeting the central count are independent of GRH. The local Lean proofs are unchanged.
 
 Given an even $n$, which shifts $h$ can be chosen so that the same prime $x$ works in every sum $n+2h=x+p_h$, while $n-x$ is composite? We require $x$ to lie in the middle third of every shifted target. It follows that $n-x$ is coprime to twice the product of the chosen shifts. Other primes may represent $n$ itself.
 
-## Results
+## Results under the two hypotheses
 
 - [Theorem 1](paper.pdf#page=2) starts with any set $S$ of at least $n^{1/3+\varepsilon}$ positive shifts up to $n/8$, for fixed $\varepsilon>0$ and all sufficiently large even $n$. Almost all shifts in $S$ are good in the sense of [Definition 1](paper.pdf#page=3). Write $J$ for these shifts and $\delta=C_2/(64\log n)$, where $C_2$ is the twin prime constant. For each $1\le k\le\delta\#J$, at least a proportion $\delta^k$ of the $k$-sets in $J$ have at least $C_2 n\delta^{k-1}/(32\log^2 n)$ shared primes.
 - [Corollary 1](paper.pdf#page=2) gives the selection in any residue class modulo $q$ with $q^{30}\le n$, with shifts up to $n^{2/5}$ and $1\le k\le n^{1/4}$. The lower bound for two shifts has order $n/\log^3 n$. The [earlier pair theorem](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftPairedCliffWitness.lean#L740) assumes no Goldbach representation of $n$, takes multiples of $q$ and gives order $n/\log^4 n$. We retain its extra density drop if that assumption holds.

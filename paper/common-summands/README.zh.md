@@ -1,10 +1,12 @@
 # 平移哥德巴赫表示中的共同素数加数
 
-**lfalive** · 2026 年 12 月 28 日首次公开预印本 · [English](README.md) · [PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+**lfalive** · 2026 年 12 月 28 日第二版更正稿 · [English](README.md) · [PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+
+**首版更正。** 定理 1、2 与推论 1、2 均假设第 2 节的两条例外集估计成立，任意集合与等差数列的结论都依赖这两项输入。粗合数相关估计的上游证明使用狄利克雷 $L$ 函数的广义黎曼猜想（GRH），见[调用处](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet/Part038.lean#L19)和[假设的具体含义](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet/Character1.lean#L17)。首版引用了两项输入，遗漏了这一依赖。给定满足中央素数计数条件的集合后，上界筛与子集选取计数本身不依赖 GRH。本地 Lean 证明未变。
 
 给定偶数 $n$，选出一组平移量 $h$，要求同一个素数 $x$ 能参与每个 $n+2h=x+p_h$ 的分拆，但 $n-x$ 是合数。这里 $p_h$ 均为素数，$x$ 在每个平移目标的中间三分之一区间。于是 $n-x$ 与全部平移量之积的两倍互素。$n$ 本身仍可有其他哥德巴赫表示。
 
-## 结论
+## 在两项假设下的结论
 
 - [定理 1](paper.pdf#page=2) 适用于固定 $\varepsilon>0$ 和一切充分大的偶数 $n$。从 $[1,n/8]$ 的正整数中任取至少 $n^{1/3+\varepsilon}$ 个作集合 $S$。其中满足[定义 1](paper.pdf#page=3)的合格平移量构成 $J$，占比趋于 1。设 $\delta=C_2/(64\log n)$，其中 $C_2$ 是孪生素数常数。对 $1\le k\le\delta\#J$，$J$ 的 $k$ 元子集中至少有 $\delta^k$ 的比例具有不少于 $C_2 n\delta^{k-1}/(32\log^2 n)$ 个共同素数加数。
 - [推论 1](paper.pdf#page=2) 允许指定平移量所在的模 $q$ 余类，只需 $q^{30}\le n$。当 $1\le k\le n^{1/4}$ 时，平移量可限制在 $n^{2/5}$ 以内。取两项时下界为 $n/\log^3 n$ 量级。[上游两项定理](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftPairedCliffWitness.lean#L740) 以 $n$ 没有哥德巴赫表示为前提，取 $q$ 的倍数，给出 $n/\log^4 n$ 量级的下界。我们的计数去掉了这一前提。在该前提下仍保留其额外的密度下降结论。

@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace COMMON SUMMANDS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 28 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v2 \enspace / \enspace 28 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -36,13 +36,15 @@
 \begin{document}
 {\fontsize{16}{20}\selectfont\bfseries\color{ink} Common prime summands for shifted Goldbach problems\par}
 \vspace{7pt}
-{\large lfalive}\hfill{\small First posted 28 December 2026}
+{\large lfalive}\hfill{\small Corrected version 2, 28 December 2026}
 
 \begin{abstract}
 Given a large even integer $n$, we seek primes $x$ for which $n-x$
 is composite but all the numbers $n+2h-x$ are prime as $h$ runs
-through a selected set of shifts. We use two exceptional set
-estimates from the Goldbach-Proofs project. From any set of at
+through a selected set of shifts. \textbf{We assume two exceptional
+set estimates. The cited proof of the first uses the generalized
+Riemann hypothesis for Dirichlet $L$-functions (GRH).}
+Under these assumptions, from any set of at
 least $n^{1/3+\eps}$ positive shifts up to $n/8$ we can select
 $k$ with many such common primes, for $k$ up to a constant
 times the size of the set divided by $\log n$. For fixed $k$ and
@@ -70,12 +72,17 @@ Thus the same prime $x$ can be used in a central representation
 of every shifted target. The composite integer $n-x$ is automatically
 coprime to $2\prod_{h\in T}h$.
 
-We prove two results. Theorem~\ref{multiple} treats arbitrary
+\textbf{Correction to version 1.} Both theorems and both corollaries
+assume the two estimates in Section 2. The first version cited the
+inputs but omitted the GRH dependency. The selection bound for
+a given set meeting the central count is independent of GRH.
+
+Theorem~\ref{multiple} treats arbitrary
 sets of shifts and permits $k=|T|$ to grow. Theorem~\ref{scale}
 treats fixed $k$ and gives matching upper and lower bounds on a
 positive proportion of the sets in a progression. Both retain a
 bound on correlations of rough composites at every shifted target.
-We state the precise inputs and this extra condition in Section 2.
+
 
 \newpage
 Put
@@ -85,7 +92,7 @@ Put
 A shift is called good when its shifted target satisfies the two
 conditions in Definition~\ref{good} below.
 \begin{thm}\label{multiple}
-Fix $\eps>0$. Let $n$ be a sufficiently large even integer and
+Assume both estimates of Section 2. Fix $\eps>0$. Let $n$ be a sufficiently large even integer and
 let $S$ be any subset of $\{1,\ldots,\lfloor n/8\rfloor\}$ of
 size at least $n^{1/3+\eps}$. The set $J$ of good shifts in $S$
 has size $(1-o(1))|S|$, uniformly in $S$.
@@ -106,7 +113,7 @@ uniform sieve remove the need for an assumption on representations
 of the original $n$.
 
 \begin{cor}\label{short}
-Let $H=\lfloor n^{2/5}\rfloor$, $q^{30}\le n$, $0\le a<q$.
+Assume both estimates of Section 2. Let $H=\lfloor n^{2/5}\rfloor$, $q^{30}\le n$, $0\le a<q$.
 For all sufficiently large even $n$ there is a $k$-set of good
 shifts $1\le h\le H$, $h\equiv a\bmod q$, satisfying \eqref{base}
 whenever $k\ge1$ and either
@@ -150,27 +157,32 @@ and
 A shift $h$ is good for $n$ if $m=n+2h$ is good.
 \end{defn}
 
-We use the following results of the Goldbach-Proofs contributors
-\cite{GP}. For every $\eta>0$, among even $m\in[4,X]$ the number
+\textbf{Two external hypotheses} \cite{GP}. We assume that for every $\eta>0$, among even $m\in[4,X]$ the number
 of failures of each condition is $O_\eta(X^{1/3+\eta})$.
 \begin{enumerate}
 \item The existence of $D$ as above, including \eqref{cost},
-by \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7}{\texttt{RoughShiftExceptionalSet}}.
+as in \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7}{\texttt{RoughShiftExceptionalSet}}.
 \item The central lower bound, by \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean#L542}{\texttt{RoughFifthJointExceptions}}.
 In that result the prime count $P$ is restricted further by a
 least-prime-factor test and satisfies $P\ge(999/1000)Y(m)/3$.
 Thus $|C(m)|\ge P$ suffices.
 \end{enumerate}
+The first proof uses Dirichlet GRH. In \cite{GP},
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet/Part038.lean#L19}{\texttt{Part038}, line 19}
+passes \texttt{LFunction\_eq\_zero\_re} to the coefficient theorem.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet/Character1.lean#L17}{\texttt{Character1}, line 17}
+identifies this input as GRH. We use both estimates as hypotheses.
+
 Take $X=2n$ and $\eta=\eps/2$. By injectivity of $h\mapsto n+2h$,
 at most $O_\eps(n^{1/3+\eps/2})$ shifts fail, proving the assertion
 on $|J|$ in Theorem~\ref{multiple}. The bound $H/(2q)$ in
-Corollary~\ref{short} also follows directly from
+Corollary~\ref{short} also follows from the external input
 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftJointShortWindow.lean#L180}{\texttt{JointshiftJointShortWindow}}.
 
 \paragraph{An exceptional target.}
-If $n$ has no representation as the sum of two primes, then
+Assume the two density inputs below. If $n$ has no Goldbach representation,
 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftMissDensity.lean#L76}{\texttt{JointshiftMissDensity}} gives $b(n)\ge3.266958-0.001$ for
-all sufficiently large such $n$. The condition on $D$ implies
+all sufficiently large such $n$. For good shifts we have
 $b(n+2h)<2.59$ by \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftCheapDensityCap.lean#L3}{\texttt{JointshiftCheapDensityCap}}. Thus for
 every good shift at such a target,
 \begin{equation}\label{drop}
@@ -240,7 +252,7 @@ that increases it while also keeping the composite complement
 free of small prime factors.
 
 \begin{cor}\label{primorial}
-Fix $0<c<1/15$ and a positive integer $k$. Let $q$ be the
+Assume both estimates of Section 2. Fix $0<c<1/15$ and a positive integer $k$. Let $q$ be the
 product of all primes at most $c\log n$. For sufficiently large
 even $n$, a proportion $\gg_k1$ of the $k$-sets of positive
 multiples of $q$ up to $H$ consist of good shifts and satisfy
@@ -302,7 +314,7 @@ With the interface option it also compares five propositions
 against the corresponding declarations in \cite{GP}. It checks
 the hashes of the published files and proves equality of the
 propositions in Lean. The external proofs are cited as inputs.
-They are not rebuilt by the script.
+The script does not rebuild them or discharge the GRH dependency.
 
 The density-one conclusion from the discard bound, the progression estimates of Section~\ref{fixed}
 and the consequences for primorial moduli are paper arguments.

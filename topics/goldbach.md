@@ -20,7 +20,7 @@ Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive frac
 
 ### [Common prime summands for shifted Goldbach problems](../paper/common-summands/README.md)
 
-The same prime can take part in central Goldbach representations of many selected shifts of any large even integer, with a composite complement at the original integer. [Theorem 2](../paper/common-summands/paper.pdf#page=7) determines the scale for a positive proportion of fixed-size subsets in an arithmetic progression, including the contribution from each prime dividing the modulus.
+Assuming two exceptional set estimates, the same prime can take part in central Goldbach representations of many selected shifts of any large even integer, with a composite complement at the original integer. **Correction in v2.** The cited proof of the rough composite estimate uses Dirichlet GRH. Selection given the central counts is independent of GRH. [Theorem 2](../paper/common-summands/paper.pdf#page=7) determines the scale for a positive proportion of fixed-size subsets in an arithmetic progression, including the contribution from each prime dividing the modulus.
 
 [PDF](../paper/common-summands/paper.pdf) (11 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Versions](../VERSIONS.md#common-summands)
 
@@ -72,7 +72,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 ### [平移哥德巴赫表示中的共同素数加数](../paper/common-summands/README.zh.md)
 
-每个充分大的偶数都有一批平移目标，其中央哥德巴赫分拆可以共用同一个素数，且该素数在原偶数上的补数是合数。[定理 2](../paper/common-summands/paper.pdf#page=7) 固定选取的项数，在等差数列中给出正比例子集上的共同素数个数量级，含各个模数素因子的贡献。
+在两条例外集假设下，每个充分大的偶数都有一批平移目标，其中央哥德巴赫分拆可以共用同一个素数，且该素数在原偶数上的补数是合数。**第二版更正**指出上游粗合数估计使用狄利克雷广义黎曼猜想。给定中央分拆计数后，子集选取不依赖这一猜想。[定理 2](../paper/common-summands/paper.pdf#page=7) 固定选取的项数，在等差数列中给出正比例子集上的共同素数个数量级，含各个模数素因子的贡献。
 
 [PDF](../paper/common-summands/paper.pdf) (11 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [版本](../VERSIONS.md#common-summands)
 

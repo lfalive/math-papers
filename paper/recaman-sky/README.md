@@ -16,6 +16,10 @@ $$
 
 **The sign of the rate remains open.** If no such cycle exists, the original Recamán sequence satisfies $a_n=o(n^2)$ and the proportion of subtractions tends to $1/2$, by the transfer in Chardine’s Sections 2–4. A cycle would not by itself refute those limits.
 
+## Related upper bound
+
+**Bibliographic note, 27 December 2026.** [Theorem 2 of Sarvesh Kapre’s preprint](https://sarveshkapre.com/papers/recaman-nineteen/recaman-nineteen.pdf#page=2) gives $19R(n)\le n+194$, hence $\rho\le1/19$. Combined with the periodicity theorem here, this would require $p\ge19h$ in the positive-speed case. I checked the theorem statement without replaying its finite certificate.
+
 ## Verification
 
 - [SkyCount](lean/SkyCount.lean) and [SkyGuard](lean/SkyGuard.lean) prove the repeated histories and the two-sided extension. [SkyRate](lean/SkyRate.lean) proves eventual affine periodicity and [SkyLimits](lean/SkyLimits.lean) proves the dichotomy and both conditional limits. [SkyArithmetic](lean/SkyArithmetic.lean) and [SkyTransfer](lean/SkyTransfer.lean) give a direct formalization of the transfer from the recurrence.

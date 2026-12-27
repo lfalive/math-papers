@@ -17,6 +17,12 @@ In particular, the lower density of primes among the **odd sums** is at least $\
 
 [Guy, Khovanova and Salazar, Section 4](https://arxiv.org/pdf/1207.5099v2#page=7) supply the run analysis, eventual coprimality and four factors for consecutive run maxima. Multiplying those factors gives a comparison bound of $\log(3/2)/(2\log3)=0.184535\ldots$ by our calculation. The new estimate keeps track of the residues modulo three and uses ten linear forms. Proposition 4 concerns the relaxed matrix inequalities. It gives no assertion that an integer orbit can keep repeating a critical cycle.
 
+## Related frequency bounds
+
+**Bibliographic note, 27 December 2026.** The [prime and composite count](https://github.com/lefttosolve2/open-math-agents/blob/8ac22e4b8099151283bad4f7aa8d6a0c796ebd09/reductions/Arxiv.1207.5099.conjecture.R1.lean) credited to perturbedmuffin and the [divisor-weighted criterion](https://github.com/lefttosolve2/open-math-agents/blob/009180db74e0017b4893fcbcaf8f67c40ed893f2/reductions/Arxiv.1207.5099.conjecture.R2.lean#L275-L302) credited to qtyan0721 appear in the Open Math Agents repository. I inspected the statements without rebuilding that project.
+
+By the contrapositive of the second criterion the cumulative score on a nonperiodic orbit tends to $+\infty$. It adds 9 at a prime sum, subtracts at least 4 at an odd composite sum and adds zero at an even composite sum. Along our runs it is bounded above by $13H_N-8N+O(1)$, giving $\liminf H_N/(2N)\ge4/13$. Our bound raises this unweighted threshold and adds the $J_N$ correction. The earlier score also distinguishes the least prime factors of odd composite sums.
+
 ## What is checked
 
 - **Exact factors.** The paper derives the three factors from eigenvalues. [certificate.py](checks/certificate.py) uses rational intervals and checks 216 transitions, 560 target rows and 1,946 strict endpoint inequalities. Five further row identities are proved algebraically in the paper. The script checks their matrices and characteristic polynomials, the displayed decimal intervals and the rounded table.

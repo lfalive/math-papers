@@ -16,6 +16,10 @@ Chardine 的[定理 6.2](https://arxiv.org/pdf/2612.03291v1#page=8)把正速度�
 
 **正速度是否可能仍未解决。** 若不存在这样的周期轨道，则由 Chardine 第 2 至 4 节的归约，Recamán 原序列满足 $a_n=o(n^2)$，减步频率趋于 $1/2$。即使构造出周期轨道，也不能仅凭这一点否定上述极限。
 
+## 速度的已有上界
+
+**2026 年 12 月 27 日补记。** [Sarvesh Kapre 的预印本定理 2](https://sarveshkapre.com/papers/recaman-nineteen/recaman-nineteen.pdf#page=2)给出 $19R(n)\le n+194$，因而 $\rho\le1/19$。若把此界与本稿的周期化结果合用，正速度情形的周期和增量须满足 $p\ge19h$。这里核对了定理表述，未重放其有限证书。
+
 ## 复核
 
 - [SkyCount](lean/SkyCount.lean) 和 [SkyGuard](lean/SkyGuard.lean) 证明局部历史的重复及双向延拓。[SkyRate](lean/SkyRate.lean) 证明最终递推，[SkyLimits](lean/SkyLimits.lean) 证明速度二择一及两个条件极限。[SkyArithmetic](lean/SkyArithmetic.lean) 和 [SkyTransfer](lean/SkyTransfer.lean) 从原序列递推直接形式化窗口归约。

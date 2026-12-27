@@ -17,6 +17,12 @@ $$
 
 **Exact zeros remain open.** A sign change can skip zero. The separate conjectures concerning particular consecutive differences are also outside the claim.
 
+## Earlier proof of unboundedness
+
+**Bibliographic correction, 27 December 2026.** The first PDF missed a [prior Lean proof](https://github.com/lefttosolve2/open-math-agents/blob/21d321ab98407adea6580f4e2d6c0613be961d72/proofs/oeis-a299634.lean) of the [three qualitative statements](https://github.com/lefttosolve2/open-math-agents/blob/21d321ab98407adea6580f4e2d6c0613be961d72/statements/oeis-a299634.lean#L46-L60). The [companion file](https://github.com/lefttosolve2/open-math-agents/blob/8ac22e4b8099151283bad4f7aa8d6a0c796ebd09/proofs/oeis-a299635.lean#L3-L10) credits Robert Leshner. That argument uses the same dilation equation and a complex zero, with a finite check at $T=12{,}288$. I inspected the source without rebuilding that project.
+
+The quantitative results here put all three deviations on the **same blocks**, give both signs on every sufficiently large scale, and specify lower bounds for block length and amplitude. The upper estimate includes a logarithmic saving. The numerical argument for the lower bound uses a separate certificate at $X=960{,}000$. The archived PDF and its date are unchanged.
+
 ## The proof and the finite calculation
 
 Write $B(x)$ for the number of terms of $b$ at most $x$. The ordering of $c_j$ and $3b_j$ yields

@@ -89,6 +89,10 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/054eb29c7efd2bc061903f24ee411be9c4f375bd/paper/mex-triple/paper.pdf) | 2026-12-27 | [18:18:19](https://github.com/lfalive/math-papers/commit/054eb29c7efd2bc061903f24ee411be9c4f375bd) | 18:18:23 | Kimberling’s A299634, A299635 and A299636 have simultaneous deviations of both signs on long blocks. The upper bound saves a power of the logarithm. Exact zeros remain open.<br>证明 A299634、A299635 与 A299636 偏差的三条双向无界猜想，给出同步长段和带对数改进的上界。无穷多个精确零点仍待解决。 |
 
+The [bibliographic correction](paper/mex-triple/README.md) credits a prior proof of qualitative unboundedness. The simultaneous long blocks and the quantitative estimates are the focus here.
+
+[补充文献说明](paper/mex-triple/README.zh.md)列出双向无界的在先证明。本稿重点是同步长段与定量界。
+
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/054eb29c7efd2bc061903f24ee411be9c4f375bd/paper/mex-triple) · [GitHub push 56933402164](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `667ac1d8993a3d4ba4606256224a00bfbb61ad72c5b9d42d95c832574b0319db`
 
 <a id="recaman-sky"></a>

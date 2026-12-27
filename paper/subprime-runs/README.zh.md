@@ -17,6 +17,12 @@ $$
 
 [Guy、Khovanova 和 Salazar 第 4 节](https://arxiv.org/pdf/1207.5099v2#page=7)已经给出了分段、最终互素性和相邻段最大值的四种倍率。本文将那四个倍率相乘，作为比较得到下界 $\log(3/2)/(2\log3)=0.184535\ldots$。新估计记录模三余数并使用十个线性形式。命题 4 的最优性限于放宽的实矩阵不等式系统，不能据此断言有实际整数轨道可以一直重复取等的回路。
 
+## 相关频率估计
+
+**2026 年 12 月 27 日补记。** [素数和与合数和的计数法](https://github.com/lefttosolve2/open-math-agents/blob/8ac22e4b8099151283bad4f7aa8d6a0c796ebd09/reductions/Arxiv.1207.5099.conjecture.R1.lean)及[按最小素因子加权的判据](https://github.com/lefttosolve2/open-math-agents/blob/009180db74e0017b4893fcbcaf8f67c40ed893f2/reductions/Arxiv.1207.5099.conjecture.R2.lean#L275-L302)见 Open Math Agents 仓库，源码分别归于 perturbedmuffin 和 qtyan0721。这里核对了命题，未重编该工程。
+
+由第二个判据的逆否命题可知，非周期轨道的累计得分趋于正无穷。素数和计 9 分，奇合数和至少扣 4 分，偶合数和得零分。因此按本稿分段，累计得分至多为 $13H_N-8N+O(1)$，推出 $\liminf H_N/(2N)\ge4/13$。本稿提高了不区分因子大小时的比例门槛，并加上 $J_N$ 修正。原加权判据还区分了奇合数和的最小素因子。
+
 ## 核验范围
 
 - **精确代数常数。** 正文由特征值导出三个倍率。[certificate.py](checks/certificate.py) 用有理区间检查了 216 种转移、560 个目标行和 1,946 个严格端点不等式。另有五个行向量恒等式在正文中代数证明。脚本核对其矩阵和特征多项式，并核对小数区间和舍入版表格。

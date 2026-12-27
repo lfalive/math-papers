@@ -17,6 +17,12 @@ $$
 
 **是否有无穷多个精确零点仍未解决。** 偏差变号时可能跳过零。条目中另列的特定相邻差值猜想也不在这里的结论内。
 
+## 双向无界的已有证明
+
+**2026 年 12 月 27 日补记。** 首版 PDF 漏引了关于[三条定性结论](https://github.com/lefttosolve2/open-math-agents/blob/21d321ab98407adea6580f4e2d6c0613be961d72/statements/oeis-a299634.lean#L46-L60)的[在先 Lean 证明](https://github.com/lefttosolve2/open-math-agents/blob/21d321ab98407adea6580f4e2d6c0613be961d72/proofs/oeis-a299634.lean)。[同仓库的移植文件](https://github.com/lefttosolve2/open-math-agents/blob/8ac22e4b8099151283bad4f7aa8d6a0c796ebd09/proofs/oeis-a299635.lean#L3-L10)把原证明归于 Robert Leshner。该证明也使用伸缩方程和一个复零点，在 $T=12{,}288$ 处作有限核验。这里查阅了源码，未重编该工程。
+
+本稿的定量结论让三列偏差在**同一连续段**上取同号，在每个充分大的尺度都给出正负两段及段长、幅度的幂次下界。上界另有对数节省。下界的数值部分使用独立的 $X=960{,}000$ 证书。原版 PDF 和日期保留。
+
 ## 证明和有限计算
 
 记 $B(x)$ 为 $b$ 中不超过 $x$ 的项数。由 $c_j$ 和 $3b_j$ 交错排列可得

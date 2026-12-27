@@ -85,7 +85,11 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 
 [Recamán 序列高空游戏的周期轨道与最优可达高度](paper/recaman-sky/README.zh.md)
 
-[First public preprint · 首次公开预印本](paper/recaman-sky/paper.pdf) · 2026-12-27
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/5d11679c1f8beea3e49cd833bdc04076e76d2e3a/paper/recaman-sky/paper.pdf) | 2026-12-27 | [17:03:12](https://github.com/lfalive/math-papers/commit/5d11679c1f8beea3e49cd833bdc04076e76d2e3a) | 17:03:14 | In the high-altitude game positive speed is equivalent to a periodic forced orbit of positive drift. If it occurs, $R(n+p)=R(n)+h$ eventually. The sign of the speed and both Recamán limits remain open.<br>高空游戏中正速度等价于正漂移的强制周期轨道存在，此时最终有 $R(n+p)=R(n)+h$。速度是否为正及原序列的两个极限仍未解决。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/5d11679c1f8beea3e49cd833bdc04076e76d2e3a/paper/recaman-sky) · [GitHub push 56924659883](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `9898d62c31953f7dfbed6e902da7034324ddd21b8923afe4247ebcd4ef434995`
 
 <a id="twin-selections"></a>
 

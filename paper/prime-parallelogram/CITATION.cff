@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "First preprint and v2 on 27 December 2026. See VERSIONS.md for the PDF history."
+message: "First preprint, v2 and v3 on 27 December 2026. See VERSIONS.md for the PDF history."
 type: dataset
-version: "2"
+version: "3"
 date-released: 2026-12-27
 title: "Manuscript and checks for The parallelogram equation on prime pairs"
 authors:
@@ -18,4 +18,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/72e09c1ed6b98336cf65fd6b0ddc502142614562/paper/prime-parallelogram/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-parallelogram/paper.pdf"

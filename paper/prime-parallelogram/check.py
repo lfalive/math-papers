@@ -105,6 +105,47 @@ def test_initial_values():
     print("Two polynomial identities and both branches through 17.")
 
 
+def test_odd_pairs():
+    """Read the elimination table and compare formal coefficients."""
+    from collections import defaultdict
+    text = Path(__file__).with_name("Odd.tex").read_text(encoding="utf-8")
+    block = text.split(r"\midrule")[1].split(r"\bottomrule")[0]
+    rows = []
+    for s in block.strip().splitlines():
+        require(s.endswith("\\\\"), s)
+        xs = list(map(int, s[:-2].split("&")))
+        require(len(xs) == 12, s)
+        rows.extend((xs[:6],xs[6:]))
+    require(len({tuple(row[:2]) for row in rows}) == len(rows) == 16, "odd tests")
+    mon = {6:(2,3), 10:(2,5), 14:(2,7), 24:(3,8)}
+    sums = [defaultdict(int) for _ in range(4)]
+    for p,q,*weights in rows:
+        require(p > q > 2 and prime(p) and prime(q), (p,q))
+        for w,terms in zip(weights,sums):
+            for k,c in ((p+q,1),(p-q,1),(p,-2),(q,-2)):
+                terms[mon.get(k,(k,))] += c*w
+    expected = [
+        {(5,):2,(2,3):-1,(2,):1,(3,):-2},
+        {(4,):2,(2,5):1,(2,):1,(3,):-4,(5,):-4},
+        {(2,7):1,(2,):3,(3,):-8,(4,):4,(5,):-8},
+        {(3,8):1,(2,):11,(3,):-20,(4,):10,(5,):-24}
+    ]
+    for terms,target in zip(sums,expected):
+        require({k:v for k,v in terms.items() if v} == target, (terms,target))
+    # After substitution the degrees in a,b are at most 3 and 2.
+    for a in map(Q,range(4)):
+        for b in map(Q,range(3)):
+            d = (a*b-a+2*b)/2
+            c = (-a*d-a+4*b+4*d)/2
+            e = (a*d+c-2*b)/2
+            h = 2*d+2*b-a
+            A = a*e+3*a-8*b+4*c-8*d
+            B = b*h+11*a-20*b+10*c-24*d
+            require(8*A == a*(a-4)*(a+2)*(b-1), (a,b))
+            require(-2*B == (5*a*a-2*a*b+16*a-8*b)*(b-1), (a,b))
+    print("Sixteen odd pairs, four linear combinations and two polynomial identities.")
+
+
 def test_bounds():
     require(sum(prime(n) for n in range(2, 101)) == 25, "prime count")
     require(Q(25, M) + Q(1, 198) < Q(1, 128), "reciprocal sum")
@@ -142,6 +183,7 @@ def test_local_types():
 
 if __name__ == "__main__":
     test_initial_values()
+    test_odd_pairs()
     test_table()
     test_bounds()
     test_local_types()

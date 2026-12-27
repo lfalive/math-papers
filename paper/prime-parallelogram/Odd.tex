@@ -1,0 +1,211 @@
+\newpage
+\section{What changes if both primes must be odd?}\label{odd}
+Return to multiplicative $f:\N\to\C$ with $f(1)=1$. We now impose
+\eqref{pe} only for primes $p>q>2$. Call $p+q$ and $p-q$ the
+\emph{endpoints} of such a pair and let $\mathcal E$ be the set
+of all these endpoints. The results of this section first appear in v3.
+
+\begin{thm}\label{oddclass}
+The multiplicative solutions for distinct odd primes are precisely
+the following.
+\begin{enumerate}
+ \item $Q(n)=n^2$.
+ \item For an arbitrary $a\in\C$, the function
+ \[
+ F_a(n)=\begin{cases}
+ 1& n\text{ odd},\\
+ a& n\equiv2\pmod4,\\
+ 4-a&4\mid n.
+ \end{cases}
+ \]
+ \item $E(n)=e_2(n)e_3(n)$, where $e_r(n)=-r$ if $r\mid n$
+ and $e_r(n)=1$ otherwise.
+ \item All multiplicative functions vanishing at every prime and
+ on $\mathcal E$. We call this case degenerate.
+\end{enumerate}
+If $f(0)=0$ and one odd diagonal test is added, the solutions are
+$Q,F_4$ and the degenerate functions. They pass every odd diagonal test.
+\end{thm}
+
+All the listed functions are multiplicative. For $F_a$ the two
+endpoint values sum to $4$ since exactly one endpoint is divisible by
+four. For $E$, when $q=3$ neither endpoint is a multiple of three.
+Both sides are then $-4$. Otherwise precisely one endpoint is a
+multiple of three, and both sides are $4$. The other cases are
+immediate. At an odd prime $p$ the diagonal equation is
+$(f(2)-4)f(p)=0$, giving the stated restriction.
+
+\begin{cor}\label{single}
+Given all strict odd tests, the single test $(3,2)$ is sufficient
+and necessary to recover Theorem~\ref{mult} among tests with $q=2$.
+This holds both without diagonal tests and with $f(0)=0$ and any
+nonempty set of diagonal tests.
+\end{cor}
+\begin{proof}
+The test reads $f(5)+1=2f(3)+2f(2)$. In the list above this leaves
+only $Q$ and $F_0=T$. Apply Theorem~\ref{mult} for the diagonal.
+Conversely, the indicator of $\{1\}$ passes every test except
+$(3,2)$, even with all diagonals imposed, since only this pair of
+primes has difference one. Without diagonals even the nowhere-zero
+model $E$ passes all the other tests. For $p>3$ exactly one of
+$p\pm2$ is divisible by three, and both sides equal $-2$.
+\end{proof}
+
+\newpage
+\subsection*{Elimination using sixteen pairs}
+We prove the necessity in Theorem~\ref{oddclass}.
+Write $a,b,c,d,e,h$ for $f$ at $2,3,4,5,7,8$, respectively.
+For a pair $(p,q)$ write $H_{pq}=f(p+q)+f(p-q)-2f(p)-2f(q)$.
+The following table gives coefficients for four linear combinations
+of the $H_{pq}$. For each letter add the contributions from both
+halves of the table.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{\qquad}rrrrrr@{}}
+\toprule
+$p$&$q$&$D$&$C$&$A$&$B$&$p$&$q$&$D$&$C$&$A$&$B$\\
+\midrule
+5 & 3 & 1 & 2 & 4 & 15 & 13 & 5 & -1 & -1 & -2 & -8\\
+7 & 3 & -1 & 1 & 1 & 0 & 17 & 5 & 0 & 1 & 1 & 4\\
+11 & 3 & 0 & -1 & -1 & -5 & 19 & 5 & 0 & 1 & 2 & 6\\
+13 & 3 & 1 & 1 & 1 & 5 & 11 & 7 & 1 & 1 & 2 & 8\\
+17 & 3 & 0 & 0 & 0 & -1 & 13 & 7 & 0 & 0 & 0 & 1\\
+19 & 3 & 0 & -1 & -1 & -4 & 17 & 7 & 0 & -1 & -2 & -5\\
+7 & 5 & 0 & -1 & -1 & -4 & 19 & 11 & 0 & 0 & -1 & -2\\
+11 & 5 & -1 & 0 & 0 & -1 & 17 & 13 & 0 & 0 & 1 & 2\\
+\bottomrule
+\end{tabular}
+\end{center}
+Substituting $f(6)=ab$, $f(10)=ad$, $f(14)=ae$, $f(24)=bh$,
+the combinations are
+\begin{align*}
+ D&=2d-ab+a-2b,& C&=2c+ad+a-4b-4d,\\
+ A&=ae+3a-8b+4c-8d,& B&=bh+11a-20b+10c-24d.
+\end{align*}
+They all vanish. The tests $(7,3),(5,3)$ give
+$2e=ad+c-2b$ and $h=2d+2b-a$. Substituting these and solving
+$D=C=0$ for $d,c$ in that order yields
+\begin{align*}
+ 8A&=a(a-4)(a+2)(b-1)=0,\\
+ -2B&=(5a^2-2ab+16a-8b)(b-1)=0.
+\end{align*}
+Hence $b=1$ or $(a,b)$ is $(4,9),(-2,-3)$ or $(0,0)$.
+
+\paragraph{The degenerate case.}
+If $a=b=0$, the same relations give $c=d=e=h=0$. The tests
+$(11,3),(13,5),(17,3)$ then give zero at $11,13,17$ using
+$14=2\cdot7$, $18=2\cdot9$, $20=4\cdot5$.
+For any prime $p>17$, take $r\in\{3,5,7,17\}$ with
+$p+r\equiv4\bmod8$. Then $p-r\equiv2\bmod4$.
+Since $f(4)=f(2)=0$, both endpoints have value zero. The test
+$(p,r)$ gives $f(p)=0$. For every odd pair one endpoint is twice
+an odd number and has value zero. Thus the equation forces zero at
+the other endpoint too. This proves the fourth case.
+
+\newpage
+\subsection*{Extending the three nondegenerate cases}
+According to the values of $a,b$, take $g=F_a,Q$ or $E$ with
+$g(2)=a$ and $g(3)=b$. The computation on the preceding page
+gives $f=g$ at $4,5,7,8$. In all three cases $g$ is nonzero on
+odd numbers and at least one of $g(2),g(4)$ is nonzero.
+
+\paragraph{Through seventeen.}
+Use the following tests in order, with the indicated new argument.
+\[
+\begin{array}{c|rrrr}
+ (p,q)&(11,3)&(11,5)&(17,3)&(13,3)\\
+ \hline
+ \text{argument}&11&16&17&13
+\end{array}
+\]
+All other arguments are known from earlier steps and multiplicativity.
+For $9$, if $a\ne0$, the test $(11,7)$ gives agreement at $18$,
+so cancel $a$. If $a=0$, the test $(19,3)$ first gives agreement at
+$19$, since $22=2\cdot11$. Then $(19,17)$ gives agreement at
+$36$, so cancel $c\ne0$. This proves $f=g$ through $17$.
+
+\paragraph{Through $M=10\,000$.}
+The induction of Lemma~\ref{finite} still works. For odd higher
+prime powers $n$ use the $2n$ column when $a\ne0$ and the $4n$
+column otherwise. In the former case agreement at $p+q=2n$ allows
+cancellation of $a$, and in the latter we cancel $c$. To obtain
+agreement at $t=p,q$ for $t>17$, use $t+r\equiv4\bmod8$ in the
+first case and $t-r\equiv4\bmod8$ in the second, exactly as in that
+lemma. All the tests in this induction use odd primes.
+
+\paragraph{Primes and admissible arguments.}
+Lemma~\ref{prime} also uses only odd primes. The proof following
+Lemma~\ref{power} therefore gives $f=g$ on every prime, hence on
+every admissible integer. To treat $n=\ell^j>M$ with $j\ge2$ we
+can apply Lemma~\ref{power} as before if $\ell=2$ or $c\ne0$.
+Indeed $g(u)\ne0$ for odd $u$. Only the case of $n$ odd and
+$c=0$ needs a different progression.
+
+\paragraph{Changing the progression.}
+Here $a\ne0$. Choose $q\ne\ell$ from $\{3,7\}$ if $n\equiv1\bmod4$
+and from $\{5,13\}$ otherwise. Take
+\[
+ p\equiv 2n-q\pmod{8\ell n}.
+\]
+This class is reduced. We have $p+q=2nu$ with
+$u\equiv1\bmod 4\ell$ and $p-q\equiv4\bmod8$. As in the proof of
+Lemma~\ref{power}, avoiding the classes $\pm q\bmod D_r$ for primes
+$r\nmid 8\ell n$, $r\ne q$, gives arbitrarily large primes $p$
+with $u$ admissible. Thus the two functions agree at $p,q,u$, and
+both vanish at $p-q$ by $c=0$. The test gives agreement at $2nu$.
+Cancelling $a g(u)\ne0$ gives agreement at $n$. This completes
+the proof of Theorem~\ref{oddclass}. \hfill$\square$
+
+\newpage
+\subsection*{Exactly which values must vanish?}
+
+In case 4 of Theorem~\ref{oddclass}, all primes have value zero,
+as does $4=7-3$. We can specify a function by its prime-power values.
+Write $2^j u$ with $u$ odd. For $j=1,2$ such an argument already
+has value zero. Thus the only further conditions on the higher
+prime-power values are
+\[
+ f(2^j)f(u)=0\qquad
+ (j\ge3,\ u\text{ odd},\ 2^j u\in\mathcal E).
+\]
+In particular we can assign all odd higher prime powers freely
+if we put zero on every positive power of two. The next result
+describes the freedom at any \emph{one} argument without prescribing
+the other values.
+
+A divisor $d$ of $n$ is \emph{unitary} if $(d,n/d)=1$.
+Equivalently it is obtained by taking some subset of the exact
+prime powers in the factorization of $n$.
+
+\begin{prop}\label{forced}
+For $n\ge1$ the following statements are equivalent.
+\begin{enumerate}
+ \item Every multiplicative solution for distinct odd primes
+ satisfying $f(2)=f(3)=0$ has $f(n)=0$.
+ \item Some unitary divisor of $n$ is prime or belongs to
+ $\mathcal E$.
+\end{enumerate}
+In particular, for $j\ge2$, the value at $2^j$ is forced to be zero
+in this branch if and only if $2^j$ is a sum or a difference of
+two distinct odd primes.
+\end{prop}
+
+\begin{proof}
+For a divisor as in the second statement, the classification
+gives $f(d)=0$ and multiplicativity gives $f(n)=0$.
+Conversely, suppose there is no such divisor. Put
+\[
+ w_n(t)=\ind_{\{t\text{ is a unitary divisor of }n\}}.
+\]
+For coprime $u,v$, the product $uv$ is a unitary divisor of $n$
+precisely when both factors are. Thus $w_n$ is multiplicative with
+$w_n(1)=1$. It vanishes at all primes and on $\mathcal E$ by
+assumption, and $w_n(n)=1$. This proves the equivalence.
+For $n=2^j$, $j\ge2$, the only unitary divisors are $1,n$.
+Neither is prime, and $1$ is not an endpoint.
+\end{proof}
+
+For example $9$ can have a nonzero value since it is odd and its
+only prime divisor is not unitary. In contrast every degenerate
+solution vanishes at $45$ because $5$ is a unitary divisor.
+The test at powers of two involves a union of two representation
+conditions. It does not assert that every such power occurs as a sum.

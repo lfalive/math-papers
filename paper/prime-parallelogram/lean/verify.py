@@ -28,7 +28,17 @@ CHECK = {
     "PBounds": "Sift.eighthRoot Sift.root_log Sift.error_budget Sift.large_avoid",
     "PPrime": "Sift.pool_one Sift.dyadic_pi Sift.moderate Sift.prime_choice Sift.prime_step",
     "PProgression": "Sift.even_totient Sift.pool_pnt Sift.eventual_mass Sift.progression",
-    "PLift": "Sift.scale_cover Sift.scale_four Sift.cover_factor Sift.power_data Sift.lift_residue Sift.good_of_lift Sift.lift_large Sift.power_step strict_solutions with_one_diagonal all_pairs"
+    "PLift": "Sift.scale_cover Sift.scale_four Sift.cover_factor Sift.power_data Sift.lift_residue Sift.good_of_lift Sift.lift_large Sift.power_step strict_solutions with_one_diagonal all_pairs",
+    "OStart": "OddPairs.initial",
+    "OModels": "OddPairs.square_law OddPairs.flat_odd OddPairs.flat_mul OddPairs.flat_law OddPairs.mark_mul OddPairs.exotic_law",
+    "OSeed": "OddPairs.atSum OddPairs.atDiff OddPairs.atLeft OddPairs.atMul OddPairs.remove OddPairs.seed OddPairs.agreeOnFactors",
+    "OFirst": "OddPairs.Match.base OddPairs.timesTwo OddPairs.timesFour OddPairs.vanishing OddPairs.extendPrime OddPairs.factor_data OddPairs.firstBlock OddPairs.onGood OddPairs.onPrimes",
+    "OTwice": "OddPairs.choose_anchor OddPairs.twice_large",
+    "OExtend": "OddPairs.Match.small OddPairs.matching_sum OddPairs.Match.agree",
+    "OZero": "OddPairs.vanish_at_odd_primes OddPairs.degenerate OddPairs.Degenerate.pair",
+    "OClass": "OddPairs.identify OddPairs.classification OddPairs.Agrees.pair OddPairs.strict_iff OddPairs.one_diagonal OddPairs.all_iff",
+    "OBlock": "OddPairs.block_one OddPairs.block_mul OddPairs.witness_mul OddPairs.Degenerate.zero OddPairs.forced_zero OddPairs.block_prime_power OddPairs.dyadic_iff",
+    "OSingle": "OddPairs.Agrees.strict OddPairs.single_pair OddPairs.single_and_diagonal OddPairs.exotic_except OddPairs.exotic_fails OddPairs.unit_counterexample"
 }
 
 

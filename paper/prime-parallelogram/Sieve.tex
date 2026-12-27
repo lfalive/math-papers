@@ -2,7 +2,7 @@
 \appendix
 \section{The sieve used in the formal proof}\label{formal}
 
-The \href{https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf}{first preprint} established Theorem~\ref{mult} on paper. Its Lean proof used two inputs, \texttt{PrimeStep} and \texttt{PowerStep}. This revision proves both in Lean. We give the details because the formal argument takes a different route through the prime estimates. The only prime-counting results imported are an elementary Chebyshev bound and the prime number theorem for a fixed progression.
+The \href{https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf}{first preprint} established Theorem~\ref{mult} on paper. Its Lean proof used two inputs, \texttt{PrimeStep} and \texttt{PowerStep}. The \href{https://github.com/lfalive/math-papers/blob/72e09c1ed6b98336cf65fd6b0ddc502142614562/paper/prime-parallelogram/paper.pdf}{second preprint} proved both in Lean. We give the details because the formal argument takes a different route through the prime estimates. The only prime-counting results imported are an elementary Chebyshev bound and the prime number theorem for a fixed progression.
 
 \subsection*{A uniform upper bound in one residue class}
 Fix integers $x>1$ and $z=\lfloor x^{1/8}\rfloor$. For a modulus $w\ge1$ take a positive integer $k$ divisible by all prime divisors of $w$. Write $\mathcal D=\{d\le z:d\text{ squarefree},\ (d,k)=1\}$ with $d\ge1$, and set

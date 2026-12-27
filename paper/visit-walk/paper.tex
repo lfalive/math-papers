@@ -1,0 +1,235 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Return times for a walk with jumps given by visit counts},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} INTEGER SEQUENCES \enspace / \enspace RETURN TIMES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\linespread{1.08}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}Return times for a walk with jumps\\given by visit counts\par}
+\medskip
+{\large lfalive}\hfill{\small First draft and first public preprint, 27 December 2026}
+\medskip
+
+\textbf{Abstract.}
+For the walk of Ferudun in OEIS A399658 we prove that the $n$th
+return to the origin takes $n^2+O(n\log n)$ jumps. We express the
+return time as the minimum size of a family of sets closed under
+doubling at successive odd moduli. A binary digit argument bounds
+the number of missing sites across all layers. The conjectured
+linear error remains open.
+
+\section{The walk and its return times}
+
+Start at $0$ on the integer line. On visit $j$ to $x$, move to
+$x-j$ if $x>0$ and to $x+j$ otherwise. Write $a(n)$ for the number
+of jumps up to the $n$th return to zero. We count the initial visit
+as $a(0)=0$. Only a landing counts as a return. For example, the
+jump from $1$ to $-1$ in the first six steps
+\[
+  0,\ 1,\ 0,\ 2,\ 1,\ -1,\ 0
+\]
+passes over zero, so $a(1)=2$ and $a(2)=6$.
+
+Ferudun \cite{oeis} records the bounds
+\[
+ n+\lfloor(n+1)^2/4\rfloor
+ \le a(n)\le n^2-n+\ord_{2n+1}(2)\le n(n+1),
+\]
+where $\ord_q(2)$ is the multiplicative order of $2$ modulo $q$.
+The same entry asks whether $a(n)\ge n^2-5n$ for every $n\ge1$.
+Our lower bound gives the leading term with coefficient one.
+
+\begin{thm}\label{main}
+Let $z(j)$ count the zeros in the binary expansion of $j$ written
+without leading zeros, with $z(0)=0$. For $n\ge1$,
+\[
+ 0\le n(n+1)-a(n)\le\sum_{0\le j<2n}z(j)
+ \le n\lceil\log_2 n\rceil.
+\]
+In particular $a(n)>n^2-n\log_2 n$ and $a(n)/n^2\to1$.
+\end{thm}
+
+For $n=2^k$, pairing even and odd indices gives the sharper
+digit sum $(k-1)2^k+1$. The logarithmic factor in the estimate
+therefore persists even at powers of two. Removing it will require
+more information about which sites are forced into the walk.
+
+\newpage
+\section{A permutation on each layer}
+
+Put $r(x)=\max(-x,x-1)$. Label the $j$th departure from $x$ by
+$m=r(x)+j$. The sites admitting label $m$ form the interval
+$I_m=[1-m,m]\cap\Z$, and the departure sends $x$ to
+\[
+ T_m(x)=
+ \begin{cases}
+ 2x+m&\text{if }x\le0,\\
+ 2x-m-1&\text{if }x>0.
+ \end{cases}
+\]
+In coordinates $x+m\in\{1,\ldots,2m\}$ this is doubling modulo $2m+1$.
+In particular $T_m$ permutes $I_m$, including the sites whose
+coordinates are nonunits. Each pair $(m,x)$ can be used only once.
+Consequently all arrivals at a given site have distinct labels.
+
+\begin{lem}\label{closed}
+The $n$th return occurs within $n(n+1)$ jumps. By that time
+every departure has label at most $n$. The sets $C_m$ of sites
+that have departed with label $m$ satisfy
+\begin{equation}\label{cover}
+ C_m\subseteq I_m,\quad T_m(C_m)=C_m,\quad
+ 0\in C_n,\quad C_{m+1}\cap I_m\subseteq C_m ,
+\end{equation}
+where the last condition is imposed for $1\le m<n$.
+\end{lem}
+
+\begin{proof}
+Consider the first departure with label greater than $n$.
+Such a departure occurs because the first $n$ layers have only
+$\sum_{m=1}^n 2m=n(n+1)$ pairs. If it were at $x\ne0$, the walk
+would have arrived there one more time than it had departed.
+The latest arrival would give $r(x)<n$. The preceding departures
+would already have used the $n-r(x)$ labels $r(x)+1,\ldots,n$.
+This leaves too few distinct labels for the arrivals. Thus the
+first larger label occurs at zero, on departure $n+1$.
+
+Stop just before that departure. At every site, arrivals and
+departures are now equal in number. Departures there have consecutive
+labels starting at $r(x)+1$. We show by induction on $m$ that
+$T_m(C_m)=C_m$. An arrival of label $m$ at $x\notin C_m$ would
+find that all departures from $x$ in the stopped walk have smaller
+labels. By induction each of those labels also gives an arrival
+there, leaving the arrival of label $m$ in excess. Hence
+$T_m(C_m)\subseteq C_m$, with equality by injectivity. The other
+conditions follow from the departure labels.
+\end{proof}
+
+\newpage
+\section{The least family and its complement}
+
+Call any family satisfying \eqref{cover} a cover. In a fixed layer,
+one can fill out an entire cycle from any of its sites. A filled
+site in two consecutive intervals can also be carried down one layer.
+
+\begin{thm}\label{minimum}
+The family of actual departures is contained in every cover,
+layer by layer. In particular
+\[
+ a(n)=\min_{C\ \mathrm{a\ cover}}\ \sum_{m=1}^n |C_m|.
+\]
+Equivalently, $n(n+1)-a(n)$ is the maximum of $\sum_{m=1}^n|A_m|$
+over families satisfying
+\begin{equation}\label{gaps}
+ A_m\subseteq I_m,\quad T_m(A_m)=A_m,\quad
+ 0\notin A_n,\quad A_m\subseteq A_{m+1}\quad(m<n).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Fix a cover $C$. Induct over the departures before the $n$th
+return. All departures from zero belong to the cover by downward
+closure from $0\in C_n$. At the $j$th departure from $x\ne0$,
+there have already been $j$ arrivals there. Each arrived from
+a departure in the cover by induction. By invariance, these give
+$j$ distinct layers of the cover containing $x$. One of them has
+index at least $r(x)+j$. Downward closure puts $x$ in layer
+$r(x)+j$, as required.
+
+The actual family is a cover by Lemma~\ref{closed}. Counting its
+pairs gives the minimum. Taking complements $A_m=I_m\setminus C_m$
+gives \eqref{gaps}, since $T_m$ is a permutation.
+\end{proof}
+
+For example, at $n=8$ the top layer must contain the cycle of zero
+\[
+ 0,\ 8,\ 7,\ 5,\ 1,\ -7,\ -6,\ -4
+\]
+in the original coordinates. Carrying these sites down and taking their
+cycles forces all but two sites in layer $7$. Repeating this operation
+at layer $6$ forces all twelve sites.
+The gaps in layer $7$ form the two-cycle $\{-2,3\}$. All lower
+layers are full, giving $a(8)=72-8-2=62$.
+
+More generally, start with the cycle of zero in layer $n$. At each
+lower layer $m$, take precisely the cycles meeting $C_{m+1}\cap I_m$.
+This produces a cover contained in every cover, so it computes
+the walk's return time. By Lemma~\ref{digit}, every layer with
+$m\le n-\lceil\log_2 n\rceil$ is full, since positive integers
+below $2n$ have at most $\lceil\log_2 n\rceil$ binary zeros. Thus
+with one scan of the cycles at each remaining layer we can compute
+$a(n)$ in $O(n\log n)$ operations on $O(\log n)$-bit words, using
+$O(n)$ words of storage.
+
+The extremal problem separates the conjecture from the time order
+of the walk. The inequality $a(n)\ge n^2-5n$ is equivalent to a
+bound of $6n$ on the total size of every family in \eqref{gaps}.
+
+\newpage
+\section{The cost of a binary zero}
+
+\begin{lem}\label{digit}
+In any cover, if $0\le j<2m$ and $m+z(j)\le n$ then $m-j\in C_m$.
+\end{lem}
+
+\begin{proof}
+Use strong induction on $j$ for all layers at once. If $j=0$,
+then $0\in C_m$ and $T_m(0)=m$. For odd $j=2i+1$ we have
+$0\le i<m$ and $z(i)=z(j)$. Apply induction in the same layer
+and use $T_m(m-i)=m-j$. For even $j=2i>0$ we have
+$z(i)=z(j)-1$. Induction in layer $m+1$ puts $(m+1)-i$ in
+$C_{m+1}$. Its image is $m-j\in I_m$, so we may descend one layer.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each $j<2n$, the site $m-j$ can be missing only in layers
+$m>n-z(j)$ in which it lies in $I_m$. Thus it contributes at most
+$z(j)$ to the total loss. Apply Theorem~\ref{minimum}.
+
+Write $S(k)=\sum_{0\le j<k}z(j)$. Pairing consecutive even and odd
+indices gives, for $k\ge1$,
+\[
+ S(2k)=2S(k)+k-1,\qquad S(2k+1)=S(k)+S(k+1)+k .
+\]
+The second identity holds also at $k=0$. We claim $2S(k)\le kd$
+for $0\le k\le2^{d+1}$. At $d=0$ the three sums vanish. For
+the induction step, let $k\le 2^{d+2}$ and split $k$ into halves,
+rounded down and up. Both are at most $2^{d+1}$. The identities
+bound twice the sum by $kd+2\lfloor k/2\rfloor\le k(d+1)$.
+For $n=2^h$, iterating the even recurrence gives
+$S(2n)=(h-1)2^h+1$. In general, taking $k=2n$ and $d=\lceil\log_2 n\rceil$ gives the result.
+The strict lower bound uses $\lceil u\rceil<u+1$, and the limit
+follows on dividing by $n^2$.
+\end{proof}
+
+\textbf{Verification.}
+The accompanying Lean proofs establish both the extremal formulas
+and the bounds, including the limit, using the indexing convention
+of \cite{formal}. The computation cost in Section~3 is a separate
+paper argument. OpenAI Codex assisted with the mathematics, writing
+and verification.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} A. Ferudun, \href{https://oeis.org/A399658}{OEIS A399658},
+\emph{The On-Line Encyclopedia of Integer Sequences}, 2026.
+\href{https://github.com/oeis/oeisdata/blob/539e9c691cf8155b3c1aee211f57bd15f6acab75/seq/A399/A399658.seq}{Entry with bounds and conjecture}.
+\bibitem{formal} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjectures/OEIS/399658.lean}{\emph{Return times for a walk with jumps determined by visit counts}},
+Formal Conjectures, 2026.
+\end{thebibliography}
+\end{document}

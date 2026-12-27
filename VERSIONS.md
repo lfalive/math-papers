@@ -10,11 +10,11 @@ For a citation, use the paper’s citation file, the version containing the resu
 
 [All topics](README.md#papers) · [中文索引](README.md#chinese)
 
-[Integer sets and additive sequences / 整数集与加法序列](#topic-sets) · [Discrete geometry / 离散几何](#topic-geometry) · [Sieves and Fourier analysis / 筛法与傅里叶分析](#topic-sieves) · [Quadratic rings / 二次整数环](#topic-quadratic) · [Probability and graph theory / 概率与图论](#topic-graphs) · [Sidon selections and Golomb rulers / Sidon 选点与哥隆尺](#topic-rulers) · [Goldbach representations / 哥德巴赫表示](#topic-goldbach)
+[Integer sets and sequences / 整数集与序列](#topic-sets) · [Discrete geometry / 离散几何](#topic-geometry) · [Sieves and Fourier analysis / 筛法与傅里叶分析](#topic-sieves) · [Quadratic rings / 二次整数环](#topic-quadratic) · [Probability and graph theory / 概率与图论](#topic-graphs) · [Sidon selections and Golomb rulers / Sidon 选点与哥隆尺](#topic-rulers) · [Goldbach representations / 哥德巴赫表示](#topic-goldbach)
 
 <a id="topic-sets"></a>
 
-## Integer sets and additive sequences · 整数集与加法序列
+## Integer sets and sequences · 整数集与序列
 
 [Reading guide](topics/sets.md) · [中文导读](topics/sets.md#chinese) · [All topics](#topics)
 
@@ -88,6 +88,14 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) | 2026-12-19 | [10:39:43](https://github.com/lfalive/math-papers/commit/95d1968fe03a5b2aac5c91d9090cbb3359562376) | 10:39:51 | For injective coordinate lists, $32s^5 2^s+1$ choices give distinct subset sums in both coordinates. The exponential base is sharp.<br>两坐标在各表内均单射时，$32s^5 2^s+1$ 项可使两列各自的子集和互异，指数底数最优。 |
+
+<a id="visit-walk"></a>
+
+### [Return times for a walk with jumps given by visit counts](paper/visit-walk/README.md)
+
+[按访问次数跳跃的整数游走何时回到零](paper/visit-walk/README.zh.md)
+
+[First public preprint · 首次公开预印本](paper/visit-walk/paper.pdf) · 2026-12-27
 
 <a id="topic-geometry"></a>
 

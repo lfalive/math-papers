@@ -20,6 +20,12 @@ An infinite construction exceeds $2.0661062616$. A shorter witness crosses Yang�
 
 [PDF](../paper/a-sequence/paper.pdf) (4 pages) · [LaTeX](../paper/a-sequence/paper.tex) · [Lean](../paper/a-sequence/lean/) · [Checks](../paper/a-sequence/checks/) · [Versions](../VERSIONS.md#a-sequence)
 
+### [Oscillations in Kimberling’s complementary sequences A299634, A299635 and A299636](../paper/mex-triple/README.md)
+
+We prove Kimberling’s three conjectures that $a_n-11n/3$, $b_n-11n/6$ and $c_n-11n/2$ are unbounded in both directions. Each sufficiently large interval $[M/10,M]$ contains blocks of both signs of length at least $M^{0.999997}$, with all three deviations taking the same sign on each block. The upper and lower exponents for their magnitude differ by less than $0.000003$. The proof uses an integer certificate for a finite Mellin integral. Infinitely many exact zeros remain unproved.
+
+[PDF](../paper/mex-triple/paper.pdf) (9 pages) · [LaTeX](../paper/mex-triple/paper.tex) · [Lean](../paper/mex-triple/lean/) · [Checks](../paper/mex-triple/checks/) · [Versions](../VERSIONS.md#mex-triple)
+
 ### [Periodic orbits and optimal reach in the high-altitude game for Recamán’s sequence](../paper/recaman-sky/README.md)
 
 Positive speed in [Chardine’s game](https://arxiv.org/abs/2612.03291v1) is equivalent to a periodic forced walk of positive drift. If it occurs, the maximum reachable height satisfies $R(n+p)=R(n)+h$ for all sufficiently large $n$. The existence of positive speed remains open.
@@ -67,6 +73,12 @@ On a positive orbit without an eventual period, the lower density of primes amon
 无限构造的倒数和超过 $2.0661062616$，短构造在第 326 项超过杨仕椿提出的 $2.0660$。这两个下界均已用 Lean 验证，精确上确界仍未知。
 
 [PDF](../paper/a-sequence/paper.pdf) (4 页) · [源码](../paper/a-sequence/paper.tex) · [Lean](../paper/a-sequence/lean/) · [复核](../paper/a-sequence/checks/) · [版本](../VERSIONS.md#a-sequence)
+
+### [Kimberling 互补数列 A299634、A299635 与 A299636 的同步振荡](../paper/mex-triple/README.zh.md)
+
+证明 Kimberling 的三条双向无界猜想。偏差 $a_n-11n/3$、$b_n-11n/6$、$c_n-11n/2$ 在每个充分大的区间 $[M/10,M]$ 内都有同正和同负的连续段，两段长度至少 $M^{0.999997}$。振幅增长指数的上下界之差小于 $0.000003$。证明使用有限 Mellin 积分的整数证书。是否有无穷多个精确零点仍未解决。
+
+[PDF](../paper/mex-triple/paper.pdf) (9 页) · [源码](../paper/mex-triple/paper.tex) · [Lean](../paper/mex-triple/lean/) · [复核](../paper/mex-triple/checks/) · [版本](../VERSIONS.md#mex-triple)
 
 ### [Recamán 序列高空游戏的周期轨道与最优可达高度](../paper/recaman-sky/README.zh.md)
 

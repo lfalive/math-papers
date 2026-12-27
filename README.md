@@ -4,11 +4,11 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 24 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 25 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
-| [Integer sets and sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal and subset sums, Recamán’s game, return times and subprime sequences | 6 |
+| [Integer sets and sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal and subset sums, complementary sequences, Recamán’s game, return times and subprime sequences | 7 |
 | [Discrete geometry](topics/geometry.md) | Sharp Euclidean tour bounds in the cube and odd scalar projections of stacks | 2 |
 | [Sieves and Fourier analysis](topics/sieves.md) | Even moments on sifted sets, binary cubes and prime Hankel matrices | 3 |
 | [Quadratic rings](topics/quadratic.md) | Prime determinants and additive representations in quadratic rings | 2 |
@@ -20,11 +20,11 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 
 ## 中文索引
 
-按方向查阅 24 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 25 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
-| [整数集与序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和、子集和恢复、Recamán 高空游戏、回零时间与次素数列 | 6 |
+| [整数集与序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和、子集和恢复、互补数列、Recamán 高空游戏、回零时间与次素数列 | 7 |
 | [离散几何](topics/geometry.md#chinese) | 单位立方体的巡回幂和界、平面点集的多层堆叠与奇数投影 | 2 |
 | [筛法与傅里叶分析](topics/sieves.md#chinese) | 筛集上的偶次矩、异或立方体与素数 Hankel 矩阵 | 3 |
 | [二次整数环](topics/quadratic.md#chinese) | 二次整数环中的素行列式与加法表示 | 2 |
@@ -66,6 +66,9 @@ python paper/cyclic-representatives/checks/exact.py
 lake env lean paper/a-sequence/checks/Check.lean
 python paper/a-sequence/checks/compare.py
 python paper/a-sequence/checks/verify.py
+lake env python -B paper/mex-triple/checks/Replay.py --replay
+python -B paper/mex-triple/checks/certificate.py
+python -B paper/mex-triple/checks/prefix.py
 lake env python -B paper/recaman-sky/checks/Replay.py --replay
 python -B paper/recaman-sky/checks/Intervals.py 14
 lake env python -B paper/visit-walk/checks/Replay.py --replay

@@ -1,0 +1,528 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Oscillations in Kimberling's complementary sequences A299634, A299635 and A299636},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} INTEGER SEQUENCES \enspace / \enspace COMPLEMENTARY SYSTEMS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\err}{\mathcal E}
+\linespread{1.06}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}Oscillations in Kimberling's complementary\\sequences A299634, A299635 and A299636\par}
+\medskip
+{\large lfalive}\hfill{\small First draft and first public preprint, 27 December 2026}
+\medskip
+
+\textbf{Abstract.}
+We prove three conjectures of Clark Kimberling on deviations from
+linear growth in a partition of the positive integers. All three
+deviations are unbounded in both directions. The upper and lower
+exponents we obtain differ by less than $0.000003$. A counting
+function satisfies a dilation equation with error bounded by nine.
+At a complex root of the characteristic equation we use a finite
+Mellin integral to detect oscillation. An integer computation
+certifies the nonvanishing needed for the lower bound. Comparing
+two expansion depths gives a logarithmic saving in the upper bound.
+
+\section{The three sequences}
+
+Start with $(a_0,b_0,c_0)=(1,2,3)$. For $n\ge1$ use the least
+unused integer at least $2b_{n-1}$ for $a_n$. Then use the least
+unused positive integer for $b_n$, and set $c_n=a_n+b_n$.
+These are the sequences in \cite{K} and the last row of
+\cite[Table 9]{KM}.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$n$ &0&1&2&3&4&5&6&7&8&9\\
+\midrule
+$a_n$ &1&4&10&12&14&17&23&26&30&37\\
+$b_n$ &2&5&6&7&8&11&13&15&18&20\\
+$c_n$ &3&9&16&19&22&28&36&41&48&57\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at step five the minimum $2b_4=16$ is already
+$c_2$, so $a_5=17$. Write
+\[
+ D_a(n)=a_n-\tfrac{11}3 n,\quad D_b(n)=b_n-\tfrac{11}6 n,\quad
+ D_c(n)=c_n-\tfrac{11}2 n.
+\]
+Let $\alpha$ be the unique real solution to $2^{-\alpha}+3^{-\alpha}=1$.
+
+\begin{thm}\label{main}
+There is a real $\sigma$ with
+\[
+ 0.78788279<\sigma<0.787883,\qquad 0.78788491<\alpha<0.78788492
+\]
+such that all three deviations are $O(n^\alpha/(\log n)^\gamma)$,
+where $\gamma=\alpha/(2\cdot4.116201)>0.0957$.
+For every $\lambda>9$ there is a $c>0$ such that, for all
+sufficiently large $M$, the interval $[M/\lambda,M]$ contains a
+block of at least $cM^{\sigma/\alpha}$ consecutive indices where all three
+deviations are at least $cM^\sigma$ and another such block where
+all three are at most $-cM^\sigma$.
+\end{thm}
+
+The length exponent $\sigma/\alpha$ exceeds $0.999997$. This proves the three two-sided unboundedness conjectures in \cite{K}.
+The questions on infinitely many exact zeros remain open. A different triple
+in \cite[Example 12]{KM}, treated by Ashburn \cite[\S6]{A}, takes
+two successive minima and uses $c_n=a_n+b_n+n$.
+
+\newpage
+\section{Counting the middle sequence}
+
+Write $A(x),B(x),C(x)$ for the numbers of entries of $a,b,c$
+respectively at most $x$, counting from index zero.
+\begin{lem}\label{interlace}
+The three sequences are strictly increasing and partition the
+positive integers. For $j\ge0$,
+\[
+ a_{j+1}=2b_j+\eta_j,\qquad \eta_j\in\{0,1\},\qquad
+ 3b_j<c_{j+1}<3b_{j+1}.
+\]
+\end{lem}
+
+\begin{proof}
+At step $j+1$ all integers through $b_j$ are used. Inductively
+all earlier $a$'s are less than $2b_j$, since
+$2b_{j-1}+1<2b_j$ for $j\ge1$. Only an earlier $c$ can block
+$2b_j$. The earlier $c$'s have gaps at least two, so in that case
+the next integer is available. Thus $a$ increases and so does $b$.
+Their new sum is strictly larger than every entry used so far,
+and the gap in $c$ is at least two. The initial triple starts this
+induction. Every integer is eventually used since $b_j$ grows.
+The inequalities for $c_{j+1}$ follow by adding $b_{j+1}$ to
+the two possible values of $a_{j+1}$.
+\end{proof}
+
+For integer $m\ge1$ we have
+\[
+ A(m)=1+B(m/2)-e,\qquad C(m)=B(m/3)+\delta,\qquad e,\delta\in\{0,1\}.
+\]
+The first relation follows by shifting the doubled $b_j$'s by at
+most one. For the second, the order is
+$c_0<3b_0<c_1<3b_1<\cdots$. If $e=1$ then $m=2b_j$ was
+blocked by some $c_i$. At that point $\delta=1$. In particular,
+\[
+ B(m)+B(m/2)+B(m/3)=m-\rho,\qquad \rho=1+\delta-e\in\{1,2\}.
+\]
+
+Define $F(x)=11B(x)-6\floor{x}+13/3$ on $x\ge0$. For $x\ge1$
+and $m=\floor{x}$ the last relation gives
+\begin{align}
+ \err(x)&=F(x)+F(x/2)+F(x/3)\notag\\
+ &=13-11\rho+6\bigl(\{m/2\}+\{m/3\}\bigr),\qquad |\err(x)|\le9.
+ \label{dilation}
+\end{align}
+Here braces denote fractional parts. For $G=|F|+9$ this implies
+$G(m)\le G(\floor{m/2})+G(\floor{m/3})$. Starting at $m=1,2$
+with $G(m)\le13$, induction for $m\ge3$ gives
+\[
+ G(m)\le13\big((m/2)^\alpha+(m/3)^\alpha\big)=13m^\alpha.
+\]
+In particular, $B(x)=6x/11+O(x^\alpha)$, with $\alpha<1$.
+Substituting $x=b_j$ gives $b_j\sim11j/6$ and $D_b(j)=O(j^\alpha)$.
+Lemma~\ref{interlace} gives both other upper bounds.
+
+\newpage
+\section{A Mellin integral on finite intervals}
+
+Put $P(z)=1+2^{-z}+3^{-z}$ and $X=960000$. Use real logarithms
+for positive bases. Define
+\[
+ I_z(Y)=\sum_{d=2,3} d^{-z}\int_{Y/d}^Y F(t)t^{-z-1}\,dt .
+\]
+For imaginary parts near $1627$, the arguments of $2^{-z}$ and $3^{-z}$
+can both be close to odd multiples of $\pi$. For example,
+$359\pi/\log2$ and $569\pi/\log3$ differ by less than $0.005$.
+This suggests looking for a zero close to the line $\Re z=\alpha$.
+The following finite calculation is proved in Section~\ref{certificate}.
+\begin{lem}\label{numerical}
+The function $P$ has a zero $s=\sigma+i\tau$ within $10^{-18}$ of
+\[
+ z_0=0.7878827906659335216432+1627.1149373655103638411019\,i.
+\]
+It satisfies $\sigma X^\sigma |I_s(X)|>12$.
+\end{lem}
+
+The zero gives a cancellation that holds for every $Y\ge X$.
+Indeed, subtracting the two integrals at $X$ and $Y$ and changing
+variables at the lower endpoints gives
+\begin{align*}
+ I_s(X)-I_s(Y)
+ &=\int_X^Y \left(F(t/2)+F(t/3)-(2^{-s}+3^{-s})F(t)\right)t^{-s-1}\,dt\\
+ &=\int_X^Y \err(t)t^{-s-1}\,dt .
+\end{align*}
+By \eqref{dilation},
+\[
+ |I_s(X)-I_s(Y)|\le9\int_X^\infty t^{-\sigma-1}\,dt=9X^{-\sigma}/\sigma.
+\]
+Set $L(Y)=\max_{Y/3\le t\le Y}|F(t)|$. Lemma~\ref{numerical}
+and the definition of $I_s$ give
+\[
+ \frac{3X^{-\sigma}}\sigma<|I_s(Y)|
+ \le\frac{L(Y)Y^{-\sigma}}\sigma(2-2^{-\sigma}-3^{-\sigma}).
+\]
+Since $1=|2^{-s}+3^{-s}|\le2^{-\sigma}+3^{-\sigma}$, the last
+factor is at most one. Hence $L(Y)>3(Y/X)^\sigma$.
+
+\begin{cor}\label{sign}
+For $R=(Y/X)^\sigma\ge9$, each sign occurs with magnitude at least
+$R$ in $F$ on $[Y/9,Y]$.
+\end{cor}
+
+\begin{proof}
+Choose $t\in[Y/3,Y]$ with $|F(t)|>3R$. If $F(t)>3R$,
+then $F(t/2)+F(t/3)<9-3R\le-2R$. If $F(t)<-3R$, the sum
+exceeds $2R$. In either case one of $t/2,t/3$ supplies the
+other sign.
+\end{proof}
+
+Only one fixed interval of the sequence is needed for the
+nonvanishing estimate. The bound on $\err$ controls the integral
+over the whole remaining half-line.
+
+\newpage
+\section{Long blocks of both signs}
+
+We transfer Corollary~\ref{sign} to the sequence indices. If
+$r=B(t)$, then $b_{r-1}\le\floor{t}<b_r$ whenever $r\ge1$.
+The two inequalities yield
+\[
+ F(b_{r-1})\ge F(t),\qquad F(b_r)\le F(t)+5.
+\]
+At an entry of $b$ we have
+\[
+ 6D_b(j)=46/3-F(b_j).
+\]
+\textbf{A simultaneous negative value.}
+Take $F(t)\ge R$ and $j=r-1$. For $R\ge31$ we get
+$D_b(j)\le -R/12$. Since $a_j<2b_j$ and $c_j<3b_j$,
+\[
+ D_a(j)<2D_b(j),\qquad D_c(j)<3D_b(j).
+\]
+Thus all three deviations are at most $-R/12$ at $n=j$.
+
+\textbf{A simultaneous positive value.}
+Take $F(t)\le-R$ and $j=r$. Then $D_b(j)\ge R/6$.
+Use $b_{j+1}\ge b_j+1$ and Lemma~\ref{interlace} to obtain
+\[
+ \begin{split}
+ D_b(j+1)&\ge D_b(j)-5/6,\\
+ D_a(j+1)&\ge 2D_b(j)-11/3,\\
+ D_c(j+1)&>3D_b(j)-11/2.
+ \end{split}
+\]
+All three are at least $R/12$ at $n=j+1$ for $R\ge31$.
+
+\textbf{Location and length.}
+Both indices satisfy
+\[
+ n=B(t)+O(1)=6t/11+O(Y^\alpha),\qquad Y/9\le t\le Y.
+\]
+
+Fix $\lambda>9$ and choose $v$ with $9/\lambda<6v/11<1$.
+Take $Y=vM$. All the chosen indices lie in $[M/\lambda,M]$
+at distance at least $\delta M$ from both ends for some
+$\delta>0$. Indeed their ratios to $M$ are in
+$[6v/99,6v/11]$ up to $O(M^{\alpha-1})$.
+
+All three sequences are strictly increasing and integer valued.
+The comparison lines have slopes $11/3$, $11/6$ and $11/2$.
+Strict increase alone gives $D(n+1)\ge D(n)-9/2$ for each
+deviation $D$. This would propagate a positive value forward or
+a negative one backward for order $R$ steps. A bound on increments
+over longer intervals gives nearly linear block lengths.
+
+\newpage
+\section{A uniform bound on increments}
+
+For $0\le m\le n$ integers, set $J(m,n)=|F(n)-F(m)|+26$.
+Extend $\err$ in \eqref{dilation} to zero by $\err(0)=3F(0)=13$.
+Subtract the equations at $m$ and $n$ to obtain
+\[
+ J(m,n)\le
+ J(\floor{m/2},\floor{n/2})+J(\floor{m/3},\floor{n/3}).
+\]
+Writing $l=n-m$, we claim that
+\[
+               J(m,n)\le56(l-1)^\alpha\qquad(l\ge2).
+\]
+For $2\le l\le5$, every step of $F$ is $5$ or $-6$, so
+$J(m,n)\le6l+26\le56$. For $l\ge6$ and $d=2,3$, let
+$l_d=\floor{n/d}-\floor{m/d}$. We have $2\le l_d<l$ and
+\[
+ l_d-1\le\lceil l/d\rceil-1\le(l-1)/d.
+\]
+Apply induction to both terms and use $2^{-\alpha}+3^{-\alpha}=1$.
+Including $l=1$ gives $|F(n)-F(m)|\le56l^\alpha$.
+
+\textbf{Inverting the count.}
+Subtract the counting relations of Section~2 at $m+12$ and $m$
+for $m\ge1$. The two smaller arguments increase by six and four,
+and $\rho$ can change by at most one. Hence
+\[
+ B(m+12)-B(m)\ge12-6-4-1=1,\qquad b_{j+r}-b_j\le12r.
+\]
+The identity for $D_b$ gives
+$|D_b(j+r)-D_b(j)|\le56(12r)^\alpha/6\le112r^\alpha$.
+Since $D_a(j+1)=2D_b(j)+\eta_j-11/3$ and $D_c=D_a+D_b$,
+the corresponding bounds for $D_a,D_c$ at $j\ge1$ and $r\ge1$
+are $225r^\alpha$ and $337r^\alpha$.
+
+\textbf{The two blocks.}
+Starting at either index in Section~4, take that index and
+the next $\floor{(R/8088)^{1/\alpha}}$ indices. Each deviation
+changes by at most $337R/8088=R/24$. All three retain the same
+sign with magnitude at least $R/24$. These blocks lie in the
+required interval for large $M$ since $\sigma<\alpha$. Take
+\[
+ c=\min\left\{\frac{(v/X)^\sigma}{24},
+ \left(\frac{(v/X)^\sigma}{8088}\right)^{1/\alpha}\right\}.
+\]
+This proves the block assertion subject to the certificate below.
+\hfill$\square$
+
+\newpage
+\section{Cancellation at two depths}\label{gain}
+
+The bound $O(n^\alpha)$ can be improved by comparing expansions
+of \eqref{dilation} of opposite parity. First, even without a rate
+for rational approximation, one gets $F(x)=o(x^\alpha)$.
+
+\textbf{A qualitative argument.}
+Set $Z(x)=F(x)/x^\alpha$ for $x\ge1$ and $w=2^{-\alpha}$.
+Then $1-w=3^{-\alpha}$. If $L=\limsup_{x\to\infty}|Z(x)|>0$,
+choose $x_j\to\infty$ with $Z(x_j)\to\epsilon L$, where
+$\epsilon=\pm1$. For $x\ge3$ we have
+\[
+ Z(x)=-w Z(x/2)-(1-w)Z(x/3)+O(x^{-\alpha}).
+\]
+Thus both terms $Z(x_j/2),Z(x_j/3)$ tend to $-\epsilon L$.
+Indeed the two weights are positive and both absolute values are
+asymptotically at most $L$. Iterating, for fixed $p,q$ of opposite
+parity the values at $x_j/2^p$ and $x_j/3^q$ tend to opposite limits.
+
+On the other hand, for $y,z\ge1$ with $\delta=|\log(y/z)|\le1$,
+Section~5 gives
+\begin{equation}\label{regularity}
+ |Z(y)-Z(z)|\ll \delta^\alpha+y^{-\alpha}.
+\end{equation}
+The floors differ by at most $O(\delta y)+1$, and the change of
+normalization costs $O(\delta)$ since $Z$ is bounded. The irrationality
+of $\log2/\log3$ lets us take $p$ even and $q$ odd with
+$|p\log2-q\log3|$ arbitrarily small, by density of an irrational
+rotation modulo one. This contradicts a limiting difference $2L$.
+
+\textbf{A quantitative approximation.}
+For any $\kappa\ge1$ such that
+$|p\log2-q\log3|>\max(p,q)^{-\kappa}$ for all sufficiently large
+positive $p,q$, we obtain the exponent $\gamma=\alpha/(2\kappa)$ in
+Theorem~\ref{main}. We take $\kappa=4.116201$ from Bondareva,
+Luchin and Salikhov \cite[Theorem 1, p.~18]{BLS} with the constant
+term set to zero.
+
+For large $Q$, let $q'/p'$ and $q''/p''$ be the last two consecutive
+convergents to $\log2/\log3$ with denominator at most $Q$.
+The next denominator exceeds $Q$, so
+\[
+ (p'')^{-\kappa}<|p''\log2-q''\log3|<(\log3)/Q .
+\]
+Thus $p''\gg Q^{1/\kappa}$. The previous linear form has absolute
+value below $(\log3)/p''$. Since the determinant of the two pairs
+is $\pm1$, one pair has entries of opposite parity. In particular,
+\begin{equation}\label{approx}
+ 1\le p,q\le Q,\quad p-q\text{ odd},\qquad
+ |p\log2-q\log3|\ll Q^{-1/\kappa}.
+\end{equation}
+
+\newpage
+\section{A logarithmic saving}
+
+Write $a=\log2$, $b=\log3$. On functions of a real variable put
+\[
+ A f(t)=f(t-a),\quad B f(t)=f(t-b),\qquad
+ T=wA+(1-w)B,\quad \Delta=A-B .
+\]
+Here $A,B$ denote translations only in this section. These
+operators commute. We need the smoothing estimate
+\begin{equation}\label{smooth}
+ (N+1)w(1-w)(\Delta T^N f)^2
+ \le T^{N+1}(f^2)-(T^{N+1} f)^2 .
+\end{equation}
+Indeed, $T(g^2)-(Tg)^2=w(1-w)(\Delta g)^2$. Telescoping
+the right side of \eqref{smooth} gives
+\[
+ w(1-w)\sum_{j=0}^N T^j\big((\Delta T^{N-j}f)^2\big).
+\]
+Each summand after the common factor is at least
+$(T^j\Delta T^{N-j}f)^2=(\Delta T^Nf)^2$ by Jensen's inequality.
+
+Take $f(t)=Z(e^t)$ for $t\ge0$ and zero otherwise. For large $x$ put
+\[
+ t=\log x,\quad N=\floor{t/(4b)},\quad Q=\epsilon\sqrt N,\qquad
+ M_x=\sup_{\sqrt x\le y\le x/2}|Z(y)|.
+\]
+Choose $p,q$ by \eqref{approx}. For $D=N+p,N+q$ expand
+\eqref{dilation} through $D$ levels before normalizing. We obtain
+\[
+ Z(x)=(-1)^D T^D f(t)+O(2^D/x^\alpha).
+\]
+The errors sum to at most $9(2^D-1)$ before division by $x^\alpha$.
+All paths end in the range defining $M_x$ since $D\le2N$ and
+$3^{2N}\le\sqrt x$. Thus the displayed error is $O(x^{1/2-\alpha})$.
+
+Replace $p$ averages by $A$ one at a time, using
+$T-A=-(1-w)\Delta$. By \eqref{smooth},
+\[
+ |T^{N+p}f(t)-A^pT^Nf(t)|\le
+ \frac{pM_x}{\sqrt{(N+1)w(1-w)}} .
+\]
+Indeed, each difference applies $p-1$ averages or translations to
+$-(1-w)\Delta T^N f$, so all terminal values in \eqref{smooth}
+are bounded by $M_x$. The analogous bound holds for $q$ and $B$.
+
+Along every common path of $T^N$, the arguments of $Z$ for $A^p$
+and $B^q$ have ratio $3^q/2^p$. By \eqref{regularity} and
+\eqref{approx} the resulting difference is
+$O(Q^{-\alpha/\kappa}+x^{-\alpha/2})$. Average the two
+opposite-sign expansions of $Z(x)$. Choosing a fixed
+$\epsilon<\sqrt{w(1-w)}/4$ gives
+\[
+ |Z(x)|\le M_x/4+O((\log x)^{-\gamma}).
+\]
+For $U\ge2$ the finite supremum of $|Z(x)|(\log x)^\gamma$ on
+$[2,U]$ is thus at most $2^\gamma/4$ times itself plus a fixed
+constant. Since $2^\gamma/4<1$, this proves the saving for $F$.
+The identities in Sections~4--5 and $b_j\sim11j/6$ transfer it
+to all three deviations, completing Theorem~\ref{main} subject to
+the certificate. \hfill$\square$
+
+\newpage
+\section{The integer certificate}\label{certificate}
+
+The accompanying \texttt{checks/certificate.py} uses integer
+arithmetic. We describe the checks and their precision here.
+All finite decimals in the certificate are exact rationals.
+
+\subsection*{Computing a weight}
+
+Put $Q=10^{40}$. Each component of a real or complex quantity
+is stored as an integer in units of $1/Q$. Each division in the
+algorithm rounds down. For $1\le y\le3$ rational, use
+\[
+ z=\frac{y-1}{y+1},\qquad
+ \log y = 2\sum_{k=0}^{65}\frac{z^{2k+1}}{2k+1}+r.
+\]
+Since $0\le z\le1/2$, the omitted tail is at most
+$2(1/2)^{133}/(133(1-1/4))<1/Q$. Compute $z$, then $z^2$,
+then successive odd powers by multiplication by this square.
+The square has error below $2/Q$. An odd power with error $E$
+produces the next one with error at most $E/4+2/Q$.
+Including the divisions and the tail, the log error is less than
+$10^4/Q$.
+
+For $w=-z_0\log(y)/8192$ we have $|w|<1/4$ and the rounded
+value is within $3000/Q$ of $w$, using $|z_0|<1628$.
+Starting from $p=1$ perform
+\[
+ p\ \leftarrow\ 1+wp/j,\qquad j=32,31,\ldots,1.
+\]
+The exact intermediate polynomials have modulus at most $4/3$.
+The error at each step is at most the preceding error times $1/4$
+plus $4002/Q$, since the computed argument has modulus below $1/4$.
+The Taylor remainder is at most
+$e^{1/4}(1/4)^{33}/33!<1/Q$. Hence the error in $e^w$ is below
+$10^4/Q$.
+
+Square thirteen times. Each exact value has modulus at most one,
+so an error $E\le1$ becomes at most $3E+2/Q$.
+This gives error less than $10^{-27}$ in $y^{-z_0}$. The same
+estimates apply to a real argument in $[0,1]$ in place of $z_0$.
+In particular the program checks, for $H(u)=2^{-u}+3^{-u}-1$,
+\[
+ \widehat H(0.78788491)>10^{-10},\qquad
+ \widehat H(0.78788492)<-10^{-10}.
+\]
+The hats indicate computed values. These checks and strict
+monotonicity give the asserted bracket for $\alpha$.
+
+\newpage
+\subsection*{Locating the zero}
+
+The program obtains $|\widehat P(z_0)|<10^{-21}$ and
+$\Re\widehat P'(z_0)>4/5$ by using the computed logarithms and
+weights. The preceding error bounds give $|P(z_0)|<2\cdot10^{-21}$
+and $\Re P'(z_0)>0.79$. Throughout the closed disk of radius
+$r=10^{-18}$ about $z_0$ we have $|P''|<2$. On the boundary,
+\[
+ |P(z)-P'(z_0)(z-z_0)|\le |P(z_0)|+r^2<0.79r.
+\]
+Rouché's theorem gives a unique zero $s$ in this disk. For
+$1\le y\le3$, integrating the derivative along the segment gives
+$|y^{-s}-y^{-z_0}|\le r\log 3<2r$.
+
+\subsection*{Integrating the step function}
+
+The finite recurrence in the program follows the defining rule,
+recording only entries below $X$. Values at least $X$ cannot affect
+availability below $X$, and all further $b$'s are at least $X$
+once the search for the next one reaches that threshold.
+For $f_k=3F(k)$ the program checks $\max_{0\le k<X}|f_k|<X$.
+As $X$ is divisible by six, integration on unit intervals gives
+\[
+ T=sX^s I_s(X)=\frac13\sum_{d=2,3}\ \sum_{k=X/d}^{X-1}
+ f_k\left[\left(\frac{dk}{X}\right)^{-s}
+ -\left(\frac{d(k+1)}X\right)^{-s}\right].
+\]
+Using the computed weights, the program sums the integer pairs
+without further rounding and checks $|\widehat T|>25000$ by
+squaring. Both root replacement and evaluation together cost less
+than $3\cdot10^{-18}$ per weight. There are fewer than $2X$
+summands, so $|T-\widehat T|<4X^2\cdot10^{-18}<1$.
+Thus $\sigma X^\sigma |I_s(X)|>0.787\cdot24999/1628>12$,
+which proves Lemma~\ref{numerical}. \hfill$\square$
+
+\textbf{Verification.}
+Lean proves existence and uniqueness of the greedy system, the counting
+recursion and $o(n^\alpha)$ for all three deviations. Given the
+bracket for $\alpha$ and \texttt{FiniteWitness}, it proves the blocks
+in Theorem~\ref{main}. Lean also proves the smoothing inequality and
+an abstract weighted bound under the hypotheses in
+\texttt{LogSaving.Data}. The Diophantine estimate and its application,
+the choice of parameters, numerical brackets, root location, finite
+computation and rounding analysis remain external to Lean. OpenAI Codex assisted with the mathematics, writing and
+verification.
+
+\begin{thebibliography}{KM}
+\small
+\bibitem[A]{A} Alex Ashburn, \emph{Kimberling's linear complementary equations:
+automatic structure and exact bounds}, \href{https://arxiv.org/abs/2611.36931v1}{arXiv:2611.36931v1}, 2026.
+\bibitem[BLS]{BLS} I.\ V.\ Bondareva, M.\ Yu.\ Luchin and V.\ Kh.\ Salikhov,
+\href{https://www.mathnet.ru/eng/cheb619}{\emph{Symmetrized polynomials in a problem of estimating of the irrationality measure of number $\log3$}},
+Chebyshevskii Sb.\ \textbf{19} (2018), no.~1, 15--25.
+\bibitem[K]{K} Clark Kimberling, \href{https://oeis.org/A299634}{A299634},
+\href{https://oeis.org/A299635}{A299635} and
+\href{https://oeis.org/A299636}{A299636}, \emph{The On-Line Encyclopedia
+of Integer Sequences}, 2018.
+\bibitem[KM]{KM} Clark Kimberling and Peter J.\ C.\ Moses,
+\href{https://www.mathstat.dal.ca/FQ/Papers1/57-5/kimberling-moses.pdf#page=13}{\emph{Linear complementary equations and systems}},
+Fibonacci Quarterly \textbf{57} (2019), no.~5, 96--110.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,82 @@
+\section{Uniform upper bounds by elementary sieving}\label{sieve}
+
+We give the details to make the uniformity in the modulus and the
+shifts explicit. The argument is an elementary upper bound sieve,
+using orthogonal functions on complete residue systems. For
+background see \cite[Notes 4]{Tao}. We use Mertens' estimates
+\cite[Notes 1, Theorems 13 and 15]{Tao} in the forms
+\[
+ \sum_{p\le u}\frac{\log p}p=\log u+O(1),\qquad
+ \prod_{p\le u}(1-1/p)^{-1}\asymp\log u\quad (u\ge2).
+\]
+
+\begin{lem}\label{upper}
+Fix $b\ge1$. For $2b<p\le y=n^{1/(32b)}$ let $\Omega_p$ be any
+set of $\nu_p\le b$ residues modulo the prime $p$. The number of
+integers in $[1,n]$ avoiding all the $\Omega_p$ is
+\[
+ \ll_b n\prod_{2b<p\le y}(1-\nu_p/p).
+\]
+\end{lem}
+\begin{proof}
+Set $z=n^{1/8}$, $g_p=\nu_p/p$, and
+\[
+ u_p(x)=\frac{g_p-\ind_{\Omega_p}(x\bmod p)}{1-g_p},
+ \qquad h_p=\frac{g_p}{1-g_p}.
+\]
+On a complete period $u_p$ has mean zero and mean square $h_p$.
+Also $|u_p|\le1$. Define $u_d,h_d$ by products for squarefree $d$
+supported on the indicated primes, including $u_1=h_1=1$. Put
+\[
+ A(x)=\sum_{d\le z}u_d(x),\qquad G=\sum_{d\le z}h_d
+\]
+over these $d$. Every survivor has $A(x)=G$. For each pair $d,e$
+the Chinese remainder theorem gives the mean
+$\ind_{d=e}h_d$ for $u_d u_e$ over a period $[d,e]\le z^2$.
+The incomplete period costs $O(z^2)$, so
+\[
+ \sum_{x\le n} A(x)^2=nG+O(z^4).
+\]
+Under the probability law with weights $h_d$ over all supported
+squarefree $d$ without the size restriction, the mean of $\log d$
+is $\sum_{2b<p\le y}g_p\log p\le b\log y+O_b(1)$.
+This is less than $\tfrac12\log z$ for large $n$. Thus
+$G\ge\tfrac12\prod_{2b<p\le y}(1-g_p)^{-1}$. Divide the square
+sum by $G^2$ and use $z^4\le n$ and $G\ge1$.
+\end{proof}
+
+\newpage
+\subsection*{Removing prime complements}\label{tr}
+For $1\le h\le n/8$, put $m=n+2h$. If $x\in C(m)$ then
+$x>n/3$, $m-x>n/3$, and $n-x>n/6$. The primes $x,n-x,m-x$
+would therefore force $x$ to avoid $0,n,m$ modulo every prime
+up to $y$ in Lemma~\ref{upper} with $b=3$. These three residues
+are distinct unless $p\mid 2hnm$. Mertens' product estimate gives
+\begin{equation}\label{triple}
+ \#\{x\in C(m): n-x\text{ prime}\}
+ \ll\frac n{L^3}\prod_{p\mid 2hnm}(1-1/p)^{-3}
+ \ll\frac{n(\log\log n)^3}{L^3}.
+\end{equation}
+Indeed $1-3/p\le(1-1/p)^3$. For the last product use Mertens
+up to $L$ and note that $2hnm=O(n^3)$ has $O(L/\log L)$ prime
+factors larger than $L$. This is $o(n/L^2)$ uniformly in $h$.
+
+In particular if $|C(m)|\ge0.333Y(m)$, the set
+\[
+ E_h=\{x\in C(m): n-x\text{ composite}\}
+\]
+has at least $4M$ members for all sufficiently large $n$.
+In fact $Y(m)\ge 2C_2 n/(2L)^2$, whence
+$0.333Y(m)\ge 5M$, and \eqref{triple} costs at most $M$.
+For $x\in E_h$ the prime $m-x=(n-x)+2h$ is greater than $n-x$,
+so $(n-x,2h)=1$. Thus a member of all the $E_h$, $h\in T$,
+has the coprimality asserted in the introduction.
+
+\subsection*{Growth of the local factors}
+We shall also use the elementary bound
+\begin{equation}\label{aux}
+ \prod_{\substack{p\mid d\\p>2}}\frac{p-1}{p-2}
+ \ll \log\log n\quad (1\le d\le n^2).
+\end{equation}
+The ratio of each factor to $(1-1/p)^{-1}$ is $1+O(p^{-2})$,
+so the preceding splitting argument applies.

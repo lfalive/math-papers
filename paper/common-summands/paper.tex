@@ -1,0 +1,329 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Common prime summands for shifted Goldbach problems},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace COMMON SUMMANDS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 28 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\di}{\mathrm d}
+\newcommand{\D}{\mathcal D}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ord}{\mathcal O}
+\linespread{1.05}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\emergencystretch=1em
+\newtheorem{defn}{Definition}
+\begin{document}
+{\fontsize{16}{20}\selectfont\bfseries\color{ink} Common prime summands for shifted Goldbach problems\par}
+\vspace{7pt}
+{\large lfalive}\hfill{\small First posted 28 December 2026}
+
+\begin{abstract}
+Given a large even integer $n$, we seek primes $x$ for which $n-x$
+is composite but all the numbers $n+2h-x$ are prime as $h$ runs
+through a selected set of shifts. We use two exceptional set
+estimates from the Goldbach-Proofs project. From any set of at
+least $n^{1/3+\eps}$ positive shifts up to $n/8$ we can select
+$k$ with many such common primes, for $k$ up to a constant
+times the size of the set divided by $\log n$. For fixed $k$ and
+an arithmetic progression of shifts we determine the order of
+the mean, including its dependence on the modulus. A positive
+proportion of the $k$-sets attain this scale uniformly in the
+modulus and the residue class. For two shifts the basic lower
+bound is of order $n/(\log n)^3$. The argument does not assume
+that $n$ lacks a Goldbach representation.
+\end{abstract}
+
+\section{Shared primes and selected shifts}
+
+Let $n$ be even, $L=\log n$, and $C_2=\prod_{p>2}(1-(p-1)^{-2})$,
+with products indexed by $p$ always over primes. For $m$ even set
+\[
+ C(m)=\{x\text{ prime}:m/3<x<2m/3,\ m-x\text{ prime}\}.
+\]
+For a nonempty finite set $T$ of integers in $[1,n/8]$, write
+\[
+ W_T=\left\{x\in\bigcap_{h\in T} C(n+2h):
+                    n-x\text{ is composite}\right\}.
+\]
+Thus the same prime $x$ can be used in a central representation
+of every shifted target. The composite integer $n-x$ is automatically
+coprime to $2\prod_{h\in T}h$.
+
+We prove two results. Theorem~\ref{multiple} treats arbitrary
+sets of shifts and permits $k=|T|$ to grow. Theorem~\ref{scale}
+treats fixed $k$ and gives matching upper and lower bounds on a
+positive proportion of the sets in a progression. Both retain a
+bound on correlations of rough composites at every shifted target.
+We state the precise inputs and this extra condition in Section 2.
+
+\newpage
+Put
+\[
+ \delta=\frac{C_2}{64L},\qquad M=\frac{C_2n}{32L^2}.
+\]
+A shift is called good when its shifted target satisfies the two
+conditions in Definition~\ref{good} below.
+\begin{thm}\label{multiple}
+Fix $\eps>0$. Let $n$ be a sufficiently large even integer and
+let $S$ be any subset of $\{1,\ldots,\lfloor n/8\rfloor\}$ of
+size at least $n^{1/3+\eps}$. The set $J$ of good shifts in $S$
+has size $(1-o(1))|S|$, uniformly in $S$.
+For every positive integer $k\le\delta |J|$ at least a proportion
+$\delta^k$ of the $k$-sets $T\subseteq J$ satisfy
+\begin{equation}\label{base}
+ |W_T|\ge M\delta^{k-1}.
+\end{equation}
+In particular one may choose any $k\le\delta |S|/2$ with $k\ge1$,
+and each selected family has a common prime, even when the
+right side of \eqref{base} is less than one.
+\end{thm}
+
+The proportion bound for $J$ holds for any set of shifts meeting
+the central prime count alone. The role of the exceptional set
+inputs is to supply the set $J$. A simple counting proof and a
+uniform sieve remove the need for an assumption on representations
+of the original $n$.
+
+\begin{cor}\label{short}
+Let $H=\lfloor n^{2/5}\rfloor$, $q^{30}\le n$, $0\le a<q$.
+For all sufficiently large even $n$ there is a $k$-set of good
+shifts $1\le h\le H$, $h\equiv a\bmod q$, satisfying \eqref{base}
+whenever $k\ge1$ and either
+\[
+ k\le n^{1/4}\qquad\text{or}\qquad
+ k\le \frac{C_2H}{128q\log n}.
+\]
+\end{cor}
+Indeed the number of good shifts in this progression is at least
+$H/(2q)$ by Section 2. Also $H/q\gg n^{11/30}$, so the second
+upper limit eventually dominates $n^{1/4}$.
+
+For comparison, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftPairedCliffWitness.lean#L740}{\texttt{JointshiftPairedCliffWitness}} in \cite{GP}
+assumes that $n$ has no Goldbach representation. For $a=0$ and
+two shifts in the same window it gives at least $n/(10000L^4)$
+common primes, together with a density drop recalled below.
+We gain a logarithm by counting incidences on the set of primes. See also \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/FocusCommonCompositeShadows.lean#L558}{\texttt{FocusCommonCompositeShadows}} for a related
+two-shift estimate in a different window.
+
+\newpage
+\section{The analytic inputs and their consequences}
+
+For an even $m\ge4$ define
+\[
+ Y(m)=\frac{2C_2m}{(\log m)^2}
+      \prod_{\substack{p\mid m\\p>2}}\frac{p-1}{p-2}.
+\]
+Let $\mathcal B_m$ consist of composite integers $2\le u<m$
+with least prime factor at least $m^{50/309}$ and with $m-u$
+prime. Put $b(m)=|\mathcal B_m|/Y(m)$.
+
+\begin{defn}\label{good}
+Call $m$ good if $|C(m)|\ge0.333Y(m)$ and there is a set $D$
+of nonnegative integers at most $m/100$ such that $|D|Y(m)\ge10m$
+and
+\begin{equation}\label{cost}
+ m\sum_{\substack{a,c\in D\\a\ne c}}
+ \#\{(u,v)\in\mathcal B_m^2:u+a=v+c\}
+ \le 6.352452 (|D|Y(m))^2 .
+\end{equation}
+A shift $h$ is good for $n$ if $m=n+2h$ is good.
+\end{defn}
+
+We use the following results of the Goldbach-Proofs contributors
+\cite{GP}. For every $\eta>0$, among even $m\in[4,X]$ the number
+of failures of each condition is $O_\eta(X^{1/3+\eta})$.
+\begin{enumerate}
+\item The existence of $D$ as above, including \eqref{cost},
+by \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7}{\texttt{RoughShiftExceptionalSet}}.
+\item The central lower bound, by \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean#L542}{\texttt{RoughFifthJointExceptions}}.
+In that result the prime count $P$ is restricted further by a
+least-prime-factor test and satisfies $P\ge(999/1000)Y(m)/3$.
+Thus $|C(m)|\ge P$ suffices.
+\end{enumerate}
+Take $X=2n$ and $\eta=\eps/2$. By injectivity of $h\mapsto n+2h$,
+at most $O_\eps(n^{1/3+\eps/2})$ shifts fail, proving the assertion
+on $|J|$ in Theorem~\ref{multiple}. The bound $H/(2q)$ in
+Corollary~\ref{short} also follows directly from
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftJointShortWindow.lean#L180}{\texttt{JointshiftJointShortWindow}}.
+
+\paragraph{An exceptional target.}
+If $n$ has no representation as the sum of two primes, then
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftMissDensity.lean#L76}{\texttt{JointshiftMissDensity}} gives $b(n)\ge3.266958-0.001$ for
+all sufficiently large such $n$. The condition on $D$ implies
+$b(n+2h)<2.59$ by \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftCheapDensityCap.lean#L3}{\texttt{JointshiftCheapDensityCap}}. Thus for
+every good shift at such a target,
+\begin{equation}\label{drop}
+ b(n+2h)+0.67 < b(n).
+\end{equation}
+
+\newpage
+\input{Sieve}
+
+\newpage
+\section{Counting sets of shifts}
+
+\begin{proof}[Proof of Theorem~\ref{multiple}]
+Section 2 shows that almost all the shifts in $S$ are good.
+It remains to select the shifts. Take any set $J$ with
+$1\le h\le n/8$ and $|C(n+2h)|\ge0.333Y(n+2h)$ for every
+$h\in J$. Put $j=|J|$. On $U=\{x\le n:x\text{ prime}\}$
+write
+\[
+ d_x=\#\{h\in J:x\in E_h\}.
+\]
+The prime number theorem gives $|U|\le2n/L$ for all large $n$,
+hence $\delta|U|\le M$. By Section 3,
+\[
+ \sum_{x\in U}d_x=\sum_{h\in J}|E_h|\ge4Mj.
+\]
+The elements with $d_x<2\delta j$ contribute at most
+$2\delta j |U|\le2Mj$. Thus the rest carry total degree at
+least $2Mj$.
+
+Take a uniform $k$-subset $T$ of $J$, with $1\le k\le\delta j$.
+For each $x$ with $d_x\ge2\delta j$, one has
+\[
+ \Pr(x\in W_T)
+ =\frac{\binom{d_x}k}{\binom jk}
+ =\frac{d_x}{j}\prod_{i=1}^{k-1}\frac{d_x-i}{j-i}
+ \ge\frac{d_x}{j}\delta^{k-1}.
+\]
+Indeed $d_x-i\ge\delta j$. Summing gives
+$\E |W_T|\ge2M\delta^{k-1}$. Write $p$ for the probability of
+\eqref{base}. Since $W_T\subseteq U$,
+\[
+ 2M\delta^{k-1}\le \E |W_T|\le M\delta^{k-1}+p|U|.
+\]
+It follows that $p\ge\delta^k$. The right side of \eqref{base}
+is strictly positive for every $k$, which also proves the
+nonemptiness claim.
+\end{proof}
+
+For example the count for $k=2$ is at least
+$C_2^2 n/(2048L^3)$. More generally, for fixed $k$ it has the
+scale $n/L^{k+1}$. The lower bound $\delta^k$ for the proportion
+tends to zero. We now remove this loss for progressions and
+account for the primes dividing the modulus.
+
+\newpage
+\input{Fixed}
+
+\newpage
+\section{Consequences for the composite complement}
+
+With $H=\lfloor n^{2/5}\rfloor$, the assumption on $H/q$ in
+Theorem~\ref{scale} holds for any $q\le n^{1/15-\alpha}$ with
+fixed $0<\alpha<1/15$ and $\eps=\alpha/2$, once $n$ is large.
+For $q=1$ the mean is of order $n/L^{k+1}$. Here is a choice
+that increases it while also keeping the composite complement
+free of small prime factors.
+
+\begin{cor}\label{primorial}
+Fix $0<c<1/15$ and a positive integer $k$. Let $q$ be the
+product of all primes at most $c\log n$. For sufficiently large
+even $n$, a proportion $\gg_k1$ of the $k$-sets of positive
+multiples of $q$ up to $H$ consist of good shifts and satisfy
+\[
+ |W_T|\asymp_k
+ \left(\prod_{\substack{2<p\le c\log n\\p\mid n}}
+          \frac{p-1}{p-2}\right)
+ (\log\log n)^{k-1}\frac n{L^{k+1}} .
+\]
+For every $x\in W_T$ the least prime divisor of $n-x$ exceeds
+$c\log n$.
+\end{cor}
+\begin{proof}
+The prime number theorem gives $\log q=(c+o(1))\log n$, so
+the preceding observation applies with $\alpha=(1/15-c)/2$.
+Take $a=0$. The product $AB$ in Theorem~\ref{scale} is
+$\asymp\log\log n$ by Mertens' product theorem and the comparison
+in \eqref{aux}. Use $A^kB^{k-1}=A(AB)^{k-1}$ and
+$(n-x,q)=1$.
+\end{proof}
+
+The residue class matters. If $n\equiv1\bmod3$ and
+$h\equiv2\bmod3$, then $x\in C(n+2h)$ forces $x\equiv1\bmod3$.
+Indeed $x$ and $n+2h-x$ are primes greater than $3$ with sum
+$2\bmod3$. Thus $3\mid n-x$ in this example.
+
+Even in Corollary~\ref{primorial}, the threshold is much smaller
+than $n^{50/309}$. In particular the proof does not place $n-x$
+in $\mathcal B_n$, nor does it give a representation of $n$ as
+a sum of two primes.
+
+\newpage
+\section*{Verification and scope}
+
+The supplemental Lean 4.36.0 files establish the following results
+in the namespace \texttt{ShiftBatch}.
+
+\begin{itemize}
+\item \texttt{JBatch.lean} proves \texttt{popular}, the proportion
+bound in Theorem~\ref{multiple} for \emph{any} $J\subseteq[1,n/8]$
+meeting just the central lower bound. This includes the count of
+shared primes and the coprimality conclusion.
+\item For the removal of prime complements, the formal calculation
+uses a sieve with a different truncation and a loss bounded by a
+constant times $(\log\log n)^6$ instead of the third power in
+\eqref{triple}. Both give a loss $o(n/L^2)$.
+\item \texttt{JArbitrary.lean} derives the discard bound of
+Section 2 and the selection in Theorem~\ref{multiple} with
+$|J|\ge |S|/2$ from both external exceptional set statements.
+\item \texttt{JTransfer.lean} proves \texttt{patterns}, giving
+Corollary~\ref{short} from the short-window statement in Section 2,
+and \texttt{drop}, giving \eqref{drop} from the two density
+statements there.
+\end{itemize}
+
+The script builds one prerequisite and twelve modules, checks
+axiom dependencies of 57 declarations and replays the local proofs.
+With the interface option it also compares five propositions
+against the corresponding declarations in \cite{GP}. It checks
+the hashes of the published files and proves equality of the
+propositions in Lean. The external proofs are cited as inputs.
+They are not rebuilt by the script.
+
+The density-one conclusion from the discard bound, the progression estimates of Section~\ref{fixed}
+and the consequences for primorial moduli are paper arguments.
+
+\textit{Acknowledgment.} The author used OpenAI Codex for research,
+verification and preparation. This is a research preprint and has
+not been peer reviewed.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{GP} Goldbach-Proofs contributors,
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/}{Goldbach declarations and proofs}, revision
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fb0278707b463bf45a8361daec61519f67ee7032}{\texttt{fb0278707b46}} (2026).
+Individual theorem statements are linked in Sections 1 and 2.
+\bibitem{Kowalski} E. Kowalski,
+\href{https://arxiv.org/abs/0805.4682}{Averages of Euler products,
+distribution of singular series and the ubiquity of Poisson
+distribution}, arXiv:0805.4682, Theorem 1.1.
+\bibitem{Tao} T. Tao,
+\href{https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-multiplicative-number-theory/}{254A, Notes 1: Elementary multiplicative number theory} (2014)
+and \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{254A, Notes 4: Some sieve theory} (2015).
+\end{thebibliography}
+\endgroup
+\end{document}

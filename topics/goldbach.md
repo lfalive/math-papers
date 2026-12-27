@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The third paper studies common prime summands for several shifted targets. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -17,6 +17,12 @@ For distinct prime inputs there are exactly two multiplicative solutions. With $
 Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive fraction of the even targets in $(2X,3X]$ uncovered. This paper sharpens a doubly exponential bound and determines the optimal limiting mean for random subsets. [Theorem 4](../paper/prime-translates/paper.pdf#page=15) gives an equality test for pools of positive relative density. [Theorem 5](../paper/prime-translates/paper.pdf#page=23) supplies a lower tail bound verified in Lean.
 
 [PDF](../paper/prime-translates/paper.pdf) (27 pages) · [LaTeX](../paper/prime-translates/paper.tex) · [Variational proofs](../paper/prime-translates/lean/) · [Sampling](../paper/prime-translates/sample/) · [Checks](../paper/prime-translates/FiniteBound.py) · [Versions](../VERSIONS.md#prime-translates)
+
+### [Common prime summands for shifted Goldbach problems](../paper/common-summands/README.md)
+
+The same prime can take part in central Goldbach representations of many selected shifts of any large even integer, with a composite complement at the original integer. [Theorem 2](../paper/common-summands/paper.pdf#page=7) determines the scale for a positive proportion of fixed-size subsets in an arithmetic progression, including the contribution from each prime dividing the modulus.
+
+[PDF](../paper/common-summands/paper.pdf) (11 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Versions](../VERSIONS.md#common-summands)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -50,7 +56,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。第三篇研究一批平移目标能共用哪些素数加数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -63,6 +69,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 限定一个加数只能选自不超过 $X$ 的 $K\log X$ 个指定奇素数，区间 $(2X,3X]$ 中会遗漏正比例的偶数。本文改进双指数下界，另求出随机选取时平均遗漏比例的最优极限。[定理 4](../paper/prime-translates/paper.pdf#page=15) 给出正密度候选池的取等判据。[定理 5](../paper/prime-translates/paper.pdf#page=23) 给出 Lean 已验证的下尾估计。
 
 [PDF](../paper/prime-translates/paper.pdf) (27 页) · [源码](../paper/prime-translates/paper.tex) · [变分证明](../paper/prime-translates/lean/) · [抽样证明](../paper/prime-translates/sample/) · [复核](../paper/prime-translates/FiniteBound.py) · [版本](../VERSIONS.md#prime-translates)
+
+### [平移哥德巴赫表示中的共同素数加数](../paper/common-summands/README.zh.md)
+
+每个充分大的偶数都有一批平移目标，其中央哥德巴赫分拆可以共用同一个素数，且该素数在原偶数上的补数是合数。[定理 2](../paper/common-summands/paper.pdf#page=7) 固定选取的项数，在等差数列中给出正比例子集上的共同素数个数量级，含各个模数素因子的贡献。
+
+[PDF](../paper/common-summands/paper.pdf) (11 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [版本](../VERSIONS.md#common-summands)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

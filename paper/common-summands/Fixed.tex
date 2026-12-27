@@ -1,0 +1,126 @@
+\section{The scale for a positive proportion of tuples}\label{fixed}
+
+For fixed $k$ we now show that the local factors from the modulus
+give the correct order of magnitude on a positive proportion of
+the $k$-sets. The constants in the proportion and in both bounds
+are uniform in the modulus. In contrast to the estimate for
+growing $k$, we use upper bounds for correlations of order $k+1$.
+
+\begin{thm}\label{scale}
+Fix $k\ge1$ and $\eps>0$. For sufficiently large even $n$, let
+$1\le H\le n/8$, $0\le a<q$, $H/q\ge n^{1/3+\eps}$. Set
+\[
+ P=\{1\le h\le H:h\equiv a\pmod q\},
+ \quad A=\prod_{\substack{p\mid q,\ p>2\\p\mid n+2a}}\frac{p-1}{p-2},
+ \quad B=\prod_{\substack{p\mid q,\ p>2\\p\nmid n+2a}}\frac{p-1}{p-2}.
+\]
+A proportion $\gg_k 1$ of all $k$-element subsets $T$ of $P$
+consist of good shifts and satisfy
+\[
+ |W_T|\asymp_k R,\qquad
+ R=A^k B^{k-1}\frac{n}{L^{k+1}}.
+\]
+Moreover the mean of $|W_T|$, with zero assigned to sets containing
+a shift that is not good, is $\asymp_k R$.
+\end{thm}
+
+\subsection*{First moment}
+Let $J$ be the good shifts in $P$. The exceptional set estimate
+in Section 2 gives $|J|=(1-o(1))|P|$. For $h\in J$, each odd prime
+in the product defining $A$ divides $n+2h$, and the proof following
+\eqref{triple} gives $|E_h|\ge 4MA$. On the other hand all these
+sets lie inside a single set $U$ of primes of size
+\begin{equation}\label{univ}
+ |U|\ll\frac{n}{B L}.
+\end{equation}
+Indeed a prime $x\in E_h$ must avoid the class $n+2a$ modulo each
+$p$ contributing to $B$, since $n+2h-x>n/3>q$. Take
+$U=\bigcup_{h\in J} E_h$ and apply Lemma~\ref{upper} with $b=2$.
+Exclude $0$ for every prime of the sieve, and in addition $n+2a$
+for primes contributing to $B$. For each such prime the extra
+factor is $(p-2)/(p-1)$. Omitting the bounded primes costs a
+constant, as does omitting $p>y$ since at most $64$ of these
+divide $q\le n$. Mertens' estimate proves \eqref{univ}.
+
+\newpage
+For $x\in U$, let $d_x=\#\{h\in J:x\in E_h\}$ and
+$\mu=|U|^{-1}\sum_x d_x$. Then $\mu\gg |P|AB/L\to\infty$.
+Choose $T$ uniformly among the $k$-sets of $P$. Denote the
+zero-extended variable of Theorem~\ref{scale} by $Z$. By double
+counting and convexity of $(t-k+1)_+^k$,
+\[
+ \E Z=\frac{\sum_{x\in U}\binom{d_x}k}{\binom{|P|}k}
+ \ge |U|\left(\frac{\mu-k+1}{|P|}\right)^k
+ \gg_k \frac{(A n/L^2)^k}{|U|^{k-1}}\gg_k R.
+\]
+The last estimate uses an upper bound for the number of possible
+shared primes. Counting all primes up to $n$ here would lose the
+factor $B^{k-1}$.
+
+\subsection*{Upper bound for a tuple}
+Write $T=\{h_1,\ldots,h_k\}$ with distinct entries and $m_i=n+2h_i$.
+For the $k+1$ required primes $x,m_1-x,\ldots,m_k-x$, apply
+Lemma~\ref{upper} with $b=k+1$ to the forbidden residues
+$0,m_1,\ldots,m_k$. Put
+\[
+ \Delta=\prod_{i=1}^k m_i\prod_{i<j}|h_i-h_j|,\qquad
+ D(T)=\prod_{\substack{p\mid\Delta\\p\nmid 2q}}(1+C_k/p)
+\]
+for a sufficiently large constant $C_k$. We claim
+\begin{equation}\label{tu}
+ Z\ll_k R D(T).
+\end{equation}
+To see this, divide each local factor $1-\nu_p/p$ by
+$(1-1/p)^{k+1}$. At $p\nmid 2q\Delta$ the ratio is at most one.
+At $p\mid\Delta$, $p\nmid 2q$, it is at most $1+C_k/p$.
+For $p\mid q$ in the sieve range the number of distinct forbidden
+classes is one for primes in $A$ and two for primes in $B$.
+Consequently the ratio there is
+\[
+ \left(\frac{p-1}{p-2}\right)^{k+1-\nu_p}
+       (1+O_k(p^{-2})).
+\]
+This follows by matching the linear term $(k+1-\nu_p)/p$.
+The errors have bounded product, and we may extend the main
+factors to all odd prime divisors of $q$ since each is at least
+one. The omitted primes $p\le2(k+1)$ affect the baseline product
+by a bounded factor. Mertens' estimate proves \eqref{tu}.
+
+\newpage
+\subsection*{Second moment}
+We show $\E D(T)^2\ll_k 1$. The argument is related to averaging
+singular series for prime tuples \cite{Kowalski}. Here it is
+important that a constant term $n$ may vary, that the progression
+may be sparse and that $q$ has been removed from $D(T)$.
+
+Take a uniform ordered sample of $k$ distinct entries from $P$.
+There are $s=k+\binom k2$ positive factors $F=m_i$ or
+$F=|h_i-h_j|$ in $\Delta$. By H\"older's inequality it suffices
+for each to bound
+\[
+ \E\prod_{\substack{p\mid F\\p\nmid 2q}}(1+C_k/p)^{2s}.
+\]
+Choose a fixed integer $b_k$ with $(1+C_k/p)^{2s}\le1+b_k/p$
+for all primes. Since $0<F\le2n$, the product is bounded by
+\[
+ \sum_{\substack{d\le 2n,\ (d,2q)=1\\d\ {\rm squarefree}}}
+     \frac{b_k^{\omega(d)}}{d}\ind_{d\mid F},
+\]
+where $\omega$ counts distinct prime factors. For $F=m_i$ the
+divisibility test restricts the index of $h_i$ in $P$ to one
+class modulo $d$. For a difference, fix $h_j$ and use the same
+argument for $h_i$ among the $|P|-1$ remaining entries.
+In either case the probability is at most $2/d+2/|P|$. Thus the
+expectation is
+\[
+ \ll \prod_p(1+b_k/p^2)
+       +\frac{1}{|P|}\prod_{p\le2n}(1+b_k/p)\ll_k 1.
+\]
+Here $|P|\gg n^{1/3}$ absorbs any fixed power of $\log n$.
+
+It follows from \eqref{tu} that $\E Z^2\ll_k R^2$. Together with
+the first moment this proves $\E Z\asymp_k R$. The Paley--Zygmund
+inequality gives a proportion $\gg_k1$ with $Z\ge\tfrac12\E Z$.
+By the second moment the fraction above $CR$ is $O_k(C^{-2})$.
+Choose $C$ large enough in terms of $k$ and discard these sets.
+All remaining sets have $Z>0$, completing the proof.\hfill$\square$

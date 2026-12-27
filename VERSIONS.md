@@ -453,6 +453,18 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 [v1 sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/1d8539c28cd4909c3728ff99d7cacea1de5e00e6/paper/prime-translates) · [GitHub push 56972590394](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `aeb6a41a8bd1d2d1a97cc2112a9a98ee1e3346124613530f469475d6bce81020`
 
+<a id="common-summands"></a>
+
+### [Common prime summands for shifted Goldbach problems](paper/common-summands/README.md)
+
+[平移哥德巴赫表示中的共同素数加数](paper/common-summands/README.zh.md)
+
+First draft and first public preprint on 28 December 2026. 初稿和首次公开预印本日期均为 2026 年 12 月 28 日。
+
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [v1](paper/common-summands/paper.pdf) | 2026-12-28 | — | — | Shared prime summands for growing sets of shifts. For fixed size in a progression, a positive proportion attain the order of the mean uniformly in the modulus. Lean verifies the sieve, selection and transfers from five published statements.<br>多项平移的共同素数加数。固定项数时，等差数列中正比例的子集达到均值量级，比较常数与模数无关。Lean 核验上界筛、选取及五条公开命题的转移。 |
+
 <a id="thin-primes"></a>
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)

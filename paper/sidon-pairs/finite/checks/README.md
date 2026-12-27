@@ -1,6 +1,6 @@
 # 逐行计数、模卷积与定点误差
 
-[Supplement S](../../paper.pdf#page=39) · [中文说明](../../README.zh.md) · [English guide](../../README.md) · [数值核验](PairBoundsRanked.py) · [七个形式化模块](../lean/)
+[Supplement S](../../paper.pdf#page=39) · [中文说明](../../README.zh.md) · [English guide](../../README.md) · [数值核验](PairBoundsRanked.py) · [八个形式化模块](../lean/)
 
 设 $N=2^k$，$S$ 是 $[N,2N)$ 中至多 $k$ 个不同偶数。对每个 $i\in S$ 选素数对 $i=p_i+q_i$，要求 $2p_i\le N$，所有 $2|S|$ 个端点不同，且其无序二元和（允许自加）互不相同。具体的有限结果会限制 $k$、目标个数或目标的同余类。这里的数值应用依赖逐行数据，所列纸笔证明和外部运算不构成完整形式化。
 
@@ -12,6 +12,51 @@
 | S6–S7 | [平移均方](Orient19.md)、[四行平均](ShiftFour19.md)、[固定一个分拆](PrimeCover19.md)、[联合二阶矩](Joint.md)及[三个较小区间](Upper.md)。 |
 | S8–S11 | [17 个同余目标加一个混合目标](Mixed17.md)及[排名与三移位估计](RankedMixed.md)。 |
 | S12–S18 | [三行余弦系数、立方损失与整类覆盖](Phase19.md)及[逐行输入](PhaseAudit.py)、[有理数检验](PhaseRecursion.py)。 |
+| S19–S30 | [整档 19 项证明](Flag/Selection.tex)、[18 行辅助证书](Flag/README.md)、[19 行调和分解](Flag/Slice.md)与[混合行矩估计](Flag/Mixed.md)。 |
+| S31–S32 | [第 16 至 18 档分别任取 9、11、14 项](Flag/Lower.md)及[有理证书核验](Flag/Lower.py)。 |
+
+## 第六版补充材料的复核
+
+[定理 S4](../../paper.pdf#page=57) 覆盖第 19 档内任取的至多 19 个目标。S12 的表为第五版结果。含 18 或 19 项时分别覆盖全部 100 或 110 种分布。以下检验在本目录运行，只需 Python 3.11 或更高版本的标准库，保留断言。
+
+~~~sh
+python -B Flag/Check.py
+python -B Flag/Slice.py
+python -B Flag/Mixed.py
+python -B Flag/Lower.py
+~~~
+
+[18 行](Flag/Check.py)使用 [dual.txt](Flag/dual.txt)，核对全部 19 种高低分行组成，给出修剪后合格率至少千分之一。[19 行](Flag/Slice.py) 和[混合行](Flag/Mixed.py)共用 [slice.txt](Flag/slice.txt)。[第 16 至 18 档](Flag/Lower.py)分别核查 lower16.txt、lower17.txt 和 lower18.txt。
+
+| 检验 | 变量 | 矩阵块 | 乘子项 | 最小下界 ×10⁹ 取整 |
+| --- | ---: | ---: | ---: | ---: |
+| 18 行同余 | 620 | 300 | 2936 | 1554967 |
+| 19 行同余 | 1141 | 330 | 3272 | 593972 |
+| 19 行含一或两行混合 | 1141 | 330 | 3272 | 634851 |
+| 第 16 档 9 行 | 461 | 110 | 1232 | 12008843 |
+| 第 17 档 11 行 | 597 | 154 | 1640 | 43622183 |
+| 第 18 档 14 行 | 801 | 220 | 2252 | 27732443 |
+
+核查只用整数与分数，包含半正定性、系数舍入及残差扣除。三个新增 19 行情形在 S20 的抽取下成功率至少万分之一。$(18,1,0)$ 由删行再补入另一余数类得到存在性。[定理 S5](../../paper.pdf#page=69) 的三档均用修剪后的整表，成功率均至少千分之一。旧表的逐行矩、交集、频谱界及浮点误差仍是输入。求证书用的 [Generate.py](Flag/Generate.py) 、[FindSlice.py](Flag/FindSlice.py) 和 [FindLower.py](Flag/FindLower.py) 另需 NumPy、SciPy 与 Clarabel，复核不需该求解器。
+
+另有一次性显卡复算，可从本目录运行
+
+~~~sh
+python -B RankFromScores.py .
+~~~
+
+[RankFromScores.py](RankFromScores.py) 需要与 [RankLists19.py](RankLists19.py) 相同的 PyTorch 及 NVRTC 环境，在工作目录创建可自动清理的临时目录。它从 [Scores19.tsv.gz](Scores19.tsv.gz) 恢复评分用的总量，按得分至少 $17/64$ 选取两类中的 8,251 和 8,479 行。两类分别重算所有高分行对在 16 至 19 行的排名。临时奇偶数组只提供评分所需的总数，不能复原两组各自数据。此复算接受原表中的矩，无需预存排名数组。
+
+此次重算的 18 行上界与 S25 的表逐项相同。19 行下两个余数类逐项取大，千分位上界依次为
+
+~~~
+2863 2840 2825 2813 2800 2792 2786 2783 2778
+2775 2772 2769 2766 2764 2761 2759 2757 2754
+~~~
+
+[SliceHarmonic.lean](../lean/SliceHarmonic.lean) 证明 S22–S23 中的标量调和分解、正交性、Parseval 公式与嵌套及新标签内积。端点选择、向量合并、半正定矩阵及有理数证书的应用仍靠纸笔和外部计算。
+
+本稿证书沿用 S25 从 18 行乘 $17/16$ 得到的充分界。较小的实测值只作交叉核对。
 
 ## 复核
 

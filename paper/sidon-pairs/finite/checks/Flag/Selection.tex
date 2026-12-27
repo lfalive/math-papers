@@ -1,0 +1,771 @@
+\newpage
+\linespread{1.055}\normalsize
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+{\LARGE\bfseries All nineteen targets in band 19\par}
+{\small\sffamily\color{sea}Supplement S \quad / \quad Added in v6 on 27 December 2026\par}
+\head{19 \quad Completion of the finite selection theorem}
+
+\textbf{Theorem S4.}
+Take any set of at most nineteen distinct even integers in $[2^{19},2^{20})$.
+For each target one can choose two primes with that sum, the smaller at
+most $2^{18}$, so that all endpoints are distinct and their unordered
+two-term sums, including doubles, are distinct.
+
+We use the row data of S1--S18 and the rational checks on S30.
+The numerical application relies on external computation.
+There are $262\,144$ possible targets. In particular it suffices to
+treat sets of exactly nineteen, since a smaller set may be extended
+arbitrarily and the extra pairs discarded.
+
+Write $(A,B,C)$ for the two nonzero target counts modulo three in
+decreasing order, followed by the number of multiples of three.
+Of the 110 profiles, 106 are covered on
+\href{https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf\#page=50}{S12 of v5}.
+Here is how we handle the remaining four.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Profile & Argument in this revision \\
+\midrule
+$(19,0,0)$ & A certificate on subsets of the nineteen rows \\
+$(18,0,1),\ (17,0,2)$ & The same certificate with different moment bounds \\
+$(18,1,0)$ & Delete a row and insert a pair of the other colour \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the first three profiles the independent experiment on S20 succeeds
+with probability at least $1/10\,000$ for \emph{each fixed batch}.
+The theorem itself asserts existence for all batches.
+
+\textbf{The fourth profile.}
+Omit representations using 3. The eighteen rows in the larger
+class can be extended by a fresh target in that class. Solve the first
+profile and discard the extra row. The remaining 36 endpoints have
+one common nonzero residue modulo three, say red. In the last row,
+of target $t$, both endpoints $x,t-x$ are blue, of the other nonzero residue.
+The sums red-red, red-blue and blue-blue have three different residues.
+Thus one need only avoid
+\[
+ 2x-t\in\{a-b:a,b\ \text{red endpoints},\ a\ne b\}.
+\]
+At most $36\cdot35=1260$ of the at least 4222 oriented choices fail.
+This proves the last implication, including the condition on doubles.
+
+The comparison on S1 concerns the largest Sidon subset of a prime set.
+\href{https://hexagonmath.org/pdf/2612.06243v1\#page=1}
+{Ding, Li, Liu, Ma and Zhang, Theorem 1}
+study representations of large odd integers by \emph{three} primes in
+a Sidon set. Our finite problem prescribes a batch of binary sums
+and bounds the smaller prime in every pair.
+
+\newpage
+{\LARGE\bfseries The experiment and its local conflicts\par}
+\head{20 \quad Supports of size at most four}
+
+Write $n=19$. Up to interchanging the two nonzero residues modulo
+three we have $a=n-c$ targets of colour 2 and $c\in\{0,1,2\}$ of
+colour 0. All representations below satisfy the bound on the smaller
+prime and omit 3. A pure row has two red endpoints (colour 1).
+A mixed row has one red and one blue endpoint. Sample an endpoint
+uniformly from the full list of a pure row or the red half-list of
+a mixed row. Include the partner as well. These choices are uniform
+on the unordered representations, since the two endpoints are distinct.
+
+\textbf{Trim once.}
+Delete a representation if twice either endpoint is another target.
+Each pure list has at least $m=4222$ entries and loses at most
+$2(a-1)$. Each mixed half-list has at least 4275 entries and loses
+at most $a$, since only its red endpoint could double to a target.
+Hence every retained fraction is at least $\alpha=4186/4222$.
+Sample independently on these trimmed lists, keeping the
+\emph{whole} set of nineteen targets reserved even on a smaller subset.
+
+Let $J_T$ indicate the union of the following events on a set $T$ of rows.
+In each test use both orientations independently in every row.
+Letters $x,y,z,w$ denote endpoints from distinct rows of targets
+$i,j,\ldots$ in that order.
+\begin{itemize}
+ \item Two rows. $x=y$, $3x=i+y$, $3y=j+x$, $2(x+y)=i+j$,
+ or $x+y$ equals any prescribed target other than $i,j$.
+ \item Three rows. $2x=y+z$ or $2x+y=i+z$, with any row repeated.
+ \item Four rows. $x+y=z+w$ for any pairing.
+\end{itemize}
+These tests exhaust coincidences. A whole pair on one side gives a
+prescribed sum. With three occurrences from row $i$, equality either
+repeats an endpoint or gives $2x=(i-x)+y$. With two occurrences
+from one row, the positions coincide, are partners, or give
+the midpoint test if there are two occurrences from each row.
+The three-row second equation is $x+y=(i-x)+z$.
+One row alone cannot fail after trimming.
+
+For $r=|T|-1\in\{1,2,3\}$ set
+\[
+ (u_1,u_2,u_3)=(4/m,48/10^6,48/10^6),\quad
+ (s_1,s_2,s_3)=(5,35,15),\quad F_T=J_T/(u_rs_r).
+\]
+The factors 48 count oriented equations, $2\cdot3\cdot8$ and
+$3\cdot16$. We keep the exact indicator in the argument on subsets.
+Sums over directions are upper bounds used only for nonnegative moments.
+
+\newpage
+{\LARGE\bfseries Coupling successive sizes\par}
+\head{21 \quad Success and conditional failure}
+
+Put $G_S=\prod_{T\subseteq S}(1-J_T)$, using only $2\le|T|\le4$.
+For $1\le d<n$ take a uniform $d$-set $S$ of row labels and a uniform
+additional label $i$ outside it. Put $S^+=S\cup\{i\}$ and
+\[
+ A=G_S,\quad Y=\mathbb E_i G_{S^+},\quad
+ W=\sum_{i\in T\subseteq S^+}\mathbb E_i J_T,\qquad
+ g_d=\mathbb E G_S .
+\]
+Here $\mathbb E_i$ averages only the endpoint choice in row $i$.
+Unsubscripted inner products include the indicated random labels.
+We have $g_0=g_1=1$. Since $0\le A-Y\le AW$ and $A^2=A$, $AY=Y$,
+\begin{align*}
+ 0\le g_d-g_{d+1}&\le\langle A,W\rangle,\\
+ g_d-2g_{d+1}+\|Y\|^2&\le\langle A-Y,W\rangle .
+\end{align*}
+For the second inequality multiply by $A-Y$. It accounts for how
+large the sum of conflict probabilities must be on the choices that fail.
+
+Let $P_U$ average out all endpoints outside $U$ and apply identity
+minus averaging in every coordinate of $U$. These commuting projections
+give an orthogonal decomposition indexed by subsets. Write $x_{d,j},y_j,t_j$
+for the expected sums, over $U\subseteq S$ of size $j$, of
+\[
+ \|P_U A\|^2,\qquad \|P_U Y\|^2,\qquad
+ \langle P_U A,P_U Y\rangle .
+\]
+Here $j=4$ pools all sizes at least four. Thus
+$\sum_j x_{d,j}=g_d$, $\sum_j y_j=\|Y\|^2$ and
+$\sum_j t_j=g_{d+1}$. The norm entries are nonnegative.
+Empty levels vanish. Given $S^+$, the missing row is uniform, so
+\[
+ y_j=\frac{d+1-j}{d+1}x_{d+1,j}\ (j\le3),\qquad
+ y_4\le\max\{0,1-4/(d+1)\}x_{d+1,4}.
+\]
+For fixed labels let $p_S$ be the mean of $G_S$ over endpoints.
+Then $p_{S^+}\le p_S$. Conditional on the endpoint in row $i$ alone,
+the success probability on $S^+$ lies in $[0,p_S]$ by independence.
+Its second moment is at most $p_Sp_{S^+}$. Subtracting $p_{S^+}^2$
+and averaging gives the last of the three bounds
+\[
+ x_{d+1,0}\le t_0\le x_{d,0},\qquad
+ x_{d+1,1}\le(d+1)(t_0-x_{d+1,0}).
+\]
+The program omits the constraints involving $Y$ in the last step.
+
+\newpage
+{\LARGE\bfseries A second orthogonal decomposition\par}
+\head{22 \quad Harmonic components on row labels}
+
+For a uniform support $T$ of size $r+1$ and a uniform $j$-subset
+$U\subseteq T$, set
+\[
+ \mu_r=\E(J_T/u_r),\qquad
+ z_{r,j}=\E\|P_U(J_T/u_r)\|^2,\qquad
+ Z_{r,l}=\sum_{j=0}^l\binom lj z_{r,j}.
+\]
+Here $Z_{r,l}$ is the second moment of the conditional mean of $J_T/u_r$
+given $l$ random coordinates of $T$. Exactly the projections supported
+on those coordinates survive. A mean bound $C$ for every fixed support
+gives $z_{r,0}\le C\mu_r$.
+
+In addition to the endpoint projections, decompose by \emph{labels}.
+Harmonic decomposition of a slice of the Boolean cube is classical,
+see e.g.\ \href{https://arxiv.org/pdf/1406.0142\#page=10}
+{Filmus, Theorem 4.1}. We give the normalization and proof as the
+sizes here vary.
+
+Fix $U$ of size $j\le3$. On the $m'=n-j$ other labels consider functions
+of $D$-subsets taking values in the Hilbert space of endpoint functions
+on $U$. Use the uniform inner product. The upward map averages over
+all immediate subsets. Its adjoint averages over immediate extensions
+by double counting. A function $f$ on $k$-subsets is \emph{harmonic}
+if it has average zero over extensions of each $(k-1)$-set. At $k=0$
+use all constants. Write
+\[
+ f_D(B)=\binom Dk^{-1}\sum_{\substack{V\subseteq B\\|V|=k}}f(V),
+ \qquad
+ \rho_{D,k}=\left(1-\frac{k}{D+1}\right)\left(1-\frac{k}{m'-D}\right).
+\]
+The upward map takes $f_D$ to $f_{D+1}$. Its adjoint takes $f_{D+1}$
+to $\rho_{D,k}f_D$. Indeed, in the sum over new labels, the terms using
+that label and a fixed $(k-1)$-subset of $B$ sum to minus the
+corresponding terms completed inside $B$. Each old $k$-subset is
+therefore counted $m'-D-k$ times.
+
+At each size split into the image of the upward map and the kernel of
+its adjoint. Induction gives orthogonal harmonic components at degrees
+$0\le k\le\min(D,m'-D)$. The adjoint formula preserves orthogonality
+and kills degree $k$ when lifting past $m'-k$. A new degree $k>m'/2$
+below $m'$ would give a negative squared norm on lifting. At $k=m'>0$
+the adjoint is injective.
+
+Put $L_{D,k}=\binom{m'-D}k/\binom Dk$ in the allowed range, zero outside.
+Divide the uniform harmonic inner product at size $k$ by $L_{k,k}$ and
+average over $U$, writing $[f,g]_k$ for the result. On nested uniform
+sets of sizes $D\le E$, the inner product of the lifts is
+$L_{E,k}[f,g]_k$, since $L_{D+1,k}/L_{D,k}=\rho_{D,k}$ and averaging
+the smaller set lifts it to the larger size.
+
+\textbf{Formal verification.}
+\texttt{SliceHarmonic.lean} checks the scalar decomposition,
+orthogonality, Parseval and the nested and incoming inner products.
+The vector case follows by applying the identities in each coordinate
+of an orthonormal basis. This step, the endpoint projections, the
+Gram constraints and all numerical applications remain outside Lean.
+
+\newpage
+{\LARGE\bfseries Gram matrices for the certificate\par}
+\head{23 \quad Relations across subset sizes}
+
+Take a uniform $j$-subset $U$ of $S$. Put $D=d-j$, $R=r+1-j$.
+Let $p_{d,k},f_{r,k}$ be the degree $k$ coefficients of $P_U G_S$
+and $P_U F_T$ as functions of $S\setminus U$ and $T\setminus U$,
+of sizes $D$ and $R$ respectively. We use $j\le r$ for $f_{r,k}$.
+At degree $k$ the contributions to $x_{d,j},t_j,z_{r,j}$ are
+\[
+ \binom dj L_{D,k}[p_{d,k},p_{d,k}]_k,\quad
+ \binom dj L_{D+1,k}[p_{d,k},p_{d+1,k}]_k,\quad
+ s_r^2 L_{R,k}[f_{r,k},f_{r,k}]_k .
+\]
+Use the Gram matrix for these vectors at fixed $j,k$, including all
+available $r$. Adjoin the constant one when $j=k=0$, with inner products
+$g_d,g_{d+1},\mu_r/s_r$. Keep $k\le4-j$, which includes all conflict
+degrees. For higher degrees the residual entries from $x_{d,j},t_j,y_j$
+form a positive semidefinite two by two matrix. If no old degree
+remains, the residual cross term vanishes. The pooled level $j=4$
+has a two by two matrix of its own.
+
+For fixed $r,d,j$ let $a_{d,j}$ denote the inner product of $P_U A$
+with $P_U F_T$ averaged over supports $U\subseteq T\subseteq S$.
+Define $b_{d,j}$ similarly for $U\cup\{i\}\subseteq T\subseteq S^+$.
+Their respective degree $k$ contributions are
+\[
+ L_{D,k}[p_{d,k},f_{r,k}]_k,\qquad
+ \left(1-\frac{k(m'-k+1)}{R(m'-D)}\right)L_{D,k}[p_{d,k},f_{r,k}]_k.
+\]
+The first is a lift. Lifting once more mixes the two averages with
+weights $1-\lambda,\lambda$ where $\lambda=R/(D+1)$. Pairing with
+$P_U A$ and solving gives the coefficient $1+(\rho_{D,k}-1)/\lambda$.
+At $d=r$ use only $b$ with $\lambda=1$.
+
+Here and below we set missing components equal to zero, including a
+lift that dies between sizes $D$ and $D+1$. The identity for the
+incoming term still holds at this boundary by the explicit formula
+for $\rho_{D,k}$.
+
+By orthogonality, the contribution of size $r+1$ to $\langle A,W\rangle$ is
+\[
+ u_rs_r\binom dr\sum_{j=0}^r\binom rj b_{d,j}.
+\]
+Each old $r$-set and $j$-subset occurs with the uniform incidence law.
+For $\langle Y,W\rangle$ replace $b_{d,j}$ by $a_{d+1,j}$, since
+given $S^+,U$ the extra label is uniform outside $U$ in $S^+$ and
+$P_U Y=P_U G_{S^+}$.
+
+\newpage
+{\LARGE\bfseries Conflict averages and pair counts\par}
+\head{24 \quad Constraints from a prescribed support}
+
+Let $c_r(d)$ bound the mean of $J_T/u_r$ for the incoming supports of
+size $r+1$, averaged over the $r$ old labels for any fixed $S,i$.
+For $r=2,3$ we use the fixed-support bounds $12.65/\alpha^3$ and
+$9.401/\alpha^4$. At level zero,
+\[
+ b_{d,0}\le c_r(d)g_d/s_r,\qquad
+ b_{d,0}-a_{d+1,0}\le c_r(d)(g_d-g_{d+1})/s_r,\qquad a_{d+1,0}\ge0.
+\]
+For the second bound multiply the mean by $p_S-p_{S^+}\ge0$.
+The identity $G_{S^+}F_T=0$ for $T\subseteq S^+$ gives
+\[
+ \left(\sum_{j=0}^r\binom{r+1}j a_{d+1,j}\right)^2
+ \le x_{d+1,r+1}\frac{\mu_r}{u_rs_r^2\binom{d+1}{r+1}}.
+\]
+Indeed the sum cancels the mean inner product on $U=T$. Apply
+Cauchy there. The squared norm of $F_T$ averages to $\mu_r/(u_rs_r^2)$
+because $J_T$ is an indicator. The pooled level for $r=3$ gives an upper
+bound. As on S21, omit constraints involving $a_{n,j}$.
+
+\textbf{Two pure rows.}
+Use the untrimmed lists first. Put $\beta=.485$, $\pi_0=.0284$,
+$X_t=.090t(t-1)+.0065$. By \texttt{Gram19.md} and \texttt{Pad19.md} set
+\[
+ C(d,l)=\sqrt{(\gamma_d+(1-\gamma_d)/d)(l\beta+X_l)}
+               +\beta/2+2\pi_0,\quad
+ c_1(d)=C(d,18)/\alpha^2 .
+\]
+Here $l$ counts ordinary goals. The values of $1000\gamma_d$ for $d=1$
+through 16 are
+\[
+ 378,378,375,369,365,362,361,360,359,358,357,356,355,355,354,354.
+\]
+Use the last bound for $d=17,18$ by averaging over 16-subsets.
+
+To see the formula, average the old endpoint laws to obtain $H$ and
+let $\nu_i$ be the incoming law. Put $Z(y)=m\sum_s\nu_i(s-y)$ over the
+$l$ pure targets other than $i$. The old target covers endpoint equality
+by reflection. The overlap and prime-support checks give
+$m\|H\|_2^2\le\gamma_d+(1-\gamma_d)/d$ and
+$\|1_{\rm primes}Z\|_2^2/m\le l\beta+X_l$ in counting measure.
+Cauchy bounds the ordinary contribution. Add a midpoint only if even
+and absent, at half cost by simultaneous reflection. The two tripling
+terms together cost $2\pi_0$. These estimates are in units $4/m$.
+
+\newpage
+{\LARGE\bfseries The nineteen pure rows\par}
+\head{25 \quad Ranking the most expensive pairs}
+
+Let $c=0$ and write $h$ for the number of class $H$ rows on S12,
+$\tau=h/n$, $K=10^6/m$, $\bar K=(1-\tau)K+\tau\,10^6/4444$.
+Use the following entries $1000 B_k$ of \texttt{Rank19.py} for eighteen
+targets, indexed by the number of neighbours $k=1,\ldots,17$.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+2734 &2708 &2694 &2681 &2669 &2662 &2656 &2652 &2648\\
+2645 &2642 &2638 &2635 &2633 &2631 &2629 &2626 &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For an incoming $H$ row and any $k$ neighbours of class $H$ the
+untrimmed average cost is at most
+$B'_k=(17/16)B_{\min(k,17)}$ in the present problem.
+Indeed, of the seventeen possible external targets for each pair,
+omit one uniformly. The largest sixteen costs in Lemma S1 bound
+the remaining sum, and the base costs are unchanged. The ranking
+is done separately for each pair. For $k=18$, average over groups
+of seventeen neighbours.
+
+Take the $L$ row as incoming in a pair of different classes.
+Writing $b=n-h$ and setting $C(0,l)=0$ in empty sums gives
+\[
+ \alpha^2\mu_1\le C_0=\min\left(C(18,18),
+ \frac{h(h-1)B'_{h-1}+2hb C(h,18)+b(b-1)C(b-1,18)}{n(n-1)}
+ \right).
+\]
+Use just the first bound when $h\le1$. Omit the last term when $b=0$.
+In fact $C_0$ bounds the average untrimmed orientation cost itself.
+
+\textbf{Conditional second moment.}
+For each endpoint $y$ of the fixed old row $j$ use $Z(y)$ on S24.
+For an external target omit $x=y$ in counting $x+y=s$, since equality
+has already been counted. Include the midpoint for only one of the two
+old orientations. The average over orientations covers the union
+in units $4/m$ when the two tripling tests are treated separately.
+
+In the square, the diagonal costs at most the first moment since
+$m/M_i\le1$. The off-diagonal costs at most $(m/M_j) X_l$ by the
+prime-support estimate, dropping the restriction $x\ne y$ here.
+The two values of $l$ are bounded by 18 and 19.
+The tripling terms together are bounded by 2 with mean at most
+$2\pi_0$, hence second moment at most $4\pi_0$. Jensen, the triangle
+inequality and averaging $m/M_j$ over labels give
+\[
+ Z_{1,1}\le\alpha^{-3}
+ \left(\sqrt{C_0+(.090\cdot18^2+.0065)\bar K/K}
+        +2\sqrt{\pi_0}\right)^2 .
+\]
+Each sampled coordinate costs at most $1/\alpha$ after trimming. Here we use one shared sample and two independent samples.
+
+\newpage
+{\LARGE\bfseries Averaging over all nineteen labels\par}
+\head{26 \quad Triple and quadruple moments}
+
+Continue with $c=0$. Let $T_0=18.20,\ G=44.151$ as in
+\texttt{Small.md}. Use the S12 parameters for single rows and the
+following uniform caps from S15--S16. Maximize over the $L,H$ choices
+after the indicated subtractions.
+\begin{center}
+\begin{tabular}{@{}lrlr@{}}\toprule
+$(P_i+P_j)/2-\delta_W(i,j)$ &57.68&
+$(P_i+P_j)/2-\delta_U(i,j)$ &58.4\\
+$(D_i^2+D_j^2)/2-\delta_B(i,j)$ &102.3&
+$P_i-\delta_V(i)$ &57.52\\
+\bottomrule\end{tabular}
+\end{center}
+The projections here concern supports uniformly distributed in the
+\emph{full} batch. Consequently the other labels for any given
+incoming row form a population of size 18 even when smaller
+subsets occur in the Gram calculation.
+
+\textbf{Triples.}
+Apply S13 to all three doubled positions. The mean is at most
+$q=(11.80+.85\tau)/\alpha^3$. With one coordinate fixed the
+third moment is at most $\bar K\cdot57.68/\alpha^7$ by S16.
+Cauchy gives $Z_{2,1}\le\sqrt{\bar K\cdot57.68q/\alpha^7}$.
+For two fixed coordinates use the four-shift bound $U'$ on S16,
+retaining the second moment before subtracting the squared mean.
+The mean peak off zero costs $32.5+45/17\le35.15$ and the repeated
+fraction is at most $(9+17)/(3\binom{18}2)\le.057$. Hence
+\[
+ Z_{2,2}\le\alpha^{-4}\left(
+ \bar K\cdot12.65/4+\tfrac34\big((35.15K)^2\,58.4\big)^{1/3}
+       +.057KT_0/8\right).
+\]
+
+\textbf{Quadruples.}
+The S12 averages give $\mu_3\le(8.036+1.365\tau)/\alpha^4$.
+With three fixed coordinates use $H'$ of \texttt{Parity19.md},
+with repetition fraction at most $3/16$ and $32.5+45/16\le35.313$.
+For the different-sign part use the last two subtractions above in
+the cross term on S16 with $\lambda=1.2$. This gives
+\begin{align*}
+ B_*&=\sqrt{\bar K T_0(2\cdot102.3+1.2^3\cdot57.52)/3.6},\\
+ Z_{3,3}&\le\alpha^{-5}\left(
+ \frac{6.375\bar K\cdot9.401+30\cdot35.313 T_0}{144}
+        +\frac34 B_*\right).
+\end{align*}
+In each instance upper bounds before averaging are on nonnegative
+moments, so the orientation counts give valid bounds for the union
+indicator and the stated trimming factors count all copies.
+The remaining estimate, for two fixed coordinates, will also be used
+in the mixed profiles.
+
+\newpage
+{\LARGE\bfseries Two fixed coordinates\par}
+\head{27 \quad The six shifts and the mixed pair counts}
+
+For a pure quadruple with two fixed coordinates use the six shifts
+of S6 on the full centred lists. For clarity let the two fixed rows
+be $a,b$ and the other two $c,d$ in this paragraph. Let $f_i$ be
+their characteristic functions, $g_i=|f_i|^2$, $r_i$ their difference
+laws and $\psi$ the characteristic function of the shifts.
+For each sign choice use the six shifts including reflections.
+By symmetry this gives the original average over 48 equations.
+The triangle inequality in the Fourier integral for the conditional
+second moment and $2|xy|\le|x|^2+|y|^2$ give the average of
+\[
+ 10^{12}\iint g_i(u+v)g_j(u)g_k(v)|\psi(v)|^2\,du\,dv
+ =10^{12}\E_\Delta\sum_t r_i(t)r_j(t)r_k(t+\Delta)
+\]
+as an upper bound, with $i$ uniform in $\{a,b\}$, $j,k$ independent
+in $\{c,d\}$, normalized circle measure and $\Delta$ the difference
+of two independent shifts. This is the calculation of
+\texttt{ShiftFour19.md}, Section 1. At most eight of the 36 ordered
+pairs of shifts agree. For zero difference use H\"older on the full
+cubic sums. Otherwise separate $t=0,-\Delta$, at cost
+$\varepsilon=KG(K+G)/10^6$ and use the off-zero caps in the rest.
+Each full cap exceeds the corresponding off-zero cap by at least
+$\varepsilon$. Averaging over the roles therefore gives, for $c=0$,
+\[
+ Z_{3,2}\le
+ \frac{8(95.51+31.53\tau)+28(87.24+30.05\tau+\varepsilon)}
+ {36\alpha^6}.
+\]
+
+\textbf{One or two mixed rows.}
+Now take $a=19-c$ with $c=1,2$. For a pure row of target $i$
+and a mixed row of target $j$, write $x$ for either pure endpoint,
+$y$ for the red mixed endpoint. The only possible pair conflicts are
+\[
+ x+y=s,\quad x+j-y=t,\quad 3x=i+y ,
+\]
+where $s$ ranges over the $a$ pure targets, including $i$ to cover
+equality by reflection, and $t$ over the other $c-1$ mixed targets.
+Fix an orientation of $x$. In units $1/m$, the conditional probability
+of the first list given $x$ has second moment at most its mean plus
+$X^C_a=(a-1)(.137a+.131)$. Indeed each nonzero difference occurs in
+at most $a-1$ ordered target pairs. Use the half-list excess bound
+in \texttt{Palette.md}. The last equation costs at most $.0361$ by
+\texttt{MixedGram19.py}. In units $4/m$ the total mean is at most
+\[
+ \tfrac12\left(\tfrac12+\sqrt{\tfrac14+X^C_a}
+                  +c-1+.0361\right)\le4 .
+\]
+
+\newpage
+{\LARGE\bfseries One or two multiples of three\par}
+\head{28 \quad Uniform bounds in both mixed profiles}
+
+For two mixed rows there are at most 17 red goals, two endpoint
+equalities and one midpoint test, giving an untrimmed cost at most
+$20/4=5$, even given either row. Thus an incoming mixed row costs
+at most $4+1/d\le C(d,18)$ on average. An incoming pure row with
+$k$ mixed neighbours among $d$ costs at most
+\[
+ \big((d-k)C(d-k,a-1)+4k\big)/d\le C(d,18).
+\]
+For $k>0$ the arithmetic check even replaces $\gamma_{d-k}$ on
+the left by $.378$. Use zero for an empty sum.
+Thus $\mu_1\le c_1(18)$ and the S24 constraints remain valid.
+
+The pure-pure estimate on S25 now gives at most 40 for the conditional
+second moment. Replace $C_0$ by $C(18,18)$ and $\bar K/K$ by 1,
+using $C(a-1,a-1)\le C(18,18)$. For one mixed and one pure, condition
+in either direction. In units $1/m$ the first list on S27 has second
+moment at most $a+a(a-1)G/K$, by the nonzero difference peak
+and the atom bound on the fixed row. The other equations cost
+at most $c$ pointwise for one orientation. Hence
+\[
+ Z_{1,1}\le\alpha^{-3}\max\left\{40\alpha^3,25,
+  (\sqrt{a+a(a-1)G/K}+c)^2/4\right\}\le40.
+\]
+
+\textbf{Larger supports.}
+The counts of possible orientations for three and four rows are
+$(48,48)$ on pure supports, $(20,24)$ with one mixed row,
+$(14,20)$ with two. They follow by imposing the residue conditions
+on S20, as checked by \texttt{Mixed.py}. Write $u=20/48$, $v=24/48$.
+The following bounds apply to the averages on the two kinds of supports.
+\begin{center}
+\begin{tabular}{@{}llrl@{}}
+\toprule
+Rows & Quantity & Pure & At least one mixed row\\
+\midrule
+3 & Mean & 13 & $uT_0/\alpha^3\le7.8$\\
+ & $Z_{2,1}$ & 476 & $u^2\sqrt{K D^2T_0}/\alpha^5\le140$\\
+ & $Z_{2,2}$ & 2490 & $u^2KT_0/\alpha^4\le800$\\
+4 & Mean & 9.73 & $v E/\alpha^4\le4.89$\\
+ & $Z_{3,2}$ & 129 & $v^2D^2/\alpha^6\le34$\\
+ & $Z_{3,3}$ & 875 & $v^2KE/\alpha^5\le590$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $E=9.401$, $D^2=127.04$. For each line use weight $(r+1)/19$
+on the last column and the rest on the pure column. A random support
+contains a designated mixed label with that probability and a second
+mixed label can only lower the bound. Keep the fixed-label mean
+caps of S24 when bounding $z_{r,0}$ and the incoming costs.
+
+\newpage
+{\LARGE\bfseries Proof of the moment table\par}
+\head{29 \quad Uniform inputs for individual directions}
+
+We justify the two columns on S28 to distinguish the bounds valid
+on any support from those using all nineteen labels on S26.
+All quantities start on untrimmed lists. As on S12, the units for
+means and second moments are $10^{-6}$ and $10^{-12}$ before
+accounting for the number of orientations. For mixed rows use
+the half-list estimates of \texttt{Palette.md} and S17. Each chosen
+endpoint law, including a reflection, satisfies the uniform bounds
+$K,G,T_0,E,D^2$ used here.
+
+\textbf{Supports including a mixed row.}
+Apply Jensen to the remaining directions, retaining the factors $u,v$
+before squaring. For three rows a single equation has mean at most
+$T_0$. Fix one coordinate. The conditional probability is a convolution
+coefficient of the two other scaled laws. Its third moment is bounded
+by $KD^2$ by the atom bound and the cubic convolution estimate in
+\texttt{Batch20.md}, which allows nonzero dilations. Cauchy with the
+mean gives the claimed second moment. With two coordinates fixed
+use the remaining atom bound times the mean.
+For four rows use Cauchy on the two sum laws to get mean at most
+$E$. With two coordinates fixed use H\"older on these laws and
+the cubic bound $D^2$. With three fixed use the atom bound times
+the mean. Trimming charges each independent sample as on S25.
+
+\textbf{Pure supports inside the mixed batch.}
+Use the larger of the class caps on S12, setting $P=69.12$, $Q=12.65$.
+The means are at most $Q/\alpha^3$ and $E/\alpha^4$ by S13 and
+the energy estimate. For three rows with one coordinate fixed, the
+parity estimate in \texttt{Parity19.md} gives conditional third moment
+at most $KP/\alpha^7$. With two fixed use the four shifts of S16
+with no subtraction for lost mass. There is at most one repeated pair
+of shifts, and this occurs for at most one of the three doubled positions.
+Thus
+\[
+ Z_{2,1}\le\sqrt{KPQ}/\alpha^5,\qquad
+ Z_{2,2}\le\alpha^{-4}
+ \left(KQ/4+3(K^2G^2P)^{1/3}/4+KT_0/24\right).
+\]
+For $Z_{3,2}$ use S27 with both caps replaced by the larger ones.
+For $Z_{3,3}$ use the sign calculation in \texttt{Batch20.md}
+with the uniform constants as in \texttt{Parity19.md}.
+Equal signs up to reflection occur one quarter of the time.
+Of 36 ordered shift pairs at most eight agree. The other sign
+comparisons cost at most $\sqrt{D^2KT_0}$ by H\"older.
+Consequently
+\[
+ Z_{3,3}\le\alpha^{-5}
+ \left((2KE+7GT_0)/36+3\sqrt{D^2KT_0}/4\right).
+\]
+The rational comparisons for this entire table appear in
+\texttt{Mixed.py}. The notation $Z_{r,l}$ on this page denotes the
+second moment averaged within the specified kind of support.
+
+\newpage
+{\LARGE\bfseries One certificate for three profiles\par}
+\head{30 \quad Verification with rational arithmetic}
+
+In \texttt{finite/checks/Flag}, \texttt{Slice.py} forms the Gram
+constraints on S21--S24 with the pure bounds on S25--S27.
+Run it with each $h=0,\ldots,19$. The program \texttt{Mixed.py}
+uses the same constraints with the bounds on S27--S29.
+The common file \texttt{slice.txt} supplies the multipliers.
+
+For clarity about scaling, \texttt{normalize} returns a power of two
+in $(\sqrt w/2,\sqrt w]$. In the degree $k$ Gram matrix on S23
+multiply the vector $p_{d,k}$ by this number for
+$w=\binom dj L_{D,k}$. For $f_{r,k}$ use $w=L_{R,k}$. Undo these
+scalings in each linear combination. The actual diagonal entries
+are then at most 1 for success and at most $z_{r,j}/s_r^2<4$
+for conflicts by the moment bounds. The cross entries are bounded
+by Cauchy. All variables, including the unscaled means, have
+modulus at most 20.
+
+Write the affine constraints as $L=0$, $B\ge0$, $M\succeq0$.
+The certificate supplies a positive denominator $D_0$, signed integers
+for the equalities, nonnegative integers for the inequalities, and
+positive semidefinite integer matrices $Z$ for the matrix constraints.
+The verifier in \texttt{Check.py} tests positivity of each matrix
+by scaled Schur complements. A zero pivot must have a zero row.
+Subtract the resulting linear combination of constraints, using
+$\operatorname{tr}(ZM)\ge0$, from $D_0g_{19}$. If the residual is
+$r_0+\sum_i r_iw_i$, then
+\[
+ g_{19}\ge\frac{r_0-20\sum_i |r_i|}{D_0}.
+\]
+This allows for the full error from rounding the multipliers.
+No optimization software is needed to check the certificate.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Profile & Standard library check & Lower bound in billionths\\
+\midrule
+$(19,0,0)$ & \texttt{python -B Slice.py} & 593972\\
+$(18,0,1),(17,0,2)$ & \texttt{python -B Mixed.py} & 634851\\
+\bottomrule
+\end{tabular}
+\end{center}
+The system has 1141 variables, 330 matrix blocks and 3272 multiplier
+entries. The first line takes the smallest result over all $h$,
+attained at 16. Both bounds exceed $1/10\,000$. This proves
+Theorem S4. \hfill$\square$
+
+\textbf{Inputs and checks.}
+The three files \texttt{README.md}, \texttt{Slice.md} and
+\texttt{Mixed.md} in the same directory detail the estimates and
+their numerical inputs. The first also gives an independent calculation
+for eighteen pure rows, using \texttt{dual.txt}. The companion
+\texttt{RankFromScores.py} in the parent directory recomputes the
+pair rankings from the stored scores. It accepts the stored
+moments as inputs.
+\newpage
+{\LARGE\bfseries Smaller bands with unrestricted residues\par}
+\head{31 \quad Batches of nine, eleven and fourteen}
+
+\textbf{Theorem S5.}
+For $k=16,17,18$ let $n=9,11,14$, respectively. Any $n$ distinct
+even integers in $[2^k,2^{k+1})$ have simultaneous representations
+as on S19, with the bound on the smaller prime changed to $2^{k-1}$.
+In the experiment below the success probability is at least $1/1000$
+for each such batch. Existence for smaller batches follows by deletion.
+
+This increases each of the unrestricted batch sizes on S4 by one.
+Use the \emph{full} list of endpoints in every row, including for
+multiples of three. As on S20, omit representations using 3,
+then trim at all $n$ targets and sample independently. Each row
+loses at most $2(n-1)$ entries, so take $\alpha=1-2(n-1)/m$.
+The conflict tests are unchanged. Use the $u_r$ on S20 with the
+current $m$, and $(s_1,s_2,s_3)=(5,35a,15a)$ for $a=2^{19-k}$.
+
+\textbf{Inputs from S4.}
+Here $m$ bounds the list length from below, $E,D^2$ bound the
+second and third power sums of the difference law, $G$ bounds
+its noncentral peak, and $T,R$ bound a single triple equation
+and the average over all its directions. Set $K=10^6/m$.
+Use the moment units of S29.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k$ & $m$ & $E$ & $D$ & $G$ & $T$ & $R$ & $t$ & $b$\\
+\midrule
+16&714&78.285&97.122&321.532&161.1&145.3&177&132\\
+17&1278&38.649&48.042&169.388&79.4&68.3&168&108\\
+18&2328&19.024&23.176&87.194&37.9&32.6&150&150\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $j$ distinct goals take
+\[
+ X_j=\min\{ Gj(j-1)/K,\ (tj+b)(j-1)/1000\}.
+\]
+Indeed each nonzero difference occurs at most $j-1$ times.
+The two bounds use the peak and the excess above threshold $t$,
+with excess budget $b$, in thousandths after multiplication by $m$.
+
+With the overlap, tripling and parity constants of \texttt{Whole.md},
+the argument of S24 gives a two-row bound for $d$ old labels
+\[
+ c(d)=\alpha^{-2}\left[
+ \sqrt{(\gamma+(1-\gamma)/d)((n-1)\beta+X_{n-1})}+\beta/2+2\pi_0\right].
+\]
+Here the supporting set for the prime test is all primes in
+$(3,2^{k+1})$. The midpoint, when even and absent from the list
+of goals, is in the same band and differs from both labels.
+Hence the extra half-cost applies for all target residues.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$k$ & $\pi_0$ & $\gamma$ & $\beta$ & $P$\\
+\midrule
+16&.038&.411&.547&5954\\
+17&.033&.401&.522&1376\\
+18&.030&.395&.507&304\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+{\LARGE\bfseries Three more certificates\par}
+\head{32 \quad Changes to the moment constraints}
+
+Use S21--S24 with the new $n$ and scalings. On S25 the numbers of
+goals in the two orientations are now bounded by $n-1$ and $n$.
+We may bound every ratio $m/M_j$ by one, where $M_j$ is the
+untrimmed list length. Thus
+\begin{align*}
+ \mu_1 &\le c(n-1),\qquad z_{1,0}\le c(1)\mu_1,\\
+ Z_{1,1}&\le\alpha^{-3}
+ \left(\sqrt{\alpha^2 c(n-1)+(X_{n-1}+X_n)/2}
+           +2\sqrt{\pi_0}\right)^2 .
+\end{align*}
+For the other supports apply the second half of S29.
+That argument uses only bounds for individual labels and
+the indicated moments. The parity cap $P$ for the restricted
+cubic sums now comes from the full lists. The four shifts for
+triples do not depend on the residues, and a repeat still requires
+one label to be the midpoint of the other two. The same applies to
+the count of at most eight equal shift pairs out of 36 for quadruples.
+Here $KE\ge GT$ in all three bands. Consequently
+\begin{align*}
+ \mu_2&\le R/\alpha^3,\qquad z_{2,0}\le R\mu_2/\alpha^3,\\
+ Z_{2,1}&\le\sqrt{KPR}/\alpha^5,\qquad
+ Z_{2,2}\le\alpha^{-4}\big(KR/4+3(K^2G^2P)^{1/3}/4+KT/24\big),\\
+ \mu_3&\le E/\alpha^4,\qquad z_{3,0}\le E\mu_3/\alpha^4,\\
+ Z_{3,2}&\le D^2/\alpha^6,\qquad
+ Z_{3,3}\le\alpha^{-5}\big((2KE+7GT)/36+3D\sqrt{KT}/4\big).
+\end{align*}
+Take $c(d),R/\alpha^3,E/\alpha^4$ as the three incoming caps.
+
+\textbf{Rational verification.}
+Store the three means as $\mu_1,\mu_2/(2a),\mu_3/(2a)$.
+The mean bounds imply that the stored quantities are at most 20.
+The last second moment bound for each support size gives
+$z_{r,j}/s_r^2\le4$ for every $j$. Thus the same residual
+calculation as on S30 applies. Run \texttt{python -B Lower.py} in
+\texttt{finite/checks/Flag}. Each line uses its own certificate
+\texttt{lower}$k$\texttt{.txt}. The final column gives a lower bound on
+$10^9g_n$, rounded down.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$ & $n$ & Variables & Blocks & Multiplier entries & Bound\\
+\midrule
+16&9 &461&110&1232&12008843\\
+17&11&597&154&1640&43622183\\
+18&14&801&220&2252&27732443\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each bound exceeds $10^6$, proving Theorem S5. \hfill$\square$
+
+The checks take the earlier row bounds and transform error estimates
+as inputs. See \texttt{Lower.md}, \texttt{Small.md} and \texttt{Whole.md}
+for the normalization, computation of the inputs and verification commands.

@@ -1,6 +1,6 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -79,17 +79,38 @@ $$
 
 [补充材料 S](paper.pdf#page=39) 初稿写于 12 月 20 日，21 日和 26 日修订，随 12 月 26 日第四版首次公开。[正文](finite/checks/PairBounds.tex)估计二行碰撞的总概率，以条件均值控制三行事件，另给出不具反射对称性的三平移估计。[中文推导和输入说明](finite/checks/README.md)列出使用的组合界、逐行数据及定点误差。
 
-设 $N=2^k$。在 $[N,2N)$ 取互异偶数，每个偶数分拆为两个素数的和，较小的素数不超过 $N/2$。全部端点互异，所有无序两项和互异，包含自加。[有限估计](finite/checks/Whole.md)和[第 19 档的补齐证明](finite/checks/Rank19.md)对 $k=16,17,18,19$ 分别允许任取 8、10、13、17 个目标，用到纸笔论证与外部计算。第 19 档还覆盖在 $[1042432,1048576)$ 任取 19 个目标的情形。
+设 $N=2^k$。在 $[N,2N)$ 取互异偶数，每个偶数分拆为两个素数的和，较小的素数不超过 $N/2$。全部端点互异，所有无序两项和互异，包含自加。[有限估计](finite/checks/Whole.md)对 $k=16,17,18$ 分别允许任取 8、10、13 个目标。第六版[定理 S5](paper.pdf#page=69) 将三者提高到 **9、11、14 项**。使用[修剪后的完整端点表](finite/checks/Flag/Lower.md)独立抽取，三档的成功概率均至少为 $1/1000$。证明依赖已有逐行估计和三份新的有理数证书。
+
+**2026 年 12 月 27 日第六版新增。** [定理 S4](paper.pdf#page=57) 证明在 $[524288,1048576)$ 中**任取 19 个互异偶数**均可同时分拆。每对素数的较小者不超过 $262144$。全部 38 个端点组成 Sidon 集。较小批量可先补到 19 项，再去掉多余的数对。
+
+按项数从多到少记两个非零模 3 目标类的大小为 $A,B$，3 的倍数有 $C$ 个。第五版覆盖 19 项的 110 种分布中的 106 种。第六版补齐剩余四种。
+
+- $(19,0,0)$ 的[证明](finite/checks/Flag/Selection.tex)把逐行加入前后的合格事件联系起来，先在端点变量上正交分解，再按行标集合上的调和次数分解。一份[有理数证书](finite/checks/Flag/slice.txt)证明按 S20 的规则修剪和独立均匀抽取，成功概率至少为 $1/10000$。
+- $(18,0,1)$ 和 $(17,0,2)$ 用[不同的矩估计](finite/checks/Flag/Mixed.md)代入同一证书，得到同样下界。
+- $(18,1,0)$ 中先把 18 个同余目标补到 19 个同余目标，选好后删一对，再加一对另一种颜色的端点。上述概率下界只用于前三种分布。
+
+另有[独立的 18 行计算](finite/checks/Flag/README.md)。对同一非零余数类的 18 个目标，只按这 18 项进行修剪，独立抽取成功概率至少为 $1/1000$。
 
 **2026 年 12 月 27 日第五版新增。** [定理 S3](paper.pdf#page=50) 在第 19 档全区间有效。同一非零模 3 余数类取 17 个目标，再取一个 3 的倍数，还可加入一个相反非零余数的目标。所有这样的批量都能同时分拆。[正文](finite/checks/Phase19.tex)和[中文推导](finite/checks/Phase19.md)用加权余弦系数控制三行等式的所有方向平均，再估计卷积受限时损失的立方和。
 
-用 $(A,B,C)$ 表示两个非零余数的目标数从大到小排列，再接 3 的倍数个数。整档中，**18 项覆盖 100 种分布中的 99 种，19 项覆盖 110 种中的 106 种**。18 项尚缺 $(18,0,0)$，19 项尚缺 $(17,0,2),(18,0,1),(18,1,0),(19,0,0)$。各分布含有的批量数不同，不能把分布之比当作批量覆盖率。
+[第五版 S12](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf#page=50) 中，18 项覆盖 100 种分布中的 99 种，19 项覆盖 110 种中的 106 种。第六版均已完整覆盖。各分布含有的批量数不同。
 
-[S8–S11](paper.pdf#page=46) 保留第四版的分数与排名判据。固定其余目标，叠加安全预留素数 3 的方法后，余数 1 和 2 的所有无序 17 元子集中，未覆盖部分分别至多为十亿分之 13 和十亿分之 22。定理 S3 对这两种分布去掉了附加条件，尚未证明任意 19 项都能分拆。
+[S8–S11](paper.pdf#page=46) 保留第四版的分数与排名判据。固定其余目标，叠加安全预留素数 3 的方法后，余数 1 和 2 的所有无序 17 元子集中，未覆盖部分分别至多为十亿分之 13 和十亿分之 22。定理 S3 对这两种分布去掉了附加条件。
 
 ### 补充材料的复核
 
-[七个 Lean 模块](finite/lean/)核验矩估计、排名论证的若干引理和最后一对蓝端点的选择，共 34 项公理检查。[FourierPhase](finite/lean/FourierPhase.lean) 证明加权不等式及三个加倍位置的合并，[CubeLoss](finite/lean/CubeLoss.lean) 证明窗口、立方损失及交叉界。实际碰撞的对应、格点和与积分的比较、数值输入、变换误差和概率递推仍需纸笔推导或外部核验。
+第六版的四个检验程序只用 Python 标准库。在仓库根目录运行以下命令。
+
+~~~sh
+python -B paper/sidon-pairs/finite/checks/Flag/Check.py
+python -B paper/sidon-pairs/finite/checks/Flag/Slice.py
+python -B paper/sidon-pairs/finite/checks/Flag/Mixed.py
+python -B paper/sidon-pairs/finite/checks/Flag/Lower.py
+~~~
+
+[Slice.py](finite/checks/Flag/Slice.py) 和 [Mixed.py](finite/checks/Flag/Mixed.py) 凭 330 个半正定矩阵块核查末步不等式，依赖前版逐行参数和 S18 的误差界。[Lower.py](finite/checks/Flag/Lower.py) 用[逐行参数](finite/checks/Small.md)和[整表估计](finite/checks/Whole.md)核查前三档。[RankFromScores.py](finite/checks/RankFromScores.py) 在两个非零余数类重算所有高分行对排名。它需要[操作说明](finite/checks/README.md)列出的显卡环境，直接采用已公开评分表的矩数据。
+
+[八个 Lean 模块](finite/lean/)核验矩估计、排名论证的若干引理和最后一对蓝端点的选择，共 42 项公理检查。第六版新增的 [SliceHarmonic](finite/lean/SliceHarmonic.lean) 验证标量调和分解、正交性、Parseval 公式、嵌套与加入新标签的内积。端点投影、向量情形的合并、半正定约束与证书计算仍在 Lean 之外。[FourierPhase](finite/lean/FourierPhase.lean) 证明加权不等式及三个加倍位置的合并，[CubeLoss](finite/lean/CubeLoss.lean) 证明窗口、立方损失及交叉界。实际碰撞的对应、格点和与积分的比较、数值输入、变换误差和概率递推仍需纸笔推导或外部核验。
 
 [操作说明](finite/checks/README.md)列出 Python 3.11 以上的复现命令。[PhaseRecursion](finite/checks/PhaseRecursion.py) 核查有理数折损、18 种红表组成与 684 个闭矩形。[PhaseAudit](finite/checks/PhaseAudit.py) 用[压缩列](finite/checks/PhaseInputs19.npz)、[权重](finite/checks/PhaseWeights19.npy)和原评分记录核查全部逐行不等式。它的可选实变换核查和[自相关复算](finite/checks/PhaseMomentsCPU.py)均用于浮点交叉检查，不能代替舍入分析。
 

@@ -1,6 +1,6 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -79,17 +79,38 @@ choices. In a batch of 19 rows, 36,554 choices per row suffice. Choose $c$ pairs
 
 [Supplement S](paper.pdf#page=39) was drafted on 20 December, revised on 21 and 26 December and first included in v4 on 26 December. It estimates the total probability of conflicts supported on two rows and bounds the conditional mean for three-row events. The [source](finite/checks/PairBounds.tex) includes a three-shift estimate for a row without reflection symmetry. [Detailed derivations and input specifications](finite/checks/README.md) are in Chinese.
 
-Let $N=2^k$. Choose distinct even targets in $[N,2N)$. Each target must be the sum of two primes, the smaller at most $N/2$. All endpoints must be distinct and jointly Sidon, including doubles. The [prime-list estimates](finite/checks/Whole.md) give enough choices for arbitrary batches of size 8, 10, 13 and 17 for $k=16,17,18,19$, respectively. They use external computations and paper arguments. At $k=19$ we also cover all 19-target batches in $[1042432,1048576)$.
+Let $N=2^k$. Choose distinct even targets in $[N,2N)$. Each target must be the sum of two primes, the smaller at most $N/2$. All endpoints must be distinct and jointly Sidon, including doubles. The [prime-list estimates](finite/checks/Whole.md) give enough choices for arbitrary batches of 8, 10 and 13 targets for $k=16,17,18$, respectively. In v6, [Theorem S5](paper.pdf#page=69) raises the three sizes to **9, 11 and 14**. In the [experiment on trimmed full lists](finite/checks/Flag/Lower.md), each of these three guarantees comes with a success probability of at least $1/1000$. The proof uses earlier row estimates and three new rational certificates.
+
+**New in v6, 27 December 2026.** [Theorem S4](paper.pdf#page=57) covers **any nineteen distinct even integers in $[524288,1048576)$**. The smaller prime in every pair is at most $262144$. The 38 endpoints are jointly Sidon. The same holds for fewer targets by extending the batch and discarding the extra pairs.
+
+Write $(A,B,C)$ for the counts in the two nonzero target classes modulo 3 in decreasing order, followed by the number of multiples of 3. Version 5 covered 106 of the 110 profiles at size nineteen. This revision covers the remaining four.
+
+- For $(19,0,0)$ the [proof](finite/checks/Flag/Selection.tex) couples the success indicators on nested subsets of rows. It separates orthogonal projections in the endpoint variables from harmonic components in the labels. A [rational certificate](finite/checks/Flag/slice.txt) gives a lower bound of $1/10000$ for the success probability in the trimmed experiment on S20.
+- For $(18,0,1)$ and $(17,0,2)$ the same certificate gives the same bound using [different moment estimates](finite/checks/Flag/Mixed.md).
+- For $(18,1,0)$ extend the eighteen like-coloured rows to nineteen, discard one pair and insert a pair of the other colour. The probability bound above concerns the first three profiles.
+
+[An independent eighteen-row calculation](finite/checks/Flag/README.md) gives success probability at least $1/1000$ for eighteen targets in one nonzero residue class after trimming for just those targets.
 
 **New in v5, 27 December 2026.** [Theorem S3](paper.pdf#page=50) applies throughout band $k=19$. Choose 17 targets in one nonzero residue class modulo 3, one multiple of 3 and optionally one target in the other nonzero class. All such batches admit a simultaneous selection. The [source](finite/checks/Phase19.tex) combines weighted cosine coefficients for the complete average of three-row equations with lower bounds for the cubic mass lost when restricting a convolution.
 
-Write $(A,B,C)$ for the counts in the two nonzero target classes in decreasing order, followed by the number of multiples of 3. We cover **99 of 100 profiles for 18 targets** and **106 of 110 for 19**. The remaining profiles are $(18,0,0)$ at 18 and $(17,0,2),(18,0,1),(18,1,0),(19,0,0)$ at 19. These are counts of profiles. Different profiles contain different numbers of batches.
+[S12 in v5](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf#page=50) recorded 99 of 100 profiles at size eighteen and 106 of 110 at size nineteen. Theorem S4 brings both counts to full coverage. The counts refer to profiles, which contain different numbers of batches.
 
-[Pages S8–S11](paper.pdf#page=46) preserve the sufficient score and rank tests from v4. For fixed other targets those tests and a safe reservation of the prime 3 left at most 13 or 22 in $10^9$ unordered 17-subsets uncovered in residue 1 or 2 respectively. Theorem S3 removes the restrictions in both profiles. No assertion about all 19-target batches in the full band follows.
+[Pages S8–S11](paper.pdf#page=46) preserve the sufficient score and rank tests from v4. For fixed other targets those tests and a safe reservation of the prime 3 left at most 13 or 22 in $10^9$ unordered 17-subsets uncovered in residue 1 or 2 respectively. Theorem S3 removes the restrictions in both profiles.
 
 ### Checking the supplement
 
-Use Python 3.11 or later with assertions enabled, from the repository root. The final three checks require NumPy.
+From the repository root with assertions enabled, use Python 3.11 or later. Start with the v6 certificate checks, which need only the standard library.
+
+~~~sh
+python -B paper/sidon-pairs/finite/checks/Flag/Check.py
+python -B paper/sidon-pairs/finite/checks/Flag/Slice.py
+python -B paper/sidon-pairs/finite/checks/Flag/Mixed.py
+python -B paper/sidon-pairs/finite/checks/Flag/Lower.py
+~~~
+
+[Slice.py](finite/checks/Flag/Slice.py) and [Mixed.py](finite/checks/Flag/Mixed.py) check the final inequalities using 330 positive semidefinite blocks. They assume the earlier row inputs, including the error bounds on S18. [Lower.py](finite/checks/Flag/Lower.py) checks the three smaller bands using the inputs of [Small](finite/checks/Small.md) and [Whole](finite/checks/Whole.md). [RankFromScores.py](finite/checks/RankFromScores.py) rechecks all high-score pair rankings for both nonzero residues from the published score table. It uses the GPU setup described in the [verification guide](finite/checks/README.md). It takes the recorded moments as inputs.
+
+The following checks cover the earlier tables. The final three require NumPy.
 
 ~~~
 lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay
@@ -102,7 +123,7 @@ python -B paper/sidon-pairs/finite/checks/PhaseAudit.py --cpu 24
 python -B paper/sidon-pairs/finite/checks/PhaseMomentsCPU.py --step 2081
 ~~~
 
-[Seven Lean files](finite/lean/) check selected parts of the moment and rank estimates and the last blue pair. They give 34 axiom reports. [FourierPhase](finite/lean/FourierPhase.lean) verifies the weighted inequalities and the combination of the doubled positions. [CubeLoss](finite/lean/CubeLoss.lean) verifies the window, cubic losses and cross term. The application to collisions, lattice estimate by integration, numerical hypotheses, transform errors and probability calculation are paper arguments or external computations.
+[Eight Lean files](finite/lean/) check selected parts of the moment and rank estimates and the last blue pair. They give 42 axiom reports. New in v6, [SliceHarmonic](finite/lean/SliceHarmonic.lean) verifies the scalar harmonic decomposition on label sets, orthogonality, Parseval and the nested and incoming inner products. The endpoint projections, vector-valued combination, semidefinite constraints and certificate calculations remain outside Lean. [FourierPhase](finite/lean/FourierPhase.lean) verifies the weighted inequalities and the combination of the doubled positions. [CubeLoss](finite/lean/CubeLoss.lean) verifies the window, cubic losses and cross term. The application to collisions, lattice estimate by integration, numerical hypotheses, transform errors and probability calculation are paper arguments or external computations.
 
 [PhaseRecursion.py](finite/checks/PhaseRecursion.py) checks the rational losses, the 18 red compositions and the mixed-row bound on 684 rectangles. [PhaseAudit.py](finite/checks/PhaseAudit.py) checks all row inequalities using the [new columns](finite/checks/PhaseInputs19.npz), [weights](finite/checks/PhaseWeights19.npy) and earlier score records. Its optional real FFT check and the separate [autocorrelation check](finite/checks/PhaseMomentsCPU.py) are floating-point comparisons. For all 174,763 pure rows pass `--cpu 174763` to PhaseAudit. For all 262,144 targets run PhaseMomentsCPU without arguments. Both full comparisons can take considerable time. They do not rebuild the earlier weighted numerator or the pairwise ranking data.
 

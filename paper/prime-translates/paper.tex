@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace PRIME TRANSLATES}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v2 \enspace / \enspace 28 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -35,7 +35,7 @@
 \begin{document}
 {\fontsize{16.2}{20}\selectfont\bfseries\color{ink} Avoiding logarithmically many prime translates\par}
 \vspace{7pt}
-{\large lfalive}\hfill{\small First posted 27 December 2026}
+{\large lfalive}\hfill{\small First posted 27 December 2026 \enspace $\cdot$ \enspace Revised 28 December 2026}
 
 \begin{abstract}
 In every sufficiently long interval of $H$ integers, logarithmically
@@ -52,7 +52,8 @@ one half. We also determine, up to an absolute factor, the degree
 needed for the underlying variational inequality in that range.
 For a random subset of prime shifts we obtain the optimal limiting
 missed fraction and characterize equality for pools of positive
-relative density.
+relative density. A separate proof of the lower tail, using finite
+covering estimates, is formalized in Lean.
 \end{abstract}
 
 \section{The bound and a Goldbach application}
@@ -750,6 +751,10 @@ individual coordinate bound and Fourier decay of Section 4.
 \newpage
 \input{Typical}
 
+\newpage
+\input{Sampling}
+
+\newpage
 \section*{Verification and scope}
 
 Theorem~\ref{avoid} uses the divisor moments of \cite{Aquila}.
@@ -779,18 +784,38 @@ second Jensen inequality in \eqref{jensen}. They prove optimality
 on each orbit, and characterize equality on the orbit with every
 odd coordinate nonzero. The factor $D/\varphi(D)$ is absorbed
 into $K$, with inactive coordinates repeated equally often.
-The probabilistic and number-theoretic arguments and the limiting
-gap are paper proofs.
+The two-sided concentration inequality, the equality criterion
+for limiting distributions, the gap, the sparse examples and
+the asymptotic evaluation of $m(K)$ are paper proofs.
 
 Run \texttt{lake env python -B lean/verify.py --replay} in a
 matching Mathlib environment. The script compiles 17 modules,
 checks 102 declarations for axiom dependencies and replays the
 local declarations.
 
+\paragraph{Lower tail.} A separate development in \texttt{sample/}
+checks Theorem~\ref{sampleth}. In namespace \texttt{Pool} the lemma
+\texttt{lower\_tail} handles arbitrary finite covers.
+\texttt{finite\_euler} combines the fixed-progression prime number
+theorem, the bound on each orbit and the finite Euler average.
+The file \texttt{MBenchmark.lean} proves convergence to $m_*(K)$,
+the initial lower bound and the exceptional set estimate
+\texttt{sampling}. The identification with the expectation in
+\eqref{laplace} and the numerical example are on paper. The independent command
+\texttt{lake env python -B sample/verify.py --replay} builds seven
+prerequisites and fourteen sampling modules, audits the axiom
+dependencies of 59 sampling results and replays all 21 modules.
+
+\paragraph{Version history.}
+The \href{https://github.com/lfalive/math-papers/blob/1d8539c28cd4909c3728ff99d7cacea1de5e00e6/paper/prime-translates/paper.pdf}{first version}
+contains Sections 1--8, including the probabilistic assertions
+of Theorem~\ref{opt}. Version 2 adds Section 9 and its Lean proofs.
+
 \textit{Acknowledgment.} The author used OpenAI Codex in the
 mathematical investigation, checking and preparation of the manuscript.
 This is a research preprint and has not been peer reviewed.
 
+\newpage
 \begin{thebibliography}{9}
 \bibitem{DLZ} Y. Ding, H. Li and Z. Zhang,
 \href{https://arxiv.org/abs/2612.11137v2}{Almost additive complements

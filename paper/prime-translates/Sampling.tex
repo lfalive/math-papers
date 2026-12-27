@@ -1,0 +1,154 @@
+\section{A covering argument for the lower tail}\label{sample}
+
+This section gives a second proof of the lower tail at the optimum
+of Theorem~\ref{opt}. Its finite averages and limiting estimate are
+suited to formal verification. We allow the prime $2$ in the pool.
+Write $L=\log X$. For an even squarefree modulus $D$ put
+\[
+ m_D(K)=\frac1D\sum_{\substack{0\le a<D\\2\mid a}}
+       \exp(-K v_D(a)),
+ \qquad
+ m_*(K)=\sup_{y\ge 2}m_{\prod_{p\le y}p}(K),
+\]
+where $v_D$ is the average over units of Section 8. The product
+runs over primes. When an odd prime is adjoined to $D$, the new
+local factor in $v_D$ is independent of the previous ones and has
+mean one. By convexity the finite averages are nondecreasing, starting
+at $\ee^{-2K}/2$. Thus they converge along the initial products to
+$m_*(K)$. The almost sure product convergence in Section 8 and
+bounded convergence identify $m_*(K)=m(K)$.
+
+\begin{thm}\label{sampleth}
+Fix $K>0$. For integers $X\to\infty$, let $\mathcal P_X$ be a pool
+of $N$ primes up to $X$, with $N/L\to\infty$. For $k/L\to K$ and
+$r<m_*(K)$ there is $c>0$ such that, for all sufficiently large $X$,
+\[
+ \#\{\mathcal B\subseteq\mathcal P_X:
+       |\mathcal B|=k,\ Z(\mathcal B)\le r\}
+ \le \binom Nk X^{-c}.
+\]
+Here $Z(\mathcal B)$ is the fraction normalized by $X$ in
+Theorem~\ref{opt}. The same bound holds for $k\le KL$ and
+$r<m_D(K)$ with any fixed even squarefree $D$.
+\end{thm}
+
+We first prove the finite-modulus assertion. Its key feature is
+that the average hit count on an entire orbit is bounded without
+any assumption on the distribution of the pool in residue classes.
+
+\subsection*{A finite covering estimate}
+Let $U$ be a finite set of targets and $P$ a set of $N$ choices.
+Each $p\in P$ covers a set $E(p)\subseteq U$ of size at most $H$.
+Let $k<N$ be a nonnegative integer. Write
+\[
+ d(n)=\#\{p\in P:n\in E(p)\},\quad
+ b(n)=\left(1-\frac{d(n)}{N-k}\right)_+,\quad
+ V=\sum_{n\in U} b(n)^k.
+\]
+For $B\subseteq P$ let $R(B)=U\setminus\bigcup_{p\in B}E(p)$.
+
+\newpage
+\begin{lem}\label{finitecover}
+If $B$ is a uniform $k$-element subset of $P$ and $t\ge0$ satisfies
+$tH\le1$, then for every real $w$,
+\[
+ \Pr\{|R(B)|\le w\}\le \exp\{k(tH)^2-t(V-w)\}.
+\]
+\end{lem}
+\begin{proof}
+For a set $A$ of $i\le k$ choices let $j=k-i$ and put
+\[
+ \Phi_j(A)=\sum_{n\in R(A)} b(n)^j,
+\]
+with $0^0=1$. Thus $\Phi_k(\varnothing)=V$ and
+$\Phi_0(B)=|R(B)|$. For $i<k$ draw $p$ uniformly from $P\setminus A$
+and put $Y=\Phi_{j-1}(A\cup\{p\})$. Each $n\in R(A)$ survives with
+probability at least $b(n)$, since $N-i\ge N-k$ choices remain.
+Consequently $\mu=\E(Y\mid A)\ge\Phi_j(A)$. Also
+\[
+ \Phi_{j-1}(A)-H\le Y\le\Phi_{j-1}(A).
+\]
+Since $|t(Y-\mu)|\le1$, the estimate $\ee^z\le1+z+z^2$ for
+$|z|\le1$ gives
+\[
+ \E(\ee^{-tY}\mid A)
+ \le\ee^{-t\mu}(1+(tH)^2)
+ \le \exp\{(tH)^2-t\Phi_j(A)\}.
+\]
+Averaging over all $i$-sets sends the left side to the uniform
+average over $(i+1)$-sets, each of which occurs $i+1$ times.
+Iteration from $i=0$ to $k-1$ bounds $\E\exp(-t|R(B)|)$ by
+$\exp\{k(tH)^2-tV\}$. On the indicated event the integrand is
+at least $\exp(-tw)$.
+\end{proof}
+
+\subsection*{A fixed modulus}
+Use the even targets $U$ in $(2X,3X]$, $P=\mathcal P_X$ and
+$E(p)=\{n\in U:n-p\text{ is prime}\}$. By the prime number
+theorem we may take $H=6X/L$ for all sufficiently large $X$.
+Then $|R(B)|=XZ(B)$. For each orbit $S$ of even classes modulo
+$D$ under multiplication by units, write
+\[
+ U_S=\{n\in U:n\bmod D\in S\},\qquad
+ h_S=\#\{a\in S:(a-1,D)=1\},\qquad
+ a_S=\frac{Dh_S}{\varphi(D)|S|}.
+\]
+
+For example, modulo $6$ the orbits are $\{0\}$ and $\{2,4\}$.
+In each orbit exactly one class differs from $1$ by a unit. Thus
+the corresponding rates are $3$ and $3/2$, giving
+\begin{equation}\label{example6}
+ m_6(K)=\tfrac16\ee^{-3K}+\tfrac13\ee^{-3K/2}.
+\end{equation}
+This bound requires no information about the proportion of the
+pool lying in each residue class modulo $3$.
+
+\newpage
+If $(p,D)=1$, multiplication by $p$ permutes $S$, so exactly
+$h_S$ classes $a$ permit $(a-p,D)=1$. For all large $X$ this is
+necessary for $n-p$ to be prime since $n-p>X>D$. Each such class
+accounts for at most $(1/\varphi(D)+o(1))X/L$ hits, uniformly in
+$p\le X$, by the prime number theorem in fixed progressions on
+$(2X-p,3X-p]$. At most $D$ members of the pool divide $D$,
+each contributing at most $H$ hits. As $|U_S|=|S|(X/D+O(1))$,
+\[
+ \frac{1}{|U_S|}\sum_{n\in U_S}d(n)
+ \le (a_S+o(1))\frac{N}{L}.
+\]
+For any fixed $a>a_S$ this upper bound is eventually at most
+$a(N-k)/(L+a)$, since $k\le KL=o(N)$. Hence
+\[
+ \frac1{|U_S|}\sum_{n\in U_S}b(n)
+ \ge 1-\frac a{L+a}\ge \ee^{-a/L}.
+\]
+Convexity of the $k$th power now gives the mean of $b(n)^k$ on
+$U_S$ at least $\ee^{-ka/L}\ge\ee^{-Ka}$. Summing over the
+finitely many orbits and letting $a\downarrow a_S$ on each yields
+\[
+ \liminf_{X\to\infty}\frac VX\ge
+ \sum_S \frac{|S|}{D}\ee^{-K a_S}=m_D(K).
+\]
+Indeed $a_S=v_D(x)$ for $x\in S$, either by averaging over the
+units as in Section 8, or by computing the two possible local
+factors at each prime dividing $D$.
+
+\subsection*{Conclusion of the proof}
+For $r<m_D(K)$ fix $s$ strictly between them. Choose $\theta>0$
+so small that $6\theta\le1$ and $c=\theta(s-r)-K(6\theta)^2>0$.
+We have $V\ge sX$ eventually. Taking $t=\theta L/X$ and $w=rX$
+in Lemma~\ref{finitecover} bounds the fraction of exceptional
+subsets by $\exp(-cL)=X^{-c}$.
+
+Finally, if $k/L\to K$ and $r<m_*(K)$, fix an initial product $D$
+with $r<m_D(K)$. By continuity of the finite sum choose $K'>K$
+with $r<m_D(K')$. Eventually $k\le K'L$, so the finite-modulus
+assertion with $K'$ gives Theorem~\ref{sampleth}.\hfill$\square$
+
+\paragraph{An explicit instance.}
+For $k\le\log X$ and $N/\log X\to\infty$ the proportion of subsets
+missing at most $2X/25$ even targets is at most $X^{-1/36000000}$
+for all sufficiently large $X$. Indeed $\ee^{3/2}<9/2$ by summing
+the exponential series through degree five and bounding the tail
+starting at degree six by a geometric series of ratio $3/14$.
+Consequently \eqref{example6} gives $m_6(1)>20/243>41/500$.
+Take $s=41/500$, $r=2/25$ and $\theta=1/36000$ in the proof.

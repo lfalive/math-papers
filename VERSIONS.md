@@ -1,8 +1,8 @@
 # PDF history · 论文版本
 
-Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The original data were checked on 20 December 2026. Entries dated 26 and 27 December were checked on the indicated dates. Each link to a push feed identifies the event by number. A dash means that no activity timestamp was verified. Activity feeds are temporary. The links to files and commits pin the contents.
+Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The original data were checked on 20 December 2026. Entries dated 26, 27 and 28 December were checked on the indicated dates. Each link to a push feed identifies the event by number. A dash means that no activity timestamp was verified. Activity feeds are temporary. The links to files and commits pin the contents.
 
-下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。旧记录于 2026 年 12 月 20 日核对。12 月 26 日及 27 日条目在各自日期核对。新记录附平台活动编号，横线表示未核实活动时间。平台动态会滚动，早期事件可能无法从当前列表查到。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
+下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。旧记录于 2026 年 12 月 20 日核对。12 月 26、27、28 日条目在各自日期核对。新记录附平台活动编号，横线表示未核实活动时间。平台动态会滚动，早期事件可能无法从当前列表查到。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
 
 For a citation, use the paper’s citation file, the version containing the result and the linked commit. A change of filename or of the preprint label is identified separately. The entries describe changes within each paper, without asserting priority over other authors.
 
@@ -447,6 +447,7 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/1d8539c28cd4909c3728ff99d7cacea1de5e00e6/paper/prime-translates/paper.pdf) | 2026-12-27 | [23:31:46](https://github.com/lfalive/math-papers/commit/1d8539c28cd4909c3728ff99d7cacea1de5e00e6) | 23:31:51 | Doubly exponential lower bounds with coefficients $2$ and $4C_2$, degree estimates, optimal mean and equality for dense pools under random sampling. Lean verifies the continuous variational and finite residue results.<br>双指数下界的内层系数为 $2$ 与 $4C_2$。另证阶数界、随机选取的最优平均遗漏率及正密度池取等条件。Lean 核验连续变分与有限剩余类部分。 |
+| [v2](paper/prime-translates/paper.pdf) | 2026-12-28 | — | — | Theorem 5 proves the lower tail by finite covering estimates. It allows 2 in the pool and includes a fixed-modulus version for $k\le K\log X$. Lean verifies the bound at the limit of the Euler averages. The Bernoulli formula for the limit is proved on paper.<br>定理 5 用有限覆盖估计另证下尾界。允许候选池含 2，另有 $k\le K\log X$ 的固定模数版本。Lean 证明以有限欧拉平均的极限为基准的下尾界。该极限的伯努利公式为纸笔证明。 |
 
 [v1 sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/1d8539c28cd4909c3728ff99d7cacea1de5e00e6/paper/prime-translates) · [GitHub push 56972590394](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `aeb6a41a8bd1d2d1a97cc2112a9a98ee1e3346124613530f469475d6bce81020`
 

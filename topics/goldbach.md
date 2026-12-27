@@ -14,9 +14,9 @@ For distinct prime inputs there are exactly two multiplicative solutions. With $
 
 ### [Avoiding logarithmically many prime translates](../paper/prime-translates/README.md)
 
-Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive fraction of the even targets in $(2X,3X]$ uncovered. This paper sharpens a doubly exponential bound and determines the optimal limiting mean for random subsets. [Theorem 4](../paper/prime-translates/paper.pdf#page=15) gives an equality test for pools of positive relative density.
+Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive fraction of the even targets in $(2X,3X]$ uncovered. This paper sharpens a doubly exponential bound and determines the optimal limiting mean for random subsets. [Theorem 4](../paper/prime-translates/paper.pdf#page=15) gives an equality test for pools of positive relative density. [Theorem 5](../paper/prime-translates/paper.pdf#page=23) supplies a lower tail bound verified in Lean.
 
-[PDF](../paper/prime-translates/paper.pdf) (23 pages) · [LaTeX](../paper/prime-translates/paper.tex) · [Lean](../paper/prime-translates/lean/) · [Checks](../paper/prime-translates/FiniteBound.py) · [Versions](../VERSIONS.md#prime-translates)
+[PDF](../paper/prime-translates/paper.pdf) (27 pages) · [LaTeX](../paper/prime-translates/paper.tex) · [Variational proofs](../paper/prime-translates/lean/) · [Sampling](../paper/prime-translates/sample/) · [Checks](../paper/prime-translates/FiniteBound.py) · [Versions](../VERSIONS.md#prime-translates)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -60,9 +60,9 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 ### [对数多个素数平移的遗漏下界](../paper/prime-translates/README.zh.md)
 
-限定一个加数只能选自不超过 $X$ 的 $K\log X$ 个指定奇素数，区间 $(2X,3X]$ 中会遗漏正比例的偶数。本文改进双指数下界，另求出随机选取时平均遗漏比例的最优极限。[定理 4](../paper/prime-translates/paper.pdf#page=15) 给出正密度候选池的取等判据。
+限定一个加数只能选自不超过 $X$ 的 $K\log X$ 个指定奇素数，区间 $(2X,3X]$ 中会遗漏正比例的偶数。本文改进双指数下界，另求出随机选取时平均遗漏比例的最优极限。[定理 4](../paper/prime-translates/paper.pdf#page=15) 给出正密度候选池的取等判据。[定理 5](../paper/prime-translates/paper.pdf#page=23) 给出 Lean 已验证的下尾估计。
 
-[PDF](../paper/prime-translates/paper.pdf) (23 页) · [源码](../paper/prime-translates/paper.tex) · [Lean](../paper/prime-translates/lean/) · [复核](../paper/prime-translates/FiniteBound.py) · [版本](../VERSIONS.md#prime-translates)
+[PDF](../paper/prime-translates/paper.pdf) (27 页) · [源码](../paper/prime-translates/paper.tex) · [变分证明](../paper/prime-translates/lean/) · [抽样证明](../paper/prime-translates/sample/) · [复核](../paper/prime-translates/FiniteBound.py) · [版本](../VERSIONS.md#prime-translates)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

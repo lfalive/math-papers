@@ -88,7 +88,9 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/054eb29c7efd2bc061903f24ee411be9c4f375bd/paper/mex-triple/paper.pdf) | 2026-12-27 | [18:18:19](https://github.com/lfalive/math-papers/commit/054eb29c7efd2bc061903f24ee411be9c4f375bd) | 18:18:23 | Kimberling’s A299634, A299635 and A299636 have simultaneous deviations of both signs on long blocks. The upper bound saves a power of the logarithm. Exact zeros remain open.<br>证明 A299634、A299635 与 A299636 偏差的三条双向无界猜想，给出同步长段和带对数改进的上界。无穷多个精确零点仍待解决。 |
-| [v2](paper/mex-triple/paper.pdf) | 2026-12-27 | — | — | Theorem 5 shortens the interval ratio from $9$ to $1.005$ at the same exponents. Section 9 uses separated residues and two triangular averages. Three Lean modules verify parts of the argument.<br>定理 5 将所需区间比从 $9$ 降至 $1.005$，振幅和段长的指数不变。第 9 节用留数的频率间距和两个三角核。新增三个 Lean 模块验证部分步骤。 |
+| [v2](https://github.com/lfalive/math-papers/blob/4aac9e0c18b64df1fa6bb02aef5a21258f7daf68/paper/mex-triple/paper.pdf) | 2026-12-27 | [19:08:47](https://github.com/lfalive/math-papers/commit/4aac9e0c18b64df1fa6bb02aef5a21258f7daf68) | 19:08:48 | Theorem 5 shortens the interval ratio from $9$ to $1.005$ at the same exponents. Section 9 uses separated residues and two triangular averages. Three Lean modules verify parts of the argument.<br>定理 5 将所需区间比从 $9$ 降至 $1.005$，振幅和段长的指数不变。第 9 节用留数的频率间距和两个三角核。新增三个 Lean 模块验证部分步骤。 |
+
+[v2 sources and checks · 第二版源码与核验](https://github.com/lfalive/math-papers/tree/4aac9e0c18b64df1fa6bb02aef5a21258f7daf68/paper/mex-triple) · [GitHub push 56939330857](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `2fb2ebcc85cdb27897c4a0f4dee09f2f2aad4edecd3de1c77c2fe597e0772002`
 
 The [bibliographic correction](paper/mex-triple/README.md) credits a prior proof of qualitative unboundedness. The simultaneous long blocks and the quantitative estimates are the focus here.
 

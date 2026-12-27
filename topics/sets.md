@@ -20,6 +20,12 @@ An infinite construction exceeds $2.0661062616$. A shorter witness crosses Yang�
 
 [PDF](../paper/a-sequence/paper.pdf) (4 pages) · [LaTeX](../paper/a-sequence/paper.tex) · [Lean](../paper/a-sequence/lean/) · [Checks](../paper/a-sequence/checks/) · [Versions](../VERSIONS.md#a-sequence)
 
+### [Periodic orbits and optimal reach in the high-altitude game for Recamán’s sequence](../paper/recaman-sky/README.md)
+
+Positive speed in [Chardine’s game](https://arxiv.org/abs/2612.03291v1) is equivalent to a periodic forced walk of positive drift. If it occurs, the maximum reachable height satisfies $R(n+p)=R(n)+h$ for all sufficiently large $n$. The existence of positive speed remains open.
+
+[PDF](../paper/recaman-sky/paper.pdf) (7 pages) · [LaTeX](../paper/recaman-sky/paper.tex) · [Lean](../paper/recaman-sky/lean/) · [Checks](../paper/recaman-sky/checks/) · [Versions](../VERSIONS.md#recaman-sky)
+
 ### [Choosing pairs with distinct subset sums in both coordinates](../paper/twin-selections/README.md)
 
 With both coordinates injective within each row of nonnegative pairs, $32s^5 2^s+1$ choices per row suffice. The exponential base is optimal. Disjoint prime-pair lists allow a smaller polynomial factor.
@@ -61,6 +67,12 @@ On a positive orbit without an eventual period, the lower density of primes amon
 无限构造的倒数和超过 $2.0661062616$，短构造在第 326 项超过杨仕椿提出的 $2.0660$。这两个下界均已用 Lean 验证，精确上确界仍未知。
 
 [PDF](../paper/a-sequence/paper.pdf) (4 页) · [源码](../paper/a-sequence/paper.tex) · [Lean](../paper/a-sequence/lean/) · [复核](../paper/a-sequence/checks/) · [版本](../VERSIONS.md#a-sequence)
+
+### [Recamán 序列高空游戏的周期轨道与最优可达高度](../paper/recaman-sky/README.zh.md)
+
+[Chardine 的高空游戏](https://arxiv.org/abs/2612.03291v1)具有正速度，当且仅当存在正漂移的强制周期游走。此时最优可达高度最终满足 $R(n+p)=R(n)+h$。是否有正速度仍未解决。
+
+[PDF](../paper/recaman-sky/paper.pdf) (7 页) · [源码](../paper/recaman-sky/paper.tex) · [Lean](../paper/recaman-sky/lean/) · [复核](../paper/recaman-sky/checks/) · [版本](../VERSIONS.md#recaman-sky)
 
 ### [从每行选一对数，让两列分别具有互异子集和](../paper/twin-selections/README.zh.md)
 

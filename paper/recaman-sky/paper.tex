@@ -1,0 +1,410 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Periodic orbits and optimal reach in the high-altitude game for Recamán's sequence},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} INTEGER SEQUENCES \enspace / \enspace HIGH-ALTITUDE GAME}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ruledef}{\eqref{rule}}
+\linespread{1.06}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}Periodic orbits and optimal reach in the\\high-altitude game for Recamán's sequence\par}
+\medskip
+{\large lfalive}\hfill{\small First draft and first public preprint, 27 December 2026}
+\medskip
+
+\textbf{Abstract.}
+In Chardine's game, a unit walk above a fixed threshold must follow
+a rule that can inspect its entire past. We show that if the maximum
+height reachable in $n$ steps grows at a positive rate, that rate is
+attained by a two-sided forced walk with periodic increments. In this
+case the maximum height satisfies an exact affine recurrence for all
+sufficiently large $n$. The proof uses last visits to levels in finite
+optimal plays. We give a finite test at each period and show that
+every such cycle has a drop of at least three units. Whether the rate is
+positive remains open.
+
+\section{A dichotomy for optimal play}
+
+Let $u$ be an integer-valued walk with increments $\pm1$. A \emph{witness}
+for step $t$ is an earlier time $s<t$ with
+\begin{equation}\label{rule}
+ u_t=u_s+1,\qquad \sum_{i=s}^t(u_i-u_s)=0.
+\end{equation}
+A step is \emph{forced} if it goes up exactly when it has a witness.
+In a play $u_0,\ldots,u_n$, we require $u_0\le0$ and every step
+from height at least two to be forced. Other steps are free.
+Write $R(n)$ for the largest height reached by time $n$ over all such
+plays. On a two-sided walk we can require \emph{every} step to be forced,
+using its entire past. Call such a walk a \emph{cycle} of period $p$
+and gain $h$ if $p,h$ are positive integers and $u_{t+p}=u_t+h$
+for all $t\in\Z$.
+
+\begin{thm}\label{main}
+Exactly one of the following holds.
+\begin{enumerate}
+\item There is no cycle and $R(n)/n\to0$.
+\item There is a cycle of period $p$ and gain $h$ such that for some $C$,
+\[
+ R(n+p)=R(n)+h\quad(n\ge C),\qquad
+ \lim_{n\to\infty}R(n)/n=h/p.
+\]
+\end{enumerate}
+\end{thm}
+
+The game is Chardine's \cite[Definition 3.1]{C}, with the final
+summand included in \ruledef. His Theorem 6.2 characterizes positive
+reach rate by the existence of a stationary forced walk of positive
+drift, called a climber. Hence the existence question in his
+Problem 9.3 is equivalent to its periodic case. A uniform random
+phase of the cycle in Theorem~\ref{main} gives a maximizing stationary
+law on increments.
+
+\newpage
+\section{How often can optimal play fall behind?}
+
+Write $m_t=\max(0,u_0,\ldots,u_t)$. At any cut $t$, subtract $m_t$
+from the suffix starting at $t$. The result is again a play. Indeed, a
+step now taken at height at least two can only use a witness whose
+original height was above $m_t$, so all its possible witnesses survive.
+In particular
+\begin{equation}\label{sub}
+ m_{t+k}-m_t\le R(k),\qquad R(t+k)\le R(t)+R(k).
+\end{equation}
+A play can always be extended by following the rule. These estimates
+and the bound $0\le R(t)\le t$ imply
+$\rho=\lim R(n)/n=\inf_{n\ge1} R(n)/n$ by dividing into equal blocks
+and a bounded remainder.
+
+A cycle gives the lower bound
+\begin{equation}\label{lower}
+ nh\le pR(n)\quad(n\ge0).
+\end{equation}
+Choose a maximum among its first $p$ heights. Since $h>0$, this height
+dominates the entire past. Cut there and translate the walk to start
+at zero. As above, we have a play of every length. After $np$ steps
+its height is $nh$, and $R(np)\le pR(n)$ by \eqref{sub}.
+
+Assume from now through Section~\ref{stabilize} that $\rho>0$.
+Fix an integer $b>0$ such that $n\le bR(n)$ for all $n$. We count
+times at which a play lies well below its running maximum. The
+estimate adapts the sliding windows in \cite[Theorem 6.2]{C} to a
+single fixed window size.
+
+\begin{lem}\label{dip}
+There is an integer $K>0$ such that whenever $u_N=R(N)$, the number
+$F$ of $t<N$ with $m_t-u_t\ge K$ satisfies
+\[
+ 8b F\le N+DK,\qquad D=8b^2.
+\]
+\end{lem}
+\begin{proof}
+Take the least integer $A$ with $D R(K)\le AK$ for some $K>0$,
+and fix such a $K$. Minimality gives $AN\le D R(N)+N$ for every $N$.
+Continue $m$ constantly past $N$. At each counted time $t$ no new
+record can be made in the next $K$ steps. At other times we have
+\eqref{sub}, also for a truncated window. Summing the increments of
+$m$ over the $N$ windows gives
+\[
+ K m_N-K^2\le\sum_{t=0}^{N-1}(m_{t+K}-m_t)\le (N-F)R(K),
+\]
+since $m_i\le i$ for $i<K$. Multiply by $D$ and use
+$DNR(K)\le ANK\le DKR(N)+NK$. This gives
+$DFR(K)\le NK+DK^2$, and $R(K)\ge K/b$ finishes the proof.
+\end{proof}
+
+It is enough here that the play ends at the optimal height. Later
+we will truncate plays at an optimal hit, which may come before the
+allowed time.
+
+\newpage
+\section{Last visits and repeated histories}
+
+Fix $M\ge1$. Call $t$ a \emph{guard} if $M\le t\le N$, $u_t\ge2$ and
+\begin{equation}\label{guard}
+ u_i\le u_t-2\quad(0\le i<t-M),\qquad
+ u_i\ge u_t\quad(t\le i\le N).
+\end{equation}
+Its history is the vector $(u_{t-M}-u_t,\ldots,u_t-u_t)$.
+All subsequent steps are forced and no time before $t-M$ can ever
+be a witness for them. Thus two guards $a<c$ with identical histories
+satisfy
+\begin{equation}\label{repeat}
+ u_{c+i}=u_{a+i}+u_c-u_a\qquad (0\le i\le N-c).
+\end{equation}
+Indeed, if the translated histories agree through two corresponding
+times, the witness tests there give the same answer. They force
+the same next step whether that answer is yes or no.
+
+\begin{lem}\label{twins}
+There are integers $M,L>0$ such that for every fixed $T\ge0$, every
+sufficiently long play ending at $u_N=R(N)$ contains two guards $a<c$
+with identical histories and
+\[
+ M\le c-a\le L,\qquad u_c>u_a,\qquad c+T\le N.
+\]
+\end{lem}
+\begin{proof}
+For each $2\le j\le R(N)$ take the last visit $t_j$ to height $j$.
+These times strictly increase, since all subsequent heights are greater.
+Take $M=8b(K+2)$ with $K$ as in Lemma~\ref{dip}. Discard times before
+$M$, times after $N-T$ and times counted by $F$. At most $M+T+F$
+are lost. We may take $N$ large enough that $R(N)\ge2$, so $N$ itself
+has zero drawdown.
+
+Group the remaining times into blocks $[r,r+M)$ with $M\mid r$.
+If $t_j$ fails \eqref{guard}, some $i<t_j-M$ has $u_i\ge j-1$.
+As $i<r$ and $m_{t_j}-j<K$, we get
+\[
+ j\le m_r+1,\qquad m_r<j+K.
+\]
+There are at most $K+2$ such levels in each block.
+
+Give each surviving guard a label consisting of its history and its
+residue modulo $M$. There are at most $W=M(2M+1)^{M+1}$ labels.
+Put $L=8bW$. If no two equal labels occur in one block of length
+$L$, then
+\[
+ R(N)-1\le M+T+F+(N/M+1)(K+2)+(N/L+1)W.
+\]
+The right side is at most $3N/(8b)+O_{b,K,T}(1)$, contradicting
+$R(N)\ge N/b$ for large $N$. The equal residues ensure spacing at
+least $M$. The order of last visits gives the positive gain.
+\end{proof}
+
+\newpage
+\section{Closing a cycle and stabilizing the maximum}\label{stabilize}
+
+\begin{lem}\label{extend}
+The two guards in Lemma~\ref{twins} yield a cycle of period $p=c-a$
+and gain $h=u_c-u_a$.
+\end{lem}
+\begin{proof}
+Put $d=a-M$. Repeat the segment $[d,c-M)$ in both directions,
+translating by $h$ each period. More precisely, for $0\le i<p$ and
+$k\in\Z$, set
+\[
+ z_{d+i+kp}=u_{d+i}+kh.
+\]
+The two histories agree up to translation, so $z$ agrees with $u$
+on $[d,c]$, including both endpoints. This remains true when $p=M$,
+by applying the translation twice at $c$.
+
+The second guard bounds every height on $[d,c-M)$ by $u_c-2$.
+Consequently all heights of $z$ before $d$ are at most
+$u_c-2-h=u_a-2$. The first guard gives the same bound for $u$
+before $d$. From $a$ through $c-1$ the height is at least $u_a$,
+so neither past before $d$ can supply a witness. All steps in this
+complete period therefore obey the forced rule on $z$. Translation
+extends it to every step.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By \eqref{lower}, the case $\rho=0$ is settled. For $\rho>0$ take
+$M,L$ from Lemma~\ref{twins} and fix $T=L!$. Given a large budget
+$n$, stop an optimal play when it reaches $R(n)$, say at time $N$.
+Then $R(N)=R(n)$ and $n/b\le N\le n$. Lemmas~\ref{twins}
+and~\ref{extend} apply for all large $n$.
+
+Since $p\mid T$, the resulting cycle can equally be viewed as a
+cycle of period $T$ and gain $hT/p$. Let $H$ be the greatest gain
+among all cycles of period $T$. This maximum exists since the set is
+nonempty and all gains are integers at most $T$.
+By \eqref{repeat} and $c+T\le N$, deleting the last $T$ steps gives
+\[
+ R(n)=u_N=u_{N-T}+hT/p\le R(n-T)+H.
+\]
+On the other hand, $E(n)=TR(n)-nH$ is a nonnegative integer by
+\eqref{lower}. We just proved $E(n)\le E(n-T)$ for all large $n$.
+On each residue class modulo $T$ the error is therefore eventually
+constant. This gives $R(n+T)=R(n)+H$ eventually, and $R(n)/n\to H/T$.
+\end{proof}
+
+The use of $T$ is purely existential. The count of labels could
+already be reduced by encoding increments. Even so, this argument
+gives no absolute bound on a period to test when $\rho$ is unknown.
+
+\newpage
+\section{Finite tests and approximation of the rate}
+
+One period of a cycle determines all its increments. Forcing is
+a condition on its whole past. We give a finite bound that checks both
+the presence and the absence of a witness.
+
+\begin{prop}\label{test}
+For $1\le h\le p$ a cycle of period $p$ and gain $h$ exists exactly
+when there are $p$ integers $w_0,\ldots,w_{p-1}\in[0,2p]$ passing
+the following test. Set
+\[
+ z_t=w_{t\bmod p}-p+\lfloor t/p\rfloor h\quad(t\in\Z).
+\]
+For each $0\le t<p$ require $z_{t+1}-z_t\in\{-1,1\}$, with value
+$1$ precisely when \ruledef\ holds for $z$ at some
+$s\in[t-(2p+2)p,t)$.
+\end{prop}
+\begin{proof}
+In a cycle we may translate $z_0$ to zero. During the first period
+the height stays in $[-p,p]$, giving the proposed encoding.
+Conversely the formula extends any such vector by a translation.
+If $z_t-z_s=1$, then
+\[
+ \big(\lfloor t/p\rfloor-\lfloor s/p\rfloor\big)h
+   =1+w_{s\bmod p}-w_{t\bmod p}\le 2p+1.
+\]
+For $s<t$ this implies $t-s\le(2p+2)p$. All possible witnesses
+are tested. The checks on one period extend by translation.
+\end{proof}
+
+\begin{cor}\label{compute}
+The reach rate $\rho$ is rational and can be approximated to any
+prescribed positive rational accuracy by finite arithmetic.
+\end{cor}
+\begin{proof}
+For $k=1,2,\ldots$ compute the two rationals
+\[
+ L_k=\max\bigl(\{0\}\cup\{h/p:1\le h\le p\le k,\space
+                    \text{the test succeeds}\}\bigr),\qquad
+ U_k=\min_{1\le j\le k} R(j)/j.
+\]
+The second calculation is finite too. To compute $R(j)$, one need only
+try starting heights in $[-j,0]$ and all $j$-step sign sequences.
+Lower starting heights cannot attain zero. By \eqref{lower}
+and \eqref{sub}, $L_k\le\rho\le U_k$ and $U_k\to\rho$.
+By Theorem~\ref{main}, $L_k$ is eventually equal to $\rho$, including
+when $\rho=0$. Stop as soon as the interval is shorter than the
+requested accuracy.
+\end{proof}
+
+This procedure provides certified intervals. It gives neither a
+stopping criterion for exact recovery of the rational nor a decision
+procedure for the case $\rho=0$.
+
+For example, direct enumeration in \texttt{Intervals.py} gives
+$R(13)=3$, $R(14)=4$ and $[L_{14},U_{14}]=[0,3/13]$.
+This illustrates the procedure. The first two values are known from
+\cite[Theorem 5.1]{C}, and the longer calculation in
+\cite[Theorem 5.2]{C} already gives the sharper upper bound $1/7$.
+
+\newpage
+\section{A restriction on last visits}
+
+In a cycle, some rises can only be witnessed from before the last
+visit to a much lower level. For this obstruction only the
+rises at last visits need witnesses.
+
+\begin{prop}\label{last}
+Let $z$ be an integer walk with increments $\pm1$ tending to $+\infty$
+as time tends to $+\infty$. For every sufficiently large $j$ let $t_j$
+be its last visit to $j$. Suppose the rise at each such time $t_j$
+has a witness. Then there are arbitrarily large $j$ for which
+\emph{every} witness at $t_j$ occurs strictly before $t_{j-4}$.
+In particular, every cycle has this property.
+\end{prop}
+
+\begin{proof}
+Set $m_j=t_j-t_{j-1}>0$ and
+$V_j=3m_j+4m_{j-1}+3m_{j-2}$. Consider a witness $s$ at $t_j$ with
+$s\ge t_{j-4}$. We claim
+\begin{equation}\label{drop}
+ 3m_j+m_{j-1}+2\le 3m_{j-3}+m_{j-2},
+ \qquad\text{or equivalently}\qquad V_j\le V_{j-1}-2.
+\end{equation}
+
+On the block $I_r=(t_{r-1},t_r]$ all heights are at least $r$.
+For any $l$ successive times in the block, twice the sum of the
+heights relative to $j-1$ is at least
+\[
+ \bigl(2(r-j+1)+1\bigr)l-1,
+\]
+since at least $\lfloor l/2\rfloor$ of the heights exceed $r$.
+In the four blocks from $I_{j-3}$ to $I_j$ the coefficients of $l$
+are $-3,-1,1,3$.
+
+We have $z_s=j-1$, so $s>t_{j-4}$. Also $s<t_{j-2}$, since after
+$t_{j-2}$ the walk stays at or above $j-1$ and at $t_j$ is strictly
+above it. The sum relative to $j-1$ over $(s,t_j]$ vanishes by
+\ruledef. Put $B=-3m_{j-3}-m_{j-2}+m_{j-1}+3m_j$.
+
+If $s\in I_{j-3}$, the omitted part of this block has length at least
+three, the distance in height from $j-4$ to $j-1$. Our estimate gives
+$0\ge B+9-4$. If $s\in I_{j-2}$, we omit the entire first block and
+at least two terms of the second. Now $0\ge B+3m_{j-3}+2-3\ge B+2$.
+This proves \eqref{drop}.
+
+If all sufficiently high last visits admitted such a witness, the
+positive integer $V_j$ would decrease forever. A cycle tends to
+$+\infty$ and every rise has a witness, so the assertion applies.
+\end{proof}
+
+Thus at some last visits, every witness is separated from its rise
+by a fall of at least three units below the witness height.
+
+\newpage
+\section{Conditional consequences for Recamán's sequence}
+
+Set $a_0=0$. At step $n\ge1$ subtract $n$ from $a_{n-1}$ if the result
+is nonnegative and has never occurred. Otherwise add $n$. Write $S_n$
+for the number of subtractions by step $n$.
+
+\begin{cor}
+If there is no cycle then $a_n/n^2\to0$ and $S_n/n\to1/2$.
+\end{cor}
+\begin{proof}
+This follows from Theorem~\ref{main} and \cite[Theorems 2.2 and 4.2]{C}.
+We recall the transfer to specify the dependence on the game.
+Put $\beta_n=n-2S_n$ and $A_n=\max_{i\le n}a_i$. Summing
+$a_i-a_{i-1}=i(\beta_i-\beta_{i-1})$ by parts gives
+\[
+ a_j-a_i=(j+1)(\beta_j-\beta_i)-\sum_{r=i}^j(\beta_r-\beta_i).
+\]
+Fix $K\ge1$ and $n\ge(K+1)^2$. Let $c=1+\lfloor(A_n-a_n)/n\rfloor$
+and $u_t=\beta_{n+t}-\beta_n-c$ for $0\le t\le K$.
+Since $|a_{n+t}-a_n-n(\beta_{n+t}-\beta_n)|\le t(t+1)/2$,
+at $u_t\ge2$, $t<K$, the candidate $a_{n+t}-(n+t+1)$ exceeds
+$A_n$. Any repeat must occur within the window. In the displayed
+identity with $i=n+s$, $j=n+t$, $0\le s<t<K$, the sum has
+modulus at most $K^2<j+1$. Thus $a_j-a_i=j+1$ is equivalent to
+\ruledef. This proves that $u$ is a play.
+
+Consequently $u_t\le R(K)$, so the same error estimate yields
+$A_{n+K}\le A_n+n(R(K)+2)$. Iterating in each residue class gives
+$\limsup a_n/n^2\le(R(K)+2)/K$. Let $K$ tend to infinity.
+Finally $a_n=n\beta_n-\sum_{i<n}\beta_i$ implies $\beta_n\ge0$
+by induction. For any integer $b>0$ choose $C$ with $ba_n\le n^2+C$
+for all $n$. The same identity gives $b\beta_n\le2n+C$ by induction,
+using $\beta_0=0$. Let $b$ tend to infinity after taking the upper
+limit in $n$.
+\end{proof}
+
+A cycle alone would not disprove either limit. The game allows
+free choices near the bottom.
+
+\textbf{Verification.}
+The Lean files prove the dichotomy, the finite test, the obstruction
+in Proposition~\ref{last} for two-sided walks with last visits at
+all integer levels (\texttt{Ladder}), the drop of at least three
+on every cycle, and the two conditional limits.
+The one-sided variant, the stationary interpretation and
+Corollary~\ref{compute} are paper arguments. OpenAI Codex
+assisted with the mathematics, writing and verification.
+
+\begin{thebibliography}{C}
+\bibitem[C]{C} Clément Chardine, \emph{Recamán's sequence at high altitude},
+\href{https://arxiv.org/abs/2612.03291v1}{arXiv:2612.03291v1}, 2026.
+\end{thebibliography}
+\end{document}

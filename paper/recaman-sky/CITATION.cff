@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "First public preprint on 27 December 2026. See VERSIONS.md for a permanent link."
+type: software
+version: "2026.12.27"
+date-released: 2026-12-27
+title: "Verification materials for Periodic orbits and optimal reach in the high-altitude game for Recamán’s sequence"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "integer sequences"
+  - "Recamán sequence"
+  - "periodic orbits"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Periodic orbits and optimal reach in the high-altitude game for Recamán’s sequence"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/recaman-sky/paper.pdf"

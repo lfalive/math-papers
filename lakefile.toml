@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "FiniteLists", "LayersSweep", "Contacts", "SmallSpatial", "ReflectedLayers", "VisitWalk", "SubprimeRuns"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "FiniteLists", "LayersSweep", "Contacts", "SmallSpatial", "ReflectedLayers", "VisitWalk", "SubprimeRuns", "RecamanSky"]
 
 [[require]]
 name = "mathlib"
@@ -323,4 +323,12 @@ srcDir = "paper/subprime-runs/lean"
 roots = [
   "SubprimePotential", "SubprimeFrequency", "SubprimeSegments", "SubprimeModThree",
   "SubprimeEnvelope", "SubprimeOperator", "SubprimeArithmetic", "SubprimeSlope"
+]
+
+[[lean_lib]]
+name = "RecamanSky"
+srcDir = "paper/recaman-sky/lean"
+roots = [
+  "SkyGame", "SkyOrbit", "SkyGuard", "SkyDrawdown", "SkyCount", "SkyRate",
+  "SkyCertificate", "SkyLast", "SkyArithmetic", "SkyTransfer", "SkyLimits"
 ]

@@ -79,6 +79,14 @@ The [Lean lower bound](https://github.com/lfalive/math-papers/blob/4d12d392bc904
 
 The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8f3e9c772609ce1d06ed/paper/note.pdf) and the [renamed file](https://github.com/lfalive/math-papers/blob/bdd2bfbc559e927b5b469424703fd0d16929a9f1/paper/a-sequence/paper.pdf) contain the same PDF as the first marked preprint. 路径变更保留了同一份预印本。
 
+<a id="recaman-sky"></a>
+
+### [Periodic orbits and optimal reach in the high-altitude game for Recamán’s sequence](paper/recaman-sky/README.md)
+
+[Recamán 序列高空游戏的周期轨道与最优可达高度](paper/recaman-sky/README.zh.md)
+
+[First public preprint · 首次公开预印本](paper/recaman-sky/paper.pdf) · 2026-12-27
+
 <a id="twin-selections"></a>
 
 ### [Choosing pairs with distinct subset sums in both coordinates](paper/twin-selections/README.md)

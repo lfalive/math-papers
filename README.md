@@ -4,13 +4,13 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 24 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 25 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
 | [Integer sets and sequences](topics/sets.md) | Freiman maps, Sidon subsets, reciprocal and subset sums, complementary sequences, Recamán’s game and subprime sequences | 6 |
 | [Discrete geometry](topics/geometry.md) | Sharp Euclidean tour bounds in the cube and odd scalar projections of stacks | 2 |
-| [Sieves and Fourier analysis](topics/sieves.md) | Even moments on sifted sets, binary cubes and prime Hankel matrices | 3 |
+| [Sieves and Fourier analysis](topics/sieves.md) | Prime determinants, even moments on sifted sets, binary cubes and prime Hankel matrices | 4 |
 | [Quadratic rings](topics/quadratic.md) | Prime determinants and additive representations in quadratic rings | 2 |
 | [Probability and graph theory](topics/graphs.md) | Locally irregular total colouring, matching avoidance and 2-domination | 3 |
 | [Sidon selections and Golomb rulers](topics/rulers.md) | Prescribed sums in one batch or overlapping windows, block shifts and one-row extensions | 4 |
@@ -20,13 +20,13 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 
 ## 中文索引
 
-按方向查阅 24 篇预印本。点击分类可查看每篇的主要结论、适用条件、PDF、Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 25 篇预印本。点击分类可查看每篇的主要结论、适用条件和 PDF，另附已有的 Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
 | [整数集与序列](topics/sets.md#chinese) | Freiman 标号、Sidon 子集、A 序列倒数和、子集和恢复、互补数列、Recamán 高空游戏与次素数列 | 6 |
 | [离散几何](topics/geometry.md#chinese) | 单位立方体的巡回幂和界、平面点集的多层堆叠与奇数投影 | 2 |
-| [筛法与傅里叶分析](topics/sieves.md#chinese) | 筛集上的偶次矩、异或立方体与素数 Hankel 矩阵 | 3 |
+| [筛法与傅里叶分析](topics/sieves.md#chinese) | 素行列式、筛集上的偶次矩、异或立方体与素数 Hankel 矩阵 | 4 |
 | [二次整数环](topics/quadratic.md#chinese) | 二次整数环中的素行列式与加法表示 | 2 |
 | [概率与图论](topics/graphs.md#chinese) | 局部不规则全着色、漏掉匹配的概率与二重支配 | 3 |
 | [Sidon 选点与哥隆尺](topics/rulers.md#chinese) | 单批与重叠窗口的指定行和、逐块平移与单行延拓 | 4 |

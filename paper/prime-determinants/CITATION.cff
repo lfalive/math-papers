@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "First public preprint on 27 December 2026. See VERSIONS.md for a permanent link."
+type: dataset
+version: "2026.12.27"
+date-released: 2026-12-27
+title: "Manuscript and source files for Prime determinants for almost all traceless integer matrices"
+authors:
+  - name: "lfalive"
+keywords:
+  - "integer matrices"
+  - "prime determinants"
+  - "exceptional sets"
+preferred-citation:
+  type: unpublished
+  title: "Prime determinants for almost all traceless integer matrices"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-determinants/paper.pdf"

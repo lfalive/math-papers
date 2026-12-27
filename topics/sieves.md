@@ -4,7 +4,13 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-sieves) · [Checks](../README.md#checks)
 
-The first paper asks when a moment bound holds uniformly. The other two estimate specific configurations, using bitwise addition for cubes and ordinary addition for prime pairs.
+The first two papers study prime determinants and moment bounds. The last two count configurations under bitwise and ordinary addition.
+
+### [Prime determinants for almost all traceless integer matrices](../paper/prime-determinants/README.md)
+
+Outside $O_A(H^3/(\log H)^A)$ targets of height at most $H$, a traceless integral matrix of order two is a sum of two traceless integral matrices with prime determinants. The paper also treats individual matrices in seven parity classes and all split cases.
+
+[PDF](../paper/prime-determinants/paper.pdf) (12 pages) · [LaTeX](../paper/prime-determinants/paper.tex) · [Versions](../VERSIONS.md#prime-determinants)
 
 ### [A cubic criterion for fourth moments on sifted sets](../paper/sifted-fourth/README.md)
 
@@ -32,7 +38,13 @@ A short-interval average of a four-form sieve gives fourth-trace bounds for arbi
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-sieves) · [复核方法](../README.md#checks)
 
-第一篇给出统一矩估计的判据。后两篇分别研究两种计数问题，立方体按位异或，素数矩阵按普通加法确定位置。
+前两篇研究素行列式与统一矩估计。后两篇分别研究两种计数问题，立方体按位异或，素数矩阵按普通加法确定位置。
+
+### [几乎所有无迹二阶整矩阵的素行列式分解](../paper/prime-determinants/README.zh.md)
+
+高度不超过 $H$ 的无迹二阶整矩阵中，至多 $O_A(H^3/(\log H)^A)$ 个可能无法分拆为两个正素行列式的无迹整矩阵。七个模二类和行列式的相反数是平方的情形另有逐点证明。
+
+[PDF](../paper/prime-determinants/paper.pdf) (12 页) · [源码](../paper/prime-determinants/paper.tex) · [版本](../VERSIONS.md#prime-determinants)
 
 ### [筛集上傅里叶四次矩的立方和判据](../paper/sifted-fourth/README.zh.md)
 

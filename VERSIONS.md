@@ -188,6 +188,14 @@ The first draft of 26 December 2026 contained the shear argument and [planar cha
 
 [Reading guide](topics/sieves.md) · [中文导读](topics/sieves.md#chinese) · [All topics](#topics)
 
+<a id="prime-determinants"></a>
+
+### [Prime determinants for almost all traceless integer matrices](paper/prime-determinants/README.md)
+
+[几乎所有无迹二阶整矩阵的素行列式分解](paper/prime-determinants/README.zh.md)
+
+[First public preprint · 首次公开预印本](paper/prime-determinants/paper.pdf) · 2026-12-27
+
 <a id="sifted-fourth"></a>
 
 ### [A cubic criterion for fourth moments on sifted sets](paper/sifted-fourth/README.md)

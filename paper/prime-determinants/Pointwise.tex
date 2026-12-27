@@ -1,0 +1,56 @@
+\section{Pointwise results}\label{sec:pointwise}
+Put $A=M(z,u,v)$ and $\Delta=z^2+uv=-\det A$. Right multiplication by
+$\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+gives a determinant-preserving additive bijection from traceless to symmetric integral matrices of order two. For a nonzero integral target of order two with unrestricted integral summands, Hu \cite[Theorem 3.1]{Hu} proved that prescribed determinants $p,q$ are possible precisely when the gcd of the entries divides $p-q$. This criterion alone does not impose symmetry.
+
+Call a prime $P$ allowed if it satisfies the two arithmetic conditions of Theorem~\ref{main}, now without any size restriction.
+\begin{thm}\label{thm:pointwise}
+\begin{enumerate}
+\item If $A\not\equiv I\pmod 2$, then $A=X+Y$ with both determinants positive primes.
+\item If $A\ne0$ and $\Delta$ is a square, including zero, then for every allowed $P$ we can fix $\det X=P$ and obtain infinitely many primes $\det Y$.
+\item For any $A\ne0$, any allowed $P$ and every $B\ge2$ we can fix $\det X=P$ and obtain $\det Y$ either a prime or a product of two distinct primes, all prime factors exceeding $B$.
+\end{enumerate}
+\end{thm}
+
+\newpage
+\subsection*{Prescribing a prime for split targets}
+We first prove the second assertion. Transposition, simultaneous negation and integral unimodular conjugation preserve both the problem and the set of allowed primes. When $\Delta$ is a square, a rational eigenvector can be scaled to a primitive integral vector and completed to a basis of determinant one. We may thus assume $A=M(z,u,0)$.
+
+For $d>0$ dividing $t^2+P$ and any integer $k$ set
+\[
+ w=t+kd,\qquad X=M(w,-(w^2+P)/d,d),\qquad Y=A-X.
+\]
+Then $\det X=P$ and $\det Y=P+ud-z^2+2z(t+kd)$.
+
+Suppose first $z\ne0$. Take $d=t^2+P$ and put $a=P+ud-z^2+2zt$. We choose $t$ with $(a,2zd)=1$. At each odd prime $\ell\mid z$ the condition $\ell\nmid a$ excludes the roots of
+\[
+ P+u(t^2+P)\pmod\ell .
+\]
+This polynomial is nonzero since $P\nmid\gcd(z,u)$, and its degree is at most two. At each odd $\ell\nmid z$ dividing $z^2+P$ avoid $t\equiv z\bmod\ell$. This suffices since any common prime divisor of $a,d$ divides $(z-t)^2$ and hence also $z^2+P$. Finally require
+\[
+ P(1+u)+ut+z\equiv1\pmod2.
+\]
+If $u$ is odd this fixes the parity of $t$. Otherwise $P,z$ have opposite parity by the two conditions. The Chinese remainder theorem supplies $t$, and Dirichlet's theorem gives infinitely many primes $a+2zdk$, allowing $k$ of either sign.
+
+Now $z=0$. After negation if necessary $u>0$ and $(u,P)=1$. By Fuchs et al.\ \cite[Theorem 1.1(1)]{fuchs} there are $\gg_{P,u} N/(\log N)^{3/2}$ primes up to $N$ of the form
+\[
+ P+ud,\qquad d=x^2+Py^2,\qquad (x,y)=1.
+\]
+Indeed the primitive positive definite form has first coefficient $1$ and discriminant $-4P\not\equiv5\bmod8$. Use shift $P$, multiplier $u$ and modulus one. Since $(y,d)=1$, take $ty\equiv x\bmod d$ to ensure $d\mid t^2+P$. This proves the assertion.
+
+\newpage
+\subsection*{Seven parity classes}
+For the first assertion, diagonal targets are covered by the preceding argument or, for zero, by opposite matrices of determinant two. If an off-diagonal entry is odd transpose as needed to make $v$ odd. Otherwise $z$ is even and we arrange $v\ne0$. After negation if needed, $v>0$ and $2\mid v$ implies $2\mid z-u$. Put $c=1+v$. We seek primes $p,q$ with
+\[
+ q-cp=f(s),\qquad f(s)=vs^2+2zcs+c(z^2-u).
+\]
+Then $X=M(z+s,p+(z+s)^2,-1)$ and $Y=A-X$ have determinants $p,q$.
+
+Apply Lyall and Rice \cite[Theorem 3]{LR} with coefficients $1,-c$. Their real factor $C_2(1,-c)$ equals $1/c$. At primes $\ell\mid c$, $f(1)\equiv-1\pmod\ell$, so fewer than $\ell$ residues are roots. If $2\nmid c$, then $f(0)$ is even. At all odd primes not dividing $c$ each local factor is at least $1-(\ell-1)^{-2}$. Hence the singular product is positive, yielding infinitely many prime pairs.
+
+\subsection*{Rough almost-prime values}
+To prove the third assertion, use the changes of basis in Section~6. We need $u\ne0$ after the upper shear. For odd $P$ we already have $P\nmid u$ there. For $P=2$ choose $r\in\{0,1,2\}$ making the upper entry nonzero, possible since the original target is nonzero and the polynomial has degree at most two. Arrange $u<0$ by negation. By the Chinese remainder theorem we can take the even $k$ avoiding the finitely many forbidden classes as large as desired.
+
+After the lower shear, write $G(t)=Vt^2+2Zt+(1+V)(P-U)-Z^2$. It has no fixed prime divisor by the proof of Theorem~\ref{main}. For large $k$, $V>0$ and the discriminant $4(1+V)(\Delta-PV)$ is negative. Put $W=\prod_{\ell\le B,\ \ell\text{ prime}}\ell$ and choose $r'$ such that $(G(r'),W)=1$. The substituted quadratic $G(r'+Wm)$ still has no fixed prime divisor since substitution is surjective modulo primes outside $W$. It is primitive and irreducible.
+
+By Lemke Oliver \cite[Theorem 1]{LO} this quadratic takes infinitely many squarefree values with at most two prime factors. Its singular product is positive. All local factors are positive by the fixed-divisor check, and outside finitely many primes they are $1-\chi(\ell)/(\ell-1)$ for the nonprincipal quadratic character of the discriminant. Comparison with the Euler product of $L(1,\chi)^{-1}$ costs a convergent product of $1+O(\ell^{-2})$ terms. Taking a squarefree value greater than $B$ gives the third assertion, with the summands of Section~2.

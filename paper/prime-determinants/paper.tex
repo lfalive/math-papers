@@ -1,0 +1,290 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={Prime determinants for almost all traceless integer matrices},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace PRIME VALUES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\PP}{\mathcal P}
+\linespread{1.06}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+
+{\LARGE\bfseries\color{ink} Prime determinants for almost all\\[4pt] traceless integer matrices\par}
+\vspace{8pt}
+{\large lfalive}\hfill 27 December 2026
+
+\begin{abstract}
+A typical traceless integral matrix of order two and height at most $H$ is a sum of two traceless integral matrices with positive prime determinants. One determinant can be kept logarithmically small, with many choices for the other. We obtain a saving of any fixed power of the logarithm in the exceptional set by averaging translations along a parabola. The argument includes the parity class in which one determinant must be $2$.
+\end{abstract}
+
+\section{Statement and method}
+We write
+\[
+ M(z,u,v)=\begin{pmatrix}z&u\\v&-z\end{pmatrix},
+ \qquad \mathcal B_H=\{(z,u,v)\in\mathbb Z^3:\max(|z|,|u|,|v|)\le H\}.
+\]
+In each decomposition $X,Y$ are integral and traceless. Only the target has a prescribed height bound.
+\begin{thm}\label{main}
+For any fixed $A>0$, all but $O_A(H^3/(\log H)^A)$ members of $\mathcal B_H$ admit decompositions
+\[
+ M(z,u,v)=X+Y,\qquad \det X=P,\qquad \det Y=p,
+\]
+with $P,p$ positive primes. For each such triple one can fix $P\ll\log H$ and obtain $\gg_A\sqrt H/(\log H)^2$ distinct $p$. If the matrix is the identity modulo two, one can take $P=2$.
+
+More precisely the same count holds simultaneously for every prime $P\le(\log H)^2$ satisfying
+\[
+ P\nmid\gcd(z,u,v)\qquad\land\qquad \big(M(z,u,v)\equiv I\pmod 2\ \Longrightarrow\ P=2\big),
+\]
+with $p>P$. These conditions are necessary for $p>P$.
+\end{thm}
+
+For a fixed lower-left entry of $Y$, primality of its determinant becomes a question about primes in arithmetic progressions along the rows of a rectangle. Translating the rectangle along a parabola allows us to discard minor arcs by a quadratic sum estimate. For major arcs, a mean square over progressions suffices even after accounting for the multiplicities of square roots. We compare the resulting short Ramanujan sum with a positive product in mean square. Finally we change the integral basis to remove fixed divisors. The power saving in the logarithm survives the cost of these changes.
+
+The result allows infinitely many exceptions. We discuss what can be done for an individual matrix in the final section.
+
+\newpage
+\section{A parametrized prime-value estimate}
+Fix $B,D\ge1$, put $L=\log R$, and consider integers
+\[
+ |z|,|u|\le R,\qquad R/L^D\le v\le R,\qquad c=v+1,\qquad 2\le P\le L^2.
+\]
+Take $T=\lceil\sqrt R\, L^{D+2}\rceil$ and always sum over integers $T<t\le2T$ unless stated otherwise. The choice
+\[
+ X=M(t,t^2+P,-1),\qquad Y=M(z-t,u-P-t^2,c)
+\]
+gives $\det X=P$ and
+\[
+ f(t)=\det Y=vt^2+2zt+c(P-u)-z^2.
+\]
+\begin{prop}\label{p}
+Uniformly for each fixed integer $P$ in this range, apart from $O_{B,D}(R^3/L^B)$ triples, every $f$ with no fixed prime divisor takes $\gg_{B,D} T/L^2$ distinct prime values on this interval.
+\end{prop}
+
+Fix $K>4(B+2D+20)$, put $Q=\lfloor L^K\rfloor$ and write $e(r)=\exp(2\pi i r)$. On the integer rectangle
+\[
+ |y|\le2R,\qquad -6T^2\le s\le -T^2/2,
+\]
+put $n=-y^2-cs$, so $cT^2/3\le n\le6cT^2$ for large $R$. Define
+\begin{align*}
+ F_c(y,s)&=\mathbf1_{n\ {\rm prime}}\log n,\\
+ G_c(y,s)&=\frac c{\varphi(c)}\mathbf1_{(y,c)=1}
+ \sum_{\substack{q\le Q\\(q,c)=1}}\frac{\mu(q)}{\varphi(q)}C_q(n),
+ & C_q(n)&=\sum_{a\bmod q}^{*}e(an/q).
+\end{align*}
+Here a star restricts to units. Extend both functions by zero. All samples in
+\[
+ \mathcal A h(z,u)=T^{-1}\sum_t h(z-t,u-P-t^2)
+\]
+lie in the rectangle for the specified output box. We first prove
+\begin{equation}\label{mean}
+ \sum_c\|\mathcal A(F_c-G_c)\|_{\ell^2(\mathbb Z^2)}^2\ll R^3 L^{-B-5}.
+\end{equation}
+In \eqref{mean} and hereafter omit $c$ with $2^{\omega(c)}> L^{B+10}$, where $\omega$ counts distinct prime factors. Since $\sum_{c\le2R}2^{\omega(c)}\le\sum_{c\le2R}\tau(c)\ll RL$, this removes only $O(R^3 L^{-B-9})$ triples.
+
+\newpage
+\section{Minor arcs}
+Write $\xi,\beta$ for the dual coordinates of $y,s$. A point lies on a major arc if, for some reduced $a/q$ with $q\le Q$,
+\[
+ \|\beta-a/q\|_{\mathbb R/\mathbb Z}\le 2Q/T^2.
+\]
+There is no restriction on $\xi$. Elsewhere we have
+\begin{equation}\label{weyl}
+ \sup_\xi\left|T^{-1}\sum_t e(\xi t+\beta t^2)\right|^2\ll L/Q.
+\end{equation}
+Indeed, Dirichlet approximation with cutoff $\lfloor T^2/Q\rfloor$ gives a reduced $b/r$ with $Q<r\le T^2/Q$ and $|\beta-b/r|\le r^{-2}$. The unnormalized square is at most
+\[
+ T+2\sum_{h=1}^T\min(T,\|2h\beta\|_{\mathbb R/\mathbb Z}^{-1})
+\]
+by differencing and summing a geometric progression. In each block of $\lfloor r/8\rfloor$ consecutive $h$, the frequencies are separated by at least $1/(2r)$ on the circle. This follows by comparing the differences with $2(h-h')b/r$. Ordering by distance to zero gives a bound
+\[
+ \ll (1+T/r)(T+r\log r)
+\]
+for the full expression. This proves \eqref{weyl}.
+
+For fixed $c,y$ the reduced frequencies $-ac/q$ in $G_c$ are all distinct modulo one, with separation at least $Q^{-2}$. Suppressing the prefactor $c/\varphi(c)$, the diagonal terms in the squared row norm contribute
+\[
+ \ll T^2\sum_{q\le Q}1/\varphi(q).
+\]
+The off-diagonal contribution is $O(Q^4)$ by geometric summation, since the sum of absolute coefficients is at most $Q$. From $m/\varphi(m)\ll\log(2m)$, $\log Q\ll_K\log L$ and the trivial bound on $F_c$ we obtain
+\[
+ \sum_c(\|F_c\|_2^2+\|G_c\|_2^2)\ll R^2T^2 L^5.
+\]
+The multiplier of $\mathcal A$ has the modulus in \eqref{weyl} before squaring. Parseval therefore bounds the minor arc portion of \eqref{mean} by $O(R^2 T^2 L^6/Q)$, which suffices for our choice of $K$.
+
+\newpage
+\section{Row means on the major arcs}
+Put $N=20RT^2$. For $(m,b)=1$ set
+\[
+ E(m,b)=\sup_{0\le x\le N}\left|
+ \sum_{\substack{p\le x,\ p\ {\rm prime}\\p\equiv b\bmod m}}\log p
+ -x/\varphi(m)\right|.
+\]
+For each fixed $J$ we have
+\begin{equation}\label{bdh}
+ \sum_{R/L^D\le m\le 2RQ}\sum_{b\bmod m}^{*} E(m,b)^2\ll_J R^4 L^{-J}.
+\end{equation}
+To see this, first count prime powers with von Mangoldt weights. Use a grid of spacing $N/L^U$ on $[0,N]$, also including $N$. Every positive grid point $x$ satisfies $x\ge N/L^U>2RQ$ for large $R$. The Barban--Davenport--Halberstam estimate \cite[Theorem 5.3, (5.23)]{kum} gives a total at each point of
+\[
+ \ll_V x^2(\log x)^{-V}+2RQ x\log x .
+\]
+Monotonicity between grid points costs at most an additional $N/(L^U\varphi(m))$ in the discrepancy, with summed square $O(N^2 L^{2-2U})$. First choose $U$ sufficiently large and then $V$ large enough to absorb the grid size. The total higher-power weight at each modulus is $\ll\sqrt N\log^2 N$, so the sum of its squared contributions over all classes and moduli is $O(R^3L^{O(1)})$. This gives \eqref{bdh}.
+
+Fix $\beta=a/q+\theta$ on a major arc. If $(y,c)>1$, both functions vanish since $n>c$. Otherwise, for any subinterval of the $s$-range, the weight in $F_c$ on $s\equiv h\bmod q$ has main term equal to the full subinterval length times
+\[
+ \frac c{\varphi(cq)}\mathbf1_{(b_h,cq)=1},\qquad b_h=-y^2-ch\bmod cq.
+\]
+Indeed, reversing the progression multiplies length by $c$. Endpoint rounding costs $O(1+c/\varphi(cq))$ using intervals $s_0\le s<s_1$ with integral endpoints. Indeed, the corresponding limits on $n$ are
+\[
+ -y^2-cs_1<n\le -y^2-cs_0,\qquad n\equiv b_h\pmod{cq}.
+\] In a unit class the additional error is $O(E(cq,b_h))$. No prime occurs in a nonunit class since $n>cq$.
+
+\newpage
+\subsection*{Matching the rational frequencies}
+Multiply these densities by $e(-ah/q)$ and sum over $h\bmod q$. If $\ell^2\mid q$ or $\ell\mid(q,c)$ for a prime $\ell$, the shift $h\mapsto h+q/\ell$ preserves the unit condition and changes the phase by a nontrivial constant. The result is zero. Otherwise, changing variables to $b_h$ modulo $q$ in the unit sum gives
+\[
+ \frac c{\varphi(c)}\frac{\mu(q)}{\varphi(q)}
+ e(a\bar c\,y^2/q),
+\]
+where $\bar c$ is the inverse modulo $q$, with phase one when $q=1$. This is exactly the coefficient of $e(as/q)$ in $G_c$ for the given row. Indeed the term $e(a'n/q)$ contributes at this frequency precisely when $a'\equiv-a\bar c\pmod q$, leaving the phase $e(a\bar c\,y^2/q)$. All remaining frequencies give a total interval sum $O(L Q^3)$ by their separation and the sum of the absolute coefficients.
+
+Consequently, throughout the major arc and for any fixed $J$,
+\begin{equation}\label{row}
+ \sum_c\sum_{|y|\le2R}
+ \left|\sum_s(F_c-G_c)(y,s)e(-\beta s)\right|^2
+ \ll_J R^4 L^{-J}.
+\end{equation}
+Here are the details of the losses. Partial summation for $e(-\theta s)$ costs $O(1+Q)$ before squaring. Cauchy--Schwarz for the errors $E(cq,b_h)$ costs a factor at most $q$ in the square. For fixed $q$ the map $c\mapsto cq$ is injective. For fixed $c,b$ the multiplicity of a unit class requires
+\[
+ y^2\equiv-b\pmod c .
+\]
+A unit has at most $2^{\omega(c)+1}$ square roots modulo $c$, by the bounds two at odd prime powers and four at powers of two. Each class occurs $O(1+R/c)$ times and each such $y$ determines one $h\bmod q$. All losses are powers of $L$, so \eqref{bdh} gives \eqref{row} by increasing the exponent there. The endpoint and geometric errors contribute at most $R^2 L^{O(1)}$.
+
+There are $O(Q^2)$ rational centers, so the arcs have total length $O(Q^3/T^2)$. Apply Parseval in $\xi$ and bound the averaging multiplier by one. Since $K$ was fixed before choosing $J$, integration of \eqref{row} gives the remaining part of \eqref{mean}.
+
+\newpage
+\section{The truncated singular series}
+For each prime $\ell$ let $\rho_\ell$ count the roots of $f$ modulo $\ell$. Set
+\[
+ a_\ell=\begin{cases}
+ (1-\rho_\ell)/(\ell-1)&\ell\nmid c,\\
+ 0&\ell\mid c .
+ \end{cases}
+\]
+Extend multiplicatively on squarefree integers, with $a_1=1$, and set all other terms to zero. If $\ell\mid c$, the reduction $-(z-t)^2$ has one root. We claim
+\[
+ \mathcal A G_c(z,u)=S_Q+O(R^{-1/3}),\qquad S_Q=\sum_{d\le Q}a_d.
+\]
+
+Expand $\mathbf1_{(z-t,c)=1}$ by inclusion-exclusion over $h\mid c$. For $(d,c)=1$, each choice of $t\bmod d$ together with $t\equiv z\bmod h$ occurs $T/(hd)+O(1)$ times. Using $|C_d|\le\varphi(d)$, the total error is
+\[
+ \ll\frac c{\varphi(c)}\,2^{\omega(c)}Q^2/T.
+\]
+The main sum over $h$ cancels $c/\varphi(c)$, and $C_\ell(f(t))=\ell\mathbf1_{\ell\mid f(t)}-1$ gives the stated local factors.
+
+For fixed $v,P$ and independent uniform $z,u$ modulo $\ell$,
+\[
+ \mathbb E a_\ell=0,\qquad \mathbb E |a_\ell|^2\le(\ell-1)^{-2}.
+\]
+Indeed, if $\ell\nmid c$, averaging over $u$ gives $\mathbb E\rho_\ell=1$. For $\ell\nmid v$ or $\ell=2$, $\rho_\ell\le2$. If an odd $\ell$ divides $v$, there is exactly one root unless $z=0$ modulo $\ell$. In the latter case $\rho_\ell=\ell$ with probability $1/\ell$ and is zero otherwise. Thus $\mathbb E(\rho_\ell-1)^2\le1$.
+
+Use $\|\cdot\|$ for the root mean square over $|z|,|u|\le R$. For every subset $\mathcal D\subset [1,M]\cap\mathbb Z$ with $M\le Q^{3/2}$,
+\begin{equation}\label{ortho}
+ \left\|\sum_{d\in\mathcal D}a_d\right\|^2
+ \le\sum_{d\in\mathcal D}\varphi(d)^{-2}+O(M^4/R).
+\end{equation}
+Complete periods modulo $[d,d']$ give orthogonality off the diagonal and the above bounds on it by the Chinese remainder theorem. Each boundary loss is $O(M^2/R)$ since $|a_d|\le1$.
+
+\newpage
+\subsection*{Comparison with a positive product}
+We now prove
+\begin{equation}\label{product}
+ \|S_Q-\Pi\|\ll Q^{-1/4}\log^2(2Q),\qquad
+ \Pi=\prod_{\ell\le\sqrt Q}(1+a_\ell).
+\end{equation}
+First remove the terms of $S_Q$ with a prime factor greater than $\sqrt Q$. By \eqref{ortho} and
+\[
+ \sum_{d>Y}\varphi(d)^{-2}\ll\log^2(2Y)/Y
+\]
+the removed sum has norm $\ll Q^{-1/4}\log(2Q)$.
+
+Generate the remaining sum in increasing order of primes, multiplying by $1+a_\ell$ and discarding terms of index exceeding $Q$ at each step. At step $\ell$ the discarded sum is
+\[
+ a_\ell\sum_{\substack{Q/\ell<d\le Q\\p\mid d\Rightarrow p<\ell}}a_d .
+\]
+Apply \eqref{ortho} to this sum as a whole, with indices $\ell d\le Q^{3/2}$. Since $\varphi(\ell d)=(\ell-1)\varphi(d)$ its norm is
+\[
+ \ll \frac{\log(2Q)}{\ell-1}\sqrt{\ell/Q}+Q^3/\sqrt R .
+\]
+In the difference from the untruncated product, each loss is multiplied only by the subsequent factors. Their product is at most $\prod_{p\le\sqrt Q}p/(p-1)\ll\log(2Q)$ by Mertens' estimate. Summing the norms proves \eqref{product}.
+
+In the absence of a fixed prime divisor, $\rho_2\le1$ and $\rho_\ell\le2$ at all odd primes. Hence
+\[
+ \Pi\ge\prod_{2<p\le\sqrt Q}\frac{p-2}{p-1}\gg\frac1{\log(2Q)},
+\]
+by factoring each term as $(1-1/p)(1-1/(p-1)^2)$. Equations \eqref{mean} and \eqref{product} and Chebyshev's inequality now give $\mathcal A F_c\gg1/\log(2Q)$ in this case outside $O(R^3 L^{-B})$ triples. Indeed the exceptional proportion is
+\[
+ \ll L^{-B-9}+L^{-B-5}\log^2(2Q)+Q^{-1/2}\log^6(2Q).
+\]
+Each prime contributes weight $O(L)$ and $vt+z>0$ makes $f$ strictly increasing on our interval. This proves Proposition~\ref{p}.
+
+\newpage
+\section{Removing fixed divisors}
+Write $L_0=\log H$ and increase $A$ to at least one. If $P$ divides all entries then $Y\equiv-X\pmod P$ and $P\mid\det Y$. If the target is $I$ modulo two, the two determinants have opposite parity since $X$ is traceless. This proves necessity.
+
+Fix an allowed $P$. If either off-diagonal entry is odd, transpose as necessary to make $v$ odd. Otherwise $z$ and $P$ have opposite parity. Conjugating by the upper unitriangular change of basis with entry $r$ gives
+\[
+ (z-vr,\ u+2zr-vr^2,\ v),\qquad r\in\{0,1,2\}.
+\]
+For odd $P$ choose $r$ making the new upper entry nonzero modulo $P$. Indeed the polynomial has degree at most two and at least one nonzero coefficient modulo $P$. Take $r=0$ when $P=2$. Our parity conventions persist. Rename the new coordinates $z,u,v$. They are bounded by $9H$. We can omit all triples with $|u|<H/L_0^{A+1}$ after any of the six possible maps, at a total cost $O(H^3/L_0^{A+1})$ independent of the number of primes. Negate if necessary to make $u<0$.
+
+A lower unitriangular change of basis with entry $-k$ for even $k$ gives
+\[
+ Z=z-uk,\qquad U=u,\qquad V=v+2zk-uk^2 .
+\]
+The corresponding $f(t)$ of Proposition~\ref{p} reduces modulo two to $Z-t$ for odd $V$ and to one for even $V$. Any odd fixed prime divisor $\ell$ must divide all coefficients, so $\ell\mid V,Z,U-P$. For every odd $\ell\mid u-P$ we have $\ell\nmid u$. Thus with $k=2j$ we avoid one class of $j$ per such $\ell$, ensuring $\ell\nmid Z$.
+
+Put $J=\lceil L_0^{A+8}\rceil$. Inclusion-exclusion gives at least
+\[
+ J\prod_{\substack{\ell\mid u-P\\\ell>2}}(1-1/\ell)
+ -2^{\omega(|u-P|)}\gg J/L_0
+\]
+valid choices in $J<j\le 2J$ when $2^{\omega(|u-P|)}\le L_0^{A+5}$. Here we used $\varphi(m)/m\gg1/\log(2m)$. By the divisor sum estimate, even after union over all $P\le L_0^2$, only $O(H/L_0^{A+2})$ values of $u$ fail this bound.
+
+\newpage
+\subsection*{Cost of the transformations}
+For the selected $k$ we have $V\ge |u|k^2/2$ for large $H$ since $|u|\ge H/L_0^{A+1}$, $k>2J$ and $|z|,|v|\le9H$. Thus
+\[
+ |Z|,|U|,|V|\le R=400HJ^2,\qquad V\ge R/(\log R)^{A+3}.
+\]
+
+Use Proposition~\ref{p} with $D=A+3$, $B=10A+100$. For fixed transposition choice, upper shear, sign, $k$ and $P$ the map is injective. The additional exceptional set therefore has size at most
+\[
+ O_A(J L_0^2 R^3/(\log R)^B)=O_A(H^3/L_0^A).
+\]
+Undoing all changes preserves the determinants. The construction gives $\det Y\ge(V+1)T^2/3>P$ with $\gg_A\sqrt H/L_0^2$ choices. For a nonzero target the least prime not dividing $\gcd(z,u,v)$ is $O(\log H)$ by Chebyshev's prime estimate, and is two for the identity class. This proves Theorem~\ref{main}.
+\medskip
+\input{Pointwise.tex}
+\newpage
+\section*{Scope and provenance}
+The distribution estimates used in Theorem~\ref{main} are averages. They leave open the general pointwise prime conclusion in the identity class with nonsquare $\Delta$. The first draft and first public preprint are dated 27 December 2026. The proofs in this version are paper arguments. OpenAI Codex assisted with research, verification and writing. The manuscript has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{kum} A. Kumchev, \href{https://tigerweb.towson.edu/akumchev/distributionofprimesnotes.pdf\#page=86}{\emph{The Distribution of Prime Numbers}}, lecture notes, Spring 2005, Theorem 5.3, (5.23).
+\input{PointwiseRefs.tex}
+\end{thebibliography}
+\end{document}

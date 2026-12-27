@@ -421,14 +421,11 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf) | 2026-12-27 | [22:11:48](https://github.com/lfalive/math-papers/commit/b09fd1eb5752491857f4267c9534f92d21c96cf4) | 22:12:37 | Two multiplicative solutions for distinct primes. One diagonal test with $f(0)=0$ selects the square. Sparse tests and a seven-edge path bound for almost all targets. Lean checks the classification assuming two sieve lemmas proved on paper.<br>不同素数的方程有两个乘性解。规定 $f(0)=0$ 后加一道对角方程即可选出平方函数。另证稀疏检验定理和几乎所有目标的七步路径界。Lean 已在两条纸笔筛法引理的前提下核验乘性分类。 |
+| [v2](https://github.com/lfalive/math-papers/blob/72e09c1ed6b98336cf65fd6b0ddc502142614562/paper/prime-parallelogram/paper.pdf) | 2026-12-27 | [22:29:43](https://github.com/lfalive/math-papers/commit/72e09c1ed6b98336cf65fd6b0ddc502142614562) | 22:29:49 | Appendix A gives a second sieve by Ramanujan sums. Lean now proves both arithmetic inputs, the classification in Theorem 1 and its diagonal conclusion. Theorems 2 and 3 remain paper proofs.<br>附录 A 用拉马努金和给出另一种筛法。首次在 Lean 中补齐两项算术前提，完整证明定理 1 的乘性分类与对角结论。定理 2、3 仍为纸笔证明。 |
 
 [Sources and checks · 当版源码与复核](https://github.com/lfalive/math-papers/tree/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram) · [GitHub push 56962179513](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `a50d041bad060b470e5e94ff38921e7704407c7d03ce9470737941d55f5b3db6`
 
-Version 2 · 第二版 (27 December 2026) · [PDF](paper/prime-parallelogram/paper.pdf) · [Appendix A · 附录 A](paper/prime-parallelogram/Sieve.tex) · [Lean](paper/prime-parallelogram/lean/)
-
-The full Lean proof of the multiplicative classification first appears in v2. The first preprint contained the paper proof. The sparse tests and disjoint paths remain paper arguments.
-
-首版给出乘性分类的纸笔证明。第二版首次补齐完整 Lean 证明。稀疏检验和不交路径仍为纸笔证明。
+[v2 sources and checks · 第二版源码与复核](https://github.com/lfalive/math-papers/tree/72e09c1ed6b98336cf65fd6b0ddc502142614562/paper/prime-parallelogram) · [GitHub push 56964413054](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `f0d4a8826725f806d90e53807969f1d61229235b0a34a38dd946f8664b193755`
 
 <a id="thin-primes"></a>
 

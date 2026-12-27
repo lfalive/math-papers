@@ -87,10 +87,15 @@ python paper/window-rulers/checks/patches.py
 python paper/window-rulers/checks/rolling.py
 lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
+lake env python -B paper/sidon-pairs/checks/ReplaySinger.py --replay
 python -B paper/sidon-pairs/blocks/checks/Replay.py
 python -B paper/sidon-pairs/blocks/checks/Costs.py
 lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay
 python -B paper/sidon-pairs/finite/checks/PairBoundsRanked.py
+python -B paper/sidon-pairs/finite/checks/PhaseRecursion.py
+# The next two commands require NumPy. 以下两项需 NumPy。
+python -B paper/sidon-pairs/finite/checks/PhaseAudit.py --cpu 24
+python -B paper/sidon-pairs/finite/checks/PhaseMomentsCPU.py --step 2081
 python paper/sidon-pairs/checks/exact.py
 python paper/sidon-pairs/checks/assigned.py
 lake env lean paper/quartile-domination/checks/Check.lean

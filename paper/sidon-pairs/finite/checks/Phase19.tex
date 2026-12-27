@@ -1,0 +1,478 @@
+\newpage
+{\LARGE\bfseries Two complete residue profiles in band 19\par}
+{\small\sffamily\color{sea}Supplement S \quad / \quad Added in v5 on 27 December 2026\par}
+
+\head{12 \quad Statement and row parameters}
+Set $N=2^{19}$. Targets are distinct even integers in $[N,2N)$. Each
+must be written as a sum of two primes, the smaller at most $N/2$.
+All endpoints must be distinct and jointly Sidon, including doubles.
+
+\textbf{Theorem S3.}
+Take 17 targets in either nonzero residue class modulo 3, one multiple
+of 3, and optionally one target in the other nonzero class.
+There is a simultaneous selection. No score or range restriction
+is required. The proof uses the computations specified on page S18.
+
+Thus the two profiles $(17,0,1)$ and $(17,1,1)$ for which pages
+S8--S11 give sufficient tests are fully covered. Together with
+page S3 and the table in \texttt{Palette.md}, the counts are
+\begin{center}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+Targets & Fully covered & Profiles still missing in the full band\\
+\midrule
+17 & $90/90$ & None\\
+18 & $99/100$ & $(18,0,0)$\\
+19 & $106/110$ & $(17,0,2), (18,0,1), (18,1,0), (19,0,0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here we count profiles, not fractions of batches. Pages S6--S7
+give partial results within the four missing profiles for 19 targets.
+For example the upper interval $[1042432,1048576)$ admits every
+19-target batch.
+
+\textbf{Row classes.}
+Omit representations using 3. In the 17 pure rows, called red,
+all endpoints have the same residue $r$ modulo 6. Sample one
+endpoint per row, retaining its partner as well. Write $\mu_j$ for
+the uniform probability on the $M_j$ endpoints of row $j$ before
+any trimming. For the multiple of 3, called the mixed row, one
+endpoint is red and the other is blue. The optional last row is blue.
+
+Use the two classes $L,H$ from S3. Class $H$ means a score at least
+$17/64$ in \texttt{Score19.py}, distinct from the score of S8.
+The units are $10^{-6}$ for a mean and $10^{-12}$ for a second moment.
+Distribution identities use unscaled probabilities. Use the parameters
+$E,D^2,O,P,R$ of S8 and the new three-row bound $Q$ of S13.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Class & $M_j$ & $E$ & $D^2$ & $O$ & $P$ & $R$ & $Q$\\
+\midrule
+$L$ & $4222$--$9532$ & 8.036 & 95.51 & 87.24 & 54.64 & 14.625 & 11.80\\
+$H$ & $4444$--$7286$ & 9.401 & 127.04 & 117.29 & 69.12 & 15.33 & 12.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $K_j=10^6/4222$ on $L$ and $10^6/4444$ on $H$. These bound
+the largest point probabilities in millionths. For a particular
+three-row equation use the single-event cap $T=18.20$ of
+\texttt{Small.md}. The parameter $Q$ exploits averaging over
+the three possible doubled positions and their shifts. We use
+it only for the complete average.
+
+
+\newpage
+{\LARGE\bfseries Averaging all four translates\par}
+\head{13 \quad A weighted cosine bound on the lattice of step six}
+
+For each red row put $x=(p-r)/6$ for an endpoint $p$. At frequency
+$k\in\mathbb Z/N\mathbb Z$ let $F_j(k)$ be the expectation of
+$\exp(\mathrm i\theta x)$, where $\theta=2\pi k/N$.
+Write $[\,\cdot\,]$ for the average over all $N$ frequencies.
+After subtracting its centre, each row distribution is even.
+
+Consider three distinct red targets $a,b,c$, with $a$ in the doubled
+position. In the equations $2u=v+w$ and $2u+v=a+w$, use the
+two possible roles of $b,c$ and reflect endpoints within their rows.
+For a fixed sign pattern up to simultaneous reversal, the four
+translates, in centred coordinates, are
+\[
+ \pm(b+c-2a)/12,\qquad\pm(c-b)/12 .
+\]
+Indeed the centres in the original units are $a/2,b/2,c/2$. Their
+substitution gives the two differences in the display before division
+by six. The translates have equal weights as in \texttt{Parity19.md}.
+For example, in the second equation replace the partner of the
+doubled endpoint $u$ by $a-u$. Moving this partner to the other
+side gives $u+v=(a-u)+w$. Centring leaves the difference of
+the other two row centres. The two orders of $v,w$ reverse the shift.
+In the first equation the shifted term instead uses the sum of
+the two centres less $a$.
+
+Relax an integer equation to its congruence modulo $N$ and apply
+character orthogonality. The centred characteristic functions are
+real and unchanged by reflection. Averaging the four phases gives
+the product of two cosines. Indeed, with $d=(b-a)/6$, $e=(c-a)/6$,
+\[
+ \tfrac12\big(\cos(\theta(d+e)/2)+\cos(\theta(e-d)/2)\big)
+ =\cos(\theta d/2)\cos(\theta e/2).
+\]
+The mean is therefore at most
+\[
+ \big[ |F_a(2k)F_b(k)F_c(k)|
+  \,|\cos(\theta d/2)\cos(\theta e/2)|\big].
+\]
+Orthogonality applies before centring, so half-integer centres cause
+no difficulty. Here $1\le |d|,|e|\le87381$.
+
+Choose common positive weights $u_k$. In this section write
+\[
+ A_j(t)=\big[u_k |F_j(k)|^3\cos(t\theta)\big],\qquad
+ B_j(t)=\big[u_k^{-2}|F_j(2k)|^3\cos(t\theta)\big].
+\]
+For either sequence let the superscript $+$ denote the maximum of
+zero and its entries at $1\le t\le87381$. By the elementary bounds
+\begin{align*}
+ 4|\cos s\cos t|&\le 2+\cos(2s)+\cos(2t),\\
+ 3XYZ&\le u^{-2}X^3+uY^3+uZ^3 \qquad(X,Y,Z\ge0),
+\end{align*}
+the contribution with $a$ doubled is at most
+\[
+ \big(B_a(0)+B_a^++A_b(0)+A_b^++A_c(0)+A_c^+\big)/6.
+\]
+Now average over the three possible doubled positions. In the stated
+units a valid mean bound is the average of the three values
+\[
+ Q_j=10^6\big(2A_j(0)+B_j(0)+2A_j^++B_j^+\big)/6.
+\]
+The same weights must apply to every row. Page S18 gives the
+numerical check of the bounds in S12.
+
+
+\newpage
+{\LARGE\bfseries A lower bound for lost cubic mass\par}
+\head{14 \quad Two inequalities for restricted convolutions}
+
+If a convolution has a bounded second moment, a small subset of
+its mass cannot account for its whole cubic sum. We need a
+quantitative version, both for restricting one distribution and for
+pairing two distributions. All quantities on this page are unscaled.
+
+Let $B$ be a nonnegative function on a translate of $\mathbb Z$
+with mass at least $m$ and second moment at most $v$ about some
+real centre. Write $x$ for the signed distance from that centre.
+For a positive integer radius $r$ set
+\[
+ f(x)=(1-x^2/r^2)_+,\qquad A=12r/5+2,\qquad q=m-u-v/r^2.
+\]
+Assume $q>0$. Define $\ell(B,u)=4q^3/A^2$, using the indicated
+moment bounds and radius. The choices in \texttt{PhaseBounds.py}
+use $r=\lfloor\sqrt{4v/(m-u)}\rfloor$ and check $q>0$.
+If no positive loss is needed we set $\ell(B,u)=0$ directly.
+
+\textbf{Lemma S4.}
+If $Z\ge0$ and $\sum Z\le u$, then
+\[
+ \sum(B-Z)_+^3\ge\ell(B,u).
+\]
+In particular, when $Z\le B$ we have
+$\sum Z^3\le\sum B^3-\ell(B,u)$.
+
+\textit{Proof.}
+We have $\sum f B\ge m-v/r^2$ and $\sum(f+f^2)\le A$.
+For the second estimate, the integral is $12r/5$. Compare the
+sum with the integral on the two monotone sides. More precisely,
+take a nearest lattice point to zero and bound that summand by two.
+For every other point use the unit interval from that point towards
+zero. The absolute distance anywhere in the interval is at most
+the distance of the starting point. The intervals have disjoint
+interiors. For $c\ge0$, the tangent
+to $z_+^3$ at $c\sqrt f$ gives
+\[
+ z_+^3\ge 3c^2fz-2c^3 f^{3/2}\ge3c^2fz-c^3(f+f^2).
+\]
+Use $z=B-Z$, sum and choose $c=2q/A$. The last assertion follows
+from $Z^3+(B-Z)^3\le B^3$ when $0\le Z\le B$.
+\hfill$\square$
+
+\textbf{Lemma S5.}
+Assume $0\le Z\le V$ and $\sum Z\le u$.
+For all $\lambda>0$,
+\[
+ 3\lambda\left(\sum BZ\right)^2\le
+ u\left(2\Big[\sum B^3-\ell(B,\lambda u)\Big]
+       +\lambda^3\Big[\sum V^3-\ell(V,u)\Big]\right).
+\]
+The second loss uses the moment bounds for $V$, centred separately.
+There is no assumption that $Z\le B$ here.
+
+\textit{Proof.}
+For $b,z\ge0$ one has $3b^2z+2(b-z)_+^3\le 2b^3+z^3$
+by splitting at $z=b$. Apply this with $b=B$, $z=\lambda Z$,
+then use Lemma S4 twice and $(\sum BZ)^2\le u\sum B^2Z$.
+\hfill$\square$
+
+
+\newpage
+{\LARGE\bfseries The support of a three-row equation\par}
+\head{15 \quad Moment inputs and subtractions}
+
+For a red row let $V_j$ bound the second moment in the $x$ coordinate
+about its centre. Each parity has mass within $b_j$ of $1/2$, and
+its first moment about the same centre has absolute value at most
+$d_j$, with the original denominator. The pairs $(b_j,d_j)$ are
+$(0.031,2160)$ on $L$ and $(0.025,810)$ on $H$. Parity of
+$\lfloor p/2\rfloor$ gives the same partition up to interchange.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class & Rows & $V_j/10^8$ & $P$ & $D^2$\\
+\midrule
+$L$ & 158033 & 46.42 & 54.64 & 95.51\\
+$H_1$ & 3004 & 7.25 & 69.12 & 127.04\\
+$H_2$ & 4993 & 8 & 65.56 & 119.34\\
+$H_3$ & 8733 & 10.52 & 60.97 & 110.20\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fix one endpoint variable in a three-row equation. Call the other
+rows $j,k$ and let $B$ be the distribution of their signed linear
+combination. If the fixed variable is doubled, restrict the sum or
+difference to the required parity. Divide the retained indices
+by two, keeping the original masses. For Lemma S4 use
+\[
+ m=\tfrac12-2b_jb_k,\qquad
+ v=\big((\tfrac12+b_j)V_k+(\tfrac12+b_k)V_j+4d_jd_k\big)/4 .
+\]
+Indeed there are two matching parity pairs. Each cross term in
+the second moment before dividing by four costs at most $2d_jd_k$.
+In the other two cases use $m=1$ with $v=4V_j+V_k$ or
+$V_j+4V_k$, since the full centred first moments vanish.
+
+In all three cases $10^{12}\sum B^3\le(P_j+P_k)/2$ by equation
+(1) in \texttt{Parity19.md}. For clarity, if
+$T_\nu(a,b)=\sum_x\nu(x)\nu(x+a)\nu(x+b)$, then
+$\sum T_\nu^2=\sum_t(\sum_x\nu(x)\nu(x+t))^3$. Expanding a
+convolution cube gives an inner product of two such arrays. In the
+parity-restricted case use $(y+z)^3\le4(y^3+z^3)$ on the two
+matches. In the other case one array is evaluated on even differences
+and its squared norm is at most twice the sum of squared norms for
+the two parities. Cauchy--Schwarz gives the stated bound.
+Indeed for row $j$ put $h_j=10^{12}\sum_e\sum T_{\mu_{j,e}}^2$
+for the two parity restrictions with their original denominator.
+Then $P_j\ge\max(4h_j,D_j^2/2)$ when the moments in this
+comparison are their actual values. The two estimates give
+$4\sqrt{h_jh_k}$ and $\sqrt{D_j^2\cdot2h_k}$, respectively,
+both at most $\sqrt{P_jP_k}$.
+
+The following subtractions from the coarser caps of S12 include the
+improvements from the subclasses above. All are checked rationally.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subtraction & $LL$ & $LH$ & $HH$\\
+\midrule
+$\delta_W$ from the mean of two $P$ caps & 2.08 & 4.20 & 13.40\\
+$\delta_U$ from the mean of two $P$ caps & 1.70 & 3.50 & 11.30\\
+$\delta_B$ from the mean of two $D^2$ caps & 5.20 & 9.00 & 33.50\\
+$\delta_V$ from a new row's own $P$ cap & 1.79 & --- & 11.60\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\newpage
+{\LARGE\bfseries Using the subtractions\par}
+\head{16 \quad Conditional moments and cross terms}
+
+Bars denote uniform averages over old rows, or over distinct
+ordered old rows when several are involved. The new row has index
+$i$. We state the estimates before enlarging for trimming.
+
+\textbf{The first-order bound $W$ of Lemma S2.}
+Fix an old row $j$ and write $k$ for the other old row. For one
+equation the remaining convolution $B$ of $k,i$ is evaluated on a
+set $S$ of indices, each corresponding to at most one value of the
+fixed variable. Hence $B(S)$ is the probability of the equation
+times $M_j$, at most $TM_j/10^6$. Apply Lemma S4 to $Z=B1_S$,
+then average over the three doubled positions by convexity.
+Indeed the unscaled third moment for that equation is
+$\sum_{s\in S} B(s)^3/M_j$ by injectivity of the affine index.
+The scaled third moment costs at most
+\[
+ K_j\left((P_k+P_i)/2-\delta_W(k,i)\right).
+\]
+To verify the subtraction use intervals of 25 consecutive lengths
+starting from each class minimum. For an interval $[l,l+24]$
+use $T(l+24)/10^6$ for the mass cap and $l$ in the denominator.
+Average the three losses of S15, using the finer caps there.
+On averaging over $j\ne k$, use the exact average of $K_jP_k$.
+For the subtraction one may use $\overline K\,\overline{\delta_W}$
+because $K$ and $\delta_W$ vary oppositely on one row, giving
+nonnegative covariance on two distinct draws. For $d$ old rows
+this latter covariance equals the negative of the single-draw
+covariance divided by $d-1$.
+
+\textbf{The variance bound $U$.}
+In $U'$ of \texttt{Parity19.md} expand the square of the four
+translates. In the twelve off-diagonal places, for nonzero shift
+difference the two new endpoints determine at most
+$9532^2\cdot44.151/10^6<4012$ possible old convolution indices.
+Their mass is at most $(4012^2\cdot69.12/10^{12})^{1/3}<0.11$
+by H\"older. Use Lemma S4 with this cap, average as above and
+apply H\"older across pairs, positions and translates. This replaces
+$\overline P$ by $\overline P-\overline{\delta_U}$ in the off-diagonal
+bound. Insert zero here for repeated translates and charge them
+separately using $T$. Use S13 for the complete diagonal average.
+Explicitly, for $d\ge2$ old red rows put
+\[
+ G(d)=\min(44.151,32.5+45/d),\quad
+ p_3=\frac{\lfloor d/2\rfloor+d-1}{3\binom d2},\quad
+ q=(2\overline Q+Q_i)/3 .
+\]
+The resulting untrimmed bound is
+\[
+ U'=\frac{K_iq}4+\frac34
+ \big(K_i^2 G(d-1)^2(\overline P-\overline{\delta_U})\big)^{1/3}
+ +p_3 K_iT/8-q^2.
+\]
+
+\textbf{The four-row cross term.}
+In the different-sign part of $H'$ in \texttt{Parity19.md},
+write $a,b,c$ for the old rows. Pair the signed sum distribution
+$B$ of $b,c$ with the kernel
+\[
+ J(t)=\sum_x\mu_a(x)\mu_i(t+x+u)\mu'_i(t-x+v).
+\]
+The prime allows reflection. On the compatible lattice
+$Z=10^6J/K_a$ is at most $V(t)=(\mu_i*\mu_i')(2t+u+v)$.
+This follows by bounding $\mu_a$ by $K_a/10^6$ in each summand.
+Incompatible terms vanish. Also $\sum J\le T/10^6$ by the
+single-equation cap, so $\sum Z\le T/K_a\le4444T/10^6$.
+In Lemma S5 take $\lambda=6/5$. Use $(m,v)=(1,V_b+V_c)$ for $B$
+and the parity calculation of S15 with $j=k=i$ for $V$.
+Use $T/K_a$ in front of the parentheses in Lemma S5 and
+$4444T/10^6$ inside both losses. Restoring $K_a$ and averaging
+by Cauchy--Schwarz gives the cap
+\[
+ X=\sqrt{\frac{\overline K T}{3\lambda}
+ \left(2(\overline{D^2}-\overline{\delta_B})+
+ \lambda^3(P_i-\delta_V)\right)}.
+\]
+
+
+\newpage
+{\LARGE\bfseries From row bounds to a simultaneous selection\par}
+\head{17 \quad All compositions of the 17 red rows}
+
+Trim the red rows once as on S9, keeping all 17 targets reserved.
+For $d$ old red rows and an incoming red row, use
+$\alpha=4190/4222$, or $4412/4444$ if all $d+1$ rows are in $H$.
+Use the two-row bounds on S3 and in \texttt{Gram19.md}.
+For the three-row terms use S13 and S16. Divide the caps on the
+mean, total variance and first-order third moment by
+$\alpha^3,\alpha^4,\alpha^7$, respectively. For the variance,
+the diagonal contribution and negative square are increasing
+together up to the mean cap since $K_i>8Q_{\rm av}/\alpha^2$,
+where $Q_{\rm av}=(2\overline Q+Q_i)/3$. Use Lemma S2.
+
+For four rows use $3X/4$ plus the unchanged equal-sign part of
+$H'$ for the higher-order moment. In the lower-order moment at most
+eight of the 36 ordered shift pairs have zero difference. As on S8,
+use the $D^2$ cap on these and the $O$ cap with the two exceptional
+indices on the other pairs. Divide the two moment bounds by
+$\alpha^5$ and $\alpha^6$, respectively. For the four-row mean
+use $(3\overline E+E_i)/(4\alpha^4)$. In the all-$H$ case at least
+$d+1$ of the 17 rows are high, giving the additional mean cap
+$9.457((4444-2d)/4412)^4$ by the trimming estimate in
+\texttt{Rank19.md}.
+
+Use the deletion recurrence of S9 for each subset size and each
+number of $H$ rows. Keep both possible deletion ratios separately,
+taking the largest product over paths for successive deletions.
+For absolute success take the better admissible choice of last row.
+The 18 final compositions give a minimum lower bound of
+$8399498/10^9$, attained in the calculation with 11 high rows.
+
+\textbf{The mixed row.}
+Sample from its red half-list, without trimming. The blue endpoint
+is determined by reflection. Use the following bounds.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Half-list size & Rows & $E$ & $D^2$ & $O$ & $P$\\
+\midrule
+4275--4500 & 10901 & 7.501 & 89.65 & 78.64 & 50.65\\
+4501 or more & 76480 & 9.313 & 124.94 & 115.17 & 67.64\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take the estimates of S10 with the appropriate half-list caps.
+Use $R,T$ and the distinct-row average in $W$, without the red
+three-row subtractions. Use $O$ also for the mixed row away from
+the two exceptional indices. In $X$ set $\delta_V=0$ and retain
+$\delta_B$. This avoids any need for symmetry of the mixed half-list.
+Use $\alpha=4190/4222$ for the old rows only.
+
+Over the 36 combinations the calculation checks 684 closed rectangles.
+The conditional failure bound is $0.9975$. Reserving the optional blue
+target costs at most $1/4275$ as on S11. Joint success on the first 18
+rows has probability at least
+$(8399498/10^9)(1-0.9975-1/4275)>18/10^6$.
+Page S11 supplies the last blue pair. This proves Theorem S3.
+\hfill$\square$
+
+
+\newpage
+{\LARGE\bfseries Numerical inputs and verification\par}
+\head{18 \quad The two Fourier transforms}
+
+The 262145 integers in \texttt{PhaseWeights19.npy}, divided by 4096
+and extended evenly, give the common weights in $[1/4,4]$.
+They are fixed data. The proof uses their measured performance on
+all rows and does not rely on how they were chosen.
+
+For each of the 174763 pure rows, \texttt{Phase19.cu} transforms
+the normalized endpoint indicators with the positive sign. It then
+transforms
+\[
+ u_k|F_j(k)|^3+\mathrm i u_k^{-2}|F_j(2k)|^3
+\]
+with the same sign and divides by $N$. Both inputs to this second
+transform are even, so the two output components give exactly
+the desired cosine coefficients in exact arithmetic. Factor
+$N=128\cdot64\cdot64$. Each stage of length $8J$ uses a transform
+of length $J$ followed by one of length eight, with the intervening
+roots of unity. The successive stages produce the low seven, middle
+six and high six frequency bits. See \texttt{Phase19.md} for indexing.
+
+\textbf{Rounding.}
+Assume IEEE binary64 operations rounded to nearest, including fused
+multiply-add and square root. Generate a primitive root at integer
+scale $2^{120}$ by 17 half-angle steps starting at $\mathrm i$.
+At each step the maximum component error is at most four times
+the preceding error plus $4\cdot2^{-120}$ since the new cosine
+exceeds $0.7$. The resulting error is below $2^{-84}$.
+Each of fewer than $2^{19}$ subsequent complex multiplications
+adds at most $2\cdot2^{-120}$ in truncation error. Rounding the final
+table to multiples of $2^{-49}$ leaves modulus error below $2^{-48}$.
+
+An addition or subtraction followed by a complex rotation costs
+at most $2^{-45}$ times the sum of input moduli, by the triangle
+inequality and the unit roundoff $2^{-53}$. Use this allowance also
+for each extra rotation and the initial normalization. There are
+19 butterfly levels and at most five extra rotations on a path.
+Since $(1+2^{-45})^{25}-1<10^{-12}$, summing path errors with the
+input masses bounds each first transform error by $10^{-12}$.
+Cubing the modulus costs less than $4\cdot10^{-12}$ in total.
+Weights and squares are exact and the largest factor is 16.
+Thus the packed input has modulus below 17 and error below $10^{-10}$.
+After averaging, each second output error is below $2\cdot10^{-10}$.
+An absolute allowance of $2^{-1000}$ per scalar operation for
+underflow fits within these margins.
+
+Multiply the four nonnegative maxima of S13 (including the values
+at zero) by $10^{12}$ and round up. Reserve 1000 more units apiece.
+The largest weighted numerators with coefficients $(2,1,2,1)$
+are 70686647 and 75866201. Add 6000 and divide by $6\cdot10^6$
+to obtain the caps on S12.
+
+\textbf{Other inputs.}
+\texttt{Scores19.tsv.gz} gives the row sizes, integer moment inputs
+and the weighted numerator already used on S8. The new archive
+\texttt{PhaseInputs19.npz} adds both parity counts and centred
+moments from \texttt{PhaseMoments.go}, the mixed half-row data,
+and the four rounded outputs per pure row. The earlier pair
+intersections and rank checks of S3 are also required.
+
+\textbf{Reproduction.}
+\texttt{PhaseAudit.py} checks the recorded columns and offers an
+independent real FFT comparison. \texttt{PhaseRecursion.py} checks
+the rational losses and recurrence. \texttt{FourierPhase.lean} and
+\texttt{CubeLoss.lean} verify the scalar and summation inequalities.
+The application to collisions, numerical inputs, rounding analysis
+and probability calculation remain external to Lean.

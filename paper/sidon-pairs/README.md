@@ -1,6 +1,6 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -8,23 +8,32 @@ Given distinct integers $t_1,\ldots,t_k$, choose $x_i$ from the prescribed list 
 
 ## Arbitrary targets
 
-For sufficiently large $k$, Theorem 5 gives a selection for any family of at most $k$ rows with distinct targets if every list has at least
+**New in v5, 27 December 2026.** [Theorem 10](paper.pdf#page=30) treats one batch of at most $k$ rows with distinct targets, for sufficiently large $k$. Put $L=\log k$. Without fixed rows, $m_0=\lceil C k^{17/6}L^{1/6}\rceil$ entries per list suffice. No bounds on diameter, energy or difference multiplicity are needed. The constant $C$ and starting point are not explicit.
+
+For $b\le k/L^2$ fixed pairs the endpoints must be distinct and jointly Sidon. No sum of two fixed endpoints, including a double, may be a free target. It suffices to have at least
 
 $$
-m_0=\left\lceil C k^{17/6}(\log k)^2\right\rceil
+m=\left\lceil C\max\{k^{17/6}L^{1/6},k^{5/2}\sqrt b\}\right\rceil
 $$
 
-entries. There is no diameter, energy or difference condition. Lists of length at least $m'\ge m_0$ give at least $m'-m_0+1$ selections by deleting the used entry from each row after every round. Neither $C$ nor the starting point is explicit.
+distinct integers per free list. This equals $m_0$ when $b\le k^{2/3}L^{1/3}$. Lists of length $m'\ge m$ yield at least $m'-m+1$ selections disjoint in each free row by deleting each chosen entry after every round.
 
-An affine projection assigns two labels per row, using a parabola and a constant cyclic factor from the [Haight–Ruzsa method](https://arxiv.org/pdf/1601.04146v1#page=3). Conditioning on a single row's centre accounts for the dependence between its target and its list. A second moment bounds the number of rows that cannot use the assigned labels. We choose entries for these exceptional rows first, keeping the sum of conflict probabilities small at every remaining row.
+[Sections 21–28](Singer.tex) use a [Singer difference set](https://doi.org/10.1090/S0002-9947-1938-1501951-4) and the constant cyclic factor of Section 10 on one circle. Opposite translations give pairwise independent entry tests within a row after fixing its centre and discrete decoding. When choosing the exceptional rows, two exponential potentials control each retained row’s total charge and the charge from each future proposal.
 
-**Extending a selection.** Suppose $b$ rows already have fixed pairs. Their endpoints must be jointly Sidon and no two of them, even the same one twice, may sum to any remaining target. Theorem 6 extends these pairs if each free list has at least
+[Theorem 5](paper.pdf#page=9) and [Theorem 6](paper.pdf#page=18), first included in [v2](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf#page=9), use a parabola and [Haight–Ruzsa labels](https://arxiv.org/pdf/1601.04146v1#page=3). Theorem 6 gives the sufficient size $\lceil C(k^{17/6}+k^{5/2}\sqrt b)L^2\rceil$ even for $b>k/L^2$.
 
-$$
-\left\lceil C\big(k^{17/6}+k^{5/2}\sqrt b\big)(\log k)^2\right\rceil
-$$
+### Checking Theorem 10
 
-entries. For $b\le k^{2/3}$ this has the same order as $m_0$. Two random translations control conflicts involving fixed endpoints. Theorems 5 and 6 concern one finite family.
+- [SingerProjection](lean/SingerProjection.lean) proves uniformity of the two-error map, independence of distinct arc tests, variance and a lower tail bound given the centre and decoding.
+- [SingerLabels](lean/SingerLabels.lean) proves recovery under the difference and type hypotheses, including recovery of the discrete shift, a lattice estimate, the forbidden-residue test, separation of differences and stability under errors below $1/4$.
+- [SingerBudget](lean/SingerBudget.lean) proves the simultaneous potential bound under the stated local increment and transition hypotheses, including the numerical bound on future charges.
+- The field construction, choice of parameters, counting of forbidden equations, verification of the local hypotheses and application of the local lemma have paper proofs. [Hulak, Ramos and de Queiroz](https://arxiv.org/abs/2605.03274v2) give an independent formalization of Singer sets. Our three modules depend only on Mathlib.
+
+The [replay](checks/ReplaySinger.py) recompiles all three modules with the pinned toolchain and checks 16 axiom reports.
+
+~~~sh
+lake env python -B paper/sidon-pairs/checks/ReplaySinger.py --replay
+~~~
 
 ## Choices on all cliques of a graph
 
@@ -52,7 +61,7 @@ $$
 
 Here $c>0$ depends only on $\varepsilon,\delta$. The second bound controls concentrations that the total energy can miss. We forbid partial sums that allow too many four-row completions. A Cauchy–Schwarz estimate counts the diagonal only on contributing pairs and bounds the cost of these exclusions. [Theorem 1.16 of Delcourt and Postle](https://arxiv.org/pdf/2204.08981v4#page=7) then gives disjoint selections. The star construction for independent transversals also appears in [Dai and Gan, Lemma 3.2](https://arxiv.org/pdf/2610.28468#page=7).
 
-For each fixed $\eta>0$ the first bound implies the second when $m\ge k^{2+\eta}$ and $0<\delta<\min(\eta,1/4)$. At $k=4n$, for every $1\le m\le k^2/16$, Proposition 4 gives a common list with energy at most $6m^2+128m^4/k^3$ that admits no valid selection for suitable targets. The exponent 2 concerns the sufficiency of the energy bound. There remains a gap between the quadratic lower bound and Theorem 5 for arbitrary lists.
+For each fixed $\eta>0$ the first bound implies the second when $m\ge k^{2+\eta}$ and $0<\delta<\min(\eta,1/4)$. At $k=4n$, for every $1\le m\le k^2/16$, Proposition 4 gives a common list with energy at most $6m^2+128m^4/k^3$ that admits no valid selection for suitable targets. The exponent 2 concerns the sufficiency of the energy bound. There remains a gap between the quadratic lower bound and Theorem 10 for arbitrary lists.
 
 ## A finite bound with no implicit constants
 
@@ -68,32 +77,36 @@ choices. In a batch of 19 rows, 36,554 choices per row suffice. Choose $c$ pairs
 
 ## Supplement S — finite lists of prime pairs
 
-[Supplement S](paper.pdf#page=31) was drafted on 20 December, revised on 21 and 26 December and first included in v4 on 26 December. It estimates the total probability of conflicts supported on two rows and bounds the conditional mean for three-row events. The [source](finite/checks/PairBounds.tex) includes a three-shift estimate for a row without reflection symmetry. [Detailed derivations and input specifications](finite/checks/README.md) are in Chinese.
+[Supplement S](paper.pdf#page=39) was drafted on 20 December, revised on 21 and 26 December and first included in v4 on 26 December. It estimates the total probability of conflicts supported on two rows and bounds the conditional mean for three-row events. The [source](finite/checks/PairBounds.tex) includes a three-shift estimate for a row without reflection symmetry. [Detailed derivations and input specifications](finite/checks/README.md) are in Chinese.
 
 Let $N=2^k$. Choose distinct even targets in $[N,2N)$. Each target must be the sum of two primes, the smaller at most $N/2$. All endpoints must be distinct and jointly Sidon, including doubles. The [prime-list estimates](finite/checks/Whole.md) give enough choices for arbitrary batches of size 8, 10, 13 and 17 for $k=16,17,18,19$, respectively. They use external computations and paper arguments. At $k=19$ we also cover all 19-target batches in $[1042432,1048576)$.
 
-**Two profiles in the full band $k=19$.** Take 17 targets in one nonzero residue class modulo 3, a multiple of 3 and at most one target in the other class. With integer scores from [S8](paper.pdf#page=38) in nondecreasing order, either of the following suffices.
+**New in v5, 27 December 2026.** [Theorem S3](paper.pdf#page=50) applies throughout band $k=19$. Choose 17 targets in one nonzero residue class modulo 3, one multiple of 3 and optionally one target in the other nonzero class. All such batches admit a simultaneous selection. The [source](finite/checks/Phase19.tex) combines weighted cosine coefficients for the complete average of three-row equations with lower bounds for the cubic mass lost when restricting a convolution.
 
-* The scores sum to at most 1,328.
-* They sum to at most 1,632 and the first seven are at most 11, 16, 21, 29, 42, 59, 81 respectively.
+Write $(A,B,C)$ for the counts in the two nonzero target classes in decreasing order, followed by the number of multiples of 3. We cover **99 of 100 profiles for 18 targets** and **106 of 110 for 19**. The remaining profiles are $(18,0,0)$ at 18 and $(17,0,2),(18,0,1),(18,1,0),(19,0,0)$ at 19. These are counts of profiles. Different profiles contain different numbers of batches.
 
-For fixed other targets, combining these tests with a safe choice of the prime 3 leaves at most 13 or 22 in $10^9$ of **all unordered 17-subsets** of residue 1 or 2 uncovered, respectively. The [count](finite/checks/RankedCount.py) uses two orders of expansion. Across the full band we cover 98 of 100 residue profiles at 18 targets and 105 of 110 at 19. A partial result inside a profile does not increase these counts.
+[Pages S8–S11](paper.pdf#page=46) preserve the sufficient score and rank tests from v4. For fixed other targets those tests and a safe reservation of the prime 3 left at most 13 or 22 in $10^9$ unordered 17-subsets uncovered in residue 1 or 2 respectively. Theorem S3 removes the restrictions in both profiles. No assertion about all 19-target batches in the full band follows.
 
 ### Checking the supplement
 
-Run from the repository root with Python 3.11 or newer. The last command also needs NumPy.
+Use Python 3.11 or later with assertions enabled, from the repository root. The final three checks require NumPy.
 
 ~~~
 lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay
 python -B paper/sidon-pairs/finite/checks/PairBoundsRanked.py
 python -B paper/sidon-pairs/finite/checks/Mixed17.py
 python -B paper/sidon-pairs/finite/checks/RankedMixed.py
+python -B paper/sidon-pairs/finite/checks/PhaseRecursion.py
 python -B paper/sidon-pairs/finite/checks/Certified19.py --moments
+python -B paper/sidon-pairs/finite/checks/PhaseAudit.py --cpu 24
+python -B paper/sidon-pairs/finite/checks/PhaseMomentsCPU.py --step 2081
 ~~~
 
-[Five Lean files](finite/lean/) check parts of the moment and ranking arguments, and the last blue pair. They give 26 axiom reports. The numerical hypotheses and the full probabilistic argument remain outside Lean.
+[Seven Lean files](finite/lean/) check selected parts of the moment and rank estimates and the last blue pair. They give 34 axiom reports. [FourierPhase](finite/lean/FourierPhase.lean) verifies the weighted inequalities and the combination of the doubled positions. [CubeLoss](finite/lean/CubeLoss.lean) verifies the window, cubic losses and cross term. The application to collisions, lattice estimate by integration, numerical hypotheses, transform errors and probability calculation are paper arguments or external computations.
 
-[Replay of the numerical records](finite/checks/PairBoundsRanked.py) compares the tables with 16 archived files. The two mixed-row calculations work directly from the stated bounds. [Certified19.py](finite/checks/Certified19.py) reads a [compressed integer table](finite/checks/Scores19.tsv.gz) with one row per nonzero target residue. It recomputes all 174,763 list lengths by integer convolution and all four score histograms from the recorded indicators. The optional moment check independently tests four more indicators at eight targets. The weighted Fourier numerator remains an input. Rebuilding every raw table uses NumPy, SciPy, CUDA-enabled PyTorch and NVRTC. The [guide](finite/checks/README.md) links the generation commands and details the rounding bounds.
+[PhaseRecursion.py](finite/checks/PhaseRecursion.py) checks the rational losses, the 18 red compositions and the mixed-row bound on 684 rectangles. [PhaseAudit.py](finite/checks/PhaseAudit.py) checks all row inequalities using the [new columns](finite/checks/PhaseInputs19.npz), [weights](finite/checks/PhaseWeights19.npy) and earlier score records. Its optional real FFT check and the separate [autocorrelation check](finite/checks/PhaseMomentsCPU.py) are floating-point comparisons. For all 174,763 pure rows pass `--cpu 174763` to PhaseAudit. For all 262,144 targets run PhaseMomentsCPU without arguments. Both full comparisons can take considerable time. They do not rebuild the earlier weighted numerator or the pairwise ranking data.
+
+[Replay of the numerical records](finite/checks/PairBoundsRanked.py) compares the tables with 16 archived files. The two mixed-row calculations work directly from the stated bounds. [Certified19.py](finite/checks/Certified19.py) reads a [compressed integer table](finite/checks/Scores19.tsv.gz) with one row per nonzero target residue. It recomputes all 174,763 list lengths by integer convolution and all four score histograms from the recorded indicators. The optional moment check independently tests four more indicators at eight targets. The weighted Fourier numerator remains an input. Rebuilding every raw table uses NumPy, SciPy, CUDA-enabled PyTorch, NVRTC and 64-bit Go. The [guide](finite/checks/README.md) links the generation commands and details the rounding bounds.
 
 ## Verification
 

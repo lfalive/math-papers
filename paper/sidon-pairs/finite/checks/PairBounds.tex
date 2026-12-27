@@ -27,7 +27,7 @@ smaller event mean against a larger first-order variance. Both estimates hold fo
 probability spaces. For comparison, Bailleul and Riblet
 \href{https://arxiv.org/abs/2612.29225v1}{study the size of Sidon subsets of the primes}.
 Here each target must occur as a sum and the smaller prime has a prescribed bound.
-Pages S8--S11 give two score tests and a three-shift estimate. Finite applications depend on external computations in the accompanying files.
+Pages S8--S11 give two score tests. Pages S12--S18 remove the score conditions. The finite applications rely on external computations.
 
 \head{1 \quad Bounding the two-row cost of an arbitrary batch}
 Let $T$ be a finite set of integer targets. Row $i\in T$ has a finite set $V_i$ of $M_i>0$
@@ -284,7 +284,7 @@ The unrestricted cases start at 9, 11 and 14 targets, respectively.
 \newpage
 
 {\LARGE\bfseries Prescribing a pair with small summand 3\par}
-\head{5 \quad A sufficient condition within five remaining profiles}
+\head{5 \quad Reserving 3 in five profiles}
 Return to $N=2^{19}$ and the notation $(A,B,C)$ of page S3. Fix a target $t$ in
 the larger nonzero residue class. In this section only, reserve the pair $(3,q)$ before
 selecting any other row. The five profiles in the table are covered whenever
@@ -340,8 +340,8 @@ Target residue & $v$ & $b$ & $A=17$ & $A=18$\\
 \bottomrule
 \end{tabular}
 \end{center}
-These conditional counts do not change the numbers of fully covered profiles,
-$98/100$ and $105/110$. The finite estimates rely on external computations.
+These conditional counts give no additional complete profiles. For the
+full-band counts after the new estimate see S12.
 \newpage
 
 {\LARGE\bfseries Averaging shifts in a four-row test\par}
@@ -399,13 +399,13 @@ without a prime 3 succeeds on the first 18 rows with probability at least
 $0.011176298$. Conditional on this success, the mixed row succeeds with probability
 at least $1/25$. The full lower bound is therefore at least $0.000447051$.
 With the range restriction, 109 of 110 profiles are covered. The remaining
-$(19,0,0)$ is covered on the shorter interval on page S7. In the full band, 105 of 110
-profiles are fully covered. Under the range restriction, \texttt{PrimeCover19.md}
+$(19,0,0)$ is covered on the shorter interval on page S7. For the full-band
+counts see S12. Under the range restriction, \texttt{PrimeCover19.md}
 also permits prescribing $(3,t-3)$ for a majority target $t$ with $t-3$ prime.
 
 \textbf{Corollary.}
 Every batch $S$ of 18 targets with $2\min S-\max S\ge 3N/2$ admits a selection.
-For the two outstanding profiles $(17,0,1)$ and $(18,0,0)$ add a target of the
+For the two profiles $(17,0,1)$ and $(18,0,0)$ add a target of the
 other nonzero residue. The majority class retains the range condition. Apply
 the result for $(17,1,1)$ or $(18,1,0)$, then remove the added pair.
 \newpage
@@ -705,12 +705,13 @@ in increasing order. For the extra scores $1329$ through $1632$,
 discard terms of $u$-degree below $r$ just after processing the
 $r$th threshold. Extract degree 17 and repeat after excluding
 reservable rows. \texttt{RankedCount.py} also checks this calculation
-in reverse order. These finite tests leave the full-profile counts
-$98/100$ and $105/110$ unchanged.
+in reverse order. These tests alone gave $98/100$ and $105/110$ complete
+profiles in v4. Theorem S3 below removes both restrictions.
 
 {\footnotesize Draft of 20 December 2026, revised 21 and 26 December.
 First included in v4 of 26 December. The numerical records,
 source and verification guide accompany this supplement.
 These calculations have not undergone peer review.}
+\input{finite/checks/Phase19}
 \par\clearpage
 \endgroup

@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "FiniteLists", "LayersSweep", "Contacts", "SmallSpatial", "ReflectedLayers", "VisitWalk", "SubprimeRuns", "RecamanSky"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "SingerSelections", "FiniteLists", "LayersSweep", "Contacts", "SmallSpatial", "ReflectedLayers", "VisitWalk", "SubprimeRuns", "RecamanSky"]
 
 [[require]]
 name = "mathlib"
@@ -276,9 +276,14 @@ roots = [
 ]
 
 [[lean_lib]]
+name = "SingerSelections"
+srcDir = "paper/sidon-pairs/lean"
+roots = ["SingerBudget", "SingerLabels", "SingerProjection"]
+
+[[lean_lib]]
 name = "FiniteLists"
 srcDir = "paper/sidon-pairs/finite/lean"
-roots = ["RankPenalty", "ShiftedCube", "JointMoment", "MixedSigns", "MixedLast"]
+roots = ["RankPenalty", "ShiftedCube", "JointMoment", "MixedSigns", "MixedLast", "CubeLoss", "FourierPhase"]
 
 [[lean_lib]]
 name = "LayersSweep"

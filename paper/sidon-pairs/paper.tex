@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PRESCRIBED SUMS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v4 \enspace / \enspace 26 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v5 \enspace / \enspace 27 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -30,18 +30,18 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Sidon selections of pairs with prescribed sums\par}
 \medskip
-{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First posted 19 December 2026}\enspace / \enspace Revised 26 December 2026 (v4)}
+{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First posted 19 December 2026}\enspace / \enspace Revised 27 December 2026 (v5)}
 \medskip
 
 \textbf{Abstract.}
 Given distinct integers $t_1,\ldots,t_k$, choose $x_i$ from a prescribed
 list so that the $2k$ entries $x_i,t_i-x_i$ are jointly Sidon,
 including mixed sums and doubles. For arbitrary lists we prove that
-$Ck^{17/6}(\log k)^2$ choices per row suffice for large $k$.
-The same order suffices with up to $k^{2/3}$ compatible pairs already
-fixed. An affine projection assigns labels from two copies of a parabola.
-We use a second moment to bound the number of exceptional rows,
-then choose their entries by controlling a sum of exponentials.
+$Ck^{17/6}(\log k)^{1/6}$ choices per row suffice for large $k$.
+The same threshold allows $k^{2/3}(\log k)^{1/3}$ compatible fixed
+pairs. We use a Singer difference set and opposite translations
+on one circle to control the list sizes. Two exponential potentials
+bound the effect of the exceptional rows.
 For simultaneous selection on the cliques of a graph we give a
 separate criterion using additive energy, difference counts and a
 matching theorem of Delcourt and Postle. For lists with bounded
@@ -49,7 +49,7 @@ nonzero difference multiplicities this gives $O(k^{3/2}/\sqrt{\log k})$
 choices, with $k$ bounding the size of each closed neighbourhood.
 For every batch size an explicit cubic threshold follows from
 simultaneous insertion, proved in Lean. Supplement S treats finite
-lists of prime pairs.
+lists of prime pairs, with two new profiles in band 19 on S12--S18.
 
 \phead{1}{Selecting both endpoints}
 
@@ -82,8 +82,8 @@ so Cauchy--Schwarz gives $s^2b^2\le(L+b)(sb+b(b-1))$.
 Take $b=\lceil s^{3/2}\rceil$. If every listed entry must be the
 smaller endpoint, use the same lists with $t_i=2m+i$. The same
 argument in $[1,2m+k]$ gives $m\ge2k^2-O(k^{3/2})$.
-This leaves a gap to the $Ck^{17/6}(\log k)^2$ bound in
-Theorem~\ref{assigned} (Section~9).
+This leaves a gap to the $Ck^{17/6}(\log k)^{1/6}$ bound in
+Theorem~\ref{singer} (Section~21).
 
 \newpage\phead{2}{A criterion for almost full use of every list}
 
@@ -119,7 +119,7 @@ There are at least $\lceil(1-\eps)m\rceil$ selections, disjoint in
 each row, each satisfying the Sidon condition on every clique.
 \end{thm}
 
-Here and below $\log$ is natural. All size guarantees are asymptotic.
+Here $\log$ is natural. The size guarantees in this section are asymptotic.
 For Theorem~\ref{main} and Corollary~\ref{length} the constants and
 starting point depend on the matching theorem in Section~6.
 
@@ -1240,8 +1240,9 @@ OpenAI Codex assisted with the mathematics, writing, formalization
 and checks. This research preprint has not undergone peer review.
 
 \input{Insertion}
+\input{Singer}
 
-\newpage\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{7pt}
+\newpage\begin{thebibliography}{99}\small\raggedright\setlength{\itemsep}{6pt}
 
 \bibitem{alon} N. Alon, \emph{Combinatorial Nullstellensatz},
 Combin. Probab. Comput. \textbf{8} (1999), Theorem~1.2,
@@ -1308,6 +1309,16 @@ Acta Arith. \textbf{77} (1996), 353--359.
 \href{https://arxiv.org/pdf/1601.04146v1\#page=3}
 {\emph{More differences than multiple sums}},
 arXiv:1601.04146v1 (2016), Section~4, pp.~3--5.
+
+\bibitem{singer38} J. Singer,
+\href{https://doi.org/10.1090/S0002-9947-1938-1501951-4}
+{\emph{A theorem in finite projective geometry and some applications
+to number theory}}, Trans. Amer. Math. Soc. \textbf{43} (1938), 377--385.
+
+\bibitem{hrq} D. B. Hulak, A. F. Ramos and R. J. G. B. de Queiroz,
+\href{https://arxiv.org/abs/2605.03274v2}
+{\emph{Formalizing Singer Sidon constructions and Sidon set
+infrastructure in Lean 4}}, arXiv:2605.03274v2 (2026).
 
 \end{thebibliography}
 \input{finite/checks/PairBounds}

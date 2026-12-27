@@ -1,6 +1,6 @@
 # 逐行计数、模卷积与定点误差
 
-[Supplement S](../../paper.pdf#page=31) · [中文说明](../../README.zh.md) · [English guide](../../README.md) · [数值核验](PairBoundsRanked.py) · [五个形式化模块](../lean/)
+[Supplement S](../../paper.pdf#page=39) · [中文说明](../../README.zh.md) · [English guide](../../README.md) · [数值核验](PairBoundsRanked.py) · [七个形式化模块](../lean/)
 
 设 $N=2^k$，$S$ 是 $[N,2N)$ 中至多 $k$ 个不同偶数。对每个 $i\in S$ 选素数对 $i=p_i+q_i$，要求 $2p_i\le N$，所有 $2|S|$ 个端点不同，且其无序二元和（允许自加）互不相同。具体的有限结果会限制 $k$、目标个数或目标的同余类。这里的数值应用依赖逐行数据，所列纸笔证明和外部运算不构成完整形式化。
 
@@ -11,17 +11,18 @@
 | S5 | [按奇偶分表](Parity19.md)、[安全预留 3](Reserve19.md)及[余弦修正](Cosine19.md)。 |
 | S6–S7 | [平移均方](Orient19.md)、[四行平均](ShiftFour19.md)、[固定一个分拆](PrimeCover19.md)、[联合二阶矩](Joint.md)及[三个较小区间](Upper.md)。 |
 | S8–S11 | [17 个同余目标加一个混合目标](Mixed17.md)及[排名与三移位估计](RankedMixed.md)。 |
+| S12–S18 | [三行余弦系数、立方损失与整类覆盖](Phase19.md)及[逐行输入](PhaseAudit.py)、[有理数检验](PhaseRecursion.py)。 |
 
 ## 复核
 
 在本目录用 Python 3.11 或更高版本运行，保留断言。第一组用标准库，最后一行需要 NumPy。
 
-`~powershell
+~~~powershell
 python -B PairBoundsRanked.py
 python -B Mixed17.py
 python -B RankedMixed.py
 python -B Certified19.py --moments
-`~
+~~~
 
 [第一项](PairBoundsRanked.py)读取[记录与频数表](PairBounds-transcripts.zip)，复核 16 个文件的校验值，再与补充材料中的门槛、概率及子集计数比较。可选参数 `--arrays tables` 还读取三个原始数组，检查输入摘要和四张评分频数表。中间两项从明列的上界出发，重做两次有理数递推，分别核验 295 和 1,703 个矩形。
 
@@ -30,6 +31,29 @@ python -B Certified19.py --moments
 程序用素数筛和模 998244353 的整数变换重算全部端点数。把小端表与全素数表卷积，奇数压缩后第 $i/2-1$ 项乘二即为 $m_i$。用分数重算所有评分，核对四张频数表。`--moments` 另取首尾、中间和每个指标的最小与最大行，去重后共 8 行，逐一重算 $e,g,k,z$。端点表关于目标中心对称，所以自卷积等于平移后的差表示数。奇偶子表分别压缩一次，再直接做自相关。卷积系数均小于模数，各行三次矩不超过 $m^4<2^{63}$。这部分没有独立重算定点分子 $w$，其余行的矩也仍使用外部输入。
 
 从头生成各表需 NumPy、SciPy、带 CUDA 的 PyTorch、NVIDIA 驱动和 NVRTC。在 Windows 使用 CUDA 13.0，必要时用环境变量 `CUDA_DLL_DIR` 指向含运行库的目录。先建 `tables` 子目录，再按各节给出的命令运行。建议从 [Small.md](Small.md) 与 [Parity19.md](Parity19.md) 开始。包含原始逐行数组和排序矩阵的工作目录可能占用数 GB。`SmallRows.py` 用浮点运算提议整数权重，随后核对这些权重和定点误差。不同环境的提议值可能略有差异，复现原始摘要还需要相同的整数权重。
+
+## 第五版补充材料的复核
+
+不启用 Python 优化，运行以下命令。第一项只用标准库，后两项另需 NumPy。
+
+~~~powershell
+python -B PhaseRecursion.py
+python -B PhaseAudit.py --cpu 24
+python -B PhaseMomentsCPU.py --step 2081
+~~~
+
+- [PhaseRecursion.py](PhaseRecursion.py) 用分数核查折损、17 个红行的 18 种组成、两类混合半表和 684 个闭矩形。最小红行成功率下界为 $8399498/10^9$，加入混合行且保留可选的蓝行目标后联合成功率大于 $18/10^6$。该概率只对应修剪后的红行和未修剪的混合半表。
+- [PhaseAudit.py](PhaseAudit.py) 核对[固定权重](PhaseWeights19.npy)的摘要，把 [Scores19.tsv.gz](Scores19.tsv.gz) 和[新增压缩列](PhaseInputs19.npz)交给 [PhaseBounds.py](PhaseBounds.py) 逐项核对。压缩表按目标递增存储，前者只含非零余数的行。新增表中，var 给出每个纯色行按奇偶分组后的数目、相对半目标的偏差和和平方和，phase 给出四个向上取整的变换值，red0 保存偶数组的大小和自相关立方和。奇数组由原压缩表的合计减去偶数组。mixed 保存每个混合行的半表长度、能量、峰值、差立方和乘以 2、6、2、8 后的数值。parity 保存混合半表两种奇偶组的大小和自相关立方和。未使用的字段在临时文件中填零。
+- 加上 `--cpu 24` 后第二项还用另一套素数筛与 NumPy 实变换抽查 24 行。第三项独立构造端点表并在步长 6 的格上重算能量、峰值、差立方和、奇偶矩和纯色行的偏差矩。两项均为浮点交叉检查。完整重算命令如下，通常耗时较长。
+
+~~~powershell
+python -B PhaseAudit.py --cpu 174763
+python -B PhaseMomentsCPU.py
+~~~
+
+第五版发布前，用 NumPy 实变换复算了 174,763 行的全部四项相位输入。原始未压缩表与复算值之间最大的绝对差小于 $1.001\times10^{-12}$。另逐列检查压缩表与未压缩表相符。这个偏差只衡量两次计算的一致性。
+
+从原始表生成的六份输入可用 `python -B PhaseAudit.py --source tables` 对照保存列，另加 `--pack 新文件名.npz` 可重建压缩表。对照时须有相同的整数权重和数值输出。浮点变换在不同设备上最后一位可能不同。原始计算的舍入预算和重算顺序见 [Phase19.md](Phase19.md)。两项 CPU 检查均不重算旧表中的加权定点分子、各对行的交集和排名。
 
 ## 从少数行的碰撞推到全批量
 

@@ -1,6 +1,6 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -8,23 +8,32 @@ lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/mat
 
 ## 任意指定目标
 
-对充分大的 $k$，定理 5 允许至多 $k$ 个不同目标。每行只须有至少
+**2026 年 12 月 27 日第五版新增。** [定理 10](paper.pdf#page=30)处理充分大的 $k$ 和一批至多 $k$ 个互异目标。令 $L=\log k$。没有固定行时，每表只需 $m_0=\lceil C k^{17/6}L^{1/6}\rceil$ 个不同整数。无需直径、能量或差重数限制，常数 $C$ 和起点尚未具体给出。
+
+已固定 $b\le k/L^2$ 对时，固定端点须互异且共同满足 Sidon 条件，任意两个固定端点的和（含自加）都不能等于未选目标。其余每行只需至少
 
 $$
-m_0=\left\lceil C k^{17/6}(\log k)^2\right\rceil
+m=\left\lceil C\max\{k^{17/6}L^{1/6},k^{5/2}\sqrt b\}\right\rceil
 $$
 
-个候选。不限制目标的直径、表的加法能量或非零差的重复次数。各表长度都至少为 $m'\ge m_0$ 时，每次选完后逐行删除本次所用的候选，即可得到至少 $m'-m_0+1$ 套解。常数 $C$ 和适用起点未具体给出。
+个不同整数。$b\le k^{2/3}L^{1/3}$ 时 $m=m_0$。若表长 $m'\ge m$，每次删去各自由行的已用项，至少可得到 $m'-m+1$ 套逐行不重用选项的选择。
 
-证明通过仿射投影给每行分配两个标号，用到抛物线与 [Haight–Ruzsa 方法](https://arxiv.org/pdf/1601.04146v1#page=3)给出的常数阶循环群。目标投影和表内命中相关，因此先固定单行投影中心，用二阶矩控制不能采用指定标号的行数。再优先选择这些例外行，逐步控制其余每行的冲突概率总和。
+[第 21 至 28 节](Singer.tex)用一个圆周容纳 [Singer 差集](https://doi.org/10.1090/S0002-9947-1938-1501951-4)和第 10 节的常数阶循环群。固定单行中心与离散解码后，向相反方向平移两个标签，使该行任意两项的命中事件独立。选择例外行时，两组指数势函数分别控制每个保留行的累计费用及未来每个提议的单步费用。
 
-**补齐已选部分。** 设有 $b$ 行已经选好。已选端点须共同满足 Sidon 条件，它们的任意二元和，包括自加，都不得占用未选目标。定理 6 表明，其余各行至少有
+[定理 5](paper.pdf#page=9) 和 [定理 6](paper.pdf#page=18) 随[第二版](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf#page=9)首次公开，采用抛物线和 [Haight–Ruzsa 标号](https://arxiv.org/pdf/1601.04146v1#page=3)。$b>k/L^2$ 时，定理 6 仍给出 $\lceil C(k^{17/6}+k^{5/2}\sqrt b)L^2\rceil$ 的充分表长。
 
-$$
-\left\lceil C\big(k^{17/6}+k^{5/2}\sqrt b\big)(\log k)^2\right\rceil
-$$
+### 定理 10 的核验
 
-个候选就能继续选完。$b\le k^{2/3}$ 时，所需的候选数与 $m_0$ 同阶。证明用两次随机平移控制涉及已选端点的冲突。定理 5 和定理 6 都针对一批有限目标。
+- [SingerProjection](lean/SingerProjection.lean)核验给定中心和解码后的双误差均匀分布、不同圆弧检验的独立性、方差和下尾界。
+- [SingerLabels](lean/SingerLabels.lean)在给定差集与类型条件下核验解码、离散平移的反向恢复、整数格估计、禁余数检验、差分离及误差小于 $1/4$ 时的稳定性。
+- [SingerBudget](lean/SingerBudget.lean)在给定局部增量与转移条件下核验双势函数递推及未来费用的数值界。
+- 有限域构造、参数选择、禁用等式计数、局部假设在本题中的验证和局部引理应用均为纸笔证明。[Hulak、Ramos 与 de Queiroz](https://arxiv.org/abs/2605.03274v2)另有 Singer 差集的形式化。本稿三份源码只依赖 Mathlib。
+
+[复核脚本](checks/ReplaySinger.py)按锁定工具链重编三个模块，检查 16 项公理报告。
+
+~~~sh
+lake env python -B paper/sidon-pairs/checks/ReplaySinger.py --replay
+~~~
 
 ## 同时满足图中所有团的条件
 
@@ -52,7 +61,7 @@ $$
 
 常数 $c>0$ 仅依赖 $\varepsilon,\delta$。第一式控制四行碰撞的总数，第二式防止少数两行组合可以补成过多四行碰撞。先禁用相应的部分和，再用柯西不等式控制代价。展开平方时，只对实际参与计数的端点对保留对角项。最后使用 [Delcourt 与 Postle 定理 1.16](https://arxiv.org/pdf/2204.08981v4#page=7) 得到多套解。将每张表化为星图的做法也见 [Dai 与 Gan 引理 3.2](https://arxiv.org/pdf/2610.28468#page=7)。
 
-固定 $\eta>0$。当 $m\ge k^{2+\eta}$ 时，取 $0<\delta<\min(\eta,1/4)$，第一式即可推出第二式。命题 4 给出反例。取 $k=4n$，对每个 $1\le m\le k^2/16$，可令各行共用一张能量至多为 $6m^2+128m^4/k^3$ 的表，再指定一批不同的正偶数，使一套解也选不出。这里确定的是单用能量条件的临界幂次。任意表的二次量级下界与定理 5 的充分界之间仍有差距。
+固定 $\eta>0$。当 $m\ge k^{2+\eta}$ 时，取 $0<\delta<\min(\eta,1/4)$，第一式即可推出第二式。命题 4 给出反例。取 $k=4n$，对每个 $1\le m\le k^2/16$，可令各行共用一张能量至多为 $6m^2+128m^4/k^3$ 的表，再指定一批不同的正偶数，使一套解也选不出。这里确定的是单用能量条件的临界幂次。任意表的二次量级下界与定理 10 的充分界之间仍有差距。
 
 ## 没有隐含常数的有限上界
 
@@ -68,22 +77,23 @@ $$
 
 ## 补充材料 S · 素数配对的有限候选表
 
-[补充材料 S](paper.pdf#page=31) 初稿写于 12 月 20 日，21 日和 26 日修订，随 12 月 26 日第四版首次公开。[正文](finite/checks/PairBounds.tex)估计二行碰撞的总概率，以条件均值控制三行事件，另给出不具反射对称性的三平移估计。[中文推导和输入说明](finite/checks/README.md)列出使用的组合界、逐行数据及定点误差。
+[补充材料 S](paper.pdf#page=39) 初稿写于 12 月 20 日，21 日和 26 日修订，随 12 月 26 日第四版首次公开。[正文](finite/checks/PairBounds.tex)估计二行碰撞的总概率，以条件均值控制三行事件，另给出不具反射对称性的三平移估计。[中文推导和输入说明](finite/checks/README.md)列出使用的组合界、逐行数据及定点误差。
 
 设 $N=2^k$。在 $[N,2N)$ 取互异偶数，每个偶数分拆为两个素数的和，较小的素数不超过 $N/2$。全部端点互异，所有无序两项和互异，包含自加。[有限估计](finite/checks/Whole.md)和[第 19 档的补齐证明](finite/checks/Rank19.md)对 $k=16,17,18,19$ 分别允许任取 8、10、13、17 个目标，用到纸笔论证与外部计算。第 19 档还覆盖在 $[1042432,1048576)$ 任取 19 个目标的情形。
 
-**第 19 档的两种分布。** 同一个模 3 非零余数类取 17 个目标，另取一个 3 的倍数与至多一个相反余数的目标。将前 17 行的 [S8 页整数分数](paper.pdf#page=38)从小到大排序。以下两条满足任意一条即可配对。
+**2026 年 12 月 27 日第五版新增。** [定理 S3](paper.pdf#page=50) 在第 19 档全区间有效。同一非零模 3 余数类取 17 个目标，再取一个 3 的倍数，还可加入一个相反非零余数的目标。所有这样的批量都能同时分拆。[正文](finite/checks/Phase19.tex)和[中文推导](finite/checks/Phase19.md)用加权余弦系数控制三行等式的所有方向平均，再估计卷积受限时损失的立方和。
 
-* 分数和至多 1,328。
-* 分数和至多 1,632，且前七项分别不超过 11、16、21、29、42、59、81。
+用 $(A,B,C)$ 表示两个非零余数的目标数从大到小排列，再接 3 的倍数个数。整档中，**18 项覆盖 100 种分布中的 99 种，19 项覆盖 110 种中的 106 种**。18 项尚缺 $(18,0,0)$，19 项尚缺 $(17,0,2),(18,0,1),(18,1,0),(19,0,0)$。各分布含有的批量数不同，不能把分布之比当作批量覆盖率。
 
-固定其余目标，叠加安全预留素数 3 的方法后，余数 1 和 2 的**所有无序 17 元子集**中，未覆盖部分分别至多为十亿分之 13 和十亿分之 22。[计数程序](finite/checks/RankedCount.py)可按相反顺序交叉核对。整档中，18 项覆盖 100 种分布中的 98 种，19 项覆盖 110 种中的 105 种。分布内部的部分覆盖单独计算。
+[S8–S11](paper.pdf#page=46) 保留第四版的分数与排名判据。固定其余目标，叠加安全预留素数 3 的方法后，余数 1 和 2 的所有无序 17 元子集中，未覆盖部分分别至多为十亿分之 13 和十亿分之 22。定理 S3 对这两种分布去掉了附加条件，尚未证明任意 19 项都能分拆。
 
 ### 补充材料的复核
 
-[五个 Lean 模块](finite/lean/)核验矩估计、排名论证中的若干引理和最后一对蓝端点的选择，共 26 项公理检查。数值输入及整套概率论证仍需外部核验。[操作说明](finite/checks/README.md)列出 Python 3.11 以上的复现命令，建议从[核对 16 个归档文件](finite/checks/PairBoundsRanked.py)与两次有理数递推开始。
+[七个 Lean 模块](finite/lean/)核验矩估计、排名论证的若干引理和最后一对蓝端点的选择，共 34 项公理检查。[FourierPhase](finite/lean/FourierPhase.lean) 证明加权不等式及三个加倍位置的合并，[CubeLoss](finite/lean/CubeLoss.lean) 证明窗口、立方损失及交叉界。实际碰撞的对应、格点和与积分的比较、数值输入、变换误差和概率递推仍需纸笔推导或外部核验。
 
-[CPU 复核](finite/checks/Certified19.py)在 [174,763 行整数表](finite/checks/Scores19.tsv.gz)上用另一模数的整数卷积重算全部端点数，并从所列指标重算四张评分频数表。附加选项 `--moments` 在 8 行独立复核其余四个指标，加权定点分子仍作为输入。复算原始整档数据另需 NumPy、SciPy、支持 CUDA 的 PyTorch 和 NVRTC。
+[操作说明](finite/checks/README.md)列出 Python 3.11 以上的复现命令。[PhaseRecursion](finite/checks/PhaseRecursion.py) 核查有理数折损、18 种红表组成与 684 个闭矩形。[PhaseAudit](finite/checks/PhaseAudit.py) 用[压缩列](finite/checks/PhaseInputs19.npz)、[权重](finite/checks/PhaseWeights19.npy)和原评分记录核查全部逐行不等式。它的可选实变换核查和[自相关复算](finite/checks/PhaseMomentsCPU.py)均用于浮点交叉检查，不能代替舍入分析。
+
+[CPU 复核](finite/checks/Certified19.py)在 [174,763 行整数表](finite/checks/Scores19.tsv.gz)上用另一模数的整数卷积重算全部端点数，并从所列指标重算四张评分频数表。附加选项 `--moments` 在 8 行独立复核其余四个指标，加权定点分子仍作为输入。复算原始整档数据另需 NumPy、SciPy、支持 CUDA 的 PyTorch、NVRTC 和 64 位 Go。
 
 ## 核验范围
 

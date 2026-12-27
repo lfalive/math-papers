@@ -1,0 +1,374 @@
+\newpage\phead{21}{A sharper bound for arbitrary lists}
+
+\begin{thm}\label{singer}
+Let $L=\log k$. For all sufficiently large $k$, take at most $k$ rows
+with distinct integer targets. Suppose $b\le k/L^2$ rows have fixed
+pairs whose endpoints are distinct and jointly Sidon. No sum of two fixed endpoints,
+including a double, may equal any free target. There is an absolute
+constant $C$ such that the fixed choices extend to a joint Sidon
+selection whenever each free list has at least
+\[
+ m=\left\lceil C\max\{k^{17/6}L^{1/6},\, k^{5/2}\sqrt b\}\right\rceil
+\]
+distinct integers.
+\end{thm}
+
+This improves the logarithmic factor of Theorem~\ref{assigned} from
+$L^2$ to $L^{1/6}$. Up to $k^{2/3}L^{1/3}$ compatible fixed pairs
+cost no increase in this threshold. Theorem~\ref{fixed} still applies
+to larger values of $b$ outside the present range.
+
+We project onto a single circle. Opposite translations of the two
+labels make the entry tests within a row pairwise independent.
+For the exceptional rows we control both the total cost to each
+other row and the cost that a single future choice can impose.
+
+\textbf{Parameters.}
+Take $C\ge1$, to be fixed at the end, and put
+\[
+ h=\min\left\{(k/L)^{1/6},\sqrt{k/\max\{b,1\}}\right\}.
+\]
+Then $h\ge L$, $b\le k/h^2$, $h^6L\le k$ and $m=\lceil Ck^3/h\rceil$.
+All implied constants below are absolute.
+
+\textbf{Exclusions.}
+Truncate each free list to $m$ entries. Forbid equality of distinct
+endpoint positions and equality of sums from disjoint pairs of
+positions, allowing repetition inside each pair. This suffices by
+cancelling common positions. Substitute the fixed values and write the
+other endpoints as $x_i,t_i-x_i$. A free row is \emph{active} in an
+equation when its coefficient is nonzero. An occurring inactive row
+contributes both its endpoints on the same side, hence a constant target.
+
+An equation without active rows is impossible by compatibility and
+distinct targets. Delete the solutions of all equations with just one
+active row from its list. Each equation rules out at most one entry.
+The other positions are fixed, or give a target and at most one fixed
+position. This deletes at most $O((b+1)^3+k(b+1))=o(m)$ entries per
+list, including the midpoint. Write $D_i$ for what remains and
+$m_i=|D_i|\ge m/2$.
+
+\newpage\phead{22}{A cyclic group of labels}
+
+Write $C_a=\Z/a\Z$. Choose a prime $kh<p<2kh$ by Bertrand's
+postulate and set $n=p^2+p+1$.
+
+\textbf{Singer's construction \cite{singer38}.}
+There is a set $P\subset C_n$ of size $p+1$ in which each nonzero
+residue has exactly one representation as an ordered difference.
+Indeed, identify $C_n$ with the cyclic group
+$\mathbb F_{p^3}^{\,*}/\mathbb F_p^{\,*}$. Take the lines in any
+two-dimensional $\mathbb F_p$-subspace $W$ of $\mathbb F_{p^3}$.
+These give $(p^2-1)/(p-1)=p+1$ classes. For a nonidentity class
+represented by $g$, the element $g$ generates the field extension
+since its degree divides three and exceeds one. If $gW=W$, then
+$W$ would be stable under the entire extension field. Thus $gW$
+and $W$ meet in exactly one line. This line and its inverse image
+give the unique pair with quotient $g$ modulo scalars. In additive
+notation this proves the difference assertion. Moving one term to
+each side now proves uniqueness of unordered sums, including doubles.
+For a separate formalization of Singer sets see \cite{hrq}.
+
+\textbf{A constant factor.}
+We need a fixed $C_D$ and $A\subset C_D$ with
+\[
+ A-A=C_D,\qquad 0,1\notin4A.
+\]
+Run the construction of Section~10 twice with disjoint sets of primes
+above five congruent to two modulo three. There are infinitely many
+such primes, by taking three times the product of any proposed complete
+list of primes congruent to two modulo three, minus one.
+Translate the second set by $4^{-1}$ in its own group. The first
+fourfold sum avoids zero, the second avoids one, and taking the
+product gives the assertion.
+
+Let $q,q'$ be the smallest powers of two and five respectively
+that are at least $h$. By the Chinese remainder theorem,
+\[
+ C_M=C_n\times C_q\times C_{q'}\times C_D,\qquad M\asymp k^2h^4.
+\]
+Indeed, a prime divisor of $p^2+p+1$ other than three must be
+one modulo three, by considering the order of $p$ modulo that prime.
+We use these coordinates for integers modulo $M$. In the circle
+$\mathbb R/M\Z$ all distances are circular. Reduction to a divisor
+of $M$ can only decrease distance.
+
+\newpage\phead{23}{Opposite translations and list sizes}
+
+Choose independently and uniformly $\alpha,\beta\in\mathbb R/\Z$,
+$V\in C_n$ and $\Delta\in\mathbb R/M\Z$. Project an integer $z$ to
+$\phi(z)=M(2\alpha z+\beta)$ on the last circle. Put
+\[
+ C_i=\alpha t_i+\beta,\qquad
+ 2MC_i=H_i+\rho_i,\quad H_i\in C_M,\quad
+ |\rho_i|\le1/2,\quad \lambda_i=1/2-|\rho_i|.
+\]
+Use nearest integers, ignoring ties of measure zero. For $i\ne j$ the
+centres $C_i,C_j$ are independent and uniform. The integer matrix on
+the two torus coordinates has determinant $t_i-t_j\ne0$, hence induces
+a surjection preserving Haar probability. Each $H_i$ is uniform in $C_M$
+and independent of $\lambda_i$, uniform in $(0,1/2)$.
+
+Write $H_i=(d_i,u_i,v_i,w_i)$. When $d_i\ne V$, take $a_i,b_i\in P$
+with $a_i-b_i=d_i-V$. Fix $c(w),c'(w)\in A$ with $c(w)-c'(w)=w$.
+Assign the left and right positions the labels
+\[
+ \ell_i=(a_i,u_i,0,c(w_i))+\Delta,\qquad
+ r_i=(-b_i+V,0,v_i,-c'(w_i))-\Delta .
+\]
+They sum to $H_i$. When $d_i=V$ use any two integer labels with this
+sum, chosen from $H_i,V$ alone, and apply the same two translations
+for the list-size estimate.
+
+An entry qualifies if the projections of both endpoints are at distance
+strictly less than $1/4$ from their labels. Given $C_i,V$, the variables
+$\alpha,\Delta/M$ are still independent and uniform. The left error for
+entry $x$, divided by $M$, is
+\[
+ (2x-t_i)\alpha-\Delta/M+\text{constant}\pmod1.
+\]
+For distinct $x,y$ the matrix has determinant $2(y-x)\ne0$.
+Thus the two errors are independent and uniform. In the original
+units the right error is $\rho_i$ minus the left error, modulo $M$.
+The allowed left errors form an interval of length $\lambda_i$.
+The qualifying count $B_i$ therefore has conditional mean
+$m_i\lambda_i/M$ and variance at most this mean.
+
+Set aside rows with $\lambda_i<1/h$ or $B_i<m_i\lambda_i/(2M)$.
+Conditional Chebyshev and integration in $\lambda_i$ bound the
+probability per row by
+\[
+ O\left(\frac1h+\frac M m\int_{1/h}^{1/2}\frac{du}{u}\right)=O(1/h)
+\]
+since $M/m\ll h^5/(Ck)\le1/(ChL)$. The surviving lists satisfy
+$B_i\ge m\lambda_i/(4M)\gg Ck/h^6\ge CL$ up to an absolute factor.
+
+\newpage\phead{24}{Separation on the circle}
+
+Set aside the following additional rows.
+\begin{itemize}
+\item Remove those with $d_i=V$. Among rows with $d_i\ne V$
+remove both rows in any repetition of a parameter of $P$.
+\item Remove a row if $u_i$ is within one of $-2\Delta$ modulo $q$
+or $v_i$ is within one of $2\Delta$ modulo $q'$.
+\end{itemize}
+Given $V$, the pairs of parameters on any two rows, conditional only
+on their two differences being nonzero, are independent uniform ordered
+pairs of distinct elements of $P$. For each fixed $\Delta$, at most
+three residues per coordinate fail the second test. Thus these
+additional removals have expected size
+\[
+ O(k/n+k^2/p+k/h)=O(k/h).
+\]
+All estimates of nonnegative costs will first be taken on the whole
+probability space. At the end we require
+\begin{equation}\label{shiftcondition}
+                 -4\Delta\bmod D\in[0,1].
+\end{equation}
+This event has probability $1/D$, so conditioning increases the bounds
+by at most the absolute factor $D$.
+
+\textbf{Separation.}
+Under \eqref{shiftcondition} any two distinct unordered pairs of
+surviving positions, doubles allowed, have label sums at distance
+at least one. Within each sum type the translations cancel on
+comparison. Left-left and right-right sums are recovered by the
+Sidon property of $P$ and left-right sums by uniqueness of nonzero
+differences. All parameters on all these positions are distinct.
+A mixed sum and a right-right sum differ modulo $q$ by $u_i+2\Delta$
+for the mixed left index $i$. A mixed sum and a left-left sum differ
+modulo $q'$ by $v_j-2\Delta$ for the mixed right index $j$.
+Finally, a left-left sum minus a right-right sum belongs modulo $D$
+to $4A+4\Delta$, at distance at least one from zero.
+
+Comparing sums after adding a common label also separates the labels.
+Transposing a comparison of two differences separates distinct
+ordered pairs of unequal positions by at least one in their label
+differences. In particular arbitrary qualifying choices on these rows
+are jointly Sidon. The label sum of two positions realizing a given
+integer $z$ lies at distance less than $1/2$ from
+$M(2\alpha z+2\beta)$, so at most one position pair can ever realize
+$z$, even across different choices. The corresponding statement for
+a difference uses $2M\alpha z$.
+
+\newpage\phead{25}{Costs of involving fixed positions}
+
+Consider forbidden equations with one or two fixed occurrences and at
+least two active free rows, all of them surviving. Occurrences here
+and below count multiplicity. Choose two distinct active free rows
+$i,j$ for each equation. Under independent uniform choices from
+qualifying lists, its probability is at most
+\[
+ \frac1{\max(B_i,B_j)}\le \frac{4M}{m\sqrt{\lambda_i\lambda_j}},
+\]
+since fixing all other variables leaves at most one value of an active
+variable. Charge the right side to each active free row, only on
+survival and passage of the necessary label tests below.
+
+\textbf{One fixed occurrence.}
+Three signed endpoints, with signs summing to one, must give a fixed
+integer. Their signed label sum must lie within $3/4$ of its projection.
+Conditional on $\alpha,\beta,V$, the coefficient of $\Delta$ is one of
+$\pm1,\pm3$. The test thus has probability $O(1/M)$.
+
+\textbf{Two fixed occurrences.}
+Two free positions from distinct active rows must have a prescribed
+sum or difference. The required label expression lies in an arc of
+length one, with centre determined by $\alpha,\beta$ and the fixed
+values. Translation coefficient $\pm2$ again costs $O(1/M)$.
+With coefficient zero we have a same-type difference or a mixed sum.
+Given $\alpha,\beta$, the arc permits only $O(1)$ integer values.
+On survival each determines $V$.
+
+Indeed, a left difference gives $a_i-a_j$, and $d_i-d_j$ then
+gives $b_i-b_j$. Both are nonzero, so they recover the parameters
+and $V$. Right differences work in reverse. For mixed sum coordinate
+$z=a_i-b_j+V$ we recover $b_j-b_i=d_i-z$ and $a_j-a_i=d_j-z$.
+The joint probability of the test and survival is therefore $O(1/n)$.
+We have not conditioned the distribution of $V$ on survival.
+
+Since $\mathbb E[(\lambda_i\lambda_j)^{-1/2}]=O(1)$, these charges
+average $O(1/m)$ and $O(h^2/m)$ per equation respectively. The total
+expected charge is
+\[
+ O\big((bk^3+b^2k^2h^2)/m\big)=O(k/h).
+\]
+Remove rows charged more than $1/32$. By the expectation bounds and
+\eqref{shiftcondition} we can now fix a projection satisfying
+\eqref{shiftcondition} with $O(k/h)$ rows removed in total.
+
+\newpage\phead{26}{Selecting entries on exceptional rows}
+
+\textbf{Protecting targets.}
+For each removed target, also remove the rows of any surviving
+position pair capable of representing it. This costs at most two more
+rows per target by Section~24. There is no need to iterate. Each newly
+removed row already had a qualifying choice representing its own target
+by its two positions, excluding any other such pair among the survivors.
+
+Write $E$ for all exceptional rows, $r=|E|\le C_0k/h$, and $R$ for
+the retained rows. The constant $C_0$ is independent of $C\ge1$.
+Equations with active rows only in $R$ are impossible or already
+charged. In fact a retained pair giving an inactive exceptional target
+is excluded by protection, and with one fixed occurrence among the
+other two positions there is at most one active row. Such equations
+were handled in Section~21.
+
+Order $E$ arbitrarily and choose entries from $D_j$ in that order.
+For equations with all active rows in $E$, delete their solutions
+at the last such row. Per step this removes at most
+\[
+ O\big((r+b+1)^3+k(r+b+1)\big)=o(m)
+\]
+entries as in Section~21. Inactive rows contribute known constants.
+
+\textbf{Charges to retained rows.}
+Handle equations active on both sides of the partition at their
+last active exceptional row $j$. Given the prefix and a proposal
+$x\in D_j$, evaluate each probability using independent uniform
+choices on the qualifying lists of $R$. Charge this probability to
+every active retained row. Denote the total at this step for row $i$
+by $X_i(x)$. Each summand is at most $1/B_i\ll1/(CL)$ and averages
+at most $2/m$ over $D_j$, by activity of $j$. For fixed $i,j$ at
+most two positions remain unspecified. Consequently
+\[
+ \mathbb E_x X_i(x)\ll k^2/m .
+\]
+
+\textbf{Group I.}
+Suppose there is one exceptional occurrence and three retained ones.
+Fix the proposal and one signed position of row $i$. The remaining
+label sum or difference lies in an arc of length $3/2$ by the
+three projection errors. A difference uses distinct positions, since
+the equation has no common position. Separation leaves $O(1)$ position
+pairs, so this group always costs $O(1/(CL))$ at $i$.
+
+\newpage\phead{27}{Controlling the next charge in advance}
+
+\textbf{Group II.}
+Suppose two distinct active exceptional rows each occur once,
+along with two retained occurrences. Given the two exceptional
+proposals and one signed position of $i$, the remaining label lies
+in an arc of length one. Separation again gives only $O(1)$ choices
+and hence cost $O(1/(CL))$ per exceptional pair at $i$. The number
+of earlier exceptional rows makes it necessary to control their sum.
+
+For each exceptional row $l$, proposal $y\in D_l$ and retained
+row $i$, accumulate charges in advance. At step $j<l$, write
+$Y_{lyi}(x)$ for the Group II cost to $i$ from exceptional rows
+$j,l$ with proposals $x,y$. Set this increment to zero at $j\ge l$.
+When we reach $l$, the sum so far equals the entire Group II
+charge at $i$ for proposal $y$. No other exceptional choice enters
+these equations. For each triple at each step,
+\[
+ Y_{lyi}(x)\ll1/(CL),\qquad \mathbb E_xY_{lyi}(x)\ll k/m,
+\]
+since at most one position beyond $i,j,l$ remains unspecified.
+
+\textbf{Group III.}
+All remaining charges together, summed over $i$, have mean at most
+\[
+ O\left(\big(k+(r+b+1)^2+(b+1)k\big)k/m\right)=O(1/(Ch)).
+\]
+Indeed, after fixing one occurrence of $i$ and one of $j$, two more
+retained occurrences would give Group I. If one further occurrence
+is retained, the other must be fixed or repeat $j$, since a different
+exceptional row would give Group II. If neither is retained, there
+are $O((r+b+1)^2)$ choices. Count an inactive target by its two actual
+positions, and include equalities of single endpoints in this group.
+
+Put $a_0=1/(1000L)$. Discard proposals with total Group III charge
+above $a_0/3$. By Markov's inequality and $h\ge L$, for large enough $C$
+these and the direct deletions discard at most half of $D_j$.
+All upper bounds on the means thus increase by at most a factor of two.
+Choose $C$ large enough also that the Group I charge per row never
+exceeds $a_0/3$ and that every $Y_{lyi}$ is at most $1/(80000L)$.
+
+\newpage\phead{28}{Two exponential potentials}
+
+Let $Z_i,U_{lyi}$ be the accumulated $X_i,Y_{lyi}$ respectively.
+Use the potential
+\[
+ \Phi=\sum_{i\in R} e^{500L Z_i}+
+       \sum_{l\in E,\,y\in D_l,\,i\in R} e^{30000L^2 U_{lyi}} .
+\]
+It starts at most $k+rkm\le k^6$ for fixed $C$ and sufficiently
+large $k$. Whenever $\Phi\le k^7$, each
+\[
+ U_{lyi}\le7/(30000L)<a_0/3.
+\]
+This bounds Group II for every current proposal. Thus $X_i\le a_0$
+on every proposal still allowed, by the bounds on Groups I and III.
+
+Average over these proposals. By $e^z-1\le z e^z$ for $z\ge0$,
+the expected factors multiplying each term in the two sums are at
+most, respectively,
+\[
+ 1+O(Lk^2/m),\qquad 1+O(L^2 k^{3/8} k/m)=1+O(Lk^2/m).
+\]
+Indeed, $500La_0=1/2$ and $30000L^2/(80000L)=3L/8$.
+Take a choice with new potential at most its mean. The bound
+\[
+ \Phi\le k^6\exp\big(O(rLk^2/m)\big)
+ \le k^6\exp\big(O(C_0 L/C)\big)\le k^7
+\]
+holds inductively at every prefix, by fixing $C$ sufficiently large.
+This closes the induction and gives $Z_i\le7/500<1/32$.
+
+\textbf{Completion.}
+Together with Section~25 the remaining bad events involving any
+given active retained row have total probability at most $1/16$.
+Each depends on at most three retained variables since a conflict
+involving only retained positions is impossible. Join events sharing
+an active retained variable. The neighbour probabilities sum to at
+most $3/16$, so with weights twice the individual probabilities the
+product of one minus each neighbouring weight is at least $1-3/8$.
+The local lemma as in Section~14 gives simultaneous avoidance.
+If $R$ is empty the direct deletions already suffice. This proves
+Theorem~\ref{singer}.\hfill$\square$
+
+\textbf{Verification.}
+Sections~21--28 first appear in version 5. Lean verifies pairwise
+independence and the lower tail for a fixed row, label recovery under
+the difference and type hypotheses, and the abstract potential bound.
+The constructions, counts and application remain paper arguments.

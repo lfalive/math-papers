@@ -8,8 +8,8 @@ from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 MODULES = HERE.parent / "lean"
-TARGETS = ["RankPenalty","ShiftedCube","JointMoment","MixedSigns","MixedLast"]
-EXPECTED = (5, 26)
+TARGETS = ["RankPenalty","ShiftedCube","JointMoment","MixedSigns","MixedLast","CubeLoss","FourierPhase"]
+EXPECTED = (7, 34)
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 
 

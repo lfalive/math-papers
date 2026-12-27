@@ -424,6 +424,12 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 [Sources and checks · 当版源码与复核](https://github.com/lfalive/math-papers/tree/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram) · [GitHub push 56962179513](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `a50d041bad060b470e5e94ff38921e7704407c7d03ce9470737941d55f5b3db6`
 
+Version 2 · 第二版 (27 December 2026) · [PDF](paper/prime-parallelogram/paper.pdf) · [Appendix A · 附录 A](paper/prime-parallelogram/Sieve.tex) · [Lean](paper/prime-parallelogram/lean/)
+
+The full Lean proof of the multiplicative classification first appears in v2. The first preprint contained the paper proof. The sparse tests and disjoint paths remain paper arguments.
+
+首版给出乘性分类的纸笔证明。第二版首次补齐完整 Lean 证明。稀疏检验和不交路径仍为纸笔证明。
+
 <a id="thin-primes"></a>
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)

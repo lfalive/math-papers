@@ -1,0 +1,82 @@
+\newpage
+\appendix
+\section{The sieve used in the formal proof}\label{formal}
+
+The \href{https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf}{first preprint} established Theorem~\ref{mult} on paper. Its Lean proof used two inputs, \texttt{PrimeStep} and \texttt{PowerStep}. This revision proves both in Lean. We give the details because the formal argument takes a different route through the prime estimates. The only prime-counting results imported are an elementary Chebyshev bound and the prime number theorem for a fixed progression.
+
+\subsection*{A uniform upper bound in one residue class}
+Fix integers $x>1$ and $z=\lfloor x^{1/8}\rfloor$. For a modulus $w\ge1$ take a positive integer $k$ divisible by all prime divisors of $w$. Write $\mathcal D=\{d\le z:d\text{ squarefree},\ (d,k)=1\}$ with $d\ge1$, and set
+\[
+ G=\sum_{d\in\mathcal D}\frac1d,\quad
+ c_d(n)=\sum_{a\mid(d,n)}a\mu(d/a),\qquad
+ A(n)=\sum_{d\in\mathcal D}\frac{\mu(d)}d c_d(n).
+\]
+Here $c_d$ is the Ramanujan sum in divisor form. For primes $p>z$, $c_d(p)=\mu(d)$ and $A(p)=G$. For any residue $b\bmod w$ we claim
+\begin{equation}\label{formal-upper}
+ \pi(x;w,b)\le\frac{x}{wG}+z^4+z .
+\end{equation}
+
+Sum $A(n)^2$ over $0\le n\le x$ with $n\equiv b\bmod w$. On expanding $c_d c_e$, each $a\mid d$ and $a'\mid e$ gives a count with $[a,a']\mid n$. By the Chinese remainder theorem this count differs from $x/(w[a,a'])$ by at most one. The absolute coefficient after weighting is at most $aa'/(de)\le1$. There are at most $de\le z^2$ divisor pairs and at most $z^2$ choices of $d,e$. The total error is at most $z^4$.
+
+The main term uses the identity
+\[
+ \sum_{a\mid d,\,a'\mid e}\mu(d/a)\mu(e/a')(a,a')
+  ={\bf1}_{d=e}\varphi(d).
+\]
+Indeed $(a,a')=\sum_{v\mid a,\,v\mid a'}\varphi(v)$. The two sums of M\"obius factors vanish unless $v=d=e$. Hence the main term is
+\[
+ \frac{x}{w}\sum_{d\in\mathcal D}\frac{\varphi(d)}{d^2}\le\frac{xG}{w}.
+\]
+Each counted prime above $z$ contributes $G^2$. Since $G\ge1$, adding at most $z$ smaller primes gives \eqref{formal-upper}. No coprimality of $b$ and $w$ is required.
+
+\newpage
+\subsection*{The two exclusion counts}
+
+We apply \eqref{formal-upper} with $w=mD_r$, where $r$ is prime and $r\nmid m$. In the first application $m=1$ and $k=r$. In the second $m$ is even, its prime divisors are among $2,\ell$ with $\ell$ prime, and $k=2\ell r$. Then $r\ge3$.
+
+Write $H(k)=\sum_{n\le z,\,(n,k)=1}1/n$ over positive $n$. For any prime $p$,
+\[
+ H(kp)\ge(1-1/p)H(k),\qquad H(1)\ge\log(z+1).
+\]
+This follows by summing the discarded multiples of $p$. Writing $n=u^2v$ with $v$ squarefree gives $H(k)\le G\sum_{u\le z}u^{-2}\le2G$. Thus $\log(z+1)\le4G$ in the first application and $\log(z+1)\le12G$ in the second, allowing $\ell=2$. Since $x<(z+1)^8$, the bound is
+\[
+ \pi(x;mD_r,b)\le \frac{Cx}{mD_r\log x}+z^4+z,
+ \qquad C=32\ \text{or}\ 96,\ \text{respectively}.
+\]
+
+Fix $a\bmod m$. Among primes in this class up to $x$, exclude at most two classes modulo $D_r$ for each $r\le\sqrt{2x}$ with $r\nmid m$. Also exclude any set of at most $z^6$ integers. For $z\ge64m$ the total number lost is at most
+\begin{equation}\label{formal-loss}
+ \frac{C+9}{64}\frac{x}{m\log x}.
+\end{equation}
+Indeed, for $r\le z^2$ apply the preceding bound to the combined classes, summing the main terms by \eqref{sum}. For $r>z^2$ there are at most $x/r^2+1$ integers in one marked class. The remaining terms total at most
+\[
+ 2\left(z^2(z^4+z)+\frac{x}{z^2}+\sqrt{2x}\right)+z^6
+ \le 9\frac{x}{z^2}\le\frac9{64}\frac{x}{m\log x}.
+\]
+Here $z^8\le x$ gives $z^6,\sqrt{2x}\le x/z^2$, and $\log x\le8\log(z+1)\le z$ for $z\ge64$.
+
+\paragraph{Every large integer has a suitable smaller prime.}
+For $x>10\,000$ take $m=1$, mark $\pm x\bmod D_r$ and exclude $2,x$. If $z\ge64$ then $41/64<\log2$, so \eqref{formal-loss} is below the \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/Chebyshev.lean\#L808}{Chebyshev lower bound} $\pi(x)\ge x\log2/\log x$.
+
+If $x<64^8=2^{48}$, simply counting integers bounds the loss by $x/64+2\sqrt{2x}+2$. For $x\le2^{20}$ use $\sqrt{2x}\le3x/200$ and $\pi(x)\ge x/20$. Otherwise use $\sqrt{2x}\le x/600$ and $\pi(x)\ge x/48$. Both comparisons are strict. A surviving odd prime $q<x$ makes $x\pm q$ admissible, proving Lemma~\ref{prime} even without primality of $x$.
+
+\newpage
+\subsection*{Lifting a prescribed power}
+
+Take \emph{any} $n=\ell^j$ with $\ell$ prime and $j\ge2$. As before, $Y=n$ for $\ell=2$ and $Y=4n$ otherwise. For every odd prime $q\le Y$ with $q\ne\ell$ there are arbitrarily large primes $p>q$ such that
+\begin{equation}\label{formal-lift}
+ p+q=Yu,\qquad (u,2n)=1,\qquad u,\ p-q\ \text{admissible}.
+\end{equation}
+This is stronger than the assertion needed in Lemma~\ref{power}, both in the range of powers and in the choice of $q$.
+
+Set $m=2\ell Y$, $a=Y-q$ and take any lower threshold $T\ge Y$. We have $(a,m)=1$ since $q$ is odd and distinct from $\ell$. As $x$ tends to infinity with $m$ fixed, the \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/NumberTheory/LSeries/WeakPNT.lean\#L141}{prime number theorem in this progression} gives
+\[
+ \pi(x;m,a)\,\frac{\log x}{x}\longrightarrow\frac1{\varphi(m)}
+ \ge\frac2m>\frac{105}{64m}.
+\]
+Take $x$ large enough that this last strict inequality holds for the expression on the left, $z\ge64m$ and $z^6\ge T+1$. Mark $\pm q\bmod D_r$ for the primes $r\nmid m$ up to $\sqrt{2x}$ and forbid $0,\ldots,T$. The bound \eqref{formal-loss} with $C=96$ leaves a prime $p$.
+
+The progression gives $p+q=Yu$ with $u\equiv1\bmod 2\ell$. Since $4\mid Y$, $p-q\equiv2\bmod4$, and for odd $\ell$ we have $p-q\equiv-2q\not\equiv0\bmod\ell$. Thus no square of a prime dividing $m$ divides $u$ or $p-q$. Both numbers are at most $2x$. Any other forbidden power dividing one of them would force $p$ into a marked class. This proves \eqref{formal-lift}.
+
+\paragraph{Where the proof enters the classification.}
+In the namespace \texttt{PrimeLaw.Sift}, \texttt{prime\_choice} in \texttt{PPrime.lean} gives the first exclusion, and \texttt{lift\_large} in \texttt{PLift.lean} gives \eqref{formal-lift}. Choosing $q=3$ unless $\ell=3$, when we take $q=5$, proves the second input. The declarations \texttt{PrimeLaw.strict\_solutions}, \texttt{PrimeLaw.with\_one\_diagonal} and \texttt{PrimeLaw.all\_pairs} apply the classification in \texttt{PTransfer.lean} with these two inputs supplied. No sieve or prime-pattern hypothesis remains in these statements.

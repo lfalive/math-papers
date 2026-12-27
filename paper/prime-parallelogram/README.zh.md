@@ -24,16 +24,20 @@ $$
 
 ## 复核范围
 
-三条定理的纸笔证明均不假设素数模式猜想。Lean 4.36.0 已核验两个模型、初值代数、[表 1](Offsets.tex) 的 47 行、到 10,000 的归纳，以及从两个算术前提推出全部解分类和对角结论的步骤。两个前提是 [PTransfer.lean](lean/PTransfer.lean) 中的 `PrimeStep` 和 `PowerStep`，由论文引理 4、5 在纸面证明。稀疏检验与不交路径也属于纸笔证明。
+[首版](https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf)给出了三条定理的纸笔证明，Lean 在两条算术前提下核验了分类。第二版新增[附录 A](paper.pdf#page=13)，给出基于拉马努金和的另一种筛法。两项前提均已在 Lean 中证明，[定理 1](paper.pdf#page=1) 的乘性分类及对角结论已完整形式化。稀疏检验与不交路径仍为纸笔证明。
+
+- [PPrime](lean/PPrime.lean) 证明每个整数 $x>10{,}000$ 都有更小的奇素数 $q$，使 $x+q$ 和 $x-q$ 都没有大于 $10{,}000$ 的高次素幂因子。
+- [PLift](lean/PLift.lean) 的提升适用于每个 $n=\ell^j$，其中 $\ell$ 为素数且 $j\ge2$。当 $\ell=2$ 时取 $Y=n$，否则取 $Y=4n$。可以指定任一不超过 $Y$ 且异于 $\ell$ 的奇素数 $q$，相应的较大素数 $p$ 可任意大。
+- 分类与对角结论见 `PrimeLaw.strict_solutions`、`PrimeLaw.with_one_diagonal` 和 `PrimeLaw.all_pairs`。两项算术输入用到了 Mathlib 的切比雪夫下界和固定模算术级数素数定理。
 
 使用仓库锁定的 Mathlib 依赖，在仓库根目录运行
 
 ```sh
 python -B paper/prime-parallelogram/check.py
-lake env python -B paper/prime-parallelogram/lean/verify.py
+lake env python -B paper/prime-parallelogram/lean/verify.py --replay
 tectonic paper/prime-parallelogram/paper.tex
 ```
 
-算术检查只用 Python 标准库，逐项比较表中的 85 对素数和 Lean 见证，试除验证素性，检查两处实例和初等数值界。Lean 复核在全新临时目录中编译四个模块，检查 25 项声明的公理依赖。
+算术检查只用 Python 标准库，逐项比较表中的 85 对素数和 Lean 见证，试除验证素性，检查两处实例和初等数值界。Lean 4.36.0 在全新临时目录中编译 16 个模块，检查 111 项声明的公理依赖。加 `--replay` 时还会调用 Lean 检查器重放本地声明。
 
-初稿和首次公开预印本日期均为 2026 年 12 月 27 日。预印本未经同行评审。OpenAI Codex 协助研究、形式化、核验和写作。
+初稿、首次公开预印本和第二版日期均为 2026 年 12 月 27 日。附录 A 与完整形式化首次见于第二版。预印本未经同行评审。OpenAI Codex 协助研究、形式化、核验和写作。

@@ -1,4 +1,4 @@
-"""Rebuild the prime-pair transfer in a fresh directory with Lean and Mathlib 4.36.0.
+"""Rebuild the prime-pair classification in a fresh directory with Lean and Mathlib 4.36.0.
 
 Run under lake env python verify.py in a matching Mathlib environment, or pass
 --tools PATH for a directory containing lean-4.36.0-windows/ and leancheck/.
@@ -13,16 +13,29 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parent
 CHECK = {
-    'PBase': 'standard second initial atSum atDiff atLeft atMul remove seed agreeOnFactors',
-    'PWitness': 'rows test smallPair',
-    'PFirst': 'model anchor extendPrime factor_data firstBlock',
-    'PTransfer': 'onGood proper onPrimes cancelScale extendAll classification diagonal',
+    "PBase": "standard side_odd side_mul second initial atSum atDiff atLeft atMul remove seed agreeOnFactors",
+    "PWitness": "test rows smallPair",
+    "PFirst": "model two_coprime four_coprime anchor timesTwo timesFour vanishing extendPrime factor_data firstBlock",
+    "PTransfer": "onGood proper onPrimes cancelScale extendAll classification diagonal",
+    "PSums": "Sift.mem_box Sift.mem_sqbox Sift.mass_one Sift.mass_card Sift.vol_nonneg Sift.sift_prime Sift.square_tail Sift.vol_le_mass Sift.vol_log Sift.vol_share Sift.mass_four Sift.mass_twelve",
+    "PResidue": "Sift.mem_strip Sift.strip_mul Sift.count_strip Sift.strip_error",
+    "POrthogonal": "Sift.abs_mu Sift.sq_mu Sift.invert Sift.inner Sift.orthogonal Sift.wave_prime Sift.ampl_prime",
+    "PPair": "Sift.regroup Sift.pair_error Sift.double_abs Sift.wave_pair",
+    "PSieve": "Sift.mem_pool Sift.weighted_error Sift.mean_square Sift.large_pool Sift.estimate",
+    "PTail": "Sift.modulus_sq Sift.modulus_high Sift.modulus_pos Sift.modulus_dvd Sift.odds_sum Sift.all_sum Sift.sum_small Sift.sum_large Sift.cost",
+    "PMark": "Sift.properties Sift.prime_card Sift.weak_bound Sift.exception_sum Sift.crude Sift.prefix_bound Sift.suffix_bound Sift.combined Sift.control_one Sift.control_even",
+    "PExclude": "Sift.minus_residue Sift.choose_outside Sift.good_of_exclusions Sift.prime_avoid",
+    "PBounds": "Sift.eighthRoot Sift.root_log Sift.error_budget Sift.large_avoid",
+    "PPrime": "Sift.pool_one Sift.dyadic_pi Sift.moderate Sift.prime_choice Sift.prime_step",
+    "PProgression": "Sift.even_totient Sift.pool_pnt Sift.eventual_mass Sift.progression",
+    "PLift": "Sift.scale_cover Sift.scale_four Sift.cover_factor Sift.power_data Sift.lift_residue Sift.good_of_lift Sift.lift_large Sift.power_step strict_solutions with_one_diagonal all_pairs"
 }
 
 
 def verify():
     arg = argparse.ArgumentParser(description=__doc__)
     arg.add_argument('--tools', type=Path)
+    arg.add_argument('--replay', action='store_true', help='also run leanchecker on local declarations')
     opts = arg.parse_args()
     env = os.environ.copy()
     lean = 'lean'
@@ -58,11 +71,19 @@ def verify():
             if r.returncode or 'warning:' in r.stdout or 'error:' in r.stdout:
                 raise RuntimeError(name)
             for key in keys.split():
-                m = re.search(r"'PrimeLaw\." + key +
+                m = re.search(r"'PrimeLaw\." + re.escape(key) +
                     r"' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)", r.stdout)
                 if not m or (m[1] and set(m[1].split(', ')) - {'propext', 'Classical.choice', 'Quot.sound'}):
                     raise ValueError(key)
                 count += 1
+            if opts.replay:
+                checker = lean.with_name('leanchecker' + lean.suffix)
+                # Run serially to limit peak working set.
+                check = subprocess.run([checker, '-v', name], cwd=d, env=env, timeout=600,
+                                       encoding='utf-8', stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                print(check.stdout, end='', flush=True)
+                if check.returncode or f'replaying {name}' not in check.stdout:
+                    raise RuntimeError('Replay failed for ' + name)
         print(f'OK: {len(CHECK)} modules, {count} axiom checks.')
 
 

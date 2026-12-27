@@ -24,16 +24,20 @@ Drop multiplicativity and prescribe square values at zero and at primes. For eac
 
 ## What the checks cover
 
-The paper proves all three theorems without assuming a prime-pattern conjecture. Lean 4.36.0 verifies the two models, the initial algebra, all 47 rows of [Table 1](Offsets.tex), the induction through 10,000 and the implications from two arithmetic inputs to the classification and diagonal conclusion. Those inputs are `PrimeStep` and `PowerStep` in [PTransfer.lean](lean/PTransfer.lean). Lemmas 4 and 5 establish them on paper. The sparse tests and the disjoint paths are also paper proofs.
+[Version 1](https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf) gave the paper proofs of all three theorems and verified the classification in Lean under two arithmetic inputs. [Appendix A](paper.pdf#page=13), added in v2, gives a second sieve using Ramanujan sums. The accompanying Lean code now proves [Theorem 1](paper.pdf#page=1) with both inputs discharged. The sparse tests and the disjoint paths remain paper proofs.
+
+- [PPrime](lean/PPrime.lean) proves that every integer $x>10{,}000$ has a smaller odd prime $q$ for which neither $x+q$ nor $x-q$ has a prime power divisor $r^j>10{,}000$ with $j\ge2$.
+- [PLift](lean/PLift.lean) proves the recovery step for every $n=\ell^j$ with $j\ge2$ and every odd prime $q\ne\ell$ up to $Y$, where $Y=n$ if $\ell=2$ and $Y=4n$ otherwise. The larger prime can be arbitrarily large.
+- The main declarations are `PrimeLaw.strict_solutions`, `PrimeLaw.with_one_diagonal` and `PrimeLaw.all_pairs`. The arithmetic inputs use a Chebyshev lower bound and the prime number theorem in a single fixed progression from Mathlib.
 
 From the repository root with the pinned Mathlib dependencies available, run
 
 ```sh
 python -B paper/prime-parallelogram/check.py
-lake env python -B paper/prime-parallelogram/lean/verify.py
+lake env python -B paper/prime-parallelogram/lean/verify.py --replay
 tectonic paper/prime-parallelogram/paper.tex
 ```
 
-The Python arithmetic check uses only the standard library. It matches the 85 branch-specific prime pairs in the table to the Lean witnesses, checks primality by trial division, and verifies the examples and elementary bounds. The Lean replay compiles four modules in a fresh directory and checks 25 declarations for axiom dependencies.
+The Python arithmetic check uses only the standard library. It matches the 85 branch-specific prime pairs in the table to the Lean witnesses, checks primality by trial division, and verifies the examples and elementary bounds. The Lean 4.36.0 check compiles 16 modules in a fresh directory and checks 111 declarations for axiom dependencies. The option `--replay` also runs Lean’s checker on the local declarations.
 
-First draft and first public preprint on 27 December 2026. This preprint has not been peer reviewed. OpenAI Codex assisted with research, formalization, checking and writing.
+First draft, first public preprint and v2 on 27 December 2026. The complete formal classification and Appendix A first appear in v2. This preprint has not been peer reviewed. OpenAI Codex assisted with research, formalization, checking and writing.

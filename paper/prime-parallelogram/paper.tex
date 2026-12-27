@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace PRIME PAIRS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace v2 \enspace / \enspace 27 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -35,10 +35,10 @@
 
 {\LARGE\bfseries\color{ink} The parallelogram equation on prime pairs\par}
 \vspace{7pt}
-{\large lfalive}\hfill 27 December 2026
+{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/b09fd1eb5752491857f4267c9534f92d21c96cf4/paper/prime-parallelogram/paper.pdf}{First posted 27 December 2026}\enspace / \enspace Revised 27 December 2026 (v2)}
 
 \begin{abstract}
-We classify the complex multiplicative functions satisfying the parallelogram equation at every pair of distinct primes. There are two solutions. A single diagonal equation with value zero at the origin leaves only the square function, removing the Goldbach hypothesis in a theorem of Pak and Kang. The proof uses a short table and a sieve for large prime powers. We also determine how sparsely the equations can be selected by their larger prime. With square values prescribed at zero and at primes, we then drop multiplicativity and study the graph joining prime sums to prime differences. For almost every even target, equations in a distant interval suffice to determine its value even after deletion of nearly as many equations as its degree in the graph.
+We classify the complex multiplicative functions satisfying the parallelogram equation at every pair of distinct primes. There are two solutions. A single diagonal equation with value zero at the origin leaves only the square function, removing the Goldbach hypothesis in a theorem of Pak and Kang. The proof uses a short table and a sieve for large prime powers. We also give a Lean formalization of this classification using a second sieve. We also determine how sparsely the equations can be selected by their larger prime. With square values prescribed at zero and at primes, we then drop multiplicativity and study the graph joining prime sums to prime differences. For almost every even target, equations in a distant interval suffice to determine its value even after deletion of nearly as many equations as its degree in the graph.
 \end{abstract}
 
 \section{Two multiplicative solutions}
@@ -214,5 +214,6 @@ For the remaining higher prime powers use Lemma~\ref{power}. We know the values 
 
  \input{Selection}
 \input{Paths}
+\input{Sieve}
 \input{References}
 \end{document}

@@ -8,9 +8,9 @@ The first paper removes the Goldbach assumption from a multiplicative uniqueness
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
-For distinct prime inputs there are exactly two multiplicative solutions. With $f(0)=0$, one diagonal equation leaves only the square function. The paper also gives a sparse choice of tests and disjoint paths from almost all even targets. Lean verifies the finite induction and the classification assuming two sieve inputs proved on paper.
+For distinct prime inputs there are exactly two multiplicative solutions. With $f(0)=0$, one diagonal equation leaves only the square function. The paper also gives a sparse choice of tests and disjoint paths from almost all even targets. [Appendix A](../paper/prime-parallelogram/paper.pdf#page=13) gives a second sieve used to formalize the entire multiplicative classification in Lean.
 
-[PDF](../paper/prime-parallelogram/paper.pdf) (13 pages) · [LaTeX](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [Checks](../paper/prime-parallelogram/check.py) · [Versions](../VERSIONS.md#prime-parallelogram)
+[PDF](../paper/prime-parallelogram/paper.pdf) (16 pages) · [LaTeX](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [Checks](../paper/prime-parallelogram/check.py) · [Versions](../VERSIONS.md#prime-parallelogram)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -48,9 +48,9 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
-两素数互异时恰有两个乘性解。规定 $f(0)=0$ 后，任意一道对角方程就能排除另一个解，只留下平方函数。正文另有稀疏选取方程的判据和适用于几乎所有偶数的不交路径定理。Lean 验证有限归纳和给定两项筛法输入后的分类，两项输入由纸笔证明。
+两素数互异时恰有两个乘性解。规定 $f(0)=0$ 后，任意一道对角方程就能排除另一个解，只留下平方函数。正文另有稀疏选取方程的判据和适用于几乎所有偶数的不交路径定理。[附录 A](../paper/prime-parallelogram/paper.pdf#page=13) 给出另一种筛法，乘性分类已完整通过 Lean 核验。
 
-[PDF](../paper/prime-parallelogram/paper.pdf) (13 页) · [源码](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [复核](../paper/prime-parallelogram/check.py) · [版本](../VERSIONS.md#prime-parallelogram)
+[PDF](../paper/prime-parallelogram/paper.pdf) (16 页) · [源码](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [复核](../paper/prime-parallelogram/check.py) · [版本](../VERSIONS.md#prime-parallelogram)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

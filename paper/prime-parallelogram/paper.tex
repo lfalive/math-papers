@@ -1,0 +1,218 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{bookmarksnumbered=true,pdftitle={The parallelogram equation on prime pairs},
+ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace PRIME PAIRS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint \enspace / \enspace 27 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{prop}{Proposition}
+\newtheorem{cor}{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\gr}{\mathcal G}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\linespread{1.05}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000\emergencystretch=1em
+\makeatletter
+\newcommand{\primeoffsets}{\@@input Offsets.tex }
+\makeatother
+\begin{document}
+
+{\LARGE\bfseries\color{ink} The parallelogram equation on prime pairs\par}
+\vspace{7pt}
+{\large lfalive}\hfill 27 December 2026
+
+\begin{abstract}
+We classify the complex multiplicative functions satisfying the parallelogram equation at every pair of distinct primes. There are two solutions. A single diagonal equation with value zero at the origin leaves only the square function, removing the Goldbach hypothesis in a theorem of Pak and Kang. The proof uses a short table and a sieve for large prime powers. We also determine how sparsely the equations can be selected by their larger prime. With square values prescribed at zero and at primes, we then drop multiplicativity and study the graph joining prime sums to prime differences. For almost every even target, equations in a distant interval suffice to determine its value even after deletion of nearly as many equations as its degree in the graph.
+\end{abstract}
+
+\section{Two multiplicative solutions}
+
+Write $\N=\{1,2,\ldots\}$. Throughout, a multiplicative function $f:\N\to\C$
+has $f(1)=1$ and $f(uv)=f(u)f(v)$ whenever $(u,v)=1$. We ask for
+\begin{equation}\label{pe}
+ f(p+q)+f(p-q)=2f(p)+2f(q)
+ \qquad (p>q,\ p,q\text{ prime}).
+\end{equation}
+
+\begin{thm}\label{mult}
+The only multiplicative solutions of \eqref{pe} are $Q(n)=n^2$ and
+\[
+ T(n)=
+ \begin{cases}
+  1 & n\text{ odd},\\
+  0 & n\equiv2\pmod4,\\
+  4 & 4\mid n.
+ \end{cases}
+\]
+If $f(0)=0$ and the equation also holds for any one pair $p=q$, then $f=Q$.
+\end{thm}
+
+Indeed, $T$ is multiplicative since at most one of two coprime integers is even. For distinct odd primes, exactly one of $p+q,p-q$ is divisible by four, and the other is twice an odd number. For $q=2$ both are odd. These observations check \eqref{pe} for $T$. On the diagonal $T(2p)\ne4T(p)$ for every prime $p$, including $2$. The square function satisfies all the equations.
+
+Pak and Kang \cite[Theorem 1.2 and its proof]{PK} use the binary Goldbach conjecture to prove uniqueness with $p\ge q$ and $f(0)=0$. Park's survey \cite[Theorem 3.8]{Survey} explicitly raises the issue of removing this hypothesis. The introduction of \cite{Park} describes the prime condition using $p>q$. The second solution in Theorem~\ref{mult} shows why the diagonal matters.
+
+\newpage
+\section{Strategy and initial values}
+A direct induction encounters a difficulty at higher prime powers. For example, the usual step for $2^a$ calls for a prime representation of that very integer. We use induction over all integers only up to $M=10\,000$. After that, we first determine the values at \emph{all primes}. For this step we can choose $q$ to keep large prime powers out of both $p+q$ and $p-q$. We then recover a missing prime power by making it divide $p+q$ exactly and controlling the other factors. The larger prime may now be arbitrarily large. For higher prime powers the necessary small binary representations are displayed in Table~\ref{table}.
+
+\begin{lem}\label{seed}
+For every solution of \eqref{pe} under the hypotheses of Theorem~\ref{mult}, either $f(n)=Q(n)$ for $1\le n\le17$ or $f(n)=T(n)$ throughout this range.
+\end{lem}
+\begin{proof}
+Write $a=f(2)$ and $b=f(3)$. Use the following equations in order, factoring at coprime arguments whenever possible.
+\[
+\begin{array}{rlll}
+(3,2) & c=f(5)=2b+2a-1      & (5,2) & d=f(7)=2c+2a-b\\
+(7,3) & e=f(4)=2d+2b-ac     & (5,3) & h=f(8)=2c+2b-a\\
+(7,2) & i=f(9)=2d+2a-c      & (11,3)& j=f(11)=(ad+h)/2-b\\
+(11,2)& k=f(13)=2j+2a-i     & (11,5)& w=f(16)=2j+2c-ab
+\end{array}
+\]
+The left sides minus the right sides for $(11,7),(13,3),(13,5)$ are
+\begin{align*}
+ U&=ai+e-2j-2d,\qquad V=w+ac-2k-2b,\\
+ Z&=ai+h-2k-2c.
+\end{align*}
+Substitution gives
+\[
+ U+V-\tfrac32Z=b-2a-1,\qquad
+ Z=-4a(a-4)+(2-2a)(b-2a-1).
+\]
+All three residuals vanish. Thus $(a,b)$ is $(4,9)$ or $(0,1)$. Finally $(17,3)$ gives $f(17)=(ec+ad)/2-b$. The displayed values give the two alternatives on prime powers, and multiplicativity supplies the remaining values.
+\end{proof}
+
+\section{A finite induction}
+Fix $g\in\{Q,T\}$ according to Lemma~\ref{seed}. Whenever \eqref{pe} holds for one pair, agreement of $f$ and $g$ at any three of the four arguments implies agreement at the fourth. The choices of auxiliary primes below adapt those in \cite[pp.~5--6]{PK}.
+
+Read Table~\ref{table} as follows. For an even $n$, take $p,q=n/2\pm d$. For odd $n$ take $p,q=n\pm d$ in the square case, and $p,q=2n\pm e$ in the other case. Each pair consists of distinct odd primes, with difference smaller than $n$. One can check all 85 pairs by trial division. The accompanying script \texttt{check.py} reads the table, generates all 47 required prime powers independently, and verifies these assertions and the initial calculations.
+
+\begin{lem}\label{finite}
+One has $f(n)=g(n)$ for every $1\le n\le M$.
+\end{lem}
+\begin{proof}
+Induct on $17<n\le M$. If $n$ has two distinct prime divisors, split it into coprime proper factors. If $n$ is prime, take $r\in\{3,5\}$ with $r\equiv n\bmod4$. Then $n+r$ is twice an odd number less than $n$, so $f(n+r)=g(n+r)$ by multiplicativity. Use the pair $(n,r)$.
+
+For the remaining higher prime powers, Table~\ref{table} gives primes $p>q$ with $p-q<n$. For $n$ even, $p+q=n$ and both primes are smaller than $n$, so the equation gives the required value.
+
+Suppose $n$ is odd. We have $p+q=2n$ if $g=Q$ and $p+q=4n$ if $g=T$. In either case it suffices to know the values at $p$ and $q$. Indeed we then obtain the value at their sum, and may cancel $f(2)=4$ in the first case or $f(4)=4$ in the second.
+
+For a prime $t$ among $p,q$, the only case requiring work is $t>17$. Choose $r$ among $3,5,7,17$, representing the four odd residues modulo eight.
+\begin{itemize}
+\item If $g=Q$, choose $t+r\equiv4\bmod8$. Both $(t+r)/4$ and $(t-r)/2$ are odd and less than $n$, since $t<2n$ and $r<n$. Thus we know $f(t+r)$ and $f(t-r)$.
+\item If $g=T$, choose $t-r\equiv4\bmod8$. Now $(t-r)/4$ is odd and less than $n$, since $t<4n$. Also $f(t+r)=0$ since $t+r$ is twice an odd integer and $f(2)=0$. This equality needs no bound on $(t+r)/2$.
+\end{itemize}
+In both cases $(t,r)$ gives $f(t)=g(t)$, completing the induction.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.13}
+\caption{Offsets for every higher prime power $17<n\le10\,000$.}\label{table}
+\vspace{5pt}
+\begin{tabular}{rrr@{\hskip 22pt}rrr@{\hskip 22pt}rrr}
+\toprule
+$n$&$d$&$e$&$n$&$d$&$e$&$n$&$d$&$e$\\
+\midrule
+\primeoffsets
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Avoiding higher prime powers}
+For each prime $\ell$ let $D_\ell$ be the least power $\ell^j>M$ with $j\ge2$. Call a positive integer \emph{admissible} here if it is divisible by none of the $D_\ell$. We use
+\begin{equation}\label{sum}
+ S=\sum_{\ell\ {\rm prime}}\frac1{D_\ell}
+ \ \le\ \frac{25}{10\,000}+\frac1{198}\ <\ \frac1{128}.
+\end{equation}
+There are 25 primes up to 100. Beyond 100 we sum $j^{-2}$ over odd $j\ge101$ and bound each term by half the integral of $t^{-2}$ from $j-2$ to $j$.
+
+The following estimates use the Brun--Titchmarsh inequality of Montgomery and Vaughan \cite[Theorem 2]{MV}. For a reduced class $a\bmod d$ and $1<d<x$ we have
+\[
+ \pi(x;d,a)\le\frac{2x}{\varphi(d)\log(x/d)}.
+\]
+
+\begin{lem}\label{avoid}
+Let $b\ge1$ be fixed and $(a,b)=1$. For each $\ell\nmid b$ mark at most two reduced residue classes modulo $D_\ell$, marking none when $\ell>\sqrt{2x}$. Among primes up to $x$ in the class $a\bmod b$, the number in at least one marked class is at most
+\[
+ \frac{16S x}{\varphi(b)\log x} + O_b(x^{3/4}).
+\]
+For $b=1$ and $x\ge \ee^{32}$ the error term can be taken to be $10x^{3/4}$.
+\end{lem}
+\begin{proof}
+When $bD_\ell\le\sqrt x$, each marked class gives one reduced class modulo $bD_\ell$. The bound above and $\varphi(D_\ell)\ge D_\ell/2$ give at most $8x/(\varphi(b)D_\ell\log x)$ primes per class.
+
+In the rest, count all integers in each marked class, ignoring the condition modulo $b$. The contribution for $\ell\le x^{1/4}$ is at most $2x^{1/4}(b\sqrt x+1)$. For the larger $\ell$, use $D_\ell\ge\ell^2$ to bound the contribution by
+\[
+ 2x\sum_{j>x^{1/4}} j^{-2}+2\sqrt{2x}
+ \le \frac{2x}{x^{1/4}-1}+2\sqrt{2x}.
+\]
+Together these give the stated error, including the explicit case.
+\end{proof}
+
+\begin{lem}\label{prime}
+For every prime $p>M$ there is an odd prime $q<p$ such that both $p-q$ and $p+q$ are admissible.
+\end{lem}
+\begin{proof}
+Exclude $2,p$ and the classes $\pm p\bmod D_\ell$ for $\ell\le\sqrt{2p}$. These classes are reduced, and larger primes $\ell$ have $D_\ell>2p$. Use $\pi(p)>p/\log p$ from \cite[(3.5)]{RS}.
+If $\log p\le32$, counting integers excludes at most $2+2pS+2\sqrt{2p}$. Dividing by $p/\log p$ gives less than
+\[
+ \frac{20}{10\,000}+\frac12+\frac{3\cdot10}{100}<1,
+\]
+since $\log t/\sqrt t$ decreases for $t\ge M$. For $\log p\ge32$, Lemma~\ref{avoid} gives at most $2+p/(8\log p)+10p^{3/4}$ exclusions. Here $10\log p/p^{1/4}\le320/\ee^8<1/8$. Thus a suitable $q$ exists in either range.
+\end{proof}
+
+\begin{lem}\label{power}
+Let $n=\ell^j>M$ with $\ell$ prime and $j\ge2$. Put $Y=n$ when $\ell=2$ and $Y=4n$ otherwise. Fix $q\in\{3,5\}$ different from $\ell$. There are arbitrarily large primes $p>q$ such that
+\[
+ p+q=Y u,\qquad (u,2n)=1,\qquad u\ \text{and}\ p-q\ \text{are admissible}.
+\]
+\end{lem}
+\begin{proof}
+Take $b=2\ell Y$, and impose $p\equiv Y-q\bmod b$. This class is reduced. We have $u\equiv1\bmod 2\ell$ and $p-q\equiv2\bmod4$. For odd $\ell$ we also have $p-q\equiv-2q\not\equiv0\bmod\ell$.
+
+For primes $r\nmid b$ other than $q$, mark $\pm q\bmod D_r$ up to $r\le\sqrt{2x}$. For $p\le x$ and $x>q$ this covers every remaining possible failure of admissibility, since $q\nmid p\pm q$ for $p>q$. By the prime number theorem in the fixed progression, the count before exclusions is asymptotic to $x/(\varphi(b)\log x)$. Lemma~\ref{avoid} removes at most one eighth of this main term plus $O_b(x^{3/4})$. The modulus is fixed while $x$ tends to infinity, so unboundedly many choices remain.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{mult}]
+If $v$ is admissible and $f$ agrees with $g$ on every prime divisor of $v$, then $f(v)=g(v)$. Indeed, every exact prime power in $v$ of exponent at least two is at most $M$, so Lemma~\ref{finite} handles it. Factor $v$ into its coprime prime powers.
+
+Induct over primes $p>M$ and apply Lemma~\ref{prime}. Both $p+q$ and $p-q$ are even and strictly less than $2p$, so all their prime factors are less than $p$. We know $f$ at both numbers and at $q$. Hence \eqref{pe} gives $f(p)=g(p)$, and now all admissible integers have the required values.
+
+For the remaining higher prime powers use Lemma~\ref{power}. We know the values at $p,q,p-q$, so also at $p+q=Y u$. Since $u$ is odd and coprime to $Y$, we may cancel $f(u)=g(u)\ne0$. When $Y=4n$, cancel $f(4)=g(4)\ne0$ as well. Thus $f(n)=g(n)$ on all prime powers, which suffices by multiplicativity.
+\end{proof}
+
+\paragraph{An example of the recovery step.}
+ Take $n=101^2=10\,201$ and $q=3$. With $u=809=1+4\cdot202$ we obtain the prime $p=33\,010\,433$ and
+ \[
+  p+3=4\cdot101^2\cdot809,\qquad
+  p-3=2\cdot5\cdot17\cdot194\,179.
+ \]
+ The factors $809$ and $194\,179$ are prime. Thus, once all prime values are known, the single strict equation at $(p,3)$ gives
+ \[
+  f(101^2)=
+  \frac{2f(p)+2f(3)-f(2)f(5)f(17)f(194\,179)}
+       {f(4)f(809)}.
+ \]
+ The denominator is nonzero for either model. This calculation bypasses a search for a representation of the specific target $2\cdot101^2$.
+
+ \input{Selection}
+\input{Paths}
+\input{References}
+\end{document}

@@ -4,7 +4,7 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 25 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 26 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
@@ -14,13 +14,13 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 | [Quadratic rings](topics/quadratic.md) | Prime determinants and additive representations in quadratic rings | 2 |
 | [Probability and graph theory](topics/graphs.md) | Locally irregular total colouring, matching avoidance and 2-domination | 3 |
 | [Sidon selections and Golomb rulers](topics/rulers.md) | Prescribed sums in one batch or overlapping windows, block shifts and one-row extensions | 4 |
-| [Goldbach representations](topics/goldbach.md) | Thin prime classes, disjoint pairs, erasures and small summands | 4 |
+| [Goldbach representations](topics/goldbach.md) | The prime parallelogram equation, thin prime classes, disjoint pairs, erasures and small summands | 5 |
 
 <a id="chinese"></a>
 
 ## 中文索引
 
-按方向查阅 25 篇预印本。点击分类可查看每篇的主要结论、适用条件和 PDF，另附已有的 Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 26 篇预印本。点击分类可查看每篇的主要结论、适用条件和 PDF，另附已有的 Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
@@ -30,7 +30,7 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 | [二次整数环](topics/quadratic.md#chinese) | 二次整数环中的素行列式与加法表示 | 2 |
 | [概率与图论](topics/graphs.md#chinese) | 局部不规则全着色、漏掉匹配的概率与二重支配 | 3 |
 | [Sidon 选点与哥隆尺](topics/rulers.md#chinese) | 单批与重叠窗口的指定行和、逐块平移与单行延拓 | 4 |
-| [哥德巴赫表示](topics/goldbach.md#chinese) | 素数稀疏分组、互不重复的配对、删除问题与小素加数 | 4 |
+| [哥德巴赫表示](topics/goldbach.md#chinese) | 素数对的平行四边形方程、稀疏分组、互不重复的配对、删除问题与小素加数 | 5 |
 
 <a id="citation"></a>
 
@@ -140,6 +140,8 @@ lake env lean paper/xor-cubes/checks/Check.lean
 python paper/xor-cubes/checks/exact.py
 lake env lean paper/prime-hankel/checks/Check.lean
 python paper/prime-hankel/checks/exact.py
+python -B paper/prime-parallelogram/check.py
+lake env python -B paper/prime-parallelogram/lean/verify.py
 lake env lean paper/thin-primes/checks/Check.lean
 lake env lean paper/paired-rulers/checks/Check.lean
 python paper/paired-rulers/checks/extremizers.py

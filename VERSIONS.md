@@ -410,6 +410,16 @@ The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb
 
 [Reading guide](topics/goldbach.md) · [中文导读](topics/goldbach.md#chinese) · [All topics](#topics)
 
+<a id="prime-parallelogram"></a>
+
+### [The parallelogram equation on prime pairs](paper/prime-parallelogram/README.md)
+
+[素数对上的平行四边形方程](paper/prime-parallelogram/README.zh.md)
+
+First draft and first preprint dated 27 December 2026. [PDF](paper/prime-parallelogram/paper.pdf) · [Sources and checks](paper/prime-parallelogram/)
+
+初稿和首版预印本日期均为 2026 年 12 月 27 日。[PDF](paper/prime-parallelogram/paper.pdf) · [源码与复核](paper/prime-parallelogram/)
+
 <a id="thin-primes"></a>
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)

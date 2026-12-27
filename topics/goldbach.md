@@ -4,7 +4,13 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+
+### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
+
+For distinct prime inputs there are exactly two multiplicative solutions. With $f(0)=0$, one diagonal equation leaves only the square function. The paper also gives a sparse choice of tests and disjoint paths from almost all even targets. Lean verifies the finite induction and the classification assuming two sieve inputs proved on paper.
+
+[PDF](../paper/prime-parallelogram/paper.pdf) (13 pages) · [LaTeX](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [Checks](../paper/prime-parallelogram/check.py) · [Versions](../VERSIONS.md#prime-parallelogram)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -38,7 +44,13 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+
+### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
+
+两素数互异时恰有两个乘性解。规定 $f(0)=0$ 后，任意一道对角方程就能排除另一个解，只留下平方函数。正文另有稀疏选取方程的判据和适用于几乎所有偶数的不交路径定理。Lean 验证有限归纳和给定两项筛法输入后的分类，两项输入由纸笔证明。
+
+[PDF](../paper/prime-parallelogram/paper.pdf) (13 页) · [源码](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [复核](../paper/prime-parallelogram/check.py) · [版本](../VERSIONS.md#prime-parallelogram)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

@@ -1,0 +1,179 @@
+\section{Determination by distant sums}
+
+Let $A,B>0$ be fixed, $X$ sufficiently large, $L=\log X$, $H=X/L^B$ and
+\[
+ I=[2X,2X+H]\cap\Z.
+\]
+Keep just the equations with sum in $2I=\{2s:s\in I\}$. This means that the larger half-label on every edge belongs to $I$. For $1\le m\le X$ the complete set of neighbours is
+\[
+ D_m=\{y\in I:y-m,\ y+m\text{ are prime}\}.
+\]
+
+\begin{thm}\label{paths}
+There is a set $E\subset I$ with $|E|\ll_{A,B}X/L^A$ such that for \emph{each} $1\le m\le X$ all first edges from $m$ to $D_m\setminus E$ extend simultaneously to internally vertex-disjoint paths from $m$ to $0$. All paths have length at most seven and all their internal vertices lie in $I$. Furthermore
+\[
+ |D_m|\gg_B H/L^2
+\]
+for all but $O_{A,B}(X/L^A)$ values of $m$.
+\end{thm}
+
+\begin{cor}\label{erase}
+Assume only the square values at primes and $f(0)=0$. For $2\le m\le X$ let $b(m)$ be the minimum number of sums to delete from $2I$ so that the remaining equations no longer determine $f(2m)$. Then
+\[
+ |D_m|-|E|\le b(m)\le |D_m|.
+\]
+The same bounds hold if we delete individual equations. In particular, for every $C>0$, both minima are $(1+O_{B,C}(L^{-C}))|D_m|$ outside $O_{B,C}(X/L^C)$ targets.
+\end{cor}
+\begin{proof}
+Each deleted sum removes edges incident to one internal vertex and can spoil at most one of the disjoint paths. Any intact path transports the prescribed value at zero. Conversely, deleting the first edges or all their corresponding sums isolates $m$, and $2m$ is composite. Use Theorem~\ref{paths} with $A>B+C+2$ for the final assertion.
+\end{proof}
+
+If all equations involving the prime $3$ are discarded, every $m$ in the second class of \eqref{sectors} can have nonzero deviation. Give the corresponding even arguments deviation $(-1)^m$ and set the other deviations to zero. Our paths use at most one edge involving $3$ each.
+
+\section{Counting the possible steps}
+The following proof of Theorem~\ref{paths} is independent of the multiplicative argument. We use a quantitative result on the primes only in this part.
+
+Take an interval $J\subset I$ of length comparable to $H$. Let $y$ run through a second interval in $[1,3X]$ separated from $J$ by at least $cH$, for a fixed $c>0$. Take $r=2$ or $3$ forms in $x$ given by
+\begin{equation}\label{forms}
+ x+y,\quad |x-y|,\qquad\text{with optionally one of }x,\ 2x+3.
+\end{equation}
+The sign of $x-y$ is fixed. In the case with $x$ we use only $y\equiv0\bmod6$, and in the case with $2x+3$ only $y\equiv3\bmod6$. All constants below can depend on the fixed interval proportions.
+
+\begin{lem}\label{lower}
+Except for $O_{A,B}(X/L^A)$ of the indicated $y$, at least $c_1 H/L^r$ integers $x\in J$ make all $r$ entries in \eqref{forms} prime, for some $c_1>0$.
+\end{lem}
+
+We give the details of the averaging, since a count over both variables alone would not imply the assertion about individual $y$. For $N=\lceil10X\rceil$, put
+\[
+ z=\exp((\log N)^{1/10}),\qquad
+ P(z)=\prod_{p<z}p,\qquad
+ W(n)=\frac{P(z)}{\varphi(P(z))}\ind_{(n,P(z))=1}.
+\]
+Here and below $p$ runs over primes. The analytic input is
+\begin{equation}\label{gowers}
+ \|\Lambda-W\|_{U^3[N]}\ll_D(\log N)^{-D}\qquad (D>0)
+\end{equation}
+for the von Mangoldt function $\Lambda$. This follows from Leng \cite[Theorem 7]{Leng} and Tao and Ter\"av\"ainen \cite[Theorem 2.5]{TT}, as in the proof of Theorem 5 of \cite{Leng}. In detail, the first bound compares $\Lambda$ with the Siegel model with error $\ll\exp(-(\log N)^{c_2})$. In the second bound the correction to $W$ is zero or $\ll q^{-c_3}$ for the exceptional conductor $q$. A zero $\beta$ at this level satisfies $1-\beta\ll1/\log z$. Siegel's theorem $1-\beta\gg_\eps q^{-\eps}$ thus gives $q\gg_K(\log N)^K$ for every fixed $K$. This use of \eqref{gowers} is ineffective.
+
+Write $\psi_i(x,y)$ for the forms in \eqref{forms}. We claim that, for every $D>0$,
+\begin{equation}\label{lone}
+ \sum_y\left|\sum_{x\in J}
+ \left(\prod_{i=1}^r\Lambda(\psi_i(x,y))-
+       \prod_{i=1}^r W(\psi_i(x,y))\right)\right|
+ \ll_D X^2 L^{-D}.
+\end{equation}
+Insert a weight $b(y)$ of modulus at most one to realize the absolute values, taking $b=0$ off the range in question. Telescope the products. Each term then has one factor $\Lambda-W$, at most two other factors bounded by $O(L)$ by Mertens' theorem, and $b(y)$.
+
+Here are details of the interval restriction. Work on the cyclic group of prime order $R$ between $100N$ and $200N$, extending each one-variable function on $[1,N]$ by zero. The interval indicator $\ind_J(x)$ has normalized Fourier coefficients with sum of absolute values $O(\log R)$ by the geometric sum formula. Absorb each character in the factors at $x+y$ and $y$, using $x=(x+y)-y$. Multiplication by a character preserves $U^3$. The remaining forms, including $y$, have pairwise nonparallel linear parts over this field.
+
+For completeness, the absolute value of a normalized average over the two variables of at most four such factors, all bounded by one, is at most the $U^3$ norm of any chosen factor. For each other form in turn, average over translations along its kernel and apply Cauchy--Schwarz in the base point, discarding that form. On expanding the square, the chosen form acquires a difference with a uniform increment, since its restriction to that kernel is nonconstant. Subsequent translations act on all copies together with the earlier increments fixed. This gives the cube average of order equal to the number of discarded forms. Use monotonicity to reach order three.
+
+No value of the original forms wraps around on the prescribed box. The interval norm in \eqref{gowers} equals the $U^3$ norm of the zero extension on this group divided by the $U^3$ norm of the interval indicator. It therefore bounds the norm of the extension. All nonzero cube terms of the extension have every vertex in $[1,N]$ and their additive relations lift to the integers. Consequently the Fourier expansion and the other factors cost only a fixed power of $L$. Taking a sufficiently large exponent in \eqref{gowers} proves \eqref{lone}.
+
+\subsection{A uniform sieve calculation}
+For an interval of length $h\asymp H$, suppose that $\nu_p\le5$ classes modulo $p$ are excluded for each $p<z$. The number left is
+\begin{equation}\label{sieve}
+ h\prod_{p<z}(1-\nu_p/p)+O_{B,D}(H L^{-D})\qquad (D>0).
+\end{equation}
+Indeed apply the two Bonferroni bounds through consecutive orders $k,k+1$ with $k=2\lceil(\log L)^2\rceil$. For $j$ distinct primes the Chinese remainder theorem gives a rounding error of at most $5^j$. The sum of all such errors is at most $(k+2)(5z)^{k+1}=X^{o(1)}$. The omitted product terms have total absolute value at most $\sum_{j\ge k} V^j/j!$ with $V=\sum_{p<z}\nu_p/p=O(\log L)$. This is $O_D(L^{-D})$. The same proof works with $z$ replaced by $z_*=\exp(L/(\log L)^3)$.
+
+\begin{proof}[Proof of Lemma~\ref{lower}]
+For fixed $y$, exclude the roots of the entries in \eqref{forms}. Modulo six the first two entries are units exactly in the following cases.
+\[
+\begin{array}{c|cccc}
+y\bmod6 &0&1,5&3&2,4\\
+\hline
+x\bmod6 &1,5&0&2,4&3
+\end{array}
+\]
+In the two restricted cases the additional form is then a unit as well. For $p\ge5$, at most $r\le3$ residues are forbidden. Thus
+\[
+ \prod_{p<z}(1-\nu_p/p)(1-1/p)^{-r}\gg 1,
+\]
+since each factor for $p\ge5$ is bounded below by $(1-r/p)(1-1/p)^{-r}=1+O(p^{-2})>0$. By \eqref{sieve} and Mertens' theorem the sum of the product of the $W$ factors over $J$ is $\gg H$ for every allowed $y$.
+
+Equation \eqref{lone} with $D>A+B+1$ now gives the same lower bound with $\Lambda$ outside the stated exceptions. For each $y$, at most $O(\sqrt X L)$ values of $x$ have any entry equal to a proper prime power, because each form has nonzero slope in $x$. Their weighted contribution is $o(H)$. Each remaining nonzero term weighs $O(L^r)$, giving the result.
+\end{proof}
+
+\subsection{Uniform upper bounds}
+Put $L_2=\log L$. For at most five affine forms in $x$ with slope $\pm1$ or $2$, constant terms $O(X)$ and distinct rational roots, the number of $x\in J$ with all $k$ forms prime and greater than $z_*$ is
+\begin{equation}\label{upper}
+ \ll H L_2^{C_0}/L^k
+\end{equation}
+with an absolute $C_0$, which may be increased below. Indeed, use \eqref{sieve} with $z_*$. Outside the primes dividing the product $\Delta$ of slopes and pairwise determinants, exactly $k$ residues are forbidden. Here $1\le|\Delta|\ll X^{O(1)}$. By Mertens' theorem the product is at most
+\[
+ \ll (\log z_*)^{-k}
+ \exp\left(O\left(\sum_{p\mid\Delta}1/p\right)\right).
+\]
+For $p\le L$ the sum of reciprocals is at most $\log\log L+O(1)$, and the larger divisors contribute $O(1)$ since $\log|\Delta|=O(L)$. This proves \eqref{upper}. The upper bound also applies with $J=I$.
+
+\section{Disjoint paths in a common interval}
+By Lemma~\ref{lower} with $J=I$ and the two forms alone, $|D_m|\gg H/L^2$ outside the stated exceptional set of $m$. For every $m\ge1$ under consideration, \eqref{upper} gives
+\begin{equation}\label{cap}
+ |D_m|\ll H L_2^{C_0}/L^2
+\end{equation}
+because the roots $\pm m$ are distinct. We now fix $m$, even if it is exceptional for the lower bound.
+
+Start one path at each retained $y\in D_m$. At a current vertex $y$ use the following table. The variable $x$ lies in a fresh interval, and we always require $x+y$ and $|x-y|$ prime.
+\[
+\begin{array}{clll}
+\toprule
+ y\bmod6&\text{Extra prime}&\text{Append}&\text{Next residue or end}\\
+\midrule
+0    & x      & x,0   &\text{end}\\
+1,5  & \text{none} & x &0\\
+3    & 2x+3 & x,x+3  &1,5\\
+2,4  & \text{none} & x &3\\
+\bottomrule
+\end{array}
+\]
+For the third row, $x$ is even and the edge between $x$ and $x+3$ uses primes $2x+3$ and $3$. For the first row the last edge uses the pair $x,x$.
+
+\subsection{Choice of intervals and exceptional set}
+Split $I$ into lower and upper halves. For paths whose first neighbour is in the lower half, reserve four disjoint intervals $J_1,\ldots,J_4$ in the top quarter. For paths starting in the upper half reserve four intervals in the bottom quarter. Within each quarter use the even-numbered tenths, numbered $2,4,6,8$ from left to right. Take $x$ in $J_i$ at the $i$th use of the table. Enlarging each interval by three integers on the right keeps them disjoint and in $I$ for large $X$. Consecutive intervals are separated by $\gg H$, as are each starting half and its first reserved interval.
+
+For each of the two schedules and each stage apply Lemma~\ref{lower} for the indicated forms and current interval of $y$ (initial half or previous enlarged interval). Take $E$ to be the union of the exceptional sets for all rows and stages, using an exponent greater than $A+B+5$. Then
+\[
+ |E|\ll_{A,B} X/L^A,\qquad |E|=o(H/L^3).
+\]
+It was chosen independently of $m$.
+
+At any stage with $y\notin E$, we have $\gg H/L^r$ possible $x$ before further exclusions. Require every new internal vertex, including $x+3$ when used, to avoid $E\cup D_m$. The loss from $E$ is at most $2|E|$. Membership of $x$ or $x+3$ in $D_m$ requires two further prime values $x\pm m$ or $x+3\pm m$, respectively. For each such test the two new roots are distinct from the existing $\pm y$ because $y\ge2X$ and $m\le X$. They are also distinct from $0$ when $x$ is required prime, since in that row only the test $x\in D_m$ applies. In the crossing row they are integers, unlike the root $-3/2$ of $2x+3$. All these prime values would exceed $z_*$ by separation or by size. By \eqref{upper} the loss is $O(H L_2^{C_0}/L^{r+2})$. Thus each list still has at least
+\[
+ d=c_4 H/L^r
+\]
+available values, with $c_4>0$ independent of $m$.
+
+\subsection{Simultaneous assignment}
+All first neighbours of a fixed $m$ have the same row type in the table, by reduction modulo six. This remains true after every transition. Within either schedule, distinct current vertices $y,y'$ have at most
+\[
+ U=C_1 H L_2^{C_0}/L^{2r-1}
+\]
+common choices. In fact there are four distinct roots $\pm y,\pm y'$ and, if $r=3$, one additional root $0$ or $-3/2$. Apply \eqref{upper}, weakening the exponent four to three for $r=2$.
+
+Take any $a\ge1$ current lists and let $T_0$ be the total number of incidences in them. If $b_x$ counts occurrences of $x$ in these lists then
+\[
+ \sum_x b_x=T_0\ge ad,\qquad
+ \sum_x b_x^2\le T_0+a^2 U.
+\]
+By Cauchy--Schwarz the size of their union is at least
+\[
+ \frac{T_0^2}{T_0+a^2 U}
+ \ \ge\ \frac12\min\{ad,d^2/U\}.
+\]
+Here $d\to\infty$ and
+\[
+ d^2/U\gg H/(L L_2^{C_0})\gg |D_m|\,L/L_2^{2C_0}
+\]
+by \eqref{cap}. The union therefore has at least $a$ elements. Hall's theorem supplies distinct $x$ at this stage. In the crossing row the appended $x+3$ are distinct as well, and are odd while all chosen $x$ are even.
+
+Apply this argument successively, beginning with $D_m\setminus E$ and using the two schedules separately. The reserved intervals, the avoidance of $D_m$ and the matchings together prevent every intersection except at the common endpoints. The longest sequence after the first edge has step counts $1,2,1,2$, for a total length of seven. This proves Theorem~\ref{paths}.
+
+\paragraph{An example and a limitation.}
+ For $X=100\,000$ and $H=10\,000$, a path following all four rows of the construction is
+ \[
+  33,\ 200000,\ 207789,\ 208288,\ 208291,\ 208878,\ 209299,\ 0.
+ \]
+ Each consecutive pair gives primes by addition and absolute difference. The edge between $208288$ and $208291$ uses the primes $416579$ and $3$. The last edge uses $209299$ twice. This path determines $f(66)$ from $f(0)$ and prime values using only sums between $400000$ and $420000$.
+
+ The exceptional sets in Theorem~\ref{paths} may contain any given fixed target as $X$ varies. For example, a path out of a fixed $m\ge1$ in arbitrarily distant intervals would already require arbitrarily large primes differing by $2m$. The almost-everywhere statement does not give this conclusion, nor does it establish a binary prime representation at every even target.

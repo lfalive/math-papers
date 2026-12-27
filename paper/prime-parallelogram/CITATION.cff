@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "First preprint on 27 December 2026. See VERSIONS.md for the PDF history."
+type: dataset
+version: "2026.12.27"
+date-released: 2026-12-27
+title: "Manuscript and checks for The parallelogram equation on prime pairs"
+authors:
+  - name: "lfalive"
+keywords:
+  - "multiplicative functions"
+  - "parallelogram equation"
+  - "prime pairs"
+  - "Goldbach representations"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "The parallelogram equation on prime pairs"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-parallelogram/paper.pdf"

@@ -1,0 +1,43 @@
+\newpage
+\section*{Verification and scope}
+The proof of Theorem~\ref{mult} uses the initial algebra, the small table, the explicit prime-counting estimates and the prime number theorem in fixed progressions. It does not use the later path estimates. The supplementary script checks the finite table, the initial values and polynomial identities, the numerical margins in the sieve bounds and the transition rules modulo six. It also verifies both numerical examples.
+
+The four accompanying Lean modules verify the two models, the initial identities, all 47 rows and the finite induction through $10\,000$. The formal proof of Theorem~\ref{mult} assumes \texttt{PrimeStep} and \texttt{PowerStep}. These follow on paper from Lemmas~\ref{prime} and~\ref{power}, respectively. The latter gives arbitrarily large witnesses while the formal statement requires only one. The analytic arguments, sparse selection and disjoint path results are paper proofs. This preprint has not been peer reviewed.
+
+\textit{Acknowledgment.} The author used OpenAI Codex in the mathematical investigation, checking and preparation of the manuscript.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}
+\bibitem{PK}
+H.~C. Pak and D. Kang,
+\href{https://arxiv.org/abs/2302.04037v3}{Prime numbers as a uniqueness set of the parallelogram equation via the Goldbach's conjecture},
+arXiv:2302.04037v3 (2023).
+\bibitem{Survey}
+P.-S. Park,
+\href{https://krims.kangwon.ac.kr/cms/etcResourceDown.do?key=\%24cms\%24IwfVAZgOgBwEwGZA\&site=\%24cms\%24NYJwlgtgzkA}{Recent developments on Spiro's additive uniqueness problem},
+Communications of KRIMS \textbf{1} (2025), no.~1, 1--8.
+\bibitem{Park}
+P.-S. Park,
+\href{https://math.colgate.edu/~integers/y108/y108.pdf}{On the parallelogram uniqueness of square numbers for multiplicative functions},
+Integers \textbf{24} (2024), A108.
+\bibitem{MV}
+H.~L. Montgomery and R.~C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf}{The large sieve},
+Mathematika \textbf{20} (1973), 119--134.
+\bibitem{RS}
+J.~B. Rosser and L. Schoenfeld,
+\href{https://denisevellachemla.eu/Rosser-Schoenfeld-1962.pdf}{Approximate formulas for some functions of prime numbers},
+Illinois J. Math. \textbf{6} (1962), 64--94.
+\bibitem{Path}
+Goldbach Proofs contributors,
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/3dd4bf7d06f27c951631d45ced67a18075af6d46/lean/Conjectures/Goldbach/ParallelogramSignedPathCriterion.lean}{\texttt{ParallelogramSignedPathCriterion}},
+Lean source in \texttt{goldbach-proofs}, commit \texttt{3dd4bf7d06f2}.
+\bibitem{Leng}
+J. Leng,
+\href{https://arxiv.org/abs/2312.10772v5}{Efficient equidistribution of nilsequences},
+arXiv:2312.10772v5 (2024).
+\bibitem{TT}
+T. Tao and J. Ter\"av\"ainen,
+\href{https://doi.org/10.4171/JEMS/1404}{Quantitative bounds for Gowers uniformity of the M\"obius and von Mangoldt functions},
+J. Eur. Math. Soc. \textbf{27} (2025), 1321--1384.
+\end{thebibliography}

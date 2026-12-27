@@ -1,0 +1,72 @@
+\newpage
+\section{How many tests per prime?}
+A selection $\mathcal S$ of pairs of primes $p>q$ imposes \eqref{pe} only at those pairs. Write $h(p)=\#\{q:(p,q)\in\mathcal S\}$.
+
+\begin{thm}\label{sparse}
+Let $(B_j)_{j\ge1}$ be any increasing sequence tending to infinity.
+\begin{enumerate}
+\item There is a selection with exactly the two multiplicative solutions $Q,T$, with $h(p)=1$ for every sufficiently large prime except for primes $p_1<p_2<\cdots$ at which $h(p_j)=2$ and $p_j>B_j$.
+\item If $h(p)\le1$ for every sufficiently large prime, the selected equations have infinitely many multiplicative solutions, even with all the diagonal equations and $f(0)=0$ imposed.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+Keep the finite tests through Lemma~\ref{finite} and choose one pair from Lemma~\ref{prime} for each $p>M$. Enumerate the higher prime powers greater than $M$. For the $j$th one choose a pair from Lemma~\ref{power} whose larger prime $p_j$ exceeds $B_j$, $M$, all primes in the finite tests, and all earlier $p_i$. This is a second pair in that row, since its sum is divisible by a higher prime power exceeding $M$. The proof of Theorem~\ref{mult} uses only these equations.
+
+Conversely, choose a sufficiently large $b\equiv2\bmod6$ so that $h(p)\le1$ for $p>b$. Prescribe square values at primes up to $b$ and at all prime powers up to $2b$. Prescribe arbitrary complex values at the remaining powers of exponent at least two. Define values at numbers with several prime divisors by multiplicativity as soon as their prime factors have been treated. Every equation with $p\le b$ already holds. For $q$ odd, both arguments on the left are even and less than $2p$. For $q=2$, the only possible larger prime beyond $b$ would be $b+1$, which is divisible by three.
+
+Proceed in order of the remaining primes. A row with no test permits a free value. A test with odd $q$ determines $f(p)$ from earlier values and prescribed powers. A test with $q=2$ does the same when $p+2$ is composite, since its prime factors are then smaller than $p$.
+
+If $q=2$ and $p+2$ is prime, treat the two rows together. Both $p-2$ and $p+4$ are multiples of three. With $x=f(p)$ and $y=f(p+2)$, the first test gives $y=2x+c$ with $c$ known. In the next row we have
+\[
+\begin{array}{ll}
+\text{no test} & \text{choose }x\text{ freely},\\
+\text{smaller prime }2 & y=x/2+c',\\
+\text{smaller prime }p & y=-x+c',\\
+\text{any other smaller prime} & y=c'.
+\end{array}
+\]
+In each case $c'$ is known when needed. Indeed $p+4$ has all prime factors smaller than $p$. For an odd smaller prime $r$, neither even number $p+2\pm r$ can have a prime divisor at least $p$ except possibly $p$ itself. A multiple of $p$ here would have to be $2p$, forcing $r=p-2$, which is composite. Thus all the new tests are soluble. Continue beyond this pair of rows.
+
+The diagonal equations hold automatically because $f(2)=4$ and $f(4)=16$. The arbitrary higher powers above $2b$ give infinitely many distinct solutions.
+\end{proof}
+
+\newpage
+\section{Removing multiplicativity}
+
+We now assume that the values at primes are prescribed to be $f(p)=p^2$. We allow arbitrary complex values elsewhere and include zero in the domain. For each pair $p\ge q$ of primes join $p+q$ to $p-q$. Write $d(n)=f(n)-n^2$. The corresponding equation is exactly
+\[
+ d(p+q)=-d(p-q).
+\]
+The signed path test in \cite{Path} uses two copies of each vertex. For this graph we can dispense with that extra coordinate.
+
+\begin{prop}\label{colour}
+With all equations present, the complete family of solutions is
+\[
+ f(n)=n^2+\sigma(n)c(n),\qquad
+ \sigma(n)=
+ \begin{cases}
+ (-1)^{n/2} & n\text{ even},\\
+ (-1)^{\lfloor n/4\rfloor} & n\text{ odd}.
+ \end{cases}
+\]
+Here $c$ is constant on each connected component and vanishes on every component containing a prime.
+\end{prop}
+
+\begin{proof}
+For odd $q$, the two even vertices differ by $2q$, and for $p>q=2$ the two odd vertices differ by four. In both cases $\sigma$ changes sign. The exceptional edge from $4$ to $0$ has both deviations zero, since the path $0,14,8,2$ forces $d(0)=0$ from $d(2)=0$. Thus $\sigma d$ is constant on components. The same path places both ends of the exceptional edge in the component of $2$, so the formula also suffices.
+\end{proof}
+
+\begin{prop}\label{local}
+Fix $m\ge2$ and prescribe square values at all smaller even arguments, including zero, as well as at primes. Retain only the equations whose sums lie in an arbitrary set $S$. These data determine $f(2m)$ if and only if $2m$ has a path to a smaller even number using the retained edges. For $S=[0,2m]\cap\Z$, this is equivalent to a representation of $2m$ as the sum of two primes.
+\end{prop}
+\begin{proof}
+Transport along a path gives sufficiency. In the absence of such a path put $d=\sigma$ on the component of $2m$ and zero elsewhere. This is allowed since the component consists of even numbers and contains neither $0$ nor $2$. If the exceptional edge is present it lies outside this component. This gives a second possible value. Under the indicated upper bound the first edge of any path from $2m$ already gives the desired representation, and each representation supplies an edge to a smaller even vertex.
+\end{proof}
+
+The bound on the sum is essential to this argument. For example, the two pairs $17,5$ and $11,11$ with sum $22$ determine $f(12)$ from $f(0)$ without using any equation of sum at most $12$. A path using larger sums need not start with a representation of the target.
+
+For the rest of the paper take half the even argument as the label of a vertex. Thus $s>y\ge0$ are adjacent when $s+y$ and $s-y$ are prime. The corresponding sum in the equation is $2s$. If both primes exceed three, the edge stays inside one of
+\begin{equation}\label{sectors}
+ \{0,1,5\}\pmod6,\qquad \{2,3,4\}\pmod6.
+\end{equation}
+Indeed $s,y$ have opposite parity, and exactly one is divisible by three. To join the two classes at large sums we shall deliberately use the smaller prime $3$.

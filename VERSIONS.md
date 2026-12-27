@@ -443,7 +443,9 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
-| [v1](paper/prime-translates/paper.pdf) | 2026-12-27 | — | — | Doubly exponential lower bounds with coefficients $2$ and $4C_2$, degree estimates, optimal mean and equality for dense pools under random sampling. Lean verifies the continuous variational and finite residue results.<br>双指数下界的内层系数为 $2$ 与 $4C_2$。另证阶数界、随机选取的最优平均遗漏率及正密度池取等条件。Lean 核验连续变分与有限剩余类部分。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/1d8539c28cd4909c3728ff99d7cacea1de5e00e6/paper/prime-translates/paper.pdf) | 2026-12-27 | [23:31:46](https://github.com/lfalive/math-papers/commit/1d8539c28cd4909c3728ff99d7cacea1de5e00e6) | 23:31:51 | Doubly exponential lower bounds with coefficients $2$ and $4C_2$, degree estimates, optimal mean and equality for dense pools under random sampling. Lean verifies the continuous variational and finite residue results.<br>双指数下界的内层系数为 $2$ 与 $4C_2$。另证阶数界、随机选取的最优平均遗漏率及正密度池取等条件。Lean 核验连续变分与有限剩余类部分。 |
+
+[v1 sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/1d8539c28cd4909c3728ff99d7cacea1de5e00e6/paper/prime-translates) · [GitHub push 56972590394](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `aeb6a41a8bd1d2d1a97cc2112a9a98ee1e3346124613530f469475d6bce81020`
 
 <a id="thin-primes"></a>
 

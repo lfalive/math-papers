@@ -107,7 +107,11 @@ The [old link](https://github.com/lfalive/math-papers/blob/304d18f4cb0566da7f4c8
 
 [康威次素斐波那契序列中的素数频率](paper/subprime-runs/README.zh.md)
 
-[First public preprint · 首次公开预印本](paper/subprime-runs/paper.pdf) · 2026-12-27
+| PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/4e5f8c949582c8e514a200e5d2f7ab5113d21909/paper/subprime-runs/paper.pdf) | 2026-12-27 | [16:34:57](https://github.com/lfalive/math-papers/commit/4e5f8c949582c8e514a200e5d2f7ab5113d21909) | 16:36:29 | Nonperiodic subprime Fibonacci orbits require a lower prime frequency above $0.31618$ among the two odd sums per run. The existence of such orbits remains open.<br>次素斐波那契非周期轨道每段两次奇和中的素数比例下极限大于 $0.31618$。这类轨道是否存在仍未知。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/4e5f8c949582c8e514a200e5d2f7ab5113d21909/paper/subprime-runs) · [GitHub push 56921642498](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `c0f351c4a724766f1c023ea9def038717ebbb439f840fa5daed50ea9a1c37752`
 
 <a id="topic-geometry"></a>
 

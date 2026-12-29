@@ -1,0 +1,159 @@
+\newpage
+\head{9}{Progressions with a common first pair}
+\label{progressions}
+
+We turn to representations whose small summands must also
+lie in arithmetic progression. This section and the next
+two give a pointwise implication from a size condition.
+Fix $0<\alpha<1$, $X\le n\le2X$ even and
+$X^\alpha\le Y\le X/2$. Write
+\[
+  \rho=\Sg(n)/L^2,\qquad M=\rho Y,\qquad
+  P=\{p:(p,q)\in\PP_8(n,Y),\ p<q\}.
+\]
+Each $p$ names exactly one representation. With this
+ordering the two sets of endpoints are disjoint, including
+when $Y=X/2$. Excluding a possible diagonal pair costs at
+most one candidate.
+
+For distinct odd primes $r,s$ let
+\[
+ E_r=\{1,r\},\qquad E_{r,s}=\{1,r,s,rs\},\qquad
+             T(E)=\{0\}\cup E\cup 2E .
+\]
+Here $2E=\{2e:e\in E\}$. A choice of $p$ and $D>0$ gives
+the pairs
+\[
+              (p+jD,q-jD),\quad j\in T(E),\quad q=n-p .
+                                                               \tag{26}
+\]
+For each $e\in E$ we have a triple indexed by $0,e,2e$.
+The triples share exactly their first pair. The two
+possible sizes of $T(E)$ are five and nine.
+
+We require all entries on the small side of (26) to
+belong to a given subset of $P$ and to have the same
+colour. On a triple the sign on a side is $\sigma$ if all
+six directed Legendre symbols among the three primes on
+that side are equal to $\sigma$. A requirement of this type
+does not specify the symbols between the two sides.
+
+\nextpage{Counts at a given root}
+\label{roots}
+
+\begin{thm}\label{triples}
+Fix $\delta>0$ and a positive integer $C$. There are
+$c_4>0$ and a finite set of primes $\mathcal R$, all
+$3\bmod4$ and at least seven, depending only on
+$\alpha,\delta,C$, with the following property for large
+$X$. Take any $A\subseteq P$ coloured with $C$ colours.
+Except for fewer than $\delta M$ choices of $p\in A$,
+the following hold.
+\begin{itemize}
+\item There is $r\in\mathcal R$ for which at least
+$c_4Y\rho^4$ positive integers $D$ give monochromatic
+configurations (26) in $A$ with $E=E_r$. The two triples
+have opposite signs on the small side.
+\item If $n\equiv2\bmod8$, there are distinct
+$r,s\in\mathcal R$ for which at least $c_4Y\rho^8$
+positive integers $D$ give monochromatic configurations
+(26) in $A$ with $E=E_{r,s}$. The four triples realize
+all four choices of their small-side and large-side signs.
+\end{itemize}
+\end{thm}
+
+A root is the first small prime $p$, and the positive
+differences count distinct configurations at that root.
+The constants are uniform in $n,Y,A$ and the colouring.
+The scales in the theorem reflect four and eight further
+prime pairs respectively. We give a corresponding upper
+bound for the total number in Section 10.
+
+Repeatedly choosing a configuration and deleting its five
+or nine pairs leaves fewer than $\delta M$ pairs when
+no more can be chosen. Indeed the theorem applies to the
+remaining set at each step. For $|A|$ below $\delta M$
+the conclusion about roots can be vacuous. We assume no
+pointwise lower bound on $|P|$.
+
+\nextpage{Choosing the multipliers}
+
+We first describe the local selection. Write
+\[
+ \nu_\ell=|\{0,n\bmod\ell\}|,\quad
+ W=8\prod_{3\le\ell\le w}\ell,\quad
+ B_W=W\prod_{\ell\mid W}(1-\nu_\ell/\ell),
+\]
+using primes $\ell$, with $w$ tending to infinity sufficiently
+slowly. Call a class $b\bmod W$ admissible if
+$(b(n-b),W)=1$. There are $B_W$ such classes.
+We will prove that each contains at most $C_\alpha M/B_W$
+members of $P$, uniformly for the choices of $w$ below.
+The implied bound is independent of any fixed auxiliary
+primes that we eventually include.
+
+Choose $k$ distinct primes $\ell\equiv3\bmod4$, $\ell\ge7$,
+for $\mathcal R$. At an admissible class take the columns
+\[
+     v_\ell=\leg b\ell
+          \quad\text{or}\quad
+     v_\ell=\left(\leg b\ell,\leg{n-b}\ell\right)
+\]
+in the small-side or two-side case respectively. We want
+them to generate the full sign group under multiplication.
+Failure requires a nontrivial character of the group to
+take value $+1$ on every column.
+
+For a single coordinate the fraction of local admissible
+classes giving $+1$ is at most
+$(\ell-1)/(2(\ell-2))\le3/5$. For the product of the
+two coordinates it is zero if $\ell\mid n$, since
+$\leg{-1}\ell=-1$. Otherwise
+\[
+              \sum_{u\bmod\ell}\leg{u(n-u)}\ell
+                              =-\leg{-1}\ell=1 .
+\]
+For example, on $u\ne0$ substitute $n/u-1$ in the symbol.
+This gives the same upper bound $3/5$.
+
+\nextpage{All sign choices on the triples}
+
+By the Chinese remainder theorem the proportion of
+admissible classes failing to generate is at most
+$3(3/5)^k$. Thus we can fix $k$ so large that the failed
+classes contain fewer than $\delta M/4$ small primes in
+$P$, by the asserted local bound. On a good class take
+$r$ giving the negative sign, or $r,s$ giving a basis of
+the two-dimensional sign group. This choice is fixed
+throughout the class.
+
+Suppose all small entries of (26) are in the class.
+For any three primes $a,b',c$ congruent to $1\bmod8$ in
+arithmetic progression, the signs within the triple are
+all
+\[
+                           \leg{b'-a}{a}.
+\]
+Indeed the comparison to $c$ from $a$ adds a factor
+$\leg2a=1$. For the comparison at the middle prime, use
+$c\equiv-a\bmod b'$, $\leg{-1}{b'}=1$ and reciprocity.
+The same argument works in decreasing order.
+
+Consequently, in the two-side case, the two signs at
+multiplier $e$ are
+\[
+        \left(\leg Dp,\leg Dq\right)
+                        \prod_{\ell\mid e}v_\ell .             \tag{27}
+\]
+Both $p,q$ are $1\bmod8$ and reciprocity gives the formula
+also for the factor $\ell$ of $e$. The signs for $D$ are
+nonzero because the triple with $e=1$ consists of distinct
+primes on each side. The products in (27) run through the
+entire group. For the small side alone, use just the first
+coordinate. This proves the sign requirement for every
+such configuration.
+
+It remains to find sufficiently many configurations in
+the good classes. We do this directly with the specified
+five or nine indices, avoiding any loss from the length
+of an interval that contains them.

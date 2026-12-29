@@ -405,3 +405,11 @@ roots = [
 name = "RoughSubsets"
 srcDir = "paper/rough-subsets/checks"
 roots = ["CrossMiddle", "CrossRect", "Envelope"]
+
+[[lean_lib]]
+name = "PrimePatterns"
+srcDir = "paper/prime-patterns/checks"
+roots = [
+  "SymbolBlocks", "SymbolChoice", "SymbolInsertion", "SymbolMask", "SymbolShifts",
+  "FanTriangle", "FanMultiplier", "FanEdges", "FanColor", "FanOdd"
+]

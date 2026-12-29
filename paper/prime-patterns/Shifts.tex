@@ -1,0 +1,113 @@
+\newpage
+\head{4}{Differencing by short periods}
+
+From now on fix $0<\alpha\le\beta<1$. Exponents for power
+savings may decrease from one estimate to the next and will
+depend only on these two parameters. Here is the
+character-sum bound needed below. Only one part of the
+period will have to support a character with cancellation.
+
+\begin{lem}\label{shift}
+Let $R$ be odd and squarefree with
+$X^{\alpha/2}\le R\le 4X^\beta$. Let $P$ be a monic integral
+linear polynomial or a product of two such polynomials.
+In the second case suppose the difference of their roots is
+coprime to $R$. Let $g_1,\ldots,g_k$, $0\le k\le8$, be
+real functions on $\Z$, bounded in absolute value by one,
+with respective periods $Q_i\le32X^\beta$ coprime to $R$.
+For any integer interval $I$ with at most $3X$ elements,
+\[
+       \sum_{u\in I}\chi_R(P(u))\prod_{i=1}^k g_i(u)
+                                     \ll X^{1-\eta}           \tag{10}
+\]
+for some $\eta>0$. The periods $Q_i$ need not be pairwise
+coprime.
+\end{lem}
+
+The saving can be small. The advantage for the application
+is that the shifts in the two factors of $P$ can depend on
+the summands being compared. The other functions can even
+record local exclusions at primes where two or more of
+our factors coincide.
+
+We use the classical Weil bound in the following form.
+For an odd prime $v$ and a product $F$ of $d\ge1$ distinct
+monic linear factors modulo $v$,
+\[
+                 \left|\sum_{u\bmod v}\chi_v(F(u))\right|
+                           \le (d-1)\sqrt v .
+\]
+See \cite[Section 4.1]{weil}. A bound with any constant
+depending only on $d$ would suffice.
+
+\nextpage{Two independent translations}
+
+Set $H=\lfloor X^{(1-\beta)/3}\rfloor$.
+Consider one factor $g$ of period $Q$, and write the other
+factors as $f$, set to zero off $I$. Let $B$ be the interval
+spanned by $I-hQ$ for $1\le h\le H$. For large $X$ this
+has size at most $4X$. With $\EE_h$ denoting the average
+over these shifts,
+\[
+ \sum_{x\in I}g(x)f(x)=\sum_{u\in B}g(u)\,\EE_h f(u+hQ).
+\]
+Cauchy--Schwarz and expansion give
+\[
+ \left|X^{-1}\sum_{x\in I}g(x)f(x)\right|^2
+ \le 4\,\EE_{h,h'}
+      \left|X^{-1}\sum_{u\in B} f(u+hQ)f(u+h'Q)\right|.      \tag{11}
+\]
+The two shifts are independent. The sum on the right can
+be restricted to $(I-hQ)\cap(I-h'Q)$, again an interval
+of size at most $3X$.
+
+Every remaining periodic factor becomes a product of
+translates with the same period. Thus we can repeat (11)
+and use Jensen's inequality. The $2^k$-th power of the
+absolute value in (10), after normalization by $X$, is
+bounded by a constant times the expectation of the absolute
+value of
+\[
+ \frac1X\sum_{u\in I'}\chi_R\left(
+   \prod_{\omega\in\{0,1\}^k}
+         P\Big(u+\sum_{i=1}^k h_{i,\omega_i} Q_i\Big)
+                         \right),                            \tag{12}
+\]
+with $2k$ independent uniform shifts $h_{i,b}\in[1,H]$.
+The interval $I'$ may depend on all the shifts. Its size
+is at most $3X$. We allow $I'$ to be empty.
+
+\nextpage{Exceptional coincidences of roots}
+
+The polynomial in (12) has at most $512$ labelled roots.
+For two different labels write $D$ for their difference.
+If the translate labels agree, the original roots differ by
+a unit modulo $R$. Otherwise one of the independent shift
+variables enters $D$ with coefficient $\pm Q_i$ coprime to
+$R$. For each divisor $d$ of $R$, fixing all other shifts
+leaves one class modulo $d$ that gives $d\mid D$. Thus
+for $\nu=2^{-20}$,
+\[
+       \Prb\big((D,R)>R^\nu\big)
+                     \le\tau(R)\big(R^{-\nu}+1/H\big).
+\]
+This also covers $D=0$. By the union bound and
+$\tau(R)=X^{o(1)}$, outside probability $O(X^{-\eta_1})$
+for some $\eta_1>0$, the product of these greatest common
+divisors over the pairs of labels is at most $R^{1/2}$.
+
+As $R$ is squarefree, the product of the primes dividing
+$R$ at which all the roots are distinct is then at least
+$R^{1/2}$. Apply the Weil bound there, and the trivial bound
+at the remaining primes. By the Chinese remainder theorem
+a complete average modulo $R$ has size at most
+\[
+                   512^{\omega(R)} R^{-1/4},
+\]
+where $\omega(R)$ counts distinct prime factors.
+The factor $512^{\omega(R)}$ is $X^{o(1)}$ by the divisor
+bound. For an arbitrary $I'$ we use at most one incomplete
+period, at cost $O(R/X)$ in (12). In the exceptional cases
+bound (12) by $3$. Each contribution to the expectation
+therefore saves a power of $X$. Taking the $2^k$-th root
+proves Lemma~\ref{shift}. \hfill$\square$

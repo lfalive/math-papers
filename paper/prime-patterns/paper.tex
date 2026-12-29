@@ -1,0 +1,283 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=30mm,right=30mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Prescribing all Legendre symbols among Goldbach summands},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace QUADRATIC CHARACTERS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.48}
+\setlength{\parskip}{7pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\R/\Z}}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\XL}{X L^{-A}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tht}{\vartheta}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\tv}{\mathcal V}
+\newcommand{\PhiW}{\varphi(W)}
+\newcommand{\uni}{\mathrm{unif}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\modu}{\mathcal M}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\sgn}{\mathrm{sgn}}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+Prescribing all Legendre symbols\\
+among Goldbach summands\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+For almost every even $n$ of size $X$ we count systems of
+$s\le c\log X$ representations of $n$ by two primes with
+arbitrary quadratic residue conditions among all $2s$ summands.
+The primes are distinct. Choose the direction and the sign of
+one Legendre symbol for each unordered pair of primes.
+Every pattern occurs with relative frequency asymptotic to
+$2^{-\binom{2s}2}$. The same exceptional set works for every
+pattern. We can change the sum and the scale of the smaller
+prime from one position to the next.
+
+The smaller summand lies in a dyadic interval at a power
+of $X$ with exponent between $1/15$ and $1$, and is $1$ modulo
+four. Above exponent $1/6$ the count has an explicit main term
+and arbitrary logarithmic precision. For partial patterns of
+bounded logarithmic degree we can use nearly all the available
+representations of a single target. We prove these results
+using fourth traces of symbol matrices, repeated differencing
+by periods and estimates for the ratio of two successive
+counts. A further result gives monochromatic arithmetic
+progressions with a common first pair and every combination
+of signs along their two sides. With the second prime
+replaced by a product of at most two primes, prescribed
+adjacent signs on both sides are possible for every
+sufficiently large even target.
+
+{\small\sffamily\color{sea}
+\hyperref[full]{Main theorem, p.~\pageref*{full}}\quad
+\hyperref[local]{Insertion, p.~\pageref*{local}}\quad
+\hyperref[trace]{Four symbols, p.~\pageref*{trace}}\quad
+\hyperref[near]{Coverage, p.~\pageref*{near}}}
+
+\head{1}{Signs within and between representations}
+
+The \hyperref[full]{prime-pair theorem} has an exceptional
+set. The \hyperref[chen]{result for almost primes,
+p.~\pageref*{chen}}, is pointwise and uses Jacobi symbols.
+
+\nextpage{The counting problem}
+\label{full}
+
+Write $L=\log X$. Fix $1/15<\alpha\le\beta<1$ and
+$K\ge0$. Choose any collection $\HH$ of at most $L^K$ pairs
+$(a,Y)$ with
+\[
+      a\in 2\Z,\qquad |a|\le X^\beta,\qquad
+                    X^\alpha\le Y\le X^\beta .
+\]
+For an even integer $n\in[X,2X]$, choose an ordered list
+$(a_i,Y_i)\in\HH$ for $1\le i\le s$, allowing repetitions.
+Let $m_i=n+a_i$ and put
+\[
+ \PP(m,Y)=\{(p,q):p+q=m,\ p,q\ \text{prime},\
+                  Y/2<p\le Y,\ p\equiv1\bmod4\}.
+\]
+Let $P_i=|\PP(m_i,Y_i)|$. We count ordered choices
+$(p_i,q_i)\in\PP(m_i,Y_i)$ with all $2s$ primes distinct.
+On every unordered pair of the $2s$ slots choose one
+direction and specify the Legendre symbol in that direction
+as $+1$ or $-1$. Write $N$ for the count.
+
+\begin{thm}\label{main}
+There are $c,\eta>0$ depending only on $\alpha,\beta$ such
+that for every $A>0$, outside $O(XL^{-A})$ even $n$,
+simultaneously for all lists with $1\le s\le cL$ and
+all specifications,
+\[
+ \boxed{\quad N=\big(1+O(X^{-\eta})\big)\,
+                 2^{-\binom{2s}2}\prod_{i=1}^s P_i .\quad}
+ \tag{1}
+\]
+Here $P_i\gg \Sg(m_i)Y_i/L^2$ with the full binary Goldbach
+singular series $\Sg$. For $\alpha>1/6$ one may replace
+$P_i$ in (1) by
+\[
+          \frac{\Sg(m_i)}{2\log m_i}
+                     \int_{Y_i/2}^{Y_i}\frac{dt}{\log t}       \tag{2}
+\]
+at the cost of using relative error $O(L^{-A})$.
+\end{thm}
+
+Constants in these estimates may depend on the fixed
+parameters, including $K,A$. The exceptional set may
+depend on $\HH$.
+
+\nextpage{Examples and limits of the statement}
+
+For one target $n\equiv2\bmod4$, both primes of each
+representation are $1\bmod4$. Quadratic reciprocity makes
+each sign independent of its direction, so the specification
+can be any labelled simple graph on $2s$ vertices. An edge
+means a quadratic residue and a missing edge a nonresidue.
+We have specified in advance a matching of the vertices
+into pairs whose sums must be equal to $n$.
+
+For $n\equiv0\bmod4$, all the larger primes are
+$3\bmod4$. Reversing a comparison between two of them
+reverses the prescribed sign. Throughout, one direction
+per unordered pair is essential.
+
+For example, one may take at every position the same
+$Y=X^{1/5}$ or use successive powers of two between
+$X^{1/5}$ and $X^{3/4}$. For the latter application take
+$\HH$ to contain all those scales paired with zero.
+One may also select any $O(\log X)$ even shifts of size
+at most $X^{3/4}$ and use their Cartesian product with the
+scales. The conclusion permits all choices from this
+collection after $n$ is given.
+
+For even $m$ our normalization is
+\[
+ \Sg(m)=2\prod_{\ell>2}
+              \left(1-\frac1{(\ell-1)^2}\right)
+                \prod_{\substack{\ell\mid m\\\ell>2}}
+                          \frac{\ell-1}{\ell-2},
+\]
+with products over primes. It is bounded away from zero.
+The extra factor $1/2$ in (2) comes from selecting one
+class modulo four for the small prime.
+
+Theorem~\ref{main} is unconditional. It allows an exceptional
+set of targets and does not settle the binary Goldbach
+conjecture. The proof needs an interval of small primes
+shorter than $X$ by a fixed power. We do not obtain (1)
+for two prescribed central summands of size comparable to $X$.
+
+\nextpage{Where the sign estimates apply}
+
+\textbf{Within one representation.}
+An estimate for a matrix supported near its diagonal shows
+that the two possible signs occur equally often up to a power
+saving on the scale $Y$. The fourth trace controls this
+matrix on short blocks, a step needed even when $Y$ is much
+smaller than $\sqrt X$.
+
+\textbf{Between two representations.}
+We expand the indicator for four specified signs into
+sixteen terms. The constant term describes unconstrained
+choices. We give a uniform operator bound for every other
+term that saves a power relative to the geometric mean of
+the lengths of the two intervals. We average over the
+common base $n$ while keeping the difference of the two
+target sums fixed. This includes difference zero.
+
+\textbf{Counting with exclusions.}
+A local estimate compares the number of choices before and
+after inserting one position. It applies to different lists
+of candidates with possible overlaps, and it retains the
+requirement that the selected pairs use distinct primes.
+This permits the number of specified comparisons incident
+with a pair to grow logarithmically. With suitably sparse
+specifications even a list of almost the entire set of
+available representations can be filled.
+
+\textbf{A separate source of pairs.}
+The sign estimates save powers for every $0<\alpha\le\beta<1$.
+The threshold $1/15$ enters only when ensuring that
+enough pairs are present. For any $\alpha>0$ the proof
+gives (1) for all lists with
+$P_i\ge Y_i X^{-\eta_0}$, for some $\eta_0>0$ depending
+only on $\alpha,\beta$, outside $O(X^{1-\eta_0})$
+base points. The constant $c$ in the size limit can be
+taken small throughout. See p.~\pageref{applysec}.
+
+\nextpage{Relation to previous work}
+
+The quadratic large sieve of Heath-Brown \cite{hb}
+controls individual matrices of Legendre symbols. It suffices
+for one comparison between any two positions, even for
+arbitrary fixed rows and choices of the two summands.
+Products sharing either summand require additional estimates.
+We use averaging and a form of the $q$-analogue of van der
+Corput differencing. For the method of differencing by
+factors of a modulus, see Irving \cite{irv} and the references
+there to Graham and Ringrose.
+
+For the role of a spectral bound in counting copies of
+a fixed graph in subsets of a regular graph, see the result
+of Alon in Krivelevich and Sudakov \cite[Theorem 4.10]{ks}.
+We need different rectangular matrices on different edges.
+Our insertion ratios retain the fraction of candidates
+already used, even when a typical assignment of a long list
+would have many collisions.
+
+For small summands the estimates of Koukoulopoulos
+\cite{kou} have already been applied to Goldbach counts.
+In particular Aquila \cite[Proposition 12]{aq} uses the
+sieve minorant in the proof of \cite[Theorem 1.3]{kou}
+to reach the exponent $1/15$ with arbitrary logarithmic
+savings for the exceptional set. See also the comparisons
+with Karalis and Cleveland in \cite[pp.~3--4]{aq}.
+We adapt this argument for the half-length interval and
+the congruence modulo four. With \cite[Theorem 1.2]{kou}
+we give the main term to arbitrary logarithmic precision
+for exponents above $1/6$.
+
+Our application concerns the simultaneous distribution
+of the entire collection of symbols on the summands,
+including all comparisons across representations whose
+sums have a prescribed difference. No independence
+assumption on primes or on these signs enters the proof.
+
+\input{Insertion.tex}
+\input{Characters.tex}
+\input{Shifts.tex}
+\input{Pairs.tex}
+\input{Supply.tex}
+\input{Applications.tex}
+\input{Progressions.tex}
+\input{Transference.tex}
+\input{Differences.tex}
+\input{TripleCounts.tex}
+\input{Several.tex}
+\input{Chen.tex}
+\input{Verification.tex}
+\input{References.tex}

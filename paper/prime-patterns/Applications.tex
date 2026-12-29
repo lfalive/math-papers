@@ -1,0 +1,110 @@
+\newpage
+\head{8}{Arbitrary prescribed signs}
+\label{applysec}
+
+Apply (15) once for each pair $(a,Y)\in\HH$ with
+$m=n+a$, and Proposition~\ref{all} once for each ordered
+pair of elements of $\HH$ with $h$ the difference of
+the shifts. The union costs a factor at most $L^K+L^{2K}$.
+For some $\xi>0$, outside $O(X^{1-\xi})$ base points,
+we therefore have all the following estimates at once.
+
+At each position retain the candidates with the required
+internal sign. Their number $M_i$ satisfies
+\[
+                    M_i=P_i/2+O(Y_i X^{-\xi}).
+\]
+Every cross-edge matrix has
+\[
+          \|K_{ij}-J_{ij}\|_{\op}
+                            \ll\sqrt{Y_iY_j}\, X^{-\xi}.
+\]
+Both statements also hold for the condition modulo eight
+and the corresponding list sizes, since (13) is uniform
+in the coefficients, and the matrix restrictions are free.
+
+Take $\eta_0<\min(\alpha,\xi)/8$. For every choice with
+$P_i\ge Y_i X^{-\eta_0}$ we have $M_i\ge P_i/3$ for large
+$X$. Thus $\gamma\ll X^{-\xi+\eta_0}$, in the notation of
+Section 2. Up to $s\le cL$ positions we have
+$\Delta\le4(s-1)$. Taking $c>0$ sufficiently small gives
+\[
+                 b=2^\Delta\gamma\ll X^{-\xi/2},
+                 \qquad M_i\gg X^{\alpha-\eta_0}.
+\]
+Apply (4) with $\delta=1/2$. Formula (3) becomes
+\[
+            \big(1+O(X^{-\eta})\big)\,2^{-4\binom s2}
+                              \prod_i(P_i/2)
+\]
+for some $\eta>0$. The exponent counts all
+$4\binom s2+s=\binom{2s}2$ comparisons.
+
+\nextpage{Completing the count}
+
+For $1/15<\alpha\le\beta<1$, apply Proposition~\ref{mass}
+with exponent $A+K+6$, separately at all the parameters
+of $\HH$. The total number of excluded $n$ is
+$O(XL^{-A})$. The lower bounds (21) imply the required
+$P_i\ge Y_i X^{-\eta_0}$ uniformly. Above $1/6$, (22)
+then gives (2). Each relative error is $O(L^{-A-K-4})$
+since the main term is $\gg Y_i/L^2$. Their accumulation
+over $s\le c L$ is within the claimed error. This proves
+Theorem~\ref{main}. \hfill$\square$
+
+For the version modulo eight, (2) has denominator
+$4\log m_i$. The same argument works with either residue
+condition chosen separately at each position. Unspecified
+comparisons are also allowed. Summing the asymptotic counts
+over all completions preserves the relative error since
+the bound for that error is uniform and the counts are
+nonnegative. The factor $2^{-\binom{2s}2}$ becomes $2^{-e}$
+where $e$ counts only the comparisons that were retained.
+
+The restriction to $\HH$ before counting base points allows
+shifts much larger than some of the intervals of small
+primes. For example, when $Y_i=X^{1/5}$ and the common
+base has size $X$, we may compare pairs of sums differing
+by order $X^{9/10}$. What matters in (20) is the length
+of the interval in which $r$ ranges as a single summand
+varies. The differencing bound also needs all the periods
+to be shorter by a power than the interval in the common
+base. These requirements are compatible here.
+
+\nextpage{Using nearly every available pair}
+\label{near}
+
+For each of the good targets with parameters $(a,Y)$
+in the preceding proof, let $M_+,M_-$ count its two
+classes of candidates in (15). They are each $\gg Y/L^2$.
+
+\begin{cor}\label{fullness}
+There exist $c_2,c_3>0$ depending only on $\alpha,\beta$
+such that the following assignments are always possible.
+Specify signs within $s_+$ positive and $s_-$ negative
+positions of this single target, in any order, where
+\[
+      0\le s_\sigma\le M_\sigma-\lceil Y X^{-c_2}\rceil
+                        \quad(\sigma\in\{+,-\}).
+\]
+On the slots in different positions prescribe any
+comparisons, at most one per unordered pair of slots, so
+that each position is incident with at most $c_3\log X$
+such comparisons in total. Then one can fill all positions
+with distinct primes meeting every requirement.
+\end{cor}
+
+The lists are the two disjoint classes of a common
+representation set. Restriction of each matrix to its
+two indicated classes costs nothing. Choose $c_3$ so
+that $b\ll X^{-\xi/2}$ as above. Take
+$0<c_2<\min(\alpha,\xi/4)$.
+At any insertion, the available fraction in either class
+is at least $\delta=X^{-c_2}$ since $M_\sigma\le Y$.
+For large $X$ this gives $b\le\delta^{3/2}/16$, so the
+last form of (4) applies. \hfill$\square$
+
+The $\lceil Y X^{-c_2}\rceil$ unused candidates in
+each class are a sufficient reserve. Thus one may use all
+but $O(Y X^{-c_2})$ candidates of each sign. We do not
+obtain a spanning result with zero reserve.

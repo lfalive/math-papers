@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "For the mathematical results please cite the preprint. See VERSIONS.md for public PDF dates."
+type: dataset
+version: "1"
+date-released: 2026-12-30
+title: "Manuscript and checks for Prescribing all Legendre symbols among Goldbach summands"
+authors:
+  - name: "lfalive"
+keywords:
+  - "Goldbach representations"
+  - "quadratic characters"
+  - "singular series"
+  - "arithmetic progressions"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Prescribing all Legendre symbols among Goldbach summands"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-patterns/paper.pdf"

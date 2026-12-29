@@ -1,0 +1,115 @@
+\newpage
+\head{13}{Comparisons between configurations}
+\label{manygroups}
+
+One can require the progressions of Section 9 while
+controlling every comparison between different
+configurations, at the price of using a fixed number of
+groups and repeating the same four tests between two groups.
+
+\begin{thm}\label{combine}
+In Theorem~\ref{main} fix the number $g$ of positions,
+now called groups, and the number $C$ of colours.
+Use small primes $1\bmod8$. Put
+$\rho_i=\Sg(m_i)/L^2$. At each group do the following.
+\begin{itemize}
+\item Choose a sign within the individual prime pairs,
+the same throughout the group, and colour the pairs with
+$C$ colours.
+\item Require one monochromatic five-pair configuration
+of Theorem~\ref{triples}, one of its nine-pair configurations
+when $m_i\equiv2\bmod8$, or one triple with prescribed
+side signs as in Theorem~\ref{natural}. Let $k_i=5,9$ or $3$.
+\end{itemize}
+Between each two groups choose any directions and signs
+for all four comparisons in (16). They must hold for
+every pair from the first group against every pair from
+the second. Require every prime slot to be distinct,
+counting the common first pair of each group only once.
+
+There is a fixed finite set of permitted auxiliary primes
+for which the number of ordered choices of the configurations
+is
+\[
+                         \asymp\prod_{i=1}^g Y_i^2\rho_i^{k_i}.
+                                                               \tag{41}
+\]
+All specifications, including colourings, are allowed
+simultaneously outside $O(XL^{-A})$ even base points.
+The constants may also depend on $g,C$.
+\end{thm}
+
+We count the multipliers, first pairs and differences.
+The colours need agree only inside each group.
+Coincidence of the target sums, even of all $g$ sums, is
+allowed.
+
+\nextpage{Sampling one pair per group}
+
+Use the good base points of the proof in Section 8.
+By (15) and (21) each starting list, after the internal
+sign requirement, has size at least a fixed positive
+multiple of $\rho_iY_i$. The results of Sections 9--12
+apply since $m_i\asymp X$ and $Y_i\le X^\beta$.
+One can equivalently rescale $X$ by a bounded factor and
+slightly decrease the fixed lower exponent for $Y_i$.
+
+Suppose a group $i$ is to be filled and all current lists
+$A_j$, $j\ge i$, still have size at least
+$\lambda \rho_jY_j$ for fixed $\lambda>0$. Write
+$S_i=Y_i^2\rho_i^{k_i}$. Sample independently one pair
+from each later list. With probability $1-o(1)$, at least
+$32^{-(g-i)}|A_i|$ members of $A_i$ are compatible with
+all the sampled choices.
+
+Indeed, for a current subset $U$ of $A_i$ of size
+$\gg\rho_iY_i$, let $V$ consist of choices at the next
+list $A_j$ compatible with fewer than $|U|/32$ members of
+$U$. Then the sum of $K_{ij}$ over $U\times V$ is at
+most $|U||V|/2$, while the sum of $J_{ij}$ there is at
+least $(|U|-2)|V|$. By (17),
+\[
+            |U||V|\ll \sqrt{Y_iY_j}\,X^{-\xi}\sqrt{|U||V|}.
+\]
+Hence $|V|/|A_j|=o(1)$ uniformly in the remaining subset
+$U$. Apply this successively for the fixed number of later
+groups, conditioning on all previous samples.
+
+\nextpage{Returning to whole configurations}
+
+For every successful tuple of samples the common compatible
+subset of $A_i$ has positive density on scale $\rho_iY_i$.
+Choose $\delta$ in Theorem~\ref{triples} or Theorem~\ref{natural} smaller than half
+the guaranteed density. Counting roots and then differences
+gives at least $c_5 S_i$ compatible configurations inside
+this subset, with $c_5>0$ fixed. The number in the whole
+list is at most $C_5 S_i$ by (29), using the finite
+set of auxiliary primes chosen at this step.
+
+Count incidences of configurations with sampled tuples.
+Some constant times $S_i$ configurations are compatible
+with at least a fixed positive fraction of all tuples.
+Indeed their probabilities sum to at least $c_5 S_i/2$,
+and those with probability below $c_5/(4C_5)$ contribute
+at most $c_5 S_i/4$. For each remaining configuration and
+each later list, the fraction of pairs compatible with its
+entire set of vertices is at least $c_5/(4C_5)$, by taking
+a marginal of the uniform product measure.
+
+Choose any such configuration and restrict each later list
+to the corresponding compatible subset. This maintains a
+fixed positive lower density with a possibly smaller
+constant. Repeat the argument. At the final group the
+tuple of samples is empty and the root theorem applies
+directly. There are only $g$ steps, so we can take the
+union of the finitely many auxiliary prime sets used for
+the successive guaranteed densities and possible shapes.
+This order of choices keeps the constants independent of
+the lists, base point and colouring. Multiplying the lower
+bounds, and using (29) independently for the upper bounds,
+proves (41). \hfill$\square$
+
+The argument also applies if one uses any initial sublists
+of fixed positive density on the scales $\rho_iY_i$ after
+imposing the internal sign. No comparisons are required
+between unrelated triples of the same group.

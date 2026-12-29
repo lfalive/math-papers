@@ -1,0 +1,171 @@
+\newpage
+\head{2}{A local estimate for inserting one pair}
+\label{local}
+
+At each position $i\in[s]=\{1,\ldots,s\}$ take a list
+$\A_i$ of $m_i\ge M>0$ ordered pairs of distinct objects.
+Here $m_i$ denotes a list size for this section. Assume
+each object occurs at most once in each list.
+Between positions $i,j$ let $J_{ij}$ be the $m_i$ by $m_j$
+indicator matrix for no common object.
+For Goldbach pairs each list may come from a different
+target sum. A list has the required property if the pairs sum
+to its target and it contains at most one ordering per pair.
+
+On an edge $e=ij$ let $h_e\ge1$ count the comparisons to be
+made. Let $K_{ij}$ be $2^{h_e}$ times the indicator that all
+these comparisons hold and that the pairs have no common
+object. Without an edge put $h_e=0$ and $K_{ij}=J_{ij}$.
+All edges here are undirected, with the transpose used
+when exchanging their ends. The tests on an edge may
+themselves have directions.
+
+In unnormalized Euclidean norms set
+\begin{align*}
+ \gamma&=\max_{e=ij}\frac{\|K_{ij}-J_{ij}\|_{\op}}
+                                  {\sqrt{m_i m_j}},&
+ \Delta&=\max_i\sum_{e\ni i} h_e,&
+ b&=2^\Delta\gamma .
+\end{align*}
+Take $\gamma=0$ when there are no edges.
+For $U\subseteq[s]$ write
+\[
+ D(U)=\EE\prod_{\substack{i<j\\i,j\in U}} K_{ij}(x_i,x_j),
+ \qquad D(\varnothing)=1,
+\]
+with independent uniform $x_i\in\A_i$. The number of valid
+assignments on $[s]$ is
+\[
+            2^{-\sum_e h_e}\left(\prod_i m_i\right) D([s]).
+                                                               \tag{3}
+\]
+We will also use this notation for subgraphs. Deleting
+an edge replaces its matrix by $J_{ij}$, preserving the
+exclusion of repeated objects.
+
+\nextpage{Two forms of the ratio estimate}
+
+Let $t=|U|$ and denote deletion of a vertex by $U-i$.
+The statements below apply to every subgraph as well as
+to the given graph, using the original upper bounds for
+$\gamma,\Delta$.
+
+\begin{thm}\label{ratios}
+Suppose that for some $0<\delta\le1$,
+\[
+       \frac{2(s-1)}M\le1-\delta,\qquad
+                      b\le\delta^{3/2}/16 .
+\]
+Then every $D(U)$ is positive, and for $i\in U$,
+\[
+  1-\frac{2(t-1)}M-\frac{4b}{\sqrt\delta}
+       \le\frac{D(U)}{D(U-i)}
+       \le 1+\frac{4b}{\sqrt\delta}.                           \tag{4}
+\]
+More generally the same holds if $1-2(t-1)/M$ is replaced
+throughout by any lower bound $\ell_t\ge\delta$ on the
+fraction left at the inserted position by the other $t-1$
+pairs, whenever they are mutually disjoint.
+
+Suppose now that the lists agree as sets of unordered
+pairs, each of size $M$. Put $r_t=1-(t-1)/M$. If $s\le M$
+and $r_s\ge12b$, every $D(U)$ is positive and
+\[
+                 \left|\frac{D(U)}{D(U-i)}-r_t\right|
+                                      \le 4b.                 \tag{5}
+\]
+\end{thm}
+
+In the first case of (4) we have
+\[
+        D([s])=\exp\big(O_\delta(sb+s^2/M)\big).
+\]
+In the common-list case (3) becomes
+\[
+    2^{-\sum_e h_e}(M)_s
+      \exp\left(O\left(bM\sum_{k=M-s+1}^M\frac1k\right)\right),
+                                                               \tag{6}
+\]
+where $(M)_s=M(M-1)\cdots(M-s+1)$. Both follow by
+multiplying the ratios, taking logarithms on intervals
+bounded away from zero after division by $1$ or $r_t$.
+
+\nextpage{Deleting one edge}
+
+To prove the theorem, fix $U$ and a current graph on it.
+Let $D'$ result from deleting the edge $ij$ of weight $h$.
+Write $d,d'$ for the current weighted degrees at $i,j$.
+We claim
+\[
+ |D(U)-D'(U)|\le
+    \gamma\,2^{(d+d')/2-h}\sqrt{D(U-i)D(U-j)} .                \tag{7}
+\]
+Here $\gamma$ from the original graph bounds the corresponding
+quantity for every intermediate graph.
+
+Fix the other choices. Write $F$ for the product of factors
+that use neither $i$ nor $j$. Write $f_i(x_i),f_j(x_j)$
+for the products of the incident factors other than the
+one on $ij$. Every factor of weight $w$ is either $0$
+or $2^w$, so
+\[
+           f_i^2=2^{d-h}f_i,\qquad f_j^2=2^{d'-h}f_j.
+\]
+The conditional difference before multiplication by $F$
+has absolute value at most
+\begin{align*}
+  \frac{\|K_{ij}-J_{ij}\|_{\op}}{m_i m_j}
+                      \|f_i\|_2\|f_j\|_2
+       &\le\gamma\,2^{(d+d')/2-h}
+         \sqrt{(\EE_i f_i)(\EE_j f_j)} .
+\end{align*}
+The norms are sums of squares under the square root, while
+$\EE_i,\EE_j$ are averages on the indicated lists.
+Multiply by $F\ge0$ and use Cauchy--Schwarz in the other
+choices. The expectations of $F\EE_i f_i$ and $F\EE_j f_j$
+are precisely $D(U-j)$ and $D(U-i)$. This gives (7).
+
+The significant point for the induction is that a change to
+an edge incident with $i$ leaves $D(U-i)$ fixed. We need
+only a local comparison with $D(U-j)$ each time we
+remove such an edge.
+
+\nextpage{Induction on the number of positions}
+
+Prove both positivity and the ratio bounds by induction on
+$t$, simultaneously for all subgraphs. The empty product
+is one. Fix $i\in U$. Remove its incident edges in any
+order. For each intermediate graph, induction gives
+\[
+       \frac{D(U-j)}{D(U-i)}
+       =\frac{D(U-j)/D(U-i-j)}{D(U-i)/D(U-i-j)}
+       \le R^2
+\]
+when another edge $ij$ is present.
+In (4) take $R=2/\sqrt\delta$, since $4b/\sqrt\delta\le
+\delta/4$. In (5) take $R=2$, since
+$r_{t-1}\ge r_s\ge12b$ and $r_s>0$.
+The induction applies to the current graph on deletion of
+either vertex.
+
+Divide (7) by the fixed $D(U-i)$. At the $(k+1)$-st deletion
+we have $d\le\Delta-k$, $d'\le\Delta$ and $h\ge1$. Thus the
+sum of the bounds for the changes is at most
+\[
+       R\gamma\, 2^{\Delta-1}\sum_{k\ge0}2^{-k/2}
+                 \le 2Rb .
+\]
+For $t=1$ the sum is empty. Once these edges are removed,
+only the requirement of disjointness remains at $i$.
+For any valid assignment to the other positions, at most
+$2(t-1)$ candidates are excluded at $i$. For a common list
+exactly $t-1$ candidates are excluded. This gives the claimed
+bounds, also for a general $\ell_t$. The lower bounds are
+positive, completing the induction. \hfill$\square$
+
+For a partition of a common list into classes, if a position
+must use class $a$ of size $M_a$ and there are at most $s_a$
+such positions, the available fraction is at least
+$1-(s_a-1)/M_a$. Taking the minimum over the classes in
+use gives an admissible constant $\ell_t$ for (4).
+This will permit nearly full use of two disjoint lists.

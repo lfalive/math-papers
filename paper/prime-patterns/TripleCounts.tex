@@ -1,0 +1,344 @@
+\newpage
+\head{12}{Counting triples of each sign}
+\label{individual}
+
+Theorem~\ref{triples} prescribes relations between the
+differences used for different signs. Dropping these
+relations gives a larger count for each individual sign.
+We keep the notation $P,M,\rho$ from Section 9.
+
+\begin{thm}\label{natural}
+Fix $\alpha,\delta,C$ as in Theorem~\ref{triples}.
+In any $C$-colouring of any $A\subseteq P$, except for
+fewer than $\delta M$ roots $p\in A$, each prescribed
+small-side sign occurs on a monochromatic triple
+\[
+                     p,\ p+D,\ p+2D\in A
+\]
+for at least $c_6Y\rho^2$ positive integers $D$ and at
+least $c_6Y\rho^2$ negative integers $D$. When
+$n\equiv2\bmod8$, one can simultaneously prescribe a
+large-side sign, with the same conclusion.
+Here $c_6>0$ depends only on the fixed parameters.
+\end{thm}
+
+It suffices to show that each uncoloured $A$ of size
+at least $\lambda M$, for fixed $\lambda>0$, contains
+$\gg_{\alpha,\lambda}Y^2\rho^3$ distinct increasing
+triples with any one allowed prescription. This matches
+(29). Indeed, if the theorem fails, partition the bad roots
+by a deficient prescription, a direction and a colour.
+One class has size at least $\delta M/(8C)$. Apply the
+uncoloured assertion to that class alone. Counting by
+the smallest or the largest prime, as required, gives
+at most $|P|c_6Y\rho^2$ such triples, a contradiction
+for sufficiently small $c_6$. Reversing a triple
+preserves its signs. The argument uses that every term
+of the counted triple belongs to the same class of
+deficient roots.
+
+\nextpage{Many choices of auxiliary primes}
+
+Fix such an uncoloured $A$. Put $m=2$ in the small-side
+case and $m=4$ for two sides. Use all powers of two $R$
+with $L^{20}\le R\le L^{40}/2$. Let $\T_R$ consist of
+the primes $3\bmod4$ in $[R,2R)$, and
+$T_R=|\T_R|\asymp R/\log R$. These intervals are disjoint.
+For $\ell\in\T_R$ let $v_\ell(p)$ be the column of
+Section 9 with $b=p$.
+
+For each $R$, apart from $o(M)$ integers $p$ in $(Y/2,Y]$,
+each possible sign column has frequency
+$(1/m+o(1))T_R$, uniformly in $n,R$. To prove this, omit
+the $O(L/\log R)$ primes in $\T_R$ dividing $n$.
+For each nontrivial sign character use the corresponding
+symbol or product of symbols, with zeros retained.
+Its mean modulo $\ell$ is zero in the single-coordinate
+case and $1/\ell$ for the product, as in Section 9.
+Subtract these means. Functions for two distinct $\ell$
+are orthogonal over a full joint period. Thus the sum over
+$p$ of the square of their centred sum is
+\[
+                     \ll YT_R+R^2T_R^2 .
+\]
+At threshold $T_R/L$ the exceptional count is
+$O(Y L^2/T_R+L^2R^2)=o(M)$. At each $p$ only
+$O(L/\log R)$ columns have a zero, so orthogonality of
+the characters on the sign group proves the assertion.
+
+Fix an ordering of the $m$ possible columns. For an
+ordered tuple $\vec t$ of $m$ distinct primes from
+$\T_R$, let $A_{\vec t}$ consist of $p\in A$ for
+which $v_{t_i}(p)$ gives this ordering. Counting first
+by $p$, then using $|P|\ll M$, gives
+$\gg_\lambda T_R^m$ tuples with
+$|A_{\vec t}|\gg_\lambda M$.
+
+\nextpage{A lower bound with varying indices}
+
+For each tuple write
+\[
+    \mathcal D_{\vec t}=\{0,t_1,2t_1,\ldots,t_m,2t_m\},
+              \qquad k=2m+1 .
+\]
+We claim that at each $R$ there are
+\[
+              \gg_{\alpha,\lambda} T_R^m\frac{Y^2}R\rho^k      \tag{33}
+\]
+choices $(\vec t,p,d)$ with $0\ne d\in\Z$ and
+$p+a d\in A_{\vec t}$ for every $a\in\mathcal D_{\vec t}$.
+
+Suppose along a sequence $X\to\infty$ the count is at most
+$\eps_X T_R^m Y^2\rho^k/R$ with $\eps_X\to0$.
+Take $w\to\infty$ so slowly that $w\le\log\log X$,
+$W=L^{o(1)}$ and $\eps_X W^2=o(1)$. For each of the tuples
+with the guaranteed density select an admissible class
+$b\bmod W$ containing $\gg_\lambda M/B_W$ points of
+$A_{\vec t}$. Write
+\[
+             Z=Y/W,\quad F=\lfloor Z/R\rfloor,\quad
+             J=\frac{(\gamma\log F)^2}{c_\chi C_W}.
+\]
+Here $F$ need not be prime. Use the same square weight
+$\nu_b$ as in Section 10 on all integers, with divisor
+cutoff $F^\gamma$. Choose $\gamma$ small in terms of $k$.
+We have
+\[
+   g(u)=J\indicator_{Wu+b\in A_{\vec t}}\le\nu_b(u),
+     \qquad\sum_u g(u)\gg_{\alpha,\lambda} Z,\qquad J\ll1/\rho .
+\]
+Indeed $J\asymp B_W/(W\rho)$ and $B_W\le W$.
+The function $g$ is supported on $[0,Z]$.
+We use the relative hypergraph removal lemma
+\cite[Theorem 2.12]{cfz} on an integer box, so no
+constant in the removal step depends on the coefficients.
+
+\nextpage{Linear forms in an integer box}
+
+List the elements of $\mathcal D_{\vec t}$ as $a_i$.
+On the $k$-fold product of $[-F,F]\cap\Z$ take the same
+faces as in Section 11. At integer translate $v$, put
+\[
+                   \psi_i=v+\sum_{j\ne i}(a_j-a_i)x_j .
+\]
+For all but $o(T_R^m)$ tuples the weights $\nu_b(\psi_i)$
+satisfy the hypergraph linear forms condition uniformly
+in $v,b$. We give the changes to (28).
+
+After each coordinate is copied twice, distinct forms
+remain nonproportional modulo primes not dividing
+$\Delta=\prod_{i<j}|a_i-a_j|$, by their distinct supports.
+Even at a prime dividing $\Delta$, each form has some
+coefficient nonzero modulo that prime, since the $a_i$
+include zero and distinct primes. Thus for $\ell>w$
+dividing $\Delta$, even without rank two, the probability
+of one or more hits is $O_k(1/\ell)$ and the Euler factor
+after removing the zeta factors is $1+O_k(1/\ell)$.
+The integer box discrepancy in the divisor expansion
+uses only its side length. The estimate for primes
+dividing $n$ in Section 10 still holds away from $\Delta$.
+
+On all but $o(T_R^m)$ tuples we have
+\[
+                   \sum_{\substack{\ell>w\\\ell\mid\Delta}}
+                              1/\ell=o(1).                   \tag{34}
+\]
+For $w<\ell\le\sqrt R$, each difference involving two
+distinct sampled primes requires one fixed reduced class
+for the second prime given the first. Brun--Titchmarsh
+\cite{bt} gives probability $O(1/\ell)$. A difference
+involving only one sampled prime has no such divisor.
+Each difference has $O(1)$ prime factors above $\sqrt R$.
+The expected sum is therefore $O_k(1/w+1/\sqrt R)$,
+which proves (34) by Markov. All changes to the local
+product on the retained tuples cost a relative $o(1)$.
+
+\nextpage{The diagonal and the removal lemma}
+
+Let $|v|\le10kZ$. At the diagonal $\sum x_i=0$ all
+$\psi_i$ equal the same $u=v+\sum_i a_i x_i$. There
+are $\gg_k F^{k-1}$ diagonal points, as one may choose the
+first $k-1$ coordinates of absolute value at most $F/k$.
+For each such point the translates cover the full support
+of $g$. Hence
+\[
+          \sum_v\sum_{\sum x_i=0}g(u)\gg Z F^{k-1}.
+\]
+At fixed $v$ the diagonal projects injectively onto each
+face. By dominance and the one-face estimate, the inner
+sum is at most $(1+o(1))(2F+1)^{k-1}$. Thus $\gg Z$
+translates have inner sum $\gg F^{k-1}$.
+
+For each such translate,
+\[
+              \sum_{\vec x}\prod_i g(\psi_i)\gg F^k.       \tag{35}
+\]
+Otherwise the removal lemma permits deleting face points
+of $g$-weight at most $\eps(2F+1)^{k-1}$ on each face,
+meeting every full tuple. On the diagonal, the injection
+to a face and the common value of the weights show that
+all deletions together can cover weight at most
+$k\eps(2F+1)^{k-1}$. Choose $\eps$ sufficiently small
+to obtain the contradiction.
+
+Take $p=W(v+\sum a_i x_i)+b$ and $d=-W\sum x_i$.
+The zero difference contributes $O(ZF^{k-1}J^k)=o(ZF^k)$
+to the combined sums in (35). For fixed $p,d$, choosing
+the first $k-1$ coordinates determines the last and $v$.
+Every nonzero term has weight $J^k$. Each retained tuple
+of primes therefore supplies at least
+\[
+              \gg ZF/J^k \gg Y^2\rho^k/(RW^2)
+\]
+distinct choices. There are $\gg T_R^m$ retained tuples,
+contradicting $\eps_X W^2=o(1)$. This proves (33).
+
+\nextpage{An upper bound for varying indices}
+
+We need a uniform variant of (29). Take distinct nonnegative
+integers $a_i\ll H$, $1\le i\le j$, with $j$ fixed and
+$1\le H\le L^{100}$. Put
+\[
+     \Delta=\prod_{i<l}|a_i-a_l|,\qquad
+     G(v)=\prod_{\ell\mid v}(1+B_j/\ell)
+\]
+for a sufficiently large fixed $B_j$. Then the number of
+pairs $p\in(Y/2,Y]$, $u\in\Z$, $|u|\le Y/H$ with
+$p+a_i u\in P$ for all $i$ is
+\[
+                       \ll\frac{Y^2}{H}\rho^j G(\Delta).
+                                                               \tag{36}
+\]
+In the proof of (29) use this rectangular box. Its shorter
+side is still at least $Y/L^{100}$, so the boundary errors
+remain negligible. Each form retains a coefficient one
+at every prime. For primes dividing $\Delta$ use the
+single-hit bound $2/\ell$ and a union bound. After division
+by the zeta factors these primes cost at most $G(\Delta)$
+times a constant, as asserted.
+
+We use (36) for two types of coefficient sets, with
+distinct odd primes sampled from specified dyadic intervals
+of our family. In both types include zero and the doubles
+of all displayed coefficients.
+\begin{itemize}
+\item Individual sampled primes.
+\item Products of the form
+$\ell\ell'$, $\ell't_i$ and $\ell t'_j$, with distinct
+primes $\ell,\ell',t_i,t'_j$ before forming the products.
+\end{itemize}
+Within each type the resulting coefficients are distinct.
+For either one the mean of $G(\Delta)$ over the samples is
+bounded independently of the intervals.
+
+\nextpage{Collisions modulo primes}
+
+By H\"older it suffices to average any required fixed
+positive integer power of $G$ on an individual difference.
+Strip off common monomial factors and powers of two.
+They contain only a bounded number of primes. A remaining
+nonconstant difference can be written $at-b$ after fixing
+the other sampled primes, with $t$ still to be chosen
+from its indicated interval. If only monomial factors
+occur the estimate is immediate. The odd prime factors
+of $a$ are all at least $L^{20}$, and $at-b$ is nonzero
+for the permitted samples by unique factorization.
+
+The required power is bounded by a constant times
+\[
+               \sum_{\substack{d\mid at-b\\d\ {\rm odd,\ squarefree}}}
+                                 \frac{B^{\omega(d)}}d
+\]
+for some fixed $B$. For $d\le L^5$ we have $(a,d)=1$,
+and the condition on $t$ has probability $O(1/\varphi(d))$
+by Brun--Titchmarsh, or zero for a nonunit class.
+Excluding a bounded number of primes previously selected
+does not change this upper bound. The mean contribution
+is bounded by a convergent Euler product. For $d>L^5$
+the entire sum is $O(L^{-5+o(1)})$ by
+$|at-b|\le L^{O(1)}$ and the divisor bound. This proves
+the mean estimate. We also have $G(\Delta)\le L^{o(1)}$
+for any individual nonzero $\Delta\le L^{O(1)}$.
+
+Fix one desired sign or sign pair. Every configuration
+in (33) gives exactly one rooted triple of that type,
+with difference $D=t_i d$. Indeed the columns
+$v_{t_i}(p)$ exhaust the sign group, and reciprocity
+multiplies each by the same sign or sign pair coming
+from $d$. Here $0<|d|<p,n-p$, since all entries lie
+in the given interval. We do not require $t_i\mid d$.
+
+\nextpage{A weighted count of extensions}
+
+Write $E_R(p,D)$ for the number of ordered configurations
+in (33) giving the specified triple with root $p$ and
+signed difference $D$. Define
+\[
+             E(p,D)=\sum_R \frac{E_R(p,D)}
+                                       {(T_R\rho^2)^{m-1}} .
+\]
+Since $k=2m+1$, (33) gives
+\[
+       \sum_{p,D} E(p,D)
+          \gg Y^2\rho^3 \sum_R T_R/R
+          \gg Y^2\rho^3.                                    \tag{37}
+\]
+In fact $\sum_R T_R/R\asymp1$ by summing $1/\log R$
+over the indicated powers of two. We claim
+\[
+                   \sum_{p,D} E(p,D)^2\ll Y^2\rho^3.         \tag{38}
+\]
+For a pair of extensions denote the two selected primes by
+$\ell,\ell'$, from the intervals at $R,R'$. We may fix
+their positions in the tuples at bounded cost. Drop the
+extra restrictions on the sublists and signs when taking
+upper bounds.
+
+First suppose $\ell\ne\ell'$. Then $D=\ell\ell' u$ with
+$|u|\le Y/(RR')$. The coefficients of $u$ in the two
+configurations together are zero, the products
+\[
+                 \ell\ell',\quad \ell't_i,\quad \ell t'_j
+\]
+with $t_i,t'_j$ the remaining primes in their respective
+tuples, and the doubles of these products.
+There are $4m-1$ distinct coefficients even if there is
+extra repetition between the two tuples. Indeed
+$\ell't_i=\ell t'_j$ would force $t_i=\ell$, impossible
+within the first tuple. Parity separates the doubles
+from the odd products.
+
+\nextpage{The second moment}
+
+Apply (36) with $H=RR'$. For choices without any repeated
+prime the mean of $G(\Delta)$ is bounded as above.
+The proportion of choices with extra repetitions is
+$O(1/\min(T_R,T_{R'}))$ at most, so the pointwise
+$L^{o(1)}$ bound is sufficient for them. After weighting,
+the different-prime contribution from this pair of intervals
+is
+\[
+   \ll \frac{Y^2\rho^{4m-1}}{RR'}
+         \frac{T_R^m T_{R'}^m}{(T_R T_{R'}\rho^4)^{m-1}}
+    = Y^2\rho^3\frac{T_R}R\frac{T_{R'}}{R'}.                 \tag{39}
+\]
+
+Now suppose $\ell=\ell'$, so $R=R'$. Write $T=T_R$
+and $D=\ell u$. If $j$ of the remaining $m-1$ primes
+are common to both tuples, the merged list of coefficients
+has exactly $4m-1-2j$ members. There are
+$O(T^{2m-1-j})$ choices with this overlap. For each fixed
+pattern of identifications, the distinct primes have
+the first coefficient type in (36). Take $H=R$ and use
+the corresponding mean estimate. The contribution is
+\[
+   \ll \frac{Y^2\rho^{4m-1-2j}}R
+                 \frac{T^{2m-1-j}}{(T\rho^2)^{2m-2}}
+     =Y^2\rho^3\frac TR(T\rho^2)^{-j}.                        \tag{40}
+\]
+As $T\rho^2\to\infty$ uniformly, (39) and (40) sum to
+(38). By Cauchy--Schwarz, (37) and (38) put at least
+a constant times $Y^2\rho^3$ distinct directed triples
+in the support. Reversing decreasing triples loses at
+most a factor two. This proves the required uncoloured
+assertion and Theorem~\ref{natural}. \hfill$\square$

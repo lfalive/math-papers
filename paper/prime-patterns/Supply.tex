@@ -1,0 +1,189 @@
+\newpage
+\head{7}{How many prime pairs are available?}
+\label{supply}
+
+Write $\PP_b(m,Y)$ for the list with
+$p\equiv1\bmod b$ in place of the condition modulo four.
+We need $b=4,8$. For this section suppose
+$1/15<\alpha\le\beta<1$.
+
+\begin{prop}\label{mass}
+For each $X^\alpha\le Y\le X^\beta$ and each $A>0$,
+apart from $O_A(XL^{-A})$ even $m\in[X/2,3X]$,
+\[
+                 |\PP_b(m,Y)|\gg\frac{\Sg(m)Y}{L^2}.
+                                                               \tag{21}
+\]
+If $\alpha>1/6$, outside such an exceptional set,
+\[
+ |\PP_b(m,Y)|=\frac{\Sg(m)}{\varphi(b)\log m}
+              \int_{Y/2}^{Y}\frac{dt}{\log t}
+                  +O_A(YL^{-A}).                            \tag{22}
+\]
+\end{prop}
+
+We follow the method of \cite[Proposition 12]{aq} for
+(21), giving the changes for the fixed residue condition
+and (22). Let $\tht(r)$ be $\log r$ at primes and zero
+elsewhere. Put
+\[
+     c_d(r)=\sum_{a\bmod d}^*\ee(ar/d),\qquad
+     \lambda_Q(r)=\sum_{d\le Q}\frac{\mu(d)}{\varphi(d)}c_d(r),
+\]
+with the star denoting reduced classes and $\mu$ the
+M\"obius function. We use two replacements. On the shorter
+interval a uniform Fourier bound replaces $\tht$ with
+$\lambda_Q$. We then require only short progression averages
+on the side of the large prime. In (21) that input is a
+signed sieve weight.
+
+\nextpage{Uniformity on the small side}
+
+Take $Q=\lfloor L^B\rfloor$. Given $D>0$, for $B$
+large enough, uniformly on all subintervals
+$I\subseteq(Y/2,Y]$,
+\[
+        \sup_\theta\left|\sum_{r\in I}
+                (\tht(r)-\lambda_Q(r))\,\ee(r\theta)\right|
+                     \ll Y L^{-D}.                          \tag{23}
+\]
+To see this, within $2Q/Y$ of a reduced fraction $a/q$
+with $q\le Q$, use Siegel--Walfisz and partial summation.
+The main term is $\mu(q)/\varphi(q)$ times the sum of
+$\ee((\theta-a/q)r)$ on $I$. The error saves any fixed
+power of $L$, since $\log Y\asymp L$ and $B$ is fixed.
+The frequency $-a/q$ in the model gives exactly this term.
+The other frequencies cost $O(Q^3)$ in total, using spacing
+at least $Q^{-2}$ and the bound $Q$ on the sum of
+absolute coefficients.
+
+Elsewhere, approximate with denominator at most
+$\lfloor Y/Q\rfloor$ by Dirichlet's theorem.
+The denominator satisfies $Q<q\le Y/Q$ and the error is
+at most $1/q^2$. Vaughan's estimate
+\cite[Chapter 3]{vaughan} applied to the two prefixes
+bounds the prime sum by
+\[
+           \ll (Y/\sqrt q+Y^{4/5}+\sqrt{Yq})L^{O(1)}
+\]
+after absorbing the $O(\sqrt Y L^2)$ cost of prime powers.
+At most one model frequency is within $1/(2Q^2)$ of
+$-\theta$, and it costs $O(Y/Q)$ here. This proves (23).
+
+A filter for $r\equiv1\bmod b$ preserves the bound by
+averaging $b$ translates. For any fixed $|g|\ll L$ supported
+on $[1,4X]$, Parseval therefore gives
+\[
+ \sum_m\left|\sum_{\substack{r\in I\\r\equiv1\bmod b}}
+           (\tht(r)-\lambda_Q(r))\,g(m-r)\right|^2
+                  \ll XY^2 L^{2-2D}.                        \tag{24}
+\]
+
+\nextpage{The input for the large prime}
+
+Use an interval $I=(u,v]$ with integer endpoints and length
+$H=v-u\gg Y/L^{B_0}$, where $B_0$ is fixed. Rounding the
+ends of $(Y/2,Y]$ down is understood, and one can apply
+(23) on exactly the same integers. We use the consecutive
+integers $s=m-r$ starting just after $y=m-v-1$.
+Cover the possible starts with boundedly many dyadic
+intervals $[x,2x)$, $x\asymp X$. Discard starts within
+$H+2$ of a boundary, at cost $O(Y+1)$ per interval.
+In (24) take $g$ on $[x,2x]$ and zero elsewhere, as
+follows.
+
+When $\alpha>1/6$, take $g=\tht$ there and $\kappa(y)=1$.
+In the whole range $\alpha>1/15$, for the lower bound take
+the weight $\rho$ in the proof of \cite[Theorem 1.3]{kou}
+and $\kappa(y)=c_1/\log y$ for a positive constant $c_1$.
+This weight is bounded, satisfies $\rho\le\indicator_{\rm prime}$
+and is supported on integers with no prime factor
+below $x^{1/100}$. In either case, for any fixed $C>0$,
+except at $O_C(XL^{-C})$ integer starts,
+\[
+  \sum_{\substack{y<s\le y+H\\s\equiv a\bmod k}}g(s)
+     =\frac{\kappa(y) H}{\varphi(k)}+O_C(HL^{-C})
+          \quad (k\le bQ,\ (a,k)=1).                        \tag{25}
+\]
+Use \cite[Theorem 1.2]{kou} for $\tht$, or
+\cite[Section 5, equations (5.1)--(5.2)]{kou} for $\rho$.
+For a fixed margin in the respective exponents the modulus
+range includes every fixed power of $L$. Apply the integral
+estimate with exponent $2C+2$ or larger and Markov's
+inequality. Moving a start by at most one costs $O(L)$,
+including the change in the main term, so the integer
+version follows as well.
+
+\nextpage{The local factors}
+
+In the sum with $\lambda_Q$ from (24), apply (25) modulo
+$[b,d]$ for each squarefree $d\le Q$. All contributing
+$s$ are units modulo $[b,d]$. Since $m$ is even,
+$s\equiv m-1\bmod b$ is one reduced class. Conditional on
+this class, $s$ projects uniformly to the units modulo $d$
+under the uniform law on the units modulo $[b,d]$.
+Indeed the only possible common prime is $2$, of exponent
+at most one in $d$. Hence
+\[
+    \frac1{\varphi(d)}\sum_{a\bmod d}^* c_d(m-a)
+                     =\frac{\mu(d)}{\varphi(d)}c_d(m).
+\]
+It follows that
+\begin{align*}
+ \sum_{\substack{r\in I\\r\equiv1\bmod b}}\lambda_Q(r)g(m-r)
+  &=\frac{\kappa(y)H}{\varphi(b)}
+       \sum_{d\le Q}\frac{\mu^2(d)c_d(m)}{\varphi(d)^2}
+          +O_b(HQ^2 L^{-C}).
+\end{align*}
+For the error use $|c_d|\le\varphi(d)$ and at most $bd$
+classes for each $d$.
+
+The full series equals $\Sg(m)$ by its Euler product for
+each positive even $m$. Moreover
+\[
+ \frac1X\sum_{1\le m\le 3X}
+     \sum_{d>Q}\frac{\mu^2(d)|c_d(m)|}{\varphi(d)^2}
+      \ll \sum_{d>Q}\frac{\tau(d)}{\varphi(d)^2}
+      \ll Q^{-1/2}.
+\]
+Indeed $|c_d(m)|\le\sum_{j\mid d,\ j\mid m}j$ by inversion,
+giving the displayed mean bound even for $d>3X$.
+The final estimate follows by inserting the weight
+$d^{1/2}$ into the full convergent series.
+Thus by Markov we can replace the truncated sum with
+$\Sg(m)$ to any fixed logarithmic precision by increasing $B$.
+
+\nextpage{Removing the weights}
+
+For (21) use just the full small interval. For any desired
+precision and exceptional exponent take $D$ in (24)
+large enough to absorb both by Chebyshev's inequality.
+Then take $B$ large for (23) and the singular series tail,
+and finally $C$ large compared with $B$ and the desired
+precision. Since $H\asymp Y$, we get
+\[
+ \sum_{\substack{r\in I\\r\equiv1\bmod b}}\tht(r)\rho(m-r)
+   =\frac{c_1 H \Sg(m)}{\varphi(b)\log y}+O(YL^{-3})
+\]
+outside the allowed set. The left side is at most
+$(\log Y)|\PP_b(m,Y)|$ by the pointwise minorant property
+and nonnegativity of $\tht$. This gives (21).
+
+For (22), partition the small interval into
+$\lceil L^{A+10}\rceil$ intervals of integer lengths differing
+by at most one. Choose the parameters in the same order,
+with extra logarithmic powers to pay for all intervals in
+the exceptional set and in the sum of errors.
+On each piece use $g=\tht$ on the relevant dyadic block.
+The weighted main term is $H\Sg(m)/\varphi(b)$.
+Divide the actual weighted counts by $(\log v)\log m$
+piece by piece. The cost over all actual counts is at most
+\[
+                     O\big(Y(L^{-A-10}+Y/X)\big)
+\]
+by the variation of the two logarithms and the trivial bound
+$O(Y)$ for the number of pairs. Replacing $H/\log v$ by
+the integral on its piece and undoing the endpoint rounding
+is also within the desired precision, using for example
+$\Sg(m)\ll L^2$ by the Euler product and Mertens' estimate.
+This proves Proposition~\ref{mass}. \hfill$\square$

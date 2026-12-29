@@ -1,0 +1,195 @@
+\newpage
+\head{3}{Arbitrary rows and fewer comparisons}
+\label{fewer}
+
+In this section all primes are odd and at most $X$. For
+positive odd $v$ use $\chi_v(u)=\leg{u}{v}$, a Jacobi symbol
+with zero values included. We use the quadratic large sieve
+of Heath-Brown \cite[Corollary 2]{hb}, also stated in
+\cite[(2)]{liu}. For the primitive real nonprincipal
+characters of conductor at most $Q$ and arbitrary coefficients,
+\[
+ \sum_\chi\left|\sum_{r\le T}c_r\chi(r)\right|^2
+ \ll_\eps (QT)^\eps(Q+T)
+             \sum_{\substack{r,s\le T\\rs=\square}} |c_rc_s|. \tag{8}
+\]
+The condition $rs=\square$ reduces to $r=s$ on squarefree
+support.
+
+Take any lists of prime representations as in Section 2,
+with one target per position. On an edge we may require
+any subset of the four comparisons between two positions,
+with one direction and one sign for each specified pair.
+On disjoint choices, the edge matrix is
+\[
+          K_{ij}=\prod_{\ell=1}^{h_e}(1+\sigma_\ell L_\ell)
+\]
+entrywise, where $L_\ell$ is the symbol in the specified
+direction and $\sigma_\ell$ the required sign.
+Thus $K_{ij}-J_{ij}$ is a sum of nonconstant products of
+symbols with coefficients $\pm1$, set to zero at collisions.
+
+Each row and each column has at most two collisions. Clearing
+these entries after expansion costs a bounded operator norm
+by the row and column sum bound, since $h_e\le4$.
+We may split each list into at most four classes according
+to the residues of its two primes modulo four. On any block
+reciprocity changes an orientation at the cost of a constant
+sign, even with the zero values.
+
+\nextpage{One comparison on each edge}
+
+The matrix $\chi_u(v)$ on prime rows $u$ and columns $v$
+of sizes at most $X$ has norm $O_\eps(X^{1/2+\eps})$ by
+(8). At any position each of the two projections of its
+list is injective. We can therefore use this bound on any
+one comparison, even if different edges use different
+summands of the same position.
+
+\begin{cor}\label{one}
+Take arbitrary lists of size at least $M$, with an arbitrary
+target for each one. Require at most one comparison between
+each two positions. Then (4) and (5) hold under their
+respective numerical hypotheses with
+\[
+                  b=C_\eps\,2^\Delta X^{1/2+\eps}/M .
+\]
+In particular if $M\ge X^{1/2+\lambda}$, $\lambda>0$ fixed,
+and $0<\kappa<\lambda$, assume
+\[
+          \Delta\le \log_2(M/\sqrt X)-\kappa\log_2 X.
+\]
+For $s\le X^{\kappa/3}$ the count is
+\[
+        \big(1+O_\kappa(X^{-\kappa/3})\big)
+                     \,2^{-|E|}\prod_i|\A_i| ,
+\]
+where $E$ is the edge set. For a common list one can fill
+all but $\lceil M X^{-\kappa/2}\rceil$ positions, with the
+same degree bound and with arbitrary directions, choices
+of summands and signs.
+\end{cor}
+
+Indeed take $\eps=\kappa/4$ in the operator bound.
+For nonempty lists as above necessarily $\lambda\le1/2$.
+In the smaller range of $s$, both $sb$ and $s^2/M$ are
+$O_\kappa(X^{-\kappa/3})$. For the last assertion use
+$r_s\ge12b$ for large $X$. In particular, with
+$M\gg X/L^2$ one may specify a comparison on every edge
+of a complete graph of order up to
+$(1/2-\kappa')\log_2 X$ for any fixed $0<\kappa'<1/2$.
+
+\nextpage{Two or three comparisons}
+
+For arbitrary prime pairs of comparable size the following
+bounds show how far (8) alone can take us. Here $m,n$ run
+through possible target sums up to $2X$. Write $B$ for
+$\|K_{ij}-J_{ij}\|_{\op}$ and allow arbitrary sublists of
+the representations of $m,n$. Exceptional sets below do
+not depend on the sublists or their orientations.
+
+\begin{prop}\label{partial}
+Fix $0<\eps<1/8$.
+\begin{itemize}
+\item For two comparisons with a shared prime on the $m$
+side, $B\ll_\eps X^{3/4+\eps}$ for every $m$ and all but
+$O_\eps(X^{1-\eps})$ values of $n$. The same exceptional set
+of $n$ works for every $m$.
+\item For two comparisons without a shared prime, for each
+$m$ the same bound holds outside $O_\eps(X^{1-\eps})$
+values of $n$, now possibly depending on $m$.
+\item For up to three comparisons $B\ll_\eps X^{7/8+\eps}$
+outside $O_\eps(X^{2-\eps})$ ordered pairs $(m,n)$.
+\end{itemize}
+\end{prop}
+
+The last two assertions by themselves say nothing about the
+diagonal $m=n$. The first allows two comparisons having a
+shared prime even on almost every point of this diagonal.
+
+We give the proof to distinguish the averaging over a free
+second target from that over a common base with a fixed
+difference. For the latter we will use a different
+character-sum argument.
+
+\nextpage{A fourth moment over prime products}
+
+Put $\ee(t)=\exp(2\pi i t)$ and for each positive odd $d$ let
+\[
+        F_d(\theta)=\sum_{1\le y\le X}
+                            \chi_d(y)\ee(\theta y).
+\]
+Uniformly in $\theta$,
+\[
+       \sum_{\substack{p,p'\le X\\p\ne p'}}
+                     |F_{pp'}(\theta)|^4\ll_\eps X^{4+\eps}
+                                                               \tag{9}
+\]
+over odd primes. Indeed expand $F_{pp'}^2$ as
+$\sum_{r\le X^2} c_r\chi_{pp'}(r)$, with $c_r$ independent
+of the two primes and bounded by $\tau(r)$, the number of
+positive divisors. The characters are primitive of conductor
+$pp'$ by the Chinese remainder theorem, each used at most
+twice. This assertion includes the values on even integers.
+By (8) with a smaller $\eps$ and the elementary divisor bound
+it is enough to note that
+\[
+ \#\{r,s\le X^2:rs=\square\}
+      \le\sum_{a\le X^2}\left\lfloor X/\sqrt a\right\rfloor^2
+      \ll X^2\log X.
+\]
+Here $a$ can be taken as the common squarefree kernel.
+
+For any matrix $C$ write
+\[
+  T(C)=\tr\big((CC^*)^2\big)
+       =\sum_{i,j}\left|\sum_y C(i,y)\overline{C(j,y)}\right|^2 .
+\]
+We have $\|C\|_{\op}^4\le T(C)$. For the rest of the proof
+we keep a fixed choice of orientation of the representations
+on the first side. To allow arbitrary orientations, partition
+a proposed list according to whether the smaller or larger
+prime comes first, work on full lists with that ordering,
+and add the resulting norm bounds. We do this independently
+on both sides whenever necessary.
+
+\nextpage{Averaging over the second target}
+
+For a common prime $p$ on the first side extend the matrix to
+all prime rows $p$ and to all integers $y$ between $1$ and
+$X$, with entries
+\[
+   C_n(p,y)=\chi_p(y(n-y))\,\indicator_{1\le n-y\le X}.
+\]
+Both symbols have been directed to use denominator $p$.
+Restricting rows and columns can only decrease operator norm.
+In $\sum_n T(C_n)$ the diagonal costs $O(X^4)$.
+For $p\ne p'$ the correlation of rows is a convolution
+at $n$ of two copies of $\chi_{pp'}$ truncated to $[1,X]$.
+Parseval and (9) bound all off-diagonal terms by
+\[
+        \int_0^1\sum_{p\ne p'} |F_{pp'}(\theta)|^4\,d\theta
+                    \ll_\eps X^{4+\eps}.
+\]
+
+For separate comparisons fix $m$ and take rows
+$p+q=m$, columns $y$, and entries
+$\chi_p(y)\chi_q(n-y)$ with the same indicator.
+The off-diagonal expression is now
+\[
+        \int_0^1\sum_{p\ne p'}
+                       |F_{pp'}(\theta)F_{qq'}(\theta)|^2\,d\theta,
+               \qquad p'+q'=m .
+\]
+Apply Cauchy--Schwarz and (9) in both factors, using
+injectivity of $p\mapsto q$.
+
+For three symbols interchange ends as needed to obtain
+$\chi_p(y)\chi_{pq}(n-y)$. Replace $F_{qq'}$ above by
+$F_{pqp'q'}$. For this factor just use
+$\int_0^1|F_d|^4\le X^3$ by the trivial supremum and
+Parseval. Thus the total is $O_\eps(X^{9/2+\eps})$.
+Markov's inequality gives the stated exceptions, taking a
+union over the products in the expansion. For three signs
+this includes the common-prime estimate with targets
+interchanged. This proves Proposition~\ref{partial}.

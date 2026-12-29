@@ -1,0 +1,224 @@
+\newpage
+\head{10}{A sieve weight for the two summands}
+\label{weights}
+
+We give the linear forms estimate used in the transference
+argument. We follow the smooth divisor-sum method as in
+\cite[Sections 8--9]{expo}. For earlier applications of
+Selberg sieve weights to arithmetic progressions, including
+three-term progressions of Chen primes, see Green and Tao
+\cite{gt}. Here the two factors at one position are
+affinely dependent. We put both into a single weight and
+keep the factors at primes dividing the target $n$.
+
+Take any $w\to\infty$ with $w\le\log\log X$, so
+$W=X^{o(1)}$. Use
+\[
+ C_W=\frac{W\Sg(n)}{B_W}=
+ \prod_{\ell\mid W}(1-1/\ell)^{-2}
+ \prod_{\ell\nmid W}\frac{1-\nu_\ell/\ell}{(1-1/\ell)^2}.
+\]
+Choose a prime $F$ with $4Y/W<F<8Y/W$ and represent
+$\Z/F\Z$ by $0,\ldots,F-1$. Fix a real smooth function
+$\chi$ supported on $[-1,1]$ with $\chi(0)=1$, and put
+\[
+         c_\chi=\int_0^\infty t\chi''(t)^2\,dt>0 .
+\]
+Set $R=F^\gamma$ for a small fixed $\gamma>0$.
+For each admissible $1\le b<W$ define
+\begin{align*}
+       J&=\frac{(\log R)^2}{c_\chi C_W},\\
+ \nu_b(u)&=J\left(\sum_{d\mid (Wu+b)(n-Wu-b)}
+                        \mu(d)\chi(\log d/\log R)\right)^2 .
+\end{align*}
+Only positive divisors are used. Neither factor is zero
+by admissibility. For $p=Wu+b\in P$ both primes exceed
+$R$, so $\nu_b(u)=J$.
+
+\nextpage{Linear forms and local probabilities}
+
+Consider a fixed finite system of affine forms
+$\psi_1,\ldots,\psi_t$ on $(\Z/F\Z)^m$, with bounded
+integer coefficients in the linear parts, which are
+nonzero and pairwise nonproportional over $\mathbb Q$.
+Allow arbitrary constant terms. We claim
+\[
+              \EE_x\prod_{i=1}^t \nu_b(\psi_i(x))=1+o(1)
+                          \quad(4t\gamma<1/2).                \tag{28}
+\]
+This is uniform in $b,n,Y$ and the constant terms, and
+holds for arbitrarily slowly growing $w$.
+
+Split the box of representatives into a bounded number
+of polytopes according to the multiples of $F$ subtracted
+from each form to take its representative. First take
+constant terms in $[0,F)$. On each piece the resulting
+functions are integer affine forms. Expand the squares
+with variables $d_i,d_i'\le R$ and let $D$ be their least
+common multiple. It is at most $R^{2t}$. On each piece
+the proportion in the original box satisfying the
+divisibilities is the volume fraction of the piece times
+the local probability modulo $D$, plus $O(D/F)$.
+Indeed boxes of side $D$ have the exact density and
+the boxes touching the bounded number of boundary planes
+occupy proportion $O(D/F)$. After summing over divisors
+the error including $J^t$ is
+$O((\log R)^{2t} R^{4t}/F)=o(1)$.
+
+For primes $\ell\mid W$ no divisibility is possible.
+Otherwise a single form has a hit on one or two affine
+hyperplanes, of total density $\nu_\ell/\ell$.
+The intersection for two different forms has density
+at most $4/\ell^2$. For sufficiently large $w$ all prime
+divisors of the nonzero minors needed for these assertions
+are included in $W$.
+
+\nextpage{Separating the Euler product}
+
+Write
+\[
+   \chi(u)=\int_{\R}\varphi_0(\xi)e^{-(1+i\xi)u}\,d\xi,
+   \qquad z_i=\frac{1+i\xi_i}{\log R},
+\]
+with $\varphi_0$ rapidly decreasing, and similarly $z_i'$
+for the other divisor. We may extend the divisor sums in
+the local main term to infinity by the support of $\chi$.
+After the transform, absolute convergence and interchange
+follow from the bound
+$\zeta(1+1/\log R)^{O_t(1)}$ on the Euler product of
+absolute sums. Indeed at every prime occurring in any
+divisor there is a factor at most $2/\ell$ for one hit
+and a factor at most $\ell^{-1/\log R}$. This bound also
+allows truncation to $|\xi_i|,|\xi_i'|\le\sqrt{\log R}$
+with error smaller than any fixed inverse power of
+$\log R$.
+
+Let $B_i(\ell)=\ell^{-z_i}+\ell^{-z_i'}-\ell^{-z_i-z_i'}$.
+The unnormalized Euler factor for $\ell\nmid W$ is
+\[
+             1-\frac{\nu_\ell}{\ell}\sum_i B_i(\ell)
+                                    +O_t(\ell^{-2}).
+\]
+The error covers simultaneous hits of at least two forms.
+At $\ell\mid W$ the factor equals one. Divide out the
+local factors of
+\[
+           Z=\prod_{i=1}^t
+            \left(\frac{\zeta(1+z_i+z_i')}
+            {\zeta(1+z_i)\zeta(1+z_i')}\right)^2.
+\]
+Their linear terms at a prime are $-2\sum_i B_i(\ell)/\ell$.
+Thus outside $Wn$ the quotient is $1+O_t(\ell^{-2})$,
+as is the corresponding factor of $C_W^t$.
+The product of these errors is $1+o(1)$.
+
+\nextpage{Primes dividing the target}
+
+For $\ell\nmid W$ dividing $n$ the quotient is
+$1+\sum_i B_i(\ell)/\ell+O_t(\ell^{-2})$. The corresponding
+factor of $C_W^t$ is $(1-1/\ell)^{-t}$, so the relative
+error is
+\[
+               O_t\left(\ell^{-2}
+                    +\frac{\log\ell}{\ell\sqrt{\log R}}\right).
+\]
+Here $|\ell^{-z}-1|\le |z|\log\ell$ for $\Re z\ge0$.
+The errors sum to $o(1)$ even when $w$ grows very slowly,
+since
+\[
+          \sum_{\ell\mid n}\frac{\log\ell}{\ell}
+       \le\sum_{\ell\le L^2}\frac{\log\ell}{\ell}
+                         +\frac{\log n}{L^2}
+       \ll\log L
+\]
+by Mertens' estimate. For $\ell\mid W$ compare the exact
+reciprocal of the local factor of $Z$ with
+$(1-1/\ell)^{-2t}$. Their ratio is
+$1+O_t(\log\ell/(\ell\sqrt{\log R}))$ by the same
+inequality. These errors also sum to $o(1)$.
+
+The Euler product is therefore $Z C_W^t(1+o(1))$ on the
+truncated region. For each pair of variables the corresponding
+factor of $Z$ is, uniformly there,
+\[
+        \frac{1+o(1)}{(\log R)^2}
+          \left(\frac{(1+i\xi)(1+i\xi')}{2+i\xi+i\xi'}\right)^2
+\]
+by the simple pole of $\zeta$ at one. This last kernel
+has at most polynomial growth. Its integral against
+$\varphi_0(\xi)\varphi_0(\xi')$ over the whole plane is
+$c_\chi$, by inserting
+$\int_0^\infty u e^{-au}du=a^{-2}$ and differentiating
+the transform of $\chi$ twice. This cancels the
+normalization $J^t$. The volume fractions sum to one,
+proving (28).
+
+\nextpage{Local bounds and the total count}
+
+With a single form and one fixed $\gamma<1/8$, (28) gives
+$\EE_u\nu_b(u)=1+o(1)$. Also
+\[
+ J\asymp_{\alpha,\gamma}\frac{B_W}{W\rho},
+       \qquad F/J\asymp_{\alpha,\gamma}M/B_W .
+\]
+Thus at most $2F/J\ll_\alpha M/B_W$ small primes of
+$P$ lie in any admissible class. This proves the
+bound used for choosing multipliers. Summing over classes
+gives $|P|\ll_\alpha M$. The same conclusions hold without
+the restriction modulo eight and with the same proof
+for any sufficiently small fixed $\gamma$.
+
+We will also use an upper bound with no requirement that
+the difference in (26) be a multiple of $W$. For any
+fixed distinct nonnegative indices $t_1,\ldots,t_k$,
+$k\ge2$, the number of choices $(p,D)$ with $D>0$ and
+all $p+t_iD\in P$, $1\le p,D\le Y$, is
+\[
+                         \ll Y^2\rho^k .                     \tag{29}
+\]
+The constants may depend on the indices and $\alpha$.
+
+To check this, expand the same smooth squares in the box
+$1\le p,D\le Y$ with $R=Y^\gamma$, $4k\gamma<1/2$.
+Use the forms $p+t_iD$, the two factors at each form
+being the form and its complement in $n$. At a zero
+argument take the sum over all $d\le R$.
+Use the squares without the normalizing $J$, so they are
+one on prime pairs from $P$. Outside the fixed primes
+dividing $2\prod_{i<j}(t_i-t_j)$ the same local computation
+applies with no primes excluded by $W$. The fixed primes
+give bounded factors after division by $Z$. We include
+the details of the resulting upper estimate next.
+
+\nextpage{Removing the residue restriction}
+
+The box count costs $O(R^{4k}/Y)$ in the mean, negligible
+here. In the integral the absolute bound for the tails is
+unchanged. At each sufficiently large prime $\ell$, the
+local factor after removing $Z$ is bounded in modulus by
+\[
+  \begin{cases}
+  1+O_k(1/\ell^2),& \ell\nmid n,\\
+  (1-1/\ell)^{-k}
+     \big(1+O_k(1/\ell^2+\log\ell/(\ell\sqrt{\log R}))\big),
+                           &\ell\mid n .
+  \end{cases}
+\]
+This time we need only an upper bound for the convergent
+product of the first errors. For $\ell\nmid n$ the
+inverses of the factors $(1-2/\ell)(1-1/\ell)^{-2}$
+over odd primes also have bounded product. Thus the
+remaining product is $O(\Sg(n)^k)$, including the fixed
+primes since $n$ is even and the singular factors there
+are bounded below. Integrating the absolute value after
+factoring out $(\log R)^{-2k}$ costs a bounded factor.
+This proves (29).
+
+In particular, summing (29) over the finitely many possible
+sets $T(E)$ shows that there are at most
+$O(Y^2\rho^5)$ or $O(Y^2\rho^9)$ choices of (26) in the
+two respective cases, including all the possible roots.
+On a subset of size at least a positive constant times
+$M$, Theorem~\ref{triples} will match this order of magnitude
+for any fixed number of colours. The lower bound uses
+the growing modulus $W$ in an argument by contradiction.

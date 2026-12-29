@@ -1,0 +1,300 @@
+\newpage
+\head{5}{The symbol within a representation}
+\label{internal}
+
+For $X^\alpha\le Y\le X^\beta$ take real $|a_p|\le1$
+supported on the odd primes in $(Y/2,Y]$. With $I$ the
+integers in $[X/2,3X]$, consider
+\[
+                 Kf(n)=\sum_p a_p\chi_p(n)f(n-p),
+                          \qquad n\in I .
+\]
+Use only the finitely many input columns required.
+For any real $|f|\le1$ we claim
+\[
+                  \sum_{n\in I}|Kf(n)|^2
+                              \ll X^{1-\eta}Y^2.              \tag{13}
+\]
+
+The fourth trace is
+\[
+ T(K)=\sum_{\substack{n,n+d\in I}}
+       \left|\sum_{p}a_pa_{p+d}\chi_p(n)\chi_{p+d}(n+d)
+       \right|^2,
+\]
+where both primes in each summand must lie in $(Y/2,Y]$.
+Only $|d|<Y$ is needed. The terms with $d=0$, or with
+$p=p'$ after expanding the square, contribute $O(XY^2)$.
+In every other term the smallest of
+\[
+                         p,\ p+d,\ p',\ p'+d
+\]
+occurs exactly once. Take this prime as $R$ in
+Lemma~\ref{shift}. Its argument is $n$ or $n+d$ and the
+other three factors have periods coprime to $R$. The
+summation interval in $n$ is $I\cap(I-d)$.
+Consequently
+\[
+                       T(K)\ll X^{1-\eta_1}Y^3                \tag{14}
+\]
+for some $\eta_1>0$, since $Y\ge X^\alpha$.
+The bound is uniform in the coefficients.
+
+\nextpage{Using the support near the diagonal}
+
+The direct estimate $\|Kf\|_2^2\le T(K)^{1/2}\|f\|_2^2$
+would spend an entire factor of $X$ on the input. Instead,
+partition the output interval into consecutive blocks $J$
+of at most $\lfloor Y\rfloor$ rows, using $O(X/Y)$ blocks.
+On block $J$ take a column interval $V_J$ of size $O(Y)$
+containing all the required $n-p$ and denote the restriction
+of $K$ by $K_J$. Write $f_J=f|_{V_J}$. Then
+\[
+    \sum_J T(K_J)\le T(K),\qquad
+    \sum_J\|f_J\|_2^4\ll XY .
+\]
+For the first inequality each correlation between rows
+in one block is unchanged by the column restriction.
+All omitted correlations enter $T(K)$ through squares.
+
+Apply Cauchy--Schwarz to obtain
+\[
+ \sum_J\|K_J f_J\|_2^2
+ \le\left(\sum_J T(K_J)\right)^{1/2}
+              \left(\sum_J\|f_J\|_2^4\right)^{1/2}
+ \ll X^{1-\eta_1/2}Y^2.
+\]
+This is (13).
+
+In particular, take $a_p=\indicator_{p\equiv1\bmod4}$ and
+$f$ the prime indicator. Since $\chi_p(n)=\chi_p(n-p)$,
+the sum $Kf(n)$ is the excess of positive over negative
+signs in $\PP(n,Y)$. Both primes are distinct and odd for
+all sufficiently large $X$ when $n$ is even.
+By (13), for some $\eta_2>0$, outside $O(X^{1-\eta_2})$
+even $n$ the two classes have sizes
+\[
+                 \tfrac12 |\PP(n,Y)|+O(Y X^{-\eta_2}).
+                                                               \tag{15}
+\]
+The direction of this comparison makes no difference since
+$p\equiv1\bmod4$.
+
+\newpage
+\head{6}{All four symbols between two pairs}
+\label{trace}
+
+Take $X^\alpha\le P,T\le X^\beta$ and an even integer
+$|h|\le2X^\beta$. We use $P,T$ for the two scales in
+this section. For each even $m$ with $m,m+h\in[X/2,3X]$,
+use rows $(p,q)\in \PP(m,P)$ and columns
+$(y,z)\in \PP(m+h,T)$. Put
+\[
+ A=\leg yp,\qquad B=\leg zp,\qquad
+ C=\leg yq,\qquad D=\leg zq                                  \tag{16}
+\]
+entrywise. Products of selected symbols below always
+mean entrywise products.
+
+\begin{prop}\label{all}
+There exists $\eta>0$ depending only on $\alpha,\beta$
+such that outside $O(X^{1-\eta})$ values of $m$,
+simultaneously for every nonempty subset of (16),
+\[
+            \left\|\prod_{S\ \mathrm{selected}} S
+                   \right\|_{\op}\ll \sqrt{PT}\,X^{-\eta}.
+                                                               \tag{17}
+\]
+The constants are uniform in $P,T,h$, including $h=0$.
+\end{prop}
+
+Restriction to any sublists preserves (17).
+For a given $m,h$ the classes of $p,q,y,z$ modulo four
+are fixed, so the same statement holds for any orientations
+by reciprocity. Clearing collisions as in Section 3 and
+expanding the indicator gives
+$\|K_{ij}-J_{ij}\|_{\op}\ll\sqrt{PT}\,X^{-\eta}$ for any
+collection of comparisons, decreasing $\eta$ if necessary.
+In particular both lists may be restricted using (15).
+
+\nextpage{Choosing a product to estimate}
+
+The product consisting only of $A$ has norm
+$O_\eps((PT)^\eps\sqrt{P+T})$ by (8). As
+$Y=\min(P,T)\ge X^\alpha$, this suffices. If the product
+contains $C$ but neither $B$ nor $D$, transpose and reverse
+the symbols by reciprocity. This interchanges $P,T$, changes
+$h$ to $-h$ and produces a product containing $B$.
+It remains to consider the two cases
+\[
+       D\ \text{present},\qquad
+       B\ \text{present and }D\ \text{absent}.
+\]
+Other factors are optional in each case.
+
+Keep the rows of prime pairs, and extend the columns to
+all integers $T/2<y\le T$. Put $z=m+h-y$, using the
+expressions in (16) in the displayed directions. The
+denominators are still odd primes. Write $C_m$ for this
+extended product matrix. By the fourth trace bound and
+Markov's inequality it is enough to prove
+\[
+                  \sum_m T(C_m)\ll X^{1-\eta_3}(PT)^2         \tag{18}
+\]
+for some $\eta_3>0$. In (18) $T(C_m)$ denotes the fourth
+trace, as distinguished by its argument from the column
+scale $T$. For instance one may take any
+$0<\eta<\eta_3/5$ in the resulting exceptional set and
+norm bound.
+
+For each pair of small primes $p,p'=p+d$ the large primes
+in the rows are $q=m-p$ and $q-d=m-p'$. In the sum of
+squares of row correlations, relax the restrictions that
+$q,q-d$ be prime, retaining odd positive integers and using
+Jacobi symbols in (16). The square is nonnegative before
+expansion. The original sum is therefore bounded by the
+new sum.
+
+\nextpage{A character sum in the large variable}
+
+Now expand the square, with columns $y,y'$. The terms
+with $p=p'$ or $y=y'$ cost $O(X(PT)^2/Y)$. Otherwise fix
+$(p,p',y,y')$ and sum over $q$, with $p+q$ and $p+q+h$
+in the required range. This is an interval of at most
+$3X$ integers with an oddness condition. Both denominators
+are positive there. Let
+\[
+                    r=y-p-h,\qquad t=y'-p-h .
+\]
+The $A$ factor, if present, is independent of $q$.
+Since $z=q-r$, the other selected factors from the two rows and columns
+respectively give
+\begin{align*}
+ B&\quad \leg{(q-r)(q-t)}p
+              \leg{(q-r)(q-t)}{p'},\\
+ C&\quad \leg{yy'}q\leg{yy'}{q-d},\\
+ D&\quad \leg{rt}q\leg{(r-d)(t-d)}{q-d}.
+\end{align*}
+The two minus signs in each numerator for $D$ cancel.
+The integers $r,t$ can have either sign.
+
+Discard tuples for which any of
+\[
+                    p,\ p',\ y,\ y',\ r,\ t,\ r-d,\ t-d       \tag{19}
+\]
+vanishes, at cost $O((PT)^2/Y)$ tuples. By quadratic
+reciprocity for odd positive denominators, including the
+supplementary laws, the only periods needed are $8$ and
+the odd primes dividing the numbers in (19).
+Oddness itself is a factor modulo eight. Repeated powers
+of a prime can give zero indicators, so the reduction
+keeps the values at integers divisible by those primes.
+In particular an even power of a symbol is allowed to be
+zero.
+
+\nextpage{Isolating a character}
+
+Suppose first that $D$ is present. Let $R$ be the product
+of the odd primes dividing $r$ to odd order and dividing
+none of the other seven entries in (19). For each such
+prime $v$, the only factor involving $v$ after reciprocity
+is $\chi_v(q)$, with any sign from reciprocity already
+incorporated into a function modulo eight.
+
+We claim that except for $O((PT)^2 Y^{-c_1})$ tuples
+with some $c_1>0$,
+\[
+                              R\ge Y^{1/2}.                   \tag{20}
+\]
+First write $|r|=a b^2$ with $a$ squarefree. Fix whichever
+of $p,y$ has the larger scale. The other variable lets
+$r$ range in an interval of length at most $Y$, possibly
+far from zero. The number of possible $r$ with $a<Y^{4/5}$
+is at most a constant times
+\[
+                \sum_{a<Y^{4/5}}\left(1+\sqrt{Y/a}\right)
+                              \ll Y^{9/10}.
+\]
+Indeed the number of squares in any real interval of length
+$H$ is at most $1+\sqrt H$, by taking square roots. We use
+this separately for either sign. This step does not require
+$h$ to be of size $O(Y)$.
+
+Next discard tuples for which $r$ has greatest common
+divisor larger than $Y^{1/40}$ with one of the other
+entries. Fix $r$ and eliminate $y=p+h+r$. Each of those
+entries, as a function of $p,p',y'$, has a coefficient
+$\pm1$. In particular $r-d=r-p'+p$ and
+$t-d=y'-p'-h$. The variable $p$ now lies in an interval
+of length at most $Y$. We count all integers in the
+respective ranges for an upper bound.
+
+\nextpage{Counting large common divisors}
+
+For each divisor $g\mid |r|$ with $g>Y^{1/40}$, requiring
+the other entry to vanish modulo $g$ restricts a variable
+with coefficient $\pm1$ to one class. The upper bounds for
+the three interval lengths are $Y,P,T$, respectively.
+Thus for fixed $r$ the number of tuples discarded is
+\[
+             \ll \tau(|r|)\,YPT\big(Y^{-1/40}+Y^{-1}\big).
+\]
+There are $O(\max(P,T))$ possible values of $r$, and
+$\tau(|r|)=Y^{o(1)}$ uniformly since
+$|r|\le4X^\beta$ and $Y\ge X^\alpha$. This is an admissible
+loss in (20). For the remaining tuples
+\[
+                R\ge \tfrac12 Y^{4/5-7/40}>Y^{1/2}
+\]
+for large $X$. This proves the claim.
+
+For the second case, where $B$ is present and $D$ absent,
+take $R=p$. Discard the choices where
+$p\mid yy'(y-y')$. There are $O((PT)^2/Y)$ such tuples,
+by counting a residue class in the interval of length
+at most $T$ for $y$ or $y'$. Now $p$ occurs in the
+periods only through
+\[
+                           \chi_p((q-r)(q-t)).
+\]
+In particular $r-t=y-y'$ is a unit modulo $p$.
+Here $p\ne p'$ and the $C$ product introduces no $p$
+in its period after reciprocity. Any occurrence of $p$
+in the factor for $A$ is in a coefficient independent of
+$q$. We again have $X^{\alpha/2}\le R\le4X^\beta$.
+
+\nextpage{Completing the fourth trace estimate}
+
+In both cases combine all functions of a given odd prime
+period $v\nmid R$ into a single bounded function modulo $v$.
+This includes factors that use $q-d$ in place of $q$.
+Assign the resulting function to any entry of (19)
+divisible by $v$. Multiplying within each of the eight
+groups gives at most eight functions of periods bounded
+by the corresponding absolute entries, all coprime to $R$.
+Include the factor modulo eight in one group, allowing a
+period up to $32X^\beta$. Empty groups may start with
+period one.
+
+Thus for every retained tuple the inner sum, up to a
+factor of absolute value at most one, takes the form
+\[
+  \sum_q\chi_R(q)\prod_j g_j(q)\quad\text{or}\quad
+  \sum_q\chi_R\big((q-r)(q-t)\big)\prod_j g_j(q).
+\]
+All hypotheses of Lemma~\ref{shift} hold. Apply the bound
+$O(X^{1-\eta})$ to each tuple, and $O(X)$ to the discarded
+tuples. This gives (18), and hence Proposition~\ref{all}.
+\hfill$\square$
+
+The order of the extensions matters. We used the full
+integer interval of columns by first enlarging the matrix.
+We then extended the summation in the large variable in
+a sum of nonnegative squares. After these steps no primality
+condition was dropped from a signed sum.
+
+In particular, when $h=0$ the two large denominators can be
+separated by the same difference that separates the small
+ones. The estimate for (20) continues to hold in that case,
+as can also be seen directly from the affine expressions
+in (19).

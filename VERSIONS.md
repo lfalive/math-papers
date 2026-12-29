@@ -484,6 +484,20 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/e21886e87e81cf871f1b11fc6620b838386f048d/paper/rough-subsets) · [GitHub push 57425368395](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `67d914a417dcd3a0ad17b52af79a6d809e727a330c88c4d3dcf38db7b7f25fef`
 
+<a id="prime-patterns"></a>
+
+### [Prescribing all Legendre symbols among Goldbach summands](paper/prime-patterns/README.md)
+
+[同时指定哥德巴赫分拆中全部素数间的勒让德符号](paper/prime-patterns/README.zh.md)
+
+The first draft and the [first public preprint](paper/prime-patterns/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](paper/prime-patterns/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](paper/prime-patterns/paper.pdf) | 2026-12-30 | — | — | Theorem 1 counts logarithmically many representations with every Legendre symbol prescribed, outside a small exceptional set. Theorems 9–11 count arithmetic progressions. Theorem 12 and Corollary 13 allow almost primes at every large even target. Lean covers finite parts.<br>定理 1 对几乎所有偶数给出对数多组分拆的全符号计数。定理 9 至 11 处理等差数列。定理 12 与推论 13 允许几乎素数加数，对每个充分大的偶数成立。Lean 核验有限环节。 |
+
 <a id="power-shifts"></a>
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](paper/power-shifts/README.md)

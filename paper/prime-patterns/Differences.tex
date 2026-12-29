@@ -1,0 +1,187 @@
+\newpage
+\head{11}{Counting a prescribed set of indices}
+
+Let $T=\{t_1,\ldots,t_k\}$ be a fixed set of $k\ge3$
+distinct nonnegative integers containing zero, with
+$u=\max T$. We claim that on $G=\Z/F\Z$ with prime $F$
+as above, for $0\le f\le\nu_b$ and $\EE f\ge\lambda>0$,
+\[
+ \EE_{x,d\in G}\indicator_{\{0<d<F/(2u)\}}
+                      \prod_{i=1}^k f(x+t_i d)
+                         \gg_{T,\lambda}1,                  \tag{30}
+\]
+taking $\gamma$ in Section 10 small enough in terms of $k$.
+The restriction on $d$ uses its representative in $[0,F)$.
+This direction restriction is useful because zero is to
+be the initial index, and the sets $T(E)$ need not be
+invariant under reflection.
+
+We give the deduction from the hypergraph counting lemma
+of Conlon, Fox and Zhao \cite[Theorem 2.17]{cfz} and the
+dense model lemma as stated by Zhao \cite[Lemma 3.3]{zhao}.
+We use the argument of \cite[Sections 3--4]{zhao} with
+the given indices and a restriction to a box. We may
+replace $f$ by $f/2$ and reduce $\lambda$ accordingly to
+ensure $\EE f\le1$, by (28).
+
+On $G^k$ with variables $z_1,\ldots,z_k$ put
+\[
+     x=\sum_i t_i z_i,\quad d=-\sum_i z_i,\quad
+     \psi_j=x+t_jd=\sum_{i\ne j}(t_i-t_j)z_i .
+\]
+For $F>u$, $x,d$ are jointly uniform. Each $\psi_j$
+omits $z_j$. The hypergraph has one face for each $j$,
+consisting of the $k-1$ coordinates other than $j$.
+The weight on that face is $\nu_b(\psi_j)$.
+
+\nextpage{One model for every face}
+
+In the hypergraph linear forms condition, each coordinate
+has two copies and a factor selects one copy of each
+coordinate used by its face. The resulting $k2^{k-1}$
+forms are nonzero and pairwise nonproportional. Different
+faces omit different coordinates, and different copies
+on one face use different variables, all with nonzero
+coefficients. Thus (28) for every subfamily proves this
+condition if $4k2^{k-1}\gamma<1/2$.
+
+On any one face the function $\nu_b(\psi_j)-1$ has
+correlation $o(1)$ with every product of $[0,1]$-valued
+tests, one omitting each of the $k-1$ coordinates.
+Indeed repeated Cauchy--Schwarz in the omitted coordinates
+bounds the $2^{k-1}$-th power by the average of the product
+of all $2^{k-1}$ copies of the difference on that face.
+Expanding this last product gives $o(1)$ by (28).
+This is the discrepancy condition for the dense model
+lemma. Apply it to one face, using the surjectivity of
+$\psi_j$. It gives a function $\widetilde f:G\to[0,1]$
+of the same mean as $f$ such that
+\[
+                  f(\psi_j)-\widetilde f(\psi_j)
+\]
+has the same $o(1)$ correlation bound. This holds on
+every other face with the very same $\widetilde f$, by
+permuting and rescaling the independent variables. All
+coefficients on a face are units modulo $F$.
+
+For a box $B=B_1\times\cdots\times B_k\subseteq G^k$
+the counting lemma now gives
+\[
+ \EE_z\indicator_B(z)\prod_j f(\psi_j)
+       =\EE_z\indicator_B(z)\prod_j \widetilde f(\psi_j)+o(1).
+                                                               \tag{31}
+\]
+In fact attach $\indicator_{B_i}(z_i)$ to face $i+1$
+cyclically. This preserves the pointwise majorants and
+the discrepancy bound, since each single-variable factor
+can be absorbed by a test omitting another coordinate.
+
+\nextpage{The direction of the progression}
+
+Restrict $\widetilde f$ to some interval of length
+$\lfloor F/4\rfloor$ carrying mean at least $\lambda/5$
+on $G$, which exists by averaging. Denote the restricted
+function by $g$. Weighted Szemer\'edi
+\cite[Theorem 2.1]{zhao} gives
+\[
+              \EE_{x,d}\prod_{j=0}^u g(x+jd)\gg_{u,\lambda}1 .
+\]
+Within a translate of that interval the consecutive
+integer differences all agree, since each has magnitude
+less than $F/4$ and they agree modulo $F$. Terms with
+$d=0$ are negligible. By reversing full progressions, half
+the remaining weight has
+$0<d\le F/(4u)$ in the chosen representatives. Discarding
+$d<\eps F$ with $\eps>0$ sufficiently small still leaves
+a positive lower bound. Replacing the product by
+$\prod_{j=1}^k\widetilde f(x+t_jd)$ only increases it.
+
+Lift to the variables $z_i$. Partition each coordinate into
+a fixed number of consecutive intervals of length at most
+$\eps F/(3k)$, taking $\eps<1/(4u)$. One product box
+carries a contribution bounded below by a positive
+constant from the good differences. Throughout that box
+$d=-\sum_i z_i\bmod F$ varies by at most $\eps F/3$
+in circular distance. Since it has a representative in
+$[\eps F,F/(4u)]$ somewhere in the box, every point of
+the box has $0<d<F/(2u)$. Apply (31) to this box and
+use nonnegativity. This proves (30).
+
+If $f$ is supported on $[0,F/4)$, then $t_j d<F/2$
+and $x<F/4$ in each contributing term. Thus no index
+wraps around modulo $F$. The counted configurations are
+ordinary integer ones with positive difference.
+
+\nextpage{A lower bound at almost every root}
+
+We prove Theorem~\ref{triples} for one of the two shapes
+at a time with allowance $\delta M/2$ for exceptional
+roots. Use the same fixed set $\mathcal R$ as in Section 9,
+large enough for both classes of failures.
+Suppose that no uniform positive constant works for one
+shape. Write $k=5$ or $9$ for its number of points. Along
+a sequence $X_j\to\infty$ there are at least $\delta M/2$
+members of $A$ each admitting fewer than
+\[
+                         j^{-1}Y\rho^{k-1}                   \tag{32}
+\]
+positive differences for every permitted choice of the
+multipliers. Choose $w_j\to\infty$ slowly enough that
+$w_j\le\log\log X_j$ and $W_j=o(j)$.
+
+At most $\delta M/4$ of these roots are in failed residue
+classes. Take a most frequent colour among the remaining
+roots and then a most frequent admissible class of that
+colour. We obtain a set $A'$ in a single good class of
+size at least $\delta M/(4CB_W)$. Choose the multipliers
+from this class as above. Only finitely many index sets
+can arise.
+
+For $p\in A'$ take its representative $(p-b)/W$ and let
+$f$ equal $J/2$ at these points and zero elsewhere.
+Then $0\le f\le\nu_b$, the mean is bounded below by a
+positive constant and the support lies in $[0,F/4)$.
+By (30) and the absence of wraparound we get
+$\gg F^2/J^k$ configurations in $A'$, with
+$D=Wd>0$. Their signs satisfy the requirements by (27).
+
+There are at most $2F/J$ possible roots. Thus one root
+admits at least a constant times
+\[
+       F/J^{k-1}\gg \frac{Y}{W}
+                         \left(\frac{W\rho}{B_W}\right)^{k-1}
+                    \ge \frac{Y\rho^{k-1}}W
+\]
+distinct differences. Since $W=o(j)$ this contradicts
+(32), proving the theorem. \hfill$\square$
+
+\nextpage{Longer progressions}
+
+The same argument with $T=\{0,1,\ldots,u\}$ applies to
+an arbitrary fixed length $u+1\ge3$. One may omit the
+condition modulo eight when no signs are required.
+Thus in any fixed colouring, except for fewer than
+$\delta M$ roots in an arbitrary sublist, each root begins
+$\gg Y\rho^u$ monochromatic progressions lying in that
+sublist. The differences may be required to be multiples
+of any fixed integer, by including its prime powers
+in $W$. The calculations use only the primes dividing $W$
+and $W=X^{o(1)}$.
+
+One can also ask for all the triples of Theorem~\ref{triples}
+to lie in a single long monochromatic progression beginning
+at the specified root. Use the whole index interval
+$\{0,\ldots,u\}$ with $u\ge2\max(\mathcal R)^2$ after
+choosing the auxiliary primes. The local bound used to fix
+$\mathcal R$ was obtained using just one form, so it
+does not depend on the eventual progression length.
+In this version the exponent in the count of differences
+is $u$, reflecting all the extra pairs required.
+
+For more than three terms in one progression there are
+restrictions on a constant sign. For example the comparison
+of $p$ to $p+3D$ differs from that of $p$ to $p+D$
+by $\leg3p$. Thus one must control residues of the root
+in addition to the choice of multiplier. The triple case
+uses only the factor $2$, which is a quadratic residue
+throughout the chosen class modulo eight.

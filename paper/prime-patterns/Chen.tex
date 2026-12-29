@@ -1,0 +1,389 @@
+\newpage
+\head{14}{Every large even integer}
+\label{chen}
+
+Let $N$ be even, $L=\log N$ and $\rho=\Sg(N)/L^2$.
+We work with the set
+\[
+ \begin{split}
+   \mathcal C_N=\{(p,q):\ &p+q=N,\ (p,q)=1,\ p\ge N^{1/3}
+                  \text{ prime},\\
+       & q>1\text{ squarefree},\
+           P^-(q)\ge N^{1/8},\ \Omega(q)\le2\}.
+ \end{split}                                                   \tag{42}
+\]
+Here $P^-$ denotes the smallest prime divisor and $\Omega$
+counts prime factors with multiplicity. Each endpoint is
+odd for large $N$. Use Jacobi symbols, and take the sign
+from $u$ to $v$ to be $\chi_u(v)$. On an ordered triple
+require the two successive signs to be the same, calling
+this the adjacent sign.
+
+\begin{thm}\label{every}
+For every sufficiently large even $N$,
+$|\mathcal C_N|\asymp N\rho$. Fix $\delta>0$ and a
+number of colours $C$. In any $C$-colouring of any subset
+of $\mathcal C_N$, except for fewer than $\delta N\rho$
+first pairs $(p,q)$ in that subset, every choice of
+two adjacent signs occurs on
+\[
+                (p+jD,q-jD),\qquad j=0,1,2,                  \tag{43}
+\]
+for at least $c_7 N\rho^2$ positive differences $D$ in
+the subset. Here $c_7>0$ depends on $\delta,C$.
+The three pairs have the same colour, the same residues
+modulo eight and the same value of $\Omega(q-jD)$. The
+six endpoints are pairwise coprime.
+\end{thm}
+
+In particular, for each combination of adjacent signs the
+whole coloured list has $\asymp_C N^2\rho^3$ increasing
+triples as in (43), for every sufficiently large even
+$N$. This allows all the second summands to be composite.
+
+\nextpage{A lower bound from Chen's sieve}
+
+We recall the rough version of the sieve argument used in
+\cite{base}. We use an external lower bound for the sieve
+combination of Bordignon, Johnston and Starichkova
+\cite{bjs}. Write $z=N^{1/8}$, $y=N^{1/3}$ and
+\begin{align*}
+ \A&=\{N-p:p\le N,\ p\text{ prime},\ p\nmid N\},\\
+ \mathcal B&=\{N-rst:z\le r<y\le s\le t,\ rst<N,\\[-3pt]
+       &\hspace{43mm} (rst,N)=1,\ r,s,t\text{ prime}\}.
+\end{align*}
+For $P(v)=\prod_{\ell<v,\ \ell\nmid N}\ell$ let
+$S(\A,P(v))$ count members coprime to $P(v)$ and let
+$\A_\ell$ select multiples of $\ell$. The estimates of
+\cite[Theorems 44, 50, 51 and Section 9]{bjs}, in the
+notation of their (104)--(109), give
+\begin{align*}
+    S(\A,P(z))-\tfrac12
+       \sum_{\substack{z\le\ell<y\\\ell\nmid N}} S(\A_\ell,P(z))
+               -\tfrac12 S(\mathcal B,P(y))\gg N\rho .
+\end{align*}
+Here and throughout this paragraph $\ell$ ranges over
+primes. The estimate follows by dropping the additional
+negative errors from the expression bounded below in
+their application of Lemma 37. Their $U_N$ is a positive
+constant times $\Sg(N)$.
+
+Each $q=N-p$ in the first sifted set is coprime to $N$
+and has no prime divisor below $z$. The possible positive
+contribution from $q=1$, $p<y$ or $q$ divisible by a
+nontrivial square is
+\[
+                  O\left(1+y+N\sum_{d\ge z}d^{-2}\right)
+                       =O(N^{7/8}).
+\]
+
+\nextpage{Keeping the roughness and the signs}
+
+For each remaining $q$ the first two terms assign weight
+\[
+         1-\tfrac12\#\{\ell\mid q:z\le\ell<y\}.
+\]
+If at least three primes divide $q$ and this weight is
+positive, just one is below $y$ and exactly two are at
+least $y$, since $q<N=y^3$. Then $p=N-q\ge y$ belongs to
+$\mathcal B$ and is counted in $S(\mathcal B,P(y))$.
+This cancels the remaining half unit, with distinct $q$
+giving distinct $p$. All positive contributions left
+come from (42), each of weight at most one.
+This proves $|\mathcal C_N|\gg N\rho$.
+
+For the upper bound and the triple estimates apply
+Sections 10 and 12 with $X=Y=N$, using $[1,N]$ for the
+interval of $p$. Use $\gamma<1/8$ in addition to the
+previous smallness conditions. The square weight is
+still $J$ at every required pair because both components
+have no factor below $N^{1/8}$. The same proofs give the
+upper bound $O(N\rho)$ on the list size and (36) on
+configurations of any fixed number of entries. All changes
+to box lengths are by bounded factors.
+
+Split the list by $p\bmod8$ and $\Omega(q)$, so $q\bmod8$
+is fixed on each class. On either coordinate consider any
+three odd integers $u,u+D,u+2D$ in a single class modulo
+eight. Write
+\[
+       \epsilon_u=\chi_u(-1),\qquad \kappa_u=\chi_u(2),
+                          \qquad \lambda_u=\chi_u(D) .
+\]
+The forward adjacent symbols are both $\lambda_u$.
+Indeed the reverse of the first is
+$\epsilon_u\lambda_u=\chi_{u+D}(-D)$ by reciprocity.
+This gives $\chi_{u+D}(D)=\lambda_u$.
+The forward two-step symbol is $\kappa_u\lambda_u$.
+Reversing any comparison multiplies it by $\epsilon_u$.
+These formulas do not require primality.
+
+\nextpage{Adapting the count of triples}
+
+In any subset of size at least a fixed multiple of $N\rho$
+inside one such class, take the four-column argument of
+Section 12. The columns are now
+\[
+                        (\chi_p(t_i),\chi_q(t_i)).
+\]
+By reciprocity, since $t_i\equiv3\bmod4$, these differ from
+the old columns only by fixed coordinate signs. The primes
+$t_i$ are smaller than every prime divisor of $pq$, and
+those dividing $N$ may again be omitted for the frequency
+estimate. Thus there are $\gg T_R^4$ dense tuple sublists.
+The proof of (33) uses only the sieve majorant on their
+members, not their primality.
+
+Some configurations in (33) may have $(d,pq)>1$.
+At fixed $p$ this eliminates $O(N^{7/8})$ nonzero
+differences since there are at most three relevant
+prime factors, each at least $N^{1/8}$. The loss
+$O(N^{2-1/8})$ per tuple is negligible against
+$N^2\rho^9/R$. On the remaining configurations the two
+forward adjacent signs at the selected prime $t_i$ are
+\[
+                    (\chi_p(d),\chi_q(-d))\,
+                              (\chi_p(t_i),\chi_q(t_i)).
+\]
+Hence all four combinations occur. When $d<0$ we must
+reverse the triples to order them by increasing $p$.
+This multiplies all four combinations by the same
+$(\epsilon_p,\epsilon_q)$. Select the unique index giving
+the prescribed signs after this reversal.
+
+Count first with the original root and signed difference
+$D=t_i d$. For upper bounds in (38) the rule for this
+selection is immaterial. The same second moment proof
+applies and reordering loses at most a factor two.
+Thus the increasing triples of each prescribed type have
+count $\gg N^2\rho^3$ in each fixed-density sublist.
+
+\nextpage{Pairwise coprimality}
+
+Within each representation coprimality is in (42).
+For an intersection of prime factors between entries from
+different indices $i,j\in\{0,1,2\}$, fix the $i$-th
+representation and a prime divisor $\ell$ of either
+component. Then one of the components at $j$ must vanish
+modulo $\ell$. As $\ell\ge N^{1/8}>2$, this confines $D$
+to one class per component, since $j-i$ is a unit.
+There are $O(N^{7/8})$ such differences altogether for
+each fixed representation. The loss $O(N^{2-1/8})$ is
+negligible in the triple count. The same deficient-root
+argument as in Section 12, now splitting also by the
+fixed classes and $\Omega(q)$, proves
+Theorem~\ref{every}. \hfill$\square$
+
+This proof also works for any prescribed list of pairs
+$(p,N-p)$ with both coordinates greater than one, coprime
+and free of prime divisors below $N^\theta$ for a fixed
+$\theta>0$. Use a cutoff exponent below $\theta$ and
+replace $N^{7/8}$ by $N^{1-\theta}$ in the exclusions.
+The assertion in this generality is the implication from
+a list of the stated density, or equivalently the
+exception bound on deficient roots. There is no general
+lower bound on the size of the input list. Arbitrary fixed
+extra colours can encode the numbers of prime factors
+on either side, since both are bounded in terms of
+$\theta$.
+
+The expression for the nonadjacent sign matters even on
+full prime pairs. For $u\equiv5\bmod8$, for example,
+$\chi_u(2)=-1$. The two-step comparison then differs
+from the adjacent ones. This accounts for the special
+class modulo eight used in Theorem~\ref{triples}.
+
+\newpage
+\head{15}{Many simultaneous triples}
+
+Here all targets are even integers $N_i\in[X,2X]$, with
+repetitions allowed. Write $L=\log X$ and
+$\rho_i=\Sg(N_i)/(\log N_i)^2$. At each position use
+(42) with any fixed number of colours. Require an
+increasing triple (43) with the two adjacent signs
+specified independently at each position, and with the
+colour and residue conditions of Theorem~\ref{every}.
+Call the initial representation its root.
+
+\begin{cor}\label{simultaneous}
+There exists an absolute constant $c_8>0$ such that for
+any fixed $0<\eps<1/2$ one may take
+\[
+     s\le X^{1/8+c_8},\qquad
+     \Delta\le(1/2-\eps)\log_2 X .
+\]
+On any graph of maximum degree $\Delta$ on these
+positions prescribe one Jacobi symbol on each edge
+between any specified components of the two roots,
+with arbitrary orientation. For all sufficiently large
+$X$, one can meet all requirements with all $6s$
+endpoints pairwise coprime.
+\end{cor}
+
+We first show that one can increase the roughness exponent
+from $1/8$ to $1/8+2c_8$ while retaining a positive constant
+fraction of the candidates. For fixed $0<\theta\le1/24$,
+consider primes
+\[
+                   N^{1/8}\le v<N^{1/8+\theta}
+\]
+dividing $q$ in (42). Exclude $v\mid N$, which cannot
+occur there. Write $q=vu$, $p=N-vu$. The numbers $u,p$
+are both free of prime factors below $N^{1/8}$, also
+when $u=1$. For each $v$ the number of choices is
+\[
+                      \ll (N/v)\rho                           \tag{44}
+\]
+with an absolute constant uniform in $\theta$.
+
+Indeed apply the one-form square weight estimate to
+$u(N-vu)$ for $1\le u\le N/v$, with cutoff $N^\gamma$
+for a fixed small $\gamma<1/8$. At every prime other than
+$v$ the number of roots is $\nu_\ell$ as before, and at
+$v$ it is one. The interval has length $\gg N^{5/6}$.
+The argument of Section 10 for (29), now with one form
+and one variable, gives (44), since the extra local
+factor costs $O(1)$.
+
+\nextpage{Keeping the full spectral saving}
+
+By Mertens' estimate the sum of $1/v$ in this range is
+$\log(1+8\theta)+o(1)$ for fixed $\theta$. Take
+$\theta=2c_8$ small enough that the sum of (44) is at most
+half the lower bound for $|\mathcal C_N|$. The $p$ component
+already exceeds the new cutoff. Apply Theorem~\ref{every}
+to the retained sublist with $\delta$ small enough to leave
+$\gg X\rho_i$ roots at each position.
+
+Between root lists take $J_{ij}$ to indicate coprimality of
+the two products of endpoints. Each row and column excludes
+at most $O(X^{7/8-2c_8})$ choices since each prime factor
+to avoid is at least $X^{1/8+2c_8}$. Both components are
+odd and squarefree, and both projections are injective.
+Thus the raw Jacobi matrix $A$ of any single comparison
+has norm $O_\kappa(X^{1/2+\kappa})$ by (8), since the
+character for an odd squarefree denominator greater than
+one is primitive quadratic.
+
+There is almost no loss on imposing coprimality.
+For each positive integer $d$ let $x_d$ restrict a test
+vector $x$ to rows where $d$ divides the product of the
+two endpoints, by setting other entries to zero.
+Use $y_d$ similarly on columns. For the entrywise product,
+M\"obius inversion gives
+\begin{align*}
+  |x^\top(J_{ij}\circ A)y|
+   &=\left|\sum_d\mu(d)x_d^\top A y_d\right|\\
+   &\le \|A\|_{\op}
+         \Big(\sum_d\|x_d\|_2^2\sum_d\|y_d\|_2^2\Big)^{1/2}\\
+   &\le 8\|A\|_{\op}\|x\|_2\|y\|_2 .
+\end{align*}
+Each candidate has at most eight divisors of its product.
+The edge difference $K_{ij}-J_{ij}$ is precisely the
+masked matrix up to sign.
+
+\nextpage{Completing the triples}
+
+Take $\kappa=\eps/2$. Section 2 now applies with
+\[
+              \gamma\ll_\eps X^{-1/2+\eps/2}L^2,\qquad
+                       b\ll_\eps X^{-\eps/2}L^2.
+\]
+Indeed the proof used the nature of the exclusions only
+in estimating the fraction left after deleting all
+comparison edges at a position. Here that fraction is
+at least $1-O(sX^{-1/8-2c_8}L^2)$ by a union bound. Take
+$\delta=1/2$ in (4) to get mutually coprime roots.
+
+Now complete the triples in any order. At a given root
+there are at least $c_7 N_i\rho_i^2$ possible differences,
+already ensuring coprimality within the triple. Avoid all
+prime factors of the other roots and the previously
+completed triples. Each such prime factor costs
+$O(X^{7/8-2c_8})$ choices of $D$, since the coefficients
+$\pm1,\pm2$ of $D$ are units modulo it. The total loss
+$O(sX^{7/8-2c_8})$ is negligible.
+This proves the corollary. \hfill$\square$
+
+\textbf{For a fixed number of groups} the one comparison
+between any two groups can be imposed with the same
+orientation and sign between every pair of representations
+in those groups. The number of choices is then
+$\asymp\prod_i X^2\rho_i^3$.
+Use the proof of Theorem~\ref{combine}, with the masked
+operator bound just proved. For the sampling step the
+lost fraction in $J_{ij}$ is
+$O(X^{7/8}/|U|)=o(1)$, uniformly for current sublists
+of size $\gg X\rho_i$. For the counting step use the
+pointwise lower and upper bounds for (43) in such
+sublists. This also proves the statement when some
+intergroup comparisons are left unspecified.
+
+\nextpage{A separate short interval input}
+\label{short}
+
+For clarity we isolate a consequence using a separate
+preprint estimate of Aquila \cite[Theorem 1]{mid}. None of
+the preceding results requires this estimate.
+
+Write $N=2x$, $H=x^{0.955285}$, let $F_0$ be any power
+of two at most $x^{1/20000}$ and put $B=2F_0$. Choose
+any odd class modulo $B$ and choose either interval
+$(x-H,x)$ or $(x,x+H)$. The cited theorem gives
+$\gg(H/B)\rho$ primes $p$ in that class and interval for
+which $q=N-p$ is squarefree with $\Omega(q)\le2$ and
+$P^-(q)\ge x^{0.0937}$. Indeed its normalization uses the
+product over odd primes $\ell<x^{0.0937}$ not dividing
+$N$ of $1-1/(\ell-1)$, which is comparable to
+$\Sg(N)/\log N$ by Mertens' estimate and the Euler product.
+The omitted large prime factors of $N$ affect this comparison
+by $1+o(1)$. Pairs not relatively prime can be discarded,
+since then $p\mid N$.
+
+With this input, on that list and in any fixed colouring,
+each prescribed pair of adjacent signs occurs on
+\[
+                    \gg (H/B)^2\rho^3
+\]
+monochromatic increasing triples with pairwise coprime
+endpoints. Except for fewer than $\delta(H/B)\rho$ roots,
+each root works for each prescription with at least
+$c_\delta(H/B)\rho^2$ positive differences, all multiples
+of $B$. The residue and factor-count conditions of
+Theorem~\ref{every} still hold. For $N\equiv2\bmod8$,
+$8\mid B$ and class $1\bmod8$, both sides of each such
+triple have all six directed symbols equal to the
+respective prescribed signs.
+
+\nextpage{Rescaling a progression}
+
+Here are the details for the deduction. Write $p=p_0+B u$
+with $p_0$ the representative of the odd class just below
+or at the left endpoint and with $u$ in an interval of
+$H/B+O(1)$ integers. Use $Y=H/B$ as the length parameter
+in Section 12, and work with $u$ in place of $p$ as the
+summation variable. This length is bounded below by a fixed
+power of $N$. At all odd primes the two forbidden classes
+are still obtained from $0,N$ by an invertible affine
+change. Thus the sieve calculations on a class modulo $W$
+are unchanged at odd primes. At $2$ the components are
+always odd. For the count of admissible classes in $u$
+this doubles $B_W$, changing the mean lower bound for $g$
+only by a constant. For (36) the prime two costs at most a
+bounded factor.
+
+Likewise the centred column sums have the same means and
+complete joint-period orthogonality, since $B$ is a unit
+modulo every auxiliary prime. In (35) count differences in
+$u$. Actual differences in $p$ acquire a common factor $B$.
+It is coprime to all endpoints. After splitting into the
+classes modulo eight, the contribution of $B$ to each
+Jacobi symbol is constant. The multiplicity estimate
+(38) applies to the signed differences in $u$ with exactly
+the same coefficient lists.
+
+For all sufficiently large $x$ the endpoints have no prime
+factor below $N^{0.09}$. A prohibited shared factor costs
+$O(1+Y N^{-0.09})$ differences per fixed representation,
+again negligible. This verifies the changes needed for
+the separate preprint input.

@@ -1,0 +1,77 @@
+\newpage
+\head{16}{Verification and scope}
+\label{verification}
+
+The analytic results and their applications are proofs on
+paper. The accompanying Lean 4.36.0 files verify the
+following finite parts.
+
+\textbf{Counting.} In \texttt{SymbolInsertion}, the
+theorem \texttt{insertion} proves the induction from a
+hypothesis on deleting a star of edges given bounds on
+the smaller ratios. The file also verifies the two choices
+of constants, the use of a single edge inequality and
+geometric summation when successive majorants shrink by
+a factor at most $3/4$. The derivation of (7) from the
+operator norm is on paper.
+
+\textbf{Matrices.} In \texttt{SymbolBlocks},
+\texttt{assembled} proves the localized fourth trace
+inequality including the restriction of column supports.
+The lemma \texttt{two\_translates} of \texttt{SymbolShifts}
+proves the finite unnormalized form of (11).
+In \texttt{SymbolMask}, \texttt{bounded} verifies the
+bilinear estimate for an entrywise multiplier factored
+through two families of vectors with bounded squared
+norms. The divisor factorization for Section 15 is supplied
+in the text.
+
+\textbf{Combining groups.} In \texttt{SymbolChoice},
+\texttt{popular} starts with a compatibility relation
+between configurations and each of the later lists.
+If at least half the tuples have at least proportion
+$4\delta$ of configurations compatible with all their
+entries, at least proportion $\delta$ of configurations
+retain fraction $\delta$ in every later list. The proof
+includes the marginal identity for finite products.
+The estimates establishing the required densities use
+Sections 6 and 9--12.
+
+\nextpage{The sign formulas and an example}
+
+\textbf{Progressions.} The files \texttt{FanTriangle},
+\texttt{FanMultiplier}, \texttt{FanEdges} and
+\texttt{FanColor} verify the sign calculation on a triple
+of numbers $1\bmod8$, selection by a basis of two sign
+columns and the one-side and two-side conclusions from
+suitable supplied progressions. In particular
+\texttt{PrimeFan.four} takes the required candidate pairs
+and hypotheses on the divisors of the difference as
+inputs. In \texttt{FanOdd}, \texttt{odd\_profile} and
+\texttt{odd\_backwards} prove the six directed symbol
+formulas and reversal for an arbitrary odd progression
+with common residue modulo four.
+
+The source checker \texttt{checks/Replay.py} has a separate
+mode for clean compilation and kernel replay. For this
+version the ten modules passed with 33 axiom reports,
+using only propositional extensionality, choice and
+quotient soundness as needed. The prime estimates,
+sieve computations, hypergraph arguments and asymptotic
+conclusions are outside the formalization.
+
+\textbf{Reproducible example.} For $n=240240$ and
+$Y=10000$, the list $\PP(n,Y)$ has 127 members.
+Among its $127\cdot126$ ordered pairs of distinct members
+all $64$ possible patterns of six signs occur, with
+counts ranging from 214 to 280. Use the directions of
+(16) and denominator the smaller prime for each internal
+comparison. This is a finite illustration, with both
+larger primes $3\bmod4$.
+
+The separate standard-library script \texttt{checks/Exact.py}
+computes this example, verifies the expansion of the four
+symbols for 18,900 choices including composite denominators,
+and checks small instances of the local averages in
+Sections 7 and 9. These checks make no assertion about
+an exceptional set or a threshold for large $X$.

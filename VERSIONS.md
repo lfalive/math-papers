@@ -506,13 +506,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [哥德巴赫分拆中的素数中点与同时 Sidon 选取](paper/prime-midpoints/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-midpoints/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/e41c5245a78c0fe39d84b41c049796e1be43a4ce/paper/prime-midpoints/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/prime-midpoints/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/e41c5245a78c0fe39d84b41c049796e1be43a4ce/paper/prime-midpoints/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/prime-midpoints/paper.pdf) | 2026-12-30 | — | — | Theorems 1–2 give one choice of prime pairs with prime midpoints and Sidon windows outside a fixed exceptional set. Section 8 uses a separate short interval estimate. Theorem 5 keeps all rows by a weighted Chen sieve, allowing semiprimes in the second column at exceptional indices. Lean proves an abstract selection theorem.<br>定理 1、2 在固定例外集外给出一套兼有素数中点和短窗 Sidon 性质的选取。第 8 节另用短区间估计。定理 5 通过加权陈氏筛保留所有行，在例外下标的第二列允许半素数。Lean 核验抽象选择定理。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/e41c5245a78c0fe39d84b41c049796e1be43a4ce/paper/prime-midpoints/paper.pdf) | 2026-12-30 | [06:26:37](https://github.com/lfalive/math-papers/commit/e41c5245a78c0fe39d84b41c049796e1be43a4ce) | 06:26:39 | Theorems 1–2 give one choice of prime pairs with prime midpoints and Sidon windows outside a fixed exceptional set. Section 8 uses a separate short interval estimate. Theorem 5 keeps all rows by a weighted Chen sieve, allowing semiprimes in the second column at exceptional indices. Lean proves an abstract selection theorem.<br>定理 1、2 在固定例外集外给出一套兼有素数中点和短窗 Sidon 性质的选取。第 8 节另用短区间估计。定理 5 通过加权陈氏筛保留所有行，在例外下标的第二列允许半素数。Lean 核验抽象选择定理。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/e41c5245a78c0fe39d84b41c049796e1be43a4ce/paper/prime-midpoints) · [GitHub push 57438123975](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `04b494b635d5be1a43ac04900d52b581b4fb79f995c6315434da395b1531a983`
 
 <a id="power-shifts"></a>
 

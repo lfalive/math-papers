@@ -1,6 +1,6 @@
 # 哥德巴赫分拆中的素数中点与同时 Sidon 选取
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-midpoints)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/e41c5245a78c0fe39d84b41c049796e1be43a4ce/paper/prime-midpoints/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-midpoints)
 
 初稿、首次公开与首次标注为预印本均在 2026 年 12 月 30 日（东八区）。研究预印本尚未经同行评审。
 

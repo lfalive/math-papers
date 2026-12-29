@@ -1,6 +1,6 @@
 # Prime midpoints and simultaneous Sidon selections in Goldbach representations
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-midpoints)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/e41c5245a78c0fe39d84b41c049796e1be43a4ce/paper/prime-midpoints/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-midpoints)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This research preprint has not been peer reviewed.
 

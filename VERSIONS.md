@@ -495,6 +495,16 @@ The combinatorial draft dates to 29 December 2026. The digital sieve and the [fi
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs) · [GitHub push 57381751312](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `d6d4d420fd4e9396d20dda307fbcf34d51fa1609db67f1154cae806162fd32ab`
 
+<a id="prime-rows"></a>
+
+### [Low-rank approximation of Goldbach rows](paper/prime-rows/README.md)
+
+[哥德巴赫行的低秩近似](paper/prime-rows/README.zh.md)
+
+The first draft and the [first public preprint](paper/prime-rows/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](paper/prime-rows/paper.pdf)均为 2026 年 12 月 30 日。
+
 <a id="thin-primes"></a>
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)

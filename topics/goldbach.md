@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The third paper studies common prime summands for several shifted targets. The fourth counts representations separated by a prescribed binary mask. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The third paper studies common prime summands for several shifted targets. The fourth counts representations separated by a prescribed binary mask. The fifth estimates the partial sums of squared singular values of the representation matrix. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -29,6 +29,12 @@ For every sufficiently large even $n$ a positive proportion of fixed-size sets o
 For $N=2^b$ and even $4N\le n\le N^K$, with fixed $K>1$, [Theorem 6](../paper/xor-pairs/paper.pdf#page=10) bounds the number of $x<N$ for which both $x$ and its translate by a prescribed nonzero XOR mask give prime pairs of sum $n$. The bound is $O_K(N(\log b)^{12}/b^4)$ for every mask. [Theorem 1](../paper/xor-pairs/paper.pdf#page=2) classifies ordered-pair distances under partial translations. In fixed proportional ranges the diameter is three for almost every even target.
 
 [PDF](../paper/xor-pairs/paper.pdf) (18 pages) · [LaTeX](../paper/xor-pairs/paper.tex) · [Sieve](../paper/xor-pairs/Digital.tex) · [Lean](../paper/xor-pairs/lean/) · [Checks](../paper/xor-pairs/checks/) · [Versions](../VERSIONS.md#xor-pairs)
+
+### [Low-rank approximation of Goldbach rows](../paper/prime-rows/README.md)
+
+Given two sets of primes $P,Q$ up to $X$ of sizes comparable to $X/\log X$, form rows $r_n(p)=1_Q(n-p)$ indexed by $p\in P$. Keep any rows accounting for a fixed positive proportion of the pairs. [Theorem 1](../paper/prime-rows/paper.pdf#page=2) gives the order $\log(2d)/\log X$ for the largest fraction of energy retained by projection onto a common $d$-dimensional space. The [space for the lower bound](../paper/prime-rows/paper.pdf#page=6) only depends on $P,d$.
+
+[PDF](../paper/prime-rows/paper.pdf) (9 pages) · [LaTeX](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [Checks](../paper/prime-rows/checks/) · [Versions](../VERSIONS.md#prime-rows)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -62,7 +68,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。第三篇研究一批平移目标能共用哪些素数加数。第四篇估计按同一掩码异或后仍给出表示的点数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。第三篇研究一批平移目标能共用哪些素数加数。第四篇估计按同一掩码异或后仍给出表示的点数。第五篇估计表示矩阵的前若干个奇异值的平方和。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -87,6 +93,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 设 $N=2^b$，固定 $K>1$。对每个偶数 $4N\le n\le N^K$ 和任意指定的非零异或掩码，[定理 6](../paper/xor-pairs/paper.pdf#page=10) 证明至多有 $O_K(N(\log b)^{12}/b^4)$ 个 $x<N$ 在异或前后都给出 $n$ 的素数对表示。[定理 1](../paper/xor-pairs/paper.pdf#page=2) 刻画两个点同时作部分平移时的距离。在固定比例的区间内，几乎所有偶数对应的有序对图直径都是三。
 
 [PDF](../paper/xor-pairs/paper.pdf) (18 页) · [源码](../paper/xor-pairs/paper.tex) · [数字筛](../paper/xor-pairs/Digital.tex) · [Lean](../paper/xor-pairs/lean/) · [复核](../paper/xor-pairs/checks/) · [版本](../VERSIONS.md#xor-pairs)
+
+### [哥德巴赫行的低秩近似](../paper/prime-rows/README.zh.md)
+
+在不超过 $X$ 的素数中取两组 $P,Q$，规模都与 $X/\log X$ 同阶。以 $p\in P$ 为列，令 $r_n(p)=1_Q(n-p)$。任选一批包含固定正比例配对的行。[定理 1](../paper/prime-rows/paper.pdf#page=2) 证明，把这些行投影到同一个 $d$ 维子空间，最多能保留的平方范数占比与 $\log(2d)/\log X$ 同阶。[下界的空间](../paper/prime-rows/paper.pdf#page=6) 只依赖 $P,d$。
+
+[PDF](../paper/prime-rows/paper.pdf) (9 页) · [源码](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [复核](../paper/prime-rows/checks/) · [版本](../VERSIONS.md#prime-rows)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

@@ -1,5 +1,5 @@
 name = "asequence"
-defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "XorPairs", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "SingerSelections", "FiniteLists", "LayersSweep", "Contacts", "SmallSpatial", "ReflectedLayers", "SubprimeRuns", "RecamanSky", "MexTriple"]
+defaultTargets = ["ReciprocalBest", "ThinPrimes", "SidonBanks", "PairedRulers", "MatchingAvoidance", "SidonSubsets", "CyclicRepresentatives", "CyclicFour", "BinaryCubes", "XorPairs", "PrimeRows", "SidonErasures", "FreimanLists", "SiftedFourth", "WindowRulers", "PrimeHankel", "TwinSelections", "TranslatedRulers", "CoordinatedBlocks", "MarkWindows", "SidonCrowds", "JointWindows", "SidonAxes", "SidonArc", "SidonBudget", "SidonOffsets", "WindowPatchLift", "WindowPatchSum", "QuartileDomination", "ClusterTag", "ClusterPairs", "ClusterBudget", "RollingProduct", "RollingEdge", "RollingBudget", "OddProjection", "ParityFour", "GaussianTrace", "ClassTwoSums", "FixedTotals", "JointInsertion", "SingerSelections", "FiniteLists", "LayersSweep", "Contacts", "SmallSpatial", "ReflectedLayers", "SubprimeRuns", "RecamanSky", "MexTriple"]
 
 [[require]]
 name = "mathlib"
@@ -347,6 +347,13 @@ roots = [
   "KKernel", "KLogKernel", "KLogTransfer", "KMain", "KModulus",
   "KNear", "KResidueSeed", "KScale", "KSmall", "KSpectrum",
   "KStrong", "KTriangle"
+]
+
+[[lean_lib]]
+name = "PrimeRows"
+srcDir = "paper/prime-rows/lean"
+roots = [
+  "RowLevel", "RowCapture", "RowDual", "RowPrimitive", "RowBias", "RowPairs"
 ]
 
 [[lean_lib]]

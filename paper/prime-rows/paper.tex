@@ -1,0 +1,441 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Low-rank approximation of Goldbach rows},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace SINGULAR VALUES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\proj}{\Pi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.21}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}Low-rank approximation of Goldbach rows\par}
+\medskip
+{\large lfalive}\hfill{\small First draft and first preprint \enspace / \enspace 30 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Let $P,Q$ be two sets of primes up to $X$, both of size
+comparable to $X/\log X$. For each target $n$, form the row
+indexed by $p\in P$ recording whether $n-p$ belongs to $Q$.
+Retain any set of targets accounting for a positive proportion
+of the ordered pairs. We prove that the largest fraction of
+squared norm retained by projecting all these rows onto a common
+$d$-dimensional space is of order $\log(2d)/\log X$, uniformly
+in $d$. An explicit space works simultaneously for every such
+target set. We also give lower bounds for smaller collections.
+The upper bound uses two applications of Ramar\'e's restriction
+estimate. The lower bound uses rational frequencies, the additive
+large sieve and a sum over primitive roots of unity. A common
+family of functions achieving a fixed proportional reduction in
+squared error must have at least a power of $X$ members.
+
+\head{1}{One space for many targets}
+
+For an integer $X\ge2$, let $P,Q$ be nonempty sets of primes
+in $[1,X]$, of sizes $s,t$ respectively. Given
+$T\subseteq\{1,\ldots,2X\}$, write
+\[
+ r_n(p)=1_Q(n-p),\quad R_T=(r_n(p))_{n\in T,\ p\in P},\qquad
+ M=\sum_{n\in T}\|r_n\|_2^2 .
+\]
+Thus $M$ counts ordered pairs $(p,q)\in P\times Q$ with sum in
+$T$. A repeated prime is permitted. For $V\le\C^P$ let $\proj_V$
+denote orthogonal projection. For $1\le d\le s$ put
+\[
+ E(V,T)=\sum_{n\in T}\|\proj_V r_n\|_2^2,\qquad
+ E_d(T)=\max_{\dim V\le d} E(V,T).
+\]
+Each row has its own best approximation in $V$. The constraint
+is that all rows use the same $V$. We give bounds on this maximum
+and exhibit a single space giving the correct order for many
+different sets of targets.
+
+\newpage\head{2}{The order of the maximum}
+
+\begin{thm}\label{order}
+Suppose $s,t\asymp X/\log X$. Fix $c>0$ and let $M\ge cst$.
+Uniformly for $1\le d\le s$,
+\[
+                E_d(T)\asymp st\,\frac{\log(2d)}{\log X}.
+\]
+The constants may depend on $c$ and the size comparison constants.
+For each $P,d$ there is an explicit real space of dimension at
+most $d$ giving the lower bound simultaneously for every such
+$Q,T$. The upper bound holds for arbitrary $T$.
+\end{thm}
+
+\begin{thm}\label{explicit}
+Without any size hypotheses, for $X\ge1000$ let
+\[
+              D=\max\left(1,\frac{1120Xd}{s\log X}\right).
+\]
+For every $T$,
+\[
+  E_d(T)\le\min\left(M,\frac{560st}{\log X}(4\log D+16)\right).
+\]
+For $X\ge2$ and each $d$, one space $V_d$ depending only on $P,d$,
+of dimension at most $d$, satisfies for all $Q,T$
+\[
+ E(V_d,T)\ \ge\ \frac1{192}
+       \max\left\{\frac{dM}{s},\frac{M^2\log(2d)}{sX}\right\}.
+\]
+\end{thm}
+
+Theorem~\ref{order} follows immediately. Indeed $D\ll d$
+in its range and $M^2/(sX)\gg st/\log X$. The upper bound uses
+the prime support of $P,Q$. The lower bound uses primality only
+for $Q$. It remains valid for any $P\subseteq\{1,\ldots,X\}$
+with $s\ge d$.
+
+For example, take $P,Q$ to consist of the primes in two fixed
+proportional intervals inside $[1,X]$. With $T$ all even targets
+the size and mass assumptions follow from the prime number
+theorem. The conclusion also holds after discarding any targets
+whose combined contribution leaves at least a fixed proportion
+of the pairs.
+
+\newpage\head{3}{Singular values and a small example}
+
+Write $\sigma_j$ for the singular values of $R_T$ in decreasing
+order, padded with zeros to length $s$. Then
+\[
+ E_d(T)=\sum_{j=1}^d\sigma_j^2,\qquad
+ \min_{\operatorname{rank} A\le d}\|R_T-A\|_{\mathrm F}^2=M-E_d(T),
+\]
+where the Frobenius norm squared is the sum of squared moduli.
+These are standard consequences of the maximum principle and
+best low-rank approximation \cite{fan,ey}. For completeness,
+in an eigenbasis $u_j$ of $R_T^*R_T$ the energy equals
+$\sum_j \sigma_j^2\|\proj_V u_j\|^2$. The weights are in $[0,1]$
+and sum to $\dim V$. Their best allocation fills the first $d$
+positions. The matrix is real so a real basis suffices. The
+second identity follows by minimizing within each row space
+using orthogonal projection. A minimizing approximant may be
+written as $\sum_{j\le d} a_j(n)b_j(p)$ with unconstrained
+coefficients $a_j(n)$.
+
+\textbf{Example.}
+Take $P=\{3,5,11\}$, $Q=\{3,5\}$ and $T=\{6,8,10,14,16\}$.
+The target $8$ has two representations. In the indicated
+orders,
+\[
+ R_T=\begin{pmatrix}
+  1&0&0\\1&1&0\\0&1&0\\0&0&1\\0&0&1
+ \end{pmatrix},\qquad
+ R_T^*R_T=\begin{pmatrix}2&1&0\\1&2&0\\0&0&2\end{pmatrix}.
+\]
+Thus $M=6$ and the three maxima are $3,5,6$. The constant
+vector gives energy $8/3$ in dimension one. Deleting $8$ changes
+the Gram matrix to $\operatorname{diag}(1,1,2)$ and the maximizing
+line to the last coordinate.
+
+\textbf{Related matrices.}
+The fourth trace in \cite{hankel} concerns a symmetric matrix
+indexed by two primes and weighted according to their sum in a
+short band. Here rows are targets, columns are primes, and we
+estimate the full range of partial sums of squared singular values.
+No regularity of the target set is assumed.
+
+\newpage\head{4}{Two applications of restriction}
+
+We write $\e(x)=e^{2\pi\mathrm i x}$ and use natural logarithms.
+Take $X\ge1000$, $J=2X+1$ and $U=X/\log X$. For a function
+on $\Z/J\Z$ put $\widehat f(a)=\sum_x f(x)\e(ax/J)$.
+Extend functions on prime sets by zero. The sums of two inputs in
+$[1,X]$ do not wrap around.
+
+Take an orthonormal basis $v_1,\ldots,v_l$ of $V$, $l\le d$,
+with inner product linear in the first argument. Define
+\[
+ A_a=\frac{|\widehat{1_Q}(a)|^2}{Ut},\qquad
+ B_a=\frac1s\sum_{i=1}^l |\widehat{\overline{v_i}}(a)|^2.
+\]
+Since the vector $(\e(ap/J))_{p\in P}$ has squared norm $s$,
+Bessel gives $0\le B_a\le1$. Extend the sum to all rows and
+apply Parseval to the convolutions $1_Q*\overline{v_i}$ to get
+\begin{equation}\label{parseval}
+              E(V,T)\le \frac{sUt}{J}\sum_a A_aB_a.
+\end{equation}
+For the full target set this is equality.
+
+Ramar\'e \cite[Theorem~1.1]{ramare} proves that for complex weights
+$u_p$ on the primes up to $X$ and a nonempty $\delta$-separated
+set $\mathcal X\subset\mathbb R/\Z$,
+\[
+ \sum_{\theta\in\mathcal X}\Big|\sum_{p\le X}u_p\e(p\theta)\Big|^2
+ \le 280\,\frac{X+\delta^{-1}}{\log X}
+              \log(2|\mathcal X|)\sum_{p\le X}|u_p|^2.
+\]
+Here $\delta=1/J$, so $X+J\le4X$. On any nonempty set $F$ of
+frequency indices, apply this first to $1_Q$ and then to the
+$l$ basis weights separately. It gives
+\begin{equation}\label{ctrl}
+ \sum_{a\in F} A_a\le1120\log(2|F|),\qquad
+ \sum_{a\in F} B_a\le D\log(2|F|).
+\end{equation}
+The freedom to take $F$ after selecting the weights is important.
+
+\newpage\head{5}{Combining the two bounds}
+
+\begin{lem}\label{levels}
+Let $A,B$ be nonnegative functions on a finite set, with $B\le1$.
+Suppose their sums on each nonempty subset $F$ are bounded by
+$C\log(2|F|)$ and $D\log(2|F|)$ respectively, with $C\ge0$ and
+$D\ge1$. Then
+\[
+                  \sum_a A_a B_a\le C(4\log D+16).
+\]
+\end{lem}
+\begin{proof}
+Put $F_y=\{a:B_a\ge y\}$ for $0<y\le1$.
+If $m=|F_y|>0$, then
+\[
+ ym\le D\log(2m)\le 2D\sqrt m.
+\]
+The last inequality follows from $\log m\le 2(\sqrt m-1)$.
+Thus $m\le4D^2/y^2$. The first estimate on $F_y$ gives
+\[
+ \sum_a A_a B_a=\int_0^1\sum_{a\in F_y}A_a\,dy
+    \le C\int_0^1\log(8D^2/y^2)\,dy
+    =C(2\log D+\log8+2),
+\]
+which suffices. The stated, weaker constants also follow from
+a discrete dyadic decomposition, used in the Lean proof.
+\end{proof}
+
+Apply the lemma to \eqref{ctrl} with $C=1120$. Combining this
+with \eqref{parseval} and $X/J<1/2$ gives the upper bound in
+Theorem~\ref{explicit}, since orthogonal projections are also
+contractions.
+
+\textbf{The dimension-one case.}
+Using only the total $\sum_a B_a=Jl/s$ from Parseval would give
+$|F_y|\le Jl/(sy)$ and put a factor $\log X$ inside the logarithm
+when $s\asymp U$. For $l=1$ this argument would lose a factor of
+order $\log\log X$. The second restriction estimate removes that
+loss uniformly down to dimension one.
+\newpage\head{6}{One explicit space for all target sets}
+
+For $d=1$ take the constant line. Writing $m_n=\|r_n\|^2$,
+we have $\sum m_n^2\ge M$ by integrality and
+$\sum m_n^2\ge M^2/(2X)$ by Cauchy. The energy of this line is
+$\sum m_n^2/s$, as required. Henceforth put
+\[
+             d\ge2,\quad h=\lfloor d/2\rfloor,\quad Y=\lfloor\sqrt h\rfloor.
+\]
+Split the ordered set $P$ into $h$ consecutive blocks whose
+sizes differ by at most one. Use their indicators in $V_d$. Each
+block has size at most $2s/h$. If a block of size $b$ contains
+$k$ ones of a row, its contribution is $k^2/b\ge kh/(2s)$.
+Thus
+\begin{equation}\label{blocks}
+                 E(V_d,T)\ge hM/(2s)\ge dM/(6s).
+\end{equation}
+
+Adjoin all vectors $v_\theta(p)=\e(p\theta)/\sqrt{s}$ for
+\[
+ \theta\in\F=\{a/m\bmod1: 1\le m\le Y,\ 1\le a\le m,\ (a,m)=1\}.
+\]
+There are at most $Y^2\le h$ such vectors. Negation preserves
+$\F$, so real and imaginary parts span a real space of the same
+dimension as its complexification. The combined space has
+dimension at most $2h\le d$. No independence assumption on the
+vectors is needed.
+
+Let $w_q=\#\{p\in P:p+q\in T\}$ for $q\in Q$.
+By the definition of $v_\theta$ we have
+\[
+ Z(\theta):=\sum_{q\in Q}w_q\e(q\theta)
+    =\sqrt{s}\left\langle
+        \sum_{n\in T}\e(n\theta)\proj_{V_d}r_n,v_\theta
+      \right\rangle.
+\]
+Indeed one may remove the projection inside this scalar product
+and collect all terms with $n-p=q$. Distinct members of $\F$ are
+at circle distance at least $Y^{-2}$. Apply Cauchy and then the
+additive large sieve \cite[Theorem~1]{mv} to each coordinate of
+the vector sum, inserting zero rows outside $T$. This gives
+\begin{equation}\label{largesieve}
+ \sum_{\theta\in\F}|Z(\theta)|^2
+     \le s(2X+Y^2)E(V_d,T)\le 3sX E(V_d,T).
+\end{equation}
+For $Y=1$ the same inequality follows from Cauchy alone.
+
+\newpage\head{7}{Primitive frequencies detect prime support}
+
+Take the Ramanujan sum \cite{ram}
+\[
+ \Ram_m(q)=\sum_{\substack{1\le a\le m\\(a,m)=1}}\e(aq/m)
+           =\sum_{j\mid(m,q)} j\,\mu(m/j).
+\]
+The identity follows by splitting the complete sum over $m$th
+roots into primitive orders and applying M\"obius inversion. For
+prime $q$ the only possible extra divisor after $1$ is $q$.
+Consequently, for squarefree $m$,
+\[
+ \left|\sum_{(a,m)=1} Z(a/m)-\mu(m)M\right|
+       \le s\sum_{q\mid m,\ q\ {\rm prime}}q \le sm.
+\]
+Here $a$ runs once through the reduced residue classes, including
+the single class for $m=1$. The last inequality follows by
+multiplying the distinct prime factors one at a time and using
+$u+v\le uv$ for $u,v\ge2$.
+
+Suppose $M\ge2s\sqrt d$. For each squarefree $m\le Y$, the
+sum of $Z$ on its block has modulus at least $M/2$. Cauchy on
+each block and \eqref{largesieve} give
+\begin{equation}\label{harmonic}
+ 3sX E(V_d,T)\ge\frac{M^2}{4}
+             \sum_{m\le Y}\frac{\mu(m)^2}{\varphi(m)}.
+\end{equation}
+The last sum is at least $H_Y/4$ for $H_Y=\sum_{m\le Y}1/m$.
+Indeed, the nonsquarefree terms in the harmonic sum weigh at most
+\[
+ \sum_{j\ge2} j^{-2}H_Y\le
+    H_Y\left(1/4+\int_2^\infty x^{-2}\,dx\right)=3H_Y/4.
+\]
+Now $H_Y\ge \log(Y+1)\ge \frac14\log(2d)$, since
+$(Y+1)^4\ge4(h+1)\ge 2d$. Substitution gives the factor $1/192$.
+
+If $M<2s\sqrt d$, then $M\log(2d)\le6Xd$, using $s\le X$ and
+$\log(2d)\le 3\sqrt d$. The block bound \eqref{blocks} therefore
+suffices for both terms. This finishes the lower bound and the
+proof of Theorem~\ref{explicit}.
+
+\newpage\head{8}{Consequences for shared families}
+
+\begin{cor}\label{rank}
+Under the hypotheses of Theorem~\ref{order}, let $0<\rho\le1$.
+If a matrix of the form $A(n,p)=\sum_{i=1}^d a_i(n)b_i(p)$
+satisfies
+\[
+                  \|R_T-A\|_{\rm F}^2\le(1-\rho)M ,
+\]
+then $d\ge X^\eta$ for all sufficiently large $X$, for some
+$\eta>0$ depending only on $\rho$ and the constants in
+Theorem~\ref{order}.
+\end{cor}
+\begin{proof}
+We may assume $d\le s$. The best rank-$d$ error gives
+$\rho M\le E_d(T)$, so $\log(2d)\gg \rho\log X$.
+\end{proof}
+
+\begin{cor}\label{minorants}
+Let $s,t\asymp X/\log X$. Suppose $V\le\mathbb R^P$ has
+dimension at most $d\le s$ and, for every $n$ in a set $T$,
+contains a function $f_n$ with
+\[
+ \begin{gathered}
+ f_n(p)\le0\quad\text{when }r_n(p)=0,\\
+ \sum_{p\in P} f_n(p)\ge\gamma\|r_n\|^2,\qquad
+ \|f_n\|^2\le K\|r_n\|^2
+ \end{gathered}
+\]
+for constants $\gamma,K>0$. Then
+$M\ll (K/\gamma^2)\,st\log(2d)/\log X$.
+\end{cor}
+\begin{proof}
+For each nonzero row,
+\[
+ \gamma\|r_n\|^2\le\langle r_n,f_n\rangle
+   \le\|\proj_V r_n\|\,\|f_n\|.
+\]
+Square, divide by $K\|r_n\|^2$ and sum. The upper bound in
+Theorem~\ref{explicit} finishes the proof.
+\end{proof}
+
+For $d=X^{o(1)}$, such functions cover rows carrying only $o(st)$
+pairs. This conclusion allows arbitrary target-dependent
+coefficients in a common space. It leaves open constructions
+with a new space for each target, and gives no lower bound for
+any specified row. A row with no representations contributes zero
+to both sides of the energy estimates.
+
+\newpage\head{9}{Verification and sources}
+
+The accompanying Lean~4 files verify the finite steps below.
+All six files compile with ten axiom reports using only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\begin{itemize}
+\item \texttt{PrimeRows.capture} proves Lemma~\ref{levels}
+by dyadic levels under the two subset bounds.
+\item \texttt{PrimeRows.pair\_signal} verifies the scalar
+reindexing before projection. The primitive-root identity and
+the prime divisor error lead to \texttt{PrimeRows.row\_lower},
+which proves the block inequality in \eqref{harmonic} for any
+eligible finite set of denominators given a bound of the form
+\eqref{largesieve}. The small-mass calculation is separate.
+\end{itemize}
+
+The restriction theorem, large sieve, Parseval and projection
+arguments, choice of the space, harmonic estimate and final
+applications are paper arguments. The accompanying Python test
+checks 148 small choices of target set and dimension in rational
+arithmetic. It is independent of the formal proofs.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{ey}
+C.~Eckart and G.~Young.
+\href{https://doi.org/10.1007/BF02288367}{The approximation of one matrix by another of lower rank}.
+\emph{Psychometrika} \textbf{1} (1936), 211--218.
+
+\bibitem{fan}
+K.~Fan.
+\href{https://doi.org/10.1073/pnas.35.11.652}{On a theorem of Weyl concerning eigenvalues of linear transformations I}.
+\emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{35} (1949), 652--655.
+
+\bibitem{hankel}
+lfalive.
+\href{https://github.com/lfalive/math-papers/blob/dd48bbc94bc2b3f1fb79296a614dcdcc74f8f6ac/paper/prime-hankel/paper.pdf}{Fourth traces of Hankel matrices and weighted rectangle counts in Lean~4}.
+Research preprint (2026).
+
+\bibitem{mv}
+H.~L.~Montgomery and R.~C.~Vaughan.
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve}.
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+
+\bibitem{ramare}
+O.~Ramar\'e.
+\href{https://doi.org/10.1007/s11856-023-2586-5}{Notes on restriction theory in the primes}.
+\emph{Israel J.\ Math.} \textbf{261} (2024), 717--738.
+\href{https://arxiv.org/pdf/2109.10180v2\#page=2}{Theorem~1.1}.
+
+\bibitem{ram}
+S.~Ramanujan.
+\href{https://ramanujan.sirinudi.org/Volumes/published/ram21.pdf}{On certain trigonometrical sums and their applications in the theory of numbers}.
+\emph{Trans.\ Cambridge Philos.\ Soc.} \textbf{22} (1918), 259--276.
+\end{thebibliography}
+
+\textbf{Preparation.} The author used OpenAI Codex to assist
+with mathematical development, writing, code and verification.
+\end{document}

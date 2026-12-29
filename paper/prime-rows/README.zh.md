@@ -1,6 +1,6 @@
 # 哥德巴赫行的低秩近似
 
-lfalive · [v2 PDF](paper.pdf) · [首版 PDF](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-rows)
+lfalive · [v2 PDF](https://github.com/lfalive/math-papers/blob/daaf2de171c7b9533b523fa6b56b549695cec8a8/paper/prime-rows/paper.pdf) · [首版 PDF](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-rows)
 
 初稿、首次公开和首份预印本均为 2026 年 12 月 30 日（东八区）。第二版修订也在当天。本文未经同行评审。
 

@@ -1,6 +1,6 @@
 # 稀疏加法基中共用素数加数的唯一表示
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-bases)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/1776473a366ad3bc12e932f6f06b18d3dfe29201/paper/prime-bases/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-bases)
 
 2026 年 12 月 30 日初稿、首次公开并发布预印本，均按东八区时间。未经同行评审。
 

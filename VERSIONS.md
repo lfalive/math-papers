@@ -490,13 +490,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [稀疏加法基中共用素数加数的唯一表示](paper/prime-bases/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-bases/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/1776473a366ad3bc12e932f6f06b18d3dfe29201/paper/prime-bases/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/prime-bases/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/1776473a366ad3bc12e932f6f06b18d3dfe29201/paper/prime-bases/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/prime-bases/paper.pdf) | 2026-12-30 | — | — | Theorems 1 and 2 construct sparse bases from primes and products of two primes with shared partners or prescribed counts of unique sums. Lean checks Theorem 7 and the qualitative reduction for primes in Theorem 6, under their stated assumptions.<br>定理 1、2 用素数与两个素数之积构造稀疏加法基，保证共用加数或精确指定唯一表示数量。Lean 按给定假设核验定理 7 和定理 6 的纯素数定性归约。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/1776473a366ad3bc12e932f6f06b18d3dfe29201/paper/prime-bases/paper.pdf) | 2026-12-30 | [03:53:05](https://github.com/lfalive/math-papers/commit/1776473a366ad3bc12e932f6f06b18d3dfe29201) | 03:53:07 | Theorems 1 and 2 construct sparse bases from primes and products of two primes with shared partners or prescribed counts of unique sums. Lean checks Theorem 7 and the qualitative reduction for primes in Theorem 6, under their stated assumptions.<br>定理 1、2 用素数与两个素数之积构造稀疏加法基，保证共用加数或精确指定唯一表示数量。Lean 按给定假设核验定理 7 和定理 6 的纯素数定性归约。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/1776473a366ad3bc12e932f6f06b18d3dfe29201/paper/prime-bases) · [GitHub push 57415017345](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `b2e1cef1fd6ab54a189046c61ceffb46a4d884a8011bf3bd25eadc38826c5238`
 
 <a id="prime-rows"></a>
 

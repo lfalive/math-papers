@@ -1,6 +1,6 @@
 # Prime partners for unique sums in sparse additive bases
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-bases)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/1776473a366ad3bc12e932f6f06b18d3dfe29201/paper/prime-bases/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-bases)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This research preprint has not been peer reviewed.
 

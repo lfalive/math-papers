@@ -501,9 +501,15 @@ The combinatorial draft dates to 29 December 2026. The digital sieve and the [fi
 
 [哥德巴赫行的低秩近似](paper/prime-rows/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-rows/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/prime-rows/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) | 2026-12-30 | [00:57:04](https://github.com/lfalive/math-papers/commit/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b) | 00:57:07 | Theorem 1 determines the order of the sum of the first $d$ squared singular values when the rows carry a fixed positive fraction of pairs. Theorem 2 gives explicit bounds. Lean verifies the finite steps between analytic inputs.<br>当保留的行包含固定比例配对时，定理 1 确定前 $d$ 个奇异值的平方和量级。定理 2 给出显式界。Lean 核验分析估计之间的有限推导。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows) · [GitHub push 57386757809](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `c934fd36516b97f2e6341b030a50e1f5c1cf2aa35c67885d9948d78832b8ec31`
 
 <a id="thin-primes"></a>
 

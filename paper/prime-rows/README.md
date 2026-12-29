@@ -1,6 +1,6 @@
 # Low-rank approximation of Goldbach rows
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [Versions](../../VERSIONS.md#prime-rows)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [Versions](../../VERSIONS.md#prime-rows)
 
 The first draft, first public release and first preprint date to 30 December 2026 (UTC+08). This preprint has not been peer reviewed.
 

@@ -1,6 +1,6 @@
 # 实零点与算术级数中的粗糙哥德巴赫表示
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#rough-responses)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#rough-responses)
 
 初稿、首次公开和首份预印本均为 2026 年 12 月 30 日（东八区）。本文尚未经同行评审。
 

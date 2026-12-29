@@ -451,13 +451,15 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 [实零点与算术级数中的粗糙哥德巴赫表示](paper/rough-responses/README.zh.md)
 
-The first draft and the [first public preprint](paper/rough-responses/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/rough-responses/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/rough-responses/paper.pdf) | 2026-12-30 | — | — | Theorems 1 and 2 give a relative mean square formula and a weighted mean in each progression. Theorem 4 characterizes one-sided tests for uniform real zero-free intervals. Lean verifies the finite energy estimate and numerical implications.<br>定理 1、2 证明每条级数上的相对均方公式与加权平均。定理 4 给出一致实无零区间的单侧等价检验。Lean 核验有限能量界与数值推论。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses/paper.pdf) | 2026-12-30 | [02:53:25](https://github.com/lfalive/math-papers/commit/066496ca5e6b063c0aa044d28868ce0093a8cbd6) | 02:53:26 | Theorems 1 and 2 give a relative mean square formula and a weighted mean in each progression. Theorem 4 characterizes one-sided tests for uniform real zero-free intervals. Lean verifies the finite energy estimate and numerical implications.<br>定理 1、2 证明每条级数上的相对均方公式与加权平均。定理 4 给出一致实无零区间的单侧等价检验。Lean 核验有限能量界与数值推论。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses) · [GitHub push 57405638335](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `6b3b7285399fd6b0338c52b9e06eb15652bc94ff8aba0461142318431dbbf4a2`
 
 <a id="prime-rows"></a>
 

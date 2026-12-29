@@ -1,6 +1,6 @@
 # Real zeros and rough Goldbach representations in arithmetic progressions
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#rough-responses)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#rough-responses)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This preprint has not been peer reviewed.
 

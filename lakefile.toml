@@ -280,7 +280,8 @@ name = "SingerSelections"
 srcDir = "paper/sidon-pairs/lean"
 roots = [
   "SingerBudget", "SingerLabels", "SingerProjection",
-  "CarryElim", "CarrySplit", "CarryTrace", "CarryClasses", "CarryCyclic"
+  "CarryElim", "CarrySplit", "CarryTrace", "CarryClasses", "CarryCyclic",
+  "CarryLift", "CarryProfile", "CarryGreedy"
 ]
 
 [[lean_lib]]

@@ -1,12 +1,26 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](https://github.com/lfalive/math-papers/blob/b138e6143125d24b3af417a927526a116e382d57/paper/sidon-pairs/paper.pdf) · [v9 2026-12-30](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
 给定互异整数 $t_1,\ldots,t_k$，第 $i$ 行从候选表 $A_i$ 中选出 $x_i$，同时取 $x_i$ 和 $t_i-x_i$。要求全部 $2k$ 个端点互异，任意两个端点的和都能唯一确定这两个位置。允许一个端点重复相加，也要检查跨列的和。例如选 $(1,10)$ 和 $(3,12)$ 时，两列各自都满足 Sidon 条件，但 $1+12=3+10$，整组不合格。
 
 ## 任意指定目标
+
+**第九版新增，2026 年 12 月 30 日。** [定理 13](paper.pdf#page=90) 处理至多 $k$ 个互异整数目标，允许不同表任意重叠，不预先固定数对。固定任意 $\varepsilon>0$，当 $k$ 足够大时，每张表有
+
+$$
+ k^{31/11+\varepsilon}
+$$
+
+个不同整数即可。幂指数的极限值较定理 11 降低 $1/187$。这是充分条件，未给出有效起点，也未证明每个实际目标都有足够多的素数对。
+
+[推论 14](paper.pdf#page=109) 允许预先固定至多 $k^{7/11}$ 行。固定端点须共同满足 Sidon 条件，任意两个固定端点之和（含自加）不能等于未固定目标。只要求未固定行满足上述表长。第 G20–G22 页新增的概率估计为纸笔证明。
+
+[补篇 G](Grouped.tex) 于 2026 年 12 月 30 日成稿并首次公开。用两个辅助投影分组，各组的平移由组号的数位线性确定。[同时统计多条等式](paper.pdf#page=101)后，把混合进位等式逐条分给参与行，确保每行只分到常数条。保护例外目标后给每个普通行保留一张小表，[逆序贪心选择](paper.pdf#page=108)避开剩余等式。
+
+新加入的三个 Lean 模块核验[升维数字向量不共线](lean/CarryLift.lean)、[用列向量集合限制等式数](lean/CarryProfile.lean)与[最后的贪心选取](lean/CarryGreedy.lean)，各有明确前提。[复核脚本](checks/ReplayGrouped.py) 核查十项公理依赖。定理 13 的联合矩估计、秩三多项式计数、随机选取和势函数推导为纸笔证明。
 
 **第八版新增，2026 年 12 月 30 日。** [定理 11](paper.pdf#page=82) 处理至多 $k$ 个互异目标，不预先固定数对。对充分大的 $k$，每张表有
 
@@ -23,6 +37,7 @@ $$
 [消元](lean/CarryElim.lean)、[Frobenius 坐标](lean/CarrySplit.lean)、[迹](lean/CarryTrace.lean)、[射影类](lean/CarryClasses.lean) 和[循环群构造](lean/CarryCyclic.lean) 在 Lean 中对任意素数证明引理 12，最终定理是 `SingerCarry.singer_carry`。[复核脚本](checks/ReplayCarry.py) 检查 20 项公理依赖。第 C4–C8 页的两个随机映射、例外行计数及定理 11 的收尾为纸笔证明。
 
 ~~~sh
+lake env python -B paper/sidon-pairs/checks/ReplayGrouped.py --replay
 lake env python -B paper/sidon-pairs/checks/ReplayCarry.py --replay
 ~~~
 

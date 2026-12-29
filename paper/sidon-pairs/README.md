@@ -1,12 +1,26 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](https://github.com/lfalive/math-papers/blob/b138e6143125d24b3af417a927526a116e382d57/paper/sidon-pairs/paper.pdf) · [v9 2026-12-30](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
 Given distinct integers $t_1,\ldots,t_k$, choose $x_i$ from the prescribed list $A_i$ and take the pair $(x_i,t_i-x_i)$. All $2k$ endpoints must be distinct, and their unordered two-term sums must all be different. This includes doubles and sums between columns. For example, $(1,10)$ and $(3,12)$ fail because $1+12=3+10$.
 
 ## Arbitrary targets
+
+**New in v9, 30 December 2026.** [Theorem 13](paper.pdf#page=90) treats at most $k$ distinct integer targets, arbitrary overlaps between lists and no pair fixed in advance. For every fixed $\varepsilon>0$ and sufficiently large $k$, lists of size
+
+$$
+ k^{31/11+\varepsilon}
+$$
+
+suffice. The limiting power drops by $1/187$ from Theorem 11. The argument gives a sufficient list size without an effective starting point. The availability of this many prime pairs for every individual target remains open.
+
+[Corollary 14](paper.pdf#page=109) allows up to $k^{7/11}$ rows to be fixed in advance. Their endpoints must already be jointly Sidon, and no sum of two fixed endpoints, including a double, may equal a free target. Only the free rows need the stated list size. The additional probability estimates on G20–G22 are paper proofs.
+
+[Supplement G](Grouped.tex) was drafted and first published on 30 December 2026. Two auxiliary projections group the rows. The shift for each group depends linearly on its digits. We bound the number of mixed equations assigned to any one row by [counting several equations together](paper.pdf#page=101). After protecting the exceptional targets we leave each ordinary row a small list. A [greedy choice in reverse order](paper.pdf#page=108) handles the remaining equations.
+
+The new Lean modules verify [noncollinearity of the digit vectors](lean/CarryLift.lean), a [finite count using sets of columns](lean/CarryProfile.lean) and the [last selection step](lean/CarryGreedy.lean) under their stated hypotheses. The [replay](checks/ReplayGrouped.py) checks ten axiom reports. The proof of Theorem 13 on paper includes the joint moment estimate, the rank-three calculation, the random choices and the potential argument.
 
 **New in v8, 30 December 2026.** [Theorem 11](paper.pdf#page=82) treats a batch of at most $k$ distinct targets with no fixed pair. For sufficiently large $k$ each list need only contain
 
@@ -23,6 +37,7 @@ distinct integers. The power drops by $1/102$ from Theorem 10. Both results are 
 [Elimination](lean/CarryElim.lean), [Frobenius coordinates](lean/CarrySplit.lean), [trace](lean/CarryTrace.lean), [projective classes](lean/CarryClasses.lean) and [the cyclic construction](lean/CarryCyclic.lean) prove Lemma 12 in Lean for every prime. The final theorem is `SingerCarry.singer_carry`. The [replay](checks/ReplayCarry.py) checks 20 axiom reports. The two random maps, counts of excluded rows and completion of Theorem 11 on pages C4–C8 have paper proofs.
 
 ~~~sh
+lake env python -B paper/sidon-pairs/checks/ReplayGrouped.py --replay
 lake env python -B paper/sidon-pairs/checks/ReplayCarry.py --replay
 ~~~
 

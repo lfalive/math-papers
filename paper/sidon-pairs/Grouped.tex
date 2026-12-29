@@ -1,0 +1,934 @@
+\begingroup
+\renewcommand{\thepage}{G\arabic{page}}
+\setcounter{page}{1}
+\fancyhead[L]{\small\sffamily\color{sea}PRESCRIBED SUMS \enspace / \enspace GROUPED SHIFTS}
+\newcommand{\ghead}[2]{\phantomsection\pdfbookmark[1]{G#1. #2}{group-#1}\phead{G#1}{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TT}{\mathbb T}
+\pdfbookmark[0]{Supplement G. Grouped shifts}{groups}
+\ghead{1}{A sufficient exponent of 31/11 plus epsilon}
+
+\begin{thm}\label{grouped}
+Fix $\eps>0$. For sufficiently large $k$, let at most $k$ rows
+have distinct integer targets $t_i$ and lists of at least
+$k^{31/11+\eps}$ distinct integers each. One can choose $x_i$
+from the respective lists so that all the entries $x_i,y_i=t_i-x_i$
+are distinct and jointly Sidon, including sums with repetitions.
+\end{thm}
+
+There is no restriction on the size or signs of the targets, or on
+the overlaps of the lists. On G20 we extend the result to compatible fixed rows. The limiting
+power drops by $48/17-31/11=1/187$ from Theorem~\ref{carrybound}.
+The result gives no effective starting point or lower bound for
+the number of prime representations of a given integer.
+
+\textbf{Outline.}
+In Supplement C we remove every row involved in a possible
+nonzero carry between two mixed sums. This can cost too much
+even when most rows meet only a few of these equations. Here we
+assign each remaining equation to one of its own four rows. We
+control how many equations are assigned to each row by counting
+several equations together. Small lists then allow a final greedy
+choice.
+
+We group the endpoints using two more random maps to the circle.
+In a mixed equality the two left endpoints are in one group, and
+so are the two right endpoints. We can therefore change the
+projection labels by a different shift for each group. We retain
+the cancellation in a mixed equality, while making families of
+such equalities unlikely. To control pure sums we choose the shifts
+as linear functions of bounded digits.
+
+The proof uses the twelve-shift lemma from C2, the rank estimates
+cited in C4 and the potentials of Sections~26--28. The new
+ingredients are developed on G2--G19. The choice of parameters in
+G2 leaves a positive power of slack in each estimate.
+
+\newpage\ghead{2}{Parameters and the projection}
+
+Choose $1/2<a<5/9$ close enough to $1/2$ that
+$3-1/(5+a)<31/11+\eps$. Choose an integer $r\ge3$ with
+$r(2a-1)>1-a$. Finally take $\eta>0$ sufficiently small depending
+on $a,r,\eps$. Put
+\[
+ \begin{gathered}
+      h=k^{1/(5+a)},\qquad m=\lceil k^3h^{-1+2\eta}\rceil,\qquad
+      \delta=h^{-a+30\eta},\\
+      T=\lceil h^{3/4}\rceil,\qquad R=\lceil h^{1/4}\rceil,\qquad
+      N=k\delta=h^{5+30\eta},\qquad S=N/T.
+ \end{gathered}
+\]
+Thus $m\le k^{31/11+\eps}$. All constants may depend on the
+fixed parameters. Terms $O_r(\eta)$ in exponents below have fixed
+multipliers, independent of the eventual choice of $\eta$.
+Truncate each list to $m$ and delete solutions of equations with
+a single active row as in Section~21. At least $m/2$ entries remain.
+Write $D_i$ for this list.
+
+\textbf{The main circle.}
+Take $kh<p<2kh$ prime, $n=p^2+p+1$, and use the trace-zero
+difference set $P\subset C_n$ of C2. As in C5 choose a fixed $D$
+coprime to $n$ and $A_*\subset C_D$ with
+\[
+ A_*-A_*=C_D,\qquad
+ 4A_*\cap\{-2,-1,0,1,2,3\}=\varnothing.
+\]
+Use $M=nD$, with $C_M=C_n\times C_D$. For independent uniform
+$\alpha,\beta\in\TT=\mathbb R/\Z$ let $\phi(z)=M(2\alpha z+\beta)$
+modulo $M$. Write, on this circle,
+\[
+ C_i=2M(\alpha t_i+\beta)=H_i+\rho_i,\qquad
+ H_i=(d_i,w_i)\in C_n\times C_D,\quad -1/2\le\rho_i<1/2.
+\]
+The $C_i$ are pairwise independent and uniform since the $t_i$
+are distinct. Put $\lambda_i=1/2-|\rho_i|$. Call the row a
+boundary row if $\lambda_i<8\delta$. Qualifying projection errors
+at each endpoint must have modulus below $1/4+\delta$ on these
+rows and below $1/4-3\delta$ elsewhere.
+
+\newpage\ghead{3}{Grouping the two columns}
+
+Take two independent triples of uniform circle elements
+$(s,t,u),(s',t',u')$, independent of the main circle. Write
+\[
+\begin{array}{lll}
+ U_L(x)=sx+t, & U_R(y)=sy+u, & U_i=st_i+t+u,\\
+ W_L(x)=s'x+t', & W_R(y)=s'y+u', & W_i=s't_i+t'+u'.
+\end{array}
+\]
+Divide $\TT$ into $R$ equal half-open intervals labelled $0$ through
+$R-1$. Let $u_i,v_i$ be the labels containing $U_i,W_i$ respectively.
+Put $w=1/(10T)$. On the first circle require
+\[
+     |U_R(y_i)|<w,\qquad
+     U_L(x_i)\text{ in interval }u_i\text{ at distance }>w
+          \text{ from both ends}.
+\]
+On the second require $|W_L(x_i)|<w$ and the same interior
+condition for $W_R(y_i)$ in interval $v_i$. Here $|\cdot|$ on
+$\TT$ denotes distance to zero.
+
+Given $U_i$, the slope $s$ and intercept $u$ are independent
+uniform. The values $U_R(y_i)$ of distinct options in one row
+are pairwise independent. Since $U_L(x_i)=U_i-U_R(y_i)$, the
+first test has probability $2w\xi_i$ where
+\[
+       \xi_i=\min(1,\operatorname{dist}(U_i,R^{-1}\Z)/(2w)).
+\]
+Indeed the allowed interval has length $2w$ away from the ends,
+truncated to the distance of $U_i$ from the nearer end when
+this is smaller. Thus $\xi_i$ has density $4wR$ on $(0,1)$ and the
+remaining mass at one. Define $\zeta_i$ similarly for $W_i$.
+
+A mixed equality $x_i+y_j=x_l+y_g$ requires
+\begin{equation}\label{ggroups}
+ u_i=u_l,\quad v_j=v_g,\quad |U_i-U_l|<4w,\quad |W_j-W_g|<4w .
+\end{equation}
+Indeed $|U_L(x_i)-U_L(x_l)|<2w$. The interior condition forces
+the same interval. Each centre is within $w$ of that endpoint
+projection. The argument with $W_R$ gives the other two assertions.
+
+\newpage\ghead{4}{Fine intervals and digit vectors}
+
+Divide each auxiliary circle into $T$ equal fine intervals.
+The partition need not align with the $R$ coarse intervals. Require every product of two
+fine intervals to contain at most $C N/T^2$ boundary rows, counted
+by $(U_i,W_i)$, with $C$ a large absolute constant.
+
+For any two different rows the triples $(C_i,U_i,W_i)$ are
+independent uniform. Thus the count in one product has expectation
+at most $16N/T^2$ and variance at most its expectation.
+Chebyshev and a union bound give failure probability
+$O(T^4/N)=o(1)$. Denote the event of success by $\mathcal H$.
+On this event there are $O(N)$ boundary rows in total. Fixing one
+centre within an arc of length $O(1/T)$ leaves $O(S)$ possibilities.
+Fixing also a coarse interval on the other circle leaves $O(S/R)$.
+Prescribing one or both coarse intervals alone leaves $O(N/R)$ or
+$O(N/R^2)$ possibilities.
+
+\textbf{Bounded digits.}
+Choose a sufficiently large fixed integer base $B$. For $0\le u<R$
+write $\nu(u)$ for its base-$B$ digit vector of length
+$\lceil\log_B R\rceil$, using leading zeros. Append the binary
+digits of $\|\nu(u)\|_2^2$, padded to a common length, to obtain
+$\gamma(u)$. No three distinct $\gamma(u)$ are affinely collinear.
+A linear map reads off $(\nu(u),\|\nu(u)\|_2^2)$, and the middle
+of three collinear distinct points would contradict strict convexity.
+
+Suppose a signed sum of at most four colours is restricted modulo
+$R$ to an interval of bounded length. The corresponding signed sum
+of their vectors has $O(h^\eta)$ possible values. There are only
+boundedly many lifts of the colour sum to $\Z$. Given such a lift,
+the carries at each digit take a bounded number of values independent
+of $B$, determining the signed digit sums. The appended blocks
+have $O_B(\log\log h)$ digits. This gives the bound
+\[
+         O(1)^{\lceil\log_B R\rceil}(\log h)^{O_B(1)}=O(h^\eta)
+\]
+by choosing $B$ sufficiently large. This also applies to an interval
+specified after the shifts below are known.
+
+\newpage\ghead{5}{The shifts and the initial deletions}
+
+Draw independent uniform vectors $X,Y$ over $C_n$, with one
+entry per digit of $\gamma$, and independent uniform
+$Z_L,Z_R,V\in C_n$, $\Delta\in\mathbb R/M\Z$. Set
+\[
+       A_u=Z_L+\gamma(u)\cdot X,\qquad
+       B_v=Z_R+\gamma(v)\cdot Y .
+\]
+In $C_M$ lift the shifts to zero in $C_D$. For each row set
+$D_i^*=d_i-A_{u_i}-B_{v_i}$. Choose
+\[
+       a_i-b_i=D_i^*-V,\quad a_i,b_i\in P,\qquad
+       c_i-c_i'=w_i,\quad c_i,c_i'\in A_*
+\]
+by fixed rules. Define the unshifted labels $\ell_i,r_i$ and the
+two actual centres of the projection tests by
+\[
+   \ell_i=(a_i,c_i),\qquad r_i=(-b_i+V,-c_i'),\qquad
+   \ell_i+A_{u_i}+\Delta,\quad r_i+B_{v_i}-\Delta .
+\]
+Their sum is $H_i$. If $D_i^*=V$, use arbitrary integer labels
+with the correct shifted sum for estimating list sizes only. Use
+representatives in $[0,M)$ for $\ell_i,r_i$.
+
+\textbf{Deletions.}
+Remove each such degenerate row. Remove both rows whenever
+any parameter in $P$ occurs in two rows, or when
+$D_i^*-D_j^*=\pm1$ for distinct $i,j$. This has expected cost
+\[
+                  O(k/n+k^2/p+k^2/n)=O(k/h).
+\]
+Indeed, given the auxiliary circles and discrete shifts, the
+$d_i$ are still pairwise independent uniform. Each nonzero
+difference is represented once, so a surviving difference before
+the pair deletions gives a uniform ordered pair of distinct points
+of $P$. Also remove rows with
+$a_i-a_j=\pm1$ or $b_i-b_j=\pm1$ at expected cost $O(k^2/p^2)$,
+using uniqueness of a nonzero difference in $P$.
+
+All expectations are first taken without conditioning on
+$\mathcal H$. In counting configurations that require the fine
+interval estimates we insert the indicator of $\mathcal H$.
+Simultaneous choices will be made on G15.
+
+\newpage\ghead{6}{The lower tail of the filtered list size}
+
+For a single row, condition on $C_i,U_i,W_i$ and all discrete
+shifts. Each candidate passes its main projection test with probability
+$(\lambda_i+2\delta)/M$ on the boundary, $(\lambda_i-6\delta)/M$
+elsewhere. Indeed the two errors must add to $\rho_i$ and each
+is restricted to its interval about zero. Distinct options pass
+pairwise independently as in Section~23. The slope $\alpha$
+remains uniform given $C_i$ and $\Delta$ is independent uniform.
+For distinct $x,x'$ their error difference depends on the
+uniform $2\alpha(x-x')$ modulo one while $\Delta$ makes the
+first error independently uniform. The G3 tests use other variables.
+
+Put $z_i=\max(\delta,\lambda_i)\xi_i\zeta_i$ and
+$\mu_i=mz_i/(MT^2)$. The number $J$ of successful options
+has conditional mean at least $c\mu_i$ for an absolute $c>0$
+and variance at most its mean. No other row centre or later
+choice of modulus enters this conditioning.
+
+Remove the row if $z_i<\delta$. This has probability
+\[
+              O\big((R/T)\delta(1+\log(1/\delta))^2\big)=O(1/h).
+\]
+Indeed $\lambda_i$ has density two on $[0,1/2]$ and the three
+factors are independent. At least one auxiliary factor must be
+below one, contributing density $4wR$. For the part with
+$\lambda_i<\delta$ this suffices. For $\lambda_i\ge\delta$,
+integrate first the chosen auxiliary factor up to
+$\min(1,\delta/(\lambda_i\zeta_i))$, interchanging $\xi_i,\zeta_i$
+when necessary. The other auxiliary factor contributes at most
+one more logarithm. Here $a+1/2>1$.
+
+Remove the row also if $J<c\mu_i/2$. By Chebyshev this costs
+$O(1/\mu_i)$ conditionally. On $z_i\ge\delta$ all three factors
+are at least $\delta$, so
+\[
+  \EE\frac{\mathbf 1_{\{z_i\ge\delta\}}}{\mu_i}
+    \ll \frac{MT^2}{m}(1+\log(1/\delta))^3
+      =h^{-1/2-a-2\eta+o(1)}=o(1/h).
+\]
+We used $M\asymp k^2h^2$. Each list passing both tests has
+$J\gg h^{1/2+32\eta}$.
+
+\newpage\ghead{7}{Independent maps on each column}
+
+After choosing all projections and shifts take a prime
+\[
+     h^{(1/4+4\eta)/r}\le q\le 2h^{(1/4+4\eta)/r},
+                       \qquad Q=q^r .
+\]
+A short list of prime factors to avoid is given on G9. Use $r$
+independent maps from C4 per column, all with modulus $q$.
+Require each left map to take $x_i$ to $\ell_i\bmod q$, and each
+right map to take $y_i$ to $r_i\bmod q$ on its domain. The
+quantity $Q$ measures the cost of all tests on a column.
+Any choice of $q$ is made before sampling these maps.
+
+\textbf{Hitting the labels jointly.}
+In Sections~7--8 of the paper cited in C4 take modulus $q$ in
+place of its parameter $k$, with $A_0=10r$ and the same even
+moment order $t\asymp\sqrt{\log q}$ for all $2r$ maps. For each
+map write $q$ times its matching weight as $P_*+D_*$, with
+$P_*$ the original weight and $D_*$ its centred term.
+Expand the product over all maps. The term with just $P_*$ has
+mean one per option, upper bound $h^{o(1)}$ and independence at
+two distinct options of a row. Thus the probability that its sum
+falls below $J/2$ is $h^{o(1)}/J$. Average this using G6, giving
+$o(1/h)$ on rows passing the two size tests.
+
+For any other term take its $t$th moment. If the combined
+frequency matrix has rational rank $s$, each individual rank
+is at most $s$. By Proposition~6 of the cited paper, the sum of
+absolute weights is bounded by
+\[
+                  q^{2rs-10r}\exp(O_r(s\sqrt{\log q})),\qquad s\ge1 .
+\]
+Indeed sum the $U_j$ for a $D_*$ factor over $1\le j\le s$ and
+the $V'_j$ for a $P_*$ factor over $0\le j\le s$, starting from
+the zero subspace. At least one factor is centred, with zero
+weight at rank zero. Independence allows multiplication after
+dropping the restriction on the combined rank.
+
+\newpage\ghead{8}{The joint moment and necessary tests}
+
+Integrating in all slopes leaves at most $J^{t-s}$ tuples of
+options by solving for $s$ pivot entries. For the right maps
+the substitution $y=t_i-x$ only negates frequency rows and
+adds constants to the equations. Fixed intercepts and prescribed
+residues contribute phases of modulus one. Thus the moment of
+the sum divided by $J$ is bounded by
+\[
+ q^{-10r}\sum_{s=1}^t
+       \left(Q^2 e^{O_r(\sqrt{\log q})}/J\right)^s\ll q^{-10r}.
+\]
+Here $J/Q^2\gg h^{24\eta}$. Markov at $2^{-2r-2}$ costs
+$q^{-10r+o(1)}=o(1/h)$ for each such term. On success the
+normalized total matching weight is at least $J/4$ before
+division by $Q^2$. Since the product of the original weights
+is at most $h^{o(1)}$, at least $h^{5\eta}$ options remain.
+Remove any failed row.
+
+\textbf{Simultaneous necessary tests.}
+For a prescribed signed sum of four inputs, sign sum and label
+sum, the last argument of C4 gives cost $Q^{-1}h^{o(1)}$ on a column if the input and
+sign sums are not both zero. We also need several tests with zero
+sign sum and nonzero prescribed differences $d_1,\ldots,d_j$,
+$j\le r$. Put $Q_*=\lceil 2h^{(1/4+4\eta)/r}\rceil$.
+Call entry $s$ exceptional if
+\[
+   \sum_{\nu\le s}n_\nu d_\nu=0,\qquad
+   n_\nu\in\Z,\quad |n_\nu|\le Q_*,\quad n_s\ne0
+\]
+is possible. For a fixed prefix this permits $O_r(Q_*^s)$ values
+of $d_s$. If $j_0$ entries are ordinary, the joint probability of
+passing all tests is at most $Q^{-j_0}h^{o(1)}$. To see this, retain
+only ordinary tests. In one map reveal all but one main slope
+$\theta$ as in C4. For each of $h^{o(1)}$ choices the values
+$d_s\theta$ must then lie in specified arcs of length $2/q$.
+
+\newpage\ghead{9}{Pure sums and changes of type}
+
+For $L=\lfloor q/4\rfloor$, the Fej\'er kernel
+\[
+     K_L(x)=\frac1L\left|\sum_{j=0}^{L-1}e^{2\pi\mathrm i jx}\right|^2
+\]
+has mean one, degree $L-1$ and value at least $4L/\pi^2$ on
+$|x|\le1/q$ by the sine formula. Majorize each arc indicator by
+the translated kernel divided by this lower bound. The integral of
+the product of the translated kernels is one. Any contributing
+nonconstant tuple of frequencies would give an exceptional entry
+at its last nonzero coordinate. This proves the bound on G8
+by independence of the $r$ maps. The tests do not require that
+any particular option has survived.
+
+\textbf{Pure sums.}
+Impose $-4\Delta\bmod D\in[0,1]$ in the final choice. Two
+left endpoints cannot then have the same sum as two right ones
+by the $4A_*$ separation in G2. For two pure left sums to agree
+the corresponding signed sum of four $U_L$ values must vanish.
+Thus the signed sum of their interval labels modulo $R$ is
+bounded in distance from zero. By G4 the signed sum of their
+shifts $A_u$ has $O(h^\eta)$ possibilities. Each of these is known
+before $q$ is chosen.
+
+Writing one such shift sum as an integer $s$ in $[0,M)$, the
+corresponding signed sum of unshifted labels must equal
+\[
+                 -s+e+zM,\qquad e\in\{-1,0,1\},\quad |z|\le4
+\]
+by the projection errors. The right column gives the same list
+bound. Exclude all prime factors of all nonzero integers on these
+lists. This excludes $O(h^\eta\log h)$ primes, leaving a choice
+of $q$ by the prime number theorem since $\eta<(1/4+4\eta)/r$.
+Take the least admissible one. The Freiman property of one map
+forces divisibility by $q$, hence the signed label sum vanishes.
+The $P$ parameters recover the positions up to order. An equality
+of distinct endpoints within one column is excluded by adding a
+common endpoint to both sides.
+
+\newpage\ghead{10}{The remaining carries}
+
+\textbf{Mixed against pure.}
+Suppose $x_i+y_j=x_l+x_g$. The $W$ tests require
+$|W_j-(u'-t')|<4w$ since
+\[
+ W_j=W_L(x_j)+W_L(x_l)+W_L(x_g)-W_L(x_i)+u'-t'.
+\]
+This costs $O(1/T)$ for each $j$, as $s't_j+2t'$ is uniform.
+Also $U_L(x_l)+U_L(x_g)-U_L(x_i)$ is within $w$ of $t-u$.
+Hence $u_l+u_g-u_i$ is restricted to an interval modulo $R$
+of bounded length. By G4 there are $O(h^\eta)$ possible values
+of $A_{u_l}+A_{u_g}-A_{u_i}$.
+
+The signed identity $t_j=x_j+x_l+x_g-x_i$ requires the sum
+$\ell_j+\ell_l+\ell_g-\ell_i$ to be within two, modulo $M$, of
+\[
+ H_j-A_{u_j}-A_{u_l}-A_{u_g}+A_{u_i}-2\Delta.
+\]
+This follows by projecting the original equality and using the
+shifted label sum of row $j$. For fixed $j$ there are $O(h^\eta)$
+integer possibilities, including all lifts into $(-M,3M)$. Apply G8 to the left
+maps with input sum $t_j$ and sign sum two. Remove each $j$
+passing these necessary tests at cost
+$O(h^{\eta+o(1)}/(TQ))=O(1/h)$ per row. Exchange columns to
+treat pure right sums. This excludes equality of endpoints from
+different columns by adding a common endpoint.
+
+\textbf{Mixed against mixed.}
+Suppose $x_i+y_j=x_l+y_g$ nontrivially, so $i\ne l$, $j\ne g$
+by G9. By \eqref{ggroups} all group shifts cancel. Zero carry
+in the main projection is impossible by uniqueness of nonzero
+differences in $P$ and distinctness of all parameters. Thus
+\[
+                 a_i-b_j-a_l+b_g=e\quad\text{in }C_n,
+                        \qquad e=\pm1 .
+\]
+All four rows are on the boundary, since one narrower arc would
+make the total absolute error less than one. Each error has the
+sign of its $\rho$ and modulus at least $1/4-9\delta$. Hence the
+signs of $\rho_i,\rho_j$ are $-e$ and those of $\rho_l,\rho_g$ are $e$.
+
+\newpage\ghead{11}{Assigning equations to rows}
+
+Call $(i,j,l,g)$ an edge of sign $e$ if it passes the main and
+auxiliary necessary conditions of G10 for two mixed sums, including
+\eqref{ggroups}, and the tests of G8 on all maps for
+\[
+ t_i-t_l=y_i-y_l+y_g-y_j,\qquad
+ t_j-t_g=x_j-x_g+x_l-x_i .
+\]
+The required output sums use the corresponding unshifted right
+or left labels. Both input differences are nonzero. We include all
+distinctness conditions from G5. We count edges by necessary
+conditions, without conditioning on any deletion succeeding.
+
+Say an edge is good on the left if $u_i,u_j,u_g$ are distinct,
+and on the right if $v_j,v_i,v_l$ are distinct.
+Delete all rows on edges good on neither side. Given $i$,
+the baseline numbers of choices for $l,j,g$ are $O(S),O(N),O(S)$
+respectively on $\mathcal H$. Failure on the left restricts
+one $u$-colour of $j,g$ to a previous value, and failure on the
+right one $v$-colour of $l,j$. These save a factor $R$ each by
+G4, including the case where both apply to $j$. This upper bound
+also covers repeated row indices.
+
+Given all centres and the $A,B$ shifts, the independent shift $V$
+costs at most $12/n$ by Lemma~\ref{twelve}, applied to the
+$D_i^*$ of G5. Its hypotheses follow from the deletions there.
+The two tests cost $Q^{-2}h^{o(1)}$ after all shifts are known.
+The resulting expected cost, restricted to $\mathcal H$, is
+\[
+ O\left(\frac{N^2S^2}{R^2p^2Q^2}h^{o(1)}\right)
+       \ll h^{11/2-2a+O(\eta)+o(1)}=o(k/h)
+\]
+since $k/h=h^{4+a}$ and $a>1/2$.
+
+This removes $i=j$ and $l=g$. The signs exclude the other
+repetitions. Assign each remaining edge to $i$ if good on the
+left and to $j$ otherwise. It suffices to bound the number of
+edges assigned to each row. Fix the first role $i$ and sign $e$
+and consider the good left edges. We call $i$ the anchor.
+
+\newpage\ghead{12}{Three types of families at an anchor}
+
+For brevity write $\gamma_i=\gamma(u_i)$, $\gamma_i'=\gamma(v_i)$.
+Each edge determines two ordered pairs of integer vectors
+\[
+ \mathcal U=(\gamma_j-\gamma_i,\gamma_g-\gamma_i),\qquad
+ \mathcal W=(\gamma_l'-\gamma_i',\gamma_j'-\gamma_i').
+\]
+Take ranks over $\mathbb Q$. The first pair is independent by G4,
+while the second may be dependent. Consider these families of
+distinct edges at a fixed anchor and sign.
+\begin{enumerate}
+\item $r$ edges with all $2r$ vectors of $\mathcal U$ independent.
+\item $r$ edges with all $2r$ vectors of $\mathcal W$ independent.
+\item Two edges with $\mathcal W$ rank at most three, satisfying
+one of two further conditions. The four $\mathcal U$ vectors
+have rank three, or the two ordered $\mathcal U$ pairs coincide.
+\end{enumerate}
+
+\textbf{Cost from the discrete shifts.}
+With all centres fixed, we claim a bound $O_r(p^{-2j})$ for
+$j$ edges of any one of these types before testing the maps.
+For $s$ independent rows of bounded integers acting on a uniform
+vector over $C_n$, any prescribed output has probability
+$O_r(n^{-s})$. Indeed, choose a nonzero $s$ by $s$ minor, fix
+the other coordinates and multiply by the adjugate. Each input
+coordinate has at most the absolute determinant many choices, a
+constant because $s\le 2r$ and the base $B$ is fixed.
+
+For type 1 expose $V$, all $B_v$ and $A_{u_i}$. The independent
+constant $Z_L$ ensures $X$ remains uniform. Since $u_l=u_i$,
+both $a_i,a_l$ are known. The difference
+$b_j-b_g=a_i-a_l-e$ determines $b_j,b_g$ uniquely or is
+impossible. For a prescribed $b_j$ the condition on $A_{u_j}$ is
+\[
+                 d_j-B_{v_j}-V+b_j-A_{u_j}\in P
+\]
+and similarly for $g$. There are $O_r(p^{2r})$ output tuples and
+each has probability $O_r(n^{-2r})$. This gives the claim for
+type 1.
+
+\newpage\ghead{13}{Full rank on the right and the rank-three case}
+
+For type 2 expose $V$, all $A_u$ and $B_{v_i}$. Each tuple of
+the $2r$ shifts $B_{v_l},B_{v_j}$ has probability $O_r(n^{-2r})$.
+Allow all $n^r$ choices of the first shifts $B_{v_l}$. Then $a_i,a_l$
+again prescribe $b_j,b_g$ for each edge. Since $v_j=v_g$, the
+single shift $B_{v_j}$ must translate
+\[
+               d_j-A_{u_j}-V+b_j,\qquad d_g-A_{u_g}-V+b_g
+\]
+into $P$ by subtraction. Equality of the two inputs would force
+$a_j=a_g$, already excluded. Their nonzero difference gives at
+most one shift. This proves the bound for type 2.
+
+\textbf{Type 3.}
+Expose the shifts as for type 1. View $C_n$ multiplicatively in
+the three split coordinates of C2, divided by the last coordinate.
+Each constraint takes the form $\xi W\in P$ with fixed $\xi$ and
+$W$ a monomial in the independent group variables, with exponent
+vector the negative of a vector in $\mathcal U$. Two equal vectors
+must give distinct constraints, else the corresponding $a$ parameters
+coincide. Here the $j,g$ indices in the two edges are all distinct,
+as checked below. Distinct constraints on a repeated vector leave
+at most one output, by the difference property. Thus two repeated
+pairs give probability $O(n^{-2})$. Rank three with a repeated
+vector gives $O(p^2 n^{-3})$ by choosing that vector in the basis.
+
+To justify distinctness, two edges with the same $l$ have the same
+$b_j,b_g$ and hence coincide. Sharing $j$ fixes $a_l-b_g$, a
+nonzero difference, and recovers $l$. Sharing $g$ fixes $a_l+b_j$,
+which determines the unordered pair and then $l$ since parameters
+in the two columns are disjoint. Crossed equalities between $j$ and
+$g$ are impossible by the sign condition. No $l$ equals a $j$ or $g$
+even across edges by the left colour condition.
+
+\textbf{Four distinct vectors of rank three.}
+Take three as basis. The fourth has at least two nonzero coefficients
+by G4. Fix the remaining basis output in $P$ after its prescribed
+translation. There are $O(p)$ choices. We need only $O(p)$ pairs
+of the first two basis outputs.
+
+\newpage\ghead{14}{An elementary count on the trace line}
+
+Write the two varying translated outputs as $(x,-1-x),(y,-1-y)$
+and the fourth as $(z,-1-z)$. All coordinates are nonzero. Clearing
+the denominator of the vector relation gives
+\[
+ z^D=U=A x^a y^b,\qquad (-1-z)^D=W=C(-1-x)^a(-1-y)^b .
+\]
+Here only on this page $D>0$ and $a,b\ne0$ denote bounded
+integers, and $A,C$ are nonzero field elements absorbing the fixed
+output and all translations. The bounds on the exponents follow
+from minors of order three. The relation holds on all input
+coordinates, since the four rows have rank three. The characteristic is eventually larger than $D$.
+
+Over the algebraic closure form
+\[
+   F(U,W)=\prod_{\zeta^D=\xi^D=1}
+          \bigl(1+\zeta U^{1/D}+\xi W^{1/D}\bigr).
+\]
+This is a polynomial of total degree at most $D$ by invariance
+under both sets of roots of unity. The coefficients of $U^D$ and
+$W^D$ are nonzero. Every required pair has $F(U,W)=0$.
+After substitution this rational function of $x,y$ is nonzero.
+If $a>0$, setting $x=0$ gives a nonzero polynomial in the
+nonconstant function $C(-1)^a(-1-y)^b$. If $a<0$, the term
+$U^D$ gives the unique highest pole order at $x=0$.
+
+Clear denominators. Each of $x,y$ has at most $p+1$ possible
+values by the size of $P$, since one coordinate determines the
+point on the normalized line. A nonzero polynomial of bounded
+degree vanishes on only $O(p)$ such pairs. Indeed fix $x$ first,
+excluding the boundedly many values annihilating one chosen
+nonzero coefficient in $y$, and use the univariate root bound.
+This proves the claimed $O(p)$ count. Thus type 3 with four
+different vectors has probability $O(p^2 n^{-3})=O(p^{-4})$.
+
+For an anchor in the second role exchange the columns and negate
+the main projection. Then $a'_i=b_i$, $b'_i=a_i$, $V'=-V$,
+$A'=-B$, $B'=-A$ and $\Delta'=\Delta-V$. The sign changes.
+The map tests have uniform bounds for all prescribed residues,
+so no choice of integer representatives needs to be preserved.
+
+\newpage\ghead{15}{Counting the families}
+
+Use the G2 parameters. On $\mathcal H$, take $O(N)$ anchors,
+allowing $O(S)$, $O(N)$ and $O(S)$ choices for $l,j,g$
+per edge, in that order. In type 3 we save an additional factor
+$R^2$ on the two edges together.
+
+Indeed, while reading the $\mathcal U$ vectors in order, the
+first dependent vector lies in the span of at most three previous
+ones. Projection onto at most three pivot coordinates is injective
+on this span. Each coordinate takes only boundedly many values,
+so the dependent vector and thus the corresponding $u$-colour
+of $j$ or $g$ have $O(1)$ choices. Apply the same argument to
+$\mathcal W$ for a $v$-colour of $l$ or $j$. Each restriction saves
+$R$ by G4, even if both apply to $j$. There are only boundedly
+many possible positions of the first dependencies.
+
+Use the G8 tests on each side for the successive differences
+$t_i-t_l$ and $t_j-t_g$. Count the possible locations of exceptional
+tests separately. An ordinary test costs $Q^{-1}h^{o(1)}$.
+For an exceptional test, the index $l$ or $g$ has only
+$O_r(Q_*^r)$ choices by distinctness of targets, with $j$ already
+known when counting $g$. Even if a colour was prescribed, this
+fits within the same upper bound since
+\[
+                       Q_*^r Q\ll h^{1/2+8\eta}\ll S/R .
+\]
+Use the upper endpoint of the prime interval for $Q_*$, the lower
+one in probability bounds. Thus these estimates multiply the
+shift bounds even though $q$ may depend on the shifts.
+
+Put $D_0=NS^2/(p^2 Q^2)=h^{1-2a+O(\eta)}$. Remove all rows
+of all three types of families. Their expected costs on $\mathcal H$
+are, respectively for types 1--2 and type 3,
+\[
+ O_r(ND_0^r h^{o(1)}),\qquad O_r(ND_0^2 R^{-2}h^{o(1)}).
+\]
+Both are $o(k/h)$ since $5+r(1-2a)<4+a$ and
+$13/2-4a<4+a$. Intersect $\mathcal H$ with the condition on
+$\Delta$ from G9. This event has probability bounded below.
+The expected total cost divided by this probability gives a
+choice with $O(k/h)$ removals.
+
+\newpage\ghead{16}{Why the remaining assigned degrees are bounded}
+
+Fix an anchor, role and sign in the remaining family. Work in the
+first role by symmetry. Choose a maximal collection of edges for
+which all the $\mathcal U$ vectors are independent. Separately
+choose such a collection for $\mathcal W$. Each has fewer than
+$r$ edges since types 1 and 2 are absent. Put the selected vectors
+of each kind into a matrix with at most $2r-2$ independent rows.
+Temporarily set aside the edges of both collections.
+
+\textbf{The columns determine every relation.}
+For each other edge append its $\mathcal U$ pair as two more rows
+of the first matrix, and record the set of column vectors occurring
+in this augmented matrix. Do the same for $\mathcal W$ and the
+second matrix. There are only boundedly many possible records
+because the heights are bounded and all entries are integers from
+a fixed finite alphabet. The number of digit positions need not
+be bounded. Two equal records give the same rational linear
+relations among the rows, since a relation vanishes exactly when
+its coefficient vector annihilates every recorded column.
+
+By maximality there is such a relation involving the appended
+pair nontrivially in each matrix. For two edges with the same
+records subtract the common relation for the first edge from
+the one for the second. The coefficients on the fixed rows
+cancel. This shows rank at most three for the four $\mathcal U$
+vectors and also for the four $\mathcal W$ vectors. Internal
+dependence of a $\mathcal W$ pair causes no difficulty.
+
+As type 3 is absent, all $\mathcal U$ pairs with these records
+span the same plane and no two agree as ordered pairs. Projecting
+onto two pivot coordinates of the plane bounds the number of
+such ordered pairs by a constant. This is also seen by recording
+the columns once more with the first pair as the fixed basis.
+The two coordinate expansions in that basis then determine
+each subsequent pair.
+
+Summing over the records, restoring the two small collections
+and summing over roles and signs gives a constant integer $d$
+bounding the number of edges assigned to any one row.
+The total number of edges meeting that row need not be bounded.
+
+\newpage\ghead{17}{Protecting the targets before making choices}
+
+Call the surviving rows ordinary. Each has at least $h^{5\eta}$
+options. Any choice on them avoids every conflict except possibly
+the mixed equations of the surviving edges. We first record a
+multiplicity bound for use even when an ordinary row has several
+options.
+
+\textbf{Position counts.}
+Prescribe a signed sum of two endpoint values, using different
+positions for a difference. It is enough to know the corresponding
+signed sum of main projections within an arc of bounded length,
+and of each auxiliary projection within arcs of length $O(1/T)$.
+Separate the finitely many choices of columns and signs. On the
+$U$ circle all right endpoints are within $w$ of zero. Thus the
+signed sum of left coarse colours is restricted modulo $R$ to
+an interval of bounded length. The analogous assertion holds for
+right colours on the $W$ circle.
+
+For two endpoints in one column G4 gives $O(h^\eta)$ choices
+of the signed shift sum. For one endpoint of each type the two
+individual colours have only $O(1)$ choices each. Once the shift
+sum is known, the main arc leaves $O(1)$ possibilities for the
+signed sum of integer labels. In $C_n$ this determines an unordered
+sum or a nonzero ordered difference of $P$ parameters. Recover
+the positions as on C8. Thus there are $O(h^\eta)$ position pairs.
+The bound for a single position follows the same way.
+
+Prescribing an integer sum or difference gives the required arcs
+by the affine maps and the specified types. Subtracting the
+contribution of one more specified position with its option still
+unknown preserves the arc widths up to constants. Each main
+projection lies close to its label, and each auxiliary projection
+lies within $w$ of zero or of its row centre.
+
+\textbf{One further deletion.}
+For each removed target delete the rows of all ordinary position
+pairs capable of representing it. For a newly deleted row its
+own pair could give its target. A second pair on the final
+survivors would contradict G9--G11, because an edge with $i=j$
+or $l=g$ was removed on G11. No iteration is needed. The final
+exceptional set has size $r_E=O(kh^{-1+\eta})$.
+
+\newpage\ghead{18}{Completing the exceptional rows}
+
+Put $L=\log k$ and $H=4d+1$. Use the original $D_i$ for exceptional
+rows. For ordinary rows we will ultimately choose random sublists
+of size $H$. We prepare for this by multiplying by $H^3$ each
+probability charged in Sections~26--28 for equations active on
+both kinds of rows. The probabilities before multiplication use
+independent uniform choices on the filtered ordinary lists.
+
+Order the exceptional rows and use the direct deletions of Section~26
+at the last active row for equations active only on exceptional rows.
+The count $O((r_E+1)^3+k(r_E+1))=o(m)$ is unchanged. Equations
+with no active row are already excluded by distinct targets. Those
+with active rows only among ordinary rows and an inactive exceptional
+target are covered by G17.
+
+For clarity, consider the charges at the last active exceptional
+row of each remaining equation involving both kinds. Use $X_i$
+and $Y_{lyi}$ of Sections~26--27 with the multiplier $H^3$.
+After prescribing an exceptional proposal and a position in
+ordinary row $i$, the Group I pair count is $O(h^\eta)$ by G17.
+Group II has the same bound on remaining positions given the
+two proposals. Each probability before multiplication is at most
+$h^{-4\eta}$ by activity in row $i$. Hence Group I at $i$ and
+each increment $Y_{lyi}$ are $O(H^3h^{-3\eta})$. The means
+of $X_i,Y_{lyi}$ are $O(H^3 k^2/m),O(H^3 k/m)$ respectively.
+Group III has total mean
+\[
+          O\bigl(H^3(k+(r_E+1)^2)k/m\bigr)=o(1/L).
+\]
+
+Thus all increment bounds of Sections~26--28 hold for large
+$k$. In particular, with $a_0=1/(1000L)$, discarding proposals
+above $a_0/3$ in Group III and the direct deletions still leaves
+at least half the proposals. The potential of Section~28 starts
+below $k^6$ and stays below
+\[
+             k^6\exp(O(H^3 r_E L k^2/m))\le k^7
+\]
+since $H$ is fixed and $r_E k^2/m=O(h^{-\eta})$.
+The multiplied total charge at each ordinary row is at most
+$7/500<1/32$.
+
+\newpage\ghead{19}{Small lists and the final selection}
+
+For each ordinary row independently take $H$ options uniformly
+without replacement. For each equation charged in G18 call it
+bad if some choice on these small lists realizes the equality.
+Only the active ordinary rows matter. There are at most three
+of them, since at least one occurrence is exceptional. For each
+fixed tuple of indices in their ordered small lists, the choices
+are independently uniform in the respective original filtered lists.
+The union bound gives the factor at most $H^3$ used in G18.
+
+Join events sharing an active ordinary row. Their probability
+sums at any one event are at most $3/32$. The local lemma as in
+Section~28 ensures simultaneous avoidance. Fix such small lists.
+Every subsequent choice from them avoids all the charged equations.
+
+\textbf{The remaining edges.}
+Each surviving edge has four different ordinary rows and is
+assigned to a row it contains. For any nonempty subset of ordinary
+rows the number of edges lying entirely within that subset is at
+most $d$ times its size. Counting incidences gives a row meeting
+at most $4d$ of those edges. Remove that row and repeat, then
+choose entries in reverse order of removal. Each edge for which
+the other three choices are determined forbids at most one option
+since the new row has coefficient $1$ or $-1$. With $H=4d+1$
+there is always an available option. This proves
+Theorem~\ref{grouped}.\hfill$\square$
+
+\textbf{Formal verification and scope.}
+In namespace \texttt{SingerCarry}, the Lean modules accompanying
+this supplement prove the noncollinearity and independence
+from the squared norm encoding (\texttt{Lift}), the finite
+column-record argument given the dependence and pair hypotheses
+of G16 (\texttt{Profile.bounded}), and the bounded-degree selection
+on finite families with an assigned row (\texttt{Greedy.choose}).
+The simultaneous moment estimate, random projections, cost
+bounds, rank-three polynomial argument and their use with the
+potentials are paper proofs.
+
+{\small Supplement G was drafted on 30 December 2026 and first
+appears in v9. The earlier twelve-shift lemma and its Lean proof
+are from v8.}
+
+\newpage\ghead{20}{Compatible fixed pairs}
+
+The same power is possible with a number of previously assigned
+rows. This requires extra estimates for equations with fixed
+positions. In the notation of G2 let $b_0$ denote the number of
+fixed rows.
+
+\begin{cor}\label{groupfixed}
+In Theorem~\ref{grouped} one may fix up to $k^{7/11}$ pairs in
+advance, applying the list requirement only to the free rows.
+The fixed endpoints must be jointly Sidon, including doubles,
+and no sum of two fixed endpoints may equal any free target.
+The total number of rows is still at most $k$.
+\end{cor}
+
+\begin{proof}
+Choose $\eta$ in G2 small enough also that
+\[
+       4\eta<(4/11)(a-1/2),\qquad b_0\le k h^{-2-4\eta}.
+\]
+The second inequality follows from the first. After substitution of
+the fixed endpoints, the one-active-row deletion at the start
+costs $O((b_0+1)^3+k(b_0+1))=o(m)$ per free list, by Section~21.
+Compatibility and distinct targets exclude equations without
+active rows. Apply G2--G16 to free rows alone.
+
+\textbf{An estimate for each equation.}
+Fix the upper bound $d$ of G16 from the alphabet size and $r$,
+independently of the random outcome. Take $H=4d+1$.
+We consider equations involving one or two fixed occurrences and
+at least two different active free rows. There are no other cases
+left involving fixed positions. Every free row occurring in such an
+equation is active, since an inactive row would require two more
+positions.
+
+For the moment suppose all its free rows have passed the size
+and parameter tests. G6--G8 give a filtered list of size
+\[
+             B_i\gg \frac{m z_i}{M T^2 Q^2}\,h^{-o(1)}
+\]
+on each such row, retaining the dependence on $z_i$ in G6.
+For two distinct active rows $i,j$ the probability of the equation
+under independent uniform choices is at most $1/\max(B_i,B_j)$
+since either variable is determined by the others.
+
+\newpage\ghead{21}{One fixed occurrence}
+
+We charge that probability multiplied by $H^3$ to every active
+free row. Set the charge to zero if a required row has failed its
+tests. Thus a charge is at most
+\[
+            \frac{M T^2 Q^2}{m\sqrt{z_i z_j}}h^{o(1)}
+\]
+times the indicator of necessary conditions. The expectation
+of $(z_i z_j)^{-1/2}$ is bounded by pairwise independence of
+the centre triples and integrability of $x^{-1/2}$ against each
+of the three factor distributions on G6.
+
+With one fixed occurrence write the equation as
+$z=\sum_{\nu=1}^3\epsilon_\nu e_\nu$ where $\epsilon_\nu=\pm1$,
+$\sum\epsilon_\nu=1$, $z$ is fixed and each $e_\nu$ is an endpoint
+of free row $i_\nu$. Let $\mathcal L,\mathcal R$ indicate the
+left and right occurrences. Expose the main circle parameters
+$\alpha,\beta$, the auxiliary slopes and sums of intercepts,
+and all discrete shifts. This fixes the $z_i$. The main test for
+$\phi(z)$ has coefficient $\pm1$ or $\pm3$ on $\Delta$ and a
+bounded error, giving probability $O(1/M)$.
+
+In the first auxiliary circle, $U_L(e_\nu)$ is within $w$ of
+$U_{i_\nu}$ for left terms and of $t-u$ for right terms. Thus
+\[
+ \left| U_L(z)-\sum_{\nu\in\mathcal L}\epsilon_\nu U_{i_\nu}
+            -\sum_{\nu\in\mathcal R}\epsilon_\nu(t-u)\right|<3w.
+\]
+Given $t+u$, the intercept $t$ remains uniform with coefficient
+$1-2\sum_{\mathcal R}\epsilon_\nu$, an odd integer. This costs
+$O(1/T)$. Using $W_R(z)$ costs another independent $O(1/T)$.
+
+The left maps must pass the tests obtained from
+\[
+ z-\sum_{\nu\in\mathcal R}\epsilon_\nu t_{i_\nu}
+ =\sum_{\nu\in\mathcal L}\epsilon_\nu x_{i_\nu}
+             -\sum_{\nu\in\mathcal R}\epsilon_\nu x_{i_\nu} .
+\]
+The sign sum is odd and the label sum prescribed. C4 works
+also for three terms. After the projections, shifts and modulus
+are known, both columns together therefore cost at most
+$Q^{-2}h^{o(1)}$. The mean charge is $O(h^{o(1)}/m)$.
+
+\newpage\ghead{22}{Two fixed occurrences and completion}
+
+The two remaining positions are in different free rows. If
+$\Delta$ has coefficient $\pm2$, the main test costs $O(1/M)$.
+Otherwise there is a difference in one column or a sum across
+the two columns, up to sign. Give the projection parameters,
+centres and group shifts, keeping $V$ uniform. After subtracting
+the group shifts the main test allows boundedly many label sums
+or differences modulo $M$, hence also in $C_n$.
+
+A difference within the left column determines $a_i-a_j$ and
+then $b_i-b_j$, using $a_i-b_i=D_i^*-V$. Both differences are
+nonzero, so the difference property determines all parameters
+and $V$. Right differences work in the same way. For a mixed
+sum $g=a_i-b_j+V$ one knows
+\[
+            D_i^*-g=b_j-b_i,\qquad D_j^*-g=a_j-a_i .
+\]
+Again both differences are nonzero. This costs $O(1/n)=O(1/M)$,
+without any map test. Hence the expected charge per equation is
+$O(h^{2+8\eta+o(1)}/m)$ by G21.
+
+The total expected charge from both cases is
+\[
+       O\left(\frac{b_0k^3+b_0^2 k^2 h^{2+8\eta}}m h^{o(1)}\right)
+                   =o(k/h).
+\]
+Set aside rows receiving more than $1/32$. Include this cost in
+the simultaneous choice on G15. In G17 an exceptional target
+cannot be given by two fixed positions by compatibility, or by one
+fixed and one ordinary position by the initial single-row deletions.
+The argument for two ordinary positions is unchanged.
+
+In G18 direct deletions now cost
+$O((r_E+b_0+1)^3+k(r_E+b_0+1))=o(m)$. By Section~27 the
+Group III mean is
+\[
+ O\left(H^3(k+(r_E+b_0+1)^2+(b_0+1)k)k/m\right)=o(1/L).
+\]
+The other estimates are unchanged. For the small lists the
+two charges sum to at most $1/16$ per ordinary row, so Section~28
+applies. The greedy argument of G19 completes the selection.
+\end{proof}
+
+{\small Corollary~\ref{groupfixed} first appears in v9. The extra
+tests and charge estimates on G20--G22 are paper proofs.}
+\par\clearpage
+\endgroup

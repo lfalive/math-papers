@@ -10,7 +10,7 @@ Row $i$ contributes a pair $(x_i,t_i-x_i)$. A joint Sidon condition tests sums a
 
 | Setting | Where to start |
 | --- | --- |
-| One batch with arbitrary distinct sums | [Theorem 11, p. C1](../paper/sidon-pairs/paper.pdf#page=82) with no fixed pairs. For fixed pairs use [Theorem 10, p. 30](../paper/sidon-pairs/paper.pdf#page=30). For more than $k/(\log k)^2$ compatible fixed pairs use [Theorem 6, p. 18](../paper/sidon-pairs/paper.pdf#page=18). |
+| One batch with arbitrary distinct sums | [Theorem 13, p. G1](../paper/sidon-pairs/paper.pdf#page=90) with no fixed pairs, [Corollary 14](../paper/sidon-pairs/paper.pdf#page=109) for up to $k^{7/11}$ compatible fixed pairs. For further bounds use [Theorem 10, p. 30](../paper/sidon-pairs/paper.pdf#page=30). For more than $k/(\log k)^2$ compatible fixed pairs use [Theorem 6, p. 18](../paper/sidon-pairs/paper.pdf#page=18). |
 | One selection shared across overlapping windows | [Windows, Theorem 1, p. 1](../paper/window-rulers/paper.pdf#page=1) assumes distinct centres of diameter $O(k)$ in each window. With compatible fixed rows and strictly increasing centres use [Theorem 7, p. 19](../paper/window-rulers/paper.pdf#page=19). |
 | One batch with fixed pairs and structured free centres | [Windows, Theorem 8, p. 19](../paper/window-rulers/paper.pdf#page=19) allows arbitrary order when the free centres $U$ satisfy $\lvert U+U-U-U\rvert=O(k)$. |
 | Only the two individual columns must remain rulers | For fixed rows in windows see [Windows, Theorem 6, p. 12](../paper/window-rulers/paper.pdf#page=12). For the exact cost of adding one row see [Two rulers, Theorem 1, p. 1](../paper/paired-rulers/paper.pdf#page=1). |
@@ -25,9 +25,9 @@ For sufficiently large $k$ and row sums $2i$, lists of size $k^2\exp(O(\sqrt{\lo
 
 ### [Sidon selections of pairs with prescribed sums](../paper/sidon-pairs/README.md)
 
-For one batch of at most $k$ distinct target sums, with $k$ sufficiently large, lists of size $k^{48/17}\exp(C\sqrt{\log k})$ suffice for joint Sidon selection with no fixed pairs. [Supplement C](../paper/sidon-pairs/Carry.tex) uses a bound of twelve on the number of shifts giving a specified mixed discrepancy, proved in Lean. With up to $k^{2/3}(\log k)^{1/3}$ compatible pairs fixed in advance, $Ck^{17/6}(\log k)^{1/6}$ entries per free list suffice. [Theorem 7](../paper/sidon-pairs/paper.pdf#page=25) gives an explicit cubic bound for every batch size, formalized in Lean. [Supplement S](../paper/sidon-pairs/paper.pdf#page=39) applies moment and rank bounds to finite lists of prime pairs. [Theorem S4](../paper/sidon-pairs/paper.pdf#page=57) covers every batch of nineteen distinct even targets in $[2^{19},2^{20})$ with smaller prime at most $2^{18}$. [Theorem S6](../paper/sidon-pairs/paper.pdf#page=71) gives unrestricted batch sizes 9, 12 and 15 in bands 16–18, and allows any 18 targets among the last 96 even numbers of band 18. The finite results use row bounds and rational semidefinite certificates.
+For one batch of at most $k$ distinct target sums, with up to $k^{7/11}$ compatible pairs fixed, [Supplement G](../paper/sidon-pairs/Grouped.tex) gives a sufficient list size of $k^{31/11+\varepsilon}$ for every fixed $\varepsilon>0$ and large $k$. The proof groups the shifts and limits how many mixed equations are assigned to a row. Lean covers the finite column count, the greedy step and the twelve-shift lemma of [Supplement C](../paper/sidon-pairs/Carry.tex). With up to $k^{2/3}(\log k)^{1/3}$ compatible pairs fixed in advance, $Ck^{17/6}(\log k)^{1/6}$ entries per free list suffice. [Theorem 7](../paper/sidon-pairs/paper.pdf#page=25) gives an explicit cubic bound for every batch size, formalized in Lean. [Supplement S](../paper/sidon-pairs/paper.pdf#page=39) applies moment and rank bounds to finite lists of prime pairs. [Theorem S4](../paper/sidon-pairs/paper.pdf#page=57) covers every batch of nineteen distinct even targets in $[2^{19},2^{20})$ with smaller prime at most $2^{18}$. [Theorem S6](../paper/sidon-pairs/paper.pdf#page=71) gives unrestricted batch sizes 9, 12 and 15 in bands 16–18, and allows any 18 targets among the last 96 even numbers of band 18. The finite results use row bounds and rational semidefinite certificates.
 
-[PDF](../paper/sidon-pairs/paper.pdf) (89 pages) · [LaTeX](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [Checks](../paper/sidon-pairs/checks/) · [Supplement checks](../paper/sidon-pairs/finite/checks/) · [Versions](../VERSIONS.md#sidon-pairs)
+[PDF](../paper/sidon-pairs/paper.pdf) (111 pages) · [LaTeX](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [Checks](../paper/sidon-pairs/checks/) · [Supplement checks](../paper/sidon-pairs/finite/checks/) · [Versions](../VERSIONS.md#sidon-pairs)
 
 ### [Sliding Sidon sequences with independent block translations](../paper/translated-rulers/README.md)
 
@@ -55,7 +55,7 @@ With distinct nonzero even offsets $R$ from the new row sum, the exact worst-cas
 
 | 已知条件 | 对应结果 |
 | --- | --- |
-| 一批互异行和，间距不限 | 无预设数对见[定理 11，第 C1 页](../paper/sidon-pairs/paper.pdf#page=82)。有预设数对见[定理 10，第 30 页](../paper/sidon-pairs/paper.pdf#page=30)。已固定的相容数对超过 $k/(\log k)^2$ 时见[定理 6，第 18 页](../paper/sidon-pairs/paper.pdf#page=18)。 |
+| 一批互异行和，间距不限 | 无预设数对见[定理 13，第 G1 页](../paper/sidon-pairs/paper.pdf#page=90)。预设至多 $k^{7/11}$ 对见[推论 14](../paper/sidon-pairs/paper.pdf#page=109)。其他上界见[定理 10，第 30 页](../paper/sidon-pairs/paper.pdf#page=30)。已固定的相容数对超过 $k/(\log k)^2$ 时见[定理 6，第 18 页](../paper/sidon-pairs/paper.pdf#page=18)。 |
 | 多个重叠窗口必须共用同一套选择 | 每窗中心互异且直径为 $O(k)$，见[窗口论文定理 1，第 1 页](../paper/window-rulers/paper.pdf#page=1)。已有相容预设行且中心严格递增时，见[定理 7，第 19 页](../paper/window-rulers/paper.pdf#page=19)。 |
 | 单批已预设部分行，自由行中心有加法结构 | 自由行中心集 $U$ 满足 $\lvert U+U-U-U\rvert=O(k)$ 时，中心顺序不限，见[窗口论文定理 8，第 19 页](../paper/window-rulers/paper.pdf#page=19)。 |
 | 只要求两列各自成尺 | 重叠窗口中补齐预设行，见[窗口论文定理 6，第 12 页](../paper/window-rulers/paper.pdf#page=12)。只添一行时的精确排除数，见[双尺论文定理 1，第 1 页](../paper/paired-rulers/paper.pdf#page=1)。 |
@@ -70,9 +70,9 @@ With distinct nonzero even offsets $R$ from the new row sum, the exact worst-cas
 
 ### [指定行和的 Sidon 配对选择](../paper/sidon-pairs/README.zh.md)
 
-单批至多 $k$ 个互异行和，间距不限。对充分大的 $k$，不预设数对时，每行有 $k^{48/17}\exp(C\sqrt{\log k})$ 个候选即可使全部端点共同满足 Sidon 条件。[补篇 C](../paper/sidon-pairs/Carry.tex) 采用已在 Lean 中证明的十二平移引理。预设至多 $k^{2/3}(\log k)^{1/3}$ 个相容数对时，每张自由表有 $Ck^{17/6}(\log k)^{1/6}$ 项即足够。[定理 7](../paper/sidon-pairs/paper.pdf#page=25)给出适用于任意批量的显式三次界，已通过 Lean。[补充材料 S](../paper/sidon-pairs/paper.pdf#page=39)把矩估计与排名界用于有限素数配对表。[定理 S4](../paper/sidon-pairs/paper.pdf#page=57) 证明在 $[2^{19},2^{20})$ 任取 19 个互异偶数都能同时分拆，较小素数不超过 $2^{18}$。[定理 S6](../paper/sidon-pairs/paper.pdf#page=71) 对第 16、17、18 档分别允许任取 9、12、15 项，第 18 档最后 96 个偶数中能任取 18 项。有限结论使用逐行计算与有理数半正定证书。
+单批至多 $k$ 个互异行和，间距不限。预设至多 $k^{7/11}$ 个相容数对时，固定任意 $\varepsilon>0$，对充分大的 $k$，[补篇 G](../paper/sidon-pairs/Grouped.tex) 给出每行 $k^{31/11+\varepsilon}$ 项的充分条件。按组平移可限制每行分到的混合进位等式数。列向量集合的计数、贪心步骤和[补篇 C](../paper/sidon-pairs/Carry.tex) 的十二平移引理均有 Lean 证明。预设至多 $k^{2/3}(\log k)^{1/3}$ 个相容数对时，每张自由表有 $Ck^{17/6}(\log k)^{1/6}$ 项即足够。[定理 7](../paper/sidon-pairs/paper.pdf#page=25)给出适用于任意批量的显式三次界，已通过 Lean。[补充材料 S](../paper/sidon-pairs/paper.pdf#page=39)把矩估计与排名界用于有限素数配对表。[定理 S4](../paper/sidon-pairs/paper.pdf#page=57) 证明在 $[2^{19},2^{20})$ 任取 19 个互异偶数都能同时分拆，较小素数不超过 $2^{18}$。[定理 S6](../paper/sidon-pairs/paper.pdf#page=71) 对第 16、17、18 档分别允许任取 9、12、15 项，第 18 档最后 96 个偶数中能任取 18 项。有限结论使用逐行计算与有理数半正定证书。
 
-[PDF](../paper/sidon-pairs/paper.pdf) (89 页) · [源码](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [复核](../paper/sidon-pairs/checks/) · [补充核验](../paper/sidon-pairs/finite/checks/) · [版本](../VERSIONS.md#sidon-pairs)
+[PDF](../paper/sidon-pairs/paper.pdf) (111 页) · [源码](../paper/sidon-pairs/paper.tex) · [Lean](../paper/sidon-pairs/lean/) · [复核](../paper/sidon-pairs/checks/) · [补充核验](../paper/sidon-pairs/finite/checks/) · [版本](../VERSIONS.md#sidon-pairs)
 
 ### [可逐块独立平移的滑动窗口 Sidon 序列](../paper/translated-rulers/README.zh.md)
 

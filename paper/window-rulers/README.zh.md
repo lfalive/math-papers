@@ -1,6 +1,6 @@
 # 重叠窗口中的联合 Sidon 选点
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/e45240f45300b149d476040351387f4edb39bca1/paper/window-rulers/paper.pdf) · [v5 2026-12-30](paper.pdf) · [v4 2026-12-20](https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf) · [版本记录](../../VERSIONS.md#window-rulers)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/e45240f45300b149d476040351387f4edb39bca1/paper/window-rulers/paper.pdf) · [v5 2026-12-30](https://github.com/lfalive/math-papers/blob/09461aceec87bd7622cddf9aadadd7cefb266ed6/paper/window-rulers/paper.pdf) · [v4 2026-12-20](https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf) · [版本记录](../../VERSIONS.md#window-rulers)
 
 [阅读论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 

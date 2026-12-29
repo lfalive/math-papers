@@ -1,6 +1,6 @@
 # 模数可达三分之二次幂范围的哥德巴赫均方公式
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#prime-grids)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#prime-grids)
 
 2026 年 12 月 30 日初稿、首次公开并发布预印本，时间均按东八区。未经同行评审。
 

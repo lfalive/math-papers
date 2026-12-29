@@ -474,13 +474,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [模数可达三分之二次幂范围的哥德巴赫均方公式](paper/prime-grids/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-grids/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/prime-grids/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/prime-grids/paper.pdf) | 2026-12-30 | — | — | Theorem 1 gives a mean square formula in each modulus with small radical up to the two-thirds range. Theorems 6 and 8 cover a possible real zero correction and simultaneous high and low bit labels. Lean verifies the finite denominator bound and graph implications.<br>定理 1 给出不同素因子之积受限的模数在三分之二次幂范围内的逐模数均方公式。定理 6 和 8 给出可能的实零点修正与高低位同时估计。Lean 核验有限分母界及图论推论。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids/paper.pdf) | 2026-12-30 | [03:32:04](https://github.com/lfalive/math-papers/commit/c42b62fb3d1e6c4b4010218ce7687dee74e5f477) | 03:32:05 | Theorem 1 gives a mean square formula in each modulus with small radical up to the two-thirds range. Theorems 6 and 8 cover a possible real zero correction and simultaneous high and low bit labels. Lean verifies the finite denominator bound and graph implications.<br>定理 1 给出不同素因子之积受限的模数在三分之二次幂范围内的逐模数均方公式。定理 6 和 8 给出可能的实零点修正与高低位同时估计。Lean 核验有限分母界及图论推论。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids) · [GitHub push 57411741792](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `2ce2151a75ef31fac9d1e66997c38d1ac7ed8624c7a5ce070d9e8dd7b1ac9065`
 
 <a id="prime-rows"></a>
 

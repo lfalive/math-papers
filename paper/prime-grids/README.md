@@ -1,6 +1,6 @@
 # Goldbach sums in individual progressions up to the two-thirds range
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-grids)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-grids)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This preprint has not been peer reviewed.
 

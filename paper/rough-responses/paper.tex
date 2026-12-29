@@ -1,0 +1,99 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Real zeros and rough Goldbach representations in arithmetic progressions},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace REAL ZEROS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\proj}{\Pi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.28}
+\setlength{\parskip}{9pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\Fq}{\varphi}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\major}{\mathcal U}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+{\fontsize{18}{23}\selectfont\bfseries\color{ink}
+Real zeros and rough Goldbach representations\\
+in arithmetic progressions\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+\medskip
+
+\textbf{Abstract.}
+Write an even number as a prime plus an integer with exactly
+$k$ prime factors, all larger than a fixed power of the target.
+We prove a relative mean square formula in every even residue
+class of every modulus $D=X^{o(1)}$, in intervals of length
+$H=X^{1-o(1)}$ near $X$. A possible exceptional real zero
+produces a correction whose sign alternates with $k$. We
+retain its full dependence on the target and on the distance
+of the zero from 1.
+
+A one-sided bound for the composite layers on multiples of
+the modulus characterizes a uniform zero-free interval for
+one parity of primitive real characters. Testing every even
+class also detects a specified part of the other parity.
+We classify the additional conductors at each error threshold.
+We also obtain criteria using a signed sum, groups defined
+by the least prime factor and comparisons with nearby targets.
+The criteria concern a proportion of rows in every progression.
+They leave the existence of exceptional zeros and pointwise
+Goldbach representation open.
+
+\medskip
+{\small\sffamily\color{sea}
+\hyperref[rows]{Mean square formula, p.~\pageref*{rows}}\qquad
+\hyperref[gap]{Zero-free criteria, p.~\pageref*{gap}}\qquad
+\hyperref[tests]{Three tests, p.~\pageref*{tests}}}
+
+\head{1}{A bias that depends on the row}
+
+For $n=p+x$ with $p$ prime, the distribution of $x$ over
+the units of a modulus can change if a real Dirichlet
+character has a zero very close to 1. The prime measure
+has a negative bias in the direction of that character.
+A product of $k$ primes carries the $k$th power of the sign.
+In the reflected sum the linear terms disappear asymptotically,
+but the product of the two biases can survive. To see which
+rows it affects we first work at a modulus containing the
+conductor, then return to the progression being tested.
+
+\input{Results}
+\input{Fourier}
+\input{Averages}
+\input{Tests}
+\input{Verification}
+\end{document}

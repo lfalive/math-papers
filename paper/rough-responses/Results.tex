@@ -1,0 +1,200 @@
+\nextpage{Progressions and normalization}
+
+Throughout $X\to\infty$. The parameters $D,H$ are positive
+integers and $a$ is a residue class. An admissible sequence
+satisfies
+\begin{equation}\label{scales}
+ 2\mid D,\quad 2\mid a,\quad H\le X,\quad
+     \log D=o(\log X),\qquad \log(X/H)=o(\log X).
+\end{equation}
+For each such choice put
+\[
+ \mathcal N=\{n:X<n\le X+H,\ n\equiv a\bmod D\},\qquad
+ Y(n)=\Sg(n)n/\log^2 n,
+\]
+where for even $n$ the singular series is
+\[
+ \Sg(n)=\prod_{p}\frac{1-\nu_p(n)/p}{(1-1/p)^2},\qquad
+ \nu_p(n)=
+ \begin{cases}
+ 1 & p\mid n,\\
+ 2 & p\nmid n.
+ \end{cases}
+\]
+An index $p$ on a product denotes a prime. In particular
+$\Sg(n)$ is bounded below by a positive absolute constant.
+
+For fixed $u>1$, $k\ge1$ an integer and $0\le b\le c\le1$
+let $R_k(n;u,b,c)$ count
+\[
+ n=p+x,\quad p\ \text{prime},\quad bn<x\le cn,\quad
+ x>1,\quad P^-(x)>n^{1/u},\quad \Omega(x)=k .
+\]
+Here $P^-$ denotes the least prime factor and $\Omega$ counts
+prime factors with multiplicity. The coefficient is $A_1(u)=1$
+and for $k\ge2$
+\begin{equation}\label{layer}
+ A_k(u)=\frac1{(k-1)!}
+   \int_{\substack{s_i>1\ (1\le i<k)\\ \sum_i s_i<u-1}}
+                     \prod_{i=1}^{k-1}\frac{ds_i}{s_i}.
+\end{equation}
+For example $A_2(u)=\log(u-1)$ for $u>2$ and is zero for
+$1<u\le2$. Every $A_k$ is continuous on $(1,\infty)$.
+
+\newpage\head{2}{The mean square and the mean}
+
+Set $L=\log X$,
+$U=\max(D,X/H,\exp(L^{2/3}))$ and $Q=U^{400}$.
+Use the exceptional character, if any, at level $Q$ in
+the version of Gallagher's theorem in Section~4. Retain
+it only if its conductor $r$ is at most $U^{20}$.
+Write $\chi$ for this primitive real character, $\beta$ for
+its real zero and $\xi=X^{\beta-1}$. If none is retained,
+set $\xi=0$ and omit all terms containing $\chi$.
+
+Write $r=2^e r_0$ with $r_0$ odd. Then $e=0,2$ or 3 and $r_0$
+is squarefree. For even $n$ put
+\begin{align}
+ \sigma_2(n)&=\begin{cases}
+  1 & 2^e\mid n,\\
+  -1 & e>0,\ n\equiv2^{e-1}\pmod {2^e},\\
+  0 & \text{otherwise},
+ \end{cases}\notag\\
+ \eta_n&=\xi^2\chi(-1)\sigma_2(n)
+          \prod_{\substack{p\mid r_0\\p\nmid n}}\frac{-1}{p-2}.
+                  \label{eta}
+\end{align}
+Use $\eta_n=0$ if no character is retained.
+
+\begin{thm}\label{rows}
+For any fixed compact interval $I\subset(1,\infty)$ and
+every admissible sequence \eqref{scales},
+\[
+ \frac D H\sum_{n\in\mathcal N}
+ \sup_{\substack{u\in I,\ k\ge1\\0\le b\le c\le1}}
+ \left|\frac{R_k(n;u,b,c)}{Y(n)}
+    -(c-b)A_k(u)(1-(-1)^k\eta_n)\right|^2=o(1).
+\]
+\end{thm}
+
+This is a statement on each progression separately.
+At $k=1$ one can omit the roughness condition, losing at
+most $n^{1/\min I}$ representations on any row. The
+correction may vary inside a single residue class, for
+instance when a prime dividing $r$ does not divide $D$.
+
+\nextpage{The progressions that retain the bias}
+
+For a row statistic $F$ define
+\[
+           [F]=\frac{\sum_{n\in\mathcal N}F(n)}
+                         {\sum_{n\in\mathcal N}Y(n)} .
+\]
+Write $\eta(D,a)=\eta_a$ when a retained conductor divides
+$D$, and zero otherwise. For a positive integer $m$ define
+\[
+ \major_m(h)=\{v\bmod m:(v,m)=(h-v,m)=1\},
+ \qquad \kappa_m(h)=|\major_m(h)|.
+\]
+The truncation of $\Sg(h)$ to primes dividing $m$ equals
+$\Sg_m(h)=m\kappa_m(h)/\varphi(m)^2$ by local counting.
+
+\begin{thm}\label{average}
+For the same parameters, uniformly in $u,k,b,c$,
+\begin{align}
+ \sum_{n\in\mathcal N}Y(n)
+  &\sim \frac{\kappa_D(a)}{\varphi(D)^2 L^2}
+                       (XH+H^2/2),\label{normsum}\\
+ [R_k]&=(c-b)A_k(u)\big(1-(-1)^k\eta(D,a)\big)+o(1).
+                       \label{mean}
+\end{align}
+\end{thm}
+
+For the mean, only the conductors dividing $D$ matter.
+Averaging the correction in \eqref{eta} uses the singular
+series as weight. In particular it is possible for the mean
+to have no correction even though individual rows have a
+substantial correction of either sign.
+
+We give two examples on multiples of $D$ when $r\mid D$.
+Then $\eta(D,0)=\chi(-1)\xi^2$. As $\xi\to1$, odd characters
+suppress the prime layer and double the layer with two prime
+factors. Even characters double the prime layer and suppress
+the layer with two prime factors. These are consequences
+along hypothetical exceptional sequences.
+
+\nextpage{Adding the layers}
+
+Use the functions
+\[
+ V(u)=\sum_{k\ge1} A_k(u)=u\omega(u),\qquad
+ R(u)=\sum_{k\ge1}(-1)^{k-1}A_k(u)=\rho(u-1).
+\]
+Here $\omega$ and $\rho$ are the Buchstab and Dickman
+functions. The sums are finite on compact intervals. On
+$1<u\le2$ both are 1. For $u>2$ differentiation of
+\eqref{layer} gives $(u-1)A_k'(u)=A_{k-1}(u-1)$ for $k\ge2$.
+On the boundary $\sum s_i=u-1$ use symmetry after multiplying
+by this sum. Thus
+\[
+       V'(u)=V(u-1)/(u-1),\qquad
+       R'(u)=-R(u-1)/(u-1).
+\]
+These equations give the claimed identities. In particular
+$0<R(u)<1$ for $u>2$, using the equivalent identity
+$t\rho(t)=\int_{t-1}^t\rho(v)\,dv$ for $t\ge1$.
+
+Let $M_u,S_u,B_u$ count all the representations defining
+$R_k$, respectively with weight one, with weight $\mu(x)$
+and with weight $\indicator_{x\ {\rm composite}}$.
+We retain $b,c$ when specified and otherwise use $b=0,c=1$.
+After division by $Y(n)$ the three main terms are
+\begin{align}
+ &(c-b)\{V(u)+\eta_n R(u)\}, \notag\\
+ &-(c-b)\{R(u)+\eta_n V(u)\},\label{three}\\
+ &(c-b)\{V(u)-1-\eta_n(1-R(u))\}.\notag
+\end{align}
+The mean terms have $\eta(D,a)$ instead of $\eta_n$.
+Indeed the number of nonsquarefree $x$ on any one row
+is $O(X^{1-1/\max I})$ by summing over square divisors.
+
+Only the composite terms are used for the criteria in
+Section~7. Their response has the opposite sign to that
+of the prime layer for every $u>2$.
+
+\newpage\head{3}{Scope and earlier work}
+
+The role of a real exceptional zero in the Goldbach problem
+has been studied both through estimates on multiples of its
+conductor and through individual sums. Friedlander and
+Iwaniec \cite{fi} derive a zero-free conclusion from a weak
+Hardy--Littlewood hypothesis. Bhowmik and Grimmelt
+\cite[Section~8]{bg} allow a power-sized set of exceptions in
+a related implication using major arcs. Their theorem works
+at fixed polynomial scales. Here both the step and the
+reciprocal relative length have logarithm $o(\log X)$.
+
+Matom\"aki and Merikoski \cite[Theorem~1.4]{mm} give an
+individual weighted two-prime estimate in the presence of
+an exceptional zero. In particular their formula already
+has exactly the local factor in \eqref{eta} after removal
+of $\xi^2$. We work in mean square and keep the damping
+$X^{-2(1-\beta)}$ even when $(1-\beta)\log X$ has a positive
+finite limit. We treat all fixed values of $\Omega(x)$ and
+their unsigned and signed sums.
+
+For one rough variable Granville \cite[Theorem~1]{gran}
+shows the alternating bias of fixed layers in a reduced
+residue class near a Siegel zero. Here the prime and the
+rough variable are coupled through their sum. We use
+Gallagher's prime number theorem to retain the damping in
+both variables. Each prime factor contributes a twist,
+but the product of the twists is $x^{\beta-1}$ regardless
+of the layer.
+
+The proof uses small-set Fourier estimates from
+\cite[Sections~11--13]{rowsref}, with the restriction
+argument given below for rough integers. We use the
+short-interval theorem of \cite[Theorem~5]{summands}
+only for the comparison with nearby targets at the end.
+The criteria do not assert a new zero-free region.

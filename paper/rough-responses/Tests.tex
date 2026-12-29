@@ -1,0 +1,259 @@
+\newpage\head{7}{One-sided tests for a real zero-free interval}
+
+A family has a \emph{uniform real zero-free interval} if
+for some fixed $c_*>0$ no member of conductor $r$ has a real
+zero in $(1-c_*/\log r,1)$. All families below consist of
+primitive nonprincipal real Dirichlet characters. Odd and
+even refer to the value of $\chi(-1)$.
+
+Define the maximum magnitude for reversal of the local sign by
+\[
+       m(r)=\begin{cases}
+        1 & 2\mid r,\\
+        1/(P^-(r)-2) & 2\nmid r .
+       \end{cases}
+\]
+Fix $u>2$, put $B_0=V(u)-1$, $b_*=1-R(u)>0$ and let
+$0\le\theta<1$. For the full interval in $x$ consider
+\begin{align}
+       \limsup [B_u]&\le B_0+\theta b_* ,\label{upper}\\
+       \liminf [B_u]&\ge B_0-\theta b_* .\label{lower}
+\end{align}
+Each test is required along every admissible sequence
+\eqref{scales}, with the specified restriction on $a$.
+
+\begin{thm}\label{gap}
+On $a=0$, \eqref{upper} is equivalent to a uniform real
+zero-free interval for all odd characters. For
+\eqref{lower} replace odd by even.
+
+On all even $a$, for $0<\theta<1$, the equivalent condition
+for \eqref{upper} is a uniform real zero-free interval for
+all odd characters and all even characters with
+$m(r)>\theta$. For \eqref{lower} interchange the parities.
+
+On all even $a$ at $\theta=0$, require the same interval
+condition on the first parity, and on the other parity
+separately for each subfamily $p\mid r$ with $p$ a fixed
+prime. The second constants may depend on $p$.
+\end{thm}
+
+\nextpage{Proof of the classification}
+
+For $a=0$ the bias in \eqref{mean} is either zero or
+$\chi(-1)\xi^2$. For other classes with $r\mid D$, the
+largest possible magnitude with reversed sign is
+$m(r)\xi^2$ by \eqref{eta}. For even conductor use the
+half modulus at 2 and zero elsewhere. For odd conductor
+use a nonzero residue at its least prime and zero at all
+other primes dividing $r$. Both choices lift to even $a$.
+
+On any family having the stated interval, $\xi=o(1)$
+because $\log r=o(L)$. Thus all required families have
+negligible contribution. Any remaining character can create
+a bias in the unfavorable direction of size at most
+$\theta$, in units of $b_*$. At $\theta=0$, fix $P_0$
+and first exclude the finitely many subfamilies with
+$p\mid r$ for $p\le P_0$. The remaining reversal has
+magnitude at most $1/(P_0-2)$, and $P_0$ may tend to
+infinity. This proves sufficiency.
+
+Conversely, failure of a required interval gives a sequence
+$r\to\infty$ with zeros $\beta$ such that
+$(1-\beta)\log r\to0$. Choose $A=A(r)$ tending to infinity
+so slowly that
+\[
+         A=o(\sqrt{\log r}),\qquad A(1-\beta)\log r\to0.
+\]
+Set $X=r^A$, $H=\lfloor X\rfloor$ and
+$D=\operatorname{lcm}(2,r)$. Then $U=D$ eventually,
+$Q=D^{400}$, and the zero is the unique exception and is
+retained. Also $\xi\to1$. Use $a=0$ for the first parity
+and a reversing class for the other. When $\theta>0$
+only finitely many distinct values of $m(r)$ exceed
+$\theta$, so there is a fixed positive margin. At
+$\theta=0$ a fixed prime divisor gives a fixed margin.
+Theorem~\ref{average} contradicts the respective test.
+This proves Theorem~\ref{gap}.
+
+\nextpage{Examples and quantifiers}
+
+For $1/3\le\theta<1$ the extra family of the other parity
+is exactly $(r,6)>1$. For $1/5\le\theta<1/3$ it is
+$(r,30)>1$. The endpoints follow from the strict condition
+$m(r)>\theta$. For multiples alone, imposing both tests at
+$\theta=0$ gives
+\[
+ [B_u]=V(u)-1+o(1)\quad\text{on every sequence with }a=0
+\]
+if and only if the uniform real zero-free interval holds
+for all characters under consideration.
+
+A fixed-power formulation with slack is equivalent. For
+example \eqref{upper} holds along all admissible sequences
+if and only if for each $\eps>0$ there is some $\tau>0$
+such that for every sufficiently large $X$,
+\[
+      [B_u]\le B_0+(\theta+\eps)b_*
+\]
+whenever the other hypotheses hold with $D\le X^\tau$ and
+$X^{1-\tau}\le H\le X$. We can take $\tau<1/3$. Otherwise
+take failures at unbounded $X$ for $\tau$ decreasing to zero.
+The converse is immediate. If $\theta>0$ and there is a
+strict gap between $\theta$ and all possible residual
+adverse amplitudes, one can decrease $\theta$ slightly
+before this argument and get the original bound without
+slack for some fixed $\tau$.
+
+It also suffices to test the dyadic windows $H=\lfloor X\rfloor$
+for the necessity direction. Allowing shorter windows in
+the converse is a consequence of the uniform interval
+estimate used in Section~4. We have made no assertion
+identifying the best fixed exponent $\tau$.
+
+\nextpage{Testing a positive proportion of individual rows}
+
+For \eqref{upper} consider the condition that for every
+$\eps>0$, on every admissible sequence in the specified
+scope of $a$, a positive lower proportion of the rows have
+\begin{equation}\label{rowupper}
+        B_u(n)/Y(n)\le B_0+(\theta+\eps)b_*.
+\end{equation}
+Use the reversed inequality and minus sign for
+\eqref{lower}.
+
+\begin{cor}\label{good}
+Each criterion of Theorem~\ref{gap} is equivalent to its
+positive proportion version. For the tests over all even
+$a$, the proportion can equivalently be required to tend
+to 1.
+\end{cor}
+
+\begin{proof}
+On the violating sequence in the proof of
+Theorem~\ref{gap}, $r\mid D$ and every row has the same
+bias, separated from the threshold by a fixed margin.
+By Theorem~\ref{rows} the proportion in \eqref{rowupper}
+or its reverse tends to zero for sufficiently small
+fixed $\eps$.
+
+Conversely, under the interval condition for all even
+classes the proof of sufficiency already bounds the adverse
+bias on every row, whether or not $r\mid D$. Thus
+Theorem~\ref{rows} gives proportion tending to 1.
+For the tests restricted to $a=0$ the same applies if no
+character is retained or $r\mid D$. Otherwise the
+$\kappa_W$-weighted average of $\eta_{a'}$ on lifts of
+zero vanishes by Section~6. Since $|\eta_{a'}|\le1$,
+the lifts with $\eta_{a'}\ge-\eps/2$ have weight proportion
+at least $\eps/(2+\eps)$. The same holds with signs reversed.
+The second moment comparison in Section~6 now gives a
+positive proportion of rows. Theorem~\ref{rows} permits
+the remaining $\eps/2$ error in units of $b_*$.
+\end{proof}
+
+\newpage\head{8}{Three other tests}\label{tests}
+
+The next criteria illustrate how different elementary
+statistics can distinguish parities. Each refers to every
+admissible sequence in \emph{all} even classes. In each
+criterion the following three assertions are equivalent.
+\begin{itemize}
+ \item A positive lower proportion of rows in every such
+ progression pass the test.
+ \item A proportion tending to 1 pass it.
+ \item The indicated family has a uniform real zero-free
+ interval.
+\end{itemize}
+In particular, an estimate holding at all but
+$O(X^{1-\delta})$ even targets in every dyadic interval,
+with fixed $\delta>0$, implies the indicated interval.
+None of the tests asserts a converse for every single row.
+
+\textbf{A signed sum.}
+Fix $u>2$ and $0\le b<c\le1$. Use any fixed
+$\lambda$ with $R(u)<\lambda<V(u)-R(u)$, provided this
+interval is nonempty. The test
+\begin{equation}\label{signedtest}
+             |S_u(n;b,c)|\le (c-b)\lambda Y(n)
+\end{equation}
+corresponds to \emph{all} characters.
+
+Indeed a uniform interval makes $\eta_n=o(1)$ uniformly,
+so \eqref{three} proves the test on almost all rows. In
+the other direction use a violating sequence with $a=0$.
+Then $|\eta_n|\to1$, so the absolute normalized main term
+divided by $c-b$ is at least $V(u)-R(u)-o(1)$. Almost all
+rows in that progression fail. This argument uses just
+one roughness threshold.
+
+\nextpage{Grouping by the least prime factor}
+
+Fix any $0\le b<c\le1$ and $2<u_1<u_2$. Use $M_j,S_j$
+here for $M_{u_j}(n;b,c),S_{u_j}(n;b,c)$. In the difference
+of their supports group the rough summands by $P^-(x)$.
+Write $D_*$ for the sum over groups of the negative part
+of the group's M\"obius sum. For every row,
+\begin{equation}\label{strip}
+       S_1-S_2\le D_*
+          \le (M_2-M_1+S_1-S_2)/2.
+\end{equation}
+The lower bound drops the positive parts. For the upper
+bound a group of size $h$ and sum $s$ has
+$2\max(0,-s)\le h-s$ since $|s|\le h$.
+
+Write $V_j=V(u_j)$, $R_j=R(u_j)$ and
+$\Delta=V_2+R_2-V_1-R_1$. Suppose that
+\begin{equation}\label{striplambda}
+        \frac{2\Delta}{3(V_1-R_1)}<\lambda<
+                             \frac{\Delta}{V_1+R_1}.
+\end{equation}
+The test $D_*\le\lambda M_1$ corresponds to \emph{all even
+characters and odd characters with $(r,6)>1$}.
+
+Indeed under that interval condition $\eta_n\le1/3+o(1)$
+on every row. In units of $(c-b)Y(n)$ the main term on
+the right of \eqref{strip} is
+$(1+\eta_n)\Delta/2$ and that of $M_1$ is
+$V_1+\eta_n R_1$. Here $\Delta\ge0$ since $V+R$ is twice
+the sum of the odd layers. The strict left inequality in
+\eqref{striplambda} suffices on almost all rows.
+A violating sequence of the specified parity, using a
+reversing class if needed, has $\eta_n\to1$. The two
+bounds in \eqref{strip} then have the same limiting
+normalized value $\Delta$. This contradicts even a positive
+lower proportion of successes.
+
+\nextpage{Comparing a row with nearby targets}
+
+Take the full $x$ interval and write $b_u(n)=B_u(n)/Y(n)$.
+Fix $u>2$, $1/3<\theta<1$, $\delta>0$ and
+$0<\alpha<1$. Put $J=\lfloor n^\alpha\rfloor$ and require
+$\alpha>8/33$. Consider the test that at least a fraction
+$\delta$ of $1\le h\le J$ satisfy
+\begin{equation}\label{compare}
+             b_u(n)\le b_u(n+2h)+\theta(1-R(u)).
+\end{equation}
+Here take $\delta<1$. This test corresponds to \emph{all
+odd characters and even characters with $(r,6)>1$}.
+
+For each large even $n$, by
+\cite[Theorem~5]{summands}, a proportion tending to 1 of
+these shifts have $b_u(n+2h)=V(u)-1+o(1)$, uniformly
+in $n$. Changing the roughness cutoff to a strict inequality
+costs at most $O_u(n^{1-1/u})$ summands per row.
+That result uses the correlation estimate of
+Matom\"aki, Radziwi{\l}{\l} and Tao \cite{mrt}.
+Under the stated interval condition $-\eta_n\le1/3+o(1)$
+for all rows, so \eqref{three} gives \eqref{compare}
+for nearly all shifts on nearly all rows in the progression.
+A violating sequence has $-\eta_n\to1$ on an entire
+progression. On nearly all of its rows only a vanishing
+fraction of shifts can then qualify.
+
+These two uses of an exceptional set are distinct. The
+estimate around each base point controls the shifted
+values. The exceptional-zero formula controls the base
+points inside the progression. An exceptional set bounded
+by any fixed inverse logarithmic power in a full interval
+alone does not give the latter conclusion.

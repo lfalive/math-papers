@@ -1,0 +1,342 @@
+\newpage\head{4}{Distributions in individual classes}
+
+Fix $I=[u_-,u_+]$ as in Theorem~\ref{rows}. All small errors
+below are uniform over individual unit classes, in particular
+before one sums over classes. We may first take $u\in I$
+fixed. Use
+\[
+ w=L^{1/4},\quad W=\operatorname{lcm}\left(D,
+                 \prod_{p\le w}p,\ r\right),\qquad
+ T=H/W,\quad K=L\varphi(W)/W ,
+\]
+with $r$ omitted when no character was retained. We have
+$W\le U^{22}$ in all cases, and $W\le U^2$ if no character
+was retained. Put $B=(WX/H)^4 L^{40}$. Hence
+\[
+ \begin{array}{c|cc}
+  & B & WB\\ \hline
+ \text{retained} & \le U^{93} & \le U^{115}\\
+ \text{otherwise} & \le U^{13} & \le U^{15}.
+ \end{array}
+\]
+In particular an exceptional conductor not retained cannot
+divide $Ws$ for $s\le B$. There is no change of the level
+$Q$ after selection of the character.
+
+We give the prime input explicitly. Use the Landau--Page
+constant and exceptional zero in Gallagher's theorem
+\cite{gall,ramare}, at height 2, with the zero in a fixed
+region $\beta>1-c_0/\log(2Q)$ for a suitable absolute $c_0>0$.
+For a primitive character $\psi$ put
+\[
+ E(y,\psi)=\sum_{m\le y}\Lambda(m)\psi(m)
+       -\indicator_{\operatorname{cond}\psi=1}y
+       +\indicator_{\psi\ {\rm exceptional}}\frac{y^\beta}{\beta}.
+\]
+Only the possible exceptional character has the last term.
+The convention is the one in \cite[eq.~(11.4)]{ramare}.
+If there is such a character along a sequence, its conductor
+tends to infinity by nonvanishing at 1 for each fixed
+nonprincipal character.
+
+\nextpage{A uniform interval estimate}
+
+Gallagher's theorem in the form of
+\cite[Theorem~11.2]{ramare}, dropping a bounded factor, gives
+\[
+ \sum_{q\le Q}\sum_{\psi\bmod q}^*
+       |E(y,\psi)-E(y-h,\psi)|
+       \ll h\exp(-c_1\log y/\log Q),
+\]
+where the star denotes primitive characters. The conditions
+are $\exp(\sqrt{\log y})\le Q$ and $Q^{c_2}\le y/Q\le h\le y$
+for suitable positive constants. We apply it at
+$X^\gamma\le y\le 5X$, with $\gamma>0$ fixed. The conditions
+on $Q$ hold eventually since $\log Q=o(L)$ and
+$\log Q\ge400L^{2/3}$.
+
+Let $m\le WB$ and let $d$ be a unit modulo $m$.
+On any subinterval $J\subset[Y,2Y]$, where
+$X^\gamma\le Y\le 2X$, the count of primes in class $d$
+can be replaced by the integral over $J$ of
+\begin{equation}\label{replace}
+ \frac{1-\indicator_{r\mid m}\chi(d)y^{\beta-1}}
+      {\varphi(m)\log y}\,dy
+\end{equation}
+with error
+$o((|J|+Y/Q)/(\varphi(m)L))$. The character term is understood
+as zero unless retained and $r\mid m$.
+
+Indeed orthogonality divides the preceding error by
+$\varphi(m)$ since each primitive character induces at most
+one character at $m$. The costs of imprimitive Euler factors
+and prime powers are $O(\sqrt Y L^2)$, absorbed even at
+length $Y/Q$. For a very short interval take a difference
+of intervals by extending the right endpoint by $3Y/Q$.
+Both new intervals meet the length condition. The same
+bound applies to all prefixes, so partial summation removes
+the logarithmic weights. A bounded change in the constant
+upper limit $5X$ is immaterial.
+
+\nextpage{Rough numbers on short pieces}
+
+Write $m=v+Wj$, $1\le v\le W$, $(v,W)=1$.
+On $m\in J\subset(0,2X]$, $|J|\le 2H$, use the functions
+\begin{align*}
+ f_v(j)&=K\indicator_{m\ {\rm prime}},\qquad
+ g_v(j)=1-\xi\chi(v),\\
+ h_v(j)&=K\indicator_{m>1,\,P^-(m)>z,\,\Omega(m)=k},
+\end{align*}
+extended by zero elsewhere. Here $z=X^{1/u}$ or $(2X)^{1/u}$.
+Suppress $J,k,z$ in the notation.
+We claim, uniformly in $J$,
+\begin{equation}\label{roughmean}
+ \sum_j h_v(j)=\frac{|J|}W A_k(u)
+               (1+(-1)^k\xi\chi(v))+o(T).
+\end{equation}
+We may discard $m<H/U^2$ at cost $O(K(1+T/U^2))=o(T)$.
+For $H/U^2\le m\le2X$, $\log m/L\to1$ and
+\[
+ \sup_{\delta\ge0}|m^{-\delta}-X^{-\delta}|=o(1).
+\]
+This follows from the uniform bound on $s e^{-s/2}$
+with $s=\delta L$.
+
+For $k\le u_+$ count ordered products
+$t_1\cdots t_k\in J$ of primes $t_i>z$ and divide by $k!$.
+Products with a repeated prime contribute $O_k(K X/z)=o(T)$
+even if counted in every class separately. All factors are
+units modulo $W$. Fix a tuple of unit classes
+$v_1,\ldots,v_k$ of product $v$. Replace the primes in each
+coordinate successively using \eqref{replace}, with
+$m=W$ there. The next page justifies the short interval
+error in this telescoping operation.
+
+\nextpage{The error before summing over classes}
+
+With product $b'$ of the other factors fixed, the variable
+prime lies in $J/b'$ cut off below at $z$. The required error
+in the unscaled measure is
+\[
+                 o\left(\frac{H}{b'\varphi(W)L}\right).
+\]
+To see this, split the allowed interval into dyadic pieces
+with lower endpoint at least $z/2$. In \eqref{replace} the
+lengths sum to at most $2H/b'$, and the extra $Y/Q$ terms
+sum to $O(X/(b'Q))=o(H/b')$. All nonempty pieces satisfy
+the lower size condition with, for instance,
+$\gamma=1/(2u_+)$. Each remaining factor has reciprocal mass
+$O_I(1/\varphi(W))$ by dyadic summation of \eqref{replace}
+on $[z,2X]$, valid for either measure. It follows that
+the error per tuple is $o(H/(\varphi(W)^k L))$. There are
+$\varphi(W)^{k-1}$ tuples. After multiplication by $K$ the
+error is $o(T)$ as required.
+
+When the character was retained, average the product of
+the numerators of \eqref{replace} over the tuples. Every
+proper nonempty subset of the coordinates has independent
+uniform classes, so only the constant and the full product
+survive. The resulting density in the real product variable
+$m=t_1\cdots t_k$ is
+\[
+   \frac{1+(-1)^k\chi(v)m^{\beta-1}}{\varphi(W)}
+   \frac{ A_k(\log m/\log z)}{\log m}\,dm
+   \qquad(m>z),
+\]
+before multiplication by $K$. To check the second factor,
+multiply the measure $\prod_i dt_i/\log t_i$ divided by
+$k!$ by $\log m=\sum_i\log t_i$. By symmetry cancel the
+last logarithm and change $t_k$ to $m$. The other substitutions
+$s_i=\log t_i/\log z$ give exactly \eqref{layer}. With no
+character the numerator is 1. On the retained range $m>z$
+eventually, and the uniform estimates for $\log m$ and
+$m^{\beta-1}$ prove \eqref{roughmean}.
+
+\newpage\head{5}{Fourier estimates on the quotient}
+
+Use $\widehat F(\alpha)=\sum_j F(j)\e(j\alpha)$ with
+$\e(t)=e^{2\pi it}$. In the notation of Section~4 we have
+\begin{equation}\label{fouriersup}
+     \sup_{\alpha\in\R/\Z}
+          |\widehat f_v(\alpha)-\widehat g_v(\alpha)|=o(T).
+\end{equation}
+First consider $\alpha$ outside all arcs
+\[
+      \|\alpha-a/s\|_{\R/\Z}\le 2WB/X,\qquad
+               1\le s\le B,\quad (a,s)=1.
+\]
+For each $0\le j_0<W$ approximate $(\alpha+j_0)/W$
+by a reduced $l/q$ with $q\le N=\lfloor X/B\rfloor$ and
+error $\le1/(q(N+1))<1/q^2$. Such an approximation exists
+by Dirichlet's theorem. Multiplying by $W$ shows $q>B$,
+since otherwise $\alpha$ belongs to one of the arcs.
+
+The Vinogradov--Vaughan estimate
+\cite[Proposition~4.1]{bg} therefore bounds the exponential
+sum of $\Lambda$ at each shifted frequency, on every prefix
+up to $2X$, by
+\[
+             O\left((X/\sqrt B+X^{4/5})L^4\right).
+\]
+Indeed the third term $\sqrt{Xq}$ is bounded by $X/\sqrt B$.
+Average these shifted sums with the unit phases selecting
+$m\equiv v\bmod W$, remove prime powers and use partial
+summation. Thus
+\[
+          |\widehat f_v(\alpha)|
+           \ll K(X/\sqrt B+X^{4/5})L^4=o(T).
+\]
+The last step uses $K\le L$, $\sqrt B=(X/T)^2L^{20}$
+and $T=X^{1-o(1)}$. The arc at zero was excluded, so the
+geometric sum for $g_v$ is $O(X/(WB))=o(T)$.
+
+\nextpage{Small rational denominators}
+
+Now let $\alpha=a/s+\delta$ modulo 1 lie in an arc as above.
+Discard the range $m<H/U^2$ as before. Subdivide the
+remaining interval into pieces of length
+$\asymp X/U^{150}$. A final shorter piece can be omitted,
+since even the trivial bound for the one class, multiplied
+by $K$, is $o(T)$. The phase $\e(j\delta)$ varies by
+$O(B/U^{150})=o(1)$ on each piece.
+
+On a piece of length $h$, each unit class modulo $Ws$
+above $v$ contributes
+\[
+      \frac{h}{\varphi(Ws)L}
+                 (1-\xi\chi(v)+o(1))
+\]
+primes, by \eqref{replace} and the estimates after
+\eqref{roughmean}. Indeed $X/Q=o(h)$, the pieces are
+short compared with their distance from zero and the
+exceptional term, when present, is constant on lifts
+of $v$. Nonunits have no primes in the retained range,
+since $Ws\le U^{115}$. There are
+$\varphi(Ws)/\varphi(W)$ unit lifts.
+
+If $s=1$, multiplication by $K$ gives exactly the
+constant model on the piece up to $o(h/W)$, including
+integer rounding. If $s>1$, average $\e(ja/s)$ over the
+lifts. When a prime divides both $s$ and $W$, its prime
+power component of $j\bmod s$ is unrestricted, so the
+average is zero. For $(s,W)=1$ change variables from $j$
+to $v+Wj$. The absolute average is $|\mu(s)|/\varphi(s)$,
+which is $o(1)$ since all prime divisors of $s$ exceed $w$.
+The constant model on all $s$ classes has average zero
+with total rounding cost $O(s)=o(h/W)$ per piece.
+The uniform error survives summing the pieces, proving
+\eqref{fouriersup}.
+
+\nextpage{Concentration on small frequency sets}
+
+Let $J_0=\lceil 16T\rceil+16$. On the grid
+$\mathcal F=J_0^{-1}\Z/\Z$ we claim, for $F=f_v,g_v,h_v$,
+\begin{equation}\label{control}
+ \sum_{\alpha\in E}|\widehat F(\alpha)/T|^2
+                  \ll_I \log(2|E|),\qquad
+                  \varnothing\ne E\subseteq\mathcal F .
+\end{equation}
+For the constant model use Parseval after translating the
+support inside a period. For the other functions the
+following proof is the rough analogue of
+\cite[Lemma~8]{rowsref}. Set
+\[
+ D_W(y)=\prod_{\substack{p\le y\\p\nmid W}}(1-1/p)^{-1},
+ \qquad D_W(T)\asymp K
+\]
+by Mertens' estimates since $W<T$ and $\log T\sim L$.
+We have $\sum |F(j)|^2\ll_I KT$ by \eqref{roughmean}
+or the prime count in \eqref{fouriersup} at zero.
+Set $R_1=|E|$, choose $0<\delta_0<\min(1/8,1/u_+)$
+and let $M=\lfloor T^{\delta_0}\rfloor$. For $R_1\ge M$,
+Parseval gives \eqref{control} directly.
+
+For $R_1<M$ first remove the primes $m\le M$ from $f_v$.
+Their squared Fourier mass on $E$ is $O(R_1(KM/T)^2)=o(1)$. Every remaining supported
+$m$ is free of prime divisors at most $M$, also for $h_v$.
+
+Start with squarefree $s\le M$ coprime to $W$ whose prime
+divisors are all $>4R_1^2$. For each ordered pair of distinct
+points in $E$ there is at most one reduced fraction modulo
+one of denominator at most $M^2$ within $1/(3J_0)$ of
+their difference. This follows from spacing $\ge M^{-4}$.
+It is nonzero. If it uses only primes $>4R_1^2$, forbid
+one such prime and discard all $s$ divisible by that prime.
+
+\nextpage{Amplification by the surviving denominators}
+
+The surviving moduli satisfy
+\[
+            \sum_s\frac1{\varphi(s)}
+                     \gg_I\frac{K}{\log(2R_1)} .
+\]
+Indeed take the Euler product on the available primes
+$p\le T^\eta$, $\eta>0$ sufficiently small relative to
+$\delta_0$. Before deleting the small and forbidden primes
+it is $D_W(T^\eta)\gg_\eta K$. The first deletion loses
+$O(\log(2R_1))$ by Mertens' theorem and at most $R_1^2$
+forbidden primes larger than $4R_1^2$ cost a bounded
+factor. In the normalized product a prime is included with
+probability $1/p$. The expected logarithm is at most
+$\eta\log T+O(1)$, so truncation at $M$ keeps a fixed
+positive proportion.
+
+Write $S(\alpha)$ for the Fourier sum after any removal
+of small primes. For each surviving $s$ we have
+\[
+ \sum_{a\bmod s}^*\e(av/s)\,S(\alpha+Wa/s)=\mu(s)S(\alpha).
+\]
+The enlarged points for all $\alpha\in E,s,a$ are spaced
+by $1/(3J_0)$. Within a single translate use $(W,s)=1$.
+Between distinct translates a closer pair would give
+the rational difference just excluded, with denominator
+dividing the least common multiple of two surviving moduli.
+Thus by Cauchy and the additive large sieve \cite{mv},
+\[
+ \sum_{\alpha\in E}|S(\alpha)|^2\sum_s\frac1{\varphi(s)}
+     \le\sum_{\alpha,s,a}^* |S(\alpha+Wa/s)|^2
+     \ll T\sum_j|F(j)|^2 .
+\]
+Dividing by $T^2$ gives \eqref{control}, including the
+removed part by the triangle inequality.
+
+\nextpage{From Fourier approximation to convolution}
+
+For clarity we record the quantitative finite estimate
+used here. Call a family $a_\alpha$ controlled with constant
+$C$ if $\sum_{\alpha\in E}|a_\alpha|^2\le C\log(2|E|)$
+for every nonempty subset $E$.
+
+\begin{lem}\label{finite}
+Let $v$ be controlled with constant $C$ and $f,g$ with
+constant $D_0\ge1$ on a finite index set. If
+$|f_\alpha-g_\alpha|\le t$ with $0<t\le1$, then
+\[
+    \sum_\alpha |v_\alpha|^2|f_\alpha-g_\alpha|^2
+       \le t^2 C\{4\log(4D_0/t^2)+16\}.
+\]
+\end{lem}
+
+\begin{proof}
+Set $b=|f-g|^2/t^2$. Then $0\le b\le1$ and on every subset
+of size $R\ge1$ we have $\sum b\le D'\log(2R)$ with
+$D'=4D_0/t^2$, by the squared triangle inequality. For
+$0<y\le1$, if $R=|\{b\ge y\}|\ge1$ then
+$Ry\le D'\log(2R)\le2D'\sqrt R$, so
+$\log(2R)\le\log 8+2\log D'+2\log(1/y)$.
+Integrate the control for $v$ on these superlevel sets.
+The result is at most $C(\log 8+2\log D'+2)$ before
+multiplication by $t^2$, which suffices.
+\end{proof}
+
+Apply the lemma on $\mathcal F$ to the transforms of
+$h_{v'},f_v,g_v$ divided by $T$, with any two unit classes
+and any two supporting intervals of length at most $2H$.
+Equations \eqref{fouriersup} and \eqref{control} give
+\[
+ \sum_{j\in\Z}|((f_v-g_v)*h_{v'})(j)|^2=o(T^3).
+\]
+Indeed the convolution occupies an interval shorter than
+$J_0$, so Parseval divides the sum of squared transform
+products by $J_0$. The estimate holds uniformly for each
+pair of classes and intervals.

@@ -1,0 +1,187 @@
+\newpage\head{6}{Recovering the rows}
+
+Fix an even class $a'\bmod W$ and a unit decomposition
+$v+v'=a'\bmod W$. Work first with a fixed subinterval
+$J_x\subset(0,2X]$ for the rough variable, and one of
+the fixed thresholds $z=X^{1/u},(2X)^{1/u}$. Partition
+$(0,2X]$ for the prime into $O(X/H)$ intervals $J_p$ of
+length at most $H$. For each block the rough variable can
+be restricted to the intersection of $J_x$ with
+\[
+              [X-\sup J_p,\,X+H-\inf J_p].
+\]
+This has length at most $2H$. Apply Section~5 to $f_v,g_v$
+on the prime block and $h_{v'}$ on this intersection.
+The convolution index for target $n$ is $(n-v-v')/W$,
+including the carry. There are $T+O(1)$ such targets
+in the fine class. Thus replacing $f_v$ by $g_v$ costs
+$o(T)$ in root mean square over these targets.
+
+For fixed $n$ the model convolution with $g_v$ is
+\[
+ \frac{|J_x\cap(n-J_p)|}{W} A_k(u)
+   (1-\xi\chi(v))(1+(-1)^k\xi\chi(v'))+o(T)
+\]
+by \eqref{roughmean}, with endpoints costing $O(K)$.
+The block lengths in this expression sum to
+$|J_x\cap(0,n)|$. The triangle inequality for the root
+mean square over $n$ gives a total error per class pair of
+$O(X/H)o(T)=o(X/W)$. The uniform estimate is important
+when $X/H$ is larger than every fixed power of $\log X$.
+
+We now add over $\kappa_W(a')$ class pairs by the same
+triangle inequality. All rough variables are automatically
+units modulo $W$, and ignoring primes dividing $W$ loses at
+most $O(\log W)$ representations per row. After division
+by $K^2$, the natural scale of the errors is
+\[
+     \frac{\kappa_W(a') X}{W K^2}=\Sg_W(a') X/L^2 .
+\]
+
+\nextpage{A local character calculation}
+
+For uniform $v\in\major_W(a')$, the two linear expectations
+$\E\chi(v)$ and $\E\chi(a'-v)$ are equal and $o(1)$.
+The product expectation is exactly
+\begin{equation}\label{pair}
+ \E\chi(v)\chi(a'-v)=
+      \chi(-1)\sigma_2(a')\!
+          \prod_{\substack{p\mid r_0\\p\nmid a'}}
+                                      \frac{-1}{p-2}.
+\end{equation}
+Here we assume that a character was retained.
+
+To check these facts, use the Chinese remainder theorem.
+At odd primes dividing $r$ the character is the quadratic
+character modulo $p$ by primitivity. If $p\mid a'$ the
+product is constantly $\chi_p(-1)$ and the single average
+is zero. Otherwise rescale by $a'$ and send $v$ to
+$v/(1-v)$ on $\mathbb F_p\setminus\{0,1\}$. This ranges
+over all nonzero elements except $-1$. Quadraticity
+identifies the product with the character of that ratio,
+so its sum is $-\chi_p(-1)$. The single average is
+$-\chi_p(a')/(p-2)$.
+
+At the even conductor part, when present, $v$ runs through
+all odd classes. The single average vanishes. After
+extracting $\chi_2(-1)$ the product becomes
+$\chi_2(1-a'/v)$. It is 1 for $2^e\mid a'$ and $-1$ at
+the half modulus by primitivity. For the remaining even
+classes modulo 8 the argument visits two odd residues
+differing by 4 equally often. Their contributions cancel.
+These possibilities exhaust the primitive real characters
+by the structure of the units modulo prime powers.
+
+Thus a nonzero single average has $r$ odd and magnitude at
+most $\prod_{p\mid r}1/(p-2)=o(1)$ as $r\to\infty$.
+This proves both estimates, including uniformity in $a'$.
+
+\nextpage{Removing the fixed cutoffs}
+
+Combining the preceding pages gives, within each fine
+class and in root mean square, the fixed-cut count divided
+by $\Sg_W(a')n/L^2$ as
+\[
+     \frac{|J_x\cap(0,n)|}{n} A_k(u)
+                   (1-(-1)^k\eta_n)+o(1).
+\]
+Both thresholds have the same main term and sandwich the
+moving one. To impose $x\le cn$, use a grid of step
+$\eps X$ on $[0,2X]$ and the corresponding intervals
+starting at zero. For fixed $\eps$ there are boundedly
+many tests. Their maximum error still tends to zero in
+mean square, and rounding $cn$ to adjacent grid points
+changes the main term by $O_I(\eps)$. The same applies to
+the lower endpoint. Finally the count with fixed interval
+is monotone in $u$. A finite grid of $u$ suffices by
+uniform continuity of the finitely many nonzero $A_k$.
+This proves the claimed uniformity after letting
+$\eps\downarrow0$.
+
+For the full singular series use
+\[
+  0<\frac{\Sg_W(a')}{\Sg(n)}\le1+O(1/w),\qquad
+ \left|1-\frac{\Sg_W(a')}{\Sg(n)}\right|
+     \ll\frac1w+\sum_{\substack{p\mid n\\p\nmid W}}\frac1p.
+\]
+The sum on the right has mean at most a constant times
+$\sum_{p>w}p^{-2}+T^{-1}\sum_{p\le 2X}1/p=o(1)$ on
+each fine class. This follows by counting multiples using
+$(p,W)=1$. Since the ratio is bounded, convergence in mean
+also gives convergence in mean square. The main terms are
+uniformly bounded and $\log n=L+O(1)$.
+This permits the change to $Y(n)$. Averaging the fine
+class estimates with weights given by their row counts
+proves Theorem~\ref{rows}.
+
+\nextpage{The denominator in the mean formula}
+
+For each even class define $g(m)$ on odd squarefree integers
+as $\prod_{p\mid m}(p-2)^{-1}$, zero elsewhere. Then
+\[
+   \Sg(n)=\Sg_D(a)
+        \prod_{p\nmid D}(1-1/(p-1)^2)
+        \sum_{\substack{m\mid n\\(m,D)=1}}g(m).
+\]
+For $(m,D)=1$, the number of multiples in $\mathcal N$
+is $H/(Dm)+O(1)$. By partial summation the sum of these
+multiples is $(XH+H^2/2)/(Dm)+O(X)$. Now
+$\sum_{m\le2X}g(m)\ll(\log X)^{O(1)}$ by the Euler product
+and $\sum_{m>2X}g(m)/m=o(1)$. The local factors in the
+resulting mean cancel exactly, since
+\[
+      (1-1/(p-1)^2)(1+1/(p(p-2)))=1\qquad (p>2).
+\]
+Using $D=X^{o(1)}, H=X^{1-o(1)}$ and replacing $\log n$
+by $L$ thus proves \eqref{normsum}.
+
+For the numerator we use the intermediate formula before
+changing $\Sg_W$ to $\Sg$. In each fine class Cauchy bounds
+the sum of absolute errors by
+$o(\Sg_W(a')X T/L^2)$. Also the sum of $n$ in this class
+is $(XH+H^2/2)/W+O(X)$. Finally
+\[
+ \sum_{a'\equiv a\bmod D}\kappa_W(a')
+     =\kappa_D(a)\left(\frac{\varphi(W)}{\varphi(D)}\right)^2 ,
+\]
+where $a'$ ranges modulo $W$. Indeed each compatible
+unit pair modulo $D$ lifts independently in its two
+coordinates. This shows the summed error is $o(1)$ after
+normalization, and the constant term in \eqref{mean}
+is correct.
+
+\nextpage{Which characters survive averaging?}
+
+The weights in the preceding calculation are proportional
+to $\kappa_W(a')$. For the product term in \eqref{pair}
+their use amounts to choosing two units modulo $W$ uniformly
+subject to their sum being $a$ modulo $D$. On the lifts
+of any one unit modulo $D$ the average of $\chi$ is zero
+unless $r\mid D$. This follows from character orthogonality
+on the kernel of the reduction map and the definition of
+conductor. If $r\mid D$ each lift has the same character
+value. This proves \eqref{mean} and Theorem~\ref{average}.
+
+We record a comparison of ordinary and weighted proportions.
+For a uniform random lift $a'$ of $a$ modulo $W$,
+\[
+ \E \frac{\Sg_W(a')}{\Sg_D(a)}=1,\qquad
+ \E\left(\frac{\Sg_W(a')}{\Sg_D(a)}\right)^2\ll 1.
+\]
+Only primes dividing $W$ but not $D$ contribute. Their
+local factors are independent, with values $p/(p-1)$
+and $1-1/(p-1)^2$ of respective probabilities $1/p$ and
+$1-1/p$. Each has mean 1 and second moment $1+O(p^{-3})$.
+By Cauchy, a set of fine classes with a positive lower
+bound on its $\kappa_W$-weighted proportion has a positive
+lower bound on its ordinary proportion, uniformly in the
+parameters. Their row counts are $T+O(1)$.
+
+\textbf{Removing a sparse set.}
+The mean formulas persist if $O(X^{1-\delta})$ arbitrary
+targets are discarded for any fixed $\delta>0$. Indeed
+each count is $O(X)$ and $Y(n)\ll X(\log X)^{O(1)}$,
+whereas the denominator is $X^{2-o(1)}$. The row formula
+also persists, with the same $o(1)$ bound. A fixed saving
+in powers of $\log X$ alone need not make a set negligible
+in a prescribed progression.

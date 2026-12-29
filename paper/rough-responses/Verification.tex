@@ -1,0 +1,141 @@
+\newpage\head{9}{Numerical examples and verification}
+
+The inequalities in Section~8 hold with explicit margins.
+For example the delay equations give
+\[
+ 2.8068<V(5)<2.81,\qquad 3.36<V(6)<3.369,\qquad
+ R(5)\le1/24,\quad R(6)\le1/120 .
+\]
+The last two bounds use $t\rho(t)\le\rho(t-1)$.
+For the first two, enclose $V$ on a grid of mesh $1/m$
+with $m=10000$. The increase from $1+j/m$ to $1+(j+1)/m$
+for $j\ge m$ is between $V(j/m)/(j+1)$ and $V((j+1)/m)/j$
+by the integral equation and monotonicity. Iterate from
+$V=1$ on $[1,2]$ with outward rounding.
+
+For $u_1=5$, $u_2=6$, this gives
+$0.508<\Delta<0.571$. Thus $\lambda=1/6$ satisfies
+\eqref{striplambda}. For the single signed test at $u=6$,
+one can use $\lambda=1/2$. Alternatively the comparison
+\[
+                     |S_6(n;b,c)|\le M_5(n;b,c)/6
+\]
+has the same equivalence as \eqref{signedtest}. Under a
+uniform zero-free interval the limiting terms in units of
+$(c-b)Y(n)$ are $R(6)$ and $V(5)/6$, in strict order.
+Along a violating sequence on multiples they are separated
+in the reverse order since $V(6)-R(6)>(V(5)+R(5))/6$.
+
+For another example let $c-b=1/3$ and write $m,s,t$ for
+$M_5,S_5,S_6$ divided by $Y(n)$. Suppose each differs
+from its term in \eqref{three} by at most $0.001$. Then
+$m<0.952$ and
+\[
+ \eta_n\ge0.98\ \Longrightarrow\ s-t>m/6+0.004,\qquad
+ |\eta_n|\ge0.16\ \Longrightarrow\ |t|>m/6+0.01.
+\]
+Indeed $s-t\ge(0.98\cdot0.55-1/24)/3-0.002$ in the first
+case, and $|t|\ge(0.16\cdot3.36-1/120)/3-0.001$ in the second.
+
+\nextpage{Scope of the checks}
+
+There are four new Lean files. They use the seven earlier
+modules specified by the source checker in the same repository.
+\begin{itemize}
+ \item \texttt{ExceptionalCapture} proves Lemma~\ref{finite}
+ for complex coefficients from the finite subset bounds.
+ It uses \texttt{PrimeRows.capture} from \cite{rowsref}.
+ \item \texttt{StripEndpoints} and \texttt{ExceptionalMargins}
+ use the delay hypotheses and the finite grid of
+ \cite{summands} to prove the bounds at 5 and 6. They assume
+ the indicated properties of the functions.
+ \item \texttt{ExceptionalResponse} checks the implications
+ with numerical errors on the preceding page. It also checks
+ that for $u=309/50$, $\eta_n\le-0.70$, the full-interval
+ composite main term exceeds $V(u)-1$ by more than
+ $0.67+0.005$ even after errors of $0.005$ on each value.
+\end{itemize}
+The eleven modules were compiled with Lean~4.36.0 and
+Mathlib. All twenty axiom reports use only the standard
+axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. Each module also passed kernel replay.
+The prime estimates, asymptotic arguments, local character
+calculation and equivalences are paper proofs.
+
+A separate exact Python check enumerates 60 primitive real
+characters of conductors up to 96. It compares the unit-pair
+averages with \eqref{pair} and checks the reversal amplitudes.
+From the repository root with the Lean environment prepared,
+run the following commands.
+\begin{verbatim}
+python -B paper/rough-responses/checks/Exact.py
+lake env python -B paper/rough-responses/checks/Replay.py \
+    --replay --kernel
+cd paper/rough-responses
+tectonic paper.tex
+\end{verbatim}
+
+\newpage
+\begingroup\small\raggedright
+\begin{thebibliography}{10}
+
+\bibitem{bg}
+G.~Bhowmik and L.~Grimmelt.
+\href{https://doi.org/10.1007/s10476-026-00191-z}{The exceptional set of the Goldbach problem} (2026).
+\href{https://arxiv.org/pdf/2607.27282\#page=16}{Proposition~4.1} and
+\href{https://arxiv.org/pdf/2607.27282\#page=30}{Section~8} of the preprint.
+
+\bibitem{fi}
+J.~Friedlander and H.~Iwaniec.
+\href{https://arxiv.org/abs/2105.09038}{Note on a note of Goldston and Suriajaya}.
+Preprint, arXiv:2105.09038 (2021).
+
+\bibitem{gall}
+P.~X.~Gallagher.
+\href{https://doi.org/10.1007/BF01403187}{A large sieve density estimate near $\sigma=1$}.
+\emph{Invent. Math.} \textbf{11} (1970), 329--339.
+
+\bibitem{gran}
+A.~Granville.
+\href{https://doi.org/10.4064/aa201002-25-6}{Sieving intervals and Siegel zeros}.
+\emph{Acta Arith.} \textbf{205} (2022), 1--19.
+\href{https://dms.umontreal.ca/~andrew/PDF/SievingSiegel.pdf\#page=10}{Theorem~1}.
+
+\bibitem{summands}
+lfalive.
+\href{https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf\#page=20}{Common prime summands for shifted Goldbach problems}.
+Research preprint, version 4 (2026).
+
+\bibitem{rowsref}
+lfalive.
+\href{https://github.com/lfalive/math-papers/blob/daaf2de171c7b9533b523fa6b56b549695cec8a8/paper/prime-rows/paper.pdf\#page=10}{Low-rank approximation of Goldbach rows}.
+Research preprint, version 2 (2026).
+
+\bibitem{mm}
+K.~Matom\"aki and J.~Merikoski.
+\href{https://doi.org/10.1093/imrn/rnad069}{Siegel zeros, twin primes, Goldbach's conjecture, and primes in short intervals}.
+\emph{Int. Math. Res. Not. IMRN} (2023), no.~23, 20337--20384.
+\href{https://arxiv.org/pdf/2112.11412\#page=3}{Theorem~1.4}.
+
+\bibitem{mrt}
+K.~Matom\"aki, M.~Radziwi{\l}{\l} and T.~Tao.
+\href{https://doi.org/10.1112/plms.12181}{Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges}.
+\emph{Proc. Lond. Math. Soc.} \textbf{118} (2019), 284--350.
+\href{https://arxiv.org/pdf/1707.01315v3\#page=8}{Theorem~1.3(i)} of the preprint.
+
+\bibitem{mv}
+H.~L.~Montgomery and R.~C.~Vaughan.
+\href{https://doi.org/10.1112/S0025579300004708}{The large sieve}.
+\emph{Mathematika} \textbf{20} (1973), 119--134.
+
+\bibitem{ramare}
+O.~Ramar\'e.
+\href{https://ramare-olivier.github.io/Maths/ChennaiLectures2010.pdf\#page=62}{Local models and pseudo-caracters}.
+IMSc lectures, Chennai (2010). Chapter~11, Theorems~11.1--11.2 and
+equation~(11.4).
+\end{thebibliography}
+\endgroup
+
+\textbf{Preparation.} The author used OpenAI Codex to assist
+with mathematical development, writing, code and verification.
+This is a research preprint without peer review.

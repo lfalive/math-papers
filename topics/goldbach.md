@@ -4,13 +4,19 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second determines two optimal constants for approximation of the representation matrix. The third counts missed targets when one summand is restricted to a short list. The fourth studies common prime summands for several shifted targets. The fifth counts representations separated by a prescribed binary mask. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next two investigate the effect of an exceptional real zero and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
 For distinct prime inputs there are exactly two multiplicative solutions. With $f(0)=0$, one diagonal equation leaves only the square function. The paper also gives a sparse choice of tests and disjoint paths from almost all even targets. [Theorem 4](../paper/prime-parallelogram/paper.pdf#page=13) classifies the odd-prime solutions. The test at $(3,2)$ alone then recovers the original two solutions. [Appendix A](../paper/prime-parallelogram/paper.pdf#page=17) gives a second sieve used to formalize the entire multiplicative classification in Lean.
 
 [PDF](../paper/prime-parallelogram/paper.pdf) (20 pages) · [LaTeX](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [Checks](../paper/prime-parallelogram/check.py) · [Versions](../VERSIONS.md#prime-parallelogram)
+
+### [Real zeros and rough Goldbach representations in arithmetic progressions](../paper/rough-responses/README.md)
+
+Count $n=p+x$ with $p$ prime and $x$ a product of $k$ primes all exceeding $n^{1/u}$. For each even residue class of an even modulus $D=X^{o(1)}$, [Theorem 1](../paper/rough-responses/paper.pdf#page=3) gives a relative mean square formula retaining the local contribution of a possible exceptional real zero. [Theorem 4](../paper/rough-responses/paper.pdf#page=21) characterizes the real zero-free intervals equivalent to upper or lower bounds on the composite layers. These intervals remain open.
+
+[PDF](../paper/rough-responses/paper.pdf) (30 pages) · [LaTeX](../paper/rough-responses/paper.tex) · [Lean and checks](../paper/rough-responses/checks/) · [History](../VERSIONS.md#rough-responses)
 
 ### [Low-rank approximation of Goldbach rows](../paper/prime-rows/README.md)
 
@@ -68,13 +74,19 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇给出表示矩阵低秩近似的两个最优常数。第三篇估计限用指定素数作加数时会遗漏多少偶数。第四篇研究一批平移目标能共用哪些素数加数。第五篇估计按同一掩码异或后仍给出表示的点数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来两篇分别研究例外实零点的影响与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
 两素数互异时恰有两个乘性解。规定 $f(0)=0$ 后，任意一道对角方程就能排除另一个解，只留下平方函数。正文另有稀疏选取方程的判据和适用于几乎所有偶数的不交路径定理。[定理 4](../paper/prime-parallelogram/paper.pdf#page=13) 给出互异奇素数对的完整分类，只补 $(3,2)$ 一条就能恢复原来的两解。[附录 A](../paper/prime-parallelogram/paper.pdf#page=17) 给出另一种筛法，乘性分类已完整通过 Lean 核验。
 
 [PDF](../paper/prime-parallelogram/paper.pdf) (20 页) · [源码](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [复核](../paper/prime-parallelogram/check.py) · [版本](../VERSIONS.md#prime-parallelogram)
+
+### [实零点与算术级数中的粗糙哥德巴赫表示](../paper/rough-responses/README.zh.md)
+
+计数 $n=p+x$，其中 $p$ 为素数，$x$ 是 $k$ 个均大于 $n^{1/u}$ 的素数之积。对每个偶模数 $D=X^{o(1)}$ 的任一偶余类，[定理 1](../paper/rough-responses/paper.pdf#page=3) 证明相对均方公式，保留可能存在的例外实零点的局部贡献。[定理 4](../paper/rough-responses/paper.pdf#page=21) 分别刻画合数层上界或下界等价于哪些实无零区间。这些无零区间本身仍未解决。
+
+[PDF](../paper/rough-responses/paper.pdf) (30 页) · [源码](../paper/rough-responses/paper.tex) · [Lean 与复核](../paper/rough-responses/checks/) · [版本](../VERSIONS.md#rough-responses)
 
 ### [哥德巴赫行的低秩近似](../paper/prime-rows/README.zh.md)
 

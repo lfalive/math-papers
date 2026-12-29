@@ -1,0 +1,221 @@
+
+\newpage
+\head{9}{Two pairs covering many widths}
+
+We prove Theorem~\ref{exchange}. We first record the
+elementary geometry of the exchange. Let $D_1\mid D_2$,
+and suppose distinct nonnegative bases $u,v$ are divisible
+by $D_1$ and congruent modulo $D_2$. Take distinct
+$a_1,a_2\in[0,D_1)$. At every width $D_1\mid d\mid D_2$
+the same exchange works,
+\[
+                (u+a_2,v+a_1)\ \longmapsto\ (u+a_1,v+a_2).
+\]
+In fact $u,v$ have a common remainder modulo $d$ divisible
+by $D_1$, hence at most $d-D_1$. Adding either offset
+leaves both quotients unchanged and these quotients are
+distinct. The remainders differ by the difference of the
+offsets.
+
+We produce four primes at the corners of such a rectangle,
+with prime complements to the target required only for
+the two outputs. We first find a large family of pairs
+of primes at fixed separation. Then we partition the
+family into groups and apply Theorem~\ref{rough} within
+each substantial group.
+
+Choose a sufficiently large fixed integer $s$ as below
+and put
+\[
+ P_0=\prod_{p\in S\ {\rm or}\ p\le2s} p,\qquad
+                     C_S>16(s+1)P_0.
+\]
+By multiplying successive prime factors of $A$ until the
+threshold is reached, choose a divisor $D\mid A$ in
+$[C_S,C_S\max S]$. With $w=z/10$ take $W$ as before and
+$M=\operatorname{lcm}(D,W)$. Then $\rad M=W$ for large
+$X$ and $M\le L^{1/10+o(1)}$ up to a constant depending
+on $S$. Fix an even class $e\bmod W$.
+
+\nextpage{Choosing the two prime positions}
+
+Use either $J=P_0$ or $J=P_0 V$.
+Take $1\le z_0\le\rad D$ avoiding $0,e$ modulo each prime
+dividing $D$. This is possible since $e$ is even.
+Choose $0<z_1<M$ satisfying
+\[
+ z_1\equiv z_0\bmod D,\qquad
+ (z_1+iJ,W)=(e-z_1-iJ,W)=1\quad(1\le i\le s).
+\]
+At primes dividing $P_0$ one need only avoid $0,e$.
+At each remaining prime in $W$ at most $2s$ residues
+are forbidden. This proves existence by the Chinese
+remainder theorem.
+
+Put $Y_*=\lfloor X/(32M)\rfloor$ and consider
+\[
+        F_i(t)=Mt+z_1+iJ,\qquad Y_*\le t<2Y_*.
+\]
+All values belong to $[X/40,X/4]$ by the bounds on $V$
+and $C_S$. The forms have no roots modulo primes dividing
+$W$. At every $p>w$ they have $s$ distinct roots since
+all prime divisors of $J$ are in $W$ and $w>s$.
+The tuple is admissible with singular series
+\[
+ \Sg(\mathcal F)=\lambda^{-s}
+                  \prod_{p>w}(1-s/p)(1-1/p)^{-s}
+                     \asymp_s\lambda^{-s}.
+\]
+
+We claim that for some fixed $i<i'$ and some constant
+$\rho>0$ there are
+\[
+                    |\T|\gg_s Y_* (\lambda L)^{-s}
+\]
+parameters for which $F_i,F_{i'}$ are prime and all $s$
+forms have least prime factor at least $X^\rho$.
+The positions may depend on the family, but are fixed
+before splitting it into groups.
+
+\nextpage{The inputs to the cluster argument}
+
+We verify Hypothesis~1 of Maynard \cite{may} with the
+parameter set of all positive integers, the set of all
+primes, distribution exponent $1/4$, and auxiliary
+excluded modulus $1$. The coefficient bound $Y_*^2$
+is sufficient. The counts of parameters in a residue
+class modulo $q\le Y_*^{1/4}$ have error $O(1)$, so both
+integer distribution and the upper bound are immediate.
+
+The count of primes in each form is
+$(1+o(1))M Y_*/(\varphi(M)L)$ by Siegel--Walfisz.
+For the progression condition on these primes, a class
+$t\bmod q$ for which $(F_i(t),q)=1$ corresponds to a
+reduced class modulo $Mq$. In the sum over $q$ we have
+\[
+                 M q\le M Y_*^{1/4}\ll X^{1/3}.
+\]
+The Bombieri--Vinogradov theorem \cite[Theorem 1]{bv}
+gives a total error $O_D(X/L^D)$ against the logarithmic
+integral over the image interval divided by $\varphi(Mq)$,
+for every fixed $D$. Indeed both endpoints are comparable
+to $X$. Apply the theorem to each prefix and integrate
+the estimate in partial summation over this interval.
+Prime powers cost $O(X^{3/4} L^2)$ in total.
+
+Replacing the main term by the actual prime count for
+the form times $\varphi(M)/\varphi(Mq)$ costs another
+$O_D(X/L^D)$ by Siegel--Walfisz and
+$\sum_{q\le Y_*^{1/4}}\varphi(M)/\varphi(Mq)\ll L$.
+The latter bound follows from $\varphi(Mq)\ge
+\varphi(M)\varphi(q)$ and the divisor expansion of
+$q/\varphi(q)$. These savings absorb the loss $X/Y_*$
+and Maynard's required factor $(\log Y_*)^{100s^2}$.
+
+\nextpage{Retaining the singular series}
+
+We need both the roughness and the size factor
+$\lambda^{-s}$ in the claim. For this reason we use the
+weighted argument in \cite[Section 6.1]{may}.
+The preceding prime counts give the density parameter
+$1/2$ in (6.9) there, since $\log Y_*\sim L$. Take $m=1$
+in that paper. The bracket in (6.10) is bounded below
+by a positive constant once $s$ is sufficiently large.
+With the indicated small-prime penalty in (6.2), the
+resulting sum is at least
+\[
+                      \gg_s \Sg(\mathcal F)Y_* L^s.
+\]
+Every positive summand has at least two primes and all
+forms free of prime factors below $Y_*^{\rho_s}$ for
+some fixed $\rho_s>0$. On these parameters the weight
+bound (6.3) gives $O_s(L^{2s})$ for a single contribution.
+Dividing and choosing one of the $\binom s2$ possible
+pairs proves the claim, with $\rho=\rho_s/2$.
+
+We now form groups for each choice of $J$. An ambient
+group has $H_g$ integer parameters in an interval, after
+a possible change of variables, of which $T_g$ belong
+to $\T$. Discard any group with
+\[
+                        T_g<c_0 H_g(\lambda L)^{-s}.
+\]
+Take $c_0$ sufficiently small in terms of the constant
+in the preceding claim. The total loss from these
+groups is at most $|\T|/4$. We may also discard incomplete
+end groups in the second construction below.
+
+Each remaining group must still satisfy the hypotheses
+of Theorem~\ref{rough}, including the length or step
+condition and the distinct-root condition. We check these
+before pooling the resulting estimates.
+
+\nextpage{The two partitions}
+
+For $J=P_0$ group by $Mt+z_1\bmod B$. This gives
+$R=B/(M,B)$ groups on progressions with step $R$ and
+$H_g\asymp Y_*/R$. The forms in each group have common
+step $M'=MR$, radical $W$, and
+\[
+           M'\le X^{2/3-\eps/2},\qquad M'H_g\asymp X .
+\]
+Indeed $R\mid B$ and $M\le L^{O(1)}$. A shift and
+multiplication of the parameter by a unit modulo each
+$p>w$ preserve the distinct roots. The forms stay units
+modulo $W$ and keep the same residues there. This verifies
+the large-step alternative with room in the exponent.
+
+For $J=P_0V$ group by $\lfloor(Mt+z_1)/B\rfloor$.
+There are $O(X/B)$ groups. At most two are cut by the
+ends of the original parameter interval, at cost
+$O(B/M+1)=o(|\T|)$. Each complete interval has
+\[
+                 H_g\asymp B/M,\qquad
+                 M H_g\ge X^{8/33+\eps/2}.
+\]
+All forms are unchanged, so we may apply the first
+alternative of Theorem~\ref{rough}. In both constructions
+the retained groups carry at least half of $|\T|$ for
+large $X$, and $T_g$ grows at least as a fixed power
+of $X$.
+
+For every retained group apply (4) to each of $i,i'$.
+The class $n\equiv e\bmod W$ satisfies the required
+coprimality conditions by the choice of $z_1$.
+With any fixed $A_1>0$ the number of exceptional targets
+per group is $O(X/L^{A_1})$.
+
+\nextpage{Counting distinct pairs}
+
+For each target sum $T_g$ over its exceptional groups.
+The sum of these losses over targets in the fixed class
+is $O(X|\T|/L^{A_1})$. Thus outside $O(X/L^{A_1})$
+targets the groups with both estimates valid contain
+at least $|\T|/4$ parameters.
+
+In each such group choose distinct $t,u$ from its part
+of $\T$ with $n-F_i(t)$ and $n-F_{i'}(u)$ both prime.
+Each list has size $\gg T_g/(\lambda L)$ by (4), so
+excluding equal parameters leaves
+$\gg T_g^2/(\lambda L)^2$ choices. Use the ordered input
+$(F_{i'}(t),F_i(u))$, which determines $t,u$.
+
+For $J=P_0$ the bases $Mt+z_1-z_0,Mu+z_1-z_0$
+are multiples of $D$ congruent modulo $B$. The offsets
+$z_0+iP_0,z_0+i'P_0$ are distinct and less than $D$,
+since $z_0\le\rad D\le P_0$. Our exchange covers every
+$A\mid d\mid B$ as $D\mid A$.
+For $J=P_0V$ write $j$ for the common quotient defining
+the group. Use bases $jB+i'P_0V,jB+iP_0V$ and offsets
+$Mt+z_1-jB,Mu+z_1-jB$. The bases are congruent modulo
+$V$ and the offsets are distinct in $[0,B)$.
+This covers every $B\mid d\mid V$.
+The two outputs are $F_i(t),F_{i'}(u)$ in some fixed order.
+
+Cauchy--Schwarz over the groups gives the count
+$\gg|\T|^2/((\lambda L)^2 G)$, with $G\le B$ or
+$G\ll X/B$, respectively. This gives both bounds of
+Theorem~\ref{exchange}. Finally there are $O_S(L^{3|S|})$
+choices of the triple and at most $W$ target classes.
+Increasing $A_1$ absorbs their union. This completes
+the proof.

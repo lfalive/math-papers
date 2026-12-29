@@ -1,0 +1,217 @@
+
+\newpage
+\head{8}{The two extreme quantiles}
+
+Now $w=c z$ and $b=\log w$. We work with $\mu$ of mass
+one. For Theorem~\ref{sharp} take the uniform law on $\U$
+and for Theorem~\ref{rough} the uniform law on $\T$.
+Let $I$ consist of all primes in $(w,Y]$. We claim
+\[
+ \EE_{n\in\cE}\left(\int\lambda\tht(n-F(t))\,d\mu(t)-1\right)
+       =\sum_{p\in I}\frac{\EE_{\cE}x_p(n)}{p-1}+O(b^{-2}).
+ \tag{25}
+\]
+Here and below $|\cE|\ge X/L^{A_0}$ as in Section~3.
+
+By (7) and Section~5 we need only the first primes. Since
+$\sum_{p\in I}1/p\ll(\log b)/b$, terms with three or more
+factors cost
+\[
+                       O((\log b)^3/b^3)=O(b^{-2})
+\]
+by (11). We take $K$ large enough that $WY^2\le Q$.
+Thus the constant term and all single and double factors
+have coefficient one, in both versions of the model.
+The single factors give the sum in (25). The double
+factors require a saving beyond their absolute bound
+$O((\log b)^2/b^2)$.
+
+Fix the smaller prime $q$ in a double factor, and condition
+on $n\equiv a'\bmod q$. On the coordinates $p>q$ use
+the original input measure and also the measure induced by
+\[
+                      q\indicator_{F(t)\equiv a'\bmod q}\mu(t).
+\]
+Both densities are bounded by $C_1$ by Lemma~\ref{sift}.
+Indeed fixing the class in the uniform product has
+probability exactly $1/q$. We keep the second measure
+unnormalized.
+
+\nextpage{Estimating the second degree}
+
+If $x_p^{(a')}$ denotes the score of this second measure,
+then for $p>q$ we have
+\[
+   \int g_q(n,t)g_p(n,t)\,d\mu(t)
+         =\frac{x_p(n)-x_p^{(a')}(n)}{(q-1)(p-1)}.
+\]
+For each of these scores separately apply (14) to both
+signs after dividing by $C_1$. The variance sum is at
+most one by (13). Use the conditional target law on
+$p>q$, and take $\xi=qb/2$. We have
+\[
+         \sum_{p>q,\ p\in I}\log(1+v_p e^{\xi/(p-1)})
+                                  \le e^{b/2}=\sqrt w.
+\]
+Averaging in $a'$ bounds the entropy by $A_0 z+\log 2$.
+Restoring the factor $C_1/(q-1)$ and summing over $q$
+gives a total cost
+\[
+                          \ll\sum_{q>w}\frac{w}{q^2b}
+                              \ll b^{-2}.
+\]
+The last sum is over primes and uses the prime number
+theorem. This proves (25).
+
+For the linear term itself take $\xi=(w-1)b/2$ in (14),
+again with either sign after scaling by $C_1$. The
+entropy and moment terms give an absolute bound
+$O((z+\sqrt w)/(w b))=O(1/b)$. Taking $\cE$ to consist
+of the largest or the smallest $\lceil X/L^a\rceil$
+values, whenever that many eligible targets exist,
+proves Theorem~\ref{rough}. The mean on the top set is
+at least its last member, and the reverse inequality
+holds on the bottom set.
+
+\nextpage{Optimal upper estimates for a single class}
+
+For Theorem~\ref{sharp} write $\omega_p$ for the marginal
+of the input primes. By Siegel--Walfisz applied to $Wp$,
+\[
+      \omega_p(0)=0,\qquad
+      \omega_p(u)\le\frac{1+O(w^{-3})}{\eta(p-1)}
+                              \quad(u\ne0).
+\]
+For $0<\eta<1$ take $y_p=x_p$, or
+$y_p=-x_p/(\eta^{-1}-1+C/w)$ for a sufficiently large
+constant $C$. Either choice satisfies $y_p\le1$ and
+$\sum v_p=O(1)$, where $v_p$ is the uniform variance.
+
+Choose $\cE$ to consist of the largest $k$ values for the
+first choice or the smallest $k$ for the second.
+The relative entropy is at most $\tau w+\log 2$.
+In (15) set
+\[
+ T=(1+\tau)w,\qquad \ell=b-\log b .
+\]
+Then $N_I(T)=\tau w/b+O(w/b^2)$ and
+\[
+ \sum_{w<p\le T}\frac1{p-1}
+       =\log\frac{b+\log(1+\tau)}b+O(b^{-3})
+       =\frac{\log(1+\tau)}b+O(b^{-2}).
+\]
+The remaining term in (15) is at most
+\[
+  \frac{\tau w(\log b)/b+O(w/b)}
+            {((1+\tau)w-1)(b-\log b)}
+     =\frac{\tau}{1+\tau}\frac{\log b}{b^2}+O(b^{-2}).
+\]
+This gives the two required bounds $U_k\le R+O(b^{-2})$
+and $V_k\ge-(\eta^{-1}-1)R-O(b^{-2})$ by (25).
+
+\nextpage{Using the whole parent set}
+
+If $\eta=1$, then $x_p(0)=1$ and
+$x_p(u)=-1/(p-1)+O(w^{-3})$ for nonzero $u$.
+In particular the linear term in (25) is bounded below
+by $-O(1/w)$ for every choice of the target set.
+
+For the upper bound we can take $\ell=b$ and $y_p=x_p$
+in the proof of (15). Indeed $v_p\ll1/p$ in this case.
+In estimating the logarithms on the right of (14),
+use the same subtraction for $p\le T$ as in (15).
+For the error terms through $2T$ we have
+\[
+                  \sum_{w<p\le2T} e^b v_p\ll w/b .
+\]
+For $p>2T$ we have $\xi/(p-1)\le b/2$, so their total
+cost is $O(\sqrt w)$ by (13). Thus
+\[
+ \sum_{p\in I}\frac{\EE_\nu x_p}{p-1}
+ \le \sum_{w<p\le T}\frac1{p-1}
+     +\frac{\tau w-N_I(T)b+O(w/b)}{(T-1)b}
+ =\frac{\log(1+\tau)}b+O(b^{-2}).
+\]
+This proves the needed upper estimate without a term in
+$\log b/b^2$.
+
+To finish Theorem~\ref{sharp} it remains to find sets
+attaining these bounds to within the stated errors.
+The construction uses many possible target residues
+at each selected prime when $\eta<1$.
+
+\nextpage{How many residues to keep}
+
+For fixed $0<\eta<1$ choose $\lambda_0>0$ small enough
+that $\lambda_0\log(1+\tau)<\min(\eta,1-\eta)$.
+For a large fixed constant $K_0$ put
+\[
+ y=w\left(1+\tau+\frac{\tau\log b}b-\frac{K_0}b\right),
+ \qquad m_0=\lfloor\lambda_0 b\rfloor.
+\]
+Select any $m_0$ nonzero residue classes for each
+$w<p\le y$. Let $\mathcal N$ be the eligible targets
+in these classes at every such prime. The cost of the
+restrictions is
+\[
+ \sum_{w<p\le y}\log(p/m_0)
+       =\tau w-K_0 w/b+O_{c,a,\lambda_0}(w/b).
+\]
+Indeed the sum of $\log p$ is $y-w+O(w/b^2)$.
+The number of primes is
+$\tau w/b+O((\log b+K_0)w/b^2)$, and
+$\log m_0=\log b+\log\lambda_0+O(1/b)$.
+For each fixed $K_0$ the contribution from the error
+in the prime count is $o(w/b)$, allowing $K_0$ to be
+chosen after the other constants.
+
+The additional requirement $(n-1,W)=1$ costs only
+$-\log\lambda=O(\log b)$ in this logarithmic measure.
+The total modulus is $\exp(O(w))=L^{O(1)}$, so the
+Chinese remainder theorem yields
+$|\mathcal N|\ge k\exp(c' w/b)$ for some $c'>0$.
+By Siegel--Walfisz and the union bound the proportion
+of $\PP$ meeting at least one selected class is at most
+\[
+                   (1+o(1))\lambda_0\log(1+\tau).
+\]
+We can therefore omit all such primes or include them
+all, filling either set to size $\lceil\eta|\PP|\rceil$.
+
+\nextpage{From the mean to the exact rank}
+
+In the first construction $x_p(n)=1$ for $n\in\mathcal N$
+and $w<p\le y$. In the second, every input prime of the
+parent set with that residue was retained, so
+$x_p(n)=1-\eta^{-1}+O(1/p)$ by Siegel--Walfisz.
+The prime number theorem gives
+\[
+ \sum_{w<p\le y}\frac1{p-1}
+     =\frac{\log(1+\tau)}b+
+                \frac{\tau\log b}{(1+\tau)b^2}+O(b^{-2}).
+\]
+For $y<p\le Y$ the mean of $x_p(n)$ over $\mathcal N$
+is negligible by uniformity in the extra residue
+modulo $p$. The Chinese remainder theorem gives an
+absolute error $O(pL^{O(1)}/|\mathcal N|)$ for each
+such mean.
+
+Remove the $k-1$ largest actual biases from $\mathcal N$
+in the first construction, or the $k-1$ smallest in the
+second. The linear statistic
+$\sum_{p\in I}x_p(n)/(p-1)$ is uniformly bounded, so
+this changes its mean by $O(\exp(-c' w/b))$.
+Now apply (25) directly to the remaining set. This avoids
+needing any pointwise comparison of a prime count with
+the model. The maximum or minimum on the remaining set
+gives the respective matching bound for the $k$-th value
+among all eligible targets.
+
+For $\eta=1$ choose the single class zero for each prime
+through $y=w(1+\tau-K_0/b)$ above $w$. The cost is now
+$y-w+O(w/b^2)$ and the same argument gives the positive
+endpoint. For the negative endpoint start from all eligible
+targets. Their mean linear statistic is negligible, and
+removing the $k-1$ smallest biases costs $O(bL^{-a})$
+in this statistic. Apply (25) again to the remainder.
+This completes Theorem~\ref{sharp}.

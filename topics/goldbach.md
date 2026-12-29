@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next five study a possible exceptional real zero, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next six study a possible exceptional real zero, density thresholds for prime subsets, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -17,6 +17,12 @@ For distinct prime inputs there are exactly two multiplicative solutions. With $
 Count $n=p+x$ with $p$ prime and $x$ a product of $k$ primes all exceeding $n^{1/u}$. For each even residue class of an even modulus $D=X^{o(1)}$, [Theorem 1](../paper/rough-responses/paper.pdf#page=3) gives a relative mean square formula retaining the local contribution of a possible exceptional real zero. [Theorem 4](../paper/rough-responses/paper.pdf#page=21) characterizes the real zero-free intervals equivalent to upper or lower bounds on the composite layers. These intervals remain open.
 
 [PDF](../paper/rough-responses/paper.pdf) (30 pages) · [LaTeX](../paper/rough-responses/paper.tex) · [Lean and checks](../paper/rough-responses/checks/) · [History](../VERSIONS.md#rough-responses)
+
+### [Goldbach counts in dense prime subsets at logarithmic exceptional scales](../paper/rough-subsets/README.md)
+
+[Theorem 1](../paper/rough-subsets/paper.pdf#page=2) finds the threshold $1-\alpha/2$ for a prime set to miss fewer than $X/\log^a X$ even targets for every fixed $a>0$. Densities are measured on prefixes ending in $[X,2X]$ in every reduced class modulo the product of primes through $(\log\log X)^\alpha$, with $0<\alpha<1$. [At the threshold](../paper/rough-subsets/paper.pdf#page=31) a fixed set can miss more than $X/\log X$ targets infinitely often, whereas $a<1$ still gives the bound. [Theorem 4](../paper/rough-subsets/paper.pdf#page=6) exchanges remainders simultaneously over a whole list of widths.
+
+[PDF](../paper/rough-subsets/paper.pdf) (54 pages) · [LaTeX](../paper/rough-subsets/paper.tex) · [Lean and checks](../paper/rough-subsets/checks/) · [History](../VERSIONS.md#rough-subsets)
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](../paper/power-shifts/README.md)
 
@@ -92,7 +98,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来五篇分别研究例外实零点、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来六篇分别研究例外实零点、素数子集的密度门槛、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -105,6 +111,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 计数 $n=p+x$，其中 $p$ 为素数，$x$ 是 $k$ 个均大于 $n^{1/u}$ 的素数之积。对每个偶模数 $D=X^{o(1)}$ 的任一偶余类，[定理 1](../paper/rough-responses/paper.pdf#page=3) 证明相对均方公式，保留可能存在的例外实零点的局部贡献。[定理 4](../paper/rough-responses/paper.pdf#page=21) 分别刻画合数层上界或下界等价于哪些实无零区间。这些无零区间本身仍未解决。
 
 [PDF](../paper/rough-responses/paper.pdf) (30 页) · [源码](../paper/rough-responses/paper.tex) · [Lean 与复核](../paper/rough-responses/checks/) · [版本](../VERSIONS.md#rough-responses)
+
+### [稠密素数子集中的哥德巴赫表示数与对数尺度的例外集](../paper/rough-subsets/README.zh.md)
+
+[定理 1](../paper/rough-subsets/paper.pdf#page=2)确定了一组素数使遗漏偶数少于任意固定 $X/\log^a X$ 的密度门槛 $1-\alpha/2$。模数取截至 $(\log\log X)^\alpha$ 的素数之积，$0<\alpha<1$，在每个既约剩余类内对终点为 $[X,2X]$ 中任一点的前缀检查密度。[恰在门槛上时](../paper/rough-subsets/paper.pdf#page=31)，同一固定集合可以无穷多次漏掉超过 $X/\log X$ 个目标，$a<1$ 时仍有上界。[定理 4](../paper/rough-subsets/paper.pdf#page=6)用同一对素数同时处理整段低位交换。
+
+[PDF](../paper/rough-subsets/paper.pdf) (54 页) · [源码](../paper/rough-subsets/paper.tex) · [Lean 与复核](../paper/rough-subsets/checks/) · [版本](../VERSIONS.md#rough-subsets)
 
 ### [稀疏平移上的哥德巴赫渐近公式与幂次中位数的最优界](../paper/power-shifts/README.zh.md)
 

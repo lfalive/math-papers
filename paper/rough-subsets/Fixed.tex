@@ -1,0 +1,348 @@
+
+\newpage
+\head{7.2}{A single pair of sets for infinitely many scales}
+\label{fixed}
+
+The finite-scale obstruction at the endpoint persists
+even with fixed sets. Let
+\[
+ w(t)=(\log\log t)^\alpha,\qquad
+            Q(t)=\operatorname{lcm}(1,\ldots,\lfloor w(t)\rfloor).
+\]
+In this subsection $Q(t)$ is a modulus, independent of the
+model cutoff of Section~3. We take $t$ large enough for
+these quantities to be defined.
+
+\textbf{Fixed-set assertion.} Suppose $0<\eta_i\le1$ and
+$\eta_1+\eta_2=2-\alpha$. There exist two sets of primes
+$\A_i$ such that, for all sufficiently large $t$,
+uniformly in $q\mid Q(t)$ and $(h,q)=1$,
+\[
+ \eta_i \ \le\
+ \frac{\#\{p\in\A_i:p\le t,\ p\equiv h\bmod q\}}{\pi(t;q,h)}
+                 \ =\ \eta_i+o(1).                       \tag{20}
+\]
+A side of density one may be all primes. Equal densities
+allow the same set on both sides.
+For each fixed $K_1>0$ there are arbitrarily large
+powers of two $X$ for which the number of even targets
+in $[X,2X]$ outside $\A_1+\A_2$ is at least
+\[
+              \frac X L\exp\big(\Theta(w)+K_1 z^{1-\alpha/2}\big).
+                                                               \tag{21}
+\]
+On these scales the lower bounds in (20) for $\eta_i<1$
+can be raised by $K_1 f(w)$ for every $X\le t\le2X$.
+Here $w=w(X)$, $z=\log\log X$ and $L=\log X$.
+
+Since $W(Y)\mid Q(t)$ for $Y\le t$, (20) covers (1).
+Every fixed modulus divides $Q(t)$ eventually, so (20)
+also gives exact limiting relative densities in every
+fixed reduced class.
+
+\nextpage{The choice between special intervals}
+
+Use the powers of two in Section~7.1. We can take the
+parameter $K_1=j$ on the $j$-th selected scale and
+let it tend to infinity as slowly as needed. Indeed at
+each step we have arbitrarily large choices with $j$
+fixed. Write $X=X_j$, $w=w(X)$ and use $y,P$ from
+Section~7.1, still omitting primes through $w+1$.
+We arrange that
+\[
+ X_{j-1}<w^{1/4},\qquad
+ \beta:=\frac{\varphi(P)}P\le\alpha-100j f(w),\qquad
+              j f(w)=o(1).
+ \tag{22}
+\]
+Here $\beta=\alpha+o(1)$, since $y\sim z$, by Mertens'
+formula and the prime number theorem. We can enforce all
+limits along this sequence by increasing $X_j$ at each
+step. Write $\delta=1/w$ in this subsection.
+
+As a default choice on a side of density $\eta<1$, split
+the primes into dyadic intervals $[T,2T)$ and, in each
+unit class modulo $Q((2T)^2)$, keep the proportion
+$\eta+1/\log\log T$ up to rounding. Start at a sufficiently
+large $T$ for this to be below one. Order the primes
+in the class and keep the next one whenever the floor
+of the desired count increases. Make arbitrary choices
+on the finite initial segment.
+
+For $q\mid Q(t)$ we have $q\le(\log t)^{o(1)}$ by the
+prime number theorem. On any subinterval of $[1,t]$,
+in each unit class modulo $q$, the default count equals
+the sum of the prescribed proportions over the primes
+there, up to $O(\sqrt t)$. Indeed, the blocks with
+$2T<\sqrt t$ cost this much trivially. In every other
+block $q\mid Q((2T)^2)$ and we can sum the rounding errors
+over all lifts and $O(\log t)$ blocks. The primes in
+these blocks exceed every prime dividing the block modulus.
+
+\nextpage{When both sides can be thinned}
+
+First suppose both densities are below one. At each chosen
+scale replace the default choices throughout
+\[
+                       (\delta X, X+\delta X].
+\]
+On $(\delta X,X-\delta X)$ use the complementary class
+deletions of Section~7 with proportions raised by
+$20j f(w)$ and reserve $1/w$. Use up the entire budgets
+after covering all compatible pairs by deleting arbitrary
+further unit classes as needed. If the two sets are required
+to be identical, choose identical additional deletions.
+There is room by (22), since the compatible proportion
+is at most $\beta$. Delete the entire strip
+$[X-\delta X,X+\delta X]$ on both sides.
+
+For even $n\in[X,X+\delta X]$ with $n\equiv2\bmod P$,
+a summand at most $\delta X$ forces the other summand
+into the deleted strip. Larger summands cannot both
+belong to the retained classes. Thus there are
+$X/(2wP)+O(1)$ misses, enough for (21) because the margin
+$2z^{1-\alpha/2}$ in the choice of $y$ absorbs $\log(2w)$.
+
+We detail how to count prefixes when changing the default.
+For $\delta X\le t\le X^2$ all earlier changes together
+cost at most $2X_{j-1}$. For $q\mid Q(t)$ we have
+$(q,P)=1$, since $w(X^2)<w+1$ for large $X$.
+Siegel--Walfisz modulo $qP\le L^2$ on the current block
+therefore gives each prescribed proportion up to absolute
+error $O_D(X/L^D)$ in the count for any fixed $D$.
+Apply it to prefixes and take differences, summing
+over the retained classes. Thus an incomplete initial
+part of the block is allowed.
+
+\nextpage{Accounting for the margins}
+
+For $t$ reaching the removed strip, the number of primes
+lost to it in any of the required classes is
+$O(\delta\pi(X;q,h))$ by Siegel--Walfisz. This is
+$o(f(w)\pi(X;q,h))$ and is absorbed by the surplus in
+the preceding interval. In particular the whole modified
+part through the strip, also when only part of the strip
+has been reached, gives the desired density times its
+prime count plus at least
+\[
+                         15j f(w)\pi(X;q,h).
+\]
+Here the prime count in $(\delta X,X-\delta X)$ is
+$(1+o(1))\pi(X;q,h)$.
+
+The default parts give a surplus of at least
+$1/\log\log t$ times their prime counts apart from
+$O(\sqrt t)$ in rounding and the initial segment.
+Throughout $\delta X\le t\le X^2$ the combined margins
+absorb all absolute errors, since
+\[
+  \pi(t;q,h)\gg t/(\varphi(q)\log t),\qquad
+                 q\le(\log t)^{o(1)} .
+\]
+Use $D$ sufficiently large above and note that
+$1/\log\log t\gg1/z$ and $f(w)\gg1/z$.
+For $X\le t\le2X$, $\pi(t;q,h)\le(2+o(1))\pi(X;q,h)$,
+so the extra claimed $j f(w)$ also holds.
+The upper estimate in (20) follows from the same counts,
+as both prescribed proportions tend to $\eta_i$.
+Between $X_j^2$ and the start of the next modified block
+the previous changes cost only $O(\sqrt t)$, proving (20)
+there by the default count alone.
+
+When one side contains all primes the strip on that side
+cannot be removed. We must instead arrange that all small
+primes on the other side have composite complements on
+the chosen targets. This requires estimates on much shorter
+prefixes.
+
+\nextpage{One side contains all the primes}
+
+Write $\eta=1-\alpha$ for the density on the other side.
+For a uniform random $c\bmod P$, without any restriction
+to units, let
+\[
+                     U_c(x)=\indicator_{(x-c,P)=1}.
+\]
+Its expectation is $\beta$ for every $x$. We will retain
+primes with $U_c(x)=0$. For a finite set $B$ in an interval
+of $T$ consecutive integers,
+\[
+ \EE_c\left|\sum_{x\in B}(U_c(x)-\beta)\right|^2
+                  \ll_\alpha |B|(T/w^2+\log(2T)).         \tag{23}
+\]
+In fact the left side is exactly
+\[
+    \beta^2\sum_{\substack{d\mid P\\d>1}}
+        \frac1{\varphi(d)^2}\sum_{a\bmod d}^*
+                  \left|\sum_{x\in B}e(ax/d)\right|^2
+\]
+by the Ramanujan expansion of the unit indicator and
+orthogonality in $c$. Here $\varphi(d)\gg_\alpha d$
+for $d\mid P$. For $d\le T$ sum first over dyadic blocks
+$D<d\le2D$ starting at $D=w$. By the additive large sieve
+\cite{ls}, each costs $O_\alpha(|B|(T/D^2+1))$ using
+spacing at least $1/(4D^2)$.
+
+For $d>T$, the terms $x=x'$ in the expanded squares
+cost $O(|B|)$ since $\sum_{d\mid P}1/\varphi(d)=1/\beta$.
+Every nonzero difference occurs at most $|B|$ times and
+\[
+ \sum_{h=1}^T|\Ram_d(h)|\le T\tau(d),\qquad
+        \sum_{d>T}\tau(d)/d^2\ll\log(2T)/T .
+\]
+Here $\tau$ counts divisors. The first estimate follows
+from $\Ram_d(h)=\sum_{m\mid(d,h)}m\mu_0(d/m)$, the second
+by summing the divisor function in dyadic blocks.
+This proves (23).
+
+\nextpage{Uniformity on short prefixes}
+
+Fix $0<\sigma<\min(1/100,(1/\alpha-1)/20)$ and put
+\[
+ T_0=w^{1/2+10\sigma},\quad
+ T_1=w^{1+5\sigma},\quad H=\exp(w^{\sigma/10}).
+\]
+There exists a choice of $c$ with
+\[
+        \sum_{p\mid(P,c)}1/p\le w^{-3/4}
+\]
+such that for every $T_0\le t\le H$, $q\mid Q(H)$ and
+$(h,q)=1$ one has
+\[
+ \left|\sum_{\substack{p\le t\\p\equiv h\bmod q}}
+                           (U_c(p)-\beta)\right|
+                \ll w^\sigma(\sqrt t+t/w).               \tag{24}
+\]
+Here and below, a summation over $p$ counts primes.
+
+Indeed the expectation of the reciprocal sum is at most
+$\sum_{p>w}1/p^2=O(1/w)$. To obtain (24), fix a class
+and let $T$ run over powers of two up to $2H$.
+The mean square of the maximum over all initial segments
+of $[1,T]$ is
+\[
+            \ll T(T/w^2+\log(2T))\log^2(2T).
+\]
+Write each prefix as a union of at most one dyadic
+interval per scale. Cauchy--Schwarz costs one logarithm.
+Bound by the sum of the squares for all dyadic intervals.
+At each scale (23) applies to their respective subsets
+of primes in the class, with total size at most $T$.
+Summing the scales costs the second logarithm.
+
+The probability of exceeding $w^\sigma(\sqrt T+T/w)$
+is $O(w^{-2\sigma}\log^3(2H))$. There are $O(\log H)$
+scales and at most $Q(H)^2=w^{o(1)}$ modulus and class
+choices. Thus the total failure probability is $o(1)$.
+
+\nextpage{Uniformity on longer prefixes}
+
+Keep this choice of $c$. For $H\le t\le X^2$ and
+$q\mid Q(t)$, $(h,q)=1$, the sum on the left in (24)
+is $O(w^{-3/4}\pi(t;q,h))$ in absolute value.
+To prove this, count primes with $U_c(p)=1$ by upper
+and lower inclusion and exclusion, using consecutive
+even and odd truncations of order $m\asymp\log w$.
+We may take $m$ comparable to $\log w$ with any fixed
+positive constant. Every divisor used has
+\[
+                d\mid P,\qquad qd\le q y^{m+1}\le t^{1/4}.
+\]
+This follows from $q\le(\log t)^{o(1)}$ and
+$\log H=w^{\sigma/10}$. Also $(q,P)=1$.
+The simultaneous congruences are to $h\bmod q$ and
+$c\bmod d$. A nonunit residue contains at most one prime,
+so all such errors cost $O(t^{1/4})$ in total.
+For the reduced classes use Bombieri--Vinogradov in
+prime counts with total error $O_D(t/\log^D t)$,
+taking $D>100/\sigma$. This version follows from
+\cite{bv} by partial summation, discarding first the
+segment through $t^{2/3}$ at cost $O(t^{11/12})$ up to
+powers of $\log t$.
+
+Dividing by $\pi(t;q,h)$, the main term up to
+$O(w^{-2})$ is
+\[
+                   \prod_{\substack{p\mid P\\p\nmid c}}
+                           (1-1/(p-1)).
+\]
+Indeed use Siegel--Walfisz for this denominator and
+bound the truncation error by $C_\alpha^m/m!$, since
+$\sum_{p\mid P}1/(p-1)=O_\alpha(1)$. The product differs
+from $\beta$ by $O(w^{-3/4})$, by our bound for primes
+dividing $c$ and $\sum_{p>w}1/p^2\ll1/w$.
+This proves the long-prefix estimate.
+
+\nextpage{Joining the prefixes}
+
+Use the default choices up to $T_0$, subject to changes
+on earlier blocks. On $(T_0,X-\delta X)$ keep just
+the primes with $U_c(p)=0$, and again remove the entire
+strip $[X-\delta X,X+\delta X]$. We verify (20).
+
+For $T_0\le t\le T_1$ and $q\mid Q(t)$ the default
+portion up to $T_0$ supplies a surplus above density
+$\eta$ of at least
+\[
+      \frac{\pi(T_0;q,h)}{\log\log T_0}
+                           -O(\sqrt t+X_{j-1})
+                  \gg w^{1/2+9\sigma}.
+\]
+Here $q\le(\log T_0)^{o(1)}$, so Siegel--Walfisz applies.
+On $(T_0,t]$ the error against proportion $1-\beta$
+is $O(w^{1/2+4\sigma})$ by (24) at both ends. Thus the
+default surplus absorbs the error, since $1-\beta\ge\eta$.
+
+For $T_1\le t\le H$ still use (24) at both ends with
+the same $q\mid Q(t)$. Its bound is now
+$o(f(w)\pi(t;q,h))$, since $q\le w^{o(1)}$,
+$\log H=w^{\sigma/10}$ and
+$\pi(t;q,h)\gg t/(\varphi(q)\log t)$.
+The interval after $T_0$ contains $(1-o(1))\pi(t;q,h)$
+of the primes in this class. Its surplus in (22) absorbs
+these errors. We use the default count up to $T_0$ with
+absolute error $O(\sqrt t+X_{j-1})$. We do not need
+Siegel--Walfisz at $T_0$ for this larger range of $q$.
+
+In both ranges the upper estimate in (20) follows as
+well, by the default count and $1-\beta=\eta+o(1)$.
+For the default count, proportions on blocks with
+$2T\ge\sqrt t$ tend to $\eta$ uniformly.
+
+\nextpage{Covering the small summands}
+
+For $H\le t\le X^2$ the longer-prefix estimate applies.
+When $t$ reaches the end of the active interval we can
+also use that estimate at $X-\delta X$ with $q\mid Q(t)$.
+Indeed the proof there needs only $q\le(\log X)^{o(1)}$
+and $(q,P)=1$, both of which still hold.
+The first $T_0$ integers are negligible in this range,
+and $w^{-3/4}=o(f(w))$. As for the two-sided construction,
+the surplus absorbs the strip and the default count handles
+the rest. Thus (20) and the extra margin on $[X,2X]$ hold
+throughout. In the gap before the next block, earlier
+changes again cost $O(\sqrt t)$.
+
+For every prime $x\le T_0$ choose a distinct prime
+$r_x\in(y,2y]$. There are enough by the prime number
+theorem, because
+\[
+             T_0\log z=o(z^{1-\alpha/2})
+\]
+by the choice of $\sigma$. Consider all even $n$ in
+$[X,X+\delta X]$ with
+\[
+        n\equiv c\bmod P,\qquad n\equiv x\bmod r_x
+                                   \quad(x\le T_0\text{ prime}).
+\]
+The count is $X/(2wP\prod r_x)+O(1)$, enough for (21)
+since the extra logarithm of the modulus is
+$O(T_0\log z)$.
+
+Any prime $x$ on the thinned side with $x<n$ must be
+below the strip, so $n-x>X/w>2y$. For $x\le T_0$
+we have $r_x\mid n-x$. For larger $x$, $U_c(x)=0$
+gives a divisor of $P$ that is a prime factor of $n-x$.
+Either way the complement is composite. This proves
+the fixed-set assertion, including the case with the full
+set of primes on one side.

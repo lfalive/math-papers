@@ -1,0 +1,353 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Goldbach counts in dense prime subsets at logarithmic exceptional scales},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME SUBSETS \enspace / \enspace GOLDBACH COUNTS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.30}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\R/\Z}}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\XL}{X L^{-A}}
+\newcommand{\T}{\mathcal T}
+\newcommand{\U}{\mathcal U}
+\newcommand{\A}{\mathcal A}
+\newcommand{\tht}{\vartheta}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\tv}{\mathcal V}
+\newcommand{\PhiW}{\varphi(W)}
+\newcommand{\uni}{\mathrm{unif}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\modu}{\mathcal M}
+\newcommand{\ee}{\mathrm e}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+Goldbach counts in dense prime subsets\\
+at logarithmic exceptional scales\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+Fix $0<\alpha<1$ and take the product $W$ of the primes
+through $(\log\log X)^\alpha$. Two sets of primes have relative
+densities at least $\eta_1,\eta_2$ in the reduced classes
+modulo $W$, measured on prefixes ending between $X$ and $2X$.
+We determine the least possible lower quantile of the number
+of representations of even $n\in[X,2X]$ using one prime
+from each set. The quantile has rank $X/(\log X)^a$.
+The critical sum of densities is $2-\alpha$. At equality,
+$a<1$ still gives a positive bound, while $a>1$ allows that
+many exceptions with no representation. At $a=1$ we obtain
+this obstruction on an infinite sequence of scales using
+oscillations in Mertens' product formula. One pair of fixed
+sets suffices, even if one set is all the primes.
+
+The proof estimates the bias caused by an arbitrary choice
+of residues using relative entropy. We also give two terms of
+the extreme quantiles for a denser choice of small moduli.
+For sifted tuples a related estimate and Maynard's theorem
+on prime clusters lead to simultaneous representations
+with prescribed exchanges of remainders. All analytic
+results are unconditional. The binary Goldbach conjecture
+remains open.
+
+{\small\sffamily\color{sea}
+\hyperref[main]{Density threshold, p.~\pageref*{main}}\quad
+\hyperref[sharp]{Two terms, p.~\pageref*{sharp}}\quad
+\hyperref[rect]{Remainders, p.~\pageref*{rect}}}
+
+\head{1}{The scale of the exceptional set}
+
+Let $L=\log X$, $z=\log L$, and let $a>0$ be fixed.
+The rank $k=\lceil X/L^a\rceil$ singles out a small
+part of an interval where a density condition can be most
+vulnerable. We allow the prime sets themselves to change
+with $X$.
+
+\nextpage{Counts from two sets}
+\label{main}
+
+For $w=z^\alpha$, $0<\alpha<1$ fixed, put
+\[
+ W=\prod_{p\le w}p,\qquad \lambda=\PhiW/W,\qquad b=\log z .
+\]
+Products indexed by $p$ use primes. Let $\A_1,\A_2$ consist
+of primes up to $2X$. Fix $0<\eta_i\le1$. For every unit
+$h\bmod W$ and every $X\le y\le2X$ require
+\[
+ \#\{p\in\A_i:p\le y,\ p\equiv h\bmod W\}
+             \ \ge\ \eta_i\,\pi(y;W,h).                    \tag{1}
+\]
+Here $\pi(y;W,h)$ counts all primes in the indicated class.
+For even $n\in[X,2X]$ write
+\begin{align*}
+ r(n)&=\#\{(p,q)\in\A_1\times\A_2:p+q=n\},\\
+ \Sg_w(n)&=\prod_{p\le w}
+              \frac{1-|\{0,n\bmod p\}|/p}{(1-1/p)^2},
+ & Z(n)&=\frac{L^2 r(n)}{n\,\Sg_w(n)} .
+\end{align*}
+
+\begin{thm}\label{density}
+The minimum over (1) of the $k$-th smallest $Z(n)$,
+counting multiplicities, is
+\[
+ \boxed{\ \max\left(0,\ 1-\frac{2-\eta_1-\eta_2}{\alpha}
+                      \left(1+\frac{\log a}{b}\right)\right)
+                  +O\left(\frac{(\log b)^2}{b^2}\right).\ }
+ \tag{2}
+\]
+If $\eta_1=\eta_2$ the formula also holds with $\A_1=\A_2$
+required. If $\eta_1+\eta_2<2-\alpha$, or if equality
+holds and $a>1$, the minimum is exactly zero for all
+sufficiently large $X$. At the critical sum and $a=1$ it
+is zero for arbitrarily large powers of two $X$.
+\end{thm}
+
+All constants may depend on the fixed parameters. The
+normalization uses just the small primes, so each local
+factor is determined by the class of $n$ modulo $W$.
+
+\nextpage{When the rank changes the answer}
+
+At $\eta_1+\eta_2=2-\alpha$ and $a<1$, (2) becomes
+\[
+                  \frac{-\log a+o(1)}{\log\log\log X}.
+\]
+Every allowed pair of sets therefore gives at least a
+constant multiple of $n\Sg_w(n)/(L^2 b)$ representations
+outside fewer than $k$ even targets. For $a>1$ the smaller
+rank can consist entirely of zeros. At $a=1$ we prove
+a stronger result than the vanishing of this rank along
+a sequence of scales.
+
+In particular, let $\A$ be one set and require the same
+relative proportion $\eta$ in (1) for each class.
+The threshold for saving every fixed logarithmic power in
+the count of missed targets is
+\[
+                          \eta>1-\alpha/2 .
+\]
+For instance when $w=\sqrt{\log\log X}$, a proportion
+strictly greater than three quarters suffices.
+At three quarters the answer depends on the desired rank.
+
+The construction for the zero case uses a second modulus
+$P$ of primes beyond $w$. In the progression $n\equiv2\bmod P$
+one need only delete at one endpoint of each possible pair
+of unit classes $(u,2-u)$. The relative count of these pairs
+among the units is close to $\alpha$. We show that even
+with unrelated deletions in every class and at every scale,
+one cannot improve the obstruction to the accuracy in (2).
+
+\textbf{The endpoint.} Let $\Theta(v)=\sum_{p\le v}\log p$.
+At $\eta_1+\eta_2=2-\alpha$, for each fixed $K_1>0$ there
+are arbitrarily large powers of two $X$ with at least
+\[
+              \frac{X}{L}\exp\big(\Theta(w)+K_1 z^{1-\alpha/2}\big)
+\]
+misses for suitable sets satisfying (1). We can even
+increase each $\eta_i<1$ by $K_1/(\sqrt w\log w)$ there.
+See \hyperref[endpoint]{p.~\pageref*{endpoint}}.
+A \hyperref[fixed]{fixed pair of sets} works along the whole sequence, with
+relative densities converging in every fixed reduced
+class. We leave open whether every sufficiently large
+scale admits as many as $X/L$ misses.
+
+\newpage
+\head{2}{Two other consequences}
+
+First take $w=c z$ for any fixed $c>0$, and form $W$ and
+$\lambda$ as above. Now put $b=\log w$. Let $\PP$ be the
+primes $p\in[X/8,X/4]$ with $p\equiv1\bmod W$.
+For $\U\subseteq\PP$ of size at least $\eta|\PP|$, with
+$0<\eta\le1$ fixed, write
+\[
+ \Delta_{\U}(n)=
+   \frac{\lambda}{|\U|}\sum_{p\in\U}\tht(n-p)-1,
+ \qquad \tht(m)=\indicator_{\{m\ {\rm prime}\}}\log m
+\]
+on $X\le n\le2X$ with $(n-1,W)=1$.
+Use zero for $\tht$ on integers less than two.
+
+\begin{thm}\label{sharp}
+Let $U_k$ be the maximum over $\U$ of the $k$-th largest
+$\Delta_{\U}(n)$, and $V_k$ the minimum of the $k$-th smallest.
+Put $\tau=a/c$. For fixed $0<\eta<1$,
+\begin{align*}
+ R&=\frac{\log(1+\tau)}{b}
+                 +\frac{\tau}{1+\tau}\frac{\log b}{b^2},\\
+ U_k&=R+O(b^{-2}),\\
+ V_k&=-(\eta^{-1}-1)R+O(b^{-2}).
+\end{align*}
+For $\eta=1$,
+\[
+        U_k=\frac{\log(1+\tau)}b+O(b^{-2}),
+        \qquad V_k=O(b^{-2}).
+\]
+\end{thm}
+
+There are $\asymp X/\log w$ eligible targets, so these
+ranks exist. The extra term involving $\log b$ comes from
+allowing a fixed positive fraction of the input primes to
+be omitted. To realize it, one uses several allowed classes
+at each selected prime. A single fixed class at each
+prime would not give this term.
+
+\nextpage{Prime complements to sifted tuples}
+
+Continue with $w=c z$. Let $r\ge1$ be fixed,
+$\rad M=W$, and
+\[
+ F_j(t)=Mt+h_j\quad (1\le j\le r),\qquad (h_j,W)=1 .
+\]
+The notation $\rad M$ means the product of the distinct
+prime factors. On an interval of $H$ consecutive integers
+suppose $0<F_j(t)<X/2$. For each prime $p>w$ assume
+the $r$ roots are distinct modulo $p$.
+Let $\T$ be any subset of the interval satisfying
+\[
+ |\T|\ge \eta H(\lambda L)^{-r},\qquad
+ P^-(F_j(t))\ge X^\rho\quad(t\in\T,\ 1\le j\le r),
+ \tag{3}
+\]
+where $P^-$ is the least prime factor, $P^-(1)=\infty$,
+and $\rho,\eta>0$ are fixed.
+
+\begin{thm}\label{rough}
+Fix $C,\eps>0$. Suppose either
+\begin{align*}
+ &M\le L^C,\qquad MH\ge X^{8/33+\eps}, \ \text{or}\\
+ &M\le X^{2/3-\eps},\qquad MH\ge X/L^C .
+\end{align*}
+For any fixed $i$ and $a>0$, all but $O_a(XL^{-a})$ integers
+$n\in[X,2X]$ with $(n-h_i,W)=1$ satisfy
+\[
+ \frac{\lambda}{|\T|}\sum_{t\in\T}\tht(n-F_i(t))
+                   =1+O_a(1/\log w).                      \tag{4}
+\]
+\end{thm}
+
+There is no equidistribution requirement on $\T$ itself.
+The constants are uniform over the permitted sets, while
+the exceptional targets can depend on the set. Theorem~\ref{sharp}
+shows that the order of the relative error in (4) is best
+possible already for one linear form.
+
+\nextpage{Exchanging remainders at many widths}
+\label{rect}
+
+For distinct primes $p,q$ and an integer width $d\ge1$
+write $p=du+s,\ q=dv+t$ with $0\le s,t<d$.
+When $u\ne v$ and $s\ne t$, exchange the remainders to form
+\[
+                       x=du+t,\qquad y=dv+s .
+\]
+Call the ordered pair successful for a target $n$ on a list
+of widths if these two new numbers are independent of the
+width in the list, and $x,y,n-x,n-y$ are all prime.
+
+\begin{thm}\label{exchange}
+Fix a finite nonempty set $S$ of primes and $\eps>0$.
+There are constants $C_S,C$ such that for every fixed $a>0$,
+apart from $O_a(X/L^a)$ even $n\in[X,2X]$, the following
+holds simultaneously. Take any positive integers
+$A\mid B\mid V$ supported on $S$ with
+\[
+ C_S\le A,\qquad X^{8/33+\eps}\le B\le X^{2/3-\eps},
+ \qquad V\le X/C_S.
+\]
+The two lists admit at least the indicated numbers of
+successful ordered pairs, with $p,q,x,y\in[X/40,X/4]$.
+\[
+ \begin{array}{ll}
+ A\mid d\mid B & \gg X^2/(B L^C),\\
+ B\mid d\mid V & \gg XB/L^C .
+ \end{array}
+\]
+\end{thm}
+
+The lists need not exhaust the divisors of $V$ that are
+multiples of $A$. For powers of a single fixed integer base,
+one can take $B\asymp\sqrt X$ and cover all cuts from a
+fixed distance above the low end to a fixed distance below
+the high end. Just two pairs suffice, one per list.
+There are $\gg X^{3/2}/L^C$ choices for each.
+Here choose $\eps$ small enough that $1/2$ lies strictly
+inside the range for the exponent of $B$.
+
+\nextpage{Relation with previous results}
+
+Alsetri and Shao \cite{as} prove almost-all representation
+for a set of primes of relative lower density above $1/2$
+in every fixed reduced residue class. Aquila \cite{aq}
+discusses equality and a version with central summands.
+The associated quantifiers matter. In (1) we have finite
+prime sets, a growing modulus, and a prefix condition only
+at the scale in question. In exchange for this local
+information we quantify a small lower tail of the count,
+including the effect of the prescribed logarithmic rank.
+The threshold $1-\alpha/2$ concerns that finite-scale
+problem.
+
+The factor $\log a$ is related to the way a short product of
+primes can be forced to divide an integer. For distributional
+estimates on large values of $n/\varphi(n)$, see Weingartner
+\cite{wei}. Here the extremizing set of input primes can
+itself depend on how the admissible targets are distributed
+modulo many primes. We use the relative entropy of their
+residue vector to bound this joint effect. The proof of
+(2) uses only classical prime estimates. For the sharper
+endpoint obstruction we invoke the oscillation theorem
+of Diamond and Pintz \cite{dp}.
+
+For Theorem~\ref{rough} we give the precise reductions to two
+earlier preprints. One concerns prime correlations over short
+ranges \cite{shifts}, using the theorem of Matom\"aki,
+Radziwi{\l}{\l} and Tao \cite{mrt}. The other estimates
+Fourier transforms on individual progressions after averaging
+over unit classes \cite{grids}. We identify below the limited
+inputs needed for the first two theorems separately.
+Theorem~\ref{exchange} also uses Maynard's argument
+\cite[Section 6.1]{may}. None of the distributional inputs
+used here assumes a zero hypothesis.
+
+\input{Primes.tex}
+\input{Sieve.tex}
+\input{Entropy.tex}
+\input{Density.tex}
+\input{Fixed.tex}
+\input{Quantiles.tex}
+\input{Rectangles.tex}
+\input{Verification.tex}
+\input{References.tex}

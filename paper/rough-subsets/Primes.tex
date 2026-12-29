@@ -1,0 +1,167 @@
+
+\newpage
+\head{3}{Removing the complementary prime}
+
+We set up a common calculation for Theorems
+\ref{density}--\ref{rough}. Use the forms of Theorem~\ref{rough}
+for either $w=c z$ or $w=z^\alpha$. In place of (3), let
+$\mu$ be a nonnegative measure of mass at most one on the
+parameter interval with
+\[
+ \mu(t)\ll H^{-1}(\lambda L)^r,\qquad
+ P^-(F_j(t))\ge X^\rho\quad\text{on its support}.
+ \tag{5}
+\]
+For Theorem~\ref{rough} we take uniform measure on $\T$.
+For prime inputs one can give each member of a subset
+weight $1/|\PP|$ using a larger parent set $\PP$. The
+upper bound in (5) is independent of the mass of the subset.
+Fix an index $i$, write $F=F_i$, and require
+$(n-h_i,W)=1$ and $1\le n-F(t)\le2X$ on the support.
+In the applications with short target intervals these last
+inequalities replace $F<X/2$.
+
+We estimate the mean over any set $\cE$ of eligible
+targets of size at least $X/L^{A_0}$, for fixed $A_0>0$.
+Take $Q=\lfloor L^K\rfloor$ for a sufficiently large fixed
+$K$, and put
+\[
+ g_p(n,t)=\frac{1-p\indicator_{F(t)\equiv n\bmod p}}{p-1},
+ \quad
+ Z_n(t)=\sum_{\substack{d\le Q,\ (d,W)=1\\d\ {\rm squarefree}}}
+                \gamma_d\prod_{p\mid d}g_p(n,t).
+ \tag{6}
+\]
+The coefficients lie in $[0,1]$, equal one for $Wd\le Q$
+and satisfy $\gamma_{de}\le\gamma_d$ for included divisors.
+We shall use
+\[
+ \EE_{n\in\cE}\int\lambda\tht(n-F(t))\,d\mu(t)
+           =\EE_{n\in\cE}\int Z_n(t)\,d\mu(t)+O(L^{-10}).
+ \tag{7}
+\]
+Unless a different law is specified, an expectation over
+a finite set denotes the uniform average.
+
+\nextpage{The classical input for long intervals}
+
+Let $e(u)=\exp(2\pi i u)$,
+$\Ram_q(x)=\sum_{j\bmod q}^*e(jx/q)$ with the star denoting
+reduced residues, and write
+\[
+ \lambda_Q(x)=\sum_{q\le Q}\frac{\mu_0(q)}{\varphi(q)}\Ram_q(x),
+\]
+where $\mu_0$ is the M\"obius function. On $[1,2X]$, extended
+by zero, put $v=\tht-\lambda_Q$. For every fixed $D>0$
+and $K$ sufficiently large,
+\[
+             \sup_\beta|\widehat v(\beta)|\ll_D X/L^D,
+ \qquad \widehat v(\beta)=\sum_x v(x)e(x\beta).           \tag{8}
+\]
+Indeed, within $2Q/X$ of a reduced fraction $a/q$ with
+$q\le Q$, Siegel--Walfisz and summation by parts give the
+prime sum with leading coefficient $\mu_0(q)/\varphi(q)$
+times the geometric sum at the distance from $a/q$.
+The prime divisors of $q$ cost $O(\log(2q))$, and the
+initial segment up to $\sqrt X$ can be bounded trivially.
+The matching frequency of $\lambda_Q$ gives exactly this
+main term. The others cost $O(Q^3)$ by spacing and the
+$\ell^1$ bound $Q$ for their coefficients.
+
+Outside those arcs, Dirichlet approximation with denominator
+bound $\lfloor X/Q\rfloor$ gives $Q<q\le X/Q$ and error
+at most $q^{-2}$. Vaughan's estimate \cite{vaughan} bounds
+the prime sum by
+\[
+       \ll (X/\sqrt q+X^{4/5}+\sqrt{Xq})\,L^{O(1)} .
+\]
+Removing prime powers costs $O(\sqrt X L^2)$.
+At most one model frequency has distance $<1/(2Q^2)$
+from $-\beta$. Its geometric sum costs $O(X/Q)$,
+and all others again cost $O(Q^3)$. This proves (8).
+
+\nextpage{Small moduli and short parameter intervals}
+
+Parseval and the injectivity of $F$ give
+\[
+ \sum_n\left|\int v(n-F(t))\,d\mu(t)\right|^2
+ \le\sup_\beta|\widehat v(\beta)|^2\sum_t\mu(t)^2
+ \ll X^2 L^{r-2D}/H.
+\]
+If $H\ge X/L^{O(1)}$ this proves that the replacement
+cost in (7) is acceptable by Cauchy--Schwarz over $\cE$.
+This is all the prime input needed for Theorems
+\ref{density} and \ref{sharp}, apart from Siegel--Walfisz
+and the prime number theorem.
+
+For the short-interval alternative of Theorem~\ref{rough},
+we use the unweighted version of \cite[Section 3]{shifts}.
+With $C_v(h)=\sum_x v(x)v(x+h)$ it gives
+\[
+ \sum_{|h|\le MH}|C_v(h)|\ll XMH L^{-D},\qquad
+                     MH\ge X^{8/33+\eps}.
+ \tag{9}
+\]
+Here $MH\ll X$ by the range of the forms.
+For clarity, use (9) of that paper at the complete prefix
+with $\Lambda-\lambda_Q$, adding the diagonal by the
+norm bound and replacing $\Lambda$ by $\tht$ at cost
+$O_K(X^{3/4}L^2)$ per correlation. Extend the radius from
+$\min(MH,X^{1-\delta})$ by the triangular weight argument
+on p.~12 there, taking $0<\delta<\eps/4$ small enough.
+That argument uses the nonnegative Fourier transform of
+$C_v(h)^2$. The external input for the initial radius is
+\cite[Theorem 1.3(i)]{mrt}.
+
+Expanding the square in the preceding sum over $n$ now
+bounds it by
+\[
+       \max_t\mu(t)\sum_{|h|\le MH}|C_v(h)|
+                       \ll XM L^{r-D}.
+\]
+This suffices because $M\le L^C$ and $D$ can be chosen
+after $A_0,C,r$.
+
+\nextpage{Identifying the model and treating large steps}
+
+For the preceding replacements, $\lambda\lambda_Q(n-F(t))$
+is exactly (6) with
+\[
+                 \gamma_d=\lambda
+                     \sum_{\substack{e\mid W\\ed\le Q}}1/\varphi(e).
+\]
+This follows by factoring squarefree denominators.
+The primes dividing $W$ do not divide $n-F(t)$.
+For other primes use $\Ram_p(x)=p\indicator_{p\mid x}-1$.
+The coefficients have all the stated properties since
+$\sum_{e\mid W}1/\varphi(e)=1/\lambda$.
+
+In the remaining case use the quotient estimate
+\cite[Lemma 5, p.~19]{grids}. Write $R=X/M$, and for
+units $u\bmod M$ put, with $x=u+M l$,
+\[
+ v_u(l)=\indicator_{X/2\le x\le 2X}\left(
+        \lambda\tht(x)-
+        \sum_{\substack{q\le Q\\(q,M)=1}}
+                    \frac{\mu_0(q)}{\varphi(q)}\Ram_q(x)\right).
+\]
+This case only concerns $F<X/2$. Since
+$\rad M=W\le L^{O(1)}$ and $M\le X^{2/3-\eps}$,
+the small-radical estimate in that lemma gives
+\[
+       \sup_\beta\sum_{u\bmod M}^{*}|\widehat v_u(\beta)|^2
+                   \ll \varphi(M)R^2 L^{-D}.
+\]
+The model is the one without a real character term,
+and $\varphi(M)/M=\lambda$. The constants in the quoted
+result allow $K$ sufficiently large depending on $D$.
+Rounding a cutoff in a sum over integers is immaterial.
+
+Write $n-h_i=u+M l$. Sum the squared error over $u,l$.
+Parseval for the convolution with $\mu$ gives the bound
+\[
+           \ll \varphi(M)R^2 L^{r-D}/H
+           \ll X L^{r+C-D}.
+\]
+Here $MH\ge X/L^C$. This proves (7) with $\gamma_d=1$.
+No individual bound for every unit $u$ was needed.

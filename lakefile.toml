@@ -400,3 +400,8 @@ roots = [
   "SparseTriple", "SparseSquares", "SparseEnergy", "SparseWindow",
   "SparsePrime", "SparseGate", "SparseApply", "SparseCyclic", "SparseModel"
 ]
+
+[[lean_lib]]
+name = "RoughSubsets"
+srcDir = "paper/rough-subsets/checks"
+roots = ["CrossMiddle", "CrossRect", "Envelope"]

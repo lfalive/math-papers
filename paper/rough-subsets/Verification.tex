@@ -1,0 +1,78 @@
+
+\newpage
+\head{10}{A single width and finite checks}
+
+If we can select a new pair separately for each width
+in a shorter range, a simpler argument supplies prime
+complements for all four corners. For all but $O_a(X/L^a)$
+even $n\in[X,2X]$, every integer
+\[
+                            L^5\le d\le X/L^5
+\]
+admits $\gg X^2/L^8$ successful ordered pairs with
+$p,q,x,y\in[X/8,X/4]$ and with $n-p,n-q$ also prime.
+
+Indeed let $E$ count primes $p\in[X/8,X/4]$ for which
+$n-p$ is prime. Then $E\gg X/L^2$ outside the stated
+exceptions. To see it directly from Theorem~\ref{rough},
+use $w=z/10$ and take each unit class $h\bmod W$ separately,
+with $M=W$ and all primes in this interval in that class.
+Siegel--Walfisz verifies (3) for $r=1$, with a fixed
+positive $\eta$. Increase the exceptional exponent to
+sum over $W$ classes. For any remaining target we can sum
+the estimates for the $N_W(n)$ compatible classes, giving
+\[
+              E\gg \frac{X}{L^2}\frac{W N_W(n)}{\PhiW^2}
+                      \gg X/L^2 .
+\]
+The last product is at least
+$2\prod_{p>2}(1-1/(p-1)^2)>0$ since $n$ is even.
+
+Arrange these $E$ points by quotient and remainder modulo
+$d$ in $U\asymp X/d$ rows and $d$ columns. Every rectangle
+with two rows and two columns occupied at all four corners
+gives a pair by taking a diagonal. The same bound on $E$
+is used simultaneously for all widths.
+
+\nextpage{Rectangles and reproducibility}
+
+If the row degrees are $r_j$, the number of ordered
+pairs of distinct columns with a marked common row is
+\[
+                  D=\sum_j r_j(r_j-1)\ge E^2/U-E.
+\]
+With no rectangle, $D\le d^2$, hence
+$E^2\le U(d^2+E)$. For the quantitative bound,
+sum the falling factorial of order two of the common
+row count over ordered pairs of distinct columns.
+A second Cauchy--Schwarz gives a lower bound
+\[
+                D^2/d^2-D\gg E^4/(U^2d^2)\gg X^2/L^8 ,
+\]
+since $E/U\to\infty$ and $E^2/(U d^2)\to\infty$
+uniformly in the stated range. Each ordered choice gives
+a distinct ordered diagonal, proving the assertion.
+
+\textbf{Formal checks.}
+The accompanying Lean files check the simultaneous
+quotient and remainder identity in Section~9
+(\texttt{CrossRect}) and the finite implication
+$E^2>U(d^2+E)$ forcing a rectangle (\texttt{CrossMiddle}).
+The file \texttt{Envelope} proves the abstract supremum
+and separation steps of Section~7.1 for a general penalty
+tending to zero, assuming a one-sided oscillation and
+the stated smoothing inequality. All three modules were
+recompiled and replayed in Lean 4.36.0. The six axiom
+reports use only standard Lean axioms. The analytic
+statements and quantitative counts are proved on paper.
+
+\textbf{Arithmetic checks.}
+The independent script \texttt{checks/Exact.py} uses
+integers and rational numbers. It checks 639 identities
+on dependent coordinate laws, 3,470 deletion budgets,
+635 instances of (23), 4,864 incidence arrays, and
+60,960 divisor and offset
+choices. These finite tests illustrate the arguments.
+The proofs do not use extrapolation from these examples.
+All reproduction commands are in the accompanying
+\texttt{README.md}.

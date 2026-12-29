@@ -468,6 +468,20 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses) · [GitHub push 57405638335](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `6b3b7285399fd6b0338c52b9e06eb15652bc94ff8aba0461142318431dbbf4a2`
 
+<a id="rough-subsets"></a>
+
+### [Goldbach counts in dense prime subsets at logarithmic exceptional scales](paper/rough-subsets/README.md)
+
+[稠密素数子集中的哥德巴赫表示数与对数尺度的例外集](paper/rough-subsets/README.zh.md)
+
+The first draft and the [first public preprint](paper/rough-subsets/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](paper/rough-subsets/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](paper/rough-subsets/paper.pdf) | 2026-12-30 | — | — | Theorem 1 determines the critical density sum $2-\alpha$ under prefix bounds in a growing modulus. At equality one fixed pair of sets misses more than $X/\log X$ targets infinitely often. Theorem 2 gives two terms for extreme quantiles in one class. Theorems 3 and 4 treat sifted tuples and simultaneous exchanges of remainders. Lean checks the abstract oscillation argument and finite rectangle identities.<br>定理 1 确定增长模数上前缀条件的临界密度和 $2-\alpha$。取等号时同一对固定集合可以无穷多次漏掉超过 $X/\log X$ 个目标。定理 2 给出单个余类极端分位数的两项展开。定理 3、4 处理粗糙元组和成段低位交换。Lean 核验抽象振荡判据与有限矩形论证。 |
+
 <a id="power-shifts"></a>
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](paper/power-shifts/README.md)

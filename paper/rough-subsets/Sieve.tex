@@ -1,0 +1,193 @@
+
+\newpage
+\head{4}{Sieve bounds for an arbitrary input set}
+
+Use $Y=z(\log z)^6$. Write $\EE_*$ for the product law
+under which $t\bmod p$, $w<p\le Q$, is uniform on the
+$p-r$ residues avoiding all $r$ roots, independently for
+different primes. We record two bounds. Their constants
+are uniform for (5). In every application $H\ge X^\kappa$
+for a fixed $\kappa>0$.
+
+\begin{lem}\label{sift}
+Suppose $G\ge0$ is a sum of periodic functions of squarefree
+periods at most $L^{C_1}$ with all prime factors in $(w,Q]$,
+and the sum of their sup norms is at most $L^{C_1}$.
+The summands may have either sign. For any fixed $D$,
+\[
+                  \int G\,d\mu\ll \EE_*G+O_D(L^{-D}). \tag{10}
+\]
+On the other hand the joint law induced by $\mu$ on
+$(F(t)\bmod p)_{w<p\le Y}$ has bounded density with respect
+to the product of the \emph{unrestricted} uniform measures.
+\end{lem}
+
+We prove both facts using elementary upper inclusion and
+exclusion. In a group of primes, truncate at an even order
+$m$. At a point hitting $j$ excluded primes the resulting
+sum of alternating binomial coefficients equals 1 for
+$j=0$ and $\binom{j-1}{m}$ for $j>0$. Thus it is
+nonnegative and majorizes avoidance. In the independent
+model with exclusion probabilities $r/p$, the excess over
+exact avoidance in expectation is at most
+\[
+                           (\textstyle\sum r/p)^m/m!
+\]
+by the $m$-th binomial moment. We will use this estimate
+also with a large order in a single group.
+
+\nextpage{Keeping the divisors short}
+
+Take $Z=X^\delta$ with $\delta<\rho$ sufficiently small.
+Group primes in $(Q,Z]$ by
+$(Z^{2^{-j-1}},Z^{2^{-j}}]$, $j\ge0$, intersecting with
+the required range. Use as order the least even integer
+at least $s+j$ for a fixed large $s$. The sums of reciprocals
+in the groups are bounded, and each local avoidance product
+is bounded below by a constant depending on $r$. Since
+$\sum_j C_r^{s+j+2}/(s+j)!$ converges, the product of
+the expected upper bounds is
+\[
+                     \ll_r \prod_{Q<p\le Z}(1-r/p).
+\]
+In $(w,Q]$ use a single group of even order comparable
+to $\sqrt L$. Its error in expectation saves any fixed
+power of $L$, even after multiplication by $\sup G$,
+since the sum of reciprocal primes is $O(\log L)$.
+
+On the support of $\mu$ all these upper bounds equal one.
+Their product contains squarefree divisors of size at most
+\[
+ Q^{O(\sqrt L)}Z^{\sum_{j\ge0}(s+j+1)2^{-j}}
+                    \le X^{\kappa/3}.
+\]
+For a divisor $d$ there are at most $r^{\omega(d)}$ root
+classes, where $\omega(d)$ counts distinct prime factors.
+For each class and a summand of $G$ of period $m$ the
+error on replacing the interval sum by its complete-period
+mean times $H$ is at most $2m$ times the sup norm, by
+moving along the class in steps of $d$. Thus the total
+endpoint error is $X^{\kappa/3+o(1)}$.
+The complete mean is an independent product by the Chinese
+remainder theorem. Exact avoidance in the first group
+contributes $\EE_*G$ times its local avoidance product.
+Finally
+\[
+ \prod_{w<p\le Z}(1-r/p)\asymp_{r,\delta}(\lambda L)^{-r}.
+\]
+This follows from Mertens' product formula since
+$(1-r/p)(1-1/p)^{-r}=1+O_r(p^{-2})$. By (5) this proves
+(10).
+
+\nextpage{A joint density bound on the first primes}
+
+Set $P=\prod_{w<p\le Y}p$. Then
+$P\le\exp(O(Y))=X^{o(1)}$. For a fixed residue of $F(t)$
+modulo $P$ there is just one class of $t$, since
+$(M,P)=1$. On that class use the grouped upper sieve just
+proved for the interval of primes $(Y,Z]$, with no other
+primes. The root counts for these primes do not change,
+and the length of the parameter interval becomes $H/P+O(1)$.
+We obtain an upper bound for its mass under $\mu$ of
+\[
+ \ll \frac{(\lambda L)^r}{P}\prod_{Y<p\le Z}(1-r/p)
+       + X^{-\kappa/2}\ll 1/P .
+\]
+Here $\sum_{w<p\le Y}1/p=O(1)$ in both regimes, including
+$w=z^\alpha$ for fixed $\alpha>0$. This proves the second
+part of Lemma~\ref{sift}.
+
+In particular for distinct primes $p\mid d$ all in this
+first range, and any fixed $n$,
+\[
+            \int\prod_{p\mid d}|g_p(n,t)|\,d\mu(t)
+                       \ll \prod_{p\mid d} 2/p.          \tag{11}
+\]
+Each factor has uniform mean absolute value $2/p$ when
+$F(t)$ is replaced by a free residue. The constant outside
+the product is independent of the number of factors.
+
+The distinction between the two sieve estimates is useful.
+Equation (10) tests only functions with short individual
+periods and can reach primes up to $Q$. The joint bound
+on the shorter list of primes through $Y$ applies to
+every nonnegative function on the product space. Its
+period can exceed every fixed power of $L$.
+
+\newpage
+\head{5}{Removing larger prime factors}
+
+We show that in (7) all terms of $Z_n$ with a prime factor
+above $Y$ can be removed with total error
+$O((\log z)^{-3})$. This is a statement about the mean on
+$\cE$. Write $J_n(t)$ for the part to be removed and apply
+(10) to
+\[
+                  G(t)=\big(\EE_{n\in\cE}J_n(t)\big)^2.
+\]
+There are $O(Q^2)$ terms after averaging and squaring,
+with sup norms at most one and periods dividing a least
+common multiple of two squarefree integers through $Q$.
+
+For independent $n,n'$ uniform on $\cE$ consider the
+expectation over $t$ at a single prime. For $w<p\le Q$,
+\begin{align*}
+ |\EE_*g_p(n,t)|&\ll_r p^{-2}+
+       p^{-1}\sum_{j\le r}\indicator_{p\mid n-h_i+h_j},\\
+ |\EE_*g_p(n,t)g_p(n',t)|&\ll_r p^{-2}
+                       +p^{-1}\indicator_{p\mid n-n'} .
+\end{align*}
+Indeed $F(t)\equiv n\bmod p$ is either forbidden or has
+probability $1/(p-r)$. For distinct target residues the
+two hits are disjoint. In the expansion of $G$ take
+absolute values of the local expectations and drop the
+bounds on the two denominators. Set
+\[
+ a_p=C_r\left(\frac1{p^2}+\frac{\indicator_{p\mid n-n'}}p
+    +\sum_{v=n,n'}\sum_{j\le r}
+           \frac{\indicator_{p\mid v-h_i+h_j}}p\right)
+\]
+with a sufficiently large constant, counting both targets.
+The term for at least one large prime is bounded by
+\[
+        \EE_*G\le \EE_{n,n'}
+           \prod_{w<p\le Y}(1+a_p)
+             \left(\prod_{Y<p\le Q}(1+a_p)-1\right).       \tag{12}
+\]
+
+\nextpage{Controlling even a selected set of targets}
+
+All arguments $n-h_i+h_j=n-F(t)+F_j(t)$ are positive
+and $O(X)$ in our applications. For $1\le v\le 4X$
+put $U(v)=\sum_{Y<p\le Q,\ p\mid v}1/p$.
+Expanding a product with nonnegative coefficients and
+counting multiples gives
+\[
+ \frac1X\sum_{1\le v\le4X}\exp(YU(v))
+ \le 4\prod_{Y<p\le Q}
+              \left(1+\frac{e^{Y/p}-1}{p}\right)\ll1 .
+\]
+The last bound follows from $Y\sum_{n>Y}n^{-2}\ll1$.
+Given $D>0$, except for $O_D(X/L^D)$ integers,
+$U(v)\le D/(\log z)^6$.
+
+The same bound applies to each of the finitely many
+arguments in (12) after taking absolute values and discarding
+the diagonal $n=n'$. Any specified difference occurs at
+most $|\cE|$ times. Since $|\cE|\ge X/L^{A_0}$ we can
+make the discarded probability save any prescribed power
+of $L$ by first increasing $D$. On it the full product
+costs only $z^{O_r(1)}$ by Mertens' estimate, also on
+the diagonal. Elsewhere the first product is $O(1)$,
+and the second minus one is $O((\log z)^{-6})$.
+This proves the same bound for $\EE_*G$.
+
+Using (10) and Cauchy--Schwarz with $\mu$ of mass at most
+one now gives
+\[
+                  \left|\EE_{n\in\cE}\int J_n(t)\,d\mu(t)\right|
+                          \ll(\log z)^{-3}.
+\]
+The argument is uniform in the choice of $\cE$. In
+particular we can take a set of targets selected by sorting
+the values of the count we want to bound.

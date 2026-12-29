@@ -1,0 +1,117 @@
+
+\newpage
+\head{6}{The cost of prescribing residue classes}
+
+Take any collection $I$ of primes in $(w,Y]$. Denote
+by $\pi$ the uniform product law on its residue vectors.
+Let $\omega$ have density $f$ relative to $\pi$, with
+$0\le f\le C_1$, $C_1\ge1$, and mass $s$. If $\omega_p$
+is its marginal at $p$, put
+\[
+                 x_p(u)=s-p\,\omega_p(u).
+\]
+The uniform mean of $x_p$ is zero. It satisfies
+$-C_1\le x_p\le s$ and
+\[
+                 \sum_{p\in I}\EE_\pi x_p^2
+                             \le C_1 s.                   \tag{13}
+\]
+Indeed $-x_p$ is the conditional expectation of $f-s$
+given just that coordinate. The resulting functions at
+distinct primes are orthogonal and the sum of their
+squared norms is bounded by $\EE_\pi(f-s)^2\le C_1s$.
+
+In particular take $\omega$ to be the law of
+$(F(t)\bmod p)_{p\in I}$ under $\mu$ in (5). Its density is
+bounded by Lemma~\ref{sift}, even if one first restricts to
+any event on the other coordinates and does not renormalize.
+Then
+\[
+                       \int g_p(n,t)\,d\mu(t)
+                              =\frac{x_p(n)}{p-1},
+\]
+where in this formula $\mu$ includes any restriction just
+imposed, and we evaluate a residue function on an integer
+by reduction.
+
+There are two distinct distributions here. We have
+bounded the density of the input measure. The target
+measure $\nu$, induced by $\cE$, can have a very large
+density. We will charge only its logarithm.
+
+\nextpage{An exponential moment estimate}
+
+For a probability law $\nu$ on the same product write
+\[
+ D(\nu)=\sum_u \nu(u)\log(\nu(u)/\pi(u)),
+\]
+using zero for a vanishing summand. For targets uniform
+on $\cE$ this relative entropy is bounded by
+$\log(2X/|\cE|)$, since the product of the primes in $I$
+is $X^{o(1)}$ and each residue occurs at most $2X/\prod_{p\in I}p$
+times. The bound also holds on average for the conditional
+laws on a subcollection when the other coordinates are
+revealed. Indeed the entropy is the sum of the marginal
+entropy on the revealed coordinates and the average
+conditional entropy on the rest. Both terms are nonnegative
+by Jensen's inequality.
+
+For any functions $y_p$ of one coordinate with uniform
+mean zero, upper bound $1$, and uniform variance $v_p$,
+and any $\xi>0$, one has
+\[
+ \xi\sum_{p\in I}\frac{\EE_\nu y_p}{p-1}
+        \le D(\nu)+\sum_{p\in I}\log(1+v_p e^{\xi/(p-1)}).
+ \tag{14}
+\]
+To see this, for $G=\xi\sum y_p/(p-1)$ apply Jensen's
+inequality to $e^G\pi/\nu$ on the support of $\nu$.
+This gives $\EE_\nu G\le D(\nu)+\log\EE_\pi e^G$.
+Independence under $\pi$ splits the last term. For $h>0$
+and $u\le1$,
+\[
+ e^{hu}-1-hu
+    =h^2u^2\int_0^1(1-v)e^{huv}\,dv
+    \le u^2(e^h-1-h).
+\]
+This proves (14), with no need for a lower bound on $y_p$.
+That one-sided feature allows the input set to be arbitrarily
+small in Section~7.
+
+\nextpage{Selecting the range of primes}
+
+For $T>1$ and $\ell>0$, put $\xi=(T-1)\ell$,
+$N_I(T)=\#\{p\in I:p\le T\}$ and $V=\sum_{p\in I}v_p$.
+A useful form of (14) is
+\[
+ \boxed{\quad
+ \sum_{p\in I}\frac{\EE_\nu y_p}{p-1}
+ \le \sum_{\substack{p\in I\\p\le T}}\frac1{p-1}
+             +\frac{D(\nu)-N_I(T)\ell+e^\ell V}
+                         {(T-1)\ell}.\quad}             \tag{15}
+\]
+In fact if $h=\xi/(p-1)\ge\ell$, then
+$\log(1+v_p e^h)\le h-\ell+\log(1+v_p e^\ell)$.
+The remaining primes satisfy $h<\ell$. Finish with
+$\log(1+u)\le u$.
+
+The subtraction of $N_I(T)\ell$ is important.
+For $|\cE|$ near $X/L^a$ we have an entropy budget of
+about $a z$. In both applications $N_I(T)\ell$ cancels
+that budget to first order. With $w=c z$ the remaining
+term in (15) predicts precisely the gain from allowing
+multiple classes at each prime.
+
+We use the prime number theorem with errors smaller than
+any fixed inverse power of the logarithm, and partial
+summation. In particular for $v>u\to\infty$, uniformly
+in $v$, and for any fixed $D>0$,
+\begin{align*}
+ \sum_{u<p\le v}\frac1{p-1}
+        &=\log\frac{\log v}{\log u}+O_D((\log u)^{-D}),\\
+ \prod_{u<p\le v}(1-1/p)^{-1}
+        &=\frac{\log v}{\log u}
+                  (1+O_D((\log u)^{-D})).
+\end{align*}
+These estimates also follow by expanding the logarithm
+of the product and absorbing $O(1/u)$.

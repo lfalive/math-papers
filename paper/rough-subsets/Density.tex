@@ -1,0 +1,415 @@
+
+\newpage
+\head{7}{The critical density and the first correction}
+
+We prove Theorem~\ref{density}. In this section put
+\[
+ w=z^\alpha,\quad b=\log z,\quad \delta=b^{-3},\qquad
+ U=\frac1\alpha\left(1+\frac{\log a}b\right),
+ \quad E_b=\frac{(\log b)^2}{b^2}.
+\]
+We start with a one-sided estimate for a set of deleted
+primes. Take $X-\delta X\le t_0\le2X$ and a unit $h\bmod W$.
+Let $\PP$ consist of all primes in this class in
+$[2\delta X,t_0]$. Take $\U\subseteq\PP$ of proportion
+$m=|\U|/|\PP|$. Suppose
+\begin{align*}
+ &\cE\subseteq [X,2X]\cap[t_0+\delta X,t_0+2\delta X],\\
+ &(n-h,W)=1\quad(n\in\cE),\qquad
+                  |\cE|\ge X/(3W b^3 L^a).
+\end{align*}
+Then
+\[
+ \EE_{n\in\cE}\frac{\lambda}{|\PP|}
+       \sum_{p\in\U}\tht(n-p)\le mU+O(E_b).               \tag{16}
+\]
+
+Indeed write the prime variable as $F(t)=Wt+h$
+on the full parameter interval. Give each member of
+$\U$ mass $1/|\PP|$. Siegel--Walfisz yields
+\[
+       |\PP|=\frac{t_0}{\PhiW L}(1+O(\delta)).
+\]
+All inputs exceed $X^{1/2}$ for large $X$, so (5) holds
+for $r=1$, $H\asymp X/W$. We may use (7) and Section~5
+since $W=L^{o(1)}$. The new feature here is that the sum
+of reciprocal primes in $(w,Y]$ does not tend to zero.
+
+\nextpage{A product and a linear term}
+
+Put $y_0=z/b^3$ and $I=\{p:y_0<p\le Y\}$. For large $X$
+we have $y_0>w$. The low primes $w<p\le y_0$ give
+\[
+ K_0=\prod_{w<p\le y_0}(1-1/p)^{-1}
+             =\frac{b-3\log b}{\alpha b}+O(b^{-3}).
+\]
+All terms using at least two primes in $I$ contribute
+$O(E_b)$ in absolute value, by (11) and
+\[
+ \prod_{w<p\le Y}(1+2/p)\ll1,\qquad
+             \sum_{p\in I}1/p\ll(\log b)/b.
+\]
+The full product of the low primes times $WY$ is
+$L^{o(1)}$. Thus every term using low primes and at most
+one prime in $I$ has $\gamma_d=1$. For the low part,
+\[
+ \prod_{w<p\le y_0}(1+g_p(n,t))
+   =K_0\indicator_{\{F(t)\not\equiv n\bmod p
+                         \text{ for every low }p\}} .
+\]
+Condition on the low coordinates of $n$. Restrict the
+input measure to the displayed avoidance event. The new
+mass $s$ is at most $m$, and the measure on the remaining
+coordinates has density at most $C_1$. Denote the conditional
+target law there by $\nu$.
+
+After factoring out $K_0$, the conditional mean of the
+retained terms is exactly
+\[
+                       s+\sum_{p\in I}
+                                  \frac{\EE_\nu x_p}{p-1}.
+\]
+Here $x_p$ uses the restricted mass $s$ from Section~6.
+We have made no assertion of independence for either the
+original input primes or the actual targets.
+
+\nextpage{Paying for a small deletion}
+
+If $m=0$ the claim is immediate. Otherwise use (15)
+with $y_p=x_p/m$, $T=a z$, and $\ell=b-\log b$.
+The upper bound $y_p\le1$ holds since $s\le m$.
+Equation (13) gives $V\le C_1/m$. The factor $m$
+is restored outside (15), cancelling this loss.
+For the conditional entropy and the number of primes,
+\[
+ \EE D(\nu)\le a z+O(w+\log b),\qquad
+ N_I(T)=\frac{a z}b+O(z/b^2).
+\]
+The expectation here averages over all low coordinates.
+It follows that
+\[
+ \frac{m\EE D(\nu)-mN_I(T)\ell+C_1 e^\ell}
+          {(T-1)\ell}\ll\frac{\log b}{b^2}.
+\]
+We used $w=z^\alpha=o(z/b)$.
+This estimate holds uniformly down to the smallest
+nonempty $\U$. The required upper bound is therefore
+\begin{align*}
+ &K_0 m\left(1+\sum_{y_0<p\le a z}\frac1{p-1}\right)
+                                                 +O(E_b)\\
+ &\quad=\frac{m(b-3\log b)}{\alpha b}
+        \left(1+\log\frac{b+\log a}{b-3\log b}\right)+O(E_b)\\
+ &\quad=mU+O(E_b).
+\end{align*}
+This proves (16).
+
+To use the estimate twice for a Goldbach count, we also
+need a lower bound when the original set is left intact.
+The linear and higher corrections in the model then have
+a particularly simple sign structure.
+
+\nextpage{The full parent set}
+
+For $\PP'$ obtained by trimming the upper endpoint of
+$\PP$ to $t_0-\delta X$, we have
+\[
+        \EE_{n\in\cE}\frac{\lambda}{|\PP|}
+             \sum_{p\in\PP'}\tht(n-p)\ge1-O(\delta).     \tag{17}
+\]
+To see this apply (7) without removing any denominators,
+using the uniform probability on $\PP'$. The ratio
+$|\PP'|/|\PP|=1+O(\delta)$ can be restored at the end.
+For any fixed $n$ and each $d$ in (6), Siegel--Walfisz
+for the modulus $Wd$ gives
+\[
+ \EE_{p\in\PP'}\prod_{\ell\mid d}
+      \frac{1-\ell\indicator_{p\equiv n\bmod\ell}}{\ell-1}
+      =\prod_{\ell\mid d} b_\ell(n)+O(L^{-K-12}),
+\]
+where $\ell$ runs over prime divisors and
+\[
+ b_\ell(n)=
+ \begin{cases}
+    1/(\ell-1),&\ell\mid n,\\
+    -1/(\ell-1)^2,&\ell\nmid n .
+ \end{cases}
+\]
+Indeed the residues are uniformly distributed among units
+up to the stated error, with room to sum over the
+$O(L^K)$ classes by choosing the saving in Siegel--Walfisz
+sufficiently large.
+
+The subtotal with $d\mid n$ is positive and at least one.
+The absolute size of all remaining terms is at most that
+subtotal times
+\[
+                  \prod_{\ell>w}(1+1/(\ell-1)^2)-1\ll1/w,
+\]
+by $\gamma_{de}\le\gamma_d$ and separation of the prime
+factors dividing $n$. This proves (17) since $1/w=o(\delta)$.
+In (16) and (17) we may replace $\tht(n-p)$ by $L$ times
+the prime indicator at relative cost $O(\log b/L)$,
+as $n-p\ge\delta X$.
+
+\nextpage{Deleting from both sides}
+
+Take $k$ targets with the smallest normalized counts.
+Split $[X,2X]$ into at most $2/\delta$ cells of length
+$\delta X$ or less, and split them again modulo $W$.
+One part $\cE$ satisfies the required size and interval
+conditions for some $t_0$. Write $e$ for its common class.
+For each unit $h$ with $e-h$ also a unit, start with
+$p\in\PP'$ and $q=n-p$ prime. Both lie in $[2\delta X,t_0]$.
+
+By (1) at $\max(t_0,X)$, and Siegel--Walfisz, the missing
+proportions in the corresponding parent sets for $p,q$
+are at most $1-\eta_i+O(\delta)$. The omitted short initial
+part and the possible extension of $t_0$ to $X$ cost
+$O(\delta)$ of the counts. Subtract deleted pairs at each
+endpoint separately, enlarging to the full parent interval
+in each subtraction. Equations (16) and (17) give an
+average lower bound for this class of
+\[
+ \frac{t_0 W}{\PhiW^2 L^2}
+               \big(1-(2-\eta_1-\eta_2)U-O(E_b)\big).
+\]
+The error terms are uniform in $h$ and in $\cE$.
+The number of such classes is
+$N_W(e)=\prod_{p\le w}(p-|\{0,e\bmod p\}|)$, so
+$W N_W(e)/\PhiW^2=\Sg_w(n)$ on the whole cell.
+
+Use $n/t_0=1+O(\delta)$ and the nonnegativity of counts.
+The average of $Z(n)$ on $\cE$ is at least
+\[
+                  \max(0,1-(2-\eta_1-\eta_2)U)-O(E_b).
+\]
+Since every member is among the $k$ smallest this proves
+the lower bound in (2).
+
+\nextpage{A compatible set of residues}
+
+For the reverse inequality choose
+\[
+ y=(a-1/b)z,\qquad P=\prod_{w<p\le y}p.
+\]
+By the prime number theorem $WP\le L^{a-1/(2b)}$
+for large $X$. Among the units modulo $P$ set
+$C=\{u:(2-u,P)=1\}$. Its relative size and the inverse
+unit density satisfy
+\begin{align*}
+ \frac{|C|}{\varphi(P)}
+    &=\prod_{w<p\le y}(1-1/(p-1))=1/U+O(b^{-2}),\\
+ \frac{P}{\varphi(P)}
+    &=U+O(b^{-2}).
+\end{align*}
+Indeed the product of these two quantities is
+$1+O(1/w)$, and $\log y=b+\log a+O(1/b)$.
+
+On side $i$ allow the deletion of
+$\max(0,\lfloor(1-\eta_i-\delta)\varphi(P)\rfloor)$
+unit classes. To remove a possible pair $(u,2-u)$ for
+$n\equiv2\bmod P$ we may delete $u$ on side one or
+$2-u$ on side two. Cover as many distinct compatible $u$
+as possible by first using one budget, then the other.
+The set $C'$ of surviving ordered first classes has size
+\[
+              \frac{|C'|}{\varphi(P)}
+           =\max(0,1/U-2+\eta_1+\eta_2)+O(b^{-2}).       \tag{18}
+\]
+
+When requiring identical sets, the involution $u\mapsto2-u$
+has the single fixed point $1$ on $C$. If there is any
+budget, delete this class and then one endpoint per two-cycle
+until the budget or the cycles run out. One deletion then
+usually removes two ordered first classes. The rounding
+loss from the fixed point is at most one class, leaving
+(18) unchanged.
+
+\nextpage{Keeping the density and attaining zero}
+
+Use all primes up to $2X$ in the retained unit classes
+modulo $P$. On sides with $\eta_i<1$ omit also all prime
+divisors of $WP$. On a side with $\eta_i=1$ use every
+prime. When just one side has density one, additionally
+exclude on the other side each class $2-p\bmod P$ for
+$p\mid WP$. This costs at most $\pi(y)$ classes, which is
+$o(\delta\varphi(P))$. Interpret $C'$ after these extra
+deletions. Siegel--Walfisz modulo $WP$ gives (1) on every
+required prefix, since on each side of density less than
+one the reserve $\delta$ absorbs all the errors.
+This applies separately in each unit class modulo $W$
+by the Chinese remainder theorem.
+
+Consider the targets
+\[
+              \mathcal N=\{X\le n\le X+\delta X:
+                                      n\equiv2\bmod WP\}.
+\]
+They are even, and
+$|\mathcal N|\sim\delta X/(WP)\gg k/\delta$.
+For any representation with both primes coprime to $WP$,
+the first prime must belong to a class in $C'$.
+When at least one side has density below one,
+representations involving prime divisors of $WP$ were
+excluded as well.
+
+If $\eta_1+\eta_2<2-\alpha$ the two deletion budgets
+together exceed $|C|$ by a positive proportion of $\varphi(P)$.
+At equality of the sum and $a>1$ the excess is at least
+a constant times $\varphi(P)/b$ for large $X$, since
+$1/U=\alpha-\alpha\log a/b+O(b^{-2})$.
+Thus $C'$ is empty in both cases, including for identical
+sets if required, and all members of $\mathcal N$ are missed.
+
+\nextpage{Averaging the surviving pairs}
+
+In general take a compatible ordered pair of reduced
+classes modulo $WP$. The number of pairs of primes in
+them whose sum belongs to $\mathcal N$ is at most
+\[
+       (1+O(\delta))\frac{\delta X^2}
+                                 {\varphi(WP)^2 L^2}.
+\]
+In fact sum over $p\le X+\delta X$, then over
+$q\in[X-p,X+\delta X-p]$. In the portion above $X/L^6$
+one may replace $1/\log t$ by $L^{-1}(1+O(z/L))$
+in the prime number theorem in progressions. The part
+below this cutoff costs $O(X/(\varphi(WP)L^7))$ in each
+single prime count, by Siegel--Walfisz at the cutoff.
+The absolute error in a difference of counts can save
+as many powers of $L$ as needed. These estimates give
+the bound uniformly even when the inner interval crosses
+zero.
+
+There are at most $N_W(2)|C'|$ compatible ordered pairs
+of classes. Prime divisors of $WP$, if still present, add
+at most $2\pi(y)$ representations per target, negligible
+on normalizing. Dividing the bound by $|\mathcal N|$
+and using $\Sg_w(2)=W N_W(2)/\PhiW^2$ gives
+\begin{align*}
+ \EE_{\mathcal N}Z(n)
+ &\le \frac{|C'|}{\varphi(P)}\frac{P}{\varphi(P)}+O(\delta)\\
+ &\le \max(0,1-(2-\eta_1-\eta_2)U)+O(b^{-2}).
+\end{align*}
+The $k$-th smallest value on all even targets is at most
+this average divided by $1-k/|\mathcal N|$. This costs
+only $O(\delta)$ and finishes the proof of (2).
+The additional assertion at the endpoint will use a
+different choice of the two cutoffs.
+
+\newpage
+\head{7.1}{The endpoint via oscillation}
+\label{endpoint}
+
+With Euler's constant $\gamma$ write
+\[
+ M(t)=\prod_{p\le t}(1-1/p)^{-1},\quad
+ D(t)=\log M(t)-\gamma-\log\log t,\quad
+                     f(t)=\frac1{\sqrt t\log t}.
+\]
+By Diamond and Pintz \cite[Theorem 1.1 and (2.1)]{dp},
+$-D(t)/f(t)$ is unbounded above. It is important to
+compare the value at the lower cutoff with a weighted
+average at the upper one. A sign change alone would give
+no such comparison.
+
+For a parameter $C\to\infty$ let
+\[
+            S_C=\sup_{t\ge2}(-D(t)-C f(t))>0.
+\]
+This is finite since $D(t)\to0$. Choose $w_*$ with
+\[
+                 D(w_*)\le -S_C-\tfrac9{10}C f(w_*).
+\]
+Indeed for fixed $C$ the values near the supremum come
+from a bounded interval, where $f$ is bounded away
+from zero. Also $w_*\to\infty$ since $C f$ tends uniformly
+to infinity on every fixed compact interval.
+
+Choose $X$ to be the first power of two at least
+$\exp(\exp(w_*^{1/\alpha}))$. Then $z=\log\log X$
+satisfies $w=z^\alpha=w_*+o(1)$. This perturbation
+crosses at most one prime and costs $O(1/w_*)$ in $D$.
+We have obtained
+\[
+ D(w)\le -S_C-\tfrac45 C f(w),\qquad
+ D(t)\ge -S_C-C f(t)\quad(t\ge2).                         \tag{19}
+\]
+We now compare to the product at a cutoff chosen according
+to the size of the modulus.
+
+\nextpage{The two cutoffs}
+
+Fix $K_1>0$. Take $y$ to be the last prime with
+\[
+                 \Theta(y)\le z-(K_1+2)z^{1-\alpha/2}.
+\]
+Then $y\sim z$ by the prime number theorem and the gap
+in this inequality is $O(\log z)$, since the next prime
+is at most $2y$.
+
+Partial summation gives
+\[
+ \Theta(y)=y+y\log y\,D(y)
+               -\int_2^y(\log t+1)D(t)\,dt+O(\log y).
+\]
+In fact integrate $t\log t$ against $dD(t)$. The primes
+contribute $\Theta(y)+O(\sum_{p\le y}\log p/p)$ and the
+smooth term contributes $-y+O(1)$. By concavity of
+$\log\log t$ we obtain
+\begin{align*}
+ \log M(y)-\gamma-\log\log z
+ &\ge D(y)-\frac{z-y}{y\log y}\\
+ &=\frac{\Theta(y)-z+\int_2^y(\log t+1)D(t)\,dt}
+               {y\log y}+O(1/y)\\
+ &\ge -S_C-O_\alpha((K_1+2) f(w)+C f(y)).
+\end{align*}
+Here (19) bounds the integral below by
+$-S_C y\log y-O(C\sqrt y)$. Since $f(y)=o(f(w))$
+and $K_1$ is fixed, subtracting from (19) yields
+\[
+           \log\frac{M(w)}{M(y)}
+             \le \log\alpha-\tfrac12 C f(w)
+\]
+for large $C$. We used $\log w=\alpha\log z$ exactly.
+In particular $C f(w)\to0$ by (19) and $D(w)\to0$.
+
+\nextpage{More than a logarithmic share of misses}
+
+Take $P=\prod_{w+1<p\le y}p$ and use the compatible set
+of p.~25. The new lower cutoff costs at most $O(1/w)$ in
+the logarithm, as we omit at most one prime. Thus
+\[
+ \prod_{w+1<p\le y}(1-1/(p-1))
+     \le \frac{\varphi(P)}P
+     \le \alpha\left(1-\tfrac14 C f(w)\right).
+\]
+Increase every density strictly below one by $K_1 f(w)$.
+Use the budgets on p.~25 with these increased densities
+and a reserve of $w^{-1}$ in place of $\delta$. Since
+$\eta_1+\eta_2=2-\alpha$, the total budget relative to
+the units is at least
+\[
+              \alpha-2K_1 f(w)-2/w-2/\varphi(P).
+\]
+It exceeds the compatible proportion by more than
+$1/\varphi(P)$ for large $C$. This also handles the
+fixed point in the identical-set case. The extra exclusions
+involving prime divisors of $WP$ again fit inside the
+reserve, since $\pi(y)/\varphi(P)=o(1/w)$.
+Siegel--Walfisz applies as $WP\le L$, and its relative
+error can be made $o(1/w)$.
+
+The deleted classes modulo $P$ are the same for all
+classes modulo $W$. Every even target congruent to $2$
+modulo $P$ is missed, with no prescription modulo $W$.
+Since $P$ is odd the number of such targets in $[X,2X]$
+is
+\[
+    \frac{X}{2P}+O(1)
+       \ge \frac X L\exp\big(\Theta(w)+K_1 z^{1-\alpha/2}\big)
+\]
+for large $X$, by $\log P=\Theta(y)-\Theta(w)$ and
+our choice of $y$. This proves the finite-set endpoint
+assertion of Theorem~\ref{density}. We next strengthen
+the construction by making the sets fixed.

@@ -278,7 +278,10 @@ roots = [
 [[lean_lib]]
 name = "SingerSelections"
 srcDir = "paper/sidon-pairs/lean"
-roots = ["SingerBudget", "SingerLabels", "SingerProjection"]
+roots = [
+  "SingerBudget", "SingerLabels", "SingerProjection",
+  "CarryElim", "CarrySplit", "CarryTrace", "CarryClasses", "CarryCyclic"
+]
 
 [[lean_lib]]
 name = "FiniteLists"

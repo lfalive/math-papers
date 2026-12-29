@@ -1,12 +1,32 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
 给定互异整数 $t_1,\ldots,t_k$，第 $i$ 行从候选表 $A_i$ 中选出 $x_i$，同时取 $x_i$ 和 $t_i-x_i$。要求全部 $2k$ 个端点互异，任意两个端点的和都能唯一确定这两个位置。允许一个端点重复相加，也要检查跨列的和。例如选 $(1,10)$ 和 $(3,12)$ 时，两列各自都满足 Sidon 条件，但 $1+12=3+10$，整组不合格。
 
 ## 任意指定目标
+
+**第八版新增，2026 年 12 月 30 日。** [定理 11](paper.pdf#page=82) 处理至多 $k$ 个互异目标，不预先固定数对。对充分大的 $k$，每张表有
+
+$$
+k^{48/17}\exp(C\sqrt{\log k})
+$$
+
+个互异整数即足够。与定理 10 相比，幂指数降低 $1/102$。两者都没有给出显式起点。把这一结论用于素数配对，仍需逐行证明有足够多的合法素数对。
+
+[补充材料 C](Carry.tex) 初稿写于 12 月 29 日。它对不同的行设定不同舍入误差。两个同型和的标签出现非零进位时，四个位置都必须来自放宽误差的行。[引理 12](paper.pdf#page=83) 给出两项明确的排除条件，满足条件时，同一混合进位至多对应十二个平移。再用[部分 Freiman 映射的矩估计](https://github.com/lfalive/math-papers/blob/bc2045b8911a7d44a4bd115373b2452c06c3df78/paper/freiman-lists/paper.pdf#page=17)，分别在两列独立检验余下的可能性。
+
+### 十二平移引理的核验
+
+[消元](lean/CarryElim.lean)、[Frobenius 坐标](lean/CarrySplit.lean)、[迹](lean/CarryTrace.lean)、[射影类](lean/CarryClasses.lean) 和[循环群构造](lean/CarryCyclic.lean) 在 Lean 中对任意素数证明引理 12，最终定理是 `SingerCarry.singer_carry`。[复核脚本](checks/ReplayCarry.py) 检查 20 项公理依赖。第 C4–C8 页的两个随机映射、例外行计数及定理 11 的收尾为纸笔证明。
+
+~~~sh
+lake env python -B paper/sidon-pairs/checks/ReplayCarry.py --replay
+~~~
+
+### 允许预先固定数对的情形
 
 **2026 年 12 月 27 日第五版新增。** [定理 10](paper.pdf#page=30)处理充分大的 $k$ 和一批至多 $k$ 个互异目标。令 $L=\log k$。没有固定行时，每表只需 $m_0=\lceil C k^{17/6}L^{1/6}\rceil$ 个不同整数。无需直径、能量或差重数限制，常数 $C$ 和起点尚未具体给出。
 

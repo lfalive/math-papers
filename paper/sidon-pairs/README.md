@@ -1,12 +1,32 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
 Given distinct integers $t_1,\ldots,t_k$, choose $x_i$ from the prescribed list $A_i$ and take the pair $(x_i,t_i-x_i)$. All $2k$ endpoints must be distinct, and their unordered two-term sums must all be different. This includes doubles and sums between columns. For example, $(1,10)$ and $(3,12)$ fail because $1+12=3+10$.
 
 ## Arbitrary targets
+
+**New in v8, 30 December 2026.** [Theorem 11](paper.pdf#page=82) treats a batch of at most $k$ distinct targets with no fixed pair. For sufficiently large $k$ each list need only contain
+
+$$
+k^{48/17}\exp(C\sqrt{\log k})
+$$
+
+distinct integers. The power drops by $1/102$ from Theorem 10. Both results are asymptotic. The new theorem gives a sufficient list size, leaving the supply of prime pairs in individual rows open.
+
+[Supplement C](Carry.tex), drafted on 29 December, varies the rounding tolerance across the rows. A nonzero discrepancy between sums of the same type must involve four positions with widened tolerance. [Lemma 12](paper.pdf#page=83) bounds the number of shifts realizing a given mixed discrepancy by twelve under two explicit exclusions. Independent maps in the two columns then test the remaining possibilities using [the moment bound for partial Freiman maps](https://github.com/lfalive/math-papers/blob/bc2045b8911a7d44a4bd115373b2452c06c3df78/paper/freiman-lists/paper.pdf#page=17).
+
+### Checking the twelve-shift lemma
+
+[Elimination](lean/CarryElim.lean), [Frobenius coordinates](lean/CarrySplit.lean), [trace](lean/CarryTrace.lean), [projective classes](lean/CarryClasses.lean) and [the cyclic construction](lean/CarryCyclic.lean) prove Lemma 12 in Lean for every prime. The final theorem is `SingerCarry.singer_carry`. The [replay](checks/ReplayCarry.py) checks 20 axiom reports. The two random maps, counts of excluded rows and completion of Theorem 11 on pages C4–C8 have paper proofs.
+
+~~~sh
+lake env python -B paper/sidon-pairs/checks/ReplayCarry.py --replay
+~~~
+
+### Allowing fixed pairs
 
 **New in v5, 27 December 2026.** [Theorem 10](paper.pdf#page=30) treats one batch of at most $k$ rows with distinct targets, for sufficiently large $k$. Put $L=\log k$. Without fixed rows, $m_0=\lceil C k^{17/6}L^{1/6}\rceil$ entries per list suffice. No bounds on diameter, energy or difference multiplicity are needed. The constant $C$ and starting point are not explicit.
 

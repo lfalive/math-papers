@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE COMBINATORICS \enspace / \enspace PRESCRIBED SUMS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v7 \enspace / \enspace 27 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v8 \enspace / \enspace 30 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -30,18 +30,18 @@
 \begin{document}
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Sidon selections of pairs with prescribed sums\par}
 \medskip
-{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First posted 19 December 2026}\enspace / \enspace Revised 27 December 2026 (v7)}
+{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf}{First preprint 19 December 2026}\enspace / \enspace Revised 30 December 2026 (v8)}
 \medskip
 
 \textbf{Abstract.}
 Given distinct integers $t_1,\ldots,t_k$, choose $x_i$ from a prescribed
 list so that the $2k$ entries $x_i,t_i-x_i$ are jointly Sidon,
 including mixed sums and doubles. For arbitrary lists we prove that
-$Ck^{17/6}(\log k)^{1/6}$ choices per row suffice for large $k$.
-The same threshold allows $k^{2/3}(\log k)^{1/3}$ compatible fixed
-pairs. We use a Singer difference set and opposite translations
-on one circle to control the list sizes. Two exponential potentials
-bound the effect of the exceptional rows.
+$k^{48/17}\exp(C\sqrt{\log k})$ entries per row suffice for large $k$.
+We use a bound of twelve on the number of shifts producing a
+specified mixed discrepancy in a Singer difference set. Two partial
+Freiman maps control rounding errors. With up to $k^{2/3}(\log k)^{1/3}$
+compatible fixed pairs, $Ck^{17/6}(\log k)^{1/6}$ entries suffice.
 For simultaneous selection on the cliques of a graph we give a
 separate criterion using additive energy, difference counts and a
 matching theorem of Delcourt and Postle. For lists with bounded
@@ -86,8 +86,8 @@ so Cauchy--Schwarz gives $s^2b^2\le(L+b)(sb+b(b-1))$.
 Take $b=\lceil s^{3/2}\rceil$. If every listed entry must be the
 smaller endpoint, use the same lists with $t_i=2m+i$. The same
 argument in $[1,2m+k]$ gives $m\ge2k^2-O(k^{3/2})$.
-This leaves a gap to the $Ck^{17/6}(\log k)^{1/6}$ bound in
-Theorem~\ref{singer} (Section~21).
+A gap remains to the $k^{48/17}\exp(C\sqrt{\log k})$ bound in
+Theorem~\ref{carrybound} (Supplement C, page~\pageref{carrybound}).
 
 \newpage\phead{2}{A criterion for almost full use of every list}
 
@@ -1326,4 +1326,5 @@ infrastructure in Lean 4}}, arXiv:2605.03274v2 (2026).
 
 \end{thebibliography}
 \input{finite/checks/PairBounds}
+\input{Carry}
 \end{document}

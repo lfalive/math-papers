@@ -1,0 +1,402 @@
+\restoregeometry
+\begingroup
+\renewcommand{\thepage}{C\arabic{page}}
+\setcounter{page}{1}
+\fancyhead[L]{\small\sffamily\color{sea}PRESCRIBED SUMS \enspace / \enspace MIXED SUMS}
+\newcommand{\carryhead}[2]{\phantomsection\pdfbookmark[1]{C#1. #2}{carry-#1}\phead{C#1}{#2}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\pdfbookmark[0]{Supplement C. Mixed sums}{carry}
+\carryhead{1}{A smaller exponent for arbitrary lists}
+
+\begin{thm}\label{carrybound}
+There is an absolute constant $C$ with the following property for all
+sufficiently large $k$. Take at most $k$ rows with distinct integer
+targets $t_i$ and lists $A_i\subset\Z$, each of size at least
+\[
+                   k^{48/17}\exp(C\sqrt{\log k}).
+\]
+One can choose $x_i\in A_i$ so that the endpoints $x_i$ and
+$y_i=t_i-x_i$ are all distinct and jointly Sidon.
+\end{thm}
+
+The lists can overlap arbitrarily. No pair is fixed in advance.
+Compared with Theorem~\ref{singer} at $b=0$, the power drops by
+$17/6-48/17=1/102$. Theorem~\ref{singer} still handles compatible fixed pairs.
+For representations by primes this result
+requires this many choices in each row. It gives neither a lower bound
+on their number nor an explicit starting point.
+
+\textbf{Where the saving comes from.}
+The projection of Section~23 accepts both endpoints within $1/4$
+of their labels. This makes equal sums easy to recognize, but some
+rows have very little chance of passing the test. We widen the arcs
+on precisely those rows and narrow them on the others. The only
+new ambiguity between sums of the same type is a discrepancy of
+one in either direction, with all four positions on widened arcs.
+
+We also drop the two growing auxiliary factors in Section~22.
+Instead we use an independent partial Freiman map on each column.
+Each map tests even a prescribed sum involving unknown inputs.
+For a mixed sum against a mixed sum the two tests save a factor
+of order $h^2$. A geometric bound on the number of possible shifts
+saves a further factor of order $k^2h^2$. Together these gains
+allow a larger $h$ in the list size $O(k^3/h)$.
+
+\textbf{Balancing the two losses.}
+If the fraction of widened rows is of order $\delta$, the expected
+number of exceptional rows we can afford is $O(k/h)$. The mixed
+comparisons just described cost $O(k^4\delta^4/(k^2h^4))$. This
+suggests $\delta^4=h^3/k$. In the smallest lists the projection
+then leaves order $k\delta/h^3$ entries in expectation. We need
+this to exceed $h^2$ by a factor exponential in $\sqrt{\log k}$
+for the two column tests. The ratio
+\[
+                 \frac{k\delta}{h^5}
+                   =\left(\frac{k^3}{h^{17}}\right)^{1/4}
+\]
+explains why we choose $h$ slightly below $k^{3/17}$.
+
+The proof uses Lemma~\ref{twelve} on pages C2--C3, the two properties
+on C4 and the projection on C5. Pages C6--C7 bound the number of
+exceptional rows. Page C8 applies the selection argument of
+Sections~26--28.
+
+\newpage\carryhead{2}{Twelve possible shifts}
+
+\begin{lem}\label{twelve}
+Let $p$ be prime and $n=p^2+p+1$. There is a set $P\subset C_n$
+of size $p+1$ representing each nonzero residue uniquely as an
+ordered difference, with the following additional property.
+Fix $d_i,d_j,d_u,d_v,e\in C_n$, with repetitions allowed, subject to
+\begin{equation}\label{offdiag}
+                  d_i-d_u\ne e,\qquad d_j-d_v\ne e.
+\end{equation}
+For $V$ distinct from the four $d$'s write $d_\nu-V=a_\nu-b_\nu$
+with $a_\nu,b_\nu\in P$. At most twelve $V$ satisfy
+\begin{equation}\label{mixed}
+                   a_i-b_j-a_u+b_v=e .
+\end{equation}
+\end{lem}
+
+The exclusions matter. For instance let $d_i=d_j$, $d_u=d_v$
+and $e=d_i-d_u\ne0$. In this case the left side of
+\eqref{mixed} is $(d_i-V)-(d_u-V)$, so every one of the $n-2$
+admissible shifts works. In the application $e$ will be $1$ or
+$-1$ and we can first discard rows with a difference of either kind.
+
+\textbf{Proof.}
+Use the cyclic quotient $K^\times/\F_p^\times$ of Section~22,
+with $K=\F_{p^3}$. Choose the plane $\Tr(z)=z+z^p+z^{p^2}=0$.
+The trace is a nonzero linear map to $\F_p$, since its polynomial
+has degree $p^2<|K|$. The point set of this plane has the required
+difference property by Section~22.
+
+Take representatives $H_\nu,E,T\in K^\times$ of $d_\nu,e,V$.
+Set $w_\nu=T/H_\nu$ and
+\[
+             A_\nu=w_\nu^p-w_\nu^{p^2},\qquad
+             B_\nu=w_\nu A_\nu .
+\]
+Both are nonzero since $w_\nu$ is nonscalar. The trace of $A_\nu$
+vanishes by cyclic permutation. The terms in the trace of
+$w_\nu^{1+p}-w_\nu^{1+p^2}$ also cancel in pairs. Thus $A_\nu,B_\nu$
+represent $a_\nu,b_\nu$ by uniqueness and $A_\nu/B_\nu=H_\nu/T$.
+
+Substitution in \eqref{mixed} gives
+\[
+      \frac{A_iA_v}{A_jA_u}\in G\F_p^\times,
+       \qquad G=\frac{E H_v}{H_j}.
+\]
+The classical difference property alone decodes one pair. Here the
+same unknown $T$ enters four pairs. We compare the ratio with its
+two Frobenius conjugates and eliminate one coordinate.
+
+\newpage\carryhead{3}{Eliminating a Frobenius coordinate}
+
+Put $x_\nu=H_\nu$, $y_\nu=H_\nu^p$, $z_\nu=H_\nu^{p^2}$.
+Write $r=T^{p^2}/T^p$, $s=T/T^p$. Divide $A_\nu,A_\nu^p,A_\nu^{p^2}$
+by $T^p$ to obtain
+\[
+ L_{0\nu}=\frac1{y_\nu}-\frac r{z_\nu},\quad
+ L_{1\nu}=\frac r{z_\nu}-\frac s{x_\nu},\quad
+ L_{2\nu}=\frac s{x_\nu}-\frac1{y_\nu}.
+\]
+With $N_m=L_{mi}L_{mv}$, $D_m=L_{mj}L_{mu}$ and $G_m=G^{p^m}$,
+the point $(r,s)$ must annul both polynomials
+\[
+ F=G_0 N_1D_0-G_1 D_1N_0,\qquad
+ Q=G_0 N_2D_0-G_2 D_2N_0.
+\]
+View these as quadratics in $s$, padding by zeros. Their coefficients
+have degree at most four and two in $r$, respectively. The Sylvester
+determinant $R(r)$ uses two rows of each, so $\deg R\le12$.
+Explicitly, if $F=\sum_{j=0}^2 F_j(r)s^j$ and likewise for $Q$, use
+\[
+ R(r)=\det\begin{pmatrix}
+ F_2& F_1& F_0& 0\\
+ 0& F_2& F_1& F_0\\
+ Q_2& Q_1& Q_0& 0\\
+ 0& Q_2& Q_1& Q_0
+ \end{pmatrix}.
+\]
+At a
+common finite root the monomial vector $(s^3,s^2,s,1)$ gives a
+nonzero kernel vector and $R(r)=0$.
+
+\textbf{Nonvanishing.}
+At $r=0$, write $F(0,s)=c s^2$ and $J=H_jH_u/(H_iH_v)$. Then
+\[
+ c=0\ \Longleftrightarrow\ G_0J=G_1J^p
+      \ \Longleftrightarrow\ GJ=E H_u/H_i\in\F_p^\times.
+\]
+This is excluded by the first condition in \eqref{offdiag}.
+Also $Q(0,0)=0$ would give $G_0=G_2$, forcing $G\in\F_p^\times$
+since the second Frobenius power generates the Galois group.
+This violates the second condition. Thus $R(0)=c^2 Q(0,0)^2\ne0$.
+
+Finally $r$ determines the class of $T$. Equality of the two
+ratios for $T,T'$ makes $(T/T')^p$ fixed by Frobenius and hence
+$T/T'$ scalar. There are at most twelve roots and therefore at
+most twelve shifts. No cancellation of factors was needed, even
+for repeated indices.\hfill$\square$
+
+\newpage\carryhead{4}{Two properties of a random partial map}
+
+Let $L=\log k$, $X=\sqrt L$ and $\log q\sim(3/17)L$ with $q$ prime.
+Use $F$ from lfalive,
+\href{https://github.com/lfalive/math-papers/blob/bc2045b8911a7d44a4bd115373b2452c06c3df78/paper/freiman-lists/paper.pdf\#page=16}{\emph{Freiman homomorphisms with prescribed lists}},
+20 December 2026, Sections~2, 7--8, with modulus $q$ and $A_0=6$.
+We recall which features are needed.
+
+The label is a sum modulo $q$ of $d=6t$ rounded coordinates with
+unit multipliers, plus 2100 shifts indexed by colours. Here $t$ is
+even, between $\sqrt{\log q}/20$ and $\sqrt{\log q}/10$. Each main
+coordinate rounds $q(\alpha z+\beta)$ with independent uniform
+circle parameters. Each colour comes from a fixed Sidon set of
+size $\exp(O(X))$ by an independent affine rounding.
+Use the fixed shifts of Section~7 of the cited paper. All errors
+are strictly below $1/4$ on the domain. Thus each main coordinate
+preserves equal pair sums, and each colour pair is recovered up to
+order. In particular $F$ preserves equal pair sums.
+
+\textbf{Many hits.}
+For $N\ge q e^{C_1 X}$ distinct inputs with prescribed residues,
+at least $N/(q e^{C_1 X})$ inputs are in the domain and match,
+except with probability
+\[
+                        O(e^{C_1 X}/N+q^{-5}).
+\]
+Indeed the weights $W_*$ of Section~7 are pairwise independent,
+of mean one and bounded by $e^{O(X)}$. Total weight below $N/2$
+has probability $O(e^{O(X)}/N)$. For $Q$ equal to $q$ times matching weight
+minus total weight, Proposition~6 of that paper gives
+\[
+ \EE |Q/N|^t\le q^{-6}\sum_{s=1}^t(q/N)^s e^{O(sX)}\le q^{-6}.
+\]
+Use $C_1$ large, then Markov at $1/4$ and $4^t=q^{o(1)}$.
+On success the matching weight is at least $N/(4q)$.
+
+\textbf{A necessary test.}
+Prescribe four signs, a signed input sum $a$, sign sum $b$ and
+signed label sum $c\in C_q$. If $(a,b)\ne(0,0)$, the probability
+that any four domain elements realize these data is at most
+$e^{C_2 X}/q$. Each signed rounded coordinate is within one of
+$q(\alpha a+\beta b)$ modulo $q$, leaving at most two options.
+Reveal everything except one main slope and intercept. There
+are at most $2^{d-1}e^{O(X)}$ choices for all other contributions,
+including all four colours in each colour coordinate. Each forces
+one residue in the remaining coordinate since its multiplier is a
+unit. Its centre is uniform, giving probability at most $2/q$.
+
+\newpage\carryhead{5}{Varying the widths of the arcs}
+
+Set
+\[
+ h=k^{3/17}e^{-AX},\qquad
+ \delta=(h^3/k)^{1/4},\qquad m=\lceil C_0 k^3/h\rceil .
+\]
+Take $B>C_2+1$, then $17A/4>2B+3C_1+2$. We choose $C_0\ge1$
+last. This $m$ suffices in Theorem~\ref{carrybound} upon taking
+$C>A$. As in Section~21 with no fixed rows, truncate to $m$ and
+remove the $O(k)$ entries per row solving one-active-row equations.
+Write $D_i$ for the remaining list.
+
+Take $kh<p<2kh$ prime and $P\subset C_n$ from Lemma~\ref{twelve}.
+Use a fixed group $C_D$ and $A_*\subset C_D$ with
+\[
+  A_*-A_*=C_D,\qquad 4A_*\cap\{-2,-1,0,1,2,3\}=\varnothing .
+\]
+Take six disjoint prime families as in Section~22 and translate each
+factor by a quarter of its respective forbidden value. Set $M=nD$,
+so $C_M=C_n\times C_D$. Choose a prime $q$ between $h e^{BX}$
+and $2h e^{BX}$ dividing none of $zM\pm1$ for $|z|\le2$. The prime
+number theorem suffices since only $O(\log k)$ primes are excluded.
+
+Use $\alpha,\beta,V,\Delta,\phi,C_i,H_i,\rho_i,\lambda_i$ as in
+Section~23 with this $M$. Write $H_i=(d_i,w_i)$. For $d_i\ne V$,
+choose $a_i-b_i=d_i-V$ in $P-P$ and $c_i-c_i'=w_i$ in $A_*-A_*$
+by fixed rules. Our labels are $\ell_i+\Delta,r_i-\Delta$, with
+\[
+           \ell_i=(a_i,c_i),\qquad r_i=(-b_i+V,-c_i')
+\]
+represented in $[0,M)$. When $d_i=V$ use arbitrary integer labels
+of sum $H_i$ with the same translations, for counting only.
+In particular
+\[
+ \phi(x_i)+\phi(y_i)=2M(\alpha t_i+\beta)
+               =\ell_i+r_i+\rho_i\pmod M
+\]
+with $|\rho_i|\le1/2$ and $\lambda_i=1/2-|\rho_i|$.
+The two projection errors add to $\rho_i$ modulo $M$.
+
+A row is on the boundary if $\lambda_i<8\delta$. Require both
+projection errors below $1/4+\delta$ on the boundary and below
+$1/4-3\delta$ elsewhere. The two intervals for the left error
+intersect in length $\lambda_i+2\delta$ or $\lambda_i-6\delta$,
+respectively. Both are at least $2\delta$. All boundary decisions use
+$\alpha,\beta$ alone, leaving $V$ entirely free.
+
+\newpage\carryhead{6}{Filtering the two columns}
+
+Given $C_i,V$, Section~23 gives pairwise independent entry tests.
+Each row therefore has mean qualifying count at least
+\[
+  \frac {2\delta |D_i|}M\gg C_0 k\delta/h^3
+                 = C_0 h^2 e^{17AX/4}
+\]
+and variance at most its mean. Set aside a row below half its mean.
+This costs probability $O(h^{-2})$ per row.
+
+\textbf{Column tests.}
+Use two independent maps from C4, independent also of the projection.
+On qualifying options require first $F_L(x_i)=\ell_i\bmod q$, then
+$F_R(y_i)=r_i\bmod q$. In the second step condition on the projection
+and the first map. Right entries are still distinct in a given row.
+At each step the input size $N$ exceeds $q e^{C_1 X}$ and
+$e^{C_1 X}/N=O(1/h)$ whenever the preceding bounds hold. Indeed
+the initial lower bound divided by $(q e^{C_1 X})^2$ is
+$\gg C_0\exp((17A/4-2B-2C_1)X)$. Set aside rows failing either
+many-hits bound, at cost $O(1/h)$ per row. Each remaining list
+has at least $C_0L$ choices for large $k$.
+
+\textbf{Repeated parameters.}
+Set aside rows with $d_i=V$, all rows sharing a parameter of $P$
+with another row, and both rows of each pair with $d_i-d_j=\pm1$. As in Section~24,
+the expected number is $O(k/n+k^2/p+k^2/n)=O(k/h)$.
+
+\textbf{Sums of different types.}
+If $x_i+y_j=y_u+y_v$ then $t_i=y_i+y_u+y_v-y_j$. Moreover
+$\ell_i+r_j-r_u-r_v+2\Delta$ is within two of zero modulo $M$.
+Thus $r_i+r_u+r_v-r_j$ is within two of $H_i+2\Delta$ modulo $M$.
+Only $O(1)$ integers qualify since each $r$ lies in $[0,M)$.
+Given the projection, apply the necessary test of C4 for $F_R$
+to $(a,b)=(t_i,2)$ and each such residue modulo $q$. Set aside
+row $i$ if any test passes. This costs $O(1/h)$ per row, without
+conditioning on the earlier filtering. For a mixed sum against
+two left entries the identity is
+$t_j=x_j+x_u+x_v-x_i$, and the integer
+$\ell_j+\ell_u+\ell_v-\ell_i$ lies within two of $H_j-2\Delta$
+modulo $M$. Use $F_L$ with $(a,b)=(t_j,2)$ and set aside row $j$
+on passage of the test. In either case the cost is per row because
+the necessary test is uniform over the four unknown entries,
+including their row indices.
+
+\newpage\carryhead{7}{Counting the nonzero discrepancies}
+
+Require $-4\Delta\bmod D\in[0,1]$. Two left labels minus two
+right labels belong modulo $D$ to $4A_*+4\Delta$, at distance
+at least two from zero. The four projection errors sum in absolute
+value to less than two. This excludes the last comparison between
+different types.
+
+Within a type the translations cancel. Equal sums force the
+corresponding difference of integer label sums to have the form
+$e+zM$ with $e=0,\pm1$ and $|z|\le2$. If $e=0$, the $P$ parameters
+recover the positions by uniqueness of sums or nonzero differences.
+For two pure sums of the same type the corresponding Freiman map
+forces $q\mid e+zM$, excluding $e=\pm1$. With a common position
+we can cancel it, leaving two errors of total magnitude below one.
+
+It remains to exclude $x_i+y_j=x_u+y_v$ with $i\ne u$, $j\ne v$
+and $e=\pm1$. All four rows must be on the boundary. Otherwise
+$3(1/4+\delta)+(1/4-3\delta)=1$ bounds the sum of absolute errors
+strictly from above. Given $\alpha,\beta$ fix such a quadruple.
+Unless already set aside by the $d$ tests, it satisfies
+\eqref{offdiag}. In $C_n$ the necessary equation is \eqref{mixed}.
+Lemma~\ref{twelve} leaves at most twelve values of $V$ per sign.
+
+For each such shift we also need
+\[
+  t_i-t_u=y_i-y_u+y_v-y_j,\qquad
+  t_j-t_v=x_j-x_v+x_u-x_i.
+\]
+Both left sides are nonzero. Given the whole projection, the right
+sides have prescribed label sums modulo $q$ by replacing $y$ by $r$
+and $x$ by $\ell$. Apply the C4 tests independently at cost $O(h^{-2})$.
+Set aside all rows in each quadruple passing these tests.
+The projections determine the residues used in the two tests.
+The candidate entries themselves need not be fixed. In particular
+we apply the probability bounds before imposing any requirement
+on the sizes of the filtered lists.
+
+The expected boundary count is at most $16k\delta$. Restrict
+$\alpha,\beta$ to count at most $32k\delta$, an event of probability
+at least half independent of $V,\Delta$. With the restriction on
+$\Delta$ we lose at most a factor $2D$ in all previous expectations.
+The last removal costs in expectation
+\[
+               O(k^4\delta^4/(nh^2))=O(k/h).
+\]
+
+\newpage\carryhead{8}{Returning to the exceptional rows}
+
+Fix a projection and two maps for which at most $O(k/h)$ rows were
+set aside. The implied constant is independent of $C_0\ge1$.
+The others admit arbitrary simultaneous choices from the filtered
+lists. Indeed all sum comparisons were treated on C6--C7.
+An equality of endpoints also gives a sum comparison by adding
+the same endpoint to both sides.
+
+\textbf{Protecting the remaining targets.}
+In any arc of bounded length the number of possible labels is
+$O(1)$. The same holds for unordered position pairs by their label
+sums and for ordered pairs of distinct positions by their label
+differences. Count separately by column types. Each type lies in a
+translate of the integers. The $P$ coordinate recovers the two
+positions from an unordered sum of parameters or a nonzero ordered
+difference. For an ordered difference across columns an unordered
+sum suffices since the parameters determine their columns.
+
+Consequently at most $O(1)$ position pairs among these rows can
+give any prescribed sum, even across different choices. For each
+target set aside, remove all rows involved in such pairs. This needs
+only one pass. Any newly removed target already had its own pair
+in a family admitting arbitrary choices. No pair of the final
+retained rows can also represent that target. The exceptional count
+$r$ remains $O(k/h)$.
+These rows may now abandon the projection and use their original
+truncated lists subject only to the single-active-row deletions.
+
+\textbf{Completion.}
+Apply Sections~26--28 with $b=0$, list parameter $C_0$ and the
+full lists $D_i$ for exceptional rows. In Groups I and II take arcs
+of length two, since $6(1/4+\delta)<2$ for large $k$. The preceding
+counts preserve the uniform $O(1/(C_0L))$ bounds. The direct
+deletions are $o(m)$ and Group III has mean $O(1/(C_0h))$ by
+$h^2\le k$. We have $h\ge L$, $m=\lceil C_0 k^3/h\rceil$ and
+$rLk^2/m=O(L/C_0)$. Thus taking $C_0$ large closes both potential
+bounds. Specifically the choice at each step keeps the potential
+below $k^7$, so the final sum of probabilities charged to a
+retained row is at most $7/500$. There are no contributions from
+fixed rows. The local lemma gives the selection.\hfill$\square$
+
+{\small\textbf{Scope.}
+Supplement C first appears in v8. Its first draft is dated 29 December 2026. Five Lean modules prove
+Lemma~\ref{twelve} for every prime, culminating in
+\texttt{SingerCarry.singer\_carry}. The probabilistic estimates and
+their application to Theorem~\ref{carrybound} are paper arguments.}
+\par\clearpage
+\endgroup

@@ -356,8 +356,13 @@ The first archived PDF and the first public preprint are the same edition. The d
 | [v2](https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf) | 2026-12-19 | [21:07:29](https://github.com/lfalive/math-papers/commit/b5a72d9803a22e847600806811c31473e4577750) | 21:07:34 | The two columns are jointly Sidon on every window. A small sumset condition suffices on one interval.<br>同窗两列共 $2k$ 个端点联合满足 Sidon 条件。单区间另有小和集条件。 |
 | [v3](https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf) | 2026-12-20 | [00:55:39](https://github.com/lfalive/math-papers/commit/dc75e16735835cb5c862bcb4689f68d6891d2235) | 00:55:40 | Introduces extension around prescribed rows for separate columns.<br>加入两列分别满足 Sidon 条件时对预设行的延拓定理。 |
 | [v4](https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf) | 2026-12-20 | [02:57:03](https://github.com/lfalive/math-papers/commit/f01a5d0e21364f658adefd9ef7325c3947831210) | 02:57:04 | Extends compatible prescribed pairs jointly on overlapping windows. The cost grows linearly in $b$ up to $\sqrt k$.<br>重叠窗口内联合延拓预设相容数对，$b\le\sqrt k$ 时所需表长随 $b$ 线性增长。 |
+| [v5](paper/window-rulers/paper.pdf) | 2026-12-30 | — | — | Theorem 9 and Corollary 10. One prime-pair sequence on 229,376 even targets. Lean checks all 48-position windows and every subset of 24 consecutive rows. Outside Lean the same witness passes every test on 25 complete rows.<br>定理 9 和推论 10 为 229,376 个偶数给出同一套素数分拆。Lean 证明任意连续 48 个端点和连续 24 行的任意子集满足要求。外部复核另覆盖连续 25 整行。 |
 
 The [previous first-edition link](https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf) points to the same PDF in a later snapshot. 旧版链接与上列初版的 PDF 完全相同。
+
+The first verified PDF and first public preprint date to 19 December 2026. The date of any earlier draft is unverified. Sections 25–28 were drafted and first published in v5 on 30 December 2026.
+
+可核实的首份 PDF 与首份公开预印本日期均为 2026 年 12 月 19 日。更早初稿日期未核实。第 25 至 28 节于 12 月 30 日撰写，随第五版首次公开。
 
 <a id="sidon-pairs"></a>
 

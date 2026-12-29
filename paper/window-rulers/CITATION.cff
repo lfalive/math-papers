@@ -1,7 +1,9 @@
 cff-version: 1.2.0
 message: "Cite the preprint and include the proof commit for reproducibility."
 type: software
-title: "Repair and decoding for simultaneous Sidon selections in Lean 4"
+version: "5"
+date-released: 2026-12-30
+title: "Simultaneous Sidon selections and a prime-pair certificate in Lean 4"
 authors:
   - name: "lfalive"
 repository-code: "https://github.com/lfalive/math-papers"

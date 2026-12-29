@@ -12,6 +12,7 @@ Row $i$ contributes a pair $(x_i,t_i-x_i)$. A joint Sidon condition tests sums a
 | --- | --- |
 | One batch with arbitrary distinct sums | [Theorem 13, p. G1](../paper/sidon-pairs/paper.pdf#page=90) with no fixed pairs, [Corollary 14](../paper/sidon-pairs/paper.pdf#page=109) for up to $k^{7/11}$ compatible fixed pairs. For further bounds use [Theorem 10, p. 30](../paper/sidon-pairs/paper.pdf#page=30). For more than $k/(\log k)^2$ compatible fixed pairs use [Theorem 6, p. 18](../paper/sidon-pairs/paper.pdf#page=18). |
 | One selection shared across overlapping windows | [Windows, Theorem 1, p. 1](../paper/window-rulers/paper.pdf#page=1) assumes distinct centres of diameter $O(k)$ in each window. With compatible fixed rows and strictly increasing centres use [Theorem 7, p. 19](../paper/window-rulers/paper.pdf#page=19). |
+| Simultaneous prime decompositions in every 24 consecutive rows | [Windows, Theorem 9, p. 30](../paper/window-rulers/paper.pdf#page=30) gives a Lean certificate for all 229,376 even targets in $[65536,524288)$. |
 | One batch with fixed pairs and structured free centres | [Windows, Theorem 8, p. 19](../paper/window-rulers/paper.pdf#page=19) allows arbitrary order when the free centres $U$ satisfy $\lvert U+U-U-U\rvert=O(k)$. |
 | Only the two individual columns must remain rulers | For fixed rows in windows see [Windows, Theorem 6, p. 12](../paper/window-rulers/paper.pdf#page=12). For the exact cost of adding one row see [Two rulers, Theorem 1, p. 1](../paper/paired-rulers/paper.pdf#page=1). |
 
@@ -19,9 +20,9 @@ In the joint extension results, the prescribed endpoints must already be Sidon a
 
 ### [Simultaneous Sidon selections on overlapping intervals](../paper/window-rulers/README.md)
 
-For sufficiently large $k$ and row sums $2i$, lists of size $k^2\exp(O(\sqrt{\log k}))$ suffice to make all $2k$ endpoints jointly Sidon on every window of $k$ consecutive rows. The exponent is sharp. The paper also treats more general centres and compatible prescribed rows.
+For sufficiently large $k$ and row sums $2i$, lists of size $k^2\exp(O(\sqrt{\log k}))$ suffice to make all $2k$ endpoints jointly Sidon on every window of $k$ consecutive rows. The exponent is sharp. The paper also treats more general centres and compatible prescribed rows. For actual prime pairs, [Sections 25–28](../paper/window-rulers/paper.pdf#page=30) give one sequence on 229,376 even targets. Lean verifies every 48-position window and all subsets of 24 consecutive rows. A separate [integer check](../paper/window-rulers/checks/Sliding/Exact.py) verifies 25 complete rows.
 
-[PDF](../paper/window-rulers/paper.pdf) (29 pages) · [LaTeX](../paper/window-rulers/paper.tex) · [Lean](../paper/window-rulers/lean/) · [Checks](../paper/window-rulers/checks/) · [Versions](../VERSIONS.md#window-rulers)
+[PDF](../paper/window-rulers/paper.pdf) (35 pages) · [LaTeX](../paper/window-rulers/paper.tex) · [Lean](../paper/window-rulers/lean/) · [Checks](../paper/window-rulers/checks/) · [Versions](../VERSIONS.md#window-rulers)
 
 ### [Sidon selections of pairs with prescribed sums](../paper/sidon-pairs/README.md)
 
@@ -57,6 +58,7 @@ With distinct nonzero even offsets $R$ from the new row sum, the exact worst-cas
 | --- | --- |
 | 一批互异行和，间距不限 | 无预设数对见[定理 13，第 G1 页](../paper/sidon-pairs/paper.pdf#page=90)。预设至多 $k^{7/11}$ 对见[推论 14](../paper/sidon-pairs/paper.pdf#page=109)。其他上界见[定理 10，第 30 页](../paper/sidon-pairs/paper.pdf#page=30)。已固定的相容数对超过 $k/(\log k)^2$ 时见[定理 6，第 18 页](../paper/sidon-pairs/paper.pdf#page=18)。 |
 | 多个重叠窗口必须共用同一套选择 | 每窗中心互异且直径为 $O(k)$，见[窗口论文定理 1，第 1 页](../paper/window-rulers/paper.pdf#page=1)。已有相容预设行且中心严格递增时，见[定理 7，第 19 页](../paper/window-rulers/paper.pdf#page=19)。 |
+| 每个连续 24 行的窗口同时选择素数对 | [窗口论文定理 9，第 30 页](../paper/window-rulers/paper.pdf#page=30) 给出覆盖 $[65536,524288)$ 内全部 229,376 个偶数的 Lean 证书。 |
 | 单批已预设部分行，自由行中心有加法结构 | 自由行中心集 $U$ 满足 $\lvert U+U-U-U\rvert=O(k)$ 时，中心顺序不限，见[窗口论文定理 8，第 19 页](../paper/window-rulers/paper.pdf#page=19)。 |
 | 只要求两列各自成尺 | 重叠窗口中补齐预设行，见[窗口论文定理 6，第 12 页](../paper/window-rulers/paper.pdf#page=12)。只添一行时的精确排除数，见[双尺论文定理 1，第 1 页](../paper/paired-rulers/paper.pdf#page=1)。 |
 
@@ -64,9 +66,9 @@ With distinct nonzero even offsets $R$ from the new row sum, the exact worst-cas
 
 ### [重叠窗口中的联合 Sidon 选点](../paper/window-rulers/README.zh.md)
 
-行和为 $2i$ 时，对充分大的 $k$，每行有 $k^2\exp(O(\sqrt{\log k}))$ 个候选即可使每个连续 $k$ 行窗口内的 $2k$ 个端点共同满足 Sidon 条件，幂指数最优。正文还处理更一般的中心和预设行。
+行和为 $2i$ 时，对充分大的 $k$，每行有 $k^2\exp(O(\sqrt{\log k}))$ 个候选即可使每个连续 $k$ 行窗口内的 $2k$ 个端点共同满足 Sidon 条件，幂指数最优。正文还处理更一般的中心和预设行。[第 25 至 28 节](../paper/window-rulers/paper.pdf#page=30)为 229,376 个偶数给出同一套素数对。Lean 核验任意连续 48 个端点及连续 24 行的所有子集。另有[外部整数检验](../paper/window-rulers/checks/Sliding/Exact.py)覆盖连续 25 整行。
 
-[PDF](../paper/window-rulers/paper.pdf) (29 页) · [源码](../paper/window-rulers/paper.tex) · [Lean](../paper/window-rulers/lean/) · [复核](../paper/window-rulers/checks/) · [版本](../VERSIONS.md#window-rulers)
+[PDF](../paper/window-rulers/paper.pdf) (35 页) · [源码](../paper/window-rulers/paper.tex) · [Lean](../paper/window-rulers/lean/) · [复核](../paper/window-rulers/checks/) · [版本](../VERSIONS.md#window-rulers)
 
 ### [指定行和的 Sidon 配对选择](../paper/sidon-pairs/README.zh.md)
 

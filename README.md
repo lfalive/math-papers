@@ -86,6 +86,8 @@ python paper/window-rulers/checks/exact.py
 python paper/window-rulers/checks/joint.py
 python paper/window-rulers/checks/patches.py
 python paper/window-rulers/checks/rolling.py
+python -B paper/window-rulers/checks/Sliding/Exact.py
+lake env python -B paper/window-rulers/checks/Sliding/Replay.py --kernel
 lake env lean paper/sidon-pairs/checks/Check.lean
 lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
 lake env python -B paper/sidon-pairs/checks/ReplaySinger.py --replay

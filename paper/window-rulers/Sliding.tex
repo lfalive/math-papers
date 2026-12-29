@@ -1,0 +1,251 @@
+\newpage
+\begingroup
+\linespread{1.27}\selectfont
+\setlength{\parskip}{8pt}
+\fancyfoot[L]{\small\sffamily\color{ink}Version 5 \enspace / \enspace 30 December 2026}
+
+\phead{25}{One choice for 229,376 consecutive even targets}
+
+The following finite result uses actual prime pairs. We give
+the construction and its verification independently of the
+size assumptions in Theorems~1, 6, 7 and 8.
+
+\begin{thm}\label{primejoint}
+Let $D=[65536,524288)\cap\mathbb Z$. There is a sequence
+$(f(i))_{i\in D}$ of primes with both properties below.
+\begin{enumerate}
+\item For every even $n\in D$,
+\[
+             f(n)+f(n+1)=n,\qquad f(n)<32768<f(n+1).
+\]
+\item For every integer $s$, the entries on $[s,s+48)\cap D$
+are jointly Sidon. In particular an odd starting position is
+allowed. The same sequence works across both $2^{17}$ and
+$2^{18}$.
+\end{enumerate}
+\end{thm}
+
+The proof is given in Sections 26--27, including a Lean
+verification. To illustrate the absence of a reset at the
+boundaries, the witness has the following entries.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & $f(n)$ & $f(n+1)$\\
+\midrule
+65,536 & 16,229 & 49,307\\
+131,070 & 15,791 & 115,279\\
+131,072 & 24,379 & 106,693\\
+262,142 & 32,719 & 229,423\\
+262,144 & 12,611 & 249,533\\
+524,286 & 8,623 & 515,663\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The order here concerns the endpoint positions. The small
+primes, for instance, may repeat farther apart than a window.
+
+\newpage
+{\LARGE\bfseries\color{ink}Subsets and unselected targets\par}
+
+\begin{cor}\label{reserve}
+Let $W$ consist of any 24 consecutive even targets in $D$.
+For every subset $T\subseteq W$ the pairs
+\[
+                   \{f(n),f(n+1)\}\qquad(n\in T)
+\]
+have $2|T|$ distinct endpoints, jointly Sidon. No sum of
+two of these endpoints, allowing a repeated endpoint, is in
+$W\setminus T$. The choices are consistent over all $W,T$.
+\end{cor}
+
+\begin{proof}
+All endpoints in the full window have indices in an interval
+of length 48. Two equal entries there would give equal
+doubles with different index pairs. Any sum equal to an
+omitted target $m$ would be a second representation of
+$f(m)+f(m+1)$, with neither position equal to $m$ or $m+1$.
+Both conclusions follow from Theorem~\ref{primejoint}.
+\end{proof}
+
+Thus one may reveal an arbitrary subset of the targets in
+any order. All completions using the same sequence remain
+available. At each stage every future target in the window
+is still free of clashes with already revealed sums.
+
+For the entire range of 229,376 targets with only a bound
+on the number selected and no restriction on their span,
+this argument gives no such conclusion. The
+\href{https://github.com/lfalive/math-papers/blob/a9ce0ab090b0b9dff98ecd994714ef2a9803bc7d/paper/sidon-pairs/paper.pdf\#page=112}{separate result on one batch, Theorem~S7},
+treats widely separated targets under conditions on the
+residue counts. Its choices may depend on the batch.
+Section~9 above addresses an infinite tail with an additional
+supply assumption.
+
+The sequence in the files has a slightly stronger property.
+Section~28 gives the precise distinction between the
+formally verified claim and an independent integer check.
+
+\newpage\phead{26}{A certificate of prime pairs}
+
+Group the rows into 224 pieces of 1,024 rows. Each piece
+includes a further 24 rows to its right. At the last piece
+these extra rows are padding, discarded from the theorem.
+Each piece is given by an integer
+\[
+ Z=\sum_{j=0}^{1047}\bigl(p_j+2^{22}q_j\bigr)2^{44j},
+ \qquad p_j=f(n_0+2j),\quad q_j=f(n_0+2j+1),
+\]
+where $n_0$ is the first target of the piece. Here extend
+the notation $f$ to the padding for this formula alone.
+There are eight such integers in each data module.
+
+For a fixed width $w$, repeated constants are formed as
+$h(2^{wN}-1)/(2^w-1)$ on $N$ fields. The module
+\texttt{SlidingDigits} proves that the packed shifts and
+bitwise tests act on the indicated fields. For multiplication
+by a scalar and addition it verifies that the corresponding
+field bounds prevent carries. The two columns are extracted
+separately into 44-bit fields, using a mask after shifting.
+
+\textbf{Primality.}
+The check in \texttt{SlidingPrime} uses $L=2^{20}$.
+For each endpoint $x$, check $2\le x<L$ and oddness.
+For each odd $d$ from 3 through 1023, check a proposed
+inverse $u<L$ by testing $du\equiv1\bmod L$. In all
+fields form $v=xu\bmod L$ and require
+\[
+                               vd\ge L.
+\]
+Indeed $d\mid x$ would give $v=x/d$ and $vd=x<L$.
+The marker bit at $2^{30}$ in $vd+2^{30}-L$ tests the
+inequality since $0\le vd<2^{30}$. Also $xu<2^{40}$.
+These operations fit within 44 bits. Any composite $x$ in
+the range would have a prime divisor at most 1023.
+
+The module \texttt{SlidingRows} checks $p_j<32768$, the
+initial sum $n_0$ and the increment 2 between consecutive
+sums. This gives all row equalities and also $q_j>32768$.
+
+\newpage\phead{27}{Detecting the first index of a collision}
+
+For each of the 2,048 endpoint positions $i$ in a piece
+before the overlap, it suffices to test
+\begin{equation}\label{anchor}
+ f(i)+f(i+a)\ne f(i+b)+f(i+c)
+ \quad(0\le a<48,\ 1\le b\le c<48).
+\end{equation}
+Even at the last such index all the required entries are
+available. In \texttt{SlidingAnchor} the test for fixed
+$a,b,c$ uses right shifts by $22a,22b,22c$ bits. The
+$48\binom{48}{2}=54,144$ comparisons for each piece
+are comparisons of vectors, each over all 2,048 positions.
+
+To compare two packed sums take their bitwise exclusive
+or and add $2^{21}-1$ in every tested field. Since each
+entry is below $2^{20}$, each sum and each exclusive or
+is below $2^{21}$. The result in each field fits in 22 bits
+and its bit of weight $2^{21}$ is set precisely when the
+sums there were distinct.
+
+Adjacent pieces have identical 48-endpoint overlaps. This
+is checked as an equality of integers, so it identifies
+the entries individually. The module \texttt{SlidingGlue}
+joins the resulting statements, retaining the tests anchored
+at every index in $D$.
+
+Suppose two sums agree on a window. Two distinct positions
+with equal values are excluded by testing their doubles in
+\eqref{anchor}. If the least of the four positions occurs
+on both sides, cancellation and this injectivity prove
+equality of the unordered pairs. Otherwise place the side
+containing the least index on the left. The equality then
+contradicts \eqref{anchor}. This proves the desired result
+for $s\ge65536$. For earlier starts the intersection with
+$D$ is a subset of the first window.
+
+The theorem \texttt{all24} combines the pieces. The
+theorem \texttt{reserved24} proves the subset and reservation
+claim from the same uniform statement. Both declarations
+are in \texttt{PrimePairSieve.Sparse.Sliding}.
+
+\newpage\phead{28}{An independent check of longer windows}
+
+Read the same 224 integers directly, check the overlaps and
+discard the final padding. Test primality with the sieve of
+Eratosthenes. As each pair is appended, keep the entries of
+at most 25 complete rows. Before appending a new pair when
+the queue is full, remove the oldest pair, one endpoint at
+a time, deleting exactly the sums incident to the endpoint
+being removed. Insert new endpoints one at a time, adding
+the sums with all retained entries and the new double.
+
+For $h$ entries check that the number of distinct sums is
+$h(h+1)/2$. The previous check ensures the deleted sums
+were distinct, so no retained sum is lost. The script
+\texttt{Exact.py} verifies this identity for all 229,352
+full windows of 25 rows as well as the initial partial
+windows. Consequently Corollary~\ref{reserve} holds with
+25 in place of 24 by this independent computation.
+
+Any 49 consecutive endpoint positions are contained in
+some interval of 50 starting at an even index, by moving
+an odd start one position to the left. At either boundary
+one can use the nearest full interval. Thus length 49 is
+also valid for arbitrary starts. In contrast, in the
+50 positions starting at 65,545 we find
+\[
+ \begin{aligned}
+ f(65545)+f(65594)&=53927+20161=74088,\\
+ f(65552)+f(65579)&=22291+51797=74088.
+ \end{aligned}
+\]
+Thus 49 is the greatest length for all starting positions
+for this particular sequence. This places no upper bound
+on the length possible for a different sequence.
+
+The stronger assertions on this page are external integer
+checks. The Lean conclusions use 24 rows and windows of
+48 endpoint positions.
+
+\newpage
+{\LARGE\bfseries\color{ink}Reproducing the certificate\par}
+
+In the repository root, with the Lean~4.36.0 environment
+and matching Mathlib prepared, use
+\begin{verbatim}
+python -B paper/window-rulers/checks/Sliding/Exact.py
+lake env python -B paper/window-rulers/checks/Sliding/Replay.py \
+    --kernel
+\end{verbatim}
+The replay compiles 35 modules in an empty temporary
+directory. It checks eight axiom reports and invokes
+\texttt{LeanChecker} separately for each module. The
+axiom reports are confined to \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+The substantial finite computations use
+\texttt{decide +kernel} on natural numbers.
+
+The search files are optional. To regenerate the witness
+or compare it to a copy already present, run
+\begin{verbatim}
+python -B paper/window-rulers/checks/Sliding/Make.py
+\end{verbatim}
+At a row with target $n$, the search tries eligible small
+primes in cyclic order from a pseudorandom starting point
+and checks primality of their complements. It keeps the
+preceding 24 rows. The new sums must avoid both old sums
+and the next 24 prescribed targets. It also checks for
+duplicates amongst the new sums, including the new doubles.
+The success of this particular search can be checked
+independently of the random generator using the stored
+integers.
+
+\textbf{Dates.} The earliest verified PDF and first public
+preprint date to 19 December 2026. The date of any earlier
+draft is unverified. Sections 25--28, including their
+certificates and computations, were drafted and first
+released in version 5 on 30 December 2026. The earlier
+asymptotic results retain their original dates.
+\endgroup

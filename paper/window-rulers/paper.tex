@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace OVERLAPPING INTERVALS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 19 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Version 5 \enspace / \enspace 30 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -32,7 +32,7 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}Simultaneous Sidon selections\\[3pt]on overlapping intervals\par}
 \medskip
-{\large lfalive}\hfill{\small First posted 19 December 2026 \enspace / \enspace Revised 20 December 2026 (v4)}
+{\large lfalive}\hfill{\small First posted 19 December 2026 \enspace / \enspace Revised 30 December 2026 (v5)}
 \medskip
 
 \textbf{Abstract.}
@@ -48,7 +48,9 @@ With increasing centres we extend compatible prescriptions
 on at most $b$ rows per window, at a cost linear in $b$
 up to $\sqrt k$. We use correlated quadratic coefficients on
 adjacent blocks. For a single set we need only
-$|U+U-U-U|=O(k)$ on the free centres $U$.
+$|U+U-U-U|=O(k)$ on the free centres $U$. A separate \hyperref[primejoint]{Lean certificate}
+gives one choice of prime pairs on 229,376 consecutive even
+targets, jointly Sidon on every 24 consecutive rows.
 
 \phead{1}{The selection problem}
 
@@ -1837,13 +1839,15 @@ pair sums directly is when both pairs are confined to separate
 blocks. We also use it to make the row labels distinct across
 each edge.
 
-\textbf{Versions.} Sections 16--22 on extending prescribed pairs
-are new in this revision. The
-\href{https://github.com/lfalive/math-papers/blob/bb29b4734b087d3ce7de4f097b85125ea69e6290/paper/window-rulers/paper.pdf}{first version}, the
-\href{https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf}{second version}
-and the
-\href{https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf}{third version}
-remain available.
+\textbf{Versions.} Sections 16--22 first appeared in
+\href{https://github.com/lfalive/math-papers/blob/f01a5d0e21364f658adefd9ef7325c3947831210/paper/window-rulers/paper.pdf}{version 4}.
+See \href{https://github.com/lfalive/math-papers/blob/e45240f45300b149d476040351387f4edb39bca1/paper/window-rulers/paper.pdf}{version 1}
+for separate columns,
+\href{https://github.com/lfalive/math-papers/blob/b5a72d9803a22e847600806811c31473e4577750/paper/window-rulers/paper.pdf}{version 2}
+for joint selection and
+\href{https://github.com/lfalive/math-papers/blob/dc75e16735835cb5c862bcb4689f68d6891d2235/paper/window-rulers/paper.pdf}{version 3}
+for prescribing entries in separate columns. The new
+certificate in version 5 begins on page~\pageref{primejoint}.
 
 \begin{thebibliography}{9}\raggedright\setlength{\itemsep}{4pt}
 \bibitem{pairs} lfalive,
@@ -1881,4 +1885,5 @@ Rev. Mat. Iberoam. \textbf{36} (2020), 1527--1548.
 differences of a sequence}},
 Canad. Math. Bull. \textbf{24} (1981), 497--499.
 \end{thebibliography}
+\input{Sliding}
 \end{document}

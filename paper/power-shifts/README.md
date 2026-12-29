@@ -1,6 +1,6 @@
 # Goldbach asymptotics along sparse shifts and sharp medians for powers
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#power-shifts)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/6c1967372211e25b7ed42de53e836338911a3b23/paper/power-shifts/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#power-shifts)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This research preprint has not been peer reviewed.
 

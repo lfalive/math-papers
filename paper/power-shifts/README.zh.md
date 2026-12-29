@@ -1,6 +1,6 @@
 # 稀疏平移上的哥德巴赫渐近公式与幂次中位数的最优界
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#power-shifts)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/6c1967372211e25b7ed42de53e836338911a3b23/paper/power-shifts/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#power-shifts)
 
 初稿、首次公开及首次标为预印本均为 2026 年 12 月 30 日，按东八区计。本文未经同行评审。
 

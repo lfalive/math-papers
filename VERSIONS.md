@@ -474,13 +474,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [稀疏平移上的哥德巴赫渐近公式与幂次中位数的最优界](paper/power-shifts/README.zh.md)
 
-The first draft and the [first public preprint](paper/power-shifts/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/6c1967372211e25b7ed42de53e836338911a3b23/paper/power-shifts/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/power-shifts/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/6c1967372211e25b7ed42de53e836338911a3b23/paper/power-shifts/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/power-shifts/paper.pdf) | 2026-12-30 | — | — | Theorem 1 gives the full asymptotic under a sample moment condition. Corollary 2 applies to rounded curves. Theorems 3 and 4 determine the median along integral powers and the optimal factor outside a small exceptional set, including the endpoint. Lean checks finite inequalities. An external computation gives 2.14684358 < $M_2$ < 2.14684418.<br>定理 1 给出抽样矩条件下的完整渐近公式，推论 2 处理取整曲线。定理 3、4 确定整数幂平移的中位数及舍去少量基点后的最优因子，含端点。Lean 核验有限不等式，平方常数由外部整数计算夹逼。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/6c1967372211e25b7ed42de53e836338911a3b23/paper/power-shifts/paper.pdf) | 2026-12-30 | [04:19:23](https://github.com/lfalive/math-papers/commit/6c1967372211e25b7ed42de53e836338911a3b23) | 04:19:25 | Theorem 1 gives the full asymptotic under a sample moment condition. Corollary 2 applies to rounded curves. Theorems 3 and 4 determine the median along integral powers and the optimal factor outside a small exceptional set, including the endpoint. Lean checks finite inequalities. An external computation gives 2.14684358 < $M_2$ < 2.14684418.<br>定理 1 给出抽样矩条件下的完整渐近公式，推论 2 处理取整曲线。定理 3、4 确定整数幂平移的中位数及舍去少量基点后的最优因子，含端点。Lean 核验有限不等式，平方常数由外部整数计算夹逼。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/6c1967372211e25b7ed42de53e836338911a3b23/paper/power-shifts) · [GitHub push 57419104993](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `1e90f311b4f9b820652c3999ecaef69f36e980c9599cd088ed6a41bd2c81157d`
 
 <a id="prime-grids"></a>
 

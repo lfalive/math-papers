@@ -1,6 +1,6 @@
 # 平移哥德巴赫表示中的共同素数加数
 
-**lfalive** · 2026 年 12 月 30 日第四版 · [English](README.md) · [PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+**lfalive** · 2026 年 12 月 30 日第四版 · [English](README.md) · [v4 PDF](https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
 
 ## 第四版的短窗计数与相关代价
 

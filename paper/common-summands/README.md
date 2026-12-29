@@ -1,6 +1,6 @@
 # Common prime summands for shifted Goldbach problems
 
-**lfalive** · Preprint v4, 30 December 2026 · [中文说明](README.zh.md) · [PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+**lfalive** · Preprint v4, 30 December 2026 · [中文说明](README.zh.md) · [v4 PDF](https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
 
 ## Short windows with a correlation bound
 

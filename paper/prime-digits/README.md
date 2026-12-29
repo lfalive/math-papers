@@ -1,6 +1,6 @@
 # Congruent digits in Goldbach representations and rough Chen pairs in moving intervals
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-digits)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-digits)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This preprint has not been peer reviewed.
 

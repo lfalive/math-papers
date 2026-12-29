@@ -522,13 +522,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [哥德巴赫分拆的同余位数与移动短区间内的粗糙陈氏分拆](paper/prime-digits/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-digits/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/prime-digits/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/prime-digits/paper.pdf) | 2026-12-30 | — | — | Theorems 1–2 give coherent binary and ternary digits, allowing a rough semiprime on exceptional rows. Theorems 3–6 count Chen pairs in progressions. Theorem 9 permits scattered binary digits.<br>定理 1、2 同时保留二进制和三进制末位，例外行允许粗糙半素数。定理 3–6 计数指定同余类的陈氏分拆。定理 9 处理任意分散的二进位。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf) | 2026-12-30 | [06:44:47](https://github.com/lfalive/math-papers/commit/e6264cf92d4f803316c9bf9aec4519ee41640a50) | 06:44:50 | Theorems 1–2 give coherent binary and ternary digits, allowing a rough semiprime on exceptional rows. Theorems 3–6 count Chen pairs in progressions. Theorem 9 permits scattered binary digits.<br>定理 1、2 同时保留二进制和三进制末位，例外行允许粗糙半素数。定理 3–6 计数指定同余类的陈氏分拆。定理 9 处理任意分散的二进位。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits) · [GitHub push 57440698404](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `e4d32d31e25cdffc152125cdf5540367f60aa6e350e398e4dd9e940b8d2973f1`
 
 <a id="power-shifts"></a>
 

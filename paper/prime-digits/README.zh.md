@@ -1,6 +1,6 @@
 # 哥德巴赫分拆的同余位数与移动短区间内的粗糙陈氏分拆
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-digits)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#prime-digits)
 
 2026 年 12 月 30 日初稿、首次公开并标为预印本，时间按东八区。未经同行评审。
 

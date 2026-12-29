@@ -482,9 +482,15 @@ First draft and first public preprint on 28 December 2026. 初稿和首次公开
 
 [二进制部分平移与哥德巴赫表示的相关估计](paper/xor-pairs/README.zh.md)
 
-The combinatorial draft dates to 29 December 2026. The digital sieve and the [first public preprint](paper/xor-pairs/paper.pdf) date to 30 December 2026.
+The combinatorial draft dates to 29 December 2026. The digital sieve and the [first public preprint](https://github.com/lfalive/math-papers/blob/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs/paper.pdf) date to 30 December 2026.
 
-组合初稿完成于 2026 年 12 月 29 日，数字筛和[首份公开预印本](paper/xor-pairs/paper.pdf)均为 12 月 30 日。
+组合初稿完成于 2026 年 12 月 29 日，数字筛和[首份公开预印本](https://github.com/lfalive/math-papers/blob/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs/paper.pdf)均为 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs/paper.pdf) | 2026-12-30 | [00:26:42](https://github.com/lfalive/math-papers/commit/b501c2213eec81af25cdea48b1ce06a3efc2a2ee) | 00:26:46 | Theorem 1 classifies orbits and characterizes diameters at most two and three. Theorem 6 gives the pointwise upper bound $O_K(N(\log b)^{12}/b^4)$ for each nonzero mask. Corollary 7 allows an exceptional set. Lean covers the combinatorial criteria and the discrete part of the digital proof.<br>定理 1 刻画轨道及两步、三步的充要条件。定理 6 对每个非零掩码给出一致上界 $O_K(N(\log b)^{12}/b^4)$。推论 7 的无条件结论允许有例外。Lean 核验组合判据和数字筛中的离散推导。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs) · [GitHub push 57381751312](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `d6d4d420fd4e9396d20dda307fbcf34d51fa1609db67f1154cae806162fd32ab`
 
 <a id="thin-primes"></a>
 

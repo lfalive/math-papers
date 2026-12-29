@@ -1,6 +1,6 @@
 # 二进制部分平移与哥德巴赫表示的相关估计
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [数字筛](Digital.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#xor-pairs)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs/paper.pdf) · [English](README.md) · [源码](paper.tex) · [数字筛](Digital.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#xor-pairs)
 
 组合部分初稿完成于 2026 年 12 月 29 日。数字筛、首次公开与首次标为预印本的日期均为 12 月 30 日，按北京时间计。本文未经同行评审。
 

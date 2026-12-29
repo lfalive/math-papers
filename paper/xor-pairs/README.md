@@ -1,6 +1,6 @@
 # Partial binary translations and correlations of Goldbach representations
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Digital sieve](Digital.tex) · [Citation](CITATION.cff) · [Versions](../../VERSIONS.md#xor-pairs)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Digital sieve](Digital.tex) · [Citation](CITATION.cff) · [Versions](../../VERSIONS.md#xor-pairs)
 
 The combinatorial draft dates to 29 December 2026. The digital sieve, first public release and first version marked as a preprint date to 30 December 2026 (UTC+08). This preprint has not been peer reviewed.
 

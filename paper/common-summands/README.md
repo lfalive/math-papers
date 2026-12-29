@@ -1,6 +1,29 @@
 # Common prime summands for shifted Goldbach problems
 
-**lfalive** · Preprint v3, 29 December 2026 · [中文说明](README.zh.md) · [PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+**lfalive** · Preprint v4, 30 December 2026 · [中文说明](README.zh.md) · [PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+
+## Short windows with a correlation bound
+
+Version 4 first appeared on 30 December 2026. The new [Sections 9–13](paper.pdf#page=20) are unconditional. Take $n$ even and sufficiently large, $L=\log n$, $n^{8/33+\varepsilon}\le H\le n/8$ and $m=n+2h$ for $1\le h\le H$. For fixed $\varepsilon,A>0$ we can discard $O(H/L^A)$ shifts.
+
+For $0<\alpha<1/2$, count composites $x\le tm$ with every prime factor at least $m^\alpha$ and $m-x$ prime. Normalize by $Y(m)$, the Goldbach singular series times $m/\log^2m$. On the remaining shifts [Theorem 5](paper.pdf#page=20) gives
+
+$$
+\left(\omega_B(1/\alpha)/\alpha-1\right)t+O_\alpha(\log L/L)
+$$
+
+simultaneously for $0\le t\le1$, with Buchstab's function $\omega_B$. A separate finite weighted count gives accuracy $L^{-A}$. The theorem also separates contributions by the number of prime factors with multiplicity. The proof uses [Matomäki, Radziwiłł and Tao, Theorem 1.3(i)](https://arxiv.org/pdf/1707.01315v3#page=8) on prime differences.
+
+- At $\alpha=50/309$, write $\beta=\omega_B(1/\alpha)/\alpha-1$. [Theorem 6](paper.pdf#page=28) proves both parts of [Definition 1](paper.pdf#page=3) at the shifted targets. All integers from $0$ to $\lfloor m/100\rfloor$ work as the translation set, with the constant $6.25$ in place of $6.352452$.
+- [The cost calculation](paper.pdf#page=29) allows translations in $[0,\rho m]$ for fixed $0<\rho\le1$. The full interval gives normalized cost $\beta^2(1-\rho/3)+o(1)$. Among sets of at least $r=o(m)$ translations with $rY(m)/m\to\infty$, the minimum is $\beta^2(1-\rho/2)+o(1)$. The size requirement in Definition 1 alone does not justify the latter formula.
+- [Corollary 4](paper.pdf#page=30) gives a two-sided threshold for persistence of the normalized count under a fixed tolerance. [Theorem 7](paper.pdf#page=31) controls exceptional shifts in every class simultaneously for almost all moduli up to $\sqrt H$. With one prescribed common offset one may go up to $H^{1-\gamma}$ for any fixed $0<\gamma<1$.
+- [Corollary 5](paper.pdf#page=32) applies this to shared primes. For example when $H=\lfloor n^{2/5}\rfloor$, a positive proportion of pairs of shifts are good and share primes $x$ with $n-x$ a rough composite as in Theorem 3.
+
+[Theorems 8–9](paper.pdf#page=34) cover every threshold $0\le z\le m$, interval and residue class simultaneously. The sum of $\mu(x)$ over $x$ in a given class and interval with $P^-(x)>z$ and $m-x$ prime equals the negative sum of Dickman weights $\rho(\log x/\log z-1)$ over prime pairs with $x>z$, up to $m/L^A$. The weights are zero for $z<2$. For the unsigned count the proof uses a finite local product at small cutoffs and Buchstab's function above $\exp\sqrt{\log m}$. These are absolute errors and can exceed the main term for short intervals or sparse classes.
+
+[Corollary 6](paper.pdf#page=43) determines the next two terms in the composite case at $50/309$. Write $b(n)$ for the normalized count at the original target, and let the tolerance be $\tau\ge0$. If $b(n)\le\beta+\tau+c_1/L+0.4/L^2$, then $b(n)\le b(n+2h)+\tau$ outside $O(H/L^A)$ shifts. The explicit coefficient satisfies $1.4695<c_1<1.4702$.
+
+The original target may be exceptional. Theorems 1–2 and Corollaries 1–2, with their original quantifiers, retain both hypotheses.
 
 ## Unconditional results added in v3
 
@@ -12,7 +35,7 @@ Write $L=\log n$ and take $n$ even and sufficiently large. Choose $k$ distinct p
 - More generally choose from multiples of $q$. For $Q^2 n^{1/15+\varepsilon}\le H$, all but $O_D(Q/L^D)$ moduli $q\le Q$ have the analogous bound with an extra factor $(2q/\varphi(2q))^k$, for any fixed $D>0$ with the other parameters fixed. Thus every modulus up to any fixed power of $L$ works in its stated range. One can also restrict to any fixed positive proportion of the eligible primes at the original target. Under $Q^2 n^{1/6+\varepsilon}\le H$, the mean is asymptotic to the size of this restricted set times $(2q/(\varphi(2q)L))^k$. [Corollary 3](paper.pdf#page=12) allows the number of shifts to grow.
 - [Theorem 4](paper.pdf#page=18) counts all of $W_T$. For $n^{1/6+\varepsilon}\le H\le n^{1-\varepsilon}$ and unrestricted shifts up to $H$, the mean is asymptotic to $2^k n/(3L^{k+1})$. A formula with local factors holds for every residue class for almost all moduli in the stated range.
 
-The argument counts prime translates of each complement using [Koukoulopoulos, Theorems 1.2–1.3](https://arxiv.org/pdf/1405.6592v2#page=3). The rough composite supply follows by marking one factor, applying the linear sieve to the quotient and bounding the total error by Bombieri–Vinogradov. These conclusions allow selected shifts. They do not bound the correlation cost at $n$ or provide a Goldbach representation of $n$. Requiring the cost bound simultaneously at the selected targets [uses the two additional estimates](paper.pdf#page=17).
+The argument counts prime translates of each complement using [Koukoulopoulos, Theorems 1.2–1.3](https://arxiv.org/pdf/1405.6592v2#page=3). The rough composite supply follows by marking one factor, applying the linear sieve to the quotient and bounding the total error by Bombieri–Vinogradov. These conclusions allow selected shifts. They do not bound the correlation cost at $n$ or provide a Goldbach representation of $n$. The [v3 extension with a cost bound](paper.pdf#page=17) uses both exceptional set assumptions. Corollary 5 supplies an unconditional version in the window range specified above.
 
 ## Results under the two hypotheses
 
@@ -24,6 +47,13 @@ The argument counts prime translates of each complement using [Koukoulopoulos, T
 
 ## Verification
 
+The [new Lean files](profile/) verify the finite Gram and transfer bounds, the dyadic rectangle maximum, the first correction coefficient, the coarse [Buchstab enclosure](paper.pdf#page=27), the deduction of goodness from counts and the exceptional modulus bound for arbitrary classes. The complete analytic and asymptotic arguments and the cost optimization are paper proofs. [Replay.py](profile/Replay.py) rebuilds 21 new modules and 12 dependencies from the original proof, with 41 new and five earlier axiom reports. The [integer test](profile/Exact.py) also checks the finer enclosure and small cases of the exact identities. With the pinned Mathlib environment, run from the repository root
+
+~~~sh
+lake env python -B paper/common-summands/profile/Replay.py --replay
+python -B paper/common-summands/profile/Exact.py
+~~~
+
 Theorems 1 and 2 use the Goldbach-Proofs contributors’ exceptional set estimates [for rough composite correlations](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7) and [for central prime counts](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean#L542). [Section 2](paper.pdf#page=3) links all external declarations at the exact revision used.
 
 [Local Lean proofs](lean/) verify the three-prime sieve and the frequency estimate for any supplied set meeting the central prime counts. [JArbitrary.lean](lean/JArbitrary.lean) derives a bound for discarded shifts, retention of at least half and the selection theorem from the two exceptional set estimates. [JTransfer.lean](lean/JTransfer.lean) proves the short-window selection and the density drop from three external propositions. The interface check verifies the published file hashes and proves equality of the statements in Lean. It does not rebuild the upstream proofs. The deduction of density one from the discard bound, Theorem 2 and Corollary 2 are proved on paper. See [the scope statement](paper.pdf#page=20).
@@ -34,6 +64,6 @@ From a Mathlib environment matching Lean 4.36.0, replace PAPER with the path to 
 lake env python -B PAPER/lean/verify.py --replay --interfaces fetch
 ~~~
 
-The [script](lean/verify.py) compiles one prerequisite and twelve modules in a fresh directory, checks axiom dependencies for 57 declarations and replays the local proofs. The final option reads five public Lean files from the pinned revision. To work offline, replace *fetch* with a directory containing the exact files [RoughShiftExceptionalSet.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean), [RoughFifthJointExceptions.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean), [JointshiftJointShortWindow.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftJointShortWindow.lean), [JointshiftCheapDensityCap.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftCheapDensityCap.lean) and [JointshiftMissDensity.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftMissDensity.lean). Omitting the interface option skips only these comparisons. To build the paper use Tectonic on [paper.tex](paper.tex) with [Sieve.tex](Sieve.tex), [Fixed.tex](Fixed.tex), [Rough.tex](Rough.tex) and [Mean.tex](Mean.tex) alongside.
+The [script](lean/verify.py) compiles one prerequisite and twelve modules in a fresh directory, checks axiom dependencies for 57 declarations and replays the local proofs. The final option reads five public Lean files from the pinned revision. To work offline, replace *fetch* with a directory containing the exact files [RoughShiftExceptionalSet.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean), [RoughFifthJointExceptions.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean), [JointshiftJointShortWindow.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftJointShortWindow.lean), [JointshiftCheapDensityCap.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftCheapDensityCap.lean) and [JointshiftMissDensity.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftMissDensity.lean). Omitting the interface option skips only these comparisons. To build the paper use Tectonic on [paper.tex](paper.tex) with [Sieve.tex](Sieve.tex), [Fixed.tex](Fixed.tex), [Rough.tex](Rough.tex), [Mean.tex](Mean.tex), [Profile.tex](Profile.tex) and [Weights.tex](Weights.tex) alongside.
 
 The preprint has not been peer reviewed. The author used OpenAI Codex for research, verification and preparation.

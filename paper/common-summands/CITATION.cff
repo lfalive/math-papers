@@ -1,8 +1,8 @@
 cff-version: 1.2.0
-message: "Theorems 3 and 4 are unconditional. Theorems 1 and 2 retain the v2 disclosure of Dirichlet GRH. See VERSIONS.md for the PDF history."
+message: "Theorems 3–9 are unconditional. Theorems 1 and 2 retain the v2 disclosure of Dirichlet GRH. See VERSIONS.md for the PDF history."
 type: dataset
-version: "3"
-date-released: 2026-12-29
+version: "4"
+date-released: 2026-12-30
 title: "Manuscript and checks for Common prime summands for shifted Goldbach problems"
 authors:
   - name: "lfalive"
@@ -18,4 +18,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/bdc2a93fbe11858bb72532c2de046d07277d1915/paper/common-summands/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/common-summands/paper.pdf"

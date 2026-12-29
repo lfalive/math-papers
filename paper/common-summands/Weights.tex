@@ -1,0 +1,543 @@
+\section{All sieve thresholds and signed sums}\label{mobile}
+
+We can vary the least prime factor threshold through its entire
+range, including values below any fixed power of $m$. There is
+also a signed version. The latter gives a deterministic correction
+involving Dickman's function. We use the same prime-difference
+input as in Section~\ref{profile}.
+
+Let $I$ be any subinterval of $[2,m-2]$, with either endpoint
+convention, and fix $q\ge1$ and a class $a\bmod q$. Write
+\[
+ \mathcal X=\{x\in I\cap\Z:x\equiv a\bmod q,\ m-x\text{ prime}\}.
+\]
+For $0\le z\le m$ put
+\[
+ U_z=\sum_{x\in\mathcal X}\ind_{P^-(x)>z},\qquad
+ M_z=\sum_{x\in\mathcal X}\mu(x)\ind_{P^-(x)>z}.
+\]
+Here $\mu$ is the ordinary M\"obius function. The variables
+$m,I,q,a$ are suppressed in these sums.
+
+Write $v(u)=u\omega_B(u)$ for $u\ge1$ as before.
+Use $\rho$ in this section for Dickman's function. It equals
+one on $[0,1]$ and satisfies $u\rho'(u)=-\rho(u-1)$ for $u>1$.
+For $t\ge2$ put
+\[
+ D_z(t)=
+ \begin{cases}
+ \rho(\log t/\log z-1)&\text{if }2\le z<t,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+In particular $D_z=0$ for $z<2$.
+
+\begin{thm}\label{signed}
+For fixed $\eps,A>0$ let $n$ be sufficiently large and even,
+$n^{8/33+\eps}\le H\le n/8$. Except for $O_{\eps,A}(HL^{-A})$
+shifts $1\le h\le H$, the target $m=n+2h$ satisfies
+\begin{equation}\label{mucomp}
+ \left|M_z+\sum_{\substack{x\in\mathcal X\\x\ {\rm prime}}}D_z(x)\right|
+                 \le m L^{-A}
+\end{equation}
+simultaneously for every $I,q,a,z$ as above.
+\end{thm}
+
+The bound is absolute. It does not give relative precision in a
+very short interval or a sparse class. At $z<2$ it expresses
+cancellation on a reflected prime row. For comparison, Lichtman
+\cite{Lichtman} treats averages of $\mu(p+h)$ over primes $p$
+and positive shifts $h$, including much shorter shift ranges.
+Here the prime is subtracted from the target and the cutoff may
+vary with the target.
+
+\newpage
+\subsection*{The integral formulae}
+
+For a prime $p$ put $\nu_p=1$ if $p\mid m$ and $\nu_p=2$ otherwise.
+A class $a$ is admissible at $z$ if $(m-a,q)=1$ and
+$p\nmid a$ for every $p\mid q$ with $p\le z$. Its number of
+possible choices modulo $q$ is
+\[
+ R_z=q\prod_{\substack{p\mid q\\p\le z}}(1-\nu_p/p)
+       \prod_{\substack{p\mid q\\p>z}}(1-1/p).
+\]
+Define
+\[
+ K_z=\frac{\ind_{a\ {\rm admissible\ at}\ z}}{R_z}
+                \prod_{p\le z}\frac{p-\nu_p}{p-1},
+ \qquad
+ K_\infty=\frac{\ind_{(a(m-a),q)=1}}{R_\infty}\mathfrak S(m),
+ \quad
+ R_\infty=q\prod_{p\mid q}(1-\nu_p/p).
+\]
+The subscript $\infty$ on $K$ denotes the two-prime factor,
+defined separately. It is not a limit of $K_z$.
+All denominators are positive since $m$ is even. Write
+\[
+ \mathcal I(w)=\int_I\frac{w(t)\,\di t}{\log t\log(m-t)},\qquad
+ Z=\exp\sqrt{\log m}.
+\]
+
+\begin{thm}\label{unsigned}
+Under the same hypotheses and with the same order of exceptional
+set as in Theorem~\ref{signed}, simultaneously in $I,q,a,z$,
+each formula below holds with additive error $O_{\eps,A}(mL^{-A})$,
+denoted by $\simeq$.
+\begin{align}
+ \#\{x\in\mathcal X:x\text{ prime}\}
+     &\simeq K_\infty\mathcal I(1),\label{intprime}\\
+ M_z &\simeq -K_\infty\mathcal I(D_z),\label{intsigned}\\
+ U_z &\simeq
+ \begin{cases}
+ K_z\displaystyle\int_I\frac{\di t}{\log(m-t)} & (0\le z\le Z),\\
+ K_\infty\mathcal I\big(\ind_{t>z}v(\log t/\log z)\big)&(Z<z\le m).
+ \end{cases}\label{intunsigned}
+\end{align}
+In the last line evaluate $v$ only where $t>z$.
+\end{thm}
+
+We prove both theorems together. We may increase $A$ by any
+fixed amount before beginning, to absorb constants. It suffices
+to handle $q\le L^C$ for $C=A+10$.
+
+\newpage
+Indeed $|\mathcal X|\le m/q+1$ and, by Mertens' estimate,
+$R_z\ge R_\infty\gg q/\log^2(2q)$. The product in $K_z$ is
+at most one, $\mathfrak S(m)\ll L^2$ and $v(u)\le u$ for
+$u\ge1$ by the delay equation. In \eqref{intunsigned} we only
+use $v$ at $u\le\sqrt{\log m}$. These bounds suffice for
+$q>L^C$.
+
+\subsection*{A maximum over intervals and cutoffs}
+
+By the subdivision in Section~\ref{profile} we can first work with
+$H\le n^{1-\eps}$ and allow constants to depend on $\eps$.
+For $x\in[2,n-2]\cap\Z$ attach the two integer coordinates
+$(x,P^-(x))$. Let $w(x)$ be one of $1,\mu(x),\ind_{x\ {\rm prime}}$.
+For a fixed class $a\bmod q$ put
+\[
+ g(j)=\frac{w(n-j)}{\log j}\ind_{n-j\equiv a\bmod q}
+ \quad(2\le j\le n-2),
+\]
+extended by zero. For a rectangle $B$ in the two coordinates let
+$g_B$ be the restriction to points of $B$, also extended by zero.
+We claim
+\begin{equation}\label{maximum}
+ \sum_{h\le H}\sup_B |\langle u_h,g_B\rangle|^2
+            \ll nHL^{4-R}\|g\|_2^2 ,
+\end{equation}
+using the parameters of Lemma~\ref{grams}.
+
+Enclose each coordinate in an integer interval of power-of-two
+length less than $2n$ and bisect down to singletons. An interval
+is the disjoint union of $O(L)$ maximal dyadic pieces, since
+at most two occur at each depth. A rectangle is therefore a
+disjoint union of $O(L^2)$ dyadic rectangles. On each row use
+Cauchy--Schwarz on its maximizing choice, and then include all
+dyadic rectangles in the sum of squares. Apply
+Lemma~\ref{grams} to each such rectangle. Each point belongs to
+$O(L^2)$ rectangles, one for each pair of depths, proving
+\eqref{maximum}.
+
+For each modulus the squared norms sum to $O(n)$ over all its
+classes. Summing further over $q\le L^C$ and the three weights
+costs $O(nL^C)$ in total squared norm. Thus with $R>3A+C+10$
+and then sufficiently large $B$ for $Q=L^B$, all the correlations
+in \eqref{maximum} have modulus at most $nL^{-A-1}$ outside
+$O(HL^{-A})$ shifts. The symbol $B$ for a rectangle in
+\eqref{maximum} is independent of this exponent.
+
+\newpage
+The rectangles include every test $x\in I,\ P^-(x)>z$.
+Removing prime powers, inserting the logarithmic weight and
+moving the endpoint as in \eqref{freeze}, we obtain
+\begin{equation}\label{onemodel}
+ \sum_{x\in\mathcal X}w(x)\ind_{P^-(x)>z}
+ \simeq
+ \sum_{\substack{x\in I\cap\Z\\x\equiv a\bmod q}}
+ \frac{w(x)\ind_{P^-(x)>z}\lambda_Q(m-x)}{\log(m-x)} .
+\end{equation}
+Here the model sum was extended to $m-2$ and its denominator
+changed from $\log(n-x)$ at a total cost $O(Q(H+1)L)$, since
+$|\lambda_Q|\le Q$. There is no change of threshold.
+For \eqref{intprime} use the prime weight with cutoff zero.
+
+We next evaluate the model. We will use residue estimates for
+integers up to $m$ with any modulus $d\le L^{B+C}$ and any
+desired error $O(mL^{-E})$. Once proved, they apply inside
+\eqref{onemodel}. Expand $\lambda_Q$, split each term of
+denominator $r\le Q$ into classes modulo $[q,r]$, and apply
+partial summation with the bounded monotone weight
+$1/\log(m-x)$. The number of terms and classes is at most
+$L^{2B+C}$ and each Ramanujan term is bounded by one after
+division by $\varphi(r)$. Hence $E>A+2B+C+5$ suffices.
+
+\subsection*{Large cutoffs by prime factorization}
+
+Suppose $Z<z\le m$. Modulo any such $d$, every prime in a
+counted product is a unit. For $w=1$ or $\mu$, and for each
+unit class, we show that the counting measure
+$w(x)\ind_{P^-(x)>z}$ on $[2,m]$ can be replaced on any
+interval, within $O(mL^{-E})$, by
+\begin{equation}\label{product}
+ \frac{\ind_{t>z}}{\varphi(d)\log t}
+   \begin{cases}
+     v(\log t/\log z)\,\di t & (w=1),\\
+     -\rho(\log t/\log z-1)\,\di t & (w=\mu).
+   \end{cases}
+\end{equation}
+For the ordinary prime weight the corresponding unit-class
+measure is $\di t/(\varphi(d)\log t)$ by Siegel--Walfisz.
+There are at most $O(\log(2d))$ primes in all nonunit classes
+combined. In the large-cutoff product sum there are none.
+
+\newpage
+For \eqref{product}, count ordered products of $k$ primes
+exceeding $z$ and divide by $k!$. Give them sign $(-1)^k$ in
+the M\"obius case. Squarefree products have exactly the desired
+weight. Numbers divisible by $p^2$ for a prime $p>z$ cost
+$O(m\sum_{p>z}p^{-2})=O(m/z)$ in total since the unsigned weight
+of each product is at most one.
+
+Replace one factor at a time by continuous measure
+$\di t/\log t$ carrying an independent uniform label in
+$(\Z/d\Z)^\times$. With the other factors fixed at product $b$
+and their labels specified, the variable factor lies in an
+interval above $z$ and below $m/b$ in one prescribed unit class.
+By Siegel--Walfisz the replacement costs $O_{B,C,F}(m/(bL^F))$
+for any fixed $F$, since $\log z\ge\sqrt L$. Here the exponents
+in that theorem can be increased to cover both the modulus and
+the desired precision. This remains valid with open endpoints.
+The reciprocal mass of each of the remaining coordinates, discrete
+or continuous and summed over all labels, is at most $C_0\log L$
+for some absolute $C_0$, by Mertens' estimate. The combined error
+is at most a constant times
+\[
+  \frac{m}{L^F}\sum_{k\ge1}\frac{k(C_0\log L)^{k-1}}{k!}
+             =mL^{C_0-F}.
+\]
+The product label is uniform, supplying $1/\varphi(d)$.
+
+To compute the product density let $t=\prod_i t_i$ and multiply
+by $\log t=\sum_i\log t_i$. By symmetry take $k$ times the last
+term, which cancels the last logarithmic denominator. Change
+$t_k$ to $t$, and put $s_i=\log t_i/\log z$ for $i<k$.
+After division by $\log t$ the resulting measure for $t>z$ is
+\[
+  A_k(\log t/\log z)\,\frac{\di t}{\log t},\qquad
+  A_k(u)=\frac1{(k-1)!}
+     \int_{\substack{s_i>1\\\sum_{i<k}s_i<u-1}}
+           \prod_{i<k}\frac{\di s_i}{s_i}.
+\]
+For $k=1$ this means $A_1(u)=1$ on $u>1$. For $k\ge2$ the
+integral vanishes when $u\le k$.
+
+\newpage
+Denote the last integral including its factorial by
+$J_{k-1}(u-1)$ and set $J_0(y)=\ind_{y>0}$. For $j\ge1$ we have
+\[
+                  yJ_j'(y)=J_{j-1}(y-1)
+\]
+away from the endpoints of the pieces. Indeed, solve
+$s_1+\cdots+s_j=y$ for the last variable in the derivative.
+Multiplication by $y$ cancels one of the $j$ denominators at a
+time. Each choice gives the same integral by symmetry, with
+Jacobian of absolute value one when changing the omitted
+variable. This proves the recurrence, and in particular
+$A_k=a_k$ on $u>1$ with $a_k$ from Section~\ref{profile}.
+All sums are locally finite. The initial values and the delay
+equations give
+\[
+ \sum_{k\ge1}A_k(u)=v(u),\qquad
+ \sum_{k\ge1}(-1)^{k-1}A_k(u)=\rho(u-1).
+\]
+This proves \eqref{product} including the sign of the second line.
+
+\subsection*{Small cutoffs with sign}
+
+Take $0\le z\le Z$. Write $P^+(1)=1$ and include $1$ among
+the $z$-smooth integers even if $z<1$. On $x>1$,
+\[
+ \mu(x)\ind_{P^-(x)>z}
+       =\sum_{\substack{b\mid x\\b\ z\text{-smooth}}}\mu(x/b)
+\]
+by checking prime powers. For every $d\le L^{B+C}$ this expression
+has sum $O_E(mL^{-E})$ on every class and interval.
+For a prefix up to $T<mL^{-E-2}$ the assertion is trivial.
+Otherwise, when $b\le\sqrt m$, sum over $k\le T/b$ with
+$bk$ in the indicated class. Expand the congruence condition
+in additive characters and use Davenport's estimate
+\cite[formula (1.3)]{GT}
+\[
+   \sup_\theta\left|\sum_{k\le X}\mu(k)\ee(k\theta)\right|
+             \ll_F X(\log X)^{-F}.
+\]
+The absolute coefficients sum to one, including when $b$ is
+not invertible. Here $\log(T/b)\gg L$ and summing $1/b$ costs
+only $O(L)$. Subtraction of two prefixes handles intervals.
+
+\newpage
+For $b>\sqrt m$ use $\sigma=1/\sqrt{\log m}$ to obtain
+\[
+ \sum_{\substack{b>\sqrt m\\ b\ Z\text{-smooth}}}\frac1b
+  \le m^{-\sigma/2}
+       \prod_{p\le Z}(1-p^{-1+\sigma})^{-1}
+  \le \exp\big(-\tfrac12\sqrt{\log m}\big)L^{O(1)}.
+\]
+Here $p^\sigma\le e$ and the logarithm of the product is
+$O(1+\sum_{p\le Z}1/p)$. Thus the sum of the model with
+$w=\mu$ is negligible in this range.
+
+For $u\ge1$, integration of the delay equation gives
+$u\rho(u)=\int_{u-1}^u\rho(t)\,\di t$. This identity excludes
+a first zero, and the differential equation then gives
+monotonicity. Hence $0\le\rho(u)\le1/\lfloor u\rfloor!$
+by induction. For $z\le Z$ and $t\ge\sqrt m$, the quantity
+$D_z(t)$ is therefore smaller than any fixed negative power
+of $L$. The part $t<\sqrt m$ costs $O(\sqrt m)$ before local
+factors, proving the small-cutoff form of \eqref{intsigned}.
+
+\subsection*{Small cutoffs without sign}
+
+For $0\le z\le Z$ and $w=1$ replace the restriction
+$P^-(x)>z$ on any class $b\bmod d$ by its exact periodic mean
+on all integers. More precisely the density on that class,
+measured relative to \emph{all} integers, is
+\[
+    \frac{\ind_{p\nmid b\ \text{for all }p\mid d,\ p\le z}}{d}
+            \prod_{\substack{p\le z\\p\nmid d}}(1-1/p).
+\]
+The error on any subinterval of $[2,m-2]$ is $O_E(mL^{-E})$.
+To verify this, the only nontrivial case is when the numerator
+is one. Sieve the primes $p\le z$ not dividing $d$ by the two
+Bonferroni truncations at
+$k=\lfloor\sqrt{\log m}/8\rfloor$ and $k+1$.
+A squarefree modulus $s$ used in either sum is at most
+$Z^{k+1}\le m^{1/4}$ for large $m$. By the Chinese remainder
+theorem each term has error $O(1)$ and density $1/(sd)$.
+The total endpoint error is $O(m^{1/4})$.
+
+\newpage
+The two truncated densities differ by at most
+\[
+             \frac1{d(k+1)!}
+                     \left(\sum_{p\le z}\frac1p\right)^{k+1}
+                      \ll_E L^{-E}.
+\]
+They bracket the exact density by the same inequalities on a
+full period. This proves the assertion, including $z<2$ with
+the empty product.
+
+\subsection*{Computing the local factors}
+
+It remains to sum the residue means in \eqref{onemodel}.
+There are two cases. For \eqref{product} and the ordinary prime
+sum, the initial density on the progression is
+$\ind_{(a,q)=1}/\varphi(q)$ times the continuous measure before
+imposing a residue class. For small-cutoff unsigned sums use
+the preceding periodic density with $d=q$.
+If this initial density is zero, the stated answer follows
+already. Otherwise use $s=\infty$ for the first case and $s=z$
+for the second. For a squarefree denominator $r\le Q$, the mean
+of its Ramanujan term conditional on the initial restrictions is
+$\prod_{p\mid r}b_p$, where
+\[
+ b_p=\begin{cases}
+    -c_p(m-a)/(p-1) &p\mid q,\\
+     c_p(m)/(p-1)^2 &p\nmid q,\ p\le s,\\
+     0 &p\nmid q,\ p>s.
+ \end{cases}
+\]
+Indeed at $p\mid q$ the class of $x$ is fixed. At $p\nmid q$,
+uniform averaging of $c_p(m-x)$ on the units gives
+$-c_p(m)/(p-1)$, while averaging on all classes gives zero.
+The Chinese remainder theorem gives independence across the
+distinct primes of $r$.
+
+To extend the sum to all squarefree $r$, first remove the part
+supported on primes dividing $q$. Its product of $b_p$ has
+modulus at most one, and there are at most $q$ choices of this
+part, each at most $q$. The discarded absolute tail is thus
+bounded simultaneously for all cutoffs and $q\le L^C$ by
+\[
+       L^C\sum_{r>Q/L^C}\frac{\mu^2(r)|c_r(m)|}{\varphi(r)^2}.
+\]
+
+\newpage
+The same divisor calculation after \eqref{smooth}, before
+taking an absolute value of the whole sum, bounds the sum of
+this majorant over $h\le H$ by
+\[
+             \ll L^C\left(H(Q/L^C)^{-1/2}+n^{o(1)}\right).
+\]
+To be explicit, the inequality $|c_r(m)|\le\sum_{j\mid(r,m)}j$
+is applied termwise. Since $C$ was fixed first, making $B$ large
+in terms of $A,C,R$ gives a tail at most $L^{-A-5}$ outside
+$O(HL^{-A})$ shifts, by Markov's inequality. This is sufficient
+even after multiplying by the main integrals. The residue
+precision $E$ is chosen last.
+
+Now multiply the initial density by $\prod_p(1+b_p)$.
+For $p\mid q$ the local multiplier is zero when $p\mid m-a$
+and is $p/(p-1)$ otherwise. For $p\nmid q$ with $p\le s$ it is
+\[
+              1+\frac{c_p(m)}{(p-1)^2}
+                    =\frac{1-\nu_p/p}{(1-1/p)^2}.
+\]
+All other multipliers are one. For $s=\infty$ this yields
+$K_\infty$. For finite $s=z$, first combine each multiplier
+at $p\nmid q$, $p\le z$ with $1-1/p$ from the initial density.
+The resulting factor is $(p-\nu_p)/(p-1)$. At $p\mid q$ the
+nonzero multiplier cancels the missing prime factor in the
+initial density to give exactly $K_z$. This includes $p=2$
+on either side of the cutoff. Theorem~\ref{unsigned} follows.
+
+Finally, on the ordinary prime side \eqref{intprime} applies
+to every subinterval. Since $D_z(t)$ has variation at most two,
+partial summation gives, uniformly in $z$,
+\[
+    \sum_{\substack{x\in\mathcal X\\x\ {\rm prime}}} D_z(x)
+                         \simeq K_\infty\mathcal I(D_z).
+\]
+Together with \eqref{intsigned} this proves
+Theorem~\ref{signed}. Both results use the actual target $m$
+in every integral, so the block subdivision extends them to
+$H\le n/8$ without any change of main term.
+
+\newpage
+\section{Two consequences of the integral formulae}\label{corrections}
+
+We first locate the persistence threshold more precisely.
+Let $u=309/50$, $\beta=v(u)-1$ and define
+\begin{align*}
+ c_1&=2\beta-u v'(u),\\
+ c_2&=\beta(6-\pi^2/6)-u v'(u)(4-\pi^2/6)+u^2 v''(u).
+\end{align*}
+
+\begin{cor}\label{second}
+In the full range $n^{8/33+\eps}\le H\le n/8$, outside
+$O_{\eps,A}(HL^{-A})$ shifts for every fixed $A>0$,
+\[
+ b(n+2h)=\beta+\frac{c_1}{L}
+   +\frac{c_2-c_1\log(1+2h/n)}{L^2}+O(L^{-3}).
+\]
+Here $1.4695<c_1<1.4702$ and $c_2>0.8$. In particular
+\begin{equation}\label{equality}
+ b(n)\le\beta+\tau+\frac{c_1}{L}+\frac{0.4}{L^2}
+ \quad\Longrightarrow\quad
+ H-s_\tau(n,H)\ll_{\eps,A} HL^{-A}.
+\end{equation}
+\end{cor}
+\begin{proof}
+Take $q=1$ in Theorem~\ref{unsigned}, with the whole interval
+and $z=m^{1/u}$. The difference between the strict and weak
+tests at $z$ is at most $m/z$. To remove the primes restrict
+\eqref{intprime} to $t>z$. Use an error exponent exceeding $A+6$.
+Write $\ell=\log m$, $x=t/m$ and $B(y)=v(y)-1$. After dividing
+by $Y(m)$ the main term becomes
+\[
+ \int_{z/m}^{1-2/m}
+ \frac{B(u+u\log x/\ell)}
+ {(1+\log x/\ell)(1+\log(1-x)/\ell)}\,\di x .
+\]
+The portions with $x<\ell^{-7}$ or $1-x<\ell^{-7}$ cost
+$O(\ell^{-5})$ since the integrand is $O(\ell^2)$.
+In the remaining range Taylor expansion is uniform. The
+delay equation makes $v$ smooth near the nonintegral $u$.
+Writing $a=\log x$, $b=\log(1-x)$, the first three coefficients
+in ascending powers of $\ell^{-1}$ are
+\[
+ \beta,\quad uv'(u)a-\beta(a+b),\quad
+ \tfrac12u^2v''(u)a^2-uv'(u)a(a+b)+\beta(a^2+ab+b^2).
+\]
+
+\newpage
+The remainder is $O((|a|+|b|)^3/\ell^3)$ and has integral
+$O(\ell^{-3})$. Extending each coefficient integral to $[0,1]$
+costs $O(\ell^{-7}\log^2\ell)$. We have
+\[
+ \int_0^1 a\,\di x=-1,\qquad
+ \int_0^1 a^2\,\di x=2,\qquad
+ \int_0^1 ab\,\di x=2-\pi^2/6,
+\]
+the last by expanding $-\log(1-x)$ and summing
+$\sum_{k\ge1}1/(k(k+1)^2)$. Thus the integrated coefficients
+are $\beta,c_1,c_2$. Substitution of $\ell=L+\log(1+2h/n)$
+gives the stated expansion.
+
+The same $10^4$-step-per-unit grid as in
+Section~\ref{profile} gives
+\[
+        2.908252911207774\le v(259/50)\le2.908431474750899.
+\]
+Since $v'(u)=v(u-1)/(u-1)$, this and the earlier enclosure
+give the bounds on $c_1$ and $uv'(u)<3.471$. Also
+\[
+ u^2v''(u)=\frac{u^2}{(u-1)^2}
+    \left(\frac{u-1}{u-2}v(u-2)-v(u-1)\right)>-1.4
+\]
+by $v(u-2)\ge v(3)=1+\log2>1.6$. Using $1.6<\pi^2/6<1.7$
+gives $c_2>2.4697\cdot4.3-3.471\cdot2.4-1.4>0.8$.
+Finally $c_2-c_1\log(5/4)>0.4$ with a fixed positive margin,
+proving \eqref{equality}.
+\end{proof}
+
+For windows of length comparable to $n$, put
+$\theta_n=L^2(b(n)-\tau-\beta-c_1/L)$ and
+$[x]_0^1=\min(1,\max(0,x))$. The same argument yields
+\[
+ \frac{s_\tau(n,H)}{H}
+    =\left[\frac{n}{2H}
+          \big(\exp((c_2-\theta_n)/c_1)-1\big)\right]_0^1
+       +O\left(\frac{n}{HL}\right).
+\]
+Indeed the decreasing function $c_2-c_1\log(1+2h/n)$ has
+derivative of absolute size $\asymp1/n$. At most $O(n/L)$
+integers lie in the uncertainty band of width $O(1/L)$ at
+$\theta_n$. The exceptional shifts contribute less on taking
+$A=2$. This formula still uses the unknown starting value $b(n)$.
+
+\newpage
+\subsection*{Grouping by the least prime factor}
+
+Consider any subinterval $I$ of $[\eta m,(1-\eta)m]$ for a fixed
+$0<\eta<1/2$. Allow every class $a\bmod q$ and use
+$\mathcal X$ from Section~\ref{mobile}. For numbers
+$0\le z_1<z_2<\eta m$ put
+\[
+     T(z_1,z_2)=\{x\in\mathcal X:z_1<P^-(x)\le z_2\}.
+\]
+On such an interval the correction $D_z(x)$ is nondecreasing
+in $z$ up to $z_2$. Therefore Theorem~\ref{signed} gives
+\[
+                  \sum_{x\in T(z_1,z_2)}\mu(x)\ge -2mL^{-A}
+\]
+simultaneously for all endpoints. In particular for a partition
+by at most $L^C$ such bands, the sum of the negative parts of
+the separate M\"obius sums is $O(mL^{-A})$ on using the theorem
+with exponent $A+C+1$. The partition can be chosen after the
+shift is known.
+
+For an arbitrary partition $\mathcal P$ of $T(z_1,z_2)$, even
+into singletons, we have instead
+\[
+ 2\sum_{B\in\mathcal P}
+       \left(-\sum_{x\in B}\mu(x)\right)_+
+       \le U_{z_1}-U_{z_2}-M_{z_1}+M_{z_2}.
+\]
+This follows by applying $2(-s)_+\le |B|-s$ to each sum $s$
+with $|s|\le |B|$. Thus the bound uses only the two endpoint
+counts and the two signed sums.
+
+For example let $q=1$, $z_i=m^{1/u_i}$ with fixed
+$1<u_2<u_1$. By Theorem~\ref{unsigned}, the right hand side
+divided by $Y(m)$ is
+\[
+ \frac{\operatorname{length}(I)}m
+ \big(v(u_1)-v(u_2)+\rho(u_1-1)-\rho(u_2-1)\big)+o(1).
+\]
+Here the logarithms of both summands equal $\log m+O_\eta(1)$,
+and continuity suffices in the integrals. All statements retain
+the exceptional targets of the window estimates. They give no
+individual cancellation theorem at the original even integer.

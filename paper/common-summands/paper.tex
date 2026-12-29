@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace COMMON SUMMANDS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint v3 \enspace / \enspace 29 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v4 \enspace / \enspace 30 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -36,22 +36,23 @@
 \begin{document}
 {\fontsize{16}{20}\selectfont\bfseries\color{ink} Common prime summands for shifted Goldbach problems\par}
 \vspace{7pt}
-{\large lfalive}\hfill{\small Version 3, 29 December 2026}
+{\large lfalive}\hfill{\small Version 4, 30 December 2026}
 
 \begin{abstract}
-For each large even $n$, we seek primes $x$ with $n-x$ composite
-and $n+2h-x$ prime for several shifts $h$. Fix $k\ge1$ and
-$0<\alpha<1/6$. For $n^{1/15+\eps}\le H\le n/8$, a positive
-proportion of the $k$-subsets of $[1,H]\cap\Z$ share
-$\gg n/(\log n)^{k+2}$ such primes with every prime factor of
-$n-x$ at least $n^\alpha$. We give the local factors, extend the
-result to progressions, and determine a leading term for the mean
-in longer intervals. These results are unconditional. For arbitrary
-sets of at least $n^{1/3+\eps}$ shifts we also study simultaneous
-bounds on rough composite correlations at the shifted targets.
-That part assumes two exceptional set estimates. The cited proof
-of the first uses the generalized Riemann hypothesis for Dirichlet
-$L$-functions (GRH).
+We count primes $x$ for which $n-x$ is composite and $n+2h-x$
+is prime for several shifts $h$. For $n^{8/33+\eps}\le H\le n/8$
+we determine the distribution of rough summands in $n+2h$ for
+all but $O_A(H/\log^A n)$ positive shifts up to $H$. We also obtain a signed formula
+uniform in the roughness cutoff, interval and residue class. This gives
+unconditional simultaneous bounds on shifted correlations, with
+a sharp asymptotic minimum over sufficiently large sets of
+translations. We apply these bounds to common summands along
+progressions. For $n^{1/15+\eps}\le H\le n/8$, fixed $k\ge1$
+and $0<\alpha<1/6$, a positive proportion of $k$-sets share
+$\gg n/(\log n)^{k+2}$ primes with every prime factor of $n-x$
+at least $n^\alpha$, without imposing correlation bounds. Our
+earlier result on arbitrary sparse sets still assumes two
+exceptional set estimates.
 \end{abstract}
 
 \section{Shared primes and selected shifts}
@@ -71,19 +72,20 @@ of every shifted target. The composite integer $n-x$ is automatically
 coprime to $2\prod_{h\in T}h$.
 
 \textbf{Versions.} First draft and first public preprint, 28 December
-2026. Version 2 on the same date corrected the missing GRH
-disclosure in version 1. Theorems 1--2 and Corollaries 1--2 assume
-both estimates of Section 2. Selection given the central prime
-counts is independent of GRH. Version 3 adds the unconditional
-Theorems 3--4 and Corollary 3 in Sections~\ref{rough}--\ref{exact}.
-Their conclusions do not require the shifted correlation bounds.
+2026. Version 2 on the same date corrected the missing disclosure
+of the generalized Riemann hypothesis for Dirichlet $L$-functions
+(GRH) in a cited proof. Theorems 1--2 and Corollaries 1--2
+assume both estimates of Section~2. Theorems 3--4 and Corollary 3
+were added on 29 December in version 3.
 
-For the first two theorems we start with many shifted targets,
-each with many central representations. The third theorem starts
-with many rough composites attached to the original target and
-uses short arithmetic progressions to count their prime translates.
-The fourth gives the constant in the mean without a roughness test.
-None of these arguments requires a Goldbach representation of $n$.
+Version 4 adds Sections~\ref{profile}--\ref{corrections}, starting on
+page~\pageref{profile}. The new results are unconditional.
+Theorem~\ref{local} uses prime differences to count rough
+summands. Theorem~\ref{goodwin} gives the shifted cost bound.
+Corollary~\ref{localchoice} applies it to common summands for
+sets of shifts in a short window. Theorems~\ref{signed} and
+\ref{unsigned} give the signed and unsigned integral formulae.
+No representation of the original $n$ is assumed.
 
 \newpage
 Put
@@ -292,15 +294,21 @@ a sum of two primes.
 \input{Mean}
 
 \newpage
+\input{Profile.tex}
+
+\newpage
+\input{Weights}
+
+\newpage
 \section*{Verification and scope}
 
 Theorems 3--4 and Corollary 3 are paper proofs first included
 in version 3. They use no statement or hypothesis from Section 2.
-The additional cost conclusion at the end of Section~\ref{rough}
-does use its two exceptional set estimates.
+The earlier extension at the end of Section~\ref{rough} uses
+both estimates. Corollary~\ref{localchoice} proves a separate
+unconditional extension in its stated windows.
 
-The supplemental Lean 4.36.0 files are unchanged from the first
-version. They establish the following results
+The original Lean 4.36.0 files are unchanged. They establish the following results
 in the namespace \texttt{ShiftBatch}.
 
 \begin{itemize}
@@ -332,13 +340,63 @@ The script does not rebuild them or discharge the GRH dependency.
 The density-one conclusion from the discard bound, the progression estimates of Section~\ref{fixed}
 and the consequences for primorial moduli are paper arguments.
 
+\newpage
+\subsection*{New arguments and checks in version 4}
+
+Theorem~\ref{local} is a paper proof. In particular we invoke
+the averaged prime correlation theorem of \cite{MRT}, the
+Siegel--Walfisz theorem and the rough-number estimates in
+\cite{MZ}. We use classical estimates with no claim of an
+effective starting point. The logarithmic saving for the
+finite weighted centre and the error in replacing that centre
+by a linear function are distinct.
+
+The \texttt{profile} directory contains twenty-one new Lean files
+and a replay script. They cover the following steps.
+\begin{itemize}
+\item \texttt{ShortProfile.fixed\_column} combines a finite
+Gram inequality, the multiplicity of each difference and
+assumed correlation errors. The exceptional count is bounded
+in
+\texttt{ShortProfile.transfer}. The stability implications in
+Corollary~\ref{stable} have a finite version under these
+hypotheses.
+\item \texttt{BuchstabGrid.beta} checks the first numerical
+enclosure given the nonnegative delay solution with its base
+values and integral relation. The integer recurrences are
+evaluated in the kernel. The second enclosure uses a separate
+Python calculation.
+\item \texttt{ShortProfile.overlap\_cost} and
+\texttt{ShiftBatch.make\_good} deduce the cost and goodness
+from the total count, interval bounds and middle-third count.
+They use the same definition of goodness as the original files.
+\item \texttt{Pencils.arbitrary} verifies the squared bound
+for the number of moduli failing a prescribed threshold in
+some class.
+\item \texttt{ShortProfile.intervals} proves a maximal estimate
+for two integer labels and a chosen class given the Gram bound.
+The coefficient enclosure for $c_1$ is in
+\texttt{BuchstabGrid.first}. The inequality for arbitrary groups
+uses \texttt{RoughBins.nested}.
+\end{itemize}
+
+The script recompiles the twenty-one files and twelve earlier
+dependencies in a fresh directory, checking 41 new and five
+earlier axiom reports. The remaining steps, including the
+application to weighted counts, optimization in
+Proposition~\ref{optcost}, the common-offset argument and
+the integral formulae and all asymptotic deductions, are paper
+proofs.
+The separate integer test checks enclosures, translation
+counts, local factors and the finite residue-class bound.
+
 \textit{Acknowledgment.} The author used OpenAI Codex for research,
 verification and preparation. This is a research preprint and has
 not been peer reviewed.
 
 \newpage
 \begingroup\raggedright
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \bibitem{GP} Goldbach-Proofs contributors,
 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/}{Goldbach declarations and proofs}, revision
 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fb0278707b463bf45a8361daec61519f67ee7032}{\texttt{fb0278707b46}} (2026).
@@ -351,10 +409,19 @@ arithmetic progressions}, Int. J. Number Theory 11 (2015),
 \href{https://arxiv.org/abs/0805.4682}{Averages of Euler products,
 distribution of singular series and the ubiquity of Poisson
 distribution}, arXiv:0805.4682, Theorem 1.1.
+\bibitem{MRT} K. Matom\"aki, M. Radziwi{\l}{\l} and T. Tao,
+\href{https://doi.org/10.1112/plms.12181}{Correlations of the von
+Mangoldt and higher divisor functions I. Long shift ranges},
+Proc. Lond. Math. Soc. 118 (2019), 284--350.
+\href{https://arxiv.org/pdf/1707.01315v3#page=8}{Theorem~1.3(i)}
+and \href{https://arxiv.org/pdf/1707.01315v3#page=34}{Corollary~3.2}
+of the linked preprint. See also Remark~3.5.
 \bibitem{MZ} K. Matom\"aki and S. Zuniga Alterman,
 \href{https://arxiv.org/pdf/2405.19063v3#page=4}{Weighted sieves with
 switching}, Math. Proc. Cambridge Philos. Soc. 179 (2025),
-351--372, Definition 2.4 and Lemma 2.5 of the linked preprint.
+351--372. See
+\href{https://arxiv.org/pdf/2405.19063v3#page=3}{Lemmas~2.1--2.2},
+Definition~2.4 and Lemma~2.5 of the linked preprint.
 \bibitem{Sal} J. Salmensuu,
 \href{https://arxiv.org/abs/2106.00778}{The Goldbach conjecture
 with summands in arithmetic progressions}, arXiv:2106.00778.
@@ -364,6 +431,14 @@ and \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theo
 \bibitem{Vaughan} R. C. Vaughan,
 \href{https://personal.science.psu.edu/rcv4/Bombieri.pdf#page=3}{The
 Bombieri--Vinogradov theorem}, Section 1, pp. 1--3.
+\bibitem{GT} B. Green and T. Tao,
+\href{https://doi.org/10.5802/aif.2401}{Quadratic uniformity of
+the M\"obius function}, Ann. Inst. Fourier 58 (2008), 1863--1935.
+See \href{https://aif.centre-mersenne.org/item/10.5802/aif.2401.pdf#page=4}{formula (1.3)} for Davenport's estimate.
+\bibitem{Lichtman} J. D. Lichtman,
+\href{https://doi.org/10.1093/qmath/haab054}{Averages of the
+M\"obius function on shifted primes}.
+\href{https://arxiv.org/pdf/2009.08969v2}{Preprint, Theorem~1.1}.
 \end{thebibliography}
 \endgroup
 \end{document}

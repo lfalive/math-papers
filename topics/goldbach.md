@@ -20,9 +20,9 @@ Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive frac
 
 ### [Common prime summands for shifted Goldbach problems](../paper/common-summands/README.md)
 
-For every sufficiently large even $n$ a positive proportion of fixed-size sets of shifts up to $H\ge n^{1/15+\varepsilon}$, $H\le n/8$, share prime summands whose complements at $n$ are composite with all prime factors at least $n^{50/309}$. [Theorem 3](../paper/common-summands/paper.pdf#page=11) and [the explicit mean in Theorem 4](../paper/common-summands/paper.pdf#page=18) are unconditional paper proofs new in v3. Theorems 1–2 retain the two exceptional set assumptions and the v2 disclosure of Dirichlet GRH.
+For $n^{8/33+\varepsilon}\le H\le n/8$, every sufficiently large even $n$ has the following property. Apart from $O_A(H/\log^A n)$ shifts, the shifted targets $n+2h$ satisfy both the central prime count and the rough correlation bound of [Theorem 6](../paper/common-summands/paper.pdf#page=28). [Theorem 5](../paper/common-summands/paper.pdf#page=20) gives the distribution of rough summands. [Corollary 5](../paper/common-summands/paper.pdf#page=32) applies these estimates to common prime summands. Without the cost condition, [Theorem 3](../paper/common-summands/paper.pdf#page=11) reaches $H\ge n^{1/15+\varepsilon}$. [Theorems 8–9](../paper/common-summands/paper.pdf#page=34) treat every sieve threshold at once and give a signed formula with Dickman weights. Theorems 1–2 keep their two hypotheses and the v2 disclosure of Dirichlet GRH.
 
-[PDF](../paper/common-summands/paper.pdf) (21 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Versions](../VERSIONS.md#common-summands)
+[PDF](../paper/common-summands/paper.pdf) (48 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Short windows](../paper/common-summands/Profile.tex) · [Weights](../paper/common-summands/Weights.tex) · [Additional checks](../paper/common-summands/profile/) · [Versions](../VERSIONS.md#common-summands)
 
 ### [Partial binary translations and correlations of Goldbach representations](../paper/xor-pairs/README.md)
 
@@ -84,9 +84,9 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 ### [平移哥德巴赫表示中的共同素数加数](../paper/common-summands/README.zh.md)
 
-对每个充分大的偶数 $n$，从 $1$ 至 $H$ 选取固定项数的平移量，$n^{1/15+\varepsilon}\le H\le n/8$。正比例的子集都有共同素数加数，且这些加数在 $n$ 上的补数是素因子都至少为 $n^{50/309}$ 的合数。第三版新增的[定理 3](../paper/common-summands/paper.pdf#page=11) 和[定理 4 的显式均值](../paper/common-summands/paper.pdf#page=18) 为无条件纸笔证明。定理 1、2 保留两条例外集假设及第二版对狄利克雷广义黎曼猜想的说明。
+设 $n$ 是充分大的偶数，$n^{8/33+\varepsilon}\le H\le n/8$。除 $O_A(H/\log^A n)$ 个平移量外，平移目标 $n+2h$ 同时满足[定理 6](../paper/common-summands/paper.pdf#page=28)的中央素数计数与粗合数相关代价界。[定理 5](../paper/common-summands/paper.pdf#page=20) 给出粗糙加数的分布。[推论 5](../paper/common-summands/paper.pdf#page=32) 将两项估计用于共同素数加数。去掉代价要求，[定理 3](../paper/common-summands/paper.pdf#page=11) 允许 $H\ge n^{1/15+\varepsilon}$。[定理 8、9](../paper/common-summands/paper.pdf#page=34) 同时处理所有筛限并给出 Dickman 权的有符号公式。定理 1、2 保留两项假设及第二版对狄利克雷广义黎曼猜想的说明。
 
-[PDF](../paper/common-summands/paper.pdf) (21 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [版本](../VERSIONS.md#common-summands)
+[PDF](../paper/common-summands/paper.pdf) (48 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [短窗](../paper/common-summands/Profile.tex) · [权重](../paper/common-summands/Weights.tex) · [新增核查](../paper/common-summands/profile/) · [版本](../VERSIONS.md#common-summands)
 
 ### [二进制部分平移与哥德巴赫表示的相关估计](../paper/xor-pairs/README.zh.md)
 

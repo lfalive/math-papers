@@ -1,0 +1,645 @@
+\section{Rough summands in every short window}\label{profile}
+
+We now prove a local substitute for the two hypotheses of
+Section~2. The error saves any fixed power of the logarithm
+over a full window. The proof also gives the distribution of the
+rough summand within a typical target. We use that information
+to construct the set $D$ in Definition~\ref{good}.
+
+Fix $0<\alpha<1/2$ and a set $J\subseteq\{1,\ldots,\lfloor
+1/\alpha\rfloor\}$. Write $\Omega(x)$ for the number of prime
+factors with multiplicity. For even $m$ put
+\[
+ \begin{aligned}
+ \mathcal R_m&=\{2\le x\le m-2:P^-(x)\ge m^\alpha,\ \Omega(x)\in J\},\\
+ F_m(t)&=\frac1{Y(m)}
+     \#\{x\in\mathcal R_m:x\le tm,\ m-x\text{ prime}\},\\
+ G_m(t)&=\frac{\log^2m}{m}
+      \sum_{\substack{x\in\mathcal R_m\\x\le tm}}\frac1{\log(m-x)}
+      \qquad(0\le t\le1).
+ \end{aligned}
+\]
+For $J$ all allowed indices at least two, call this the
+\emph{composite case}. At $\alpha=50/309$ it gives $F_m(1)=b(m)$.
+The symbols $J,F,G$ in this section refer only to these definitions.
+
+\begin{thm}\label{local}
+Fix $\eps,A>0$. Let $n$ be sufficiently large and even,
+$L=\log n$ and $n^{8/33+\eps}\le H\le n/8$. For all but
+$O_{\alpha,\eps,A}(HL^{-A})$ shifts $1\le h\le H$, with $m=n+2h$,
+\begin{equation}\label{moving}
+ \sup_{0\le t\le1}|F_m(t)-G_m(t)|\le L^{-A}.
+\end{equation}
+If $H\le n^{1-\eps}$ one may also replace $G_m$ by $G_n$.
+The bounds hold simultaneously for all choices of $J$. Moreover
+\[
+ G_m(t)=\beta_J t+O_\alpha(\log L/L)
+\]
+uniformly in $t$, where the constants $\beta_J$ are given below.
+For $J=\{1\}$ we have $\beta_J=1$. In the composite case
+\[
+ \beta_J=\beta(\alpha)=\omega_B(1/\alpha)/\alpha-1,
+\]
+where $\omega_B$ is Buchstab's function.
+\end{thm}
+
+The precision in \eqref{moving} concerns the finite weighted
+count, which need not be as close to its limiting linear function.
+
+\newpage
+\subsection*{From prime differences to fixed weights}
+
+We first restrict to $n^{8/33+\eps}\le H\le n^{1-\eps}$.
+Write $\ee(t)=e^{2\pi\mathrm i t}$ and use the Ramanujan sum
+\[
+ c_q(a)=\sum_{\substack{r\bmod q\\(r,q)=1}}\ee(ar/q)
+       =\sum_{d\mid(q,a)}d\,\mu(q/d).
+\]
+The identity follows by M\"obius inversion of the sum over
+all residues. For $Q=L^B$ set
+\[
+ \lambda_Q(j)=\sum_{q\le Q}\frac{\mu(q)c_q(j)}{\varphi(q)},\quad
+ S_Q(a)=\sum_{q\le Q}\frac{\mu(q)^2 c_q(a)}{\varphi(q)^2}.
+\]
+Let $\mathfrak S(a)$ be the infinite series for $S_Q(a)$ when
+$a\ne0$. It converges absolutely for each such $a$ by the divisor
+formula for $c_q$. Its Euler product is zero for odd $a$, and is
+$2C_2 S_{|a|}$ for even $a$ with $S_n$ from Section~\ref{rough}.
+In particular $Y(m)=m\mathfrak S(m)/\log^2m$ for positive even $m$.
+
+\begin{lem}\label{grams}
+Put $u_h(j)=\Lambda(j+2h)-\lambda_Q(j+2h)$ for $1\le j\le n$.
+For each fixed $R>0$ and sufficiently large fixed $B$ in terms
+of $R$,
+\begin{equation}\label{sumrow}
+ \max_{1\le h\le H}\sum_{k=1}^H
+       |\langle u_h,u_k\rangle|\ll_{\eps,R,B} nHL^{-R}.
+\end{equation}
+Consequently every real $g$ on $\{1,\ldots,n\}$ satisfies
+\[
+ \sum_{h=1}^H|\langle u_h,g\rangle|^2
+       \ll_{\eps,R,B} nHL^{-R}\sum_{j=1}^n g(j)^2.
+\]
+\end{lem}
+
+The analytic input is Matom\"aki, Radziwi{\l}{\l} and Tao
+\cite[Theorem~1.3(i)]{MRT}. Their Corollary~3.2 treats a general
+pair of functions under major and minor arc hypotheses.
+Remark~3.5 sketches the converse passage from correlations to a
+local Fourier integral. Here we subtract the short Ramanujan
+series directly, control the row sums of its residual Gram
+matrix and then apply a finite inequality. This keeps the
+weights outside the analytic input. The exponent $8/33$ comes
+from their theorem.
+
+\newpage
+\begin{proof}[Proof of Lemma~\ref{grams}]
+Take $B>2R+4$ and $D>2B+R+8$. For all but $O(HL^{-D})$
+positive differences $a\le 2H$, we have
+\begin{equation}\label{mrt}
+ \sum_{j\le n}\Lambda(j)\Lambda(j+a)
+          =n\mathfrak S(a)+O(nL^{-D}).
+\end{equation}
+Indeed divide $(0,n]$ into dyadic pieces $(X,2X]$ down to
+$X\asymp nL^{-D-5}$. On each use \cite[Theorem~1.3(i)]{MRT}
+with centre zero, range $2H$ and exponent $D+5$.
+For some fixed $0<\eps'<\eps$ each piece satisfies
+$X^{8/33+\eps'}\le2H\le X^{1-\eps'}$. Sum the errors and take
+the union of the exceptional sets. For the lower end use
+$\Lambda(j),\Lambda(j+a)\ll L$ and
+$\mathfrak S(a)\ll L^2$ by Mertens' estimate.
+For $a=2|h-k|$ the change of endpoints needed for the
+inner product of the two translates costs $O(HL^2)$.
+
+The mixed terms obey, for all $1\le h,k\le H$,
+\[
+ \sum_{j\le n}\Lambda(j+2h)\lambda_Q(j+2k)
+             =nS_Q(2k-2h)+O(nL^{-D}).
+\]
+To see this, sum over the reduced classes of $j+2h$ modulo
+$q\le Q$ by Siegel--Walfisz \cite[p.~2]{Vaughan}.
+The total weight in the other classes comes only from powers
+of primes dividing $q$ and is $O(L\log(2q))$. For the reduced
+classes use
+\[
+ \frac1{\varphi(q)}
+ \sum_{\substack{r\bmod q\\(r,q)=1}}c_q(r+a)
+         =\frac{\mu(q)c_q(a)}{\varphi(q)},
+\]
+obtained by expanding in primitive frequencies. Since
+$|c_q|\le\varphi(q)$, a saving of $L^{D+2B+4}$ per class
+suffices. One can first replace the interval for $j+2h$ by
+$(0,n]$ at cost $O(HLQ)$.
+
+Finally the inner product of the two $\lambda_Q$ translates
+is $nS_Q(2k-2h)+O(Q^4)$. For each pair of moduli average over
+a full period, which has length at most $Q^2$. Only opposite
+reduced frequencies survive. The discarded endpoint terms cost
+at most $Q^2$ per pair.
+
+\newpage
+For $r>0$, use $|c_q(2r)|\le\sum_{d\mid(q,2r)}d$.
+The number of $r\le H$ with $d\mid 2r$ is at most $2H/d$.
+Hence
+\begin{equation}\label{rtail}
+ \sum_{r\le H}|\mathfrak S(2r)-S_Q(2r)|
+ \le 2H\sum_{q>Q}\frac{\tau(q)}{\varphi(q)^2}\ll H Q^{-1/2},
+\end{equation}
+where $\tau(q)$ counts divisors. Here and below we use
+$\tau(q)\ll_\eta q^\eta$ and $q/\varphi(q)\ll_\eta q^\eta$ for
+any fixed $\eta>0$.
+
+Each distance $|h-k|$ occurs at most twice for fixed $h$.
+On good nonzero differences from \eqref{mrt} we have only
+$n(\mathfrak S-S_Q)$ and $O(nL^{-D})$ left. The diagonal and
+all exceptional differences together cost
+\[
+            O\big(n(2L+Q)^2(1+HL^{-D})\big)
+\]
+per row. Together with \eqref{rtail} this proves \eqref{sumrow}.
+
+Set $z_h=\langle u_h,g\rangle$ and let $M_0$ be the maximum
+row sum in \eqref{sumrow}. By Cauchy--Schwarz and
+$2|z_h z_k|\le z_h^2+z_k^2$,
+\[
+ \left(\sum_h z_h^2\right)^2
+   \le\|g\|_2^2\left\|\sum_h z_hu_h\right\|_2^2
+   \le \|g\|_2^2 M_0\sum_h z_h^2.
+\]
+Dividing when the sum is positive finishes the proof.
+\end{proof}
+
+In particular, given fixed $D_1>0$ and a bounded function $g$
+with absolute bound independent of $n$, take $R>3D_1+2$.
+Outside $O(HL^{-D_1})$ shifts,
+\begin{equation}\label{weight}
+     |\langle u_h,g\rangle|\le nL^{-D_1}.
+\end{equation}
+The exceptional set may depend on $g$. A family of at most
+$L^C$ such functions can be treated together by first raising
+$D_1$ by $C+1$ and choosing $B,R$ accordingly.
+
+\newpage
+\subsection*{Freezing the roughness threshold}
+
+\begin{proof}[Proof of Theorem~\ref{local}]
+Continue to assume $H\le n^{1-\eps}$. For $t\in[0,1]$ take
+\[
+ g_t(j)=\frac{\ind_{\{n-j\in\mathcal R_n,\ n-j\le tn\}}}{\log j}
+             \quad (2\le j\le n),\qquad g_t(1)=0 .
+\]
+Uniformly in $h,t$ and for any fixed $D_1>0$,
+\begin{equation}\label{freeze}
+ Y(m) F_m(t)=\sum_{j\le n}g_t(j)\Lambda(j+2h)+O(nL^{-D_1}).
+\end{equation}
+Moving the two upper endpoints costs $O(H+1)$ integers. If the
+roughness test changes at $x$, it has a prime divisor in
+$[n^\alpha,m^\alpha)$. Even counting all integers in this
+interval as possible divisors gives
+$O((1+Hn^{\alpha-1})n^{1-\alpha})$ affected integers.
+The condition on $\Omega(x)$ is unchanged. Higher prime powers
+contribute $O(\sqrt n L^2)$ with the weights. For the primes,
+using $\log j$ in the denominator in place of $\log(j+2h)$
+costs at most
+\[
+ \sum_{2\le j\le n}\frac{\log(1+2h/j)}{\log j}\ll HL.
+\]
+All these estimates are smaller than the error allowed in
+\eqref{freeze}.
+
+For each $q\le Q$ and reduced class $a\bmod q$ we claim
+\begin{equation}\label{swrough}
+ \sum_{\substack{j\le n\\n-j\equiv a\bmod q}}g_t(j)
+ =\frac1{\varphi(q)}\sum_{j\le n}g_t(j)+O_{\alpha,B,E}(nL^{-E})
+\end{equation}
+for any $E>0$. All $x\in\mathcal R_n$ are coprime to $q$.
+First count without the weight up to any endpoint $U\le n-2$.
+Fix $j_0=\Omega(x)\in J$. List the prime factors in nondecreasing
+order, repetitions allowed, and let $v$ be the product of all
+but the last. For $j_0=1$ take $v=1$ and $P^+(1)=1$.
+In every case $v\le n^{1-\alpha}$. For a fixed admissible $v$
+the final prime must lie in
+\[
+        [\max(n^\alpha,P^+(v)),U/v]
+\]
+in one reduced class modulo $q$, since $v$ is invertible.
+Here $P^+(v)$ denotes the largest prime factor.
+
+\newpage
+When the interval is nonempty, both endpoints are at least
+$n^\alpha$. Apply Siegel--Walfisz and partial summation, with
+the modulus exponent increased to cover $q\le L^B$ at that scale.
+The difference from $1/\varphi(q)$ of the unrestricted count
+is $O(n/(vL^{E+2}))$. This includes a possible endpoint prime.
+Each $v$ occurs at most once in this summation by uniqueness of
+factorization, and summing $1/v$ costs $O(L)$. Partial summation
+with the bounded monotone weight $1/\log(n-x)$ proves
+\eqref{swrough}.
+
+Expand $\lambda_Q(j+2h)=\lambda_Q(m-x)$. By \eqref{swrough}
+and the same reduced-class average as in Lemma~\ref{grams},
+\begin{equation}\label{smooth}
+ \sum_{j\le n}g_t(j)\lambda_Q(j+2h)
+       =S_Q(m)\sum_{j\le n}g_t(j)+O(nL^{-D_1})
+\end{equation}
+on taking $E>D_1+2B+4$. We need a tail estimate at $m$ itself.
+There are at most $2H/d+1$ indices $h$ with $d\mid n+2h$.
+As in \eqref{rtail},
+\[
+ \begin{aligned}
+ \sum_{h\le H}|\mathfrak S(n+2h)-S_Q(n+2h)|
+ &\ll H Q^{-1/2}+\sum_{d\le2n}d\sum_{d\mid q}\varphi(q)^{-2}\\
+ &\ll H Q^{-1/2}+n^{o(1)}.
+ \end{aligned}
+\]
+Indeed $\varphi(dj)\ge\varphi(d)\varphi(j)$ and the remaining
+sum over $d$ is $\ll\sum_{d\le2n}d/\varphi(d)^2$.
+For $B>4D_1+4$ Markov's inequality allows us to replace $S_Q(m)$
+by $\mathfrak S(m)$ in \eqref{smooth} outside $O(HL^{-D_1})$
+shifts, within the stated error.
+
+Combine \eqref{weight}, \eqref{freeze} and \eqref{smooth}.
+The singular series has a positive absolute lower bound on even
+targets. Since $\log^2m/m=(L^2/n)(1+O(H/n))$, division by
+$Y(m)$ gives
+\[
+                F_m(t)=G_n(t)+O(L^{2-D_1})
+\]
+for each fixed $t$ outside $O(HL^{-D_1})$ shifts. All choices
+of $D_1$ use only fixed powers of the logarithm in $Q$.
+
+\newpage
+\subsection*{Uniform endpoints and the moving centre}
+
+Use a regular grid in $[0,1]$ with $\lceil L^{A+5}\rceil$
+subintervals and take $D_1>2A+10$. A union bound handles every
+grid point simultaneously. Between adjacent points $G_n$ changes
+by $O(L^2(L^{-A-5}+1/n))$. Sandwich $F_m$ using monotonicity to
+obtain the required error with $G_n$, leaving a power of $L$
+to spare.
+
+The same endpoint and divisor counts used in \eqref{freeze}
+give, for any fixed $E>0$,
+\[
+                 \sup_t|G_m(t)-G_n(t)|\ll_E L^{-E}.
+\]
+For the common terms the change of inverse logarithms costs
+$O(HL)$ before normalization, by
+$\log(1+2h/j)\le 2H/j$ and $j\ge2$. The change of prefactor
+costs $O(L^2H/n)$. This proves \eqref{moving} for the shorter
+windows.
+
+For the longer range choose once and for all
+$8/33<\kappa<1-\eps_0$ with
+$0<\eps_0<\min(\eps,\kappa-8/33)$, decreasing $\eps_0$ if
+necessary. For $H>n^{1-\eps_0}$ divide $[1,H]\cap\Z$ into
+consecutive blocks of lengths between $n^\kappa$ and
+$3n^\kappa$. In a block starting just after $h_0$ apply the
+shorter-window case at $n'=n+2h_0\asymp n$, using $\eps_0$ and
+error exponent $A+1$. For $H\le n^{1-\eps_0}$ use that case
+directly. The moving centre depends only on $m$, so the exceptional
+counts add and no comparison of distant base points is needed.
+The choices of $J$ are finite.
+
+\textbf{The limiting constants.}
+Put $u=1/\alpha$ and define
+\[
+ a_1(v)=\ind_{v\ge1},\qquad
+ a_j(v)=\int_j^{\max(j,v)}\frac{a_{j-1}(w-1)}{w-1}\,\di w
+       \quad(j\ge2).
+\]
+Then $\beta_J=\sum_{j\in J}a_j(u)$. For $t\ge L^{-4}$ use
+\cite[Lemmas~2.1 and 2.2]{MZ} at $x=tm$ with $z=m^\alpha$.
+The range there holds with a fixed margin in the exponents.
+Changing a strict test at $z$ costs at most $O(m^{1-\alpha})$,
+and replacing $x$ by $\min(x,m-2)$ costs at most two.
+
+\newpage
+We have $\log x/\log z=u+O_\alpha(\log L/L)$ and the $a_j$
+are Lipschitz near $u>2$. Consequently
+\[
+ \#\{y\in\mathcal R_m:y\le tm\}
+    =\frac{m}{\log m}\big(\beta_J t+O_\alpha(\log L/L)\big).
+\]
+For $t<L^{-4}$ this follows trivially. Up to $m-m/L^4$ the
+weight $1/\log(m-y)$ is $(1+O(\log L/L))/\log m$. Beyond that
+cutoff it is bounded and the normalized contribution is
+$O(L^{-2})$. This proves the formula for $G_m$. In the composite
+case Lemma~2.1 of \cite{MZ} counts all rough numbers. Removing
+$1$ and the primes at least $m^\alpha$ subtracts one from
+$u\omega_B(u)$ in the leading coefficient, as claimed.
+\end{proof}
+
+\subsection*{A numerical enclosure}
+
+Here and in the cost application we use $\alpha=50/309$. Put
+$v(u)=u\omega_B(u)$. It is one on $[1,2]$ and nondecreasing
+thereafter by the delay equation. Take an integer $M$ divisible
+by $50$. For $j\ge M$,
+\[
+ \frac{v(j/M)}{j+1}\le
+ v\left(1+\frac{j+1}{M}\right)-v\left(1+\frac jM\right)
+ =\int_{j/M}^{(j+1)/M}\frac{v(t)}t\,\di t
+ \le\frac{v((j+1)/M)}{j}.
+\]
+Starting with $10^{15}$ on $[1,2]$, store integer bounds for
+$10^{15}v$. At step $M+j+1$ add to the preceding bounds the
+lower value at $j$ divided by $j+1$ and rounded down, and the
+upper value at $j+1$ divided by $j$ and rounded up. At
+$u=309/50$ this gives the following bounds after rescaling
+and subtracting one.
+\[
+ \begin{array}{rrrl}
+ \toprule
+ M&\text{Lower bound}&\text{Upper bound}&\text{Check}\\
+ \midrule
+ 10^4&2.469702682589280&2.469937371262103&\text{Lean and Python}\\
+ 10^6&2.469818846269856&2.469821198740261&\text{Python}\\
+ \bottomrule
+ \end{array}
+\]
+The first line alone gives $\beta(50/309)<2.47$. Neither line
+specifies how large $m$ must be for the asymptotic estimates.
+
+\newpage
+\section{Good shifts and the cost of translations}\label{price}
+
+Take $\alpha=50/309$ and write $\beta=\beta(\alpha)$,
+$\Delta=(\log L)/L$. As in Theorem~\ref{local} we assume
+$n^{8/33+\eps}\le H\le n/8$. No exceptional set hypothesis
+from Section~2 is used in what follows.
+
+\begin{thm}\label{goodwin}
+For each fixed $A>0$ all but $O_{\eps,A}(HL^{-A})$ of the shifts
+$1\le h\le H$ are good in the sense of Definition~\ref{good}.
+In fact, at $m=n+2h$ one can take
+$D=\{0,\ldots,\lfloor m/100\rfloor\}$ and replace $6.352452$
+in \eqref{cost} by $6.25$. On the same set of shifts
+\begin{equation}\label{disc}
+ \sup_{0\le t\le1}
+ \left|\frac{\#(\mathcal B_m\cap[0,tm])}{Y(m)}-\beta t\right|
+       \ll \Delta,\qquad
+ \frac{|C(m)|}{Y(m)}=\frac13+O(\Delta).
+\end{equation}
+\end{thm}
+\begin{proof}
+Use Theorem~\ref{local} with exponent $A+2$ for the composite
+case and for $J=\{1\}$. In the middle third all primes pass the
+roughness test. A choice of endpoint convention costs at most
+two points. This proves \eqref{disc}, which gives the required
+central lower bound for large $n$.
+
+Put $d=|D|=\lfloor m/100\rfloor+1$ and $Y=Y(m)$.
+Since $\beta<2.47$, \eqref{disc} implies
+\[
+ |\mathcal B_m|\le2.5Y,\qquad
+ \sup_{z\in\Z}\#(\mathcal B_m\cap(z-d,z])\le2.5dY/m.
+\]
+For fixed $u\in\mathcal B_m$ and $a\in D$ the value $z=u+a$
+forces $v\in(z-d,z]$ and determines $c=z-v$ once $v$ is chosen.
+Thus even including equal translations the left side of
+\eqref{cost} is at most
+\[
+       m\,(2.5Y)d\,(2.5dY/m)=6.25(dY)^2 .
+\]
+Finally $dY\ge 10m$ because $Y\ge 1000$ for large $m$.
+\end{proof}
+
+\newpage
+\subsection*{The leading constant and its minimum}
+
+For $0<\rho\le1$ and $\varnothing\ne D\subseteq[0,\rho m]\cap\Z$
+denote by $K_m(D)$ the left side of \eqref{cost} divided by
+$(|D|Y(m))^2$. Allowing a general $\rho$ here concerns the
+normalized sum only. Definition~\ref{good} uses $\rho=1/100$.
+
+\begin{prop}\label{optcost}
+Fix $\rho$. At every $m$ satisfying \eqref{disc},
+\[
+ K_m([0,\rho m]\cap\Z)=\beta^2(1-\rho/3)+O_\rho(\Delta).
+\]
+For every integer $r=r(m)$ with $r=o(m)$ and $rY(m)/m\to\infty$,
+\[
+ \min_{\substack{D\subseteq[0,\rho m]\cap\Z\\|D|\ge r}} K_m(D)
+                    =\beta^2(1-\rho/2)+o(1).
+\]
+The second assertion requires the indicated growth. The lower
+limit $|D|Y(m)/m\ge10$ alone does not make the diagonal negligible.
+\end{prop}
+
+\begin{proof}
+Write $d=|D|$, $Y=Y(m)$,
+$U(z)=\#\{(u,a)\in\mathcal B_m\times D:u+a=z\}$ and
+$w(z)=mU(z)/(dY)$. Then
+\begin{equation}\label{diag}
+ K_m(D)=\frac1m\sum_z w(z)^2-\frac{m|\mathcal B_m|}{dY^2}.
+\end{equation}
+For the full interval, \eqref{disc} gives uniformly
+\[
+ w(z)=\frac{\beta}{\rho}\,
+      \operatorname{length}\big([z/m-\rho,z/m]\cap[0,1]\big)
+                  +O_\rho(\Delta).
+\]
+The square of the continuous main term has integral
+$\beta^2(1-\rho+2\rho/3)$, by the constant part and the two
+linear ramps. Its Riemann sum with spacing $1/m$ differs by
+$O_\rho(1/m)$. The diagonal is $O_\rho(1/Y)$.
+
+For a lower bound valid for every $D$ use
+\[
+        f(x)=\tfrac12\big(\ind_{[0,1]}(x)+\ind_{[\rho,1+\rho]}(x)\big),
+        \qquad c_\rho=1-\rho/2 .
+\]
+We have $\int f^2=c_\rho$ and
+$\int_t^{1+t} f=c_\rho$ for every $0\le t\le\rho$.
+
+\newpage
+Applying \eqref{disc} to each of the two intervals defining $f$
+after translation by $a/m$, we find
+\[
+ \frac1m\sum_z w(z) f(z/m)
+     =\frac1{dY}\sum_{a\in D}\sum_{u\in\mathcal B_m}f((u+a)/m)
+     =\beta c_\rho+O(\Delta).
+\]
+Cauchy--Schwarz with $m^{-1}\sum_z f(z/m)^2=c_\rho+O(1/m)$
+now gives
+\[
+ K_m(D)\ \ge\ \beta^2 c_\rho-O(\Delta)
+                  -(\beta+O(\Delta))\,\frac{m}{dY}.
+\]
+For the upper bound take $\eta=\max(\sqrt\Delta,r/m)$ and let
+$D$ consist of all integers in
+$[0,\eta m]\cup[(\rho-\eta)m,\rho m]$. Eventually these intervals
+are disjoint and $d=2\eta m+O(1)\ge r$.
+Outside the $\eta+2/m$ neighbourhoods of $0,1,\rho,1+\rho$,
+the two counts in $U(z)$ each see a full interval of relative
+length $\eta$ or an empty one. By \eqref{disc} this gives
+$w(z)=\beta f(z/m)+O(\Delta/\eta)$ there. Everywhere the same
+estimate on interval counts gives $w(z)=O(1)$. Thus the first
+term of \eqref{diag} is $\beta^2c_\rho+O(\eta+\Delta/\eta)$,
+proving the matching upper bound.
+\end{proof}
+
+\subsection*{A threshold for persistence}
+
+For fixed $\tau\ge0$ write
+$s_\tau(n,H)=\#\{1\le h\le H:b(n)\le b(n+2h)+\tau\}$.
+In the next statement $G_n$ refers to the composite case at
+$\alpha=50/309$.
+
+\begin{cor}\label{stable}
+If $H\le n^{1-\eps}$ and $A>1$, then
+\[
+ \begin{aligned}
+ b(n)\le G_n(1)+\tau-L^{-A}
+   &\ \Longrightarrow\ H-s_\tau(n,H)\ll_{\eps,A} HL^{-A},\\
+ b(n)>G_n(1)+\tau+L^{-A}
+   &\ \Longrightarrow\ s_\tau(n,H)\ll_{\eps,A} HL^{-A}.
+ \end{aligned}
+\]
+In particular the two sides respectively imply and exclude
+$s_\tau(n,H)L\ge H$ for large $n$.
+\end{cor}
+This is immediate from Theorem~\ref{local} at $t=1$.
+Over the full range $H\le n/8$ one can use $\beta$ as the centre
+and any fixed positive margin on either side by \eqref{disc}.
+These implications leave open the position of the original
+$b(n)$ and the case near the threshold.
+
+\newpage
+\section{Selection from short progressions}\label{shortsel}
+
+Let $E\subseteq[1,H]\cap\Z$ be the shifts failing the conclusion
+of Theorem~\ref{goodwin}. We have $|E|\ll_D HL^{-D}$ for every
+fixed $D>0$, with dependence on $\eps$ understood. We record
+two elementary ways to pass this estimate to progressions.
+
+\begin{thm}\label{uniformres}
+Fix $A>0$, $0<\gamma<1$ and $n^{8/33+\eps}\le H\le n/8$.
+For all but $O_{\eps,A,\gamma}(QL^{-A})$ integers
+$1\le q\le Q$ we have
+\begin{equation}\label{maxres}
+       \#\{h\in E:h\equiv a\bmod q\}\le H/(q L^A)
+\end{equation}
+in the following ranges.
+\begin{enumerate}
+ \item If $Q\le\sqrt H$, the estimate holds for every $a$
+ simultaneously.
+ \item If $Q\le H^{1-\gamma}$, one may prescribe a single
+ integer $a$ with $|a|\le H$, common to all moduli. The
+ exceptional moduli may depend on $a$.
+\end{enumerate}
+In particular every prescribed fixed power of $L$ is an
+admissible upper bound on $q$ with no exceptions, simultaneously
+in all classes, on increasing the saving exponent first.
+\end{thm}
+
+\begin{proof}
+For each $q\le Q$ choose a class $a_q$ containing the most
+elements of $E$. Put $W(h)=\sum_{q\le Q}q\ind_{h\equiv a_q\bmod q}$.
+Two congruences have at most $H/[q,r]+1$ common solutions in
+$[1,H]$, where $[q,r]$ denotes the least common multiple. Thus
+\[
+ \sum_{h=1}^H W(h)^2
+   \le H\sum_{q,r\le Q}(q,r)+Q^4
+   \le H Q^2(1+\log Q)+Q^4.
+\]
+Indeed $(q,r)\le\sum_{d\mid q,\ d\mid r}d$, so the double sum is
+at most $\sum_{d\le Q}d\lfloor Q/d\rfloor^2$.
+If $B_0$ moduli fail \eqref{maxres} for at least one class,
+Cauchy--Schwarz on $E$ gives
+\[
+ (B_0 H L^{-A})^2\le |E|\big(HQ^2(1+\log Q)+Q^4\big).
+\]
+For $Q\le\sqrt H$ take $D>4A+2$ to conclude.
+
+\newpage
+For the second assertion use the common offset $a$. The total
+number of incidences between exceptional shifts and moduli is
+bounded by
+\[
+ \begin{aligned}
+ \sum_{q\le Q}\#\{h\in E:h\equiv a\bmod q\}
+ &\le Q+\sum_{\substack{h\in E\\h\ne a}}\tau(|h-a|)\\
+ &\le Q+\left(2|E|\sum_{j\le2H}\tau(j)^2\right)^{1/2}
+       \ll Q+\sqrt{|E| H L^3}.
+ \end{aligned}
+\]
+Here $\tau(j)^2\le d_4(j)$ by the prime-power inequality
+$(v+1)^2\le\binom{v+3}{3}$. Summing over the first three
+factors of an ordered four-factor decomposition gives
+$\sum_{j\le2H} d_4(j)\le2H(1+\log(2H))^3$.
+A failing modulus contributes more than $H/(QL^A)$. Since
+$Q\le H^{1-\gamma}$, taking $D>4A+4$ proves the claim.
+\end{proof}
+
+\subsection*{Unconditional common summands with good shifts}
+
+\begin{cor}\label{localchoice}
+In either range of Theorem~\ref{uniformres}, outside the stated
+number of exceptional moduli and for the indicated classes,
+write $P=\{1\le h\le H:h\equiv a\bmod q\}$ and let $J'$ be
+its set of good shifts. Then $|J'|=(1-o(1))|P|$ and the following
+hold without the hypotheses of Section~2.
+\begin{enumerate}
+ \item The proportion bound of Theorem~\ref{multiple} holds
+ for $1\le k\le\delta|J'|$ on $J'$. In particular a set satisfying
+ \eqref{base} exists for $1\le k\le C_2H/(128qL)$.
+ \item The fixed-$k$ mean and positive proportion in
+ Theorem~\ref{scale} hold on $P$, with the same local factors.
+ \item In the respective ranges of Theorems~\ref{roughthm}
+ and~\ref{explic} and Corollary~\ref{growing}, with the additional
+ lower bound $H\ge n^{8/33+\eps}$, one may require all chosen
+ shifts to be good. Sample from the original set of shifts and
+ assign zero to any tuple with a bad shift. The order of the
+ exceptional modulus count is unchanged.
+\end{enumerate}
+In the third part the original range of $\alpha$ is unchanged.
+It uses $a=0$ for Theorem~\ref{roughthm} and
+Corollary~\ref{growing}, and every class for Theorem~\ref{explic}.
+\end{cor}
+
+\newpage
+\begin{proof}
+By \eqref{maxres}, $|J'|\ge H/(2q)$ for large $n$. The argument
+of Section~4 applies directly. More generally, given any fixed
+$B>0$ and any $S\subseteq[1,H]\cap\Z$ of size at least $H/L^B$,
+the good shifts have relative density $1-o(1)$ in $S$ by
+Theorem~\ref{goodwin}. The same conclusion of
+Theorem~\ref{multiple} holds on that good set.
+
+For the second assertion the size condition in
+Section~\ref{fixed} supplies the density of good shifts and
+makes $|P|$ larger than every fixed power of $L$. Here the first
+fact follows from Theorem~\ref{uniformres} and the second from
+$H/q\ge\min(H^{1/2},H^\gamma)$. The bound $q<n/3$ used there
+also holds.
+
+For the third assertion, the original ranges imply $Q\le\sqrt H$.
+Use Theorem~\ref{uniformres} with a saving exponent larger than
+both the requested exceptional-set exponent and $k+3$ for the
+fixed-$k$ statements. The fraction of tuples with a bad shift
+is $O_k(L^{-k-3})$. For Theorem~\ref{roughthm} the resulting
+mean loss is $O_k(|V| L^{-k-3})=o(|V|\lambda^k)$.
+For Theorem~\ref{explic} even the bound $|W_T|\le n$ gives a
+negligible loss by \eqref{aux}. A positive proportion at a
+given scale persists. For Corollary~\ref{growing} delete the
+bad shifts from each degree, at a cost $o(\lambda j)$, keeping
+the original denominators as in Section~\ref{rough}.
+\end{proof}
+
+\textbf{Example.}
+Take $H=\lfloor n^{2/5}\rfloor$. For almost all moduli up to
+$\sqrt H$, the first two conclusions hold simultaneously in
+every class. Taking the modulus cutoff $Q=\lfloor n^{1/30}\rfloor$ instead,
+the first allows $k=\lfloor n^{1/4}\rfloor$ for all but
+$O_A(Q L^{-A})$ moduli $q\le Q$.
+For $q=1$ take $\alpha=50/309$ and $k=2$.
+A positive proportion of the pairs of shifts are good and have
+$\asymp S_n n/L^4$ common prime summands in $I$ with
+$n-x\in\mathcal B_n$. This removes the two hypotheses from
+the example at the end of Section~\ref{rough}.
+
+Neither the exceptional-modulus result nor the interval estimate
+covers every sparse set of shifts in Theorem~\ref{multiple}.
+No bound for the cost at the original target is asserted.

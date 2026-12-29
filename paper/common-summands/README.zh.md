@@ -1,6 +1,29 @@
 # 平移哥德巴赫表示中的共同素数加数
 
-**lfalive** · 2026 年 12 月 29 日第三版 · [English](README.md) · [PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+**lfalive** · 2026 年 12 月 30 日第四版 · [English](README.md) · [PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+
+## 第四版的短窗计数与相关代价
+
+第四版于 2026 年 12 月 30 日首次公开。新增的[第 9–13 节](paper.pdf#page=20)均为无条件结论。设 $n$ 是充分大的偶数，$L=\log n$，$n^{8/33+\varepsilon}\le H\le n/8$，$1\le h\le H$，$m=n+2h$。固定 $\varepsilon,A>0$，可舍去 $O(H/L^A)$ 个平移量。
+
+固定 $0<\alpha<1/2$，计数满足 $x\le tm$、各素因子均至少为 $m^\alpha$ 且 $m-x$ 为素数的合数 $x$。记 $Y(m)$ 为哥德巴赫奇异级数乘以 $m/\log^2m$。对剩余平移，[定理 5](paper.pdf#page=20) 证明计数除以 $Y(m)$ 后为
+
+$$
+\left(\omega_B(1/\alpha)/\alpha-1\right)t+O_\alpha(\log L/L),
+$$
+
+其中 $\omega_B$ 是 Buchstab 函数，估计同时适用于所有 $0\le t\le1$。若使用定理中的有限加权计数作中心，误差可达 $L^{-A}$。还可以按含重数的素因子个数分层。证明使用 [Matomäki、Radziwiłł 和 Tao 的定理 1.3(i)](https://arxiv.org/pdf/1707.01315v3#page=8) 控制素数差分相关。
+
+- 取 $\alpha=50/309$，记 $\beta=\omega_B(1/\alpha)/\alpha-1$。[定理 6](paper.pdf#page=28) 无条件给出平移目标上[定义 1](paper.pdf#page=3)的两项要求。取从 $0$ 到 $\lfloor m/100\rfloor$ 的全部整数作平移集，代价常数可从 $6.352452$ 降到 $6.25$。
+- [第 29 页的代价估计](paper.pdf#page=29) 允许在 $[0,\rho m]$ 中选平移量，$0<\rho\le1$ 固定。取整段时归一化代价为 $\beta^2(1-\rho/3)+o(1)$。若平移集至少含 $r=o(m)$ 个整数且 $rY(m)/m\to\infty$，最小值是 $\beta^2(1-\rho/2)+o(1)$。仅用定义 1 的大小下限不足以忽略对角项。
+- [推论 4](paper.pdf#page=30) 给出固定容忍量下的双向稳定门槛。[定理 7](paper.pdf#page=31) 控制例外平移在各余类中的个数。对 $\sqrt H$ 以内几乎所有模数可同时处理全部余类。若各模数共用一个指定偏移，则范围可达 $H^{1-\gamma}$，其中 $0<\gamma<1$ 任意固定。
+- [推论 5](paper.pdf#page=32) 将这些界用于共同加数。例如 $H=\lfloor n^{2/5}\rfloor$ 时，正比例的平移对同时满足定义 1，且共用的素数加数 $x$ 可取到定理 3 的量级，使 $n-x$ 为粗合数。
+
+[定理 8、9](paper.pdf#page=34) 同时适用于所有筛限 $0\le z\le m$、区间与余类。在给定区间和余类中，取满足 $P^-(x)>z$ 且 $m-x$ 为素数的整数 $x$，求 $\mu(x)$ 的和。将其与素数对中 $x>z$ 部分的 Dickman 权 $\rho(\log x/\log z-1)$ 之和相加，绝对值至多 $m/L^A$。筛限低于 $2$ 时权取零。无符号计数在小筛限用有限局部乘积，超过 $\exp\sqrt{\log m}$ 时用 Buchstab 函数。这是绝对误差，对短区间或稀疏余类可能大于主项。
+
+[推论 6](paper.pdf#page=43) 进一步算出筛指数 $50/309$ 下粗合数计数的两个修正项。记 $b(n)$ 为原目标的归一化计数，$\tau\ge0$ 为容忍量。若 $b(n)\le\beta+\tau+c_1/L+0.4/L^2$，除 $O(H/L^A)$ 个平移外都有 $b(n)\le b(n+2h)+\tau$。显式系数满足 $1.4695<c_1<1.4702$。
+
+原目标仍可能例外。定理 1、2 和推论 1、2 的原量词范围仍保留两项假设。
 
 ## 第三版新增的无条件结论
 
@@ -12,7 +35,7 @@
 - 也可以限定平移量都是 $q$ 的倍数。若 $Q^2 n^{1/15+\varepsilon}\le H$，则在 $q\le Q$ 中至多有 $O_D(Q/L^D)$ 个例外模数，其余模数下的量级另乘 $(2q/\varphi(2q))^k$。这里 $D>0$ 和其他参数分别固定。因此对数的任意固定次幂以内，在相应的区间条件下都没有例外模数。原目标上满足上述粗糙条件的候选素数还可以任取正比例的子集。若 $Q^2 n^{1/6+\varepsilon}\le H$，则共同加数的平均个数渐近于该子集大小乘 $(2q/(\varphi(2q)L))^k$。[推论 3](paper.pdf#page=12) 还允许选取的项数随 $n$ 增长。
 - [定理 4](paper.pdf#page=18) 计入整个 $W_T$。在 $n^{1/6+\varepsilon}\le H\le n^{1-\varepsilon}$ 时，从 $1$ 到 $H$ 选取的平均个数渐近于 $2^k n/(3L^{k+1})$。相应模数范围内，几乎所有模数的每个余类也有带局部因子的显式主项。
 
-证明标记合数的一个素因子，对商使用线性筛，用 Bombieri–Vinogradov 定理控制总误差，再按补数统计素数平移，所需短等差数列估计见 [Koukoulopoulos 定理 1.2、1.3](https://arxiv.org/pdf/1405.6592v2#page=3)。这里可以选择平移量。仍未获得原目标 $n$ 的相关代价上界或素数分拆。若要求平移后的目标也同时满足代价界，[另需两条例外集估计](paper.pdf#page=17)。
+证明标记合数的一个素因子，对商使用线性筛，用 Bombieri–Vinogradov 定理控制总误差，再按补数统计素数平移，所需短等差数列估计见 [Koukoulopoulos 定理 1.2、1.3](https://arxiv.org/pdf/1405.6592v2#page=3)。这里可以选择平移量。仍未获得原目标 $n$ 的相关代价上界或素数分拆。[第三版同时要求代价界的扩展](paper.pdf#page=17)使用两条例外集估计。第四版推论 5 在上述窗口范围内给出了无条件版本。
 
 ## 在两项假设下的结论
 
@@ -24,6 +47,13 @@
 
 ## 核验范围
 
+[新增 Lean 文件](profile/) 核验 Gram 矩阵与误差转移的有限不等式、二进矩形最大值界、一阶修正系数、[较粗的 Buchstab 区间](paper.pdf#page=27)、由计数推出两项要求及任意余类下的例外模数界。完整解析与渐近论证、代价优化均属纸笔证明。[Replay.py](profile/Replay.py) 重编 21 个新模块和 12 个旧依赖，核对 41 项新公理输出及 5 项旧输出。[整数复核](profile/Exact.py) 还检查较精细的数值区间与小规模恒等式。在匹配的 Mathlib 环境下从仓库根目录执行
+
+~~~sh
+lake env python -B paper/common-summands/profile/Replay.py --replay
+python -B paper/common-summands/profile/Exact.py
+~~~
+
 定理 1 和定理 2 引用 Goldbach-Proofs 贡献者关于[粗合数相关](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7)与[中央素数分拆数](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean#L542)的例外集估计。全部上游引用见[第 2 节](paper.pdf#page=3)，已固定版本与声明行。
 
 [本地 Lean 证明](lean/) 覆盖三个素数的上界筛，以及给定满足中央素数计数条件的任意集合后的比例估计。[JArbitrary.lean](lean/JArbitrary.lean) 从两条例外集命题导出舍弃数量上界、至少保留一半和选取结论。[JTransfer.lean](lean/JTransfer.lean) 从另三条外部命题导出短区间选择和密度下降。接口检查核对公开文件哈希，并用 Lean 证明命题相等。脚本没有重新编译上游证明。从舍弃界到比例趋于一、定理 2 与推论 2 为纸笔证明。参见[核验说明](paper.pdf#page=20)。
@@ -34,6 +64,6 @@
 lake env python -B PAPER/lean/verify.py --replay --interfaces fetch
 ~~~
 
-[脚本](lean/verify.py) 在空目录中编译 1 个依赖和 12 个模块，核对 57 项声明的公理依赖并重放本地证明。最后一个选项读取指定版本的五个公开文件。离线时将 *fetch* 换成包含[原始文件](README.md#verification)的目录。不加接口选项只会跳过五处比对。将 [paper.tex](paper.tex)、[Sieve.tex](Sieve.tex)、[Fixed.tex](Fixed.tex)、[Rough.tex](Rough.tex) 与 [Mean.tex](Mean.tex) 放在同一目录，用 Tectonic 编译主文件。
+[脚本](lean/verify.py) 在空目录中编译 1 个依赖和 12 个模块，核对 57 项声明的公理依赖并重放本地证明。最后一个选项读取指定版本的五个公开文件。离线时将 *fetch* 换成包含[原始文件](README.md#verification)的目录。不加接口选项只会跳过五处比对。将 [paper.tex](paper.tex)、[Sieve.tex](Sieve.tex)、[Fixed.tex](Fixed.tex)、[Rough.tex](Rough.tex)、[Mean.tex](Mean.tex)、[Profile.tex](Profile.tex) 与 [Weights.tex](Weights.tex) 放在同一目录，用 Tectonic 编译主文件。
 
 本稿未经同行评审。作者使用 OpenAI Codex 辅助研究、核验与写作。

@@ -467,6 +467,8 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 First draft and first public preprint on 28 December 2026. 初稿和首次公开预印本日期均为 2026 年 12 月 28 日。
 
+[Version 4](paper/common-summands/paper.pdf) of 30 December adds local counts, signed sums and unconditional cost bounds in Sections 9–13. 12 月 30 日[第四版](paper/common-summands/paper.pdf)在第 9–13 节增加短窗分布、有符号和及无条件代价界。
+
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
 | [First preprint](https://github.com/lfalive/math-papers/blob/fb321938e2dc210e0438e716e7a3413c5634a783/paper/common-summands/paper.pdf) | 2026-12-28 | [00:28:12](https://github.com/lfalive/math-papers/commit/fb321938e2dc210e0438e716e7a3413c5634a783) | 00:28:16 | **See the v2 correction on Dirichlet GRH.** Shared prime summands for growing sets of shifts. For fixed size in a progression, a positive proportion attain the order of the mean uniformly in the modulus. Lean verifies the sieve, selection and transfers from five published statements.<br>**请先看第二版对狄利克雷广义黎曼猜想的更正。** 多项平移的共同素数加数。固定项数时，等差数列中正比例的子集达到均值量级，比较常数与模数无关。Lean 核验上界筛、选取及五条公开命题的转移。 |

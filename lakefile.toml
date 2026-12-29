@@ -287,7 +287,8 @@ roots = [
 [[lean_lib]]
 name = "FiniteLists"
 srcDir = "paper/sidon-pairs/finite/lean"
-roots = ["RankPenalty", "ShiftedCube", "JointMoment", "MixedSigns", "MixedLast", "CubeLoss", "FourierPhase"]
+roots = ["RankPenalty", "ShiftedCube", "JointMoment", "MixedSigns", "MixedLast", "CubeLoss", "FourierPhase",
+         "SliceHarmonic", "SliceExchange", "DeletionCount", "MomentExtension", "Incidence"]
 
 [[lean_lib]]
 name = "LayersSweep"

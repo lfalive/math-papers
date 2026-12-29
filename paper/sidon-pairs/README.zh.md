@@ -116,6 +116,23 @@ $$
 
 设 $N=2^k$。在 $[N,2N)$ 取互异偶数，每个偶数分拆为两个素数的和，较小的素数不超过 $N/2$。全部端点互异，所有无序两项和互异，包含自加。[有限估计](finite/checks/Whole.md)对 $k=16,17,18$ 分别允许任取 8、10、13 个目标。第六版[定理 S5](paper.pdf#page=69) 将三者提高到 **9、11、14 项**。使用[修剪后的完整端点表](finite/checks/Flag/Lower.md)独立抽取，三档的成功概率均至少为 $1/1000$。证明依赖已有逐行估计和三份新的有理数证书。
 
+**2026 年 12 月 30 日第十版新增。** [定理 S7](paper.pdf#page=112) 根据目标模 3 的余数分布处理第 16、17、18 档的较大批量，不要求目标集中在同一个短区间。例如第 18 档取 18 项时，两个非零余数类各不超过 11 项即可。若较多的一类有 12 项，另一类至少有 1 项也可。[完整表格](finite/checks/SmallIncidence/README.md)还列出这一批量的两种其他情形和另八组结果。
+
+| 档位 | 目标个数 | 取表内最大批量时覆盖的分布 | 该批量已覆盖的目标集合占比 |
+| --- | --- | --- | --- |
+| 16 | 10–12 | 34/49 | ≥ 95.39535893% |
+| 17 | 13–15 | 50/72 | ≥ 97.97364716% |
+| 18 | 16–18 | 82/100 | ≥ 99.89233653% |
+
+把两个非零类按数量从大到小排列，按每种分布中实际包含的目标集合数计算占比。对覆盖范围内的任一固定集合，逐行从修剪后的表中独立均匀取一对，成功概率至少为万分之一。[S44–S55](finite/checks/SmallIncidence/Residues.tex) 对最后三层按余数分布计算条件均值。该部分于 12 月 30 日成稿并首次公开。余数不受限制时仍用定理 S6 的全档批量。
+
+[有理数复核](finite/checks/SmallIncidence/Verify.py) 仅用 Python 标准库，将 41 份证书用于 506 种分布，另有 1 种从已有保证插入一行得出。复核程序以逐行估计为输入，[说明](finite/checks/SmallIncidence/README.md)单列新增六个输入检查与旧版依赖。自仓库根目录运行下列命令，须启用断言。
+
+~~~sh
+python -B paper/sidon-pairs/finite/checks/SmallIncidence/Verify.py
+lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay --checker
+~~~
+
 **2026 年 12 月 27 日第七版新增。** [定理 S6](paper.pdf#page=71) 通过计算失败时删去哪几行能恢复成功，证明下表所列批量均可同时分拆。[S33–S43](finite/checks/Flag/Repairs.tex) 给出推导。分离条件指非空目标集 $S$ 满足 $2\min S-\max S\ge3N/2$。均要求目标为互异偶数，不限制模 3 余数。
 
 | 档 | 整档任取 | 满足分离条件 | 末段区间 | 末段任取 |
@@ -163,7 +180,7 @@ python -B paper/sidon-pairs/finite/checks/Flag/Lower.py
 
 [Slice.py](finite/checks/Flag/Slice.py) 和 [Mixed.py](finite/checks/Flag/Mixed.py) 凭 330 个半正定矩阵块核查末步不等式，依赖前版逐行参数和 S18 的误差界。[Lower.py](finite/checks/Flag/Lower.py) 用[逐行参数](finite/checks/Small.md)和[整表估计](finite/checks/Whole.md)核查前三档。[RankFromScores.py](finite/checks/RankFromScores.py) 在两个非零余数类重算所有高分行对排名。它需要[操作说明](finite/checks/README.md)列出的显卡环境，直接采用已公开评分表的矩数据。
 
-[十一个 Lean 模块](finite/lean/)核验矩估计、排名论证的若干引理和最后一对蓝端点的选择，共 57 项公理检查。第七版新增的 [SliceExchange](finite/lean/SliceExchange.lean)、[DeletionCount](finite/lean/DeletionCount.lean) 和 [MomentExtension](finite/lean/MomentExtension.lean) 分别证明标量交换公式、成功删除的不等式和第一、第二矩的扩张因子。第六版新增的 [SliceHarmonic](finite/lean/SliceHarmonic.lean) 验证标量调和分解、正交性、Parseval 公式、嵌套与加入新标签的内积。端点投影、向量情形的合并、半正定约束与证书计算仍在 Lean 之外。[FourierPhase](finite/lean/FourierPhase.lean) 证明加权不等式及三个加倍位置的合并，[CubeLoss](finite/lean/CubeLoss.lean) 证明窗口、立方损失及交叉界。实际碰撞的对应、格点和与积分的比较、数值输入、变换误差和概率递推仍需纸笔推导或外部核验。
+[十二个 Lean 模块](finite/lean/)核验矩估计、排名论证的若干引理和最后一对蓝端点的选择，共 62 项公理检查。第十版新增的 [Incidence](finite/lean/Incidence.lean) 核验 S53–S54 的两端计数和条件不等式。第七版新增的 [SliceExchange](finite/lean/SliceExchange.lean)、[DeletionCount](finite/lean/DeletionCount.lean) 和 [MomentExtension](finite/lean/MomentExtension.lean) 分别证明标量交换公式、成功删除的不等式和第一、第二矩的扩张因子。第六版新增的 [SliceHarmonic](finite/lean/SliceHarmonic.lean) 验证标量调和分解、正交性、Parseval 公式、嵌套与加入新标签的内积。端点投影、向量情形的合并、半正定约束与证书计算仍在 Lean 之外。[FourierPhase](finite/lean/FourierPhase.lean) 证明加权不等式及三个加倍位置的合并，[CubeLoss](finite/lean/CubeLoss.lean) 证明窗口、立方损失及交叉界。实际碰撞的对应、格点和与积分的比较、数值输入、变换误差和概率递推仍需纸笔推导或外部核验。
 
 [操作说明](finite/checks/README.md)列出 Python 3.11 以上的复现命令。[PhaseRecursion](finite/checks/PhaseRecursion.py) 核查有理数折损、18 种红表组成与 684 个闭矩形。[PhaseAudit](finite/checks/PhaseAudit.py) 用[压缩列](finite/checks/PhaseInputs19.npz)、[权重](finite/checks/PhaseWeights19.npy)和原评分记录核查全部逐行不等式。它的可选实变换核查和[自相关复算](finite/checks/PhaseMomentsCPU.py)均用于浮点交叉检查，不能代替舍入分析。
 

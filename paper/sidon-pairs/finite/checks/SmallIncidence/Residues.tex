@@ -1,0 +1,621 @@
+\begingroup
+\linespread{1.075}\normalsize
+\fancyhead[L]{\small\sffamily\color{sea}PRESCRIBED SUMS \enspace / \enspace FINITE LISTS}
+\renewcommand{\thepage}{S\arabic{page}}
+\setcounter{page}{44}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{sea}#1\par}\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\color{ink}
+{\LARGE\bfseries Residues and conditional success\par}
+{\small\sffamily\color{sea}Supplement S \quad / \quad Added in v10 on 30 December 2026\par}
+\head{44 \quad Larger batches throughout three bands}
+
+\textbf{Theorem S7.}
+Let $N=2^k$ and choose $n$ distinct even targets in $[N,2N)$.
+Write $A\ge B$ for their counts in the two nonzero classes modulo
+three, placed in decreasing order, and $C=n-A-B$.
+Under any of the sufficient conditions below, every target has a
+representation by two primes, the smaller below $N/2$, with all
+$2n$ endpoints together forming a Sidon set. There is no condition
+on the span of the targets.
+
+Use either the indicated upper bound on $A$ or any of the further
+alternatives. A pair $(a,b)$ means $A=a$, $B\ge b$.
+The last column gives a lower bound on the percentage of all
+unordered $n$-element target sets covered by this row.
+\begin{center}
+\begin{tabular}{@{}rrclrr@{}}
+\toprule
+$k$ & $n$ & $A$ at most & Further alternatives
+ & Classes & Coverage (\%)\\
+\midrule
+16&10&9& &35/36&99.99662279\\
+16&11&7&$(8,1),(9,2)$ &36/42&99.60207747\\
+16&12&6&$(7,2),(8,3)$ &34/49&95.39535893\\
+\midrule
+17&13&11&$(12,1)$ &54/56&99.99824691\\
+17&14&9&$(10,1),(11,2)$ &55/64&99.88096210\\
+17&15&7&$(8,1),(9,2),(10,4)$ &50/72&97.97364716\\
+\midrule
+18&16&14&$(15,1)$ &79/81&99.99992113\\
+18&17&13&$(14,2)$ &82/90&99.99489683\\
+18&18&11&$(12,1),(13,3),(14,4)$ &82/100&99.89233653\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For example, eighteen targets in band 18 may include nine in each
+nonzero class, or nine and four there and five divisible by three.
+The table leaves open the case of eighteen in one nonzero class
+without further restrictions. The interval bounds of S33 still
+apply in their own ranges.
+
+The unrestricted sizes on S33 are $9,12,15$. Here we take up to
+three further targets in each band. For every fixed set covered
+above, the independent experiment on S45 succeeds with probability
+at least $10^{-4}$. This probability and the fraction of target
+sets covered are different quantities.
+
+\newpage
+{\LARGE\bfseries A law on prime pairs\par}
+\head{45 \quad Sampling and deleting by residue}
+
+As on S20 and S31, use both endpoints of all representations of a
+target $i$ with smaller prime below $N/2$ and both primes greater
+than 3. This defines $V_i$ of size $M_i$. A pair has distinct
+endpoints and each endpoint determines its partner. Remove a pair
+if the double of either endpoint equals any other target of the
+full batch. Sample independently and uniformly on the remaining
+pairs.
+
+Call one nonzero prime residue red, the other blue, negating all
+residues if needed. We may take the endpoint types to be red-red,
+blue-blue and red-blue with counts $(A,B,C)$. Use red $=1$ and
+blue $=2$ in this convention. The first two types are pure.
+Sampling just the red half of a mixed list gives the same law on
+pairs as sampling the full list. Every conflict indicator on S20
+is invariant under flipping either endpoint to its partner, also
+when we fix some of the sampled pairs.
+
+For two labels we use full lists. For three and four labels we
+use the full pure lists and the red halves of the mixed lists.
+Let $m$ be a lower bound on these latter list sizes before
+deletions, so full mixed lists have size at least $2m$.
+Another target of the same pure type costs at most two entries
+in a pure list. In a mixed half each nonzero target costs at most
+one. A multiple of three cannot delete any pair. Thus the retained
+fraction on every list is at least
+\[
+ \alpha=1-\frac{\max(0,2(A-1),2(B-1),{\bf1}_{C>0}(A+B))}{m}.
+\]
+Each independent sample costs at most $\alpha^{-1}$ in transferring
+upper bounds for nonnegative expectations to the trimmed lists.
+
+Use $J_T,G_S$ of S20, with the full set of external targets for
+every $S$. Keep the scales of S31. For $|T|=r+1$ put
+\[
+ \begin{split}
+ a&=2^{19-k},\qquad (s_1,s_2,s_3)=(5,35a,15a),\\
+ (u_1,u_2,u_3)&=(4/m,48/10^6,48/10^6),\qquad
+ F_T=J_T/(u_rs_r),\qquad q_T=\E(J_T/u_r\mid T).
+ \end{split}
+\]
+Write $\mu_r=\E_Tq_T$, $z_{r,0}=\E_Tq_T^2$. As on S21,
+$Z_{r,h}$ averages the second moment of the conditional mean
+of $J_T/u_r$ given $T$ and the pairs on a uniform $h$-subset
+of $T$. Two copies share $h$ samples, so trimming here costs
+at most $\alpha^{-2(r+1)+h}$.
+
+\newpage
+{\LARGE\bfseries Input bounds\par}
+\head{46 \quad What is needed from each row}
+
+Use the lists for three and four labels on S45, with difference
+law $r_i$ of two independent untrimmed samples. Put $K=10^6/m$.
+The following bounds use units $10^{-6}$ for means and $10^{-12}$
+for second moments. The symbols $T_*,R$ bound a single three-term
+direction and the mean over the directions and repeated positions
+of a homogeneous triple, respectively. A homogeneous set consists
+of labels of one pure type. The parity bound $P$ is that of S31.
+\[
+ 10^6\sum r_i^2\le E,\quad 10^{12}\sum r_i^3\le D^2,\quad
+ 10^{12}\sum_{v\ne0}r_i(v)^3\le O,\quad
+ 10^6\max_{v\ne0}r_i(v)\le G .
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$k$&$m$&$E$&$D$&$O$&$G$&$T_*$&$R$&$P$\\
+\midrule
+16&714&78.285&97.122&7944&321.532&161.1&111.3&5954\\
+17&1278&38.649&48.042&1953&169.388&79.4&53.4&1376\\
+18&2328&19.024&23.176&479&87.194&37.9&26.0&304\\
+\bottomrule
+\end{tabular}\end{center}
+
+For two labels keep the full lists. Use $f_i=1$ on pure rows and
+$f_i=1/2$ on mixed rows, so $m/M_i\le f_i$. For
+$\mathcal P=\{p\text{ prime}:3<p<2N\}$ and distinct $i,s$ use
+\[
+  m|V_i\cap(s-\mathcal P)|/M_i^2\le\beta_{is},\qquad
+  m|V_i\cap V_s|/(M_iM_s)\le\gamma .
+\]
+Subscripts $p,c$ mean pure and mixed. Use $\gamma_c$ in place of
+$\gamma$ for two mixed rows. Keep the two triple-endpoint equations
+of S31 at joint cost $2\pi$. All entries after $k$ in the following
+table are \emph{in thousandths}, including $t,b,h,e$.
+\begin{center}
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}rrrrrrrrrrrrr@{}}
+\toprule
+$k$&$\pi$&$\gamma$&$\gamma_c$&$\beta$&$\beta_{pp}$&$\beta_{pc}$&
+$\beta_{cp}$&$\beta_{cc}$&$t$&$b$&$h$&$e$\\
+\midrule
+16&38&411&201&547&534&547&137&260&177&132&123&83\\
+17&33&401&196&522&520&522&129&250&168&108&110&60\\
+18&30&395&190&507&507&507&125&243&150&150&100&34\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $\ell$ distinct goals $s\ne i$, sum
+$m\sum_{y\in\mathcal P}1_{V_i}(s-y)1_{V_i}(s'-y)/M_i^2$
+over ordered pairs $s\ne s'$. Use the upper bound $X_0=X_1=0$
+and, for $\ell\ge2$,
+\[
+ X_\ell=\min\{G\ell(\ell-1)/K,\ (t\ell+b)(\ell-1),\
+                  h\ell(\ell-1)+e\}.
+\]
+The first two bounds use S31, the last uses S37 and the additional
+band 16 check on S52. The full mixed lists have nonzero difference
+peak at most $10^{-6}G/2$.
+
+\newpage
+{\LARGE\bfseries Conflicts between two rows\par}
+\head{47 \quad Restricting the common prime}
+
+For any fixed incoming label $i$ and $d$ old labels take the
+following bound for the average of $q_{\{i,j\}}$ over old $j$,
+by S32 and S46. In particular $z_{1,0}\le c(1)\mu_1$.
+\[
+ c(d)=\alpha^{-2}
+ \left[\sqrt{(\gamma+(1-\gamma)/d)((n-1)\beta+X_{n-1})}
+       +\beta/2+2\pi\right].
+\]
+For a more precise bound take $d$ old labels of a single type.
+Keep the ordinary goals $s\ne i$ compatible with $x+y=s$ modulo
+three, $x\in V_i,y\in V_j$. The choice $s=j$ accounts for
+endpoint equality by reflecting $y$. Write $\ell$ for the number
+of compatible ordinary goals, $\ell_c$ for the mixed ones.
+Use an extra midpoint $(i+j)/2$ only if even and absent. Denote
+permission for it by $b_0$, permission for at least one of
+$3x=i+y,\ 3y=j+x$ by $a_0$. In the first three lines let $M$
+count the pure type involved. Reduction modulo three gives
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Types of $i,j$&$\ell$&$\ell_c$&$b_0$&$a_0$\\
+\midrule
+Same pure&$M-1$&0&1&1\\
+Pure, mixed&$M+C-1$&$C$&0&1\\
+Mixed, pure&$M+C-1$&$C-1$&0&1\\
+Opposite pure&$C$&$C$&1&0\\
+Mixed, mixed&$n-1$&$C-1$&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $X'_v=X_v$, taking also the minimum with $Gv(v-1)/(2K)$
+when the incoming row is mixed. Put $Y_v=X'_v$ for
+$v=\ell,\ell+b_0$, with two refinements.
+
+For a pure incoming row and mixed old row take the minimum
+with $X'_{M-1}+X'_C$. A common $y$ cannot contribute to both
+types of goals. For two mixed rows take the minimum with
+$G(v(v-1)-2AB)/(2K)$. Goals of opposite pure types cannot
+share $y$, as one requires red and the other blue. An extra
+midpoint here is mixed. In all cases set
+$\bar Y=(Y_\ell+Y_{\ell+b_0})/2$.
+
+\newpage
+{\LARGE\bfseries Means and conditional second moments\par}
+\head{48 \quad Reversing a pair of types}
+
+Use $\gamma_j=\gamma_c$ for mixed old labels and $\gamma$ otherwise.
+Before trimming, scale the ordinary-goal probabilities by $m$ and
+average over the $d$ old labels. The result is at most
+\[
+ v=\min\left\{\sqrt{(\gamma_j+(f_j-\gamma_j)/d)
+           ((\ell-\ell_c)\beta_{ip}+\ell_c\beta_{ic}+Y_\ell)},
+            \ \frac{f_i}2+\sqrt{f_i^2/4+f_jY_\ell}\right\}.
+\]
+For the first bound apply Cauchy on $\mathcal P$ to the two functions
+\[
+  \frac{1}{d}\sum_j \frac{\sqrt m}{M_j}1_{V_j}(y),\qquad
+  \frac{\sqrt m}{M_i}\sum_s 1_{V_i}(s-y).
+\] For the second, sample $y$ in a
+random old row. The square of $(m/M_i)\sum_s1_{V_i}(s-y)$
+has diagonal at most $f_i$ times the variable and off-diagonal
+mean at most $f_j Y_\ell$. Apply Jensen and solve the quadratic.
+
+For opposite pure types also take the minimum with $\ell\beta_{ic}$.
+Indeed each goal costs at most $\beta_{ic}M_i/M_j$ or its reverse.
+Add $b_0\beta_{ip}/2$ for the same pure type and $b_0\beta_{ic}/2$
+otherwise. The two directions again use the same constant, and
+simultaneous reflection halves the midpoint cost. Call the result
+$v_{ij}(d)$. The fixed incoming bound is
+\[
+                 c_{ij}(d)=(v_{ij}(d)+2a_0\pi)/\alpha^2 .
+\]
+
+Now condition a random ordered pair on both types. Let $d_j$ be
+the number of eligible old labels, $d_i$ its reverse. For this
+average take $v_*=\min(v_{ij}(d_j),v_{ji}(d_i))$. Reversal
+exchanges just the two equality goals, which have equal means.
+For $\mu_1,Z_{1,1}$ average the following bounds over ordered pairs,
+using $\lambda=4$ for the same pure type and $2$ otherwise.
+\[
+ \frac{v_*+2a_0\pi}{\alpha^2},\qquad
+ \frac{\left(\sqrt{f_i v_*+f_j\bar Y}+
+                 a_0\sqrt{\lambda\pi f_i}\right)^2}{\alpha^3}.
+\]
+For the second bound include the midpoint for just one of the two
+old orientations and average over orientations before squaring.
+Jensen gives diagonal $f_iv_*$ and off-diagonal $f_j\bar Y$.
+The two triple-endpoint terms have mean at most $2\pi$ and sum
+at most $2f_i$ pointwise, or $f_i$ if exactly one label is mixed.
+Apply the triangle inequality in $L^2$ before trimming.
+
+\newpage
+{\LARGE\bfseries Three and four labels\par}
+\head{49 \quad Using only the surviving equations}
+
+For a fixed support of size three or four take the 48 oriented
+equations on S20. Write $f$ for the fraction which hold modulo
+three on the corresponding endpoint residues. We give upper bounds
+for each support, averaging over the conditioned positions in it.
+Use the exact proportions of each support type in the batch.
+
+For homogeneous triples use S32 with the new $R$. The bounds for
+$q_T$ and the contributions to $Z_{2,1}, Z_{2,2}$ are respectively
+\[
+ \frac R{\alpha^3},\qquad \frac{\sqrt{KPR}}{\alpha^5},\qquad
+ \frac{KR/4+3(K^2G^2P)^{1/3}/4+KT_*/24}{\alpha^4}.
+\]
+For every other triple they are
+\[
+ \frac{fT_*}{\alpha^3},\qquad
+ \frac{f^2D\sqrt{KT_*}}{\alpha^5},\qquad
+ \frac{f^2KT_*}{\alpha^4}.
+\]
+A surviving equation has mean at most $T_*$ by Fourier inversion
+and H\"older. Given one position its conditional mean is a
+two-term distribution at an injective affine function of the
+sample. For two independent terms with laws $\nu,\eta$ the
+sum of cubes of their convolution is at most the geometric
+mean of the cubic sums of their difference laws. Indeed, writing
+\[
+ B_\nu(a,b)=\sum_x\nu(x)\nu(x+a)\nu(x+b),
+\]
+the cubic convolution sum is $\sum B_\nu(a,b)B_\eta(-a,-b)$,
+and $\sum B_\nu(a,b)^2$ is the cubic sum for differences.
+This argument permits reflection and dilation of either term.
+The conditional mean in the scaled units therefore has third moment
+at most $KD^2$. Cauchy gives its second moment bound. Given
+two positions it is at most $K$. Apply Jensen over the surviving
+equations, retaining the factor $f^2$ after squaring. In every
+nonhomogeneous triple $fT_*\le R$ by enumeration, giving
+$z_{2,0}\le(R/\alpha^3)\mu_2$.
+
+For four labels use $q_T\le fE/\alpha^4$ by four-factor
+H\"older and hence $z_{3,0}\le(E/\alpha^4)\mu_3$. The higher
+moments depend on how the surviving equations group by signs.
+
+\newpage
+{\LARGE\bfseries Four labels with two pairs fixed\par}
+\head{50 \quad The shifts within a sign group}
+
+Centre each endpoint at half its target. For each surviving
+equation keep the signs of these centred variables up to a common
+reversal, taking the first positive. A group $g$ of $n_g$ equal
+sign patterns has shifts from the three half-differences between
+sums of two labels and their negatives. For each partition and
+choice of sign of the shift there is at most one equation in $g$.
+Distinct partitions give distinct shifts up to sign since the
+four labels are distinct. At most one partition has zero shift.
+
+Put $M=48f$. When $M=0$ the two moments vanish. Otherwise, for
+each possible zero partition $t$, count by $e_g(t)$ the ordered
+pairs in $g$ having the same partition and either the same shift
+orientation or partition $t$. Use
+\[
+ \theta=\max_t\frac1M\sum_g\frac{e_g(t)}{n_g},\qquad
+ L_0=\min\{D^2,O+(K^2G+KG^2)/10^6\}.
+\]
+The contribution to $Z_{3,2}$ is at most
+\[
+           \frac{f^2}{\alpha^6}
+                     \big(\theta D^2+(1-\theta)L_0\big).
+\]
+
+To see this apply Jensen between groups with weights $n_g/M$.
+In one group fix two rows $a,b$, leaving $c,d$. Denote by $F_i$
+the characteristic functions of the row distributions and by
+$\psi$ the mean of the phases of the shifts in this group. Before
+scaling and trimming, Fourier inversion bounds the second moment
+of the conditional average by
+\[
+ \iint |F_a(u+v)F_b(u+v)|
+       \prod_{w=u,v}|F_c(w)F_d(w)\psi(w)|\,du\,dv .
+\]
+Use normalized circles. Any half-integer phases from centring
+can be moved back into the shifts to use integer coordinates.
+Apply $2|xy|\le |x|^2+|y|^2$ on each of the three row pairs
+and the two $\psi$ factors. Interchanging $u,v$ if necessary
+and using orthogonality leaves averages of
+\[
+                  \E_\Delta\sum_h r_i(h)r_j(h)r_k(h+\Delta),
+\]
+where $\Delta$ is the difference of two independent group
+shifts. At zero difference H\"older gives $D^2$ in scaled units.
+Otherwise separate $h=0,-\Delta$, using $K,G$ there and the
+off-origin cubic bounds elsewhere. This proves the claim.
+
+\newpage
+{\LARGE\bfseries Four labels with three pairs fixed\par}
+\head{51 \quad Comparing the required fourth endpoints}
+
+As on S50 write
+\[
+ b=\max_t\sum_g e_g(t),\qquad s=\sum_g n_g^2 .
+\]
+For each unconditioned row $i$ count ordered pairs of equations
+whose sign groups differ by changing sign $i$ alone, up to a
+common reversal. Let $v$ be the mean of the four counts.
+On a homogeneous support use the bound on S32 for $Z_{3,3}$,
+\[
+ \frac{(2KE+7GT_*)/36+3D\sqrt{KT_*}/4}{\alpha^5}.
+\]
+For other supports use
+\[
+ \frac{(b+v)KE+(s-b)GT_*+(M^2-s-v)D\sqrt{KT_*}}
+      {48^2\alpha^5}.
+\]
+Indeed for the same signs and equal shift, or a sign change at
+$i$ alone, bound one conditional mean by $K$ and the other in
+expectation by $E$. At unequal shifts within a group the required
+values of endpoint $i$ differ by a fixed nonzero amount. The
+three remaining terms have a sum distribution bounded by $T_*$
+by three-factor H\"older, and the difference law at the required
+difference gives $G$. Use $KE\ge GT_*$ in replacing the number
+of equal shifts by $b$.
+
+For all remaining ordered pairs choose the common reversal of
+the second equation so that exactly one of the old signs changes.
+Write $X$ for that endpoint, $Y$ for the signed sum of the
+other two and $\nu,\nu'$ for the laws of the missing endpoint
+in the two orientations. Apart from translations, the product
+of conditional means has the form
+$\nu(Y+X-a)\nu'(Y-X-b')$. Let $w$ be the law of $Y$.
+With $\delta=10^{-6}$, set
+\[
+ J(t)=\sum_x\PP(X=x)\nu(t+x-a)\nu'(t-x-b').
+\]
+Then $\sum_t J(t)\le\delta T_*$ from the three-term equation
+with doubled position $X$. Since
+$J(t)\le\delta K(\nu*\nu')(2t-a-b')$, S49 gives
+$\sum_t J(t)^3\le(\delta K)^3(\delta D)^2$.
+Applying S49 also to $w$ gives
+\[
+ \sum_t w(t)J(t)\le
+ \|w\|_3\|J\|_1^{1/2}\|J\|_3^{1/2}
+ \le\delta^2D\sqrt{KT_*}.
+\]
+This proof allows distinct reflected measures $\nu$ and $\nu'$,
+as needed on mixed half-lists.
+
+\newpage
+{\LARGE\bfseries Numerical inputs for the residue estimates\par}
+\head{52 \quad Checking the rows before trimming}
+
+Use S31, S32, S37 and the new programs in
+\texttt{finite/checks/SmallIncidence}. All counts in the following
+checks use the full band, with $N/2$ even labels.
+
+\textbf{Two labels.} \texttt{PairClasses.py} forms indicator vectors
+on $\mathcal P$ of $V_i$ and of $\mathcal P\cap(i-\mathcal P)$.
+Integer dot products give the numerators for overlap and
+$\beta_{is}$ before multiplying by $m$. The entries are zero or
+one, with fewer than $2N$ summands, and the scaled comparisons use
+64 bits. Omitting the diagonal, the maxima rounded up in millionths
+are
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$k$&$\gamma_c$&$\beta_{pp}$&$\beta_{pc}$&$\beta_{cp}$&$\beta_{cc}$\\
+\midrule
+16&200285&533844&546318&136136&259294\\
+17&195018&519379&521930&128623&249785\\
+18&189427&506376&506125&124574&242702\\
+\bottomrule
+\end{tabular}
+\end{center}
+For band 16 use \texttt{Support16.py} with threshold $.123$
+in the integer convolution of S37. Among 657937 candidate pairs
+of a row and a positive difference, 155 have positive excess.
+The total ordered excess on every row is at most $.083$.
+
+\textbf{Difference laws.}
+Write a full mixed row as $V\cup(i-V)$ with $V$ its red half of
+length $l$. The three possibilities for the two summand colours
+give disjoint residues. The mixed-colour part of the full
+self-convolution is twice the raw difference count of $V$, up
+to translation. The other two parts are the self-convolution
+of $V$ and its reflection. Each has the same squared norm as
+the raw difference count. Thus the full squared norm is six times
+the latter, and the cube sum on the mixed-colour part is eight
+times the cube sum for differences of $V$.
+
+\texttt{MixedRows.py} checks these inputs and bounds the raw peak
+off the central point divided by $2l^2$, which bounds the peak
+of the normalized half-list difference law away from zero.
+The minima of $l$ are $746,1345,2405$. \texttt{OffDiagonal.py}
+also checks pure rows and subtracts the origin cube before
+normalizing. The maxima for $O$ rounded up in thousandths are
+$7943700,1952743,478039$. The length $2^{20}$ prevents wrapping
+in the integer transforms. All full list sizes are below 20000,
+so the raw cubic sums are below $20000^4$.
+
+\newpage
+{\LARGE\bfseries Conditioning by the three counts\par}
+\head{53 \quad Success before and after an insertion}
+
+Continue with all constraints of S34--S36 in
+\texttt{Layers.py}, using S45--S51 for the bounds. We add
+the following constraints when a certificate needs them.
+Write $p=(A,B,C)$. The composition of a set of labels is its
+vector of three type counts. A uniform $d$-set has composition
+$\sigma$ with probability
+\[
+              w_\sigma=\frac{\prod_{l=0}^2\binom{p_l}{\sigma_l}}
+                                {\binom nd}.
+\]
+For each support size $r+1$ let $q_\tau$ denote the mean of
+$q_T$ at fixed composition $\tau$. Give it its bound from
+S48--S49, including the reversal of types for pairs. Apply
+conditional Jensen to get
+\[
+  \sum_\tau w_\tau q_\tau=\mu_r,\qquad
+  \sum_\tau w_\tau q_\tau^2\le z_{r,0}.
+\]
+
+Next let $n-3\le d<n$ and take a uniform $d$-set $S$ and a
+uniform label $i$ outside it. Write $H_S=\E(G_S\mid S)$ and
+$h_\sigma$ for its average at composition $\sigma$.
+In particular $0\le h_\sigma\le1$, $\E h_\sigma=g_d$ and
+$\E h_\sigma^2\le x_{d,0}$.
+
+If $d+1<n$, condition on $\sigma$ and the type $l$ of $i$.
+The probability of this incidence is
+$w_\sigma(p_l-\sigma_l)/(n-d)$. The old set is uniform at
+composition $\sigma$, and the enlarged set $S^+=S\cup\{i\}$
+is uniform at $\sigma'=\sigma+\mathbf e_l$. Indeed each
+possible $S$ has $p_l-\sigma_l$ choices for $i$, and each
+$S^+$ has $\sigma_l+1$ choices of the marked label. Since
+$G_{S^+}\le G_S$, we have $h_{\sigma'}\le h_\sigma$.
+Conditional Jensen for the difference gives
+\[
+ \E(h_\sigma-h_{\sigma'})^2\le
+ \E(H_S-H_{S^+})^2=x_{d,0}-2t_0+x_{d+1,0},
+\]
+where $t_0=\E(H_S H_{S^+})$ is the old adjacent product at
+endpoint degree zero. These inequalities compare success
+probabilities averaged over assignments at fixed labels.
+
+\newpage
+{\LARGE\bfseries Costs on a marked insertion\par}
+\head{54 \quad Applying a bound before averaging}
+
+For \emph{fixed} $S,i$, let $Q(S,i)$ be the average of $q_T$
+when $T$ consists of $i$ and a uniform $r$-subset of $S$.
+Bound $Q(S,i)$ by $C_r(\sigma,l)$ as follows. For $r=1$ take
+\[
+ C_1(\sigma,l)=\min\left\{c(d),
+       \sum_{j:\sigma_j>0}\frac{\sigma_j}{d}\,c_{lj}(\sigma_j)
+                         \right\},
+\]
+using $l,j$ as type indices. Here only the bound with fixed
+incoming label on S48 applies. For $r=2,3$ use the caps on
+$q_T$ from S49 averaged over the possible compositions $\tau$
+of a uniform $r$-subset of $S$, with the incoming type adjoined.
+The weight is $\prod_j\binom{\sigma_j}{\tau_j}/\binom dr$.
+
+Put $X=\E[C_r(\sigma,l)h_\sigma]/s_r$ and, when $d+1<n$,
+$Y=\E[C_r(\sigma,l)h_{\sigma'}]/s_r$. For each $r$ impose
+\[
+ b_{d,0}\le X,\qquad a_{d+1,0}\le Y,\qquad
+ b_{d,0}-a_{d+1,0}\le X-Y,
+\]
+using just the first at $d=n-1$. In the notation on S23, the
+left sides are the expectations of $Q(S,i)/s_r$ times
+$H_S,H_{S^+},H_S-H_{S^+}$ respectively. For the second, after
+averaging over the marked label inside $S^+$ the support is
+uniform there. Each multiplier is nonnegative, so the bound
+holds \emph{before} averaging over the composition and incoming
+type. In particular the last constraint follows without
+subtracting inequalities in the same direction.
+
+Use a positive semidefinite matrix
+$\left(\begin{smallmatrix}z&y\\y&1\end{smallmatrix}\right)$
+for each square, with feasible value $z=y^2$. For the support
+means use $y=q_\tau/s_r$ and check the corresponding upper
+bound is at most 4. The new variables have modulus at most 16.
+As on S43 the program checks the old rescalings, including
+$Z_{r,r}/s_r^2\le5$, so the modulus bound 20 suffices throughout.
+
+The file \texttt{Incidence.lean} verifies both constant fibre
+sizes on S53, the marginal sums, Jensen's inequality and the
+three product bounds and difference-square bound for abstract
+incidences with the indicated hypotheses.
+
+\newpage
+{\LARGE\bfseries Probability floors for fixed targets\par}
+\head{55 \quad Concluding Theorem S7}
+
+For $T_*$ use \texttt{PureMoments.py} and \texttt{MixedRows.py}.
+A fixed orientation lies on a step-six lattice, with integer
+coordinate $\lfloor(p-1)/6\rfloor$. Compatible equations reduce
+to integer equations, relaxed modulo $2^{19}$. Use the mean
+cubes of $|F(h)|,|F(2h)|$ with unit weight and H\"older.
+For $R$ use \texttt{PhaseCaps.py} on the step-two lattice of S38,
+searching positive coefficients for $1\le t<N/2$. Keep the error
+allowance 1000 per coefficient scaled by $10^{12}$ from S18.
+For $T_*$ the maxima including this allowance on the pure lists
+are $160772356,79209609,37729944$ and on the mixed halves
+$149262805,73531833,35662671$. For $R$ the maxima with weights
+$(2,1,2,1)$, including allowance 6000, are
+$667548447,319961134,155778678$ before division by $6\cdot10^6$.
+
+Run \texttt{Verify.py} with assertions enabled. The 41 integer
+certificates cover 506 compositions. Shared certificates use
+the largest incoming and degree-zero caps over the indicated
+compositions and omit S53--S54. Each composition retains its
+own mean and moment bounds. Individual certificates include
+S53--S54. Every application uses the rational residual and
+integer Schur tests on S43.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrr@{\quad}rrr@{\quad}rrr@{}}
+\toprule
+$k$&$n$&$10^9g_n\ge$ &$k$&$n$&$10^9g_n\ge$ &$k$&$n$&$10^9g_n\ge$\\
+\midrule
+16&10&2441578&17&13&1399549&18&16&1288529\\
+16&11&11318651&17&14&691186&18&17&631432\\
+16&12&198688&17&15&332768&18&18&641204\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $(12,1,0)$ in band 17 use S43 on the twelve rows.
+The opposite row changes no trimming. Old-old, old-new and
+new-new sums have distinct residues. Each ordered difference
+of distinct old endpoints forbids at most one new oriented
+choice by a cross-sum coincidence. This gives
+$10^9g_{13}\ge2463670(1278-24\cdot23)/1278\ge1399549$.
+
+For class sizes $r,t,z$ with $z$ counting multiples of three,
+sum $(\binom rA\binom tB+{\bf1}_{A\ne B}\binom rB\binom tA)
+\binom zC$ over S44 and divide by $\binom{N/2}n$. Rounding
+down gives the displayed percentages and completes the
+proof. \hfill$\square$
+
+{\footnotesize The row computations and dual certificates are external to Lean.
+See \texttt{SmallIncidence/README.md}
+for the data and verification commands.}
+\par\clearpage
+\endgroup

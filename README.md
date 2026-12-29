@@ -91,6 +91,7 @@ lake env lean paper/sidon-pairs/checks/CheckAssigned.lean
 lake env python -B paper/sidon-pairs/checks/ReplaySinger.py --replay
 lake env python -B paper/sidon-pairs/checks/ReplayCarry.py --replay
 lake env python -B paper/sidon-pairs/checks/ReplayGrouped.py --replay
+python -B paper/sidon-pairs/finite/checks/SmallIncidence/Verify.py
 python -B paper/sidon-pairs/blocks/checks/Replay.py
 python -B paper/sidon-pairs/blocks/checks/Costs.py
 lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay

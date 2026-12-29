@@ -1,6 +1,6 @@
 # 逐行计数、模卷积与定点误差
 
-[Supplement S](../../paper.pdf#page=39) · [中文说明](../../README.zh.md) · [English guide](../../README.md) · [数值核验](PairBoundsRanked.py) · [十一个形式化模块](../lean/)
+[Supplement S](../../paper.pdf#page=39) · [中文说明](../../README.zh.md) · [English guide](../../README.md) · [数值核验](PairBoundsRanked.py) · [十二个形式化模块](../lean/)
 
 设 $N=2^k$，$S$ 是 $[N,2N)$ 中至多 $k$ 个不同偶数。对每个 $i\in S$ 选素数对 $i=p_i+q_i$，要求 $2p_i\le N$，所有 $2|S|$ 个端点不同，且其无序二元和（允许自加）互不相同。具体的有限结果会限制 $k$、目标个数或目标的同余类。这里的数值应用依赖逐行数据，所列纸笔证明和外部运算不构成完整形式化。
 
@@ -16,6 +16,24 @@
 | S31–S32 | [第 16 至 18 档分别任取 9、11、14 项](Flag/Lower.md)及[有理证书核验](Flag/Lower.py)。 |
 | S33–S38 | [新证明正文](Flag/Repairs.tex)与[第 17、18 档任意 12、15 行](Flag/Deletion.md)，按成功删除次数和邻接层内积计数。 |
 | S39–S43 | [分离区间与三个末段](Flag/Separated.md)及[第 18 档末 96 个偶数任选 18 项](Flag/Window18.md)。 |
+| S44–S55 | [模 3 分类及最后三层的条件均值](SmallIncidence/Residues.tex)与[逐行参数、表格及复核说明](SmallIncidence/README.md)。 |
+
+## 第十版补充材料的复核
+
+[定理 S7](../../paper.pdf#page=112) 使用 S31–S38 的一般估计和下列新输入。先按旧版复核相关行界，再按[说明第 6 节](SmallIncidence/README.md#6-row-checks-and-replay)用独立脚本核验新增行界。各批使用相同的 CUDA 运行环境，[Cases.py](SmallIncidence/Cases.py) 另行核对 117 种有序类型和九项覆盖率，和 [Verify.py](SmallIncidence/Verify.py) 一样只需 Python 标准库。全部命令须启用断言。
+
+~~~sh
+python -B SmallIncidence/PairClasses.py
+python -B SmallIncidence/Support16.py
+python -B SmallIncidence/MixedRows.py
+python -B SmallIncidence/PureMoments.py
+python -B SmallIncidence/OffDiagonal.py
+python -B SmallIncidence/PhaseCaps.py
+python -B SmallIncidence/Cases.py
+python -B SmallIncidence/Verify.py
+~~~
+
+[Incidence](../lean/Incidence.lean) 核验带有颜色计数条件的相邻两层之间的插入次数、两端均值、条件平方与乘积不等式。该模块随本目录的 [Replay.py](Replay.py) 重放，新增五项公理核查。逐行界、半正定证书和定理 S7 的总体结论仍用纸笔推导及外部运算。
 
 ## 第七版补充材料的复核
 
@@ -41,7 +59,7 @@ python -B Flag/Separated.py
 python -B Flag/Window18.py
 ~~~
 
-在 Lean 4.36.0 的匹配 Mathlib 环境中运行 `lake env python -B Replay.py --replay --checker`，可重编译 11 个模块、检查 57 项声明的公理依赖并用 leanchecker 重放各模块。[SliceExchange](../lean/SliceExchange.lean) 证明标量的交换与缺两个标签时的内积公式，[DeletionCount](../lean/DeletionCount.lean) 证明删除计数及加权不等式，[MomentExtension](../lean/MomentExtension.lean) 证明第一、第二矩扩张因子。它们不涵盖数值运算或定理 S6 的全部论证。
+在 Lean 4.36.0 的匹配 Mathlib 环境中运行 `lake env python -B Replay.py --replay --checker`，可重编译 12 个模块、检查 62 项声明的公理依赖并用 leanchecker 重放各模块。[SliceExchange](../lean/SliceExchange.lean) 证明标量的交换与缺两个标签时的内积公式，[DeletionCount](../lean/DeletionCount.lean) 证明删除计数及加权不等式，[MomentExtension](../lean/MomentExtension.lean) 证明第一、第二矩扩张因子。它们不涵盖数值运算或定理 S6 的全部论证。
 
 以下各历史小节保留当时使用的判据和范围。第 19 档取整档结论以 S19 为准，第 16 至 18 档以 S33 为准。
 

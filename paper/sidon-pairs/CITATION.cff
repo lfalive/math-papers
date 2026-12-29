@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Cite the preprint and include the proof commit for reproducibility."
 type: software
-version: "9"
+version: "10"
 date-released: 2026-12-30
 title: "Lean proofs for Sidon selections of pairs with prescribed sums"
 authors:
@@ -19,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/87d01fe7bb65c8c3123802079aa6eb4c7954c9f6/paper/sidon-pairs/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/sidon-pairs/paper.pdf"

@@ -116,6 +116,16 @@ choices. In a batch of 19 rows, 36,554 choices per row suffice. Choose $c$ pairs
 
 Let $N=2^k$. Choose distinct even targets in $[N,2N)$. Each target must be the sum of two primes, the smaller at most $N/2$. All endpoints must be distinct and jointly Sidon, including doubles. The [prime-list estimates](finite/checks/Whole.md) give enough choices for arbitrary batches of 8, 10 and 13 targets for $k=16,17,18$, respectively. In v6, [Theorem S5](paper.pdf#page=69) raises the three sizes to **9, 11 and 14**. In the [experiment on trimmed full lists](finite/checks/Flag/Lower.md), each of these three guarantees comes with a success probability of at least $1/1000$. The proof uses earlier row estimates and three new rational certificates.
 
+**New in v10, 30 December 2026.** [Theorem S7](paper.pdf#page=112) covers larger families throughout bands 16, 17 and 18 by recording how many targets fall into each residue class modulo three. There is no restriction on their span. In band 18, for example, any eighteen targets with at most eleven in each nonzero class qualify. With twelve in the larger nonzero class, it suffices to have one in the other. The [full table](finite/checks/SmallIncidence/README.md) includes two more alternatives for this size and eight other combinations of band and size.
+
+| Band | Number of targets | Classes covered at the largest size | Fraction of sets covered at that size |
+| --- | --- | --- | --- |
+| 16 | 10–12 | 34/49 | ≥ 95.39535893% |
+| 17 | 13–15 | 50/72 | ≥ 97.97364716% |
+| 18 | 16–18 | 82/100 | ≥ 99.89233653% |
+
+Each percentage uses the counts of actual sets in the band after ordering the two nonzero classes by size. In the independent experiment on trimmed lists, the success probability for each fixed set covered by the theorem is at least 1/10,000. The [proof on S44–S55](finite/checks/SmallIncidence/Residues.tex) conditions on the composition of the last three layers. Drafted and first released on 30 December 2026, it leaves the unrestricted batch sizes of Theorem S6 unchanged.
+
 **New in v7, 27 December 2026.** [Theorem S6](paper.pdf#page=71) counts how many one-row deletions repair an unsuccessful choice. [Sections S33–S43](finite/checks/Flag/Repairs.tex) prove the following bounds. The separated column requires $2\min S-\max S\ge3N/2$ for a nonempty batch $S$. All targets are even and distinct. There are no residue restrictions.
 
 | Band | Entire band | Separated | Terminal interval | Size there |
@@ -145,6 +155,12 @@ Write $(A,B,C)$ for the counts in the two nonzero target classes modulo 3 in dec
 ### Checking the supplement
 
 From the repository root with assertions enabled, use Python 3.11 or later.
+
+The v10 [checker](finite/checks/SmallIncidence/Verify.py) uses only the standard library for its rational calculations. It applies 41 certificates to 506 compositions and checks the arithmetic for one additional composition by inserting a row. It assumes the numerical row bounds. The [guide](finite/checks/SmallIncidence/README.md) describes the six additional input checks and the earlier dependencies.
+
+~~~sh
+python -B paper/sidon-pairs/finite/checks/SmallIncidence/Verify.py
+~~~
 
 The v7 tests below verify the rational certificates alone. Their row inputs are separate. The [verification guide](finite/checks/README.md) lists commands for the two new CUDA checks, two NumPy checks and earlier dependencies.
 
@@ -178,7 +194,7 @@ python -B paper/sidon-pairs/finite/checks/PhaseAudit.py --cpu 24
 python -B paper/sidon-pairs/finite/checks/PhaseMomentsCPU.py --step 2081
 ~~~
 
-[Eleven Lean files](finite/lean/) check selected parts of the moment and rank estimates and the last blue pair. They give 57 axiom reports. New in v7, [SliceExchange](finite/lean/SliceExchange.lean), [DeletionCount](finite/lean/DeletionCount.lean) and [MomentExtension](finite/lean/MomentExtension.lean) prove scalar exchange formulas, inequalities for successful deletions and the first and second moment enlargement factors. New in v6, [SliceHarmonic](finite/lean/SliceHarmonic.lean) verifies the scalar harmonic decomposition on label sets, orthogonality, Parseval and the nested and incoming inner products. The endpoint projections, vector-valued combination, semidefinite constraints and certificate calculations remain outside Lean. [FourierPhase](finite/lean/FourierPhase.lean) verifies the weighted inequalities and the combination of the doubled positions. [CubeLoss](finite/lean/CubeLoss.lean) verifies the window, cubic losses and cross term. The application to collisions, lattice estimate by integration, numerical hypotheses, transform errors and probability calculation are paper arguments or external computations.
+[Twelve Lean files](finite/lean/) check selected parts of the moment and rank estimates and the last blue pair. They give 62 axiom reports. [Incidence](finite/lean/Incidence.lean), added in v10, checks the fibre counts and conditional inequalities on S53–S54. New in v7, [SliceExchange](finite/lean/SliceExchange.lean), [DeletionCount](finite/lean/DeletionCount.lean) and [MomentExtension](finite/lean/MomentExtension.lean) prove scalar exchange formulas, inequalities for successful deletions and the first and second moment enlargement factors. New in v6, [SliceHarmonic](finite/lean/SliceHarmonic.lean) verifies the scalar harmonic decomposition on label sets, orthogonality, Parseval and the nested and incoming inner products. The endpoint projections, vector-valued combination, semidefinite constraints and certificate calculations remain outside Lean. [FourierPhase](finite/lean/FourierPhase.lean) verifies the weighted inequalities and the combination of the doubled positions. [CubeLoss](finite/lean/CubeLoss.lean) verifies the window, cubic losses and cross term. The application to collisions, lattice estimate by integration, numerical hypotheses, transform errors and probability calculation are paper arguments or external computations.
 
 [PhaseRecursion.py](finite/checks/PhaseRecursion.py) checks the rational losses, the 18 red compositions and the mixed-row bound on 684 rectangles. [PhaseAudit.py](finite/checks/PhaseAudit.py) checks all row inequalities using the [new columns](finite/checks/PhaseInputs19.npz), [weights](finite/checks/PhaseWeights19.npy) and earlier score records. Its optional real FFT check and the separate [autocorrelation check](finite/checks/PhaseMomentsCPU.py) are floating-point comparisons. For all 174,763 pure rows pass `--cpu 174763` to PhaseAudit. For all 262,144 targets run PhaseMomentsCPU without arguments. Both full comparisons can take considerable time. They do not rebuild the earlier weighted numerator or the pairwise ranking data.
 

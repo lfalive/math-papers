@@ -1,8 +1,20 @@
 # Choosing pairs with distinct subset sums in both coordinates
 
-lfalive · Research preprint · [First and current PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [Version history](../../VERSIONS.md#twin-selections)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [Version history](../../VERSIONS.md#twin-selections)
 
 [PDF](paper.pdf) · [Source](paper.tex) · [中文](README.zh.md) · [Lean](lean/TwinSelections.lean) · [Checks](checks/)
+
+First draft, first public release and first preprint on 19 December 2026. Version 2, dated 30 December 2026, adds Sections 8–12. Dates use UTC+08.
+
+## Recovering subsets on every overlapping window
+
+[Theorem 6](paper.pdf#page=12) treats infinitely many lists. In row $i$ take an integer $p_i$ from its list and let $q_i=2i-p_i$. Write $k=\lfloor\log_2 i\rfloor$. With $2^{46}k^6 2^{R_k}H_k$ candidates per row one can retain at least $H_k$. If $1\le R_k\le k$ increases by zero or one at each scale, every choice from these sublists works in every sufficiently late window $[i,i+R_k)$. Either column alone identifies any subset by its sum. The windows may cross powers of two. Lists may also depend on choices before $i-100k$.
+
+[Proposition 7](paper.pdf#page=17) uses [Congruent digits](../prime-digits/) to reach length $\log_2 i-O(\log\log i)$ with a prime in the first column and a prime or, rarely, a squarefree semiprime in the second. The two columns together can remain Sidon on shorter windows. [Section 12](paper.pdf#page=19) simultaneously preserves digits in two bases.
+
+[Five additional Lean modules](checks/Sliding/) check phase transport, the last digit argument, a finite second moment estimate and adjacent block counting. All 16 axiom reports and individual kernel replays passed. The infinite construction and prime applications are paper arguments. They leave exceptions to the two-prime conclusion.
+
+## Finite lists
 
 Choose one ordered pair from each of $s$ rows. We want either column on its own to identify an arbitrary subset of the rows by its sum. Both projections must be injective **within each row**. The following sizes suffice in every row.
 
@@ -25,6 +37,7 @@ From the repository root, run these commands with the pinned Lean toolchain and 
 lake build TwinSelections
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
+lake env python -B paper/twin-selections/checks/Sliding/Replay.py --replay --kernel
 ~~~
 
 The Lean library imports [SidonSubsets](../sidon-subsets/lean/SidonSubsets.lean). The checker restates both finite conclusions and prints axiom dependencies. The Python checks cover finite parameter choices, the greedy difference count, affine recovery, the Hall obstruction and exact intersections of signed arcs. The asymptotic bounds and the analytic lower bound are outside the Lean formalization.

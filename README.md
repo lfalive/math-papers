@@ -137,6 +137,7 @@ python -B paper/quartile-domination/checks/QuotaAudit.py
 lake env python -B paper/quartile-domination/checks/ReplayRange.py --replay
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
+lake env python -B paper/twin-selections/checks/Sliding/Replay.py --replay --kernel
 lake env lean paper/translated-rulers/checks/Check.lean
 python paper/translated-rulers/checks/exact.py
 python paper/translated-rulers/checks/profile.py

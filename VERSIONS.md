@@ -116,8 +116,13 @@ The [bibliographic correction](paper/mex-triple/README.md) credits a prior proof
 
 [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md)
 
+First draft and first public preprint on 19 December 2026. The revision of 30 December 2026 introduces Sections 8–12.
+
+初稿与首次公开预印本为 2026 年 12 月 19 日。12 月 30 日修订新增第 8 至 12 节。
+
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
+| [Revision](paper/twin-selections/paper.pdf) | 2026-12-30 | — | — | Sections 8–12 give one choice on every overlapping window, with each column separately dissociated, and apply the theorem to prime and rough semiprime pairs. Five new Lean modules cover finite implications.<br>第 8 至 12 节给出所有重叠窗口共用的选取，使两列分别具有互异子集和，并应用于素数与粗糙半素数分拆。新增五个 Lean 模块核验有限推论。 |
 | [First](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) | 2026-12-19 | [10:39:43](https://github.com/lfalive/math-papers/commit/95d1968fe03a5b2aac5c91d9090cbb3359562376) | 10:39:51 | For injective coordinate lists, $32s^5 2^s+1$ choices give distinct subset sums in both coordinates. The exponential base is sharp.<br>两坐标在各表内均单射时，$32s^5 2^s+1$ 项可使两列各自的子集和互异，指数底数最优。 |
 
 <a id="subprime-runs"></a>

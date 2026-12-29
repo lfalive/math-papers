@@ -69,6 +69,11 @@ name = "TwinSelections"
 srcDir = "paper/twin-selections/lean"
 
 [[lean_lib]]
+name = "TwinSliding"
+srcDir = "paper/twin-selections/checks/Sliding"
+roots = ["LookAhead"]
+
+[[lean_lib]]
 name = "CyclicFour"
 srcDir = "paper/cyclic-representatives/lean"
 

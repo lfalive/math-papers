@@ -1,0 +1,332 @@
+
+\newpage
+\linespread{1.31}\selectfont
+\phantomsection\pdfbookmark[1]{8. Overlapping windows}{sliding}
+\phead{8}{Two dissociated columns on overlapping windows}
+
+\textit{New in version 2, 30 December 2026.}
+The first draft and the first public preprint, dated 19 December 2026,
+contain Sections 1--7. Their finite statements and numbering are
+unchanged. Here we select from infinitely many rows. Every short
+window must work, including a window crossing the boundary between
+two scales. Within each row we can retain a list of choices.
+
+For a positive integer $i$ let $k(i)=\lfloor\log_2 i\rfloor$.
+Let $1\le R_k\le k$ be integers with $R_{k+1}-R_k\in\{0,1\}$
+for all sufficiently large $k$. Let $H_k\ge1$ be real numbers.
+
+\begin{thm}\label{rolling}
+For all sufficiently large $i$ suppose the row with prescribed sum
+$2i$ has a list
+\[
+ A_i\subset\{0,\ldots,2i\},\qquad
+ |A_i|\ge 2^{46} k^6 2^{R_k} H_k,\qquad k=k(i).
+\]
+Then one can choose sublists $A'_i\subset A_i$ of size at least $H_k$
+so that \emph{every} choice $p_i\in A'_i$, $q_i=2i-p_i$ has
+the following property. For every sufficiently late window
+\[
+                       [i,i+R_{k(i)})
+\]
+the $p$ column is dissociated and the $q$ column is dissociated.
+
+One can also allow $A_i$ to depend on the actual choices at indices
+$j<i-100k(i)$, with the stated size bound for each permitted history.
+In this case there is a rule offering sublists in order. Every path
+that takes one of the offers at each step has the stated property.
+\end{thm}
+
+Only the two separate subset sums are required to be injective.
+Mixing terms from both columns into one sum would permit additional
+collisions from equalities among the row totals. With
+$|A_i|\gg 2^k/k^2$ and $H_k=k^B$, one can use
+$R_k=\lfloor k-(B+9)\log_2 k\rfloor$ eventually.
+Indeed one power of $k$ then absorbs any fixed constant. Counting the
+possible sums in either column gives $2^{R_k}\le 1+2(i+R_k)R_k$.
+Thus the difference from the counting upper bound is $O_B(\log k)$.
+
+\newpage
+\phead{9}{A moving affine map}
+Partition each $[2^k,2^{k+1})$ from left to right into blocks of
+length $16k$, joining a shorter final piece to the preceding block.
+Each resulting block has between $16k$ and $32k$ rows. Set $g_i=8$
+at the first row of a block and $g_i=2$ elsewhere. Write $j_i$
+for the zero-based position within the block.
+
+Work on $\mathbb R/\mathbb Z$, with $\|x\|$ denoting distance to
+the nearest integer. Our affine maps use two phases per row satisfying
+\[
+               g_i u_i=u_{i-1},\qquad g_i v_i=v_{i-1}.
+                                                        \tag{S1}
+\]
+For $k=k(i)$ put
+\[
+ \delta_k=2^{-20} k^{-4},\quad
+ d_i=2^{-24}2^{-R_k} k^{-4},\quad
+ a_i=d_i\left(1+\frac{j_i}{64k}\right),\qquad
+ \eta_i=\frac{d_i}{256k}.
+\]
+We want at least $\eta_i |A_i|/2$ entries of $A_i$ to satisfy
+\[
+                       \|u_i p+v_i-a_i\|\le\eta_i.       \tag{S2}
+\]
+Keep all such entries. The required number is at least
+$2^{13}kH_k$, more than needed.
+
+There is a second requirement on each phase pair. Form the set
+of integer pairs $(S,T)$ with $|S|\le k$ and
+\[
+ T=0\quad\text{or}\quad T=2iS+2h,\qquad |h|\le k^2.
+\]
+Exclude the pair $(0,0)$. For every remaining pair require
+\[
+                       \|u_iT+v_iS\|>\delta_k .           \tag{S3}
+\]
+There are at most $(2k+1)(2k^2+2)\le12k^3$ tests.
+
+The integer offset $h$ allows all signed sums of row differences
+in a short window. This small number of possible offsets is where
+the assumed sequence of prescribed sums enters the proof.
+
+\newpage
+\textbf{\Large\color{ink}Transporting a relation to its first row}
+
+Take any choice satisfying (S2) under phases satisfying (S1) and (S3).
+Suppose two different subsets of a window have equal sums in one
+column. Subtract to get coefficients $e_l\in\{-1,0,1\}$, with first
+and last nonzero coefficients at $t,m$. For $k=k(t)$ we have
+$m-t<R_k$ by monotonicity of $R_k$. For $t\le l\le m$ choose the
+real representative $x_l$ of $u_l p_l+v_l$ with $|x_l-a_l|\le\eta_l$
+and put
+\[
+                     w_l=x_l\prod_{t<h\le l}g_h .
+\]
+Then $.99d_l<x_l<1.51d_l$. In a block the increase from $x_l$
+to $x_{l+1}$ is at least
+$d_l(1/64-2/256)/k(l)>0$. At a block boundary
+\[
+ \frac{d_{l+1}}{d_l}\ge\frac12
+            \left(\frac{k(l)}{k(l)+1}\right)^4.
+\]
+Hence $8x_{l+1}>2x_l$ eventually, including at a power of two.
+It follows that $w_{l+1}>2w_l$ throughout. The last weight
+dominates the sum of all the preceding weights. There is at
+most one block boundary in the window. Since $d_l\le d_t$,
+\[
+ 0<\left|\sum_{l=t}^m e_l w_l\right|
+ <2w_m\le 2\cdot4\cdot2^{R_k-1}\cdot1.51d_t<\delta_k.
+\]
+By (S1) the signed sum is congruent modulo one to
+$u_t\sum e_l p_l+v_t S$ for $S=\sum e_l$.
+If the first column collided then $\sum e_l p_l=0$. If the second
+collided then
+\[
+ \sum e_l p_l=2\sum l e_l=2t S+2\sum(l-t)e_l .
+\]
+The last sum in the offset has absolute value at most $k^2$ before
+multiplication by two, and $|S|\le k$. A nonzero pair thus violates
+(S3). The zero pair is impossible since a nonzero real number of
+absolute value below one cannot be an integer.
+
+\newpage
+\phead{10}{Choosing the phases one block ahead}
+
+For two consecutive blocks $U,V$ fix an arbitrary pair of phases
+just before $U$. Fix all the lists for $V$. Randomize both blocks
+by taking the $g_i$ preimages in each coordinate independently
+and uniformly at each step. With representatives in $[0,1)$
+this means using independent digits $b_i,c_i\in\{0,\ldots,g_i-1\}$ in
+\[
+        u_i=(u_{i-1}+b_i)/g_i,\qquad v_i=(v_{i-1}+c_i)/g_i .
+\]
+Say $V$ fails if some row has too few hits in (S2) or fails (S3).
+We show that its probability of failure is below $1/8$, uniformly
+in the starting phases. This estimate does not condition on $U$
+being successful.
+
+For any $i\in V$ the two coordinates are independent and uniform
+on two translated grids of step $1/G$, where $G$ is the product
+of the multipliers from the first row of $U$ through $i$.
+If $k=k(i)$ then $G\ge2^{16(k-1)}$. Add independent uniform noise
+in $[0,1/G)$ to each coordinate to get continuous uniform phases.
+For each candidate and each pair tested at $i$, the distance
+moved on the circle is $O(k2^k/G)$. As $R_k\le k$, this is
+eventually smaller than both $\eta_i/2$ and $\delta_k$.
+
+Test the continuous phases at radius $\eta_i/2$ for (S2).
+For each candidate the hit probability is $\eta_i$. For two
+distinct candidates $p,p'$ the two values are independent.
+Indeed the map of the two-torus with rows $(p,1),(p',1)$ is
+surjective by invertibility over the reals and preserves uniform
+measure. Equivalently every nontrivial Fourier character of the
+output pulls back to a nontrivial character of the input.
+Thus the number of continuous hits has mean
+$\mu=\eta_i |A_i|\ge2^{14}k$ and variance at most $\mu$.
+Each such hit is a discrete hit in (S2), so the probability of
+too few discrete hits is at most $4/\mu$.
+
+\newpage
+\textbf{\Large\color{ink}From adjacent blocks to an infinite selection}
+
+For each nonzero test pair the continuous linear combination is
+uniform modulo one. Failure of (S3) implies that the continuous
+distance is at most $2\delta_k$, an event of probability
+$4\delta_k$. Sum over tests, then over the at most $32k$ rows of
+$V$. The total probability is at most
+\[
+ 32k\left(\frac4{2^{14}k}+12k^3\cdot4\delta_k\right)
+ <\frac18 .
+\]
+All choices of preimages are from finite sets. Only the auxiliary
+estimate used continuous variables.
+
+Introduce a preliminary block before the first required block,
+with no constraints. Upon reaching a block $U$ maintain the
+condition that its failure probability, randomizing $U$ alone
+at the current starting state, is at most $1/4$. This holds at
+the preliminary block. The lists of the following block $V$
+are already determined since $|U|+|V|\le64k$ with $k$ the
+scale of $V$, and its histories stop more than $100k$ rows
+back. For the preliminary block one can take the last block
+of the previous dyadic interval and ignore its entries.
+
+Among the random choices on $U$ the proportion leaving $V$
+conditional failure probability above $1/4$ is at most $1/2$
+by the estimate on the pair of blocks. At most $1/4$ fail on
+$U$ itself. Hence we can fix a successful choice that preserves
+the condition for $V$. We now offer the sublists in $U$.
+Arbitrary selections from them cannot change the lists used for
+$V$. At the next step we know all the histories needed for
+the block after $V$. This proves the adaptive assertion.
+
+For fixed lists the phase choices can be made independently
+of any subsequent selections. The same proof then gives one
+fixed family of sublists valid for every selection. By Section 9
+all the required windows work simultaneously. This finishes
+the proof of Theorem~\ref{rolling}.
+
+\newpage
+\phead{11}{One sequence of representations}
+The following consequence uses the author's preprint
+\href{https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf}
+{\emph{Congruent digits in Goldbach representations and rough Chen
+pairs in moving intervals}}, cited here as [D]. This application
+is new in version 2. Write $k=k(i)$. A window statement about
+dissociation always concerns the two columns separately.
+
+\begin{prop}\label{rowapplication}
+Fix $A,B>0$. For all sufficiently large $i$ one can choose
+$p_i+q_i=2i$ with $p_i\in[i/5,i/3]$ prime and $q_i$ prime or
+a product of two distinct primes exceeding $(2i)^{27/160}$.
+Only $O_A(Y/\log^A Y)$ indices in $[Y,2Y]$ have composite $q_i$.
+Both columns are dissociated on every window $[i,i+R_k)$ with
+\[
+                    R_k=\lfloor k-(B+9)\log_2 k\rfloor .
+\]
+In addition, the union of the two columns is Sidon, with all entries
+distinct, on every window of length $\lfloor k^{B/4}\rfloor$.
+\end{prop}
+
+We recall why the prime lists have the required size with this
+exceptional count. Partition each doubling range into a bounded
+number of intervals $D\le i<1.1D$ and use
+$[.23D,.30D]\subset[i/5,i/3]$. Take $X=2D$, $L=\log X$
+and case II of [D, Sections 11--13] at modulus one.
+For this application choose the model parameter to be $L^J$
+instead of $\exp(\kappa\sqrt L)$, with $J$ a sufficiently large
+fixed constant depending on $A$. We spell out the change because
+an exponential loss in the list size would affect the window length.
+
+With this parameter, the prime number theorem on the principal
+arcs and the sieve fundamental lemma have arbitrary logarithmic
+savings at the fixed powers of $L$ involved. For the former use
+Siegel--Walfisz, with no correction term. Off these arcs use
+Dirichlet denominators between $L^J$ and $2X/L^J$ as in [D].
+The Vaughan and geometric sum bounds there give a Fourier error
+$O(X L^{-J/4})$ for $J$ sufficiently large.
+
+\newpage
+\textbf{\Large\color{ink}List size and Sidon windows}
+
+By Parseval the summed squared convolution error is
+$O(X^3 L^{2-J/2})$. The two-dimensional sieve for the uncorrected
+model has lower bound $\gg X$ at every even target in this range.
+Thus except at $O(X L^{-A})$ indices, removing the logarithms
+gives $\gg X/L^2$ prime candidates. At the other indices use
+[D, Theorem 5] at modulus one on the same interval to obtain at
+least this many candidates allowing the stated semiprimes.
+
+Hence every list has size $\gg 2^k/k^2$. Apply
+Theorem~\ref{rolling} with $H_k=k^B$ and the displayed $R_k$,
+whose successive differences are eventually zero or one.
+We may choose freely among these sublists. To impose the Sidon
+property in addition, write $d_i=\lfloor k(i)^{B/4}\rfloor$.
+At row $i$ keep the old endpoints at indices $j<i$ with
+$i\le j+d_j$. Forbid coincidences between unordered two-term
+sums, allowing doubles, in the list enlarged by $x,2i-x$.
+Also forbid sums involving either new endpoint from equalling
+$2t$ for $i<t\le i+d_i$.
+
+There are $O(d_i)$ new sums compared with $O(d_i^2)$ sums
+and $d_i$ future targets. The old endpoints are already distinct
+and Sidon in the window of the earliest retained index. No old
+sum equals $2i$ because of the previous reservation. Distinct
+new sums with the same nonzero slope in $x$ have different
+constants. All remaining comparisons forbid at most one value
+of $x$ each. Endpoint equality would give equal doubles.
+Thus $O((1+d_i)^3)=o(k^B)$ exclusions suffice and we may
+continue through every index. This proves
+Proposition~\ref{rowapplication}.
+
+One may alternatively take the original parameter
+$\exp(\kappa\sqrt L)$ of [D, Proposition 7, case II].
+Then $O(Y\exp(-c\sqrt{\log Y}))$ exceptions suffice.
+The list bound $2^k\exp(-O(\sqrt k))$ permits
+$R_k=\lfloor k-C\sqrt k\rfloor$ for $C$ large, retaining the
+Sidon assertion.
+
+\newpage
+\phead{12}{Simultaneous congruences and verification}
+The adaptive part of Theorem~\ref{rolling} allows us to impose
+the digit requirements of [D, Theorem 1] as well.
+For each row of the following table, both columns are
+dissociated on every sufficiently late window of length $R_k$,
+where $C_1$ is a sufficiently large constant.
+\[
+\begin{array}{cccc}
+\toprule
+ C & D & a & R_k\\
+\midrule
+ 76&75&.092&\lfloor(1-2/75)k-C_1 k^{.2}\rfloor\\
+ 500&420&.15&\lfloor(1-2/420)k-C_1 k^{.2}\rfloor\\
+\bottomrule
+\end{array}
+\]
+Here $p_i\in[i/5,i/3]$ is prime, $q_i=2i-p_i$ is prime or a
+product of two different primes above $(2i)^a$, and for $b=2,3$,
+congruent indices modulo $b^{Cj}$ have congruent endpoints
+modulo $b^j$ for every $j\ge0$. There are at most
+$O(Y\exp(-(\log Y)^{.08}))$ indices with composite $q_i$ in
+$[Y,2Y]$.
+
+Indeed fix the table of [D, Section 14]. Each digit copied from
+an earlier index comes from a representative below $b^{Dj}$
+with $b^{Cj}\le i$, hence below $i^{D/C}<i-100k$ eventually.
+The prescribed residue at $i$ therefore has just the permitted
+dependence on earlier choices. The exceptional set in [D] works
+regardless of the copied low digits. In a fixed proportional
+interval the two estimates [D, Theorem 6 and Proposition 7]
+give lists of size at least
+$2^{(1-2/D)k}\exp(-O(k^{.2}))$, using $F\le i^{2/D}$.
+This suffices for $H_k=k^B$ and the displayed length. The same
+additional polynomial Sidon windows as in Section 11 are possible.
+
+\textbf{Scope.} The five additional Lean modules in
+\texttt{checks/Sliding/} include a static signed-power estimate,
+transport of the phases, the last nonzero term inequality and
+the conditional two-column conclusion \texttt{Sliding.decode}.
+The theorems \texttt{Sliding.fewer} and \texttt{Sliding.nextBlock}
+verify the finite variance and block counting implications.
+The grid coupling, construction of the infinite sequence,
+analytic estimates and prime applications are paper arguments.
+This version does not establish two primes at every index.

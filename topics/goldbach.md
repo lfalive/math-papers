@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The third paper studies common prime summands for several shifted targets. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The third paper studies common prime summands for several shifted targets. The fourth counts representations separated by a prescribed binary mask. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -23,6 +23,12 @@ Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive frac
 For every sufficiently large even $n$ a positive proportion of fixed-size sets of shifts up to $H\ge n^{1/15+\varepsilon}$, $H\le n/8$, share prime summands whose complements at $n$ are composite with all prime factors at least $n^{50/309}$. [Theorem 3](../paper/common-summands/paper.pdf#page=11) and [the explicit mean in Theorem 4](../paper/common-summands/paper.pdf#page=18) are unconditional paper proofs new in v3. Theorems 1–2 retain the two exceptional set assumptions and the v2 disclosure of Dirichlet GRH.
 
 [PDF](../paper/common-summands/paper.pdf) (21 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Versions](../VERSIONS.md#common-summands)
+
+### [Partial binary translations and correlations of Goldbach representations](../paper/xor-pairs/README.md)
+
+For $N=2^b$ and even $4N\le n\le N^K$, with fixed $K>1$, [Theorem 6](../paper/xor-pairs/paper.pdf#page=10) bounds the number of $x<N$ for which both $x$ and its translate by a prescribed nonzero XOR mask give prime pairs of sum $n$. The bound is $O_K(N(\log b)^{12}/b^4)$ for every mask. [Theorem 1](../paper/xor-pairs/paper.pdf#page=2) classifies ordered-pair distances under partial translations. In fixed proportional ranges the diameter is three for almost every even target.
+
+[PDF](../paper/xor-pairs/paper.pdf) (18 pages) · [LaTeX](../paper/xor-pairs/paper.tex) · [Sieve](../paper/xor-pairs/Digital.tex) · [Lean](../paper/xor-pairs/lean/) · [Checks](../paper/xor-pairs/checks/) · [Versions](../VERSIONS.md#xor-pairs)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -56,7 +62,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。第三篇研究一批平移目标能共用哪些素数加数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。第三篇研究一批平移目标能共用哪些素数加数。第四篇估计按同一掩码异或后仍给出表示的点数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -75,6 +81,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 对每个充分大的偶数 $n$，从 $1$ 至 $H$ 选取固定项数的平移量，$n^{1/15+\varepsilon}\le H\le n/8$。正比例的子集都有共同素数加数，且这些加数在 $n$ 上的补数是素因子都至少为 $n^{50/309}$ 的合数。第三版新增的[定理 3](../paper/common-summands/paper.pdf#page=11) 和[定理 4 的显式均值](../paper/common-summands/paper.pdf#page=18) 为无条件纸笔证明。定理 1、2 保留两条例外集假设及第二版对狄利克雷广义黎曼猜想的说明。
 
 [PDF](../paper/common-summands/paper.pdf) (21 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [版本](../VERSIONS.md#common-summands)
+
+### [二进制部分平移与哥德巴赫表示的相关估计](../paper/xor-pairs/README.zh.md)
+
+设 $N=2^b$，固定 $K>1$。对每个偶数 $4N\le n\le N^K$ 和任意指定的非零异或掩码，[定理 6](../paper/xor-pairs/paper.pdf#page=10) 证明至多有 $O_K(N(\log b)^{12}/b^4)$ 个 $x<N$ 在异或前后都给出 $n$ 的素数对表示。[定理 1](../paper/xor-pairs/paper.pdf#page=2) 刻画两个点同时作部分平移时的距离。在固定比例的区间内，几乎所有偶数对应的有序对图直径都是三。
+
+[PDF](../paper/xor-pairs/paper.pdf) (18 页) · [源码](../paper/xor-pairs/paper.tex) · [数字筛](../paper/xor-pairs/Digital.tex) · [Lean](../paper/xor-pairs/lean/) · [复核](../paper/xor-pairs/checks/) · [版本](../VERSIONS.md#xor-pairs)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

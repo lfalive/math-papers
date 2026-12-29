@@ -476,6 +476,16 @@ First draft and first public preprint on 28 December 2026. 初稿和首次公开
 
 [v1 sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/fb321938e2dc210e0438e716e7a3413c5634a783/paper/common-summands) · [GitHub push 56980062857](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `6abee73175b2f4de19ab584b326363d4a5727cc35c7472d9b8b77d30f7efc608`
 
+<a id="xor-pairs"></a>
+
+### [Partial binary translations and correlations of Goldbach representations](paper/xor-pairs/README.md)
+
+[二进制部分平移与哥德巴赫表示的相关估计](paper/xor-pairs/README.zh.md)
+
+The combinatorial draft dates to 29 December 2026. The digital sieve and the [first public preprint](paper/xor-pairs/paper.pdf) date to 30 December 2026.
+
+组合初稿完成于 2026 年 12 月 29 日，数字筛和[首份公开预印本](paper/xor-pairs/paper.pdf)均为 12 月 30 日。
+
 <a id="thin-primes"></a>
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](paper/thin-primes/README.md)

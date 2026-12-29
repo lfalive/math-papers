@@ -1,0 +1,535 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Partial binary translations and correlations of Goldbach representations},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}BINARY SUM COLOURINGS \enspace / \enspace PRIME PAIRS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.12}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+{\fontsize{21}{25}\selectfont\bfseries\color{ink}Partial binary translations and correlations\\of Goldbach representations\par}
+\medskip
+{\large lfalive}\hfill{\small Draft 29 December 2026\enspace / \enspace First preprint 30 December 2026}
+\medskip
+
+\textbf{Abstract.}
+On a subset $A$ of a binary vector space, a partial translation by $d$
+exchanges each pair of points with sum $d$ and fixes the other points.
+We apply one translation at a time to both coordinates of an ordered pair.
+We classify the orbits and prove that every reachable pair is at distance
+at most four. Two moves suffice throughout exactly for binary Sidon sets.
+Three suffice unless a full affine square occurs and $A$ can be
+partitioned into pairs parallel to its two axes. Equivalently,
+a triangle inequality for three translation losses must be strict
+whenever their diagonal occurs. The bounds are sharp. We also give the asymptotic probability
+of diameter four for random subsets. For $N=2^b$ and even $n$
+between $4N$ and a fixed power of $N$, we bound uniformly the number
+of $x<N$ for which both $x$ and its translate by a prescribed nonzero
+mask yield a Goldbach representation $n=(2x+1)+(n-2x-1)$.
+A sieve on binary positions gives $O(N(\log b)^{12}/b^4)$.
+In fixed proportional ranges the diameter is three for almost all
+even targets.
+
+\head{1}{The action on pairs}
+
+Let $V=\F_2^b$, $A\subseteq V$, $a=|A|\ge2$. For $d\in V$ define
+\[
+ T_d(x)=
+ \begin{cases}x+d&\text{if }x+d\in A,\\ x&\text{otherwise}\end{cases}
+ \qquad (x\in A).
+\]
+Each $T_d$ is an involution, allowing the identity. Our graph has vertex set
+$A^{(2)}=\{(x,y)\in A^2:x\ne y\}$ and moves
+\[
+                (x,y)\longmapsto(T_d(x),T_d(y)).
+\]
+Write $\cD(A)$ for its diameter, taken as infinite if disconnected.
+The move $T_0$ lets us pad any route. A point moves to any other
+point in one step. A pair need not do so. For instance the only
+mask moving $x$ to $y\ne x$ also moves $y$ to $x$. Thus $\cD(A)=1$
+exactly when $a=2$.
+
+\newpage\head{2}{The diameter criteria}
+
+For $d\in V$ define the overlap and the loss by
+\[
+ m_d=|A\cap(A+d)|,\qquad \lambda_d=a-m_d .
+\]
+A direction $d$ is a \emph{period} if $\lambda_d=0$. A binary Sidon
+set contains no four distinct points of sum zero, as in \cite{cp}.
+Equivalently, it contains no affine plane of dimension two.
+
+\begin{thm}\label{main}
+For $p=(x,y)$ and $q=(z,t)$ in $A^{(2)}$ write $r=x+y$, $s=z+t$.
+\begin{enumerate}
+\item The pairs are in the same component exactly when $r=s$ or
+neither $r$ nor $s$ is a period. The distance in a component is at
+most four.
+\item $\cD(A)\le2$ if and only if $A$ is a binary Sidon set.
+\item $\cD(A)\le3$ if and only if, for every two distinct nonzero
+$r,s\in V$,
+\[
+      m_{r+s}>0\quad\Longrightarrow\quad
+                 \lambda_{r+s}<\lambda_r+\lambda_s .
+\]
+\end{enumerate}
+\end{thm}
+
+The accompanying Lean development checks all three assertions,
+including the case of a disconnected graph. For part 3 we use a
+geometric description of equality, proved in Sections~4--6.
+
+\textbf{Colouring groups.}
+Colour the complete graph on $A$ by assigning edge $\{x,y\}$
+the colour $x+y$. This is a proper edge colouring. The permutations
+$T_d$ for the colours occurring on edges generate its colouring group
+in the sense of Adenbaum and Wilson \cite{aw}. Their Theorem~3.1
+identifies the centralizer with the colour-preserving automorphisms.
+Here these are precisely translations by periods. Indeed
+$\pi(x)+\pi(y)=x+y$ makes $\pi(x)+x$ independent of $x$.
+
+For $a>2$, part 1 shows that triviality of this centralizer already
+implies double transitivity in this family. A nonzero period gives
+a preserved partition into two-point blocks. Conversely, double
+transitivity precludes a nontrivial block system by mapping a pair
+in the same block to a pair in different blocks. Our distance bounds
+concern words acting on a specified pair, with a word allowed to
+depend on its source and target.
+
+\newpage\head{3}{One move and two moves}
+
+For $d\in V$ let
+\[
+ H_d=\{u\in A:u+d\notin A\},\qquad
+ E_d=\{(u,u+d): u,u+d\in A\}.
+\]
+Thus $|H_d|=\lambda_d$. The closed one-step neighbourhood of
+$p=(x,y)$, $r=x+y$, is
+\begin{equation}\label{neigh}
+ \cN(p)= E_r \ \cup\ (\{x\}\times H_r)\ \cup\ (H_r\times\{y\}).
+\end{equation}
+If both coordinates move, or both stay, the sum stays $r$.
+Every prescribed first coordinate $u$ of an $r$-pair can be reached
+by $T_{x+u}$. Moving the second coordinate to $h$ while fixing the
+first requires $x+y+h\notin A$, exactly $h\in H_r$. Interchanging
+the coordinates gives the last set.
+
+\textbf{Two steps across a cut.}
+If exactly one of $u,v$ belongs to $H_r$, then $(u,v)$ is within
+two moves of $p$. For $v\in H_r$ take the intermediate
+$(u,u+r)$, then use \eqref{neigh}. For $u\in H_r$ use $(v+r,v)$.
+
+\textbf{Orbits.}
+When $r$ is a period, \eqref{neigh} leaves precisely $E_r$. Otherwise
+$H_r$ and $A\setminus H_r$ are both nonempty. For two nonperiodic
+sums $r,s$ there exist $u,v$ separated by both corresponding cuts.
+Indeed choose a pair across the first cut. If both points lie on the
+same side of the second, a point on the other side pairs with one of
+them across both. Thus $p$ and $q$ are within two steps each of
+$(u,v)$. This proves part~1, since every step is reversible.
+
+\textbf{Two-step diameter.}
+In a binary Sidon set each edge colour occurs just once. To reach
+$(z,t)$ first move $x$ to $z$, obtaining $(z,w)$ with $w\ne z$.
+If $w\ne t$, the transposition of $w,t$ completes the route.
+Conversely, suppose $x,y,z,x+y+z$ are distinct points in $A$.
+Let $P$ be their affine plane. A neighbour of $(x,y)$ is either an
+$r$-pair or has one coordinate in $P$ and one outside it. In the
+second case its sum cannot be a direction of $P$. Applying the same
+description to $(y,z)$, the two neighbourhoods cannot share a
+pair of either fixed sum. Nor can they share a pair with just one
+coordinate in $P$, since the retained first coordinates would be
+$x,y$ or the retained seconds $y,z$. This proves part~2.
+
+\newpage\head{4}{What can obstruct a third move?}
+
+For distinct nonzero $r,s$ let $D=\langle r,s\rangle=\{0,r,s,r+s\}$.
+Call a translate of $D$ a square with axes $r,s$. A section is its
+intersection with $A$. The following two requirements will be used
+together.
+\begin{enumerate}
+\item At least one square is full.
+\item Every section is empty, full, or a two-point line of direction
+$r$ or $s$.
+\end{enumerate}
+We call these the \emph{square conditions} for $r,s$. They distinguish
+the choice of axes on a given plane. A line of direction $r+s$
+is a diagonal and violates the second requirement.
+
+\begin{prop}\label{square}
+Some ordered pair cannot reach another in three moves if and only
+if some $r,s$ satisfy the square conditions.
+\end{prop}
+
+\textbf{Necessity.}
+Take $p,q$ with no such route, with sums $r,s$ respectively. Then
+$r\ne s$ by \eqref{neigh}. Every neighbour of $p$ must have both
+coordinates on the same side of $H_s$. Otherwise the two-step
+construction from $q$ gives a route. In particular, by \eqref{neigh},
+\begin{align}
+ u,u+r\in A&\ \Longrightarrow\
+           (u+s\in A\iff u+r+s\in A),\label{along}\\
+ h\in H_r&\ \Longrightarrow\
+           (h+s\in A\iff x+s\in A),\qquad p=(x,y).\label{holes}
+\end{align}
+Both statements hold in reverse with $q=(z,t)$ and $r,s$ exchanged.
+
+If $H_r$ is empty then each point has an $r$-neighbour and the
+$s$-edge of $q$ belongs to a full square by \eqref{along}.
+Otherwise choose $h\in H_r$. We claim $x+s\in A$. If it were absent,
+\eqref{holes} would place both $x$ and $h$ in $H_s$. The reverse of
+\eqref{holes} would then give them the same $r$-neighbour status,
+impossible. Hence $x$ lies in a full square by \eqref{along}, and
+every point of $H_r$ has an $s$-neighbour.
+
+In either case each point of $A$ has at least one axial neighbour.
+This excludes singletons and diagonal pairs. Relation \eqref{along}
+excludes sections of size three, proving necessity.
+
+\newpage\head{5}{A pair of consecutive sides}
+
+\textbf{Sufficiency in Proposition~\ref{square}.}
+Assume the square conditions and take a full square with corner $x$.
+Put $y=x+r$, $z=y+s$. We show that
+\[
+                           (x,y)\longrightarrow (y,z)
+\]
+needs more than three moves. It is enough to rule out one step
+between their closed neighbourhoods. Write $C$ for the union of
+all full squares. The points of $H_r$ are precisely the points on
+two-point $s$-sections. Likewise $H_s$ consists of the two-point
+$r$-sections. These two sets and $C$ are disjoint.
+
+\textbf{Two edges.}
+An $r$-pair cannot move to an $s$-pair. In a change of sum,
+\eqref{neigh} would require one endpoint of the resulting $s$-pair
+to lie in $H_r$ and the other outside $H_r$. Every $s$-pair lies
+entirely in $C$ or entirely in $H_r$.
+
+\textbf{One edge.}
+The other neighbours of $(y,z)$ have one coordinate in $C$ and one
+in $H_s$. Both have $r$-neighbours and they lie in different squares,
+so they do not sum to $r$. By \eqref{neigh} an $r$-pair cannot move
+to them. Interchanging axes and reversing the step handles the other
+orientation.
+
+\textbf{No edge of either specified sum.}
+The remaining two neighbours have shapes
+\[
+        (x,h)\ \text{or}\ (h,y),\qquad
+        (y,k)\ \text{or}\ (k,z),\qquad h\in H_r,\quad k\in H_s .
+\]
+The first coordinates differ, and so do the seconds. A connecting
+move would have to change both coordinates and preserve their sum.
+Thus $h+k$ would be a sum of two points of our chosen square, so
+$h+k\in D$. But $h$ and $k$ lie in different squares. This proves
+Proposition~\ref{square}.\hfill$\square$
+
+Equivalently, the obstruction is a full square together with a
+partition of $A$ into two parts, one invariant by $r$ and the other
+by $s$, either part allowed to be empty. Under the square conditions
+assign full squares to either part. Conversely an $r$-line and an
+$s$-line in the same square always meet, so no square can contain
+points from both parts.
+
+\newpage\head{6}{Recognizing the obstruction by counts}
+
+For each $d$ let $B_d=\{u\in V:1_A(u)\ne1_A(u+d)\}$. Each missing
+neighbour counts twice in $B_d$, so $|B_d|=2\lambda_d$. The symmetric
+difference of $B_r$ and $B_s$ is a translate of $B_{r+s}$.
+Consequently
+\begin{equation}\label{triangle}
+        \lambda_r+\lambda_s-\lambda_{r+s}=|B_r\cap B_s|.
+\end{equation}
+
+For distinct nonzero $r,s$, each square contributes the following
+amounts. A diagonal is a pair of sum $r+s$.
+\begin{center}
+\newcommand{\pattern}[4]{$\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}$}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lcrr@{}}
+\toprule
+Section of $A$ & Example & $|B_r\cap B_s|$ & $m_{r+s}$\\
+\midrule
+Empty        & \pattern{\circ}{\circ}{\circ}{\circ} & 0 & 0\\
+Singleton    & \pattern{\bullet}{\circ}{\circ}{\circ} & 1 & 0\\
+Axial pair   & \pattern{\bullet}{\bullet}{\circ}{\circ} & 0 & 0\\
+Diagonal     & \pattern{\bullet}{\circ}{\circ}{\bullet} & 4 & 2\\
+Three points & \pattern{\bullet}{\bullet}{\bullet}{\circ} & 1 & 2\\
+Full square  & \pattern{\bullet}{\bullet}{\bullet}{\bullet} & 0 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here filled dots belong to $A$. The first numerical column counts
+corners whose two axial neighbours
+both have the opposite membership. The last counts points whose
+diagonal opposite also belongs to $A$. Thus equality in the triangle
+inequality leaves exactly the three allowed types of section, and
+then $m_{r+s}>0$ detects a full square. Proposition~\ref{square}
+proves part~3 of Theorem~\ref{main}.\hfill$\square$
+
+\begin{cor}\label{sparse}
+If $m_d\le a/2$ for every nonzero $d$, then $\cD(A)\le3$.
+The conclusion also holds if the largest and smallest nonzero-direction
+overlaps $M,m$ satisfy $2M-m<a$.
+\end{cor}
+\begin{proof}
+In the first case $\lambda_r+\lambda_s\ge a$ while
+$m_{r+s}>0$ implies $\lambda_{r+s}<a$. In the second case
+$m_r+m_s-m_{r+s}\le2M-m<a$ gives strictness directly.
+\end{proof}
+
+Given the overlaps, testing all sums requires $O(|V|^2)$ integer
+comparisons and additions. The overlaps themselves can be obtained
+by counting all ordered pairs of points, including equal points for
+$d=0$. No graph on ordered pairs needs to be stored.
+
+\newpage\head{7}{Odd crossings and odd fibres}
+
+Say $A$ has the \emph{odd crossing property} if for every nonempty
+proper subset $S\subset A$ there exists $d$ such that
+\[
+              |\{u\in S:u+d\in A\setminus S\}|
+                    \quad\text{is odd}.
+\]
+
+\begin{prop}\label{odd}
+The odd crossing property implies $\cD(A)\le3$.
+\end{prop}
+\begin{proof}
+Suppose the square conditions hold. Take $S$ to be the union of
+all full squares. If $S\ne A$, separate the complement into its
+two kinds of axial pairs. For each $d$ the crossings to $r$-pairs
+come in pairs by translating the two endpoints by $r$, and those
+to $s$-pairs by translating by $s$. If $S=A$, take instead one
+$r$-pair as the cut. Its complement is nonempty and also invariant
+under $r$, so the same pairing works.
+\end{proof}
+
+\textbf{A rank test.}
+In $\F_2^A$ form one row $(1_A(x+d))_{x\in A}$ for each $d\ne0$.
+Its scalar product with $1_S$ is the parity of the crossings because
+each edge inside $S$ contributes twice. The all-ones vector is in
+the kernel. Thus the odd crossing property is equivalent to rank
+$a-1$ of this matrix.
+
+\textbf{Odd order.}
+All odd $a$ give the odd crossing property. Work in the group algebra
+$\F_2[V]$, writing $[S]$ for the sum of basis elements indexed by
+$S$. In characteristic two, $[S]^2=(|S|\bmod2)[\{0\}]$.
+If every crossing count were even then $[S][A\setminus S]=0$.
+Thus $[S][A]=[S]^2$ and, since $[A]^2=[\{0\}]$, multiplying again
+gives $[S]=(|S|\bmod2)[A]$. This excludes a nontrivial cut.
+
+\textbf{An alternative using a projection.}
+Let $\pi:V\to\F_2^j$ be linear, $j\ge2$. Suppose each two-dimensional
+subspace downstairs has a coset whose inverse image contains an
+odd number of points of $A$. Then $\cD(A)\le3$. Indeed if $r,s$
+were obstructing axes, extend the span of their images to such a
+subspace. The inverse image of each coset is a union of whole
+$r,s$ squares, each meeting $A$ evenly.
+
+\newpage\head{8}{Sharp examples and a converse that fails}
+
+\textbf{Three moves.}
+Use integers as binary vectors, with vector addition given by
+bitwise exclusive or. The set $\{0,1,2,3,4\}$ has odd order and
+contains a square, so its diameter is three. The route from
+$(0,1)$ to $(1,2)$ needs all three moves by Section~3. Two moves
+suffice on every three-point set.
+
+\textbf{Four moves.}
+If $A$ has diameter four then it has no nonzero period. In addition
+to a full square, the obstruction therefore requires a two-point
+section of each axial type. Hence $a\ge8$. This is sharp. In
+$\F_2^4$ take
+\[
+                    A=\{0,1,2,3,4,5,8,10\}.
+\]
+For axes $1,2$ the four sections are a full square, a $1$-line, a
+$2$-line and the empty set. A period must preserve the unique full
+square, so belongs to $\langle1,2\rangle$. Preserving each two-point
+line then forces it to vanish. Section~5 now shows that going from
+$(0,1)$ to $(1,3)$ takes exactly four moves.
+
+\textbf{Diameter three with an even cut in every colour.}
+Take $U=\F_2^m$, $m\ge2$, $n=2^m$, and
+\[
+       A=\{(u,v)\in U^2:u\cdot v=0\}.
+\]
+This is the standard hyperbolic quadratic difference set, a special
+case of \cite[Lemma~4.2]{fijk}. We give the counts. Write
+$f(u,v)=(-1)^{u\cdot v}$. Summing first in $u$ gives
+$\sum f=n$, so $a=(n^2+n)/2$. For a shift $d=(h,k)\ne0$ the product
+$f(u,v)f(u+h,v+k)=(-1)^{u\cdot k+h\cdot v+h\cdot k}$ sums to zero.
+Expanding $1_A=(1+f)/2$ yields
+\[
+                   m_d=(n^2+2n)/4<a\qquad(d\ne0).
+\]
+All nonzero-direction overlaps agree, so Corollary~\ref{sparse}
+gives diameter at most three. The plane in $U\times\{0\}$ gives the
+reverse bound. Yet for the cut $S=U\times\{0\}$ each colour has
+either zero crossings when $k=0$ or $n/2$ crossings otherwise.
+Both are even. Thus Proposition~\ref{odd} has no converse.
+
+\newpage\head{9}{A random subset}
+
+\begin{thm}\label{random}
+Let $A$ be a uniformly random subset of $V$, $N=|V|=2^b$.
+As $b\to\infty$, conditional on $|A|\ge2$,
+\[
+   \PP(\cD(A)\ne3)\ \sim\ \PP(\cD(A)=4)\
+             \sim\ \binom{N-1}{2}\left(\frac38\right)^{N/4}.
+\]
+\end{thm}
+
+\begin{proof}
+Start without conditioning. For a fixed unordered pair of distinct
+nonzero axes $\{r,s\}$ there are $N/4$ independent squares.
+Of the sixteen possible sections, six are permitted, including
+the full square. The probability of the square conditions is exactly
+\[
+                         (6/16)^{N/4}-(5/16)^{N/4}.
+\]
+
+Consider two different unordered pairs of axes, even if they span
+the same plane. Let $W$ be their joint span and $w=|W|\in\{4,8,16\}$.
+On each coset of $W$ the first pair permits $6^{w/4}$ patterns if
+we ignore the full-square requirement. At least one is forbidden by
+the second pair. Take just a two-point line in a direction belonging
+only to the first pair. If its direction belongs to the second plane
+the line is diagonal there. Otherwise it gives two singleton sections.
+
+Independence on these cosets bounds the intersection probability by
+\[
+  (3/8)^{N/4}\big(1-6^{-w/4}\big)^{N/w}
+                  \le (3/8)^{N/4}e^{-cN}
+\]
+for some absolute $c>0$. Summing the $O(N^4)$ intersections and
+using the two-term inclusion-exclusion bounds gives the claimed
+equivalent for existence of an obstruction.
+
+A specified nonzero period has probability $2^{-N/2}$ by pairing
+points. All periods together therefore contribute at most
+$(N-1)2^{-N/2}$, of smaller order. Removing this event leaves exactly
+diameter four by Theorem~\ref{main}. For diameter at most two,
+$\binom a2\le N-1$ by the Sidon condition, so the probability is at
+most $2^{-N+O(\sqrt N\log N)}$. This too is negligible. Finally the
+conditioning event has probability $1-(N+1)2^{-N}$.
+\end{proof}
+
+\input{Digital}
+
+\newpage\head{17}{Verification}
+
+\textbf{Combinatorial proofs.}
+The twelve Lean modules for the action on pairs use natural numbers
+below $2^b$ with bitwise exclusive or for $V$. The predicate
+\texttt{PairwiseOn} quantifies over ordered pairs of distinct points.
+A three-step path is written as one forward step and two steps from
+the target to a common intermediate pair, using reversibility.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Assertion & Declaration in the accompanying sources\\
+\midrule
+Components and four moves & \texttt{XorPaths.classify}, \texttt{XorPaths.optimal}\\
+Two moves & \texttt{XorOrbit.two\_iff}\\
+Square criterion & \texttt{XorOrbit.diameter\_three\_iff}\\
+Overlap criterion & \texttt{XorOrbit.count\_iff}\\
+Half-overlap bound & \texttt{XorOrbit.sparse\_overlap}\\
+Odd crossing condition & \texttt{XorOrbit.cut\_three}\\
+Five and eight points & \texttt{XorOrbit.sharp\_three}, \texttt{XorPaths.sharp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The count proof uses the equivalent sets of missing neighbours.
+The rank and group algebra observations, general projection test,
+minimality at eight points, quadratic family and random subset
+estimate are paper arguments.
+
+\textbf{Digital estimates.}
+In namespace \texttt{DigitWindow}, \texttt{all\_scales} chooses one colour
+for every window length. Using \texttt{local\_moment} and finite
+H\"older, \texttt{global\_bound} gives the discrete bound $2^{\ell+3-d}$
+for the sum in Section~13 before the factor $2^{-h}$, with
+$d=\lfloor(1+1/L)\ell(1/2-2^{-k})\rfloor$. It assumes injective codes,
+the three-bit penalty, $(1+\rho^{P/2})^{\ell+2}\le2$ and the size
+conditions on the parameters. The rational coding, trigonometric
+estimate, sieve and prime application are paper arguments. The
+almost-all assertion uses \cite[Theorem~1.1]{ak}.
+
+\textbf{Finite check.}
+The independent script \texttt{Finite.py} searches all 4,334 translation
+classes of subsets of $\F_2^4$ having at least two points. Breadth-first
+search uses the moves alone. Weighting by the number of distinct
+translates gives 2,951 disconnected sets and respectively 120, 5,376,
+38,592 and 18,480 sets of diameters one through four. Of the sets
+of diameter three, 448 fail the odd crossing property. These counts
+serve as checks only. The script \texttt{Sieve.py} checks the
+Selberg identities on four primes and the affine forms in small cases.
+
+{\small OpenAI Codex assisted with the mathematics, formalization,
+checks and writing. This preprint has not been peer reviewed.}
+
+\newpage
+\phantomsection\pdfbookmark[1]{References}{refs}
+\begingroup\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{aw} B. Adenbaum and A. Wilson,
+\href{https://doi.org/10.46298/dmtcs.12753}{\emph{Coloring Groups}},
+Discrete Math. Theor. Comput. Sci. \textbf{26} (2024), no.~2.
+See \href{https://arxiv.org/pdf/2312.03092v4\#page=4}{Theorem~3.1}.
+\bibitem{cp} I. Czerwinski and A. Pott,
+\href{https://arxiv.org/abs/2411.12911v3}{\emph{On large Sidon sets}},
+arXiv:2411.12911v3 (2026).
+\bibitem{fijk} M. Fickus, J. W. Iverson, J. Jasper and E. J. King,
+\href{https://doi.org/10.1007/s10623-021-00937-w}{\emph{Grassmannian codes from paired difference sets}},
+Des. Codes Cryptogr. \textbf{89} (2021).
+See \href{https://par.nsf.gov/servlets/purl/10303777\#page=15}{Lemma~4.2}.
+\bibitem{ak} M. Akeno,
+\href{https://arxiv.org/abs/2606.29559v2}{\emph{On the level of distribution of Goldbach primes and its applications}},
+arXiv:2606.29559v2 (2026), \href{https://arxiv.org/pdf/2606.29559v2\#page=3}{Theorem~1.1}.
+\bibitem{bourg} J. Bourgain,
+\href{https://doi.org/10.1007/s11856-014-1129-5}{\emph{Prescribing the binary digits of primes, II}},
+Israel J. Math. \textbf{206} (2015), 165--182.
+\bibitem{rev} C. Dartyge, B. Martin, J. Rivat, I. E. Shparlinski and C. Swaenepoel,
+\href{https://doi.org/10.1112/jlms.12883}{\emph{Reversible primes}},
+\href{https://arxiv.org/pdf/2309.11380v1\#page=5}{arXiv:2309.11380v1, Corollary~1.2}.
+\bibitem{ford} K. Ford,
+\href{https://ford126.web.illinois.edu/sieve2023.pdf\#page=43}{\emph{Sieve Methods}},
+lecture notes, Spring 2023.
+\bibitem{cube} lfalive,
+\href{https://github.com/lfalive/math-papers/blob/e3dc7bd13eee72001a58b0927b22a0870efa37f2/paper/xor-cubes/paper.pdf}{\emph{Binary cubes in sets sifted by odd primes}},
+research preprint, 19 December 2026.
+\bibitem{rs} J. B. Rosser and L. Schoenfeld,
+\href{https://doi.org/10.1215/ijm/1255631807}{\emph{Approximate formulas for some functions of prime numbers}},
+Illinois J. Math. \textbf{6} (1962), 64--94, Theorem~5.
+\end{thebibliography}
+\endgroup
+\end{document}

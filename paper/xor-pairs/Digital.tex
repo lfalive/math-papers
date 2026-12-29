@@ -1,0 +1,306 @@
+\newpage\head{10}{A uniform bound for Goldbach representations}
+
+Set $N=2^b$ and identify $V$ with $[0,N)\cap\mathbb Z$ by binary
+expansion. In Sections~10--16 write $\oplus$ for vector addition and
+use $+$ for integer or real addition. For an even $n$ put
+\[
+ A_n=\{0\le x<N:2x+1\text{ and }n-2x-1\text{ are prime}\}.
+\]
+We study the ordinary arithmetic cost of requiring two words separated
+by a specified binary mask to lie in $A_n$.
+
+\begin{thm}\label{gold}
+Fix $K>1$. As $b\to\infty$, uniformly for even $4N\le n\le N^K$
+and every $0<r<N$,
+\[
+       |\{x\in A_n:x\oplus r\in A_n\}|
+                 \ll_K \frac{N(\log b)^{12}}{b^4}.
+\]
+\end{thm}
+
+\begin{cor}\label{goldap}
+For some $c_K>0$, the bound $|A_n|\ge c_K N(\log b)^{12}/b^4$
+in this range implies $\cD(A_n)=3$ for sufficiently large $b$.
+For any fixed $C_0>4$ and $B>0$ the equality holds for all but
+$O_{B,C_0}(N/b^B)$ even $n\in[4N,C_0N]$.
+\end{cor}
+
+The pointwise estimate is an upper bound on correlations. The lower
+bound on $|A_n|$ in the first assertion remains an assumption.
+The second assertion uses Akeno's weighted almost-all theorem
+\cite{ak}. We give the details in Section~16.
+
+\textbf{Comparison with related estimates.}
+Bourgain \cite{bourg} obtains an asymptotic for single primes with
+a sufficiently small proportion of arbitrarily placed bits prescribed.
+Dartyge et al.\ \cite{rev} give an upper bound of the expected order
+for binary reversal. In \cite{cube} we count completions of binary
+cubes in sifted sets. In dimension two that count is
+$\sum_r m_r^2$, including $r=0$. Here the direction is prescribed
+and we need four simultaneous prime conditions. We select one side
+of the partition of bit positions by $r$, freeze the other and
+use the same free positions throughout a multiscale sieve.
+
+\newpage\head{11}{A sieve on a set of binary positions}
+
+For $S\subseteq\{0,\ldots,b-1\}$ define
+\[
+         Y_S=\sum_{j\in S}2^j\epsilon_j
+\]
+with independent uniform bits $\epsilon_j$. Put $T=\log b$, using
+the natural logarithm unless the base is indicated.
+
+\begin{thm}\label{digit}
+For any division of the $b$ positions into two colours, there is
+a colour class $S$ of size at least $\lfloor b/2\rfloor/2$ with the
+following property. For fixed $t\ge1$ and $K>0$, let
+$f_i(y)=a_i y+c_i$, $1\le i\le t$, have integer coefficients of
+absolute value at most $N^K$, with
+\[
+           a_i\ne0,\qquad a_i c_j-a_j c_i\ne0\quad(i\ne j).
+\]
+Then as $b\to\infty$, uniformly in the colouring and the forms,
+\[
+        \PP\big(f_i(Y_S)\text{ is prime for every }i\big)
+                          \ll_{t,K} (T^3/b)^t.
+\]
+The same upper bound holds for the probability that the product of
+the forms has no prime divisor at most $2^{H/D}$, where
+$H=b/(2^{15}T)$ and $D=256t$.
+\end{thm}
+
+\textbf{The choice is uniform in the forms.}
+Set
+\[
+ k=\lceil20T\rceil,\quad M=\lfloor b/(2k)\rfloor,\quad
+ R=\lfloor b/2\rfloor .
+\]
+Let $W$ be the sum of $k$ independent uniform integers in $[0,M)$
+and one more independent uniform integer in $[0,R)$. Since
+$kM+R\le b$, $W$ is a bit position. Choose $S$ with
+$\PP(W\in S)\ge1/2$. Each atom has mass at most $1/R$ by the last
+summand, giving the size assertion.
+
+The sum of several uniforms lets us find a dense family of windows
+at each length. Keeping the last, longer uniform variable separate
+ensures that even after choosing a window length, its starting
+position is widely distributed.
+
+\newpage\head{12}{One colour at all scales}
+
+\begin{lem}\label{window}
+For every integer $1\le\ell\le M/2$ there is a probability distribution
+$(\mu_i)_{0\le i\le b-\ell}$ such that
+\[
+ \max_i\mu_i\le1/R,\qquad
+ \sum_i\mu_i |S\cap[i,i+\ell)|\ge\ell(1/2-2^{-k}).
+\]
+\end{lem}
+
+\begin{proof}
+Divide $[0,M)$ into complete blocks of length $\ell$ and a final
+remainder of length less than $\ell$. Among the first $k$ summands
+choose the first in a complete block. Failure costs at most $2^{-k}$.
+On success condition on the chosen index, its block and the other
+first $k$ summands. The offset in the block remains uniform. Thus,
+conditional on success, $W=I+U$ where $U$ is uniform in $[0,\ell)$
+and independent of the integer starting position $I$. Each possible
+window lies in $[0,b)$. The last summand remains an independent
+uniform part of $I$, giving the bound on $\mu_i=\PP(I=i\mid
+\text{success})$. The conditional probability that $W\in S$ is
+at least $\PP(W\in S)-2^{-k}$. Multiplying by $\ell$ gives the claim.
+\end{proof}
+
+\textbf{Fourier mass at odd denominators.}
+Write $L$ for the longest run of consecutive positions in $S$.
+Let $Y=Y_S$, $C=256(t+1)^2$, and
+\[
+ F(\theta)=|\mathbb E e^{2\pi\mathrm i\theta Y}|
+   =\prod_{j\in S}|\cos(\pi 2^j\theta)|,\qquad
+ B_h=\sum_{\substack{2^h\le e<2^{h+1}\\e>1\ {\rm odd}}}
+       \frac1e\sum_{\substack{1\le a<e\\(a,e)=1}} F(a/e).
+\]
+For integers $CT-1\le h\le2H$ we claim
+\begin{equation}\label{mass}
+ B_h\ll 2^{-CT}\quad\text{if}\quad
+               h+1\le L/3\quad\text{or}\quad h\ge CLT-1 .
+\end{equation}
+In the first range use a run of length $L$. Its contribution to
+$F(a/e)$ is the modulus of a normalized geometric sum of length
+$2^L$ with initial frequency $2^j a/e$. This is at most $e/2^L$
+as $e$ is odd. Thus $B_h\le 2^{2h+2-L}\le2^{-h-1}$.
+
+\newpage\head{13}{A moment over binary prefixes}
+
+For the second range in \eqref{mass}, let
+$\ell=2h+2$, $P=\lceil256T\rceil$. For large $b$ we have
+$\ell\le4H+2\le M/2$ and $P\ell/R\le1$. Write $G_i$ for the
+product defining $F$ restricted to $[i,i+\ell)$. With the weights
+of Lemma~\ref{window}, any one factor has total exponent at most
+$P\ell/R$ in $\prod_i G_i^{P\mu_i}$. Since all factors lie in $[0,1]$,
+this product majorizes $F$. For the set $\mathcal R_h$ of reduced
+fractions in $B_h$, H\"older's inequality gives
+\[
+ \sum_{\theta\in\mathcal R_h} F(\theta)
+ \le \prod_{i:\mu_i>0}
+   \left(\sum_{\theta\in\mathcal R_h}G_i(\theta)^P\right)^{\mu_i}.
+\]
+
+Multiplication by $2^i$ modulo one permutes $\mathcal R_h$, so
+we can start the window at zero with selected positions
+$I=(S-i)\cap[0,\ell)$. Two different fractions are separated
+by at least $2^{-\ell}$. Hence each binary prefix of length $\ell+2$
+represents at most one of them.
+
+In each prefix mark edges $j+1,j+2$ for $j\in I$, where edge $a$
+joins fractional bits $a$ and $a+1$. The number $m_i$ of marked
+edges equals $|I|$ plus the number of runs in $I$, so
+$m_i\ge(1+1/L)|I|$. If $v$ marked edges have different digits at
+their ends, at least $v/2$ selected positions have a nonconstant
+three-bit block starting at $j+1$. Each corresponding cosine has
+absolute value at most $\rho=\cos(\pi/8)$.
+
+The first bit and all successive changes determine the prefix.
+Summing over all prefixes therefore gives
+\[
+ \sum_{\theta\in\mathcal R_h}G_i(\theta)^P
+ \le 2^{\ell+2-m_i}(1+\rho^{P/2})^{m_i}\le 2^{\ell+3-m_i},
+\]
+since $\rho^{P/2}\le b^{-10}$ and $m_i\le\ell+1\le b$. It follows that
+\[
+ B_h\le 2^{\ell+3-h-(1+1/L)\ell(1/2-2^{-k})}
+         \ll 2^{-h/L}\ll2^{-CT}.
+\]
+Here $\ell 2^{-k}=o(1)$. This proves \eqref{mass}.
+
+\newpage\head{14}{A Selberg weight with two size restrictions}
+
+Use the primes $q$ satisfying
+\[
+ CT\le \log_2 q\le H/D,\qquad
+                     \log_2 q\notin [L/D,CLT],
+\]
+omitting factors of the slopes and the pairwise determinants.
+Call the resulting set $\mathcal Q$. There are $O_{t,K}(b)$ omitted
+prime factors, of reciprocal sum $o(1)$ in the range under consideration
+because $2^{CT}\gg b^2$. For $q\in\mathcal Q$ the product of the
+forms has exactly $t$ roots modulo $q$. Write $g(q)=t/q$,
+$u(q)=g(q)/(1-g(q))$ and extend both multiplicatively to squarefree
+products. Mertens' estimates \cite{rs} give
+\begin{equation}\label{prod}
+ \sum_{q\in\mathcal Q}g(q)\le2tT,\qquad
+ \prod_{q\in\mathcal Q}(1-g(q))\ll_{t,K}
+      \left(\frac{CT}{H/D}\,CDT\right)^t\ll_{t,K}(T^3/b)^t.
+\end{equation}
+Indeed deleting the middle interval loses at most the ratio of its
+two logarithmic endpoints to the power $t$, up to a constant. This
+also covers partial overlap with the original range.
+
+Let $\mathcal E$ consist of squarefree products $d$ of these primes
+such that
+\[
+ \omega(d)\le J=\lceil16tT\rceil,\qquad
+         \log_2 d\le H,\qquad \log_2 d_{\rm low}\le L/8 ,
+\]
+where $d_{\rm low}$ is the part formed from $\log_2 q<L/D$.
+The set includes $1$ and is closed under taking divisors.
+
+Put $G=\sum_{d\in\mathcal E}u(d)$. Select primes independently
+with probabilities $g(q)$. The three statistics have means at most
+$2tT$, $2tH/D$, $2tL/D$ respectively, by \eqref{prod} and
+$\sum_{q\le z}(\log q)/q=\log z+O(1)$ over primes.
+For the last bound either there are no low primes or $L/D>CT$.
+By Markov, the failure probability is at most
+$1/8+2t/D+16t/D<1/2$. Thus
+\[
+            G\prod_{q\in\mathcal Q}(1-g(q))\ge1/2.
+\]
+
+\newpage\head{15}{Bounding the total distribution error}
+
+For $d\in\mathcal E$ take the Selberg coefficients
+\[
+ \lambda(d)=\frac{\mu(d)}{Gg(d)}
+       \sum_{\substack{k\in\mathcal E\\d\mid k}}u(k),
+\]
+where $\mu$ is the M\"obius function. Then $\lambda(1)=1$ and
+$|\lambda(d)|\le1$. Indeed, for each $k=dm$ in the sum, all
+$d'm$ with $d'\mid d$ are allowed. Their contributions to $G$ sum
+to $u(m)\prod_{q\mid d}(1+u(q))=u(k)/g(d)$, with no double counting
+as $m$ varies. By M\"obius inversion
+$\sum_{d\in\mathcal E:\ell\mid d}\lambda(d)g(d)=\mu(\ell)u(\ell)/G$ for $\ell\in\mathcal E$. Hence
+\[
+ \sum_{d,d'\in\mathcal E}\lambda(d)\lambda(d')g([d,d'])
+ =\sum_{\ell\in\mathcal E}\frac1{u(\ell)}
+       \left(\sum_{d\in\mathcal E:\ell\mid d}\lambda(d)g(d)\right)^2=1/G .
+\]
+Here $[d,d']$ denotes the least common multiple and
+$\sum_{\ell\mid m}1/u(\ell)=1/g(m)$. See also \cite[Section~4]{ford}.
+
+Write $f=\prod_i f_i$. To majorize avoidance of the primes in
+$\mathcal Q$, square $\sum_{d\in\mathcal E,\ d\mid f(Y)}\lambda(d)$.
+For $m=[d,d']$ the Chinese remainder theorem gives $t^{\omega(m)}$
+roots. Fourier inversion on $\mathbb Z/m\mathbb Z$ and reduction of each nonzero
+frequency give
+\[
+ |\PP(m\mid f(Y))-g(m)|
+ \le\frac{t^{\omega(m)}}m
+     \sum_{\substack{e\mid m\\ e>1}}\ \sum_{\substack{1\le a<e\\(a,e)=1}}F(a/e).
+\]
+Each such $e$ has $CT-1\le h=\lfloor\log_2 e\rfloor\le2H$.
+A high prime gives $h\ge CLT-1$. With only low primes,
+$\log_2 e\le L/4$ and $L>DCT$, so $h+1\le L/3$.
+
+There are at most $3^{\omega(m)}$ pairs with a given least common
+multiple $m$. Use $\omega(m)\le2J$, write $m=ej$, and relax the sum
+over $j$ to all squarefree products of $\mathcal Q$. By \eqref{mass}
+the total error is
+\[
+ \ll (3t)^{2J}\prod_{q\in\mathcal Q}(1+1/q)
+              \cdot b\,2^{-CT}\ll_t b^{-100(t+1)} .
+\]
+Indeed $2J\le34tT$, $\log(3t)\le2t$ and \eqref{prod} bounds the product
+by $e^{2tT}$.
+
+\newpage\head{16}{The prime conditions}
+
+The estimate for $1/G$ proves the rough number bound in
+Theorem~\ref{digit}. For primality the only exceptions have a form
+equal to a prime in $\mathcal Q$. Each form is injective and $Y$ is
+uniform on $2^{|S|}$ distinct integers. These exceptions have
+probability at most $t\,2^{H/D-R/2}$. This proves the theorem.
+
+\textbf{Proof of Theorem~\ref{gold}.}
+Colour positions by the bits of $r$. Write $x=y+z$ with $y$ on the
+one bits and $z$ on the zero bits. Then $x\oplus r=r-y+z$.
+For uniform $x$ freeze the colour opposite to the class $S$ of
+Theorem~\ref{digit}. In the remaining variable the four forms
+\[
+       p=2x+1,\quad p'=2(x\oplus r)+1,\quad n-p,\quad n-p'
+\]
+have slopes $\pm2$ and coefficients of magnitude at most $N^{K+1}$.
+If $z$ varies, $p'-p=2(r-2y)$ is nonzero because $y$ and $r-y$
+are complementary on a nonempty set of positions. Its magnitude
+is below $2N<n$. Thus all four roots are different.
+If $y$ varies, $p+p'=2r+4z+2$ lies strictly between zero and $n$
+since $z\le N-1-r$. A collision would require this sum to be
+$0,n$ or $2n$, or $n=0$. Theorem~\ref{digit} with $t=4$ applies
+uniformly to every frozen choice, proving the bound.\hfill$\square$
+
+\textbf{Proof of Corollary~\ref{goldap}.}
+The assumed lower bound with $c_K$ large gives
+$m_r\le|A_n|/2$ for $r\ne0$ and $\binom{|A_n|}2>N-1$.
+Use Corollary~\ref{sparse} and Theorem~\ref{main}.
+
+Cover $[4N,C_0N]$ by a bounded number of intervals $(X/2,X]$
+with $X\asymp_{C_0} N$ and $X\le2C_0N$. In \cite[Theorem~1.1]{ak}
+use modulus one, $k=0$, $\theta=1/12$ and an exponent above $B+2$.
+Take a nonzero smooth $0\le w_1\le1$ supported in
+$[1/(4C_0),1/(2C_0)]$ and smooth $0\le w_2\le1$ supported inside
+$(0,1)$, equal to one on $[1/2-1/(2C_0),1-1/(4C_0)]$.
+
+Outside the exceptional set, the weighted von Mangoldt convolution
+is $\gg_{C_0} X$ since the Goldbach singular series is bounded below
+on even arguments and the weight sum is $\gg_{C_0} X$.
+Proper prime powers cost $O(\sqrt X\log^3 X)$. The first prime
+is at most $N$, giving $|A_n|\gg_{C_0} N/b^2$, as required.\hfill$\square$

@@ -2,7 +2,7 @@
 
 lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [版本记录](../../VERSIONS.md#twin-selections)
 
-[论文 PDF](paper.pdf) · [排版源码](paper.tex) · [English](README.md) · [Lean](lean/TwinSelections.lean) · [复核](checks/)
+[第二版 PDF](https://github.com/lfalive/math-papers/blob/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections/paper.pdf) · [排版源码](paper.tex) · [English](README.md) · [Lean](lean/TwinSelections.lean) · [复核](checks/)
 
 初稿、首次公开和首份预印本均为 2026 年 12 月 19 日。第二版于 12 月 30 日新增第 8 至 12 节。时间均按东八区。
 

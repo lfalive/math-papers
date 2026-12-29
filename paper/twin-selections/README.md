@@ -2,7 +2,7 @@
 
 lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [Version history](../../VERSIONS.md#twin-selections)
 
-[PDF](paper.pdf) · [Source](paper.tex) · [中文](README.zh.md) · [Lean](lean/TwinSelections.lean) · [Checks](checks/)
+[Revision PDF](https://github.com/lfalive/math-papers/blob/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections/paper.pdf) · [Source](paper.tex) · [中文](README.zh.md) · [Lean](lean/TwinSelections.lean) · [Checks](checks/)
 
 First draft, first public release and first preprint on 19 December 2026. Version 2, dated 30 December 2026, adds Sections 8–12. Dates use UTC+08.
 

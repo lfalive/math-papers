@@ -1,0 +1,203 @@
+\nextpage{Primes and products of two primes}
+
+Let $A_0$ consist of the odd primes and the integers $rs$
+with $r<s$ odd primes and $r\ge(rs)^{1/8}$. For $n>0$ set
+\[
+     G(n)=\prod_{\substack{\ell\mid n\\ \ell>2\ {\rm prime}}}
+                     \frac{\ell-1}{\ell-2}.
+\]
+We use natural logarithms unless the base is shown.
+Throughout, $N$ denotes $2^j$ and $L_N=\log N$.
+
+\begin{thm}\label{sparse}
+Given any finite prefix of $A_0$, there is a subset
+$B\subseteq A_0$ containing that prefix with
+\[
+      B+B=A_0+A_0,\qquad B(X)\asymp\sqrt{X\log X}.
+\]
+For some fixed $\eta>0$ and every sufficiently large
+$j$ there are distinct primes
+$q_{j,0},\dots,q_{j,k_N}$ in $B\cap(N,3N/2)$, where
+\[
+ k_N=\lfloor\sqrt N/L_N^3\rfloor,\qquad
+ H_N=\lfloor\eta N/L_N^2\rfloor,\qquad
+ h_N=\lfloor L_N^2\rfloor .
+\]
+For each $p\in B$ and $q=q_{j,i}$ satisfying
+\[
+     p\le H_N\ \ (i=0),\qquad
+     p\le h_N\ \ (1\le i\le k_N),
+\]
+with the condition taken for the indicated index,
+we have $N<p+q<2N$ and $r_B(p+q)=1$.
+All these sums are distinct. Every other sufficiently
+large even $n$ satisfies
+\begin{equation}\label{counts}
+   G(n)\log n\ll r_B^*(n)\le r_B(n)\ll G(n)\log n ,
+\end{equation}
+where $r_B^*$ counts the pairs with a prime endpoint.
+\end{thm}
+
+\nextpage{Counting the unique sums}
+
+In Theorem~\ref{sparse}, every sufficiently large even
+integer has a representation with a prime endpoint.
+Moreover
+\[
+ \#\{n\le X:2\mid n,\ r_B(n)=1\}\asymp\sqrt{X/\log X}.
+\]
+For each fixed member $p$, the number of such sums up
+to $X$ lost upon deleting $p$ is
+$\gg \sqrt X/(\log X)^3$. In particular $B$ is
+minimal as an asymptotic basis for the even integers. The
+dyadic conclusion holds for all sufficiently large bands
+for each $p$, with the same partners for a growing range
+of $p$.
+
+\begin{thm}\label{prescribe}
+Let $d_j$ be positive integers tending to infinity, with
+$d_j=o(\sqrt{2^j/j})$. There is a set $B$ as in
+Theorem~\ref{sparse} with the following replacement for
+the partner conditions. In every sufficiently large
+$(2^j,2^{j+1}]$ the number of uniquely represented
+even integers is exactly $d_j$. They are $q_{j,0}+p$
+for the first $d_j$ members $p$ of $B$, with
+$q_{j,0}$ a prime of $B$ in $(2^j,3\cdot2^{j-1})$.
+All other sufficiently large even integers satisfy
+\eqref{counts}.
+\end{thm}
+
+Thus the number of unique sums per band can grow as
+slowly as desired. The construction of both theorems
+uses a common set of potential sums. We can decide which
+of them to require after sampling, even after seeing the
+retained small summands at the current stage.
+
+\nextpage{Relation to earlier work}
+
+Erd\H{o}s and Nathanson \cite[Theorems 1, 2 and 5]{en}
+gave a representation criterion for extracting a minimal
+asymptotic basis and applied Chen's theorem to the set of
+odd primes and products of two odd primes. They also
+noted the corresponding conditional result for primes.
+Their criterion with $r_A(n)>c\log n$,
+$c>1/\log(4/3)$, is especially relevant to the general
+thinning results in Section 8. There we assume
+a stronger supply of representations and obtain one
+partner working for all retained small elements in
+\emph{each} large dyadic interval.
+
+Fang \cite{fang} constructs a minimal basis of order two
+on the integers with unique representations at
+$2\cdot36^k+1$ for $k\ge3$ and at least a constant
+times $\sqrt n$ representations at other large $n$.
+Here the ambient set has prime factor restrictions and
+the quantitative multiplicities on the complementary
+set are of logarithmic size with a local factor.
+
+A different quantitative condition concerns the number
+of sums lost on deleting each fixed member. For order two
+the usual definition of strong minimality asks that this
+count through $X$ be $\gg_p B(X)$, as in the recent
+preprint \cite{strong}. Our per-member lower bound loses
+a power of $\log X$ compared with this condition.
+We do not assert strong minimality.
+
+We use the sieve estimates in
+Bordignon, Johnston and Starichkova \cite{bjs}. We explain
+how it supplies the required pairs with a least prime
+factor restriction. The unrestricted count of almost-primes
+alone would not impose that restriction.
+
+\newpage\head{2}{A general supply of pairs}
+
+Suppose $A$ is a set of positive odd integers containing
+all odd primes and, for some fixed $\delta>0$, its large
+elements satisfy $P^-(a)\ge a^\delta$, where $P^-$
+is the least prime factor. For each large even $n$ let
+$\ord_n$ be a family of distinct unordered pairs in
+$A$ summing to $n$, with
+\begin{equation}\label{supply}
+            \#\ord_n\ge c G(n)n/(\log n)^2
+\end{equation}
+for some fixed $c>0$.
+
+\begin{prop}\label{ambient}
+Under these hypotheses Theorems~\ref{sparse}
+and~\ref{prescribe} hold with $A$ replacing $A_0$
+and $r_B^*(n)$ replaced by the number of pairs in
+$\ord_n$ retained in $B$. The constants and the
+starting band may depend on the fixed data.
+\end{prop}
+
+We prove this proposition in Sections 3--6. Theorems
+\ref{sparse} and \ref{prescribe} follow by taking
+$A=A_0$ and counting pairs with a prime endpoint.
+For the odd primes alone, \eqref{supply} would be a
+quantitative form of the binary Goldbach conjecture. In
+Section 7 we discuss a weaker sufficient hypothesis.
+
+Each $\ord_n$ is a matching. Once one endpoint of a pair
+is specified the other endpoint is fixed. We shall make
+repeated use of this fact when estimating losses and
+when sampling pairs. The diagonal, if present, can be
+omitted at a cost of at most one pair.
+
+\nextpage{The sieve combination in Chen's theorem}
+
+We verify \eqref{supply} for $A_0$. Use the notation of
+\cite[Section 5, (104)--(109)]{bjs} with $n$ in place
+of $N$. Put $z=n^{1/8}$, $y=n^{1/3}$ and let
+\[
+ \begin{aligned}
+   \compSet&=\{n-p:p\le n,\ p\ {\rm prime},\ p\nmid n\},\\
+   \mathcal B&=\{n-rst:z\le r<y\le s\le t,\ rst<n,\\[-2pt]
+       &\hspace{42mm} (rst,n)=1,\ \ r,s,t\ {\rm prime}\}.
+ \end{aligned}
+\]
+Write $P(w)=\prod_{\ell<w,\ \ell\nmid n}\ell$ over primes,
+$S(\compSet,P)$ for the count of elements coprime to $P$,
+and $\compSet_\ell$ for elements divisible by $\ell$.
+We use as an external theorem the lower estimate
+\begin{equation}\label{chen}
+ S(\compSet,P(z))-\frac12\sum_{\substack{z\le\ell<y\\\ell\nmid n}}
+          S(\compSet_\ell,P(z))-\frac12 S(\mathcal B,P(y))
+              \gg G(n)\frac n{(\log n)^2}
+\end{equation}
+with prime $\ell$. It follows from the estimates of
+\cite[Theorems 44, 50 and 51]{bjs} combined in their
+Section 9 to bound the right side of their Lemma 37.
+Their $U_n$ is an absolute positive constant times $G(n)$.
+Omitting the further negative error terms of Lemma 37
+only increases the expression. We need no explicit starting
+point from that paper.
+
+\nextpage{Retaining the roughness condition}
+
+An element $m=n-p$ in the first sifted set is coprime
+to $n$, so it has no prime divisor below $z$. Discard
+$m=1$, $p<y$, and $m$ divisible by a square greater
+than one. Their total possible positive contribution is
+\[
+        O\left(1+y+n\sum_{d\ge z}d^{-2}\right)=O(n^{7/8}).
+\]
+For each remaining $m$ the first two terms of
+\eqref{chen} assign weight
+\[
+     1-\frac12\#\{\ell\mid m:z\le\ell<y,\ \ell\ {\rm prime}\}.
+\]
+If $m$ has at least three prime factors and positive
+weight, at most one factor is below $y$. Three factors
+at least $y$ already have product at least $n$, so
+there are exactly three factors, one below $y$ and the
+other two above or equal to $y$. Then $p=n-m$ belongs
+to $\mathcal B$ and is a prime at least $y$. It contributes
+to $S(\mathcal B,P(y))$, cancelling the remaining half
+unit. Distinct $m$ give distinct $p$.
+
+All positive contributions left come from primes or
+products of two distinct primes with least prime factor
+at least $z\ge m^{1/8}$. They have weight at most one.
+Passing to unordered pairs loses at most a factor two.
+This gives \eqref{supply} for all sufficiently large even
+$n$, using the external bound \eqref{chen}.

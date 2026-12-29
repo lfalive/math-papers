@@ -1,0 +1,271 @@
+\newpage\head{7}{Exceptional rows and the prime case}
+
+For a small constant $c>0$, let $\ex$ be the even
+$n\ge6$ having fewer than $cG(n)n/(\log n)^2$
+unordered pairs of odd primes, and put
+$E(X)=\#(\ex\cap[1,X])$.
+
+\begin{cor}\label{composites}
+For $c$ small enough the sets in Theorems~\ref{sparse}
+and~\ref{prescribe} can be chosen with
+\begin{equation}\label{comps}
+   \#\{b\in B:b\le X,\ b\ \text{composite}\}
+           \ll 1+ E(C'X\log^2 X)\log^2 X
+\end{equation}
+for a fixed $C'>0$. Every sufficiently large even
+$n\notin\ex$ other than the prescribed unique sums
+then has $\gg G(n)\log n$ unordered pairs of primes
+from $B$.
+\end{cor}
+
+Take $A=A_0$, using the prime pairs as $\ord_n$
+outside $\ex$ and the pairs from Section 2 inside.
+Choose the infinite sample as before. For
+$n\ge S_{2^K}/2$ take $m=\lceil G(n)\log n\rceil$
+witness pairs per even row as in Section 5. They are
+in the sample with both endpoints unforced, both
+$>n/(\log n)^2$, and have the last sufficient condition
+of Section 4. The existence of such pairs was established
+before any designation or membership decision.
+
+Keep only the sample members through $2^K$, sampled
+primes and all endpoints of the chosen witnesses, in
+addition to $F$. With this reduced supply, repeat the
+preliminary deletions and the increasing recursion.
+
+\nextpage{Retaining fewer composite summands}
+
+The prospective targets and possible mates can only
+decrease. The fixed witness pairs are still present before
+deletions. They still satisfy the same sufficient condition
+for every inactive row, since no new competing mate or
+target was added. For $M\le n<S_{2^K}/2$ the original
+sample pairs are available by construction, and the
+prefix protects smaller sums. All upper bounds still
+follow from those for $U\cup F$. The two choices of
+designations and the counting argument in Section 6
+now apply verbatim to this new supply.
+
+A remaining composite, apart from finitely many initial
+ones, belongs to a chosen witness pair on a row $n\in\ex$.
+If such an endpoint is at most $X$, then
+$n/(\log n)^2<X$, which gives $n\le C'X\log^2 X$
+for large $X$ by monotonicity. There were
+$O(\log^2 X)$ chosen endpoints per such row by the
+bound on $G$. This proves Corollary~\ref{composites}.
+
+For instance, if $E(X)\ll_\eps X^{\theta+\eps}$ for
+every fixed $\eps>0$ then the same upper bound holds
+for the number of composite summands. When $\theta<1/2$
+the prime part of $B$ alone has counting function
+$\asymp\sqrt{X\log X}$. Each retained prime still has
+its prescribed unique prime pairs on deleting all
+composites. This last deletion gives no general
+guarantee of coverage on the exceptional rows.
+
+\nextpage{A single pair on each exceptional row}
+
+We can avoid the factor $G(n)$ in a criterion for
+restricting the entire set to primes. Fix $c>0$ and
+write $\ex_0$ for the even $n\ge6$ with fewer than
+$c n/(\log n)^2$ unordered pairs of odd primes.
+
+\begin{thm}\label{onepair}
+Suppose $\#(\ex_0\cap[1,X])\ll X^\theta$ with
+$0<\theta<1/2$. Suppose also that every sufficiently
+large $n\in\ex_0$ has one odd-prime pair $a+b=n$
+with $\min(a,b)\ge n^\lambda$, where $2\theta<\lambda<1$.
+For each
+\[
+        0<\beta<\min(1/2,1-2\theta/\lambda)
+\]
+there exists a set $B$ of odd primes, containing any
+prescribed finite prefix of them and preserving their
+entire sumset, such that $B(X)\asymp\sqrt{X\log X}$.
+For each sufficiently large $N=2^j$ there is a prime
+$q_j\in B\cap[N,3N/2]$ with
+\[
+   N<p+q_j<2N,\quad r_B(p+q_j)=1\qquad
+                       (p\in B,\ p\le N^\beta).
+\]
+Every sufficiently large even $n$ is represented.
+For $n\notin\ex_0$ outside the indicated unique sums
+the multiplicity is at least $\log n$.
+\end{thm}
+
+The first hypothesis is an exceptional-set estimate. The
+second is a separate pointwise requirement on that set.
+In particular the theorem does not deduce coverage from
+an exceptional-set estimate alone. We do not assert an
+upper bound of logarithmic order for $r_B$ in this theorem.
+
+\nextpage{Keeping the prescribed pairs}
+
+Choose one such pair for each sufficiently large exceptional
+$n$ and write $D$ for the union of their endpoints.
+Then $D(X)\ll X^\alpha$ with $\alpha=\theta/\lambda$,
+since a chosen endpoint at most $X$ comes from
+$n\le X^{1/\lambda}$. We have $\alpha<1/2$.
+We can equally start with any such fixed set $D$ of
+odd primes supplying all the large exceptional rows.
+
+Take
+\[
+                \alpha+\beta<\gamma<1-\alpha .
+\]
+Force $D$, the prefix through a large $M$, and one
+prime $q_j$ per stage $j\ge K$. Choose each $q_j$
+in $[N,3N/2]$ to satisfy
+\[
+  |q_j-a|>2N^\gamma,\qquad
+  q_j+p\ne a+b\qquad (1\le p\le N^\beta)
+\]
+for all previously forced $a,b\le2N$, including all
+applicable elements of $D$. These restrictions exclude
+$O(N^{\alpha+\gamma}+N^{2\alpha+\beta})=o(N/\log N)$
+integers, since the prefix and the previous $O(j)$
+partners can be absorbed on taking $K$ sufficiently
+large. The prime number theorem supplies a choice.
+
+Declare all $q_j+p$, $1\le p\le N^\beta$, prospective
+and designated, independently of the sample. They lie
+inside their own dyadic interval. No forced pair can
+give such a target without its prescribed partner, and
+every other forced element at most that target is less
+than $q_j-2N^\gamma$. Thus the same deletion and
+retention rules keep every forced member and give a
+unique representation whenever $p\in B$.
+
+\nextpage{Losses due to the fixed exceptional pairs}
+
+A preliminary deletion of $x$ by a forced mate requires
+$x>2N^\gamma$. For an even $n$, the complete list of
+potentially deleted endpoints up to $n$ therefore has
+size
+\[
+       \ll\sum_{\substack{N=2^j\le n^{1/\gamma}\\ j\ge K}}
+                N^{\alpha+\beta}
+       \ll n^{(\alpha+\beta)/\gamma}=o(n/\log^2 n).
+\]
+We counted every possible target in each stage against
+each forced mate at most $2N$. This includes the potential
+influence of future stages.
+
+On large even rows outside $\ex_0$, discard pairs meeting
+this list, the diagonal and pairs meeting $[1,n/\log^2 n]$.
+For the remaining rejection tests only targets at most
+$2n$ matter, since the rejecting endpoint $a$ must be
+at least its mate. This gives a deterministic list of
+$O(n^\beta)$ targets. Discard pairs containing $t/2$
+for any of them, and pairs meeting $t-v$ for any forced
+$v\le2n$ and target $t\ne n$. This costs
+\[
+        O\big(n^\beta(n^\alpha+M+\log n)\big)=o(n/\log^2 n).
+\]
+There are no such targets when $2n<2^K$.
+The elementary bound on the number of primes controls
+the loss at the small endpoints.
+
+Keep $r=\lfloor cn/(2\log^2 n)\rfloor$ candidates.
+Apply the coupling of Section 5 to the odd primes with
+$m=\lceil\log n\rceil$. The targets being deterministic,
+we need no information about sampled small addends
+before the coupling.
+
+\nextpage{Sampling the remaining prime pairs}
+
+Except with probability $O(n^{-5})$, all the baseline
+sample members through $2n$ number $O_C(\sqrt{n\log n})$.
+Their possible discards cost
+\[
+                O_C(n^\beta\sqrt{n\log n})=o(n/\log^2 n).
+\]
+Thus the linear and quadratic sieve estimates for
+competing targets are unnecessary here. At least $r/2$
+candidates remain. The interaction graph on all $r$
+candidates has maximum degree $O(n^\beta)$. The binomial
+and spanning-tree bounds of Section 5 give $m$ witnesses
+for any inactive row, except with probability $O(n^{-5})$.
+Indeed $\rho r\gg c C^2\log n$ and
+$2\rho\sqrt{r(m+1)\Delta}=O_C(n^{(\beta-1)/2}\log^4 n)$.
+
+All larger exceptional rows have forced pairs. Take $M$
+large enough for the hypotheses, the loss estimates
+independent of $M$ and the summability bound, and take
+$K$ sufficiently large in terms of $M$. The estimates
+involving prospective targets apply from arbitrarily
+large $n$ by this choice, since for smaller $n$ there
+can be no such interference. Thus one sample works for
+all sufficiently large rows, preserving smaller odd-prime
+sums by forced membership.
+
+The upper bound on $B(X)$ follows from \eqref{sample}
+and the size of the forced set. Apart from
+$O(X^\theta+X^\beta)$ exceptional or active rows, every
+large even sum has at least logarithmically many pairs.
+Their count gives the matching lower bound, completing
+the proof of Theorem~\ref{onepair}.
+
+\nextpage{A conditional numerical application}
+
+We give one application of an explicitly stated external
+hypothesis. Assume the following exceptional-set estimate.
+For each $\theta>83/641$ the number of even $n\in[X,2X]$
+with fewer than
+\[
+                    \frac{n}{768000\log^2 n}
+\]
+\emph{ordered} prime pairs is $O_\theta(X^\theta)$.
+This is the estimate of \cite[Theorem 1.3]{droll}.
+The accompanying public Lean statement \cite{few}
+takes a hypothesis on the zeros of Dirichlet $L$-functions.
+We use the numerical estimate only as an assumption,
+without certifying that input or the upstream proof.
+
+For even $n>4$ the counted pairs have odd summands.
+Passing to unordered pairs costs at most a factor two.
+With $c\le1/1536000$ and summing the dyadic estimates,
+this supplies the first hypothesis of Theorem~\ref{onepair}
+for every $\theta\in(83/641,1/2)$. Thus one may use
+any $\lambda\in(166/641,1)$, choosing $\theta$
+sufficiently close to $83/641$. The one-pair hypothesis
+with this $\lambda$ is still required.
+
+A related use of the same assumption concerns
+Corollary~\ref{composites}. The threshold just assumed
+has no factor $G(n)$. We record the changes necessary
+for applying the construction at this lower threshold.
+
+\nextpage{Changing the multiplicity threshold}
+
+Use $\ex_0$ in place of $\ex$, taking $c$ small enough
+also for the supply from Section 2. Replace $r,m$ by
+$\lfloor cn/(2L^2)\rfloor,\lceil L\rceil$ and shorten the
+first partner's range to
+\[
+              H'_N=\left\lfloor
+        \frac{\eta N}{L_N^2(\log L_N)^2}\right\rfloor .
+\]
+The last bound in \eqref{hbound} gains a factor
+$1/\log L$, by summing geometrically for $N\ge\sqrt n$
+and using the trivial bound for the rest. This absorbs
+the factor $G(n)\ll\log L$ in the expectation of the
+quadratic count. All upper bounds for discarded pairs
+are still sufficient. In particular the estimate for
+the further primes in Section 5 was
+$O_C(G(n)n(\log L)^{5/2}/L^{7/2})=o(n/L^2)$.
+
+The same construction now has multiplicity at least
+$\log n$ on inactive large even integers, with the
+previous upper bound. The count of uniquely represented
+even integers up to $X$, when all prospective targets
+are designated, is
+$\asymp\sqrt{X/\log X}/\log\log X$ by the modified
+first range and \eqref{howmany}. The order of $B(X)$
+and the further partners remain unchanged.
+
+The selection of witnesses for \eqref{comps} now gives
+$O_\eps(X^{83/641+\eps})$ composite summands up to $X$,
+under the stated external estimate and for every
+$\eps>0$. This last conditional bound does not use
+the pointwise pair hypothesis.

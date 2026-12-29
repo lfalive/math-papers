@@ -1,0 +1,343 @@
+\newpage\head{5}{An independent sample and a coupling}
+
+Let $U$ include members $a$ of $A$ independently with
+probabilities
+\[
+      \pi(a)=\min\left(1,C\frac{\log^{3/2}(a+e^3)}
+                                      {\sqrt{a+e^3}}\right).
+\]
+These are nonincreasing. Take $C$ large in terms of
+the constants in \eqref{supply}, then $\eta$ sufficiently
+small, and then $M$ and $K$ sufficiently large in that
+order. We give the estimates allowing these choices.
+
+From the counting bound for $A$ and dyadic summation,
+\begin{equation}\label{sample}
+       \sum_{a\in A,\ a\le X}\pi(a)\ll_C \sqrt{X\log X}
+                             \quad (X\ge 2).
+\end{equation}
+Consequently $U(X)\ll_C\sqrt{X\log X}$ almost surely
+for all large $X$, by exponential upper tails along
+the dyadic sequence. We use the following elementary
+bound repeatedly. For a sum $Z$ of independent indicator
+variables with nonnegative weights bounded by $D>0$,
+\begin{equation}\label{exp}
+      \Prob(Z>T)\le \exp\big(((e-1)\E Z-T)/D\big).
+\end{equation}
+It follows by taking the exponential moment at $1/D$,
+using $e^u\le1+(e-1)u$ for $0\le u\le1$.
+For an unweighted sum with mean $\mu$, the moment at
+$-1$ gives $\Prob(Z\le\mu/2)\le e^{-\mu/8}$.
+
+We seek a sample such that for each large even $n$ at
+least $m=\lceil G(n)L\rceil$ pairs in $\ord_n$ survive
+on every choice of designations for which $n$ is inactive.
+
+\nextpage{A search within one row of sums}
+
+Assume first $n\ge S_{2^K}/2$. Discard pairs from
+$\ord_n$ meeting $F$, the diagonal, and pairs with an
+endpoint $\le n/L^2$. The losses are
+\[
+ O\big(1+M+\sqrt n/L^3+n/L^3\big)=o(n/L^2)
+\]
+by \eqref{forced}, the counting bound on $A$ and
+disjointness of endpoints. Take
+$r=\lfloor cG(n)n/(2L^2)\rfloor$ remaining pairs as
+candidates. For first primes of stages $N\le C_0n$,
+\begin{equation}\label{hbound}
+ \max_N H_N<n/L^2,\qquad
+     \sum_N\sqrt{H_N}\ll\sqrt{\eta n}/L
+\end{equation}
+by geometric summation with $\eta$ small enough. For
+further primes at all relevant stages $N\ll n^2$ we
+have $h_N\le C_2 L^2$ for some fixed $C_2$. None of
+these small possible partners is a candidate endpoint.
+
+For this $n$ only, generate a sample with the law of $U$
+using a baseline set $V$ of that same law and independent
+bits $J_i$, independent also of $V$, one for each
+candidate pair. Take $\Prob(J_i=1)=\rho=\pi(n)^2$.
+Outside candidate endpoints set $U=V$. On a pair
+$i=\{a,b\}$ with $J_i=1$ put both endpoints into $U$.
+Call such a pair selected. On every other candidate
+we only turn off bits, according to the rule below.
+
+\nextpage{Preserving the product distribution}
+
+For $J_i=0$ use as conditional law on its two bits
+\[
+       \frac{\mathcal L(V_a,V_b)-\rho\,\delta_{(1,1)}}{1-\rho},
+       \qquad V_a=\indicator_{a\in V}.
+\]
+This is a probability distribution because
+$s=\pi(a)\pi(b)\ge\rho$. For large $n$, $0<s<1$.
+Only when both baseline bits are one, with probability
+\[
+                   \frac{\rho(1-s)}{s(1-\rho)}
+\]
+replace them by a draw of the baseline pair conditioned
+not both one. This is at most one and gives the claimed
+law, using independent fresh draws on each pair. Mixing
+over $J_i$ recovers the original product distribution.
+Thus every member of $U$ is either in $V$ or an endpoint
+of a selected pair.
+
+All relevant prospective targets are now determined by
+$V$, independently of the $J_i$, since the potentially
+relevant small addends have unchanged bits. We shall
+discard some candidate pairs from consideration using
+only $V$ and $F$. The $J_i$ for \emph{all} candidates,
+including discarded ones, remain in use for constructing
+$U$. This distinction is needed when two selected pairs
+can interfere.
+
+The coupling is a way to estimate the failure probability
+of a property of $U$ in one row. We will take a union
+bound on those marginal probabilities. No common
+realization of the couplings across different $n$ is
+required.
+
+\nextpage{Preliminary deletions from distant stages}
+
+Except with probability $O(n^{-5})$ at most
+$O_C(L\sqrt{\log L})$ members of $V$ lie below $C_2 L^2$.
+Indeed, by \eqref{sample} and \eqref{exp} the probability
+of exceeding a sufficiently large multiple is at most
+$\exp(-c' L\sqrt{\log L})$. The forced members in this
+range satisfy the same bound by \eqref{forced}, with
+$K$ sufficiently large in terms of $M$.
+
+The number of endpoints discarded on account of
+\eqref{future} is then at most
+\[
+ \begin{aligned}
+ &\ll \sum_{\substack{N=2^j>C_0n\\ S_N\le n}}
+      k_N L\sqrt{\log L}\,\frac n{S_N}\\
+ &\ll n L\sqrt{\log L}\sum_{j\gg L}j^{-5}
+      \ll n\sqrt{\log L}/L^3=o(n/L^2).
+ \end{aligned}
+\]
+This accounts for all relevant future stages. It uses
+spacing rather than treating every future forced prime
+as a possible mate.
+
+For $N\le C_0n$ let $T_0$ be the prospective targets
+from the first primes, and $T_1$ those from further primes.
+Outside an event of probability $O(n^{-5})$ we have
+\begin{equation}\label{sizes}
+ |T_0|\ll_C\sqrt{n/L},\qquad
+ |T_1|\ll_C\sqrt n\sqrt{\log L}/L^2,\qquad
+ V(C_3 n)\ll_C\sqrt{nL}.
+\end{equation}
+The second bound uses the same count below $C_2 L^2$
+and $\sum_{N\le C_0n} k_N\ll\sqrt n/L^3$. The last
+is immediate from \eqref{sample} and \eqref{exp}.
+
+\nextpage{The near stages and the first primes}
+
+For the first bound in \eqref{sizes}, when
+$N\ge\sqrt n$ apply \eqref{sample} and \eqref{exp}
+at each $H_N$, paying a summably small exponential tail.
+Including $F$ gives $O_C(\sqrt{N/L_N})$ per such stage.
+The sum is geometric in scale. For $N<\sqrt n$ even
+using every possible small addend costs
+$O(\sqrt n/L^2)$ when the stages are nonempty.
+
+Write $T=T_0\cup T_1$. Discard candidate pairs with
+an endpoint $t/2$, $t\in T$, at cost $O(|T|)$.
+Also discard any candidate with an endpoint $a$ and
+a mate $v\in F\cup V$ such that
+\begin{equation}\label{compete}
+                     a+v=t\in T\setminus\{n\}.
+\end{equation}
+We bound these discards in several steps.
+
+First, all incidences with $v\in F$ cost at most
+\[
+     O_C\big(\sqrt{n/L}(M+\sqrt n/L^3)\big)=o(n/L^2).
+\]
+For targets $t=q_{j,0}+p$ with $p\in F$, the number of
+possible $t$ is at most
+$O(M L+\sqrt n/L^4)$. Indeed, sum \eqref{forced} at
+$H_N$ for $N\ge\sqrt n$ and use the trivial bound
+$O(n^{1/4}+ML)$ for the earlier stages from the same
+estimate. Multiplying by the count of baseline mates
+in \eqref{sizes} still gives $o(n/L^2)$.
+It remains to treat sampled small addends and sampled
+mates for first primes, and then the further primes.
+
+\nextpage{A quadratic count of competing sums}
+
+For $t=q_{j,0}+p$ the case $v=p$ in \eqref{compete}
+would give $a=q_{j,0}$, already excluded. All remaining
+first-prime incidences are bounded by
+\[
+   Z=\sum_{p\ne v} c_{pv} V_p V_v ,
+\]
+where $p,v\in A\cap[1,C_3n]$ and $c_{pv}$ counts
+stages $N\le C_0n$ with $p\le H_N$ and
+$a=q_{j,0}+p-v$ a candidate endpoint. In particular
+$c_{pv}\ll L$. This upper count may include the sum $n$.
+
+By \eqref{sample} the contribution to $\E Z$ from $p$
+or $v$ below $\sqrt n$ is $O_C(n^{3/4}L^2)$. Otherwise
+use dyadic boxes of scales $P,Y$ for $p,v$. Since both
+$a,n-a$ are candidate endpoints, all four forms in
+\eqref{four} are at least $\sqrt n$ and belong to $A$.
+The weight in that box is bounded by
+$O_C(L^3/\sqrt{PY})$. Increasing the fixed cutoff
+constant in the sieve lemma if necessary and summing
+geometrically over the boxes gives
+\[
+ \begin{aligned}
+   \E Z&\ll_C n^{3/4}L^2
+       +\frac{G(n)}L\sum_{N\le C_0n}\sqrt{H_N n}\\
+       &\ll_C n^{3/4}L^2+\sqrt\eta\,G(n)n/L^2 .
+ \end{aligned}
+\]
+Here the fixed constants are independent of sufficiently
+small $\eta$ and the number of stages. Choose $\eta$
+small enough and the starting scale large enough that
+$\E Z\le r/10000$.
+
+\nextpage{Controlling the quadratic tail}
+
+Colour the labels independently red or blue with equal
+probabilities. Let $Z_\times$ count only terms of $Z$
+with red $p$ and blue $v$. Given $V$ its mean is $Z/4$
+and $0\le Z_\times\le Z$. If $Z>0$ the conditional
+probability of $Z_\times>Z/8$ is at least $1/7$ by
+these two bounds. Thus
+\[
+            \Prob(Z>r/4)\le 7\Prob(Z_\times>r/32).
+\]
+
+Fix any colouring. The conditional mean
+$W=\E(Z_\times\mid V_{\rm red})$ is a weighted sum of
+independent red bits with nonnegative coefficients at
+most $D_0=O_C(\sqrt n L^{3/2})$, by $c_{pv}\ll L$
+and \eqref{sample}. Its mean is at most $r/10000$.
+By \eqref{exp}, except with probability $O(n^{-5})$,
+\[
+      W\le r/128,\qquad
+      \#\{v\le C_3n:v\in V,\ v\text{ red}\}
+                              \ll_C\sqrt{nL}.
+\]
+Indeed $r/D_0\gg_C\sqrt n/L^{7/2}$.
+
+Conditional on any such red values, $Z_\times$ is a
+weighted sum of independent blue bits, again with
+coefficients $O_C(\sqrt nL^{3/2})$ by the red count.
+The same tail bound gives $Z_\times\le r/32$ except
+with probability $O(n^{-5})$. This proves
+$\Prob(Z>r/4)\ll n^{-5}$. Conditioning on the colours
+has allowed us to keep the dependence between different
+pairs of labels in the original sum.
+
+\nextpage{Competing sums for the further primes}
+
+Condition now only on $V$ at labels through $C_2 L^2$.
+This determines $T_1$. We may assume its size bound in
+\eqref{sizes}, which holds outside a set of initial
+values of probability $O(n^{-5})$. All incidences with
+$v\le C_2 L^2$ cost $O(|T_1| L^2)=o(n/L^2)$.
+For a fixed $t\in T_1\setminus\{n\}$ the expected count
+using larger baseline mates is at most
+\[
+ \sum_{\substack{v\in A,\ v\le C_3n\\
+           t-v\ {\rm a\ candidate\ endpoint}}}\pi(v)
+           \ll_C \frac{\sqrt n}{L^{3/2}}G(n)(\log L)^2 .
+\]
+Indeed the part below $\sqrt n$ costs
+$O_C(n^{1/4}\sqrt L)$ by \eqref{sample}. For larger
+$v$ both $t-v$ and $n-t+v$ are candidate endpoints.
+Apply \eqref{three} on each dyadic box, using
+$G(t),G(|t-n|)\ll\log L$. Multiplication by the
+sampling weight and geometric summation give the bound.
+The omission of $t=n$ keeps all three root differences
+nonzero.
+
+Thus the total conditional mean is at most
+\[
+              O_C(G(n)n(\log L)^{5/2}/L^{7/2})=o(r).
+\]
+Each remaining independent bit has coefficient at most
+$|T_1|$, since a mate and a target determine the endpoint.
+By \eqref{exp} this cost is at most $r/8$ except with
+probability $O(n^{-5})$. Combining all the bounds by
+a union bound shows that at least $r/2$ candidates
+remain with failure probability $O(n^{-5})$.
+
+\nextpage{Interference between selected pairs}
+
+Given a baseline $V$ as above, at least $2m$ of the
+remaining candidates have $J_i=1$, except with probability
+$O(n^{-5})$. Indeed their mean is at least
+$\rho r/2\gg c C^2 G(n)L$. It suffices to choose
+$C$ large before choosing $\eta$.
+
+Make a graph on \emph{all} $r$ candidates, joining
+two distinct pairs if an endpoint of each gives a sum
+in $T\setminus\{n\}$. Its maximum degree $\Delta$ is
+at most $2|T|$ since each vertex has two endpoints and
+the pairs are disjoint. The graph is fixed given $V$.
+If at least $m$ selected vertices are nonisolated in
+the graph induced by the selected vertices, there is a
+set of $s=m$ or $m+1$ selected vertices with no isolated
+vertex within that set. Take successive nontrivial
+components up to the last one needed. In that component
+take a connected initial part of the required size, using
+two vertices if only one more was needed.
+
+Order each component of the set by a rooted spanning
+tree with parents preceding children. At most $s/2$
+vertices start components. There are at most $2^s$
+patterns of starts, at most $r$ choices per start and
+$s\Delta$ per other vertex. If $\Delta=0$ the event
+is impossible. Otherwise $s\Delta\le r$ for large $n$.
+The probability of the event is bounded by
+\[
+       \sum_{s=m,m+1}\big(2\rho\sqrt{r s\Delta}\big)^s
+                                                       \ll n^{-5},
+\]
+since $r\le n$, $s\ll L^2$, $\rho\ll_C L^3/n$
+and $\Delta\ll_C\sqrt{n/L}$. The base is
+$O_C(n^{-1/4}L^{O(1)})$ and $m\ge L$.
+
+\nextpage{One infinite sample}
+
+We obtain at least $m$ selected pairs surviving the
+baseline discards and isolated among all selected pairs.
+Each meets the sufficient condition at the end of
+Section 4. A competing mate in $F\cup V$ was excluded
+in \eqref{compete}. Any other mate in $U$ is an endpoint
+of a selected pair. It cannot equal the endpoint being
+tested because of the diagonal discards. The opposite
+endpoint gives $n$ and a different selected pair would
+contradict isolation.
+
+Thus except with probability $O(n^{-5})$ the sample
+$U$ itself admits $m$ such witnesses in row $n$.
+This statement is about the actual sample and the
+forced set, independent of how the coupling was generated.
+In particular it holds before the designations are chosen.
+
+For $M\le n<S_{2^K}/2$ neither preliminary deletions
+nor rejections can affect an endpoint through $n$, by
+\eqref{future} and the fixed proportional gaps to earlier
+stages. Direct sampling gives $m$ pairs outside an event
+of probability $O(n^{-5})$ using \eqref{supply} and
+disjointness after omitting the diagonal.
+
+Choose $M$ sufficiently large, including the prescribed
+prefix. The sum of the failure bounds for this direct
+estimate is then small. Take $K$ sufficiently large
+in terms of $M$, with $S_{2^K}>2M$. All estimates for
+$n\ge S_{2^K}/2$ hold uniformly from that point and
+the sum of the remaining failure probabilities can be
+made arbitrarily small. The total failure probability
+is less than one. We may impose simultaneously any
+almost sure bounds on the sample, including those in
+the next section. Sums below $M$ persist by forced
+membership.

@@ -378,3 +378,16 @@ roots = [
   "DigitCore", "DigitCut", "DigitEnergy", "DigitSparse", "DigitPlay",
   "DigitSides", "DigitAliases", "DigitGroup", "DigitSum"
 ]
+
+[[lean_lib]]
+name = "PrimeBases"
+srcDir = "paper/prime-bases/checks"
+roots = [
+  "PrivateCube", "PrivateExtract", "PrivateSelection", "PrivateSchedule",
+  "PrivateTargets", "PrivateChoice", "PrivateWindow", "PrivateTrials",
+  "PrivateBasis", "PrivateSupply", "PrivateGaps", "PrivateLandscape",
+  "PrivateMixed", "PrivateDirectional", "PrivateWide", "RepairSupply",
+  "RepairKeys", "RepairEdges", "RepairKeep", "RepairWindow", "RepairTrials",
+  "RepairBasis", "RepairOrder", "RepairRates", "RepairRare", "RepairPrime",
+  "RepairOrdered"
+]

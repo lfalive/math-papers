@@ -1,0 +1,227 @@
+\newpage\head{8}{Two thinning theorems for general sets}\label{general}
+
+We now give an independent argument requiring no prime
+distribution or sieve estimates. It proves a qualitative
+shared-partner property for very different ambient sets.
+The partners in this section are arbitrary members of the
+set, and the representation being protected need not be
+of an even number if the set meets both parities.
+
+\begin{thm}\label{qual}
+Let $A\subseteq\nat$ and put
+\[
+ R_A(n)=\{x\in A:n-x\in A,\ n/4\le x\le n-x\}.
+\]
+Suppose either of the following as $n\to\infty$ through
+positive even integers.
+\begin{enumerate}
+\item $|R_A(n)|/\log n\longrightarrow\infty$.
+\item $r_A(n)/(\log n)^2\longrightarrow\infty$.
+\end{enumerate}
+Given $P$, there is $B\subseteq A$ containing $A\cap[0,P]$
+and preserving all even sums of $A$. There is a sequence
+$q_j$ such that for every fixed $u$ and all sufficiently
+large $j$,
+\[
+  q_j\in B,\qquad N\le q_j,\qquad q_j+j<2N
+\]
+and simultaneously for all $p\in B\cap[1,u]$,
+\[
+      p<q_j,\qquad N<p+q_j<2N,\qquad r_B(p+q_j)=1 .
+\]
+In case 1 we may require $q_j\le3N/2$. In case 2
+we may require $q_{j+1}-q_j\ge 2^{j+1}/16$.
+\end{thm}
+
+The conclusion imposes no size bound on $B$. The
+preservation condition is
+$(B+B)\cap2\nat=(A+A)\cap2\nat$.
+
+\nextpage{Choosing the ranges at each stage}
+
+Write $b(n)=\lfloor\log_2 n\rfloor$ for positive $n$
+and $b(0)=0$. Set $D(r)=2+12r$ and
+\[
+ \begin{aligned}
+ F_1(r)&=40r+10+2D(r)^2 2^{D(r)},\\
+ F_2(r)&=200+40r+2D(r)^4 2^{D(r)} .
+ \end{aligned}
+\]
+Choose $M\ge\max(P,10)$ large enough that for even
+$n\ge M$ the applicable bound below holds with $h=0$
+and $k=b(n)$.
+\begin{align}
+       |R_A(n)|&\ge F_1(h(k+3))(k+4), \label{central}\\
+       r_A(n)&\ge F_2(h(k+5))(k+6)^2 .\label{widebound}
+\end{align}
+Here $h=0$ denotes the identically zero function.
+Increase to a nondecreasing integer function $h(j)\le j$
+tending to infinity as follows. Take the largest $r\le j$
+for which the bound with $r$ in place of the argument of
+$F_i$ holds for all even $n\ge M$ satisfying
+$j\le b(n)+3$ in case 1 or $j\le b(n)+5$ in case 2.
+The assumed limit ensures that each fixed $r$ eventually
+qualifies. The defining test weakens as $j$ increases,
+and the required estimate holds at every even $n\ge M$.
+
+Begin partner selection at $j=M+10$, setting earlier
+$q_i$ equal to zero for convenience. We shall use the
+targets $q_j+p$ for $1\le p\le h(j)$ at each such stage.
+
+\nextpage{Selecting partners with no central hypothesis}
+
+In case 1 the members $2N-x$ with $x\in R_A(2N)$
+give more than $4(j+1)$ distinct choices in $[N,3N/2]$.
+Exclude all $q_j$ for which
+\[
+             q_j+p=v+w\quad(0\le p\le j)
+\]
+with $v,w$ among the two preceding partners. A choice
+remains since at most $4(j+1)$ are excluded.
+
+In case 2 we impose the same exclusion with the four
+preceding partners. Put
+$E_j=A\cap[N,15N/8]$. If $|E_{j-1}|\le16j$ let
+$P_j=E_j\cap[5N/4,15N/8]$. Otherwise let $P_j=E_j$.
+In the first situation $|P_j|>16(j+1)$. To see this,
+count representations $x+y=7N/4$ with $x\le y$.
+If $x\ge N/2$, then $x\le7N/8$ and $x\in E_{j-1}$.
+If $x<N/2$, then $5N/4<y\le7N/4$ and $y\in P_j$.
+Thus
+\[
+          r_A(7N/4)\le |E_{j-1}|+|P_j|,
+\]
+and \eqref{widebound} proves the claim.
+
+When $|P_j|>16(j+1)$ choose in $P_j$.
+Otherwise use the options $q\in A$ with $N\le q$
+and $q+j<2N$. The row $2N$ gives more than
+$16(j+1)$ of these after omitting the at most $j+1$
+representations with smaller term $\le j$. Either way
+at most $16(j+1)$ choices are excluded, so the selection
+is possible.
+
+\nextpage{Separation and forced elements}
+
+If a chosen $q_j$ in case 2 exceeds $15N/8$ then
+$|P_j|\le16(j+1)$, hence $|E_{j-1}|>16j$,
+$P_j=E_j$ and $|E_j|\le16(j+1)$. At the following
+stage the selected partner therefore belongs to
+$[5(2N)/4,15(2N)/8]$. In particular, comparing with
+the preceding stage, if $q_{j-1}>15N/16$ then
+$q_j\ge5N/4$. In all cases the gap to every previous
+partner is at least $N/16$.
+
+Force the elements of $A$ through $M$ and the chosen
+partners. Every other forced element at most $t=q_j+p$
+is at most $3N/4$ in case 1 and at most $q_j-N/16$
+in case 2. Therefore, in a competing forced pair both
+terms would exceed $N/4$ or $N/16$ respectively.
+Only the two or four preceding partners could occur,
+contradicting the selection rule. Use the preliminary
+deletion of Section 4 for all the targets $q_j+p$,
+even if $p$ does not lie in $A$. A deletion of $x$
+can involve only $t\le8x$ in case 1, or $t\le32x$
+in case 2 by the same gaps.
+
+Give every nonnegative integer a bit. Take as available
+all undeleted members of $A$ that are forced or have bit
+one. Use the recursive rule of Section 4 with all our
+targets designated. Its proof applies here too. Forced
+members survive and a target is uniquely represented
+whenever its small addend belongs to $B$. We must find
+bits ensuring coverage on all other large even rows.
+
+\nextpage{Discarding possible conflicts}
+
+Fix an even $n\ge M$, $k=b(n)$. In case 1 take
+$H=h(k+3)$ and let $T$ consist of targets at stages
+$k-2\le j\le k+3$. These include every target in
+$[n/4,8n]$, and $|T|\le6H$. In case 2 take $H=h(k+5)$
+and the targets at all stages through $k+5$, so
+$|T|\le(k+6)H$. These include every target at most
+$32n$. Write $D=D(H)$ in either case.
+
+Let $Y$ consist of $0,\dots,k+a$ and $q_0,\dots,q_{k+a}$,
+where $a=3$ or $5$ respectively. If $T$ is nonempty
+then $M+10\le k+a$, so all forced elements up to its
+largest member lie in $Y$. Mark the integers
+\[
+ Z=\bigcup_{t\in T}\left(\{\lfloor t/2\rfloor\}
+               \cup\{\max(t-y,0):y\in Y\}\right).
+\]
+Start with the pairs counted in the applicable hypothesis
+and discard those with a marked endpoint. This costs
+at most $2|Z|$, hence at most $36H(k+4)$ in case 1
+or $6H(k+6)^2$ in case 2. No remaining endpoint $x$
+could have been deleted at the preliminary step. In case
+1 this uses $x\ge n/4$, so any such target lies in
+$[n/4,8n]$, and in case 2 we use the bound $32n$.
+
+The same marks rule out competing sums with forced mates
+and with the endpoint itself. For other possible mates
+we shall prescribe zero bits.
+
+\nextpage{Local assignments on the binary cube}
+
+In case 1 put
+\[
+          V(x)=\{x\}\cup\{y\ge0:x+y\in T\setminus\{n\}\}.
+\]
+In case 2 restrict the targets in the second set to
+stages $b(x),b(x)+1$. This still covers every possible
+rejection at $x$, since that uses a mate $y\le x$ and
+$x+y>0$, implying $b(x+y)\in\{b(x),b(x)+1\}$.
+
+For each remaining pair $\{x,n-x\}$ prescribe one bits
+at both endpoints and zero bits on every other element
+of $V(x)\cup V(n-x)$. Its support has size at most $D$,
+using $2+4H\le D$ in case 2. A coordinate $z$ in a
+support satisfies $z=x'$ or $x'+z\in T$ for an endpoint
+$x'$. Each possible $x'$ specifies at most one pair.
+Thus each coordinate occurs in at most $D$ supports
+in case 1 and $D(k+6)$ in case 2.
+
+If the assignment for a pair is satisfied and $n$ is
+inactive, both its endpoints survive. A rejection using
+$n$ is impossible by inactivity. Any other rejecting
+mate is not forced by the marking rule, so its bit must
+be one. The prescription then makes it an endpoint of
+the same pair. The opposite endpoint gives $n$, and
+the same endpoint would have been marked. This proves
+the claim, including the possibility of a double.
+
+\nextpage{Satisfying every row at once}
+
+Greedily take pairwise disjoint supports. At each choice
+at most $D^2$ trials disappear in case 1, or $D^2(k+6)$
+in case 2, including the chosen trial. Thus
+\eqref{central} or \eqref{widebound}, after the marked
+losses, gives at least $2(k+3)2^D$ disjoint trials.
+In case 2 there is even a spare factor $D^2$.
+
+On a uniform finite binary cube containing the supports,
+each trial succeeds with probability at least $2^{-D}$.
+For disjoint supports the trials are independent. The
+fraction of assignments missing them all is therefore
+at most
+\[
+    (1-2^{-D})^{2(k+3)2^D}
+             \le 2^{-2(k+3)}
+             \le\frac1{(n+1)(n+2)}.
+\]
+One can also prove the middle bound by integer counts.
+For assignments $X_0$ missing previous disjoint trials,
+overwriting a new support and recording its old bits
+injects $X_0$ into the new successes times
+$\{0,1\}^D$. Each successive group of $2^D$ trials
+thus halves the remaining count at least.
+
+For each finite initial range of rows the failure bounds
+sum to less than one, by telescoping. Some assignment
+works simultaneously on that range. The requirements
+that at least one trial succeed in each row are closed
+cylinders in $\{0,1\}^{\nat}$. Compactness gives an
+assignment working on all rows. Small sums are preserved
+by the forced prefix. Now $h(j)\to\infty$ gives the
+simultaneous conclusion of Theorem~\ref{qual}.

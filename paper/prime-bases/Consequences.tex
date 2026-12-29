@@ -1,0 +1,101 @@
+\newpage\head{6}{Multiplicity and the choice of unique sums}
+
+First we prove the upper bound in \eqref{counts} for
+all large even $n$, uniformly in the designations. It is
+enough to count pairs from $F\cup U$. The pairs inside
+$F$ satisfy \eqref{forced}. For $U$ omit the diagonal,
+costing at most one. The expected number with smaller
+endpoint below $\sqrt n$ is
+$O_C(n^{-1/4} L^2)$ by \eqref{sample}, since the other
+endpoint has sampling probability $O_C(L^{3/2}/\sqrt n)$.
+
+For larger endpoints take dyadic blocks $[Y,2Y)$ of
+the smaller one. The number of possible pairs is
+$O(G(n)Y/L^2)$ by \eqref{two}, and each survives sampling
+with probability $O_C(L^3/\sqrt{Yn})$. Summing the
+geometric series gives mean $O_C(G(n)L)$. The pair
+indicators are independent since the non-diagonal
+pairs are disjoint. By \eqref{exp} the probability of
+exceeding a large enough multiple of $G(n)L$ is
+summable in $n$.
+
+For the mixed count, the forced elements $y<n/2$ have
+sampled mates of total expected number
+\[
+     O_C\big((M+\sqrt n/L^3)L^{3/2}/\sqrt n\big).
+\]
+For $n/2\le y<n$ the partners come from a bounded
+number of stages $N\asymp n$, once $n>2M$. First
+partners cost at most one per stage. For further
+partners list the numbers $n-y$ in increasing order.
+
+\nextpage{The lower size bound}
+
+The first such term costs at most one. By spacing, the
+rest in one stage give an expected count
+\[
+   \ll_C \frac{L^{3/2}}{\sqrt{S_N}}
+              \sum_{i\le k_N}i^{-1/2}\ll_C 1 .
+\]
+Distinct forced summands have distinct possible sampled
+mates. The same exponential estimate gives $O_C(\log n)$
+mixed pairs almost surely for all large $n$. This proves
+the claimed upper bound, independently of which possible
+targets will be used.
+
+Fix a sample satisfying all these estimates and the
+simultaneous conclusions of Section 5. For any designations
+the upper bound on $B(X)$ follows from
+$B\subseteq F\cup U$. In a large dyadic interval the
+number of active sums is at most
+\begin{equation}\label{howmany}
+   B(H_N)+ k_N B(h_N)
+    \ll \sqrt{N/L_N}
+       +\frac{\sqrt N\sqrt{\log L_N}}{L_N^2}.
+\end{equation}
+This gives $O(\sqrt{X/\log X})$ active sums up to $X$.
+Every other sufficiently large even $n$ has the required
+lower bound in \eqref{counts} by Section 5. Counting
+all such pairs on $X/2\le n\le X$ yields
+\[
+                     B(X)^2\gg X\log X .
+\]
+The constants and threshold are uniform in the designations.
+For each active sum, the prescribed representation is unique.
+Since every such sum uses a prime, all large even integers
+have the stated coverage for $A_0$.
+
+\nextpage{All targets or a prescribed number}
+
+Designating all prospective targets proves the first
+assertion of Proposition~\ref{ambient}. In this case
+\eqref{howmany} counts exactly the active sums. By the
+lower bound on $B(H_N)$, the first term is
+$\gg\sqrt{N/L_N}$. Taking the last complete dyadic
+interval below $X$ gives the matching lower bound on
+uniquely represented sums. For any fixed $p\in B$ that
+interval also supplies at least $k_N$ distinct prime
+partners once $h_N\ge p$. This proves the count for
+each member in Section 1.
+
+For exact prescription keep all preliminary deletions
+unchanged. At stage $N$ we can determine membership in
+$B$ up to $H_N$ using only prior designations. Indeed
+the recursive rejection of any $x\le H_N$ would use
+a sum at most $2H_N<N$. The preliminary deletions in
+Section 4 are fixed before any designations, so create
+no dependence on future choices.
+
+Designate sums using only the first prime of the stage
+and the first $\min(d_j,B(H_N))$ retained elements.
+These sums are active. By the uniform lower size bound,
+we have $B(H_N)\gg\sqrt{2^j/j}$ and hence eventually
+$B(H_N)>d_j$. All other large
+even integers satisfy \eqref{counts}, so the required
+number of unique sums is exact. This proves the second
+assertion and completes the proof of the proposition.
+
+The same argument permits an adaptive choice of the
+designations from any of the partners, using the known
+part of $B$ through $H_N$. For large stages this includes
+the smaller range through $h_N$.

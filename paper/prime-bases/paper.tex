@@ -1,0 +1,113 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Prime partners for unique sums in sparse additive bases},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}ADDITIVE BASES \enspace / \enspace UNIQUE SUMS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\proj}{\Pi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.31}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\Fq}{\varphi}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\major}{\mathcal U}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\R/\Z}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Ltwo}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+
+\newcommand{\ord}{\mathcal R}
+\newcommand{\ex}{\mathcal E}
+\newcommand{\compSet}{\mathcal A}
+\newcommand{\pros}{\mathcal T}
+\newcommand{\nat}{\mathbb N}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\mask}{\mathbf 1}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+Prime partners for unique sums\\
+in sparse additive bases\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+We construct a set $B$ of odd primes and products of two
+distinct odd primes with $B(X)\asymp\sqrt{X\log X}$. Every
+sufficiently large even integer is a sum of two members,
+at least one of them prime. In every sufficiently large
+dyadic interval $(N,2N)$, one prime $q\in B$ gives a
+uniquely represented sum $p+q$ simultaneously for all
+$p\in B$ through $\eta N/\log^2 N$. A further
+$\lfloor\sqrt N/\log^3 N\rfloor$ primes each do this
+through $\log^2 N$. We control the number of representations
+of every remaining large even integer from both sides.
+
+A variant prescribes the exact number of unique sums in
+each large dyadic interval. We also give a conditional
+reduction for an all-prime set and two fully formalized
+thinning theorems for general sets. The sparse construction
+uses sieve bounds, independent sampling and a subsequent
+choice of which sums to protect. It relies on the sieve
+estimates in an explicit proof of Chen's theorem. The
+binary Goldbach conjecture remains open.
+
+\medskip
+{\small\sffamily\color{sea}
+\hyperref[sparse]{Main theorem, p.~\pageref*{sparse}}\quad
+\hyperref[prescribe]{Prescribed counts, p.~\pageref*{prescribe}}\quad
+\hyperref[onepair]{Prime case, p.~\pageref*{onepair}}\quad
+\hyperref[general]{General sets, p.~\pageref*{general}}}
+
+\head{1}{Unique representations with a shared partner}
+
+For $B\subseteq\nat=\{0,1,\dots\}$ write $B(X)=\#(B\cap[0,X])$.
+Let $r_B(n)$ count unordered pairs of members of $B$
+summing to $n$, including doubles. If $r_B(p+q)=1$,
+then deleting $p$ or $q$ destroys the sum.
+
+\input{Statements}
+\input{Sieve}
+\input{Partners}
+\input{Random}
+\input{Consequences}
+\input{Exceptional}
+\input{Thinning}
+\input{Verification}
+\end{document}

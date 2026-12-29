@@ -484,6 +484,20 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/c42b62fb3d1e6c4b4010218ce7687dee74e5f477/paper/prime-grids) · [GitHub push 57411741792](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `2ce2151a75ef31fac9d1e66997c38d1ac7ed8624c7a5ce070d9e8dd7b1ac9065`
 
+<a id="prime-bases"></a>
+
+### [Prime partners for unique sums in sparse additive bases](paper/prime-bases/README.md)
+
+[稀疏加法基中共用素数加数的唯一表示](paper/prime-bases/README.zh.md)
+
+The first draft and the [first public preprint](paper/prime-bases/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](paper/prime-bases/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](paper/prime-bases/paper.pdf) | 2026-12-30 | — | — | Theorems 1 and 2 construct sparse bases from primes and products of two primes with shared partners or prescribed counts of unique sums. Lean checks Theorem 7 and the qualitative reduction for primes in Theorem 6, under their stated assumptions.<br>定理 1、2 用素数与两个素数之积构造稀疏加法基，保证共用加数或精确指定唯一表示数量。Lean 按给定假设核验定理 7 和定理 6 的纯素数定性归约。 |
+
 <a id="prime-rows"></a>
 
 ### [Low-rank approximation of Goldbach rows](paper/prime-rows/README.md)

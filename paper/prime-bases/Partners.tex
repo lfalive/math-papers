@@ -1,0 +1,174 @@
+\newpage\head{4}{Choosing the prime partners}
+
+We prove Proposition~\ref{ambient}. Force every member
+of $A$ through a fixed large $M$ to be retained, and
+begin choosing prime partners at $j=K$, with $K$ very
+large compared with $M$. Size conditions are specified
+below. At stage $N=2^j$ choose one prime $q_{j,0}$
+and $k_N$ further primes $q_{j,i}$ in the following
+intervals, given in units of $N$.
+\[
+\begin{array}{c|cc}
+ j &q_{j,0}/N &q_{j,i}/N\ \ (i\ge1)\\
+\hline
+ \text{odd}&[1.020,1.025]&[1.260,1.265]\\
+ \text{even}&[1.060,1.065]&[1.340,1.345]
+\end{array}
+\]
+Let $F$ consist of the prefix and all these primes.
+The further primes must have pairwise distances exceeding
+$S_N=c_0\sqrt N L_N^2$, for a small absolute $c_0>0$.
+
+Call $q+p$ a possible target if $q$ is a partner just
+described and $1\le p\le H_N$ for the first prime of
+its stage or $1\le p\le h_N$ for a further prime.
+Here and below $K$ is sufficiently large that the
+interval separation, $H_N=o(N)$ and $h_N=o(S_N)$
+make these targets distinct for all choices of $(q,p)$.
+In particular $p<(q+p)/2$.
+
+We require that if $x,y\in F$ and $x+y=q+p$
+is a possible target, one of $x,y$ must equal $q$.
+This requirement applies to all the indicated $p$ even
+before selecting a subset of $A$.
+
+\nextpage{Avoiding competing forced representations}
+
+Terms from two distinct earlier stages have sum at most
+$1.345(1/2+1/4)N<1.020N$. The same conclusion holds
+for two terms from stages below $j-1$, or one earlier
+term and a prefix element. Two partners from stage $j-1$
+have sum divided by $N$ in either one of the opposite
+parity's intervals or the interval of their midpoints.
+These three intervals are separated by fixed gaps from
+both current intervals. Shifts of size $o(N)$ do not
+close the gaps. Any pair of current partners is too large,
+as is any later partner.
+
+Choose the first prime arbitrarily in its prescribed
+interval. All further primes exceed every current target
+using that first prime. Choose them successively.
+For a new further prime $z$, disallow
+\[
+ z=q_{j,0}+u-p,\qquad z=w+u-p,\qquad z=w+p-u
+\]
+for $1\le p\le h_N$, each prefix element or earlier-stage
+partner $u$, and each already chosen further prime $w$
+of this stage (the first exclusion needs no $w$).
+The last two exclusions address both orders of selection.
+This gives the required forced-pair property.
+
+We have $\sum_{2^i\le N,\ i\ge K}(1+k_{2^i})\ll k_N$
+by geometric summation, and $K$ may ensure $M\le k_N$.
+The exclusions remove $O(k_N^2 h_N)=O(N/L_N^4)$
+integers. Spacing removes at most $k_N(2S_N+1)$ more.
+By the prime number theorem, taking $c_0$ sufficiently
+small first, at every selection there remain at least
+$c_1 N/L_N$ available primes, with $c_1>0$ absolute.
+
+\nextpage{Multiplicity of the forced set}
+
+We can also arrange
+\begin{equation}\label{forced}
+ F(X)\ll M+\sqrt X/(\log X)^3,\quad
+                        r_F(n)=O(\log n)
+\end{equation}
+for large $X,n$. The first bound follows from the preceding
+geometric estimate. For the second, choose each further
+prime uniformly from those available given earlier
+choices. For fixed $n$ omit the diagonal and pairs using
+the prefix or a first prime, at a cost of $O(1+M+\log n)$
+pairs. A remaining pair is completed at its last
+selection, in a stage $N\asymp n$. Indeed the stages
+increase and the two members of a single stage have
+comparable sizes.
+
+There are $O(\sqrt n/(\log n)^3)$ such trials. At each
+trial at most that many integers would complete a pair
+with a previously chosen further prime. Conditional on
+any past the probability of success is
+$O((\sqrt n(\log n)^2)^{-1})$. Since one selection can
+complete at most one pair of sum $n$, a union bound over
+sets of $\lceil\log n\rceil$ trials gives probability
+at most
+\[
+           \big(O((\log n)^{-5})\big)^{\lceil\log n\rceil}.
+\]
+The conditional estimates multiply for any fixed list
+of trials by iterated expectation. These bounds are
+summable in $n$, so \eqref{forced} holds almost surely.
+
+Fix such an $F$ once and for all. The independent
+sampling in the rest of the proof is carried out with
+these primes held fixed.
+
+\nextpage{A rule for retaining summands}
+
+Let $U\subseteq A$ be a sample, still to be chosen.
+A possible target $t=q+p$ is \emph{prospective} if
+$p\in U\cup F$. We make a preliminary deletion from
+$U\cup F$. Delete $x$ if for a prospective $t=q+p$
+there is $y\in F$ with
+\[
+                  y\ge x>p,\qquad x+y=t.
+\]
+Such a $y$ cannot be $q$. By the forced-pair property
+no forced element is deleted. Call the elements left
+after these deletions available. These deletions are
+permanent, even for targets we subsequently do not
+designate.
+
+Designate any subfamily of the prospective targets.
+Decide membership of available elements in $B$ in
+increasing order. Retain $x$ unless some available
+$y\le x$ gives a designated target
+\[
+           x+y=q+p,\qquad x\ne q,\qquad p\in B .
+\]
+This is a recursion since $p<(x+y)/2\le x$. The test
+uses available $y$, without requiring $y\in B$. Call
+a designated target \emph{active} if $p\in B$.
+
+For $t=q+p$, every forced element at most $t$, other
+than $q$, is less than $q$ by the spacing and intervals
+chosen above. If a forced $x$ faced rejection it would
+therefore have $x<q$, giving $y>p$. That $y$ would
+already have been deleted using the forced $x$, a
+contradiction. Thus $F\subseteq B$. Every active target
+has just its prescribed representation, since the larger
+member of any representation in $B$ must equal $q$.
+
+\nextpage{Which competing sums matter?}
+
+Fix a large even $n$ and write $L=\log n$. For $a\le n$
+a preliminary deletion can involve a forced mate larger
+than $n$. We need a bound on the relevant stages, including
+future ones. A target from the first prime of a stage can
+delete $a$ only if $a\gg N$, since every possible competing
+forced mate is from an earlier stage or the prefix,
+and is at most $0.673N$. The same holds for a target from
+a further prime if the mate is from an earlier stage,
+the prefix, or the first prime of the current stage.
+
+Fix $C_0$ large enough that when $N>C_0 n$ the only
+possible mate for such a deletion is another further
+prime of the same stage. For each prospective $t=q+p$
+in that case the mate $y$ must satisfy
+\begin{equation}\label{future}
+    0<t-y\le n,\qquad y<q,\qquad S_N\le n .
+\end{equation}
+There are at most $1+n/S_N\le 2n/S_N$ possibilities for
+$y$. These stages satisfy $N\ll n^2$. Rejection in the
+increasing recursion can only use a target at most $2n$.
+
+For $N\le C_0n$ take a fixed $C_3$ so that the relevant
+targets and mates are all at most $C_3 n$. The following
+sufficient condition for an unordered pair $\{a,n-a\}$
+to survive whenever $n$ is inactive is independent of
+the designations. Both endpoints must be sampled and
+unforced, avoid the deletions in \eqref{future}, and
+have no mate in $U\cup F$ giving any prospective target
+other than $n$ at stages $N\le C_0 n$. Indeed a preliminary
+deletion involving $n$ itself would require the opposite
+endpoint to be forced. A later rejection using $n$
+would require activity.

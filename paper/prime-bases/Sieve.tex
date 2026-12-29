@@ -1,0 +1,134 @@
+\newpage\head{3}{Three upper sieve estimates}
+
+We have $A(X)\ll_\delta X/\log X$. Indeed, apart
+from $\le\sqrt X$ small elements, each $a\le X$ has
+at most $1/\delta$ prime factors counted with multiplicity
+and all are at least $X^{\delta/2}$. Fix all but the
+last, with product $d$. There are $O_\delta(X/(d\log X))$
+possibilities for the last prime by Chebyshev's bound.
+The reciprocal sum over primes in $[X^{\delta/2},X]$
+is $O_\delta(1)$ by partial summation, which proves the
+claim. Also $1\le G(m)\ll\log\log(3m)$ by Mertens'
+product theorem up to $\log m$ and the bound
+$O(\log m/\log\log m)$ on the number of larger prime
+divisors.
+
+\begin{lem}\label{sieve}
+Put $L=\log n$ and let $P,Y$ be between $\sqrt n/2$
+and $C_0n$ for any fixed $C_0>1$. Count only points
+at which all the displayed forms belong to $A$ and
+have value at least $\sqrt n$. The variables $p,v$
+range over integers in $[P,2P)$ and $[Y,2Y)$
+respectively. For integer $q$ and positive $t\ne n$
+the following upper bounds hold uniformly.
+\begin{align}
+  v,\ n-v &\qquad\ll G(n)Y/L^2, \label{two}\\
+  v,\ t-v,\ n-t+v &\qquad\ll
+                    G(n)G(t)G(|t-n|)Y/L^3, \label{three}\\
+  p,\ v,\ q+p-v,\ n-q-p+v
+        &\qquad\ll G(n)PY/L^4. \label{four}
+\end{align}
+In the first two lines only $v$ varies.
+\end{lem}
+
+\nextpage{Local densities}
+
+For a prime $\ell\ge5$ write $g(\ell)$ for the fraction
+of points modulo $\ell$ at which at least one form
+vanishes. In \eqref{two} the excluded residues are
+$0,n$. In \eqref{three} they are $0,t,t-n$, with
+pairwise differences up to sign $t,t-n,n$. In
+\eqref{four} the excluded lines $p=0,v=0$ have distinct
+directions from each other and from the last two lines.
+Those last two lines are parallel, and coincide precisely
+when $\ell\mid n$. Therefore
+\[
+      g(\ell)=\kappa_\ell/\ell+O(\ell^{-2}),\qquad
+      \kappa_\ell=4-\indicator_{\ell\mid n}
+                      \quad\text{for the four forms},
+\]
+independently of the intercept $q$ in the error bound.
+In each case $0<g(\ell)<1$.
+
+Take $R=n^\alpha$, $0<\alpha<\min(1/100,\delta/4)$,
+$z_0=R^\xi$ with $0<\xi<1$ sufficiently small and
+absolute. Sieve by primes $5\le\ell<z_0$. Each point
+under consideration avoids all the excluded sets since
+its form values have least prime factor at least
+$n^{\delta/2}$. Extend $g$ multiplicatively to squarefree
+products of the sieving primes. The count in all the
+excluded sets at primes dividing $d$ is
+\[
+\begin{cases}
+       Yg(d)+O(dg(d)) & \text{in one variable},\\
+       PYg(d)+O(g(d)(d(P+Y)+d^2)) & \text{in two}.
+\end{cases}
+\]
+Indeed the numbers of residue classes are $dg(d)$
+and $d^2g(d)$, respectively.
+
+\nextpage{The square weights}
+
+For completeness use the standard Selberg upper-bound
+argument \cite{hr}. Let $\mathcal D$ contain the squarefree
+products of the sieving primes at most $R$, including 1.
+Set
+\[
+ h(d)=\prod_{\ell\mid d}\frac{g(\ell)}{1-g(\ell)},
+ \quad J=\sum_{m\in\mathcal D}h(m),\quad
+ \lambda_d=\frac{\mu(d)}{Jg(d)}
+                \sum_{\substack{m\in\mathcal D\\d\mid m}} h(m).
+\]
+Then $\lambda_1=1$ and $|\lambda_d|\le1/g(d)\le d^2$.
+At each point square the sum of $\lambda_d$ over $d$
+for which the point is in the excluded sets at all
+$\ell\mid d$. This is 1 on surviving points and always
+nonnegative. The main coefficient after summation is
+\[
+ \sum_{d,e\in\mathcal D}\lambda_d\lambda_e g([d,e])
+   =\sum_{m\in\mathcal D}\frac1{h(m)}
+      \left(\sum_{\substack{d\in\mathcal D\\m\mid d}}
+             \lambda_d g(d)\right)^2
+   =\frac1J ,
+\]
+where $[d,e]$ denotes the least common multiple. For
+the first identity use $1/g((d,e))=\sum_{m\mid(d,e)}1/h(m)$.
+For the second interchange the divisor sums to obtain
+$\mu(m)h(m)/J$ in the parentheses.
+
+As $[d,e]\le R^2$, the total remainder is
+$O(R^8)$ in one variable and $O(R^{10}(P+Y))$
+in two variables. These are $o(Y/L^3)$ and
+$o(PY/L^4)$, respectively.
+
+\nextpage{Completing the products}
+
+Under the probability measure proportional to $h$ on
+\emph{all} squarefree products of the sieving primes,
+the events $\ell\mid d$ are independent with probabilities
+$g(\ell)$. Thus
+\[
+    \E\log d=\sum_{5\le\ell<z_0} g(\ell)\log\ell
+                               \ll\log z_0.
+\]
+Choose $\xi$ so that this is at most $(\log R)/2$.
+By Markov's inequality
+\[
+    J\ge\tfrac12\prod_{5\le\ell<z_0}(1-g(\ell))^{-1}.
+\]
+If there are $s$ forms, the factor $1-g(\ell)$ is
+$(1-1/\ell)^s$ times $1+O(\ell^{-2})$ at primes
+with no coincident lines or residues. At a prime with
+one coincidence the last factor becomes
+$1+1/\ell+O(\ell^{-2})$. This is bounded by
+$(1+1/(\ell-2))(1+O(\ell^{-2}))$. When all three
+residues in \eqref{three} coincide the coefficient of
+$1/\ell$ rises to 2, and the prime divides each of
+the three differences, giving more than enough.
+
+Multiplication and Mertens' estimate now give
+\eqref{two}--\eqref{four}, since $\log z_0\asymp L$.
+In particular the four-form estimate has only the
+single factor $G(n)$, even when a choice of $q$ increases
+the number of triple intersections. This uniformity will
+be used to treat a long initial segment of partners.

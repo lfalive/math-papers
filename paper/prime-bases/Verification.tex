@@ -1,0 +1,118 @@
+\newpage\head{9}{What has been checked in Lean}
+
+The proof modules in \texttt{checks} use Lean 4.36.0
+and Mathlib. Theorem~\ref{qual} has two independent
+formal entry points, \texttt{RecurrentBasis.thin} and
+\texttt{RecurrentBasis.Wide.thin}. They include the
+partner schedules, the choice of a subset, the finite
+cube estimates, compactness and preservation of the
+even sumset. The growth hypotheses are expressed
+using eventual lower bounds by every integer multiple
+of $b(n)+4$ or $(b(n)+6)^2$, respectively.
+These are equivalent to the stated limits.
+
+There is also a formal proof of the qualitative part
+of Theorem~\ref{onepair}. It is independent of the
+probabilistic construction. In the namespace
+\texttt{RecurrentBasis.Repair}, \texttt{prime\_joint} takes
+the exceptional count and the one-pair condition as
+hypotheses. It yields preservation of all odd-prime sums,
+an arbitrary finite prefix, asymptotic coverage and
+shared partners in $[N,3N/2]$ for each fixed initial
+segment in every sufficiently large band. It gives no
+size estimate for the retained set or power range of
+simultaneous small partners.
+
+The formal proof forces a set $D$ of endpoints of the
+exceptional pairs. Since $D(X)\ll X^{\theta/\lambda}$
+with $\theta/\lambda<1/2$, the partner exclusions with
+separation $2^{\lfloor j/2\rfloor}$ leave enough choices
+by the prime number theorem in Mathlib. For a row $n$
+only forced terms up to $4(n+1)^2$ need to be considered.
+Their count grows with an exponent strictly below one.
+The resulting losses and incidences can be absorbed in
+the supply on the regular rows using the finite-cube
+method of Section 8.
+
+\nextpage{Boundaries of the verification}
+
+The module \texttt{RepairOrdered} checks the conversion
+from an ordered dyadic hypothesis to an unordered cumulative
+one with halved threshold. Its theorem \texttt{sum\_weak}
+allows an arbitrarily small positive increase in the
+exception exponent, sufficient for the strict inequalities
+in Section 7. It assumes the dyadic estimate. None of
+these modules imports the external exceptional-set proof.
+
+All 27 modules were compiled in a fresh output directory
+against Mathlib and replayed individually. The 46 axiom
+reports use only the standard axioms of propositional
+extensionality, classical choice and the quotient
+construction. Reproduction commands are supplied with
+the source.
+
+The sieve bounds, the use of Chen's theorem, the
+probabilistic construction, the multiplicity and size
+estimates and the prescription of exact counts are
+arguments on paper. The following rational and integer
+cross-checks in \texttt{checks/Exact.py} are separate
+from the Lean proofs.
+\begin{itemize}
+ \item 441 tests of the two-bit coupling recombine the
+       conditional laws and recover the product law.
+ \item 2,700 four-form tests check the coincident-line
+       counts and the diagonalization of the sieve weights
+       on small divisor sets.
+ \item 61,440 finite choices of sample and designations
+       check preservation of forced terms and uniqueness
+       at every active target. The preliminary deletion is
+       held fixed across the designations for each sample.
+\end{itemize}
+
+\newpage
+\begingroup
+\small
+\renewcommand{\refname}{\color{ink}References}
+\phantomsection\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{99}
+\bibitem{bjs} M. Bordignon, D. R. Johnston and V. Starichkova,
+\href{https://doi.org/10.1142/S1793042125501192}{An explicit
+version of Chen's theorem and the linear sieve}.
+Int. J. Number Theory 21 (2025), 2497--2572.
+Our numbering follows
+\href{https://arxiv.org/pdf/2207.09452v6#page=35}{arXiv:2207.09452v6,
+Section 5}, in particular Lemma 37, and
+\href{https://arxiv.org/pdf/2207.09452v6#page=62}{Section 9}.
+\bibitem{strong} S.-Q. Chen,
+\href{https://arxiv.org/pdf/2609.38865v1#page=1}{On a problem
+of Nathanson related to strongly minimal asymptotic bases
+of order $h$}. Preprint, arXiv:2609.38865v1 (2026).
+\bibitem{droll} A. D. Droll,
+\href{https://hexagonmath.org/pdf/2611.01394v1#page=3}{Goldbach's
+conjecture holds for all but $O(X^{0.129})$ even numbers
+up to $X$}. Preprint, Hexagon 2611.01394v1 (2026),
+Theorem 1.3. The numerical hypothesis used here is
+the separate estimate for few representations.
+\bibitem{few} \emph{Goldbach frontier}.
+\href{https://github.com/2batsloverandomartifactromps-dotcom/goldbach-frontier/blob/b9a1090c996159da138958e0939535a836e49d63/lean/Goldbach/FewPairsDS4.lean#L90}{\texttt{FewPairsDS4.lean}, lines 90--96}.
+Public Lean statement at revision \texttt{b9a1090c9961},
+with parameter \texttt{DirichletLZerosOnLine}.
+\bibitem{en} P. Erd\H{o}s and M. B. Nathanson,
+\href{https://doi.org/10.1007/BFb0062704}{Systems of distinct
+representatives and minimal bases in additive number theory}.
+Number Theory, Carbondale 1979, Lecture Notes in Mathematics
+751, Springer (1979), 89--107.
+\href{https://www.theoryofnumbers.com/melnathanson/pdfs/nath1979-38.pdf#page=9}{Theorems 1 and 2} and
+\href{https://www.theoryofnumbers.com/melnathanson/pdfs/nath1979-38.pdf#page=13}{Theorem 5}.
+\bibitem{fang} J.-H. Fang,
+\href{https://doi.org/10.1016/j.jnt.2026.02.012}{On minimal
+asymptotic bases}. J. Number Theory 287 (2026), 16--30.
+\bibitem{hr} H. Halberstam and H.-E. Richert,
+\emph{Sieve Methods}. London Mathematical Society Monographs 4,
+Academic Press (1974).
+\end{thebibliography}
+\endgroup
+
+\textbf{Preparation.} The author used OpenAI Codex for
+mathematical development, writing, code and verification.
+This research preprint has not been peer reviewed.

@@ -1,0 +1,40 @@
+\newpage
+\head{15}{Verification}
+\label{verify}
+The accompanying Lean files address the following parts
+of the argument. They use Mathlib and Lean 4.36.0. The
+Gowers norm inputs, restriction estimates, analytic
+parameter choices and the prime theorems are paper proofs.
+
+\textbf{Row estimates.} \texttt{MidFiber.lean} proves
+the finite fourth moment identity and inequality for
+real functions and bounds exceptional rows for the
+same pair of input functions. The file
+\texttt{MidMixing.lean} treats the equal-group triple
+average with a supremum saving and $5/2$ moments.
+The change of lattice in (6) is additional paper reasoning.
+
+\textbf{Pruning.} \texttt{MidPrune.lean} treats cuts
+and finite chains. \texttt{MidForest.lean} selects
+surviving subsets simultaneously by decreasing iteration.
+One applies its mass test with threshold $\mu/D_n$ at
+vertex $n$ and rounds the required degrees down, using
+a common lower bound from (9) in each child row.
+
+\textbf{Selection.} \texttt{MidAffine.lean} verifies
+the affine comparison bound and preservation of the Sidon
+property. \texttt{MidWindows.lean} and \texttt{MidOnline.lean}
+establish simultaneous control in all windows under
+a supply hypothesis. \texttt{MidReserve.lean} proves the
+auxiliary row argument, including exact reservation for
+all subsets. The theorem \texttt{joint\_reserved} in
+\texttt{MidThread.lean} combines abstract cut, size and
+budget hypotheses for a countable forest with this
+selection, allowing exclusions based on earlier choices.
+
+The sieve weights and the passage to all rows are
+paper arguments with a separate integer calculation.
+The independent script \texttt{checks/Exact.py} verifies
+the five-row example by a sieve and tests all subsets
+for reservation. The example carries no information
+about the effective starting point.

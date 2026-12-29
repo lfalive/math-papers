@@ -1,0 +1,104 @@
+\newpage
+\head{14}{A short interval criterion}
+\label{criterion}
+The following conditional form separates the required
+arithmetic estimate from the mixing argument. It keeps
+the weights of Section 10 fixed during subdivision.
+
+\begin{prop}\label{crit}
+Take $0<\Delta<1/20$, $1/20<a<b<1/3-\Delta$,
+$5b>1$, $a+4b>1$. In $\mathcal L_F$ use levels
+$D_p=X^{v_p}$ for the first two terms, with $D_p/l$
+at a mark, and $D_x=X^{v_x}$ for the switched term.
+Assume
+\[
+ 2a<v_p,\quad b<v_p,\quad
+ 0<v_p,v_x\le1/2-\Delta .
+\]
+Suppose (13) holds with some fixed positive coefficient
+in place of $.007$ for every fixed power of the logarithm
+bounding $F$, uniformly on all intervals $J$ of length
+at least $X^{1-\Delta}$ with $p,X-p$ bounded below by
+fixed positive multiples of $X$.
+Then Theorem~\ref{allrows} holds with roughness exponent
+$a$, the intervals and rescaled budgets of
+Theorem~\ref{thmforest}, and any
+$1-\Delta/2<\theta\le1$. For $\theta<1$ the prime part
+uses (11).
+\end{prop}
+
+Write $Y=X^\theta$, $z=Y/X$, $Z=Y^2/X$. We explain the
+modifications to the proof. On intervals of size
+$\asymp Y$ the absolute sum of $\mathcal L_F$ is
+$O(YL^3)$. Indeed for the divisor bound by $\tau_4$
+designate a largest factor. The product of the other
+three is $\ll X^{3/4}$, so counting the last factor costs
+$O(Y/(uvw)+1)$ for three given factors $u,v,w$.
+The pointwise corrections of Section 10 are negligible
+since $1-a<\theta$.
+
+\nextpage{Short sums after Cauchy--Schwarz}
+
+Replace $X$ in the minor-arc distance threshold of
+Section 11 by $Z$, seeking a bound $O_A(YL^{-A})$
+in (15). Estimate (16) needs only $U^2RH\asymp Z$
+with this threshold. In the first type use $Y/r$ in
+place of $X/r$ and allow the outer variable up to
+$\sqrt X$. Then $r\ll X^{1-\Delta}$ is smaller than $Y$
+by a power. A return within $L^{O(1)}/Y$ suffices.
+
+In the second type take $M\ge K$, $U\ll KX^{-\Delta}$
+and $UV^2\ll MX^{-\Delta}$. The common variable $m$
+forces $|n_1-n_2|\ll z K$, so $|k|\ll zK/(Ug)$.
+The interval of $m$ has length $O(zM)$. Thus use
+\[
+ H=zM/(UV^2),\qquad R=zV^2K/U,\qquad U^2RH\asymp Z.
+\]
+Here $H,R$ exceed a fixed power of $X$. The
+diagonal costs at most $L^{O(1)}Y^2 U/(zK)$, saving
+a power. For nonzero $k$ the trivial bound per pair
+of $v$'s and $u$ becomes $O(zKH/U)$. Hence the pairs
+with $g>L^J$ contribute $O(Y^2L^{O(1)-J})$ in the square.
+For $g\le L^J$ apply (16) as before. The scale after
+including outer factors is $MUK\cdot URH\asymp Y^2$.
+
+Take both Vaughan cutoffs equal to $X^{1/3}$. When a
+first-type outer variable exceeds $\sqrt X$, treat it
+by the second type. Both lengths are then $\gg X^{1/3}$
+as they are in the original second type. In the switched
+term both are $\gg X^b$.
+
+\nextpage{Testing before subdivision}
+
+For the appropriate level $D_p$ or $D_x$ use
+$U_*=\min(D,KX^{-\Delta})$ and $V_*=D/U_*$.
+Then $U_*V_*^2\ll MX^{-\Delta}$.
+The unmarked weights obey (14), the lower weight using
+$2a<v_p$. A marked prime $l$ may have $l^2>D_p$,
+but $l$ fits in $U_*$ since $K\gg X^{1/3}$ on that
+branch. Insert $l$ first, then use (14) for the upper
+weight at level $D_p/l$ with capacities $U_*/l,V_*$.
+
+Subdivide an interval of length $\asymp Y$ into pieces
+of length $\asymp Z/L^{B+100}$. These are long enough
+for the hypothesis since $2\theta-1>1-\Delta$.
+The major variations and the minor means are again
+$O_C(L^{-100})$. In applying (15), first combine the
+pieces for each minor frequency in each class.
+The sieve weights are identical throughout, so this
+takes only one estimate on the whole interval for each
+frequency and class. Only the errors from variation and
+mean subtraction are summed over pieces, using the
+absolute sum bound. Rounding class sizes now has relative
+cost $O(F L^{B+100}/Z)$. This proves (12) with $Y$
+in place of $X$ in the mass condition and numerator.
+
+Enlarge $I_n$ on both sides by a small fixed multiple
+of $Y_n$ for the exceptional midpoint weight. For the
+good weights delete the possible point $p=n$, changing
+each mean and transform by $X^{o(1)}/Y$. The supports
+still satisfy the concavity condition, and the fixed
+small translation in (18) fits the enlargement.
+The coefficient bound $J^2$ in the enveloping sieve
+still suffices since $2\theta>1$, and $J^{1/20}<X^a$.
+All remaining steps of Section 13 apply.

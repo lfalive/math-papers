@@ -413,3 +413,8 @@ roots = [
   "SymbolBlocks", "SymbolChoice", "SymbolInsertion", "SymbolMask", "SymbolShifts",
   "FanTriangle", "FanMultiplier", "FanEdges", "FanColor", "FanOdd"
 ]
+
+[[lean_lib]]
+name = "PrimeMidpoints"
+srcDir = "paper/prime-midpoints/checks"
+roots = ["MidThread"]

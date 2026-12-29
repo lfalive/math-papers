@@ -1,0 +1,206 @@
+\newpage
+\head{3}{Fourier control in one row}
+\label{fibre}
+We first prove the forest theorem for $\theta=1$.
+In Sections 4--7 we use a statement that also makes sense for
+$\theta<1$. Section 8 proves it for that range.
+
+Write $e(t)=\exp(2\pi i t)$. In the cyclic group $\Z/J$
+use the Fourier transform $\widehat F(r)=\EE_x F(x)e(-rx/J)$.
+Write $\dist{x}$ for the distance of $x$ to the nearest integer.
+Group averages use probability measure, and sums over
+frequencies use counting measure. Write
+$\Delta_a F(x)=F(x)\overline{F(x+a)}$ and
+\[
+ \|F\|_{U^3}^8=\EE_{a,b}\left|\EE_x\Delta_a\Delta_b F(x)\right|^2.
+\]
+
+\begin{lem}[Fourth moment on a sum]\label{slice}
+For $F_t(x)=f(x)h(t-x)$ on $\Z/J$,
+\[
+ \EE_t\sum_r|\widehat F_t(r)|^4
+ \le \|f\|_{U^3}^4\|h\|_{U^3}^4.
+\]
+\end{lem}
+\begin{proof}
+By orthogonality the left side is
+$\EE_{t,x,a,b}\Delta_a\Delta_b F_t(x)$. Write $y=t-x$.
+For fixed $a,b$, the averages over $x$ and $y$ separate.
+This gives
+\[
+ \EE_{a,b}
+ \left(\EE_x\Delta_a\Delta_b f(x)\right)
+ \left(\EE_y\Delta_{-a}\Delta_{-b}h(y)\right).
+\]
+Apply Cauchy--Schwarz. The same proof applies to translated
+sequences placed on a common cyclic group.
+\end{proof}
+
+\nextpage{Two models for the primes}
+For a dyadic block $N\le n<2N$ let $\ell=\log N$,
+$K=8N$ and $Q=\exp((\log K)^{1/10})$. Write
+\[
+ P=\prod_{p<Q}p,\quad
+ \Lambda_Q(x)=\frac P{\varphi(P)}\indicator_{(x,P)=1}.
+\]
+We reserve $\Lambda$ for the von Mangoldt function. In the
+presence of a level-$Q$ Siegel zero $\beta$ with primitive
+real character $\chi$ of conductor $q\le Q$, put
+$\Lambda_*=\Lambda_Q(1-\chi(x)x^{\beta-1})$. Otherwise
+$\Lambda_*=\Lambda_Q$. We use the definition and convention
+of \cite[pp.~6--7]{leng}. The estimates in Theorem 1(2) and
+Theorem 2 there imply, for some $c_0,c_1>0$,
+\begin{align*}
+ \|\Lambda-\Lambda_*\|_{U^3[K]}&\ll\exp(-\ell^{c_0}),\\
+ \|\Lambda_*-\Lambda_Q\|_{U^3[K]}&\ll q^{-c_1}
+                    \ll_A\ell^{-A}.
+\end{align*}
+The second estimate is needed only when there is a zero.
+We have reduced $c_0$ to absorb absolute constants in the
+exponent. The interval norm divides the integer norm after
+extension by zero by the norm of the interval indicator.
+On embedding the sequences in $\Z/(16K)$ there is no wrap
+in an additive cube, and normalization costs a bounded factor.
+
+We also use $1-\beta\gg q^{-2}$. Indeed, Siegel's estimate
+$L(1,\chi)\gg_\eta q^{-\eta}$ for any fixed $\eta>0$ suffices.
+Summation by parts and $|\sum_{n\le u}\chi(n)|\le q$ give
+$|L'(\sigma,\chi)|\ll q$ for $1/2\le\sigma\le1$.
+These estimates already cover the required range.
+
+\nextpage{Choosing the error scale}
+
+In II choose a small constant $\tau>0$ with
+\[
+ 20\tau<\min(c_0,\eps,1/10),\qquad T=\ell^{2\tau}.
+\]
+Write $g(x)=\Lambda_Q(x)b(x)$. We use three cases.
+\begin{enumerate}
+\item In I let $b=1$ and $D=\ell^{-100}$.
+Here $\|\Lambda-g\|_{U^3[K]}\ll_A\ell^{-A}$ for every $A$.
+\item In II with no exceptional character or $q>\exp T$,
+take $b=1$, $D=\exp(-\eta T)$ with
+$0<\eta<\min(c_1/100,1/10000)$. The norm is
+$O(\exp(-c_1 T))$ after decreasing $c_1$ if necessary.
+\item In II with $q\le\exp T$, take
+$b(x)=1-\chi(x)x^{\beta-1}$ and $D=\exp(-T^{3/2})$.
+The bound for the norm is $O(\exp(-\ell^{c_0}))$.
+On any fixed proportional interval inside $[1,K]$,
+\[
+ e^{-3T}\le b(x)\le 2 .
+\]
+For the lower bound use $1-\beta\gg q^{-2}$ and
+$1-e^{-u}\gg\min(u,1)$ for $u\ge0$.
+\end{enumerate}
+Here $D$ without argument denotes an error scale.
+The window length is always written with its argument.
+Block parameters at an index $n$ are those of its own
+dyadic block, even on edges between blocks.
+
+The model and $\Lambda$ have suprema $\ell^{O(1)}$
+by Mertens' theorem. We will use the strong norm bound
+in the third case to pay for a sum over residue classes
+modulo the conductor.
+
+\nextpage{An exceptional set before any choices}
+
+On the interval $[1,K]$ extend all functions by zero. For
+$t=2n$ form the row error
+\[
+ R_n(x)=\Lambda(x)\Lambda(2n-x)-g(x)g(2n-x).
+\]
+Apply Lemma~\ref{slice} on $J=16K$ with
+$(f,h)=(\Lambda-g,\Lambda)$ and $(g,\Lambda-g)$.
+The supremum bound for the other factor controls its
+$U^3$ norm. Each row with $\max_r|\widehat R_n(r)|>D^{10}$
+contributes more than $D^{40}$ to the fourth moment sum.
+The indices $2n$ are distinct modulo $J$. Thus at most
+\[
+ O\left(N\ell^{O(1)}D^{-40}\|\Lambda-g\|_{U^3[K]}^4\right)
+\]
+rows fail the Fourier test. Put just these rows and finitely
+many small ones in $\B$. In I this costs $O_A(N\ell^{-A})$
+for all $A$. In II the bound is $O(N\exp(-c'T))$ for an
+absolute $c'>0$. Two adjacent dyadic blocks suffice for
+an arbitrary interval $[X,2X]$.
+
+On every remaining row we have, simultaneously over real
+$\xi$, subintervals $I$ and progressions $x\equiv a\bmod u$,
+\[
+ \left|\sum_{\substack{x\in I\\ x\equiv a\bmod u}}
+ R_n(x)e(\xi x)\right|\ll N(\log N)D^{10}.                 \tag{1}
+\]
+In fact the discrete Fourier coefficients of
+$\indicator_I(x)e(\xi x)$ have absolute sum $O(\log J)$
+by the geometric sum bound and harmonic summation.
+Averaging phases for a residue class costs no further
+factor. There is no union bound over the progressions.
+
+\nextpage{Normalizing on a progression}
+For II set $w_n=\lfloor(\log n)^\tau\rfloor$. In I take
+$w_n=w$ for a sufficiently large fixed $w$. Put
+\[
+ W_n=12\prod_{5\le p\le w_n}p .
+\]
+A row may serve as an endpoint or as a midpoint. In either
+role fix $A\in\Z$ and a step $U$ such that
+\[
+ \gcd(A(2n-A),U)=1,\qquad
+ U\in\{W_n\}\cup\{W_j/2:n/2\le j\le n\}.
+\]
+All such $U$ are $n^{o(1)}$ and have logarithm
+$O(1+(\log n)^\tau)$ in II. Each is divisible by $2$, $3$,
+and every prime below $w_n-1$ for large $n$.
+
+Put $x=A+Ui$ with $|A-\lambda n|\le Y_n$. Take a cyclic
+group of length $L$ with $64 Y_n\le UL\le 512 Y_n$ and
+use centered representatives for $i$. Choose a fixed smooth
+$0\le\psi\le1$ equal to one on $[0,\rho]$, supported in
+$(-v,\rho+v)$ for sufficiently small $v>0$. Write
+\[
+ I(i)=\psi((x-\lambda n)/Y_n),\qquad
+ \nu_p=\#\{0,2n\}\pmod p .
+\]
+Here $\nu_p$ counts distinct residues. The support stays
+inside $|i|<L/8$. Both $x$ and $2n-x$ there are of size
+$n$, bounded below by a fixed positive multiple of $n$.
+All weights below are zero off this support.
+
+\nextpage{The two weights}
+Define
+\begin{align*}
+ S_{n,U}&=\prod_{p<Q}(1-1/p)^{-2}
+       \prod_{\substack{p<Q\\p\nmid U}}(1-\nu_p/p),\\
+ v(i)&=I(i)\Lambda_Q(x)\Lambda_Q(2n-x)/S_{n,U},\\
+ u(i)&=\frac{I(i)\log x\log(2n-x)}
+       {S_{n,U}b(x)b(2n-x)}
+       \indicator_{x,\,2n-x\ \mathrm{prime}} .
+\end{align*}
+We have $S_{n,U}\gg1$ since $2\mid U$ and
+$\prod_{p>2}(1-(p-1)^{-2})>0$.
+
+For every good row the following bounds are uniform:
+\[
+ \|\widehat{u-v}\|_\infty\le D,\qquad
+ 0\le u\le H_n,\quad
+ H_n=C(\log n)^2
+ \begin{cases}
+  1 & \text{I},\\
+  e^{6T}&\text{II}.
+ \end{cases}                                           \tag{2}
+\]
+In case 2 above one can take $C(\log n)^2$ as well.
+In particular $D^{1/8}\sup u=o(1)$ in all cases.
+
+To prove (2), first replace the prime weights by the product
+of the two $\Lambda$'s. The change costs at most
+$n^{1/2+o(1)}/Y_n$ on normalization, also negligible for
+$\theta>5/8$. Apply (1) with the progression and the real
+frequency induced by $i=(x-A)/U$. In case 3 split the
+progression into at most $q$ classes modulo $\operatorname{lcm}(U,q)$.
+On each class both factors of $1/(b(x)b(2n-x))$ are
+monotone, bounded by $e^{3T}$. Partial summation with $I$
+therefore costs $O(e^{6T})$ per class. Dividing by $L$
+costs a further factor $O(U)$ relative to (1).
+The product $O(Ue^{7T}\ell D^{10})$ is at most $D$.
+In cases 1 and 2 the corresponding error is $O(U\ell D^{10})$.

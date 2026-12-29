@@ -1,0 +1,173 @@
+\newpage
+\head{11}{Linear twists of the signed sieve}
+Call $\xi$ minor at level $B$ if
+\[
+ \dist{a\xi}>L^B/X\qquad(1\le a\le L^B).
+\]
+We show that for any $A>0$ and level sufficiently large
+in terms of $A$,
+\[
+ \sum_{p\in J}\mathcal L_F(p)e(\xi p)\ll_A XL^{-A}
+                                                              \tag{15}
+\]
+for any subinterval $J$ of $I$. The weights depend on $F$
+only through the excluded primes. We use the Cauchy step
+of the type in \cite[Proposition~6.6]{shao}, giving details
+to allow the residue $X$ to vary with the scale.
+
+\textbf{Returns of a linear sequence.}
+Suppose $R\gg X^\sigma$ and at least $R/L^C$ integers
+$1\le r\le R$ have $\dist{\alpha r+\gamma}\le\Delta$
+where $\Delta\le X^{-\sigma}$ and $\sigma>0$ is fixed.
+Then some $a\le L^{O_C(1)}$ satisfies
+$\dist{a\alpha}\le L^{O_C(1)}\Delta/R$.
+Indeed two good points have a positive difference
+$a\le2L^C$, so $v=\dist{a\alpha}\le2\Delta$.
+All good points satisfy $\dist{\pm vr+a\gamma}\le a\Delta$.
+If $v>0$ their number is
+\[
+ \ll(1+vR)(1+a\Delta/v).
+\]
+Count the integer bands and the points in each band.
+Except for the term $O(a\Delta/v)$ the bound is
+$o(R/L^C)$, which proves the assertion. This also works
+for $R$ above a sufficiently high power of $L$ depending
+on $C$. The assertion for $v=0$ is immediate.
+
+\nextpage{Quadratic returns}
+
+If at least $U/L^C$ integers $U\le u<2U$ satisfy
+$\dist{\alpha u^2}\le\Delta\le X^{-\sigma}$, some
+$b\le L^{O_C(1)}$ satisfies
+$\dist{b\alpha}\le L^{O_C(1)}\Delta/U^2$.
+For $U$ at most a sufficiently large power of $L$
+use the square of any good point. Otherwise a gap
+$h\le4L^C$ occurs between $U/L^{O_C(1)}$ pairs.
+For the corresponding $u$ we have
+$\dist{2h\alpha u+h^2\alpha}\le2\Delta$.
+Linear returns give $v=\dist{b\alpha}\le L^{O_C(1)}\Delta/U$
+for a suitable positive integer $b\le L^{O_C(1)}$.
+If $v>0$, the number with $\dist{v u^2}\le b\Delta$
+is at most
+\[
+ O((1+vU^2)(1+b\Delta/(vU))).
+\]
+Only the term $O(b\Delta/(vU))$ can account for the
+required number, proving the claim.
+
+Consequently, if $U\ge1$, $R,H\ge X^\sigma$ and
+$U^2RH\asymp X$, then on sufficiently minor frequencies
+\[
+ \sum_{u\asymp U}\sum_{1\le r\ll R}
+ \min(H,\dist{\xi u^2r}^{-1})\ll_A URH L^{-A}.           \tag{16}
+\]
+Otherwise a proportion $L^{-O_A(1)}$ of the $u$ have
+at least $R/L^{O_A(1)}$ returns within $L^{O_A(1)}/H$.
+Apply linear returns in $r$, fix a common multiplier by
+pigeonholing, then use quadratic returns in $u$ to
+contradict minor-arc membership. Inserting a fixed power
+of the divisor function of $r$ costs only logarithms by
+Cauchy--Schwarz, the bound by $H$ and
+$\tau(r)^j\le\tau_{2^j}(r)$.
+
+\nextpage{Two bilinear estimates}
+
+The first type of sum has $mn\in J$, $mn\equiv X\bmod d$,
+$d\le D$, $(X,d)=1$, $m\sim M\le X^{1/2-\eta/2}$.
+Here $\sim M$ denotes a dyadic block. The weight on $n$
+is one or $\log n$, and the other coefficients are bounded
+by fixed logarithmic and divisor powers. Sum the phase
+$e(\xi mn)$ over $n$ first. Since $(m,d)=1$ for a solution,
+grouping $r=md$ bounds the total by
+\[
+ \ll L^C\sum_{r\ll MD}\tau(r)^C
+        \min(X/r,\dist{\xi r}^{-1}).
+\]
+For $r$ below a large logarithmic power use the minor
+condition directly. Above that use the linear return
+argument on each dyadic block with $H$ comparable to
+$X/r\gg X^\eta$. This saves any prescribed power of $L$.
+
+For the second type let $m\sim M,n\sim K$, $MK\asymp X$,
+$M,K\ge X^\sigma$. Take $u\sim U,v\sim V$, $(u,v)=1$,
+$(uv,X)=1$, and suppose
+\[
+ U\ll K X^{-\sigma'},\qquad UV^2\ll M X^{-\sigma'}
+\]
+for fixed $\sigma'>0$. We claim for $|\lambda_{u,v}|\le1$
+that
+\[
+ \sum_{u,v}\lambda_{u,v}
+ \sum_{\substack{m,n\\mn\in J\\mn\equiv X\bmod uv}}
+       a_m b_n e(\xi mn)\ll_A XL^{-A},                   \tag{17}
+\]
+provided $\sum|a_m|^2\ll ML^C$, $\sum|b_n|^2\ll KL^C$.
+Either variable $u$ or $v$ can also be fixed to one.
+
+\nextpage{The off-diagonal terms}
+
+Apply Cauchy--Schwarz over $(u,m)$, extracting a factor
+$O(MUL^C)$ in the squared bound. Expand the remaining
+square. For fixed $v_1,v_2$, write $g=(v_1,v_2)$.
+Compatibility requires $n_1-n_2=kug$, and $m$ lies
+in one class of step $uv_1v_2/g$ since the $n$'s are
+units at the respective moduli. Its domain is an interval.
+The sum over $m$ is bounded by a constant times
+\[
+ \min(Hg,\dist{\xi k u^2 v_1v_2}^{-1}),
+ \qquad H=M/(UV^2).
+\]
+For each shift the sum of $|b_{n_1}b_{n_2}|$ is
+$O(KL^C)$. The diagonal $k=0$ therefore costs at most
+\[
+ \ll L^{O(1)}(MU)KUHV^2\ll L^{O(1)}X^2 U/K
+\]
+including the extracted factor. We used
+$\sum_{v_i\sim V}(v_1,v_2)\ll V^2\log(2V)$.
+
+For $k\ne0$ we have $|k|\ll K/(Ug)$. The trivial
+bound $Hg$ thus gives $O(KH/U)$ per pair of $v$'s
+and $u$ before the $b$ weights. Pairs with $g>L^J$
+number $O(V^2/L^J)$ by summing over their divisors.
+Their cost is at most $X^2 L^{O(1)-J}$.
+On the remaining pairs lose $L^J$ to remove $g$ from
+the minimum and use $|k|\ll K/U$. The integer
+$r=|k|v_1v_2$ has multiplicity at most $2\tau_3(r)$.
+Apply (16) with $R=V^2K/U$, since $U^2RH=MK$.
+After choosing $J$ large, the resulting saving absorbs
+all logarithmic losses. This proves (17).
+
+\nextpage{Assigning the two parts of the modulus}
+
+Property (14) permits a split $d=uv$ with
+$u\le U_*$, $v\le V_*$ whenever $U_*V_*=D$ and both
+bounds are at least one. Insert the primes in decreasing
+order in either part with enough room. If neither part
+could take $p_i$ then
+$p_1\cdots p_{i-1}p_i^2>D$, a contradiction.
+The parts are coprime by squarefreeness. With $M\ge K$
+use $U_*=\min(KX^{-\eta},D)$, $V_*=D/U_*$.
+For $\eta$ small relative to $\sigma$ this yields
+\[
+ U_*\le KX^{-\eta},\qquad U_*V_*^2\ll M X^{-\eta}.
+\]
+Indeed when $U_*=D$ use $M\gg\sqrt X$.
+Assign a single split to each modulus and pass to
+dyadic blocks. No factorization of its weight is needed.
+
+For the first two terms of $\mathcal L_F$ use Vaughan's
+identity on the prime variable with both cutoffs
+$X^{1/4-\eta}$. The first type has outer variable
+$\ll X^{1/2-2\eta}$ and the second has both variables
+$\gg X^{1/4-\eta}$. The coefficients satisfy the
+divisor and logarithmic bounds above. The marked
+modulus includes its mark, as in (14). Removing higher
+prime powers costs $X^{1/2+o(1)}$ since every nonzero
+$X-p$ has $X^{o(1)}$ divisors. Remove the logarithmic
+weight by partial summation.
+
+For the switched products use $x$ with phase $e(-\xi x)$
+and interval $X-J$. Separate one large prime as a
+variable. There is at least one other large prime, so
+both lengths are $\gg X^b$, with bounded coefficients.
+Apply (17) once more. This completes (15).

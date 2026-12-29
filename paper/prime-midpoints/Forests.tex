@@ -1,0 +1,194 @@
+\nextpage{One selection on all the surviving rows}
+\label{chain}
+All logarithms are natural. A set is Sidon if unordered
+two-term sums, with repetition allowed, determine the pair.
+Write $I_n=[n/4,n/3]$. Consider the following two choices of
+a budget $B(n)$ and a length $D(n)$, with $\delta>0$ small
+and $0<\eps<1$ fixed.
+\[
+\begin{array}{c|cc}
+ & B(n)&D(n)\\ \hline
+\text{I}&\delta n(\log n)^{-4}&
+ \lfloor\delta n^{1/3}(\log n)^{-4/3}\rfloor\\
+\text{II}&n\exp(-(\log n)^\eps)&
+ \lfloor n^{1/3}\exp(-(\log n)^\eps)\rfloor
+\end{array}
+\]
+We use these expressions only for sufficiently large indices.
+
+\begin{thm}[Chains]\label{thmchain}
+For each choice there is a fixed set $E$ containing an initial
+segment such that, for $X$ sufficiently large,
+\[
+ |E\cap[X,2X]|\ll
+ \begin{cases}
+ C_A X(\log X)^{-A} & \text{I, every }A>0,\\
+ X\exp(-(\log X)^c) & \text{II, some }c>0 .
+ \end{cases}
+\]
+Given arbitrary sets $\HH_j\subset\mathbb N$ of size at most
+$B(j)$, choose primes $p_n\in I_n$, $q_n=2n-p_n$, both outside
+$\HH_n$, for every $n\notin E$. One can do this so that
+\begin{enumerate}\setlength{\itemsep}{0pt}
+\item whenever $n,n+6\notin E$, the means of the two first
+primes and of the two second primes are primes outside $\HH_{n+3}$,
+with distinct entries in each column,
+\item in every window $[a,a+D(a)]$ with $a$ a sufficiently
+large integer, the selected primes are distinct and form a
+Sidon set. For every index $t$ in the window, two of its selected
+endpoints sum to $2t$ exactly when $t$ is a surviving index.
+\end{enumerate}
+\end{thm}
+
+\nextpage{Why the difference is six}
+
+For odd primes $u,v>3$, the requirement that $(u+v)/2$
+be a prime greater than three forces $u\equiv v\bmod 4$
+and $u\equiv v\bmod 3$. The first assertion follows from
+$u+v\equiv2\bmod4$. For the second, the two nonzero
+residues modulo three must coincide to avoid a zero sum.
+On applying this to both columns we obtain
+\[
+ p_n\equiv p_m,\quad q_n\equiv q_m\pmod {12},
+ \qquad 6\mid m-n .
+\]
+The lower bounds for the primes in this paper put the
+small exceptions outside the range of the argument.
+Six is the first possible step. The step-six conclusion
+also applies across every power of two. No condition on
+survival of the middle row is imposed.
+
+The distinction between vertices and edges matters. Each edge
+supplies another Goldbach representation at its midpoint, even
+if the middle row was discarded. Its primes are excluded
+from the Sidon requirement, since twice such a prime equals
+the sum of two selected endpoints.
+
+For example, take the following five rows. The entries in the
+last two columns are the means with the indicated parent.
+\[
+\begin{array}{r|rr|r|rr}
+ n&p_n&q_n&\text{parent}&\bar p&\bar q\\\hline
+8802&2203&15401&-&-&-\\
+8808&2803&14813&8802&2503&15107\\
+8814&2731&14897&8802&2467&15149\\
+8820&2539&15101&8808&2671&14957\\
+8826&2383&15269&8814&2557&15083
+\end{array}
+\]
+The ten endpoints have 55 distinct unordered sums. Only the
+five designated ones lie in $[17604,17652]$. This direct
+example also illustrates the branching version below.
+
+\newpage
+\head{2}{Forests of representations}
+\label{forest}
+For $0<\lambda<\lambda+\rho<2$ let
+\[
+ Y_n=n^\theta,\qquad I_n=[\lambda n,\lambda n+\rho Y_n].
+\]
+Initially $\theta=1$. We include $5/8<\theta<1$ using the
+additional input in Section~8.
+In the budgets and lengths replace the factors $n,n^{1/3}$
+by $Y_n,Y_n^{1/3}$ respectively, leaving logarithms unchanged.
+
+\begin{thm}[Prescribed edges]\label{thmforest}
+In I fix a positive integer $d$. In II fix $\eps$ as above.
+There exist $\delta>0$ in I and $c>0$ in II, and a set $\B$
+containing an initial segment, satisfying
+\[
+ |\B\cap[X,X+Y_X]|\le
+ \begin{cases}
+ C_A Y_X(\log X)^{-A} & \text{I, every }A>0,\\
+ C Y_X\exp(-(\log X)^c) & \text{II}.
+ \end{cases}
+\]
+On the remaining vertices choose any directed graph with
+indegree at most one and outdegree at most $d$ in I or
+$(\log n)^c$ at $n$ in II. Each edge $n\to m$ must satisfy
+\[
+ n<m\le 2n,\qquad 6\mid m-n,\qquad (n+m)/2\notin\B .
+\]
+For every choice of forbidden sets as before, there is one
+selection of prime pairs in these rows satisfying all the
+conclusions of Theorem~\ref{thmchain}, with the prescribed
+edges replacing the step-six edges. On $n\to m$ the two
+prime means avoid $\HH_{(n+m)/2}$.
+\end{thm}
+The constants may depend on the fixed parameters. No effective
+starting point is asserted.
+
+\nextpage{The order of the quantifiers}
+
+Every subgraph obtained by dropping vertices also admits a
+selection. More precisely, the proof can skip a vertex set
+and still reserve its targets throughout each window. A
+skipped isolated vertex may instead be removed at the very
+end by the Sidon property. Every graph in the theorem is a
+forest since the largest vertex of an undirected cycle would
+have two incoming edges.
+
+For a step-six chain take
+\[
+ E=\B\cup\{n:n+3\in\B\}.
+\]
+This satisfies the required estimates, decreasing $c$ if
+necessary. For the shifted interval one can use two overlapping
+intervals of the original size. Apply Theorem~\ref{thmforest}
+to the surviving edges, leaving the other vertices isolated,
+then delete those extra vertices. This proves Theorem~\ref{thmchain}
+and its version with the more general $I_n$. A collection of edges can use the
+same midpoint many times. We impose its admissibility directly.
+
+The set $\B$ depends only on estimates for individual rows.
+One may therefore specify the graph after seeing the good
+rows. The selection can then proceed in increasing order,
+using just past choices and the forbidden sets at indices
+up to the current one. The graph is known in advance.
+Pruning future vertices is independent of these sets.
+
+The location of $I_n$ ensures that the mean of two first
+entries lies in the middle interval. Indeed, for
+$s=(n+m)/2$, concavity gives
+\[
+ \frac{Y_n+Y_m}{2}\le Y_s .
+\]
+Taking $\lambda=1,\rho=1/2$ gives two primes within
+$Y_n/2$ of $n$.
+
+\nextpage{Inputs and related questions}
+
+Section 9 includes all large rows using a weighted form
+of Chen's theorem on those we cannot guarantee with primes.
+A typical row must have many choices, but that alone
+does not give edges. We need edges between any two
+subsets carrying a specified mass. Our argument uses
+the following three facts.
+\begin{itemize}
+\item The $U^3$ estimates of Leng \cite{leng}, with the
+Siegel model of Tao and Ter\"av\"ainen \cite{tt}, control
+the largest Fourier coefficient of a row error outside
+one exceptional set. For shorter intervals we use
+Ter\"av\"ainen \cite{ter} separately.
+\item The rational frequencies of a sieve model give a
+restriction estimate for arbitrary portions of each good
+row. We use the argument of Green and Tao \cite{gt}
+around (4.4), deriving the bounds with the normalization
+and variable moduli needed here.
+\item These estimates let us keep many choices for every
+child of a parent. We then avoid affine coincidences in
+the previously selected rows and reserve nearby targets.
+\end{itemize}
+
+Xi \cite{xi} and Alsetri and Shao \cite{as} study sums of
+two elements of one prime subset, with distribution and
+density assumptions respectively. Here the exclusions can
+change at each index. They can even be chosen as the indices
+are visited. We also prescribe links between different sums.
+
+The author's earlier papers \cite{sidon,window} address
+selection from given lists and simultaneous Sidon conditions
+on overlapping windows. Our lists at a child depend on its
+parent's actual choice. The analysis below supplies their
+size and makes it possible to use one selection throughout
+the forest.

@@ -1,0 +1,209 @@
+\newpage
+\head{4}{The rational frequencies}
+\label{arcs}
+We now use only (2) and the model, with
+$\log Q\ll(\log n)^{1/10}$, $Q$ larger than every power of
+$\log n$ eventually, and $Y_n=n^\theta$. In the short
+interval application $p\le Q$ may replace $p<Q$ throughout.
+
+For each prime in the model not dividing $U$, let $A_p(i)$
+indicate that $p\mid x(2n-x)$. It selects exactly $\nu_p$
+residues. The model has the form
+\[
+ v(i)=I(i)\prod_{\substack{p<Q\\p\nmid U}}
+                    \frac{1-A_p(i)}{1-\nu_p/p}.
+\]
+The denominator has reciprocal $(\log n)^{O(1)}$.
+Put $k=\lfloor\ell^{1/5}\rfloor$ and truncate the expansion
+of the numerator at products of at most $k$ indicators.
+The mean absolute error after division is at most
+\[
+ \ell^{O(1)}
+ \left(\frac{(C\log\ell)^{k+1}}{(k+1)!}
+       +\frac{(2Q)^{k+1}}{L}\right)
+ \le D^2 .
+\]
+Indeed the pointwise Bonferroni remainder is at most the
+sum of all products of $k+1$ different indicators. Each
+such product has mean at most the product of the densities
+plus $2^{k+1}/L$ by the Chinese remainder theorem.
+The bound follows by summing $\nu_p/p$.
+
+The truncated Fourier expansion before multiplication by
+$I$ has rational frequencies of denominator at most
+$Q^k=L^{o(1)}$. We combine coincident fractions.
+
+\nextpage{Separation of the peaks}
+
+Every coefficient in this finite expansion differs from
+its full periodic counterpart by at most $D^2$. Indeed a
+product of indicators contributes to any one coefficient
+at most its complete-period mean before division.
+The exponential series tail beyond $k$ gives the claim.
+The full product has constant coefficient one.
+At any nonzero reduced frequency $a/d$ with nonzero
+coefficient, $d$ is squarefree and has no prime factor
+below $w_n-1$. By the individual finite transforms the
+coefficient has modulus at most
+\[
+ \prod_{p\mid d}\frac{\nu_p}{p-\nu_p}
+ \ \ll\ w_n^{-1},\qquad
+ \prod_{p\mid d}\frac{\nu_p}{p-\nu_p}
+ \ \ll_\alpha\ d^{-1+\alpha}\quad(\alpha>0).
+\]
+The second estimate absorbs the bounded factors in
+$\prod_{p\mid d}p\nu_p/(p-\nu_p)$ by $d^\alpha$, treating
+the finitely many small primes separately.
+
+The smooth kernel $K(\xi)=L^{-1}\sum_i I(i)e(-\xi i)$,
+on centered integer representatives, satisfies
+\[
+ |K(\xi)|\ll(1+L\dist{\xi})^{-2}
+\]
+by two summations by parts. The constants use the bounded
+range of $UL/Y_n$. The distinct fractions are separated by
+at least $Q^{-2k}$. For each $t/L$ there is at most one
+within $L^{-1/2}$. All other absolute kernel values together
+are $O(L^{-1+o(1)})$. In particular the possible $D^2$
+coefficient errors cost $O(D^2)$ even after summation.
+
+\nextpage{Estimates available on every good row}
+
+In view of (2), the preceding argument gives
+\begin{align}
+ \|\widehat{u-I}\|_\infty&\ll w_n^{-1}+D,\qquad
+ |\EE u-\EE I|\ll D,                                    \tag{3}\\
+ |\widehat u(t)|&\ll_\alpha D+
+ \sum_{d\le Q^k}d^{-1+\alpha}\!
+ \sum_{a\bmod d}^{*}
+    (1+L\dist{t/L-a/d})^{-2}.                            \tag{4}
+\end{align}
+The star indicates reduced classes, including $0$ for
+$d=1$. For the mean, the nearest fraction is zero and its
+full coefficient is one. In particular $\EE u\ll1$.
+These estimates hold also with a second fixed nonnegative
+smooth cutoff at most one supported in $(0,\rho)$.
+
+Here is a useful normalization for comparing several
+progressions. On a good row $n$ and any admissible class
+modulo $W_n$, let $V_n$ be the set of primes in $I_n$ in
+this class for which $2n-x$ is also prime. Write
+\[
+ \mu_n(A)=\frac{W_n}{Y_n}\sum_{x\in A}
+ \frac{\log x\log(2n-x)}
+      {S_{n,W_n}b(x)b(2n-x)}\qquad(A\subseteq V_n).
+\]
+Then $4\mu\le\mu_n(V_n)\le C$ for some fixed
+$\mu>0$, with constants independent of $w$. For the lower
+bound use the second cutoff with positive integral and
+the mean estimate, together with a Riemann sum of mesh
+$W_n/Y_n$. For the upper bound use $\psi$ itself.
+This mass is independent of the group length used for
+a particular edge.
+
+\newpage
+\head{5}{Restriction on arbitrary subsets}
+\label{restriction}
+\begin{lem}\label{restr}
+For every function $0\le f\le u$ on the group of a good
+row, $\sum_t|\widehat f(t)|^{5/2}\ll1$. The same bound
+holds for $I$.
+\end{lem}
+We derive the estimate from (4), spelling out the
+rational-frequency argument of \cite[(4.4)]{gt}.
+For a set $B\subset\Z/L$ of size $s\le L^{1/10}$ and
+$0<\alpha<1/2$ we claim
+\[
+ \sum_{b,b'\in B}\sum_{d\le Q^k}d^{-1+\alpha}
+ \sum_{a\bmod d}^{*}
+ \indicator_{\dist{(b-b')/L-a/d}\le1/L}
+ \ll_\alpha s^{1+2\alpha}.                              \tag{5}
+\]
+Assume $s\ge1$. For $d>s$, each ordered pair sees at most
+one fraction by separation. This part is $\le s^{1+\alpha}$.
+For $d\le s$, take out $s^\alpha$ and drop the coprimality
+condition. Choose a nonnegative Schwartz function $\Phi$
+at least one on $[-1,1]$ whose Fourier transform is
+supported on $[-1/2,1/2]$. One obtains such a majorant
+by squaring the modulus of the inverse transform of a
+sufficiently narrow smooth bump and rescaling the height.
+
+Majorize the indicator at a difference $\xi$ by
+$\sum_{v\in\Z}\Phi(L(v+\xi))$. Poisson summation followed by
+the sum over $a\bmod d$ bounds this contribution, before
+the factor $s^\alpha$, by a constant times
+\[
+ L^{-1}\sum_{|j|\le L/2}
+ \left|\sum_{b\in B}e(bj/L)\right|^2
+ \#\{d\le s:d\mid j\}.
+\]
+
+\nextpage{The divisor moment and the level sets}
+
+At $j=0$ this costs $s^3/L$. Off zero the $r$th moment
+of the divisor count, with measure $1/L$, is
+$O_r((\log(2s))^{2^r-1})$ for every positive integer $r$.
+Expand and count nonzero multiples of each least common
+multiple. The sum of their reciprocals over $r$-tuples is
+at most an Euler product over $p\le s$ with factors
+\[
+ \sum_{a\ge0}\frac{(a+1)^r-a^r}{p^a}
+ =1+\frac{2^r-1}{p}+O_r(p^{-2}).
+\]
+By H\"older with $r>2/\alpha$, Parseval and the bound
+$s$ for the exponential sum, the nonzero frequencies
+cost $O_\alpha(s^{1+\alpha})$. Indeed the conjugate norm
+of the squared sum is $O(s^{1+1/r})$ and the remaining
+logarithms are absorbed. This proves (5).
+
+If $s=L^{o(1)}$, (5) applies also to differences $b-b'+j$
+by enlarging $B$ to $B\cup(B+j)$. Multiply by
+$(1+|j|)^{-2}$ and sum over integers $j$ to dominate
+the decaying kernels in (4). For any real distance, a
+nearest integer shift gives the required term.
+
+For $B=\{t:|\widehat f(t)|\ge z\}$ with $z\ge D^{1/4}$,
+Parseval gives
+$s\ll (\sup u)z^{-2}=L^{o(1)}$. Thus for suitable
+unit coefficients $c_t$, Cauchy--Schwarz gives
+\[
+ (zs)^2\le\left(\sum_{t\in B}|\widehat f(t)|\right)^2
+ \le(\EE u)\EE_i u(i)\left|\sum_{t\in B}c_t e(it/L)\right|^2
+ \ll_\alpha s^{1+2\alpha}+Ds^2 .
+\]
+
+\nextpage{A bound independent of the modulus}
+
+Absorb the last term using $z^2\ge D^{1/2}$. Taking
+$\alpha=1/32$ gives $s\ll z^{-32/15}$. Since
+$\|\widehat f\|_\infty=O(1)$ and $32/15<5/2$, summing
+in dyadic levels above $D^{1/4}$ costs $O(1)$. For smaller
+coefficients, Parseval bounds their contribution by
+\[
+ D^{1/8}\EE f^2\ll D^{1/8}\sup u=o(1).
+\]
+For $I$, Parseval and the trivial bound suffice. This proves
+Lemma~\ref{restr}. The implied constant is uniform for the
+large fixed $w$ in I as well as the growing $w_n$ in II.
+
+The following consequence will allow the lattice to
+change between two rows. Suppose $L=hL'$ and $F,G,R$
+are functions on $\Z/L,\Z/L',\Z/L$, respectively.
+Use $i+hj$ as a map from the product of the first two
+groups to the third. Fourier inversion gives
+\[
+ \EE_{i,j} F(i)G(j)R(i+hj)
+ =\sum_{t\bmod L}\widehat F(-t)
+             \widehat G(-t\bmod L')\widehat R(t).
+\]
+If all three Fourier transforms have bounded $5/2$
+moments on their own groups and
+$\|\widehat R\|_\infty\le\xi$, then
+\[
+ \left|\EE_{i,j} F(i)G(j)R(i+hj)\right|
+ \ll h^{2/5}\xi^{1/2}.                                   \tag{6}
+\]
+Extract half a power of the last transform. The rest
+follows by H\"older with exponents $5/2,5/2,5$.
+The repeated transform of $G$ has $5/2$ moment multiplied
+by exactly $h$.

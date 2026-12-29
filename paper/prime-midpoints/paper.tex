@@ -1,0 +1,104 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=30mm,right=30mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Prime midpoints and simultaneous Sidon selections in Goldbach representations},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace MIDPOINTS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.65}
+\setlength{\parskip}{7pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\mathrm T}}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\II}{\mathcal I}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\whole}{\theta}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+Prime midpoints and simultaneous Sidon\\
+selections in Goldbach representations\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+Outside a fixed exceptional set choose two primes $p_n+q_n=2n$
+for each index $n$. Whenever $n$ and $n+6$ both occur, require
+$(p_n+p_{n+6})/2$ and $(q_n+q_{n+6})/2$ to be prime too.
+We make one choice satisfying all these conditions.
+In every sufficiently late window of length
+$\delta n^{1/3}/(\log n)^{4/3}$, the selected endpoints are
+distinct and form a Sidon set. Their sums miss every omitted
+target in the window. The choices tolerate a separate forbidden
+set of size $\delta n/(\log n)^4$ at each index.
+The exceptional set saves every power of the logarithm.
+
+We can include every sufficiently large index and impose both
+midpoint conditions on every step-six edge if the second
+column alone may use squarefree semiprimes on exceptional
+rows. This uses a weighted Chen sieve against nonnegative
+trigonometric polynomials.
+
+With smaller windows and forbidden sets, we obtain a stretched
+exponential saving in $\log n$ and can prescribe edges in
+an increasing forest of growing degree. The proof goes from
+quadratic Gowers uniformity to Fourier estimates on individual
+Goldbach rows, then to a restriction bound and a choice along
+each edge. An extension using a short interval uniformity
+theorem permits both primes to lie within $n^\theta$ of $n$
+for any fixed $\theta>5/8$.
+
+{\small\sffamily\color{sea}
+\hyperref[chain]{Chains, p.~\pageref*{chain}}\quad
+\hyperref[forest]{Forests, p.~\pageref*{forest}}\quad
+\hyperref[chen]{All rows, p.~\pageref*{chen}}\quad
+\hyperref[short]{Short intervals, p.~\pageref*{short}}}
+
+\head{1}{A chain of prime midpoints}
+Each row is indexed by half its even target. We do not obtain two primes at every index.
+
+\input{Forests.tex}
+\input{Sums.tex}
+\input{Restriction.tex}
+\input{Selection.tex}
+\input{Intervals.tex}
+\input{Chen.tex}
+\input{Twists.tex}
+\input{Tests.tex}
+\input{Criterion.tex}
+\input{Verification.tex}
+\input{References.tex}

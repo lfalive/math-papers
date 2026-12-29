@@ -1,0 +1,212 @@
+\newpage
+\head{12}{Testing the sieve}
+To prove Proposition~\ref{weighted}, choose a sufficiently
+fast growing sequence $B_0<\cdots<B_{k+1}$ of large fixed
+exponents. For some consecutive $B,B'$ each frequency
+either has $d_\nu\le L^B$ with
+$\dist{d_\nu\xi_\nu}\le L^B/X$, or is minor at level $B'$.
+This follows since each of the $k$ frequencies can cross
+the threshold in at most one gap.
+
+Call the first frequencies major. Let $Q_0$ be the least
+common multiple of their denominators, one for the empty
+list. Set $F=UQ_0\le L^{kB+1}$ and partition $I$ into
+intervals $J$ of length $\asymp X/L^{B+100}$. Consider
+the classes $s\bmod F$ above $r\bmod U$ for which
+$(s(X-s),F)=1$. Let $\Phi_{s,J}$ be the actual mean of
+$\Phi((p-r)/U)$ on the corresponding progression in $J$.
+This is nonnegative. Major terms have variation $O_C(L^{-100})$
+on that progression, since their rational parts are
+constant. Each minor term has mean $O(L^{-100})$ by
+the geometric sum bound with step $Q_0$ and $B'$ large.
+
+When testing a minor term against $\mathcal L_F$, expand
+the class by additive characters. Each frequency
+$\xi_\nu/U+j/F$ is still minor at any required fixed
+level set before $B'$ is chosen. A small return would
+give one for $\xi_\nu$ by multiplication by $F$, since
+$F/U$ is an integer. Thus (15) gives the saving required
+even after summing over classes and intervals. Choose
+the saving exponent above $kB+B+200$, then take $B'$
+sufficiently large. This specifies the recurrence of the
+exponents without dependence on $X$.
+
+\nextpage{Averaging over legal classes}
+
+In particular
+\begin{align*}
+ &\sum_{s,J}\sum_{\substack{p\in J\\p\equiv s\bmod F}}
+      \Phi((p-r)/U)\mathcal L_F(p)\\
+ &\qquad=\sum_{s,J}\Phi_{s,J}
+              \sum_{\substack{p\in J\\p\equiv s\bmod F}}
+                 \mathcal L_F(p)+O_C(XL^{-10}).
+\end{align*}
+The replacements cost at most a constant times
+$L^{-100}\sum_{p\in I}|\mathcal L_F(p)|$ since the
+progressions are disjoint.
+
+Write $\A$ for the permitted classes of $j\bmod Q_0$
+in $p=r+Uj$. Then
+\[
+ S(X,F)|\A|/F=S(X,U)/U .
+\]
+For each prime $\ell\mid Q_0$ with $\ell\nmid U$, precisely
+$\nu_\ell$ residues are lost. No further conditions occur
+at higher digits. Thus the mean of any nontrivial
+additive character on $\A$ has modulus at most $2/(w-2)$.
+Indeed a nontrivial higher digit gives zero, and on a
+prime modulus we may sum over the excluded residues.
+
+Comparing each major rational frequency with the average
+over all classes, freezing its small drift separately on
+each $J$, gives
+\[
+ \frac1{|\A|}\sum_{s,J}|J|\Phi_{s,J}
+ \ge\gamma X-O(CX/w)-o(X)\ge\gamma X/2 .
+\]
+Here rounding the class sizes costs only logarithmic
+powers and the minor means have already been bounded.
+Now apply (13), use the pointwise comparison from
+Section 10 and omit the other classes by nonnegativity.
+This proves (12), for example with $c_9=.003$.
+
+\newpage
+\head{13}{Mixing at any midpoint}
+In both regimes fix a sufficiently large constant $w$
+and $W=12\prod_{5\le p\le w}p$. The good row estimates
+remain valid in II with $w_n=w$. Indeed $U$ is now
+bounded in (2), and the term $1/w$ in (3) will be small
+enough in terms of the fixed degree bound. On good rows
+keep the original weights. At an exceptional row with
+$X=2n$, and step $U=W$ or $W/2$, use the new weight
+\[
+ u(i)=\frac{\log^2 X}{S(X,U)}
+ \indicator_{\substack{X/16\le p=A+Ui\le X/4\\
+                  (p,X-p)\ {\rm permitted}}}.
+\]
+The group is of length $J$ as in the edge construction
+of Section 6, with centered representatives and $A$
+near $\lambda n$ for $\lambda=1/4$. At vertices use only
+points with $X/8\le p\le X/6$. The mean there has an
+absolute positive lower bound by (13) and the pointwise
+comparison. We will see that the full weight has bounded
+mean and obeys Lemma~\ref{restr} with an absolute constant.
+
+Apply \cite[Proposition~3.1(i),(iii)]{gt} to the product
+\[
+ (A+Ui)(X-A-Ui).
+\]
+The determinant has magnitude $UX$, the polynomial has
+no fixed prime divisor and its singular series is
+$S(X,U)$. Take the coefficient bound in that proposition
+to be $J^2$ and $R=\lfloor J^{1/20}\rfloor$. Every
+pair used here has both entries free of factors up to $R$.
+Hence the nonnegative enveloping sieve $\beta_R$ there
+dominates $u$ on these representatives up to an absolute
+constant, since $\log R\asymp\log X$ for fixed $W$.
+
+\nextpage{Restriction and a smoothed convolution}
+
+Let $P(i)=\sum_{t\in B}c_t e(it/J)$ with $|c_t|\le1$
+and $|B|\le J^{1/10}$. Majorize the group interval by
+$\Psi(i/J)$, with $\Psi$ a nonnegative Schwartz function
+at least one on $[-1,1]$ with Fourier support in $[-1,1]$.
+For $0\le f\le u$ we have
+\[
+ \EE_i f(i)|P(i)|^2\ll
+ J^{-1}\sum_{i\in\Z}\beta_R(i)\Psi(i/J)|P(i)|^2
+ \ll_\alpha |B|^{1+2\alpha}.
+\]
+Indeed the expansion of $\beta_R$ has reduced denominators
+$d\le R^2$ and coefficients $O_\alpha(d^{-1+\alpha})$.
+Poisson summation gives exactly the near fractions of (5).
+Its proof still applies since $R^2\le J^{1/10}$ gives
+separation greater than $2/J$. One frequency bounds the
+mean. The same level set argument as before, now above
+$\log^{-25}X$, gives the $5/2$ moment. Smaller coefficients
+cost $O(\log^{-25/2}X\sup u)=o(1)$ by Parseval.
+
+On any edge let $f,g$ be the two vertex weights restricted
+to subsets of mean at least $\mu>0$, with $\mu$ a fixed
+small constant. Write $h$ for the middle weight.
+When the middle is good, (7) still applies with principal
+term at least $\mu^2$, even if the ends are exceptional.
+Otherwise put
+\[
+ F(j)=\EE_i f(i)g(j-i),\qquad \widehat F=\widehat f\,\widehat g.
+\]
+Then $F\ge0$, $\EE F\ge\mu^2$, and in the coordinates
+of the middle row $X$ its support has $X/8\le p\le X/6$.
+
+\nextpage{Positive tests with finite spectrum}
+
+For any fixed $\zeta>0$ there is a nonnegative trigonometric
+polynomial $\Phi$ on $\Z/J$ with
+\[
+ |\EE(F-\Phi)h|\le\zeta,\qquad
+ J^{-1}\sum_{j:X/10\le A+Uj\le X/5}\Phi(j)\ge\mu^2/2 .
+                                                               \tag{18}
+\]
+The number of frequencies and absolute coefficient sum
+are bounded solely in terms of $\zeta$ and absolute
+constants. To prove this set
+\[
+ \Gamma=\{1\}\cup\{t:|\widehat h(t)|\ge\theta_0\}.
+\]
+It has size $O(1+\theta_0^{-5/2})$. Outside $\Gamma$ the
+sum of $|\widehat f(t)\widehat g(t)\widehat h(-t)|$ is
+$O(\sqrt{\theta_0})$ by the argument of (6), and over
+all frequencies it is bounded. Here $h$ is real.
+Choose $\theta_0$ small enough. Take $\Phi=F*\kappa$
+with normalized convolution, where $\kappa$ is the
+following product divided by its mean:
+\[
+ \prod_{t\in\Gamma}
+ \left(\tfrac12+\tfrac12\cos(2\pi tj/J)\right)^r .
+\]
+For any fixed small radius $d_0$, its normalized mass
+outside $\max_{t\in\Gamma}\dist{tj/J}\le d_0$ can be made
+arbitrarily small by increasing the integer $r$.
+The product there is at most $(1-c d_0^2)^r$. On the
+smaller box of radius $d_1$ sufficiently small compared
+with $d_0/\sqrt{|\Gamma|}$ it is at least
+$(1-c d_0^2/2)^r$. This box has frequency of occurrence
+at least $(d_1/2)^{|\Gamma|}$ by partitioning the torus
+into boxes and taking differences within the same box.
+
+\nextpage{Closing the argument for all rows}
+
+First choosing $d_0$ small and then $r$ large makes
+$|1-\widehat\kappa(t)|$ sufficiently small on $\Gamma$
+to prove the first part of (18). Frequency one ensures
+that all but a small fraction of the mass translates
+the original support into $[X/10,X/5]$, since $UJ/X$
+is absolutely bounded. This gives the second part.
+The spectrum has size at most $(2r+1)^{|\Gamma|}$ and
+each coefficient of $\kappa$ has modulus at most one.
+Those of $\Phi$ are also absolutely bounded.
+
+Apply Proposition~\ref{weighted} to this nonnegative
+periodic polynomial, with $U=W/2$. By (18) we may take
+$\gamma$ an absolute constant times $\mu^2$ independent
+of $\zeta$. Since $h$ has the permitted-pair weight
+throughout the required interval, (12) gives
+\[
+ \EE\Phi h\ge c_{10}\mu^2,\qquad
+ \EE Fh\ge c_{10}\mu^2/2 .
+\]
+Choose $\mu$ first from the degree bound and the row
+mass bounds, then $\zeta<c_{10}\mu^2/2$, then the spectral
+complexity and finally $w$ sufficiently large. The
+constant $c_{10}>0$ is absolute before these choices.
+
+We have thus obtained the uniform positive edge bound
+required for every pair of sufficiently large subsets.
+The pruning and selection in Sections 6 and 7 go through
+unchanged with fixed outdegree and the new rows. The
+new weights have supremum $O(\log^2 X)$, within the
+previous budgets. On good rows both entries are primes
+and coprimality follows since the two primes are unequal
+in the indicated interval. The exceptional mark of the
+middle row alone determines the relaxation there.
+This proves Theorem~\ref{allrows}.

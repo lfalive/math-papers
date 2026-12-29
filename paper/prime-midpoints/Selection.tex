@@ -1,0 +1,207 @@
+\newpage
+\head{6}{Prime midpoints along a forest}
+\label{connecting}
+Choose residue classes at vertices in increasing order.
+Write $r_n\bmod W_n$ for the first prime and require
+\[
+ \gcd(r_n(2n-r_n),W_n)=1 .
+\]
+At a root this is possible prime by prime, since modulo
+two only zero is forbidden. On an edge $n\to m$ we have
+$W_n\mid W_m$ and
+\[
+ h=W_m/W_n\le w_n+1 .
+\]
+Indeed $(\log(2n))^\tau-(\log n)^\tau<1$ eventually.
+In I, $h=1$. Put $s=(n+m)/2$. Choose
+$r_m\equiv r_n\bmod 12$. For each prime $p\ge5$
+dividing $W_n$, avoid the four residues
+\[
+ 0,\quad 2m,\quad -r_n,\quad 2(n+m)-r_n\pmod p.
+\]
+At $p=7$ also avoid $r_n$ and $r_n+2(m-n)$.
+At a new prime dividing $W_m$ avoid just $0$ and $2m$.
+There are at most six restrictions at seven and at most
+four at every other odd prime above three. Neither
+column can repeat its value across the edge, by the two
+extra restrictions at seven.
+
+Take integers $A_n,A_m$ in the chosen classes nearest
+$\lambda n,\lambda m$ respectively. The midpoint
+$A_*=(A_n+A_m)/2$ is integral. Its class for the first
+mean is admissible modulo $W_n/2$. At primes above three
+this follows from the last two of the four restrictions.
+At two and three both columns agree at the ends modulo
+twelve, so the two means agree with their endpoints modulo
+six. This proves admissibility for both means.
+
+\nextpage{Edges between large subsets}
+
+On this edge take
+\[
+ L'=\lceil128Y_m/W_m\rceil,\qquad L=hL'.
+\]
+Use the weights of Section 3 for rows $n,m,s$ at bases
+$A_n,A_m,A_*$, steps $W_n,W_m,W_n/2$ and lengths $L,L',L$.
+Write these as $u_n,u_m,u_*$, with smooth cutoff $I_*$
+at the midpoint. All base and length conditions hold,
+since $Y_n\le Y_s\le Y_m\le 2Y_n$ and $W_m=o(Y_n)$.
+When $i,j$ give first entries in $V_n,V_m$, the first
+mean has coordinate $i+hj$ at the midpoint. There is no
+wrap since $|i|<L/8$ and $|j|<L'/8$. The second mean is
+its complement in $2s$. Concavity gives $I_*(i+hj)=1$.
+
+Let $D_n=d$ in I and $D_n=\lfloor w_n^{1/30}\rfloor$ in II.
+By reducing $c$ in the theorem we may assume all outdegrees
+are at most $D_n$. Suppose $A\subseteq V_n$, $B\subseteq V_m$
+satisfy
+\[
+ \mu_n(A)\ge\mu/D_n,\qquad \mu_m(B)\ge\mu/D_m .
+\]
+Identify these subsets with their coordinates. Put
+$F=u_n\indicator_A$, $G=u_m\indicator_B$.
+From the normalized masses,
+$\EE F\,\EE G\ge c_2/(D_n D_m)$ for some $c_2>0$.
+Apply (6) to $R=u_*-I_*$ using Lemma~\ref{restr} and (3).
+Since $w_s\ge w_n$, this gives
+\[
+ \EE_{i,j} F(i)G(j)u_*(i+hj)
+ \ge\frac{c_2}{D_n D_m}-O(h^{2/5}w_n^{-1/2})
+ \ge\frac{c_2}{2D_n D_m}.                                    \tag{7}
+\]
+In I choose $w$ large depending on $d$. In II the error
+is $O(w_n^{-1/10})$ and $D_n D_m\ll w_n^{1/15}$.
+
+\nextpage{Keeping successors for all children}
+
+For a point of $V_n$ count its distinct successors in $B$
+with both means prime. With $\kappa>0$ small, the set of
+points having fewer than
+\[
+ \frac{\kappa L'}{D_n D_m H_m H_s}                            \tag{8}
+\]
+such successors has mass less than $\mu/D_n$ whenever
+$\mu_m(B)\ge\mu/D_m$. Otherwise take this set as $A$ in
+(7). The upper bounds on the two weights give an upper
+bound $\kappa\EE F/(D_n D_m)\ll\kappa/(D_n D_m)$ for its left side,
+a contradiction. This argument has yet to use any
+forbidden sets.
+
+Define $T_n^0=V_n$ simultaneously. Given all $T_m^j$,
+let $T_n^{j+1}$ consist of points of $V_n$ having at
+least (8) successors in $T_m^j$ for each child $m$.
+A union bound in the mass $\mu_n$ shows inductively
+that every $T_n^j$ has mass at least $3\mu$.
+The sequences decrease by monotonicity. Set
+$T_n=\bigcap_{j\ge0} T_n^j$. Each finite row stabilizes,
+so its intersection still has mass at least $3\mu$.
+For any edge, stabilization in the child row implies that
+every point in $T_n$ has at least (8) successors in $T_m$.
+
+This construction applies to infinite chains and to
+components that meet infinitely many dyadic blocks. At
+each visit there is at most one previously chosen parent,
+and requiring the new choice to lie in its own $T_m$
+retains the guarantee for all future children.
+
+\newpage
+\head{7}{Reserving the nearby targets}
+\label{reserve}
+At a root the number of candidates in $T_m$ is at least
+$3\mu Y_m/(W_m H_m)$. Elsewhere (8) applies. For each
+large $m$ both bounds are at least
+\[
+ \begin{cases}
+ c_3 Y_m(\log m)^{-4}&\text{I},\\
+ Y_m\exp(-C_3(\log m)^{2\tau})&\text{II},
+ \end{cases}                                             \tag{9}
+\]
+for fixed positive constants. Indeed $s$ and the parent
+index are comparable to $m$, $\log W_m=O((\log m)^\tau)$
+in II and $D_n$ is at most a power of the logarithm.
+
+Visit the rows in increasing order. A choice $x$ in the new
+row $m$ gives endpoints $x,2m-x$. To avoid $\HH_m$ discard
+at most $2B(m)$ choices. If there is a parent, avoid
+$\HH_s$ for the two means at a cost of at most $2B(s)$,
+since both are injective in $x$. For all large indices
+the budgets and lengths are nondecreasing.
+
+Here is the precise reservation rule. At the step $m$
+keep track of both endpoints of every already visited row
+$i$ such that $m-i\le D(i)$. Let $U$ be the resulting set.
+In addition to maintaining distinct endpoints and the
+Sidon condition on the enlarged set, require every sum using
+a new endpoint to avoid
+\[
+ \{2t: 0<|t-m|\le D(m),\ t\in\mathbb N\}.                 \tag{10}
+\]
+This two-sided reservation will protect even the rows
+that are never visited.
+
+\nextpage{Counting the exclusions}
+
+The remembered rows are a final segment of the previously
+visited rows. Their endpoints are distinct and Sidon by
+induction, since points discarded from memory never
+return. Also $2m\notin U+U$. Otherwise let $j$ be the
+latest row in an offending sum. Both endpoints were
+present at step $j$, by monotonicity of time and retention
+up to $m$. But $0<m-j\le D(j)$, contradicting (10).
+
+There are at most $2D(m)$ old endpoints. Remove coincidences
+between endpoints, including $x=2m-x$. The unordered
+sums are affine functions of $x$. The old sums and $2m$
+are different constants. The two new doubles have slopes
+$2,-2$. Sums with one old endpoint have slopes $1,-1$,
+and within either slope different old endpoints give
+different intercepts. Consequently a comparison of different
+sums discards at most one candidate. The same holds for a
+comparison with a reserved target in (10), because the new
+constant $2m$ is exempt.
+There are $O(1+D(m))$ sums using at least one new endpoint.
+Comparing them with all sums and imposing (10) together
+discard at most $O((1+D(m))^3)$ candidates.
+
+In I the total loss, including forbidden sets, is at most
+$O((\delta+\delta^3)Y_m(\log m)^{-4})$ for sufficiently large
+$m$. Choose $\delta$ small after $c_3$ is fixed. In II
+the total loss is $O(Y_m\exp(-c_4(\log m)^\eps))$ with
+$c_4>0$, smaller than (9). Thus the selection continues.
+For $a\le i\le m\le a+D(a)$ we have $m-i\le D(i)$, and
+$|t-m|\le D(m)$ for every $t$ in the window. Hence all
+its sums satisfy the desired assertions. This proves
+Theorem~\ref{thmforest} given the estimates of Section 3.
+
+\nextpage{Every subset of every window}
+
+There is a second way to protect omitted targets, useful
+for a formal statement. First reserve only targets $2t$
+with $m<t\le m+D(m)$ in (10). This is enough for the
+invariant $2m\notin U+U$, and all the other parts of the
+Sidon proof still apply. Include an auxiliary row even
+at each skipped time. Give it an unrestricted list of
+integers $x$ of size greater than
+\[
+ 2(2+2D(m))\big((2+2D(m))^2+D(m)\big).
+\]
+Together with $2m-x$ these provide formal pairs. Negative
+auxiliary endpoints are allowed. The quantity displayed
+bounds the forbidden choices by comparing all affine sums
+using at least one new label with all sums and the reserved
+targets. Equality between labels is detected by equality
+of their doubles. Use the same bound in the real rows.
+One can start at zero by putting $D=0$ before the large
+range and using auxiliary rows throughout that initial part.
+
+The graph ignores the auxiliary rows and the other lists
+may ignore the auxiliary choices. The result is Sidon in
+every window on the complete set of indices. In particular,
+in a window $J$, retain an arbitrary subset $A$ of rows.
+The $2|A|$ endpoints left are still distinct and Sidon.
+A target $2t$ with $t\in J$ is among their sums precisely
+if $t\in A$, since the complete choice gives its unique
+pair. Taking only subsets of the original good rows now
+gives the claim without any auxiliary endpoints. Both
+directions of the reservation rule lead to the same
+conclusion.

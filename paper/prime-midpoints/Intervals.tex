@@ -1,0 +1,103 @@
+\newpage
+\head{8}{Localizing both primes}
+\label{short}
+Let $5/8<\theta<1$. The following argument uses the
+short interval preprint of Ter\"av\"ainen \cite[Theorem~1.1]{ter}.
+The proof when $\theta=1$ is independent of this input.
+We state the special case we need.
+
+For $Z^{5/8+\sigma}\le R\le Z$ with $\sigma>0$ fixed
+and $2\le Q\le\exp((\log Z)^{1/10})$,
+\[
+ \|\Lambda-\Lambda_{Q}^{e}\|_{U^3((Z,Z+R])}
+ \ll_\sigma Q^{-1/32}+\exp(-(\log Z)^{c_*})               \tag{11}
+\]
+for some $c_*>0$. Here $P$ uses $p\le Q$ and the
+superscript denotes the Siegel correction of Section 3
+at this level, as defined in \cite[p.~1]{ter}. In particular
+it uses a primitive real character of conductor $q\le Q$
+and a zero $\beta\ge1-c_5/\log Q$ if present.
+The constant in the zero condition is a fixed sufficiently
+small absolute constant, denoted below by $c_5$.
+
+In each dyadic block let $Y=N^\theta$. Subdivide the row
+indices into consecutive cells of length $\lceil Y\rceil$,
+shortening the last one. For a cell starting at $a$ all
+points on the support of the cutoffs needed at rows in
+the cell satisfy
+\[
+ |x-\lambda a|\le 10Y,\qquad
+ |2n-x-(2-\lambda)a|\le 10Y .
+\]
+Use integer intervals containing these two ranges of
+length at most $24Y$, extending both to the left or
+right by a bounded number of integers as needed.
+Both starting points are comparable to $N$, and (11)
+applies with $\sigma=(\theta-5/8)/2$.
+
+\nextpage{Two levels for the same block}
+
+Use $Q_0=\exp(\ell^{2/25})$ as an initial level.
+The same level and potential exceptional character apply
+throughout the dyadic block. In (11) one may reduce $c_*$
+to absorb proportional changes of scale. In II take
+$20\tau<\min(c_*,\eps,2/25)$, $T=\ell^{2\tau}$.
+
+If there is no exceptional zero at $Q_0$, use that level
+and $b=1$. Otherwise let $q_0$ be the conductor. In II,
+if $q_0\le e^T$, keep the level and its correction.
+The norm estimate is $O(\exp(-\ell^{c_6}))$ for some
+$c_6>4\tau$. This suffices for case 3 of Section 3.
+
+In II with $q_0>e^T$ use $Q=e^{T/2}$ instead. In I with
+an exceptional zero use $Q=\sqrt{q_0}$. In the latter case
+$q_0\gg_A\ell^A$ for every $A$, by Siegel's theorem.
+For clarity, summation by parts with the trivial character
+sum bound up to $q_0$ and the bound $q_0$ afterwards gives
+$|L'(\sigma,\chi)|\ll\log^2(2q_0)$ on
+$1-c_5/\log Q_0\le\sigma\le1$. Thus
+\[
+ \ell^{-2/25}\gg 1-\beta_0\gg_\eta q_0^{-\eta}
+\]
+for each $\eta>0$, by taking a smaller exponent in the
+lower bound for $L(1,\chi)$ and absorbing the logarithms.
+
+In both reductions $Q<q_0$. Any exceptional character at
+the lower level therefore differs from the original one.
+
+\nextpage{An exceptional set in every short interval}
+
+By uniqueness at $Q_0$, the new zero, if present, has
+$1-\beta>c_5/\log Q_0$. Hence on either of our intervals
+the new correction has supremum
+\[
+ \ll\ell^{O(1)}\exp(-c_7\ell^{23/25})
+\]
+including the factor $\Lambda_Q$. We may therefore take
+$b=1$ at the lower level, using the triangle inequality in
+(11). This gives $O_A(\ell^{-A})$ in I and
+$O(\exp(-T/64))$ in the large-conductor case of II.
+Use the corresponding $D$ of Section 3, taking $\eta$
+small enough. All levels used are eventually greater
+than any fixed power of $\ell$.
+
+Translate the two intervals separately by their left
+endpoints $a_1,a_2$ and extend both sequences by zero
+in the cyclic group of length $\lceil512Y\rceil$.
+The relevant sums now have indices $2n-a_1-a_2$.
+They are distinct in one cell and no modular reflection
+in the supports represents a different integer sum.
+The normalized interval $U^3$ bounds give the same
+bounds up to a constant on the group. Lemma~\ref{slice}
+and Markov's inequality now cost
+$O_A(Y\ell^{-A})$ rows in I or $O(Y\exp(-c_8 T))$
+in II, per cell.
+
+Equation (1) on these supports holds with $N$ replaced
+by $Y$. The only further change in (2) is the same scale
+replacement, which leaves the normalization cost $O(U)$.
+Each interval $[X,X+X^\theta]$ meets only boundedly many
+cells, even across a dyadic boundary. Taking their union
+and reducing $c$ if necessary gives the exceptional-set
+bound in Theorem~\ref{thmforest}. The rest of the proof
+already used the localized lengths $Y_n$.

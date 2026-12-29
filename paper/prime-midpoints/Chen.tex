@@ -1,0 +1,275 @@
+\newpage
+\head{9}{Including every large row}
+\label{chen}
+We return to $Y_n=n$ and $I_n=[n/4,n/3]$. Put $X=2n$.
+A permitted pair consists of a prime $p$ and an integer
+$x=X-p$ satisfying
+\[
+ (x,X)=1,\quad x>1,\quad x\text{ squarefree},\quad
+ \Omega(x)\le2,\quad P^-(x)>X^{1/6}.
+\]
+Here $\Omega$ counts prime factors with multiplicity and
+$P^-$ denotes the least prime factor.
+
+\begin{thm}[All rows]\label{allrows}
+Fix an outdegree bound $d$. In either regime of
+Theorem~\ref{thmchain}, take a fixed exceptional set of
+the stated size. For all sufficiently large indices one
+can select permitted pairs, using two primes outside that
+set. On every edge of any increasing forest as in
+Theorem~\ref{thmforest}, now allowing all vertices and
+all midpoints and outdegree at most $d$, the column means
+are a permitted pair at the middle row, again using two
+primes if the middle row is outside the set. The exclusions,
+distinctness, Sidon windows and reservation for subsets
+hold with the same orders of magnitude. In particular this
+is possible on every step-six edge simultaneously.
+\end{thm}
+
+The theorem asserts existence of the exceptional set
+before the forest is chosen. A midpoint belonging to the
+set must still have a prime first entry. Knowing the
+number of permitted pairs at a bad midpoint is insufficient
+by itself. We prove a lower bound stable under a finite
+Fourier test, then use it on a smoothed convolution of
+the two endpoint lists.
+
+\nextpage{A weighted sieve statement}
+Write $L=\log X$ temporarily and define the convergent
+paired product
+\[
+ S(X,F)=\prod_\ell(1-1/\ell)^{-2}
+          \left(1-\frac{\nu_\ell}{\ell}
+          \indicator_{\ell\nmid F}\right),\qquad
+ \nu_\ell=\#\{0,X\}\pmod\ell .
+\]
+The product is over primes and both factors at a prime are
+taken together. Let $U$ be a fixed integer divisible by
+every prime up to $w$, where $w$ is large. Take
+$(r(X-r),U)=1$ and $I=[X/10,X/5]$.
+
+\begin{prop}\label{weighted}
+Let $\Phi(j)=\sum_{\nu=1}^k c_\nu e(\xi_\nu j)$ be
+nonnegative on the integers, with $\sum|c_\nu|\le C$.
+Suppose $\sum_{r+Uj\in I}\Phi(j)\ge\gamma X/U$
+for fixed $\gamma>0$. If $w$ is sufficiently large in terms
+of $C,\gamma$, then
+\[
+ \sum_{\substack{p=r+Uj\in I\\(p,X-p)\ {\rm permitted}}}\Phi(j)
+ \ \ge\ c_9\gamma\,\frac{X S(X,U)}{U L^2}.              \tag{12}
+\]
+The constant $c_9>0$ is absolute. The starting point
+can depend on $k,C,\gamma,U$. The frequencies may vary
+with $X$.
+\end{prop}
+
+The proof uses an explicit signed combination in Chen's
+switching method. We evaluate it on ordinary progressions
+and estimate its linear twists away from small rational
+frequencies. The comparison with permitted pairs is made
+only with nonnegative weights.
+
+\newpage
+\head{10}{The signed combination}
+\label{sieve}
+Fix $a=1/6$, $b=59/250$, $D=X^{1/2-\eta}$ with $\eta>0$
+a sufficiently small fixed constant. Mark the primes
+$X^a\le l<X^b$. Allow any $F\le L^{B_0}$ for a fixed
+$B_0>0$. In each sieve omit primes dividing $XF$.
+Use the ordinary upper and lower beta-sieve weights with
+$\beta=2$ from \cite[pp.~17--18]{grimmelt}, writing
+$\Theta^\pm(y;D,z)$ for their divisor sums on $y$,
+at level $D$ with sifting primes below $z$. Define
+\begin{align*}
+ \mathcal L_F(p)={}&\indicator_{p\ \mathrm{prime}}
+       \Theta^-(x;D,X^a)\\
+ &-\tfrac12\indicator_{p\ \mathrm{prime}}
+       \sum_{\substack{l\mid x\ \mathrm{marked}\\l\nmid XF}}
+             \Theta^+(x;D/l,X^a)\\
+ &-\big(A_0(x)+\tfrac12 A_1(x)\big)
+       \Theta^+(p;D,X^{1/5}),\qquad x=X-p .
+\end{align*}
+Here $A_0$ counts products of at least three primes
+$\ge X^b$, and $A_1$ products of one marked prime
+and at least two primes $\ge X^b$. Use ordered products
+divided by the factorial of the number of large factors.
+There are at most four factors since $5b>1$ and
+$a+4b>1$.
+
+On each class $p\equiv s\bmod F$ with $(s(X-s),F)=1$,
+the combination minorizes the indicator of permitted pairs,
+up to an error of total positive mass $O(X^{1-a}+X^{o(1)})$
+over all such classes in $I$. Here and in this section $p$
+may run over all integers.
+
+\nextpage{Pointwise comparison and the main terms}
+
+The expression is nonpositive at composite $p$. At prime
+$p\nmid X$ we have $(x,XF)=1$. If some sifting prime
+below $X^a$ divides $x$, the lower divisor sum is
+nonpositive. Otherwise the first two terms are bounded
+above by one minus half the number of distinct marked
+divisors. Thus on a squarefree bad product with at least
+three factors, the only positive possibilities have zero
+or one mark. The last term cancels these since the upper
+divisor sum on $p$ is one. Squares in the sifted set and
+divisibility by the possible endpoint $X^a$ affect
+$O(X^{1-a})$ integers, each requiring at most unit
+correction. The $p\mid X$ exceptions cost $X^{o(1)}$.
+We also have
+\[
+ |\mathcal L_F(p)|\ll \tau(p)^2+\tau(x)^2,\qquad
+ \sum_{p\in I}|\mathcal L_F(p)|\ll XL^3
+\]
+by the standard divisor bound $\tau(y)^2\le\tau_4(y)$.
+
+We claim that for any interval $J\subseteq I$ of length
+$\asymp X/L^{B_1}$, $B_1$ fixed, uniformly in the admissible
+classes,
+\[
+ \sum_{\substack{p\in J\\p\equiv s\bmod F}}\mathcal L_F(p)
+ \ge .007\frac{|J|S(X,F)}{F L^2}.                       \tag{13}
+\]
+To see this, the density for a sifting prime $\ell$ is
+$1/(\ell-1)$. The product up to $X^u$ times
+$1/\varphi(F)$ is
+$(1+o(1))e^{-\gamma_0}S(X,F)/(FuL)$ by Mertens'
+theorem, with $\gamma_0$ Euler's constant. The omitted
+corrections at primes dividing $X$ above $X^u$ are $1+o(1)$
+since there are at most $1/u$ such primes.
+
+\nextpage{Distribution after switching}
+
+For the first two terms the Bombieri--Vinogradov theorem
+applies at the ends of $J$ to moduli $Fd$ and $Fld$,
+respectively. In the latter $l$ is recovered as the unique
+large prime of $ld$. All moduli are at most $FD$. Use
+$\int_J dt/\log t$ before replacing it by $(1+o(1))|J|/L$.
+The total remainder is $O_A(XL^{-A})$ for every fixed $A$.
+
+For either product in the switched upper bound, place the
+factors in boxes with side ratios at most $1+L^{-K}$,
+cutting at all thresholds. Include every box meeting the
+required product interval $X-J$. This is an upper bound
+because the upper divisor sum is nonnegative. There are
+$L^{O_K(1)}$ boxes. The enlargement costs $O(XL^{-K}+1)$
+products of bounded multiplicity, negligible in the
+unsifted main term for $K$ sufficiently large.
+
+For each box, let $Z$ be its total weight without
+congruences. At $q=Fd$ the conditions $x\equiv X-s\bmod F$
+and $x\equiv X\bmod d$ specify a unit class. The main
+term is $Z/\varphi(q)$. In the principal character the
+cost of removing coprimality, summed over $q$, is
+$O(X^{1-a}L)$ even over all boxes. Indeed each product
+has at most four prime divisors, each $\ell\ge X^a$, and
+\[
+ \sum_{\substack{q\le FD\\\ell\mid q}}\frac1{\varphi(q)}
+ \ll\frac L{\varphi(\ell)} .
+\]
+This uses $\varphi(rs)\ge\varphi(r)\varphi(s)$ and
+$\sum_{s\le x}1/\varphi(s)\ll\log(2x)$.
+
+\nextpage{Character sums and sieve coefficients}
+
+For the other characters write $q=rv$ with conductor
+$r>1$. Split off one large prime, putting the two groups
+at scales $M,K'$ with $MK'\ll X$, both $\gg X^a$.
+Coefficients are bounded even with coprimality to $v$
+imposed. For $r\le L^J$ use Siegel--Walfisz on the
+single prime variable, losing $O(L)$ further terms for
+primes dividing $v$. The sum over conductors, induced
+characters and $v$ with weight $1/\varphi(rv)$ costs
+only powers of $L$. Here $J$ as an exponent is a large
+fixed number. For fixed $v$ and $r\asymp R>L^J/2$,
+Cauchy--Schwarz and the multiplicative large sieve give
+\[
+ \ll\frac{\sqrt{MK'(M+R^2)(K'+R^2)}}{R\varphi(v)}
+ \ll\frac{X/R+X^{1-a/2}+R\sqrt X}{\varphi(v)} .
+\]
+The last two terms save a power since $R\le FD$.
+Choose $J$ large after $K$ to obtain the desired arbitrary
+logarithmic saving over boxes and moduli.
+
+Apply the linear sieve of \cite[Lemma~2.5]{grimmelt}.
+Its one-dimensional product condition is uniform since
+omitting primes only decreases the inverse products.
+The lower and upper functions here are
+$2e^{\gamma_0}\log(s-1)/s$ on $2<s\le4$ and
+$2e^{\gamma_0}/s$ on $1\le s\le3$, respectively.
+The three arguments are
+\[
+ (1/2-\eta)/a,\qquad
+ (1/2-\eta-\log l/L)/a,\qquad
+ 5(1/2-\eta).
+\]
+They lie in these ranges. The upper and lower estimates
+are for the signed sieve main terms themselves.
+
+\nextpage{The switched volumes}
+
+Put $V(u)=u\omega(u)$ with $\omega$ Buchstab's function.
+For $k$ large factors the unsifted volume in units of
+$|J|/L$ tends to $V_k(1/b)$ where
+\[
+ V_k(u)=\frac{u}{k!}
+ \int_{\substack{v_1+\cdots+v_k=u\\v_i\ge1}}
+ \frac{dv_1\cdots dv_{k-1}}{v_1\cdots v_k}.
+\]
+The functions vanish off their supports. Indeed replace
+the prime variables successively by $dy/\log y$ using the
+prime number theorem. With the other product equal to
+$m$ the error is $O_A(X/(m L^A))$ at either endpoint,
+and reciprocal sums or integrals cost only powers of $L$.
+Change the final variable to $x$, the product, and put
+$\log y_i/L=bv_i$ for the others. The sum of the
+logarithmic coordinates tends uniformly to one before
+division by $b$. This gives the stated section integral.
+With a mark at exponent $t$, the remaining contribution
+of $k$ large factors becomes
+$V_k((1-t)/b)\,dt/(t(1-t))$.
+
+Expanding $u=\sum v_i$ gives
+$V_k(u)=\int_1^{u-1}V_{k-1}(s)\,ds/s$ for $k\ge2$,
+with empty integrals zero and $V_1=\indicator_{[1,\infty)}$.
+Hence $\sum_k V_k=V$ and $V_2(u)=\log(u-1)$ for $u\ge2$.
+In units of $|J|S(X,F)/(F L^2)$ the two switched costs
+as $\eta\downarrow0$ are bounded above by
+\[
+ 4\big(V(1/b)-1-\log(1/b-1)\big),\qquad
+ 2\int_a^b\frac{V((1-t)/b)-1}{t(1-t)}\,dt .
+\]
+
+\nextpage{Numerical slack and a support property}
+
+In the same units the first contribution is at least
+$4\log(1/(2a)-1)$ in the limit. Partial summation over
+the marks with density $1/(l-1)$ gives a cost at most
+\[
+ \int_a^b\frac{dt}{t(1/2-t)}
+ =2\log\frac{b(1-2a)}{a(1-2b)} .
+\]
+The lower term minus all three costs is at least
+$801352038310/10^{14}>.008$. The accompanying
+\texttt{Sieve.py} gives an integer enclosure. It rounds
+$V$ upwards on the mesh $1/500000$ by integrating
+$V(t)/t$ with the numerator at the right endpoint and
+denominator at the left. The decreasing marked integrand
+uses 100000 left rectangles and upward table lookup.
+For logarithms it sums the first 30 terms for
+$2\operatorname{arctanh}((x-1)/(x+1))$ with a geometric
+bound on the tail. Fix $\eta>0$ sufficiently small, then
+take $X$ large. This proves (13).
+
+Write $d=p_1\cdots p_j$ in decreasing prime order for
+any modulus appearing before multiplication by $F$.
+The support of the beta weights implies
+\[
+ p_1\cdots p_{i-1}p_i^2\le D\qquad(1\le i\le j).         \tag{14}
+\]
+Indeed the upper weights test the cube at odd positions,
+the lower weights at even positions. Untested positions
+after the first follow from the preceding cube test.
+The first lower position uses $X^{2a}\le D$. A marked
+prime placed before the upper weight at level $D/l$
+also works, since $l^2<D$.

@@ -500,6 +500,20 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns) · [GitHub push 57433572038](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `8f422ce655130f460b1ed57cf77cb699ba88aa4fdd5746d68873bea6fac3322e`
 
+<a id="prime-midpoints"></a>
+
+### [Prime midpoints and simultaneous Sidon selections in Goldbach representations](paper/prime-midpoints/README.md)
+
+[哥德巴赫分拆中的素数中点与同时 Sidon 选取](paper/prime-midpoints/README.zh.md)
+
+The first draft and the [first public preprint](paper/prime-midpoints/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](paper/prime-midpoints/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](paper/prime-midpoints/paper.pdf) | 2026-12-30 | — | — | Theorems 1–2 give one choice of prime pairs with prime midpoints and Sidon windows outside a fixed exceptional set. Section 8 uses a separate short interval estimate. Theorem 5 keeps all rows by a weighted Chen sieve, allowing semiprimes in the second column at exceptional indices. Lean proves an abstract selection theorem.<br>定理 1、2 在固定例外集外给出一套兼有素数中点和短窗 Sidon 性质的选取。第 8 节另用短区间估计。定理 5 通过加权陈氏筛保留所有行，在例外下标的第二列允许半素数。Lean 核验抽象选择定理。 |
+
 <a id="power-shifts"></a>
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](paper/power-shifts/README.md)

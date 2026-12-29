@@ -1,6 +1,6 @@
 # 稠密素数子集中的哥德巴赫表示数与对数尺度的例外集
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#rough-subsets)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/e21886e87e81cf871f1b11fc6620b838386f048d/paper/rough-subsets/paper.pdf) · [English](README.md) · [源码](paper.tex) · [引用](CITATION.cff) · [版本](../../VERSIONS.md#rough-subsets)
 
 初稿、首次公开及首份预印本均为 2026 年 12 月 30 日，东八区。本文尚未经同行评审。
 

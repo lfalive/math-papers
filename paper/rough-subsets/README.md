@@ -1,6 +1,6 @@
 # Goldbach counts in dense prime subsets at logarithmic exceptional scales
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#rough-subsets)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/e21886e87e81cf871f1b11fc6620b838386f048d/paper/rough-subsets/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#rough-subsets)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This research preprint has not been peer reviewed.
 

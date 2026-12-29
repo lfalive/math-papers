@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "The estimate concerns common approximation spaces and aggregate squared error. See VERSIONS.md for the PDF history."
 type: dataset
-version: "1"
+version: "2"
 date-released: 2026-12-30
 title: "Manuscript and checks for Low-rank approximation of Goldbach rows"
 authors:
@@ -10,6 +10,7 @@ keywords:
   - "Goldbach representations"
   - "singular values"
   - "restriction theory"
+  - "primitive Dirichlet characters"
   - "large sieve"
   - "Lean 4"
 preferred-citation:
@@ -18,4 +19,4 @@ preferred-citation:
   authors:
     - name: "lfalive"
   year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf"
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-rows/paper.pdf"

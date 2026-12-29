@@ -1,0 +1,135 @@
+\newpage\head{20}{Verification of the new results}
+
+\textbf{A complete interval lower bound.}
+The following declaration was checked in Lean~4.36.0.
+\begin{center}\ttfamily
+external/WindowPublic.lean\\
+PrimeRows.Amplifier.universal
+\end{center}
+It establishes \eqref{onehundred} for every finite $P$ of natural
+numbers, prime set $Q$, $b\ge0$, $T\subseteq(b,b+H]$ and
+$1\le d\le H$. More precisely the statement quantifies $d,P$
+first, then asserts the existence of $V$, then quantifies
+$Q,T,b,H$. It uses the cross-multiplied bound, which allows
+$P$ empty. The proof chooses the span with denominators
+at most $\lfloor\sqrt d\rfloor$. Nesting is immediate
+from the definition and is not required in the Lean statement.
+
+The archive includes the six files from Section~9, twelve
+new files under \texttt{lean/} and a final interface in
+\texttt{external/}. Three new files handle parts of the
+upper bound, including a projection identity and block
+counts for ordinary intervals. The remaining new files
+develop the lower bound including its finite harmonic estimate,
+the two alternatives in Section~11, the projection and the
+application of a large sieve inequality.
+
+For the large sieve itself the final interface imports the
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/62bb1fc67638c8e86f76884d688a0de35b76f608/lean/Conjectures/Goldbach/MontgomeryVaughan1973AdditiveLargeSieveSharp.lean}{formal
+proof by Goldbach-Proofs contributors} \cite{gp}. Four external
+source files are identified by revision, Git blob and SHA-256
+in \texttt{checks/Window.py}. The script checks these hashes
+before use. Without the interface the local result
+\texttt{dictionary} takes the large sieve as a hypothesis.
+
+The 19 local modules gave 39 axiom reports, each using only
+standard axioms. All 23 modules including dependencies passed
+individual kernel replay. The upper estimates, weighted and
+progression extensions, interpolation, limiting spectra and
+sharp constants are paper arguments.
+
+\newpage
+{\LARGE\bfseries Finite tests and numerical separation\par}
+
+The independent script \texttt{checks/Spectrum.py} checks
+the rational kernel identity of Section~19 for six truncations
+and 65 even differences. In 18 small examples at
+$J=1,2,3,5$ it checks the mean square of $F$, the unit mean
+of $G$, the cross term for $F_1-F$ and the corrected values
+at prime differences. These tests enumerate 39,360 entries
+of periods. They do not enter the proof.
+
+The same script gives certified intervals for \eqref{kappadef},
+\[
+       2.259<\kappa_1<2.260,\qquad
+       2.845<\kappa_\infty<2.846.
+\]
+Here are details of the error bounds. Include all primes up
+to $N=100\,000$, using the half logarithm of $C_J$ in the
+same sum. Beyond $N$ each summand is positive and at most
+$(4\log v+5)/v^2$. Indeed $\log(v/z(v))\le\log(v/(v-2))
+\le4/v$, $a_v\le 1/v$ and
+$\tfrac12\log(1+(v-1)^{-3})\le 1/v^2$ for $v\ge4$.
+Thus the entire omitted part is at most $(4\log N+9)/N$
+by integration over all integers.
+
+Bound $\gamma$ between $H_N-\log N-1/N$ and $H_N-\log N$.
+For every logarithm first remove a power of 2, reducing the
+argument to $1\le y\le2$. With $u=(y-1)/(y+1)$ use
+\[
+  0\le \log y-2\sum_{j=0}^{17}\frac{u^{2j+1}}{2j+1}
+         \le 3(1/3)^{37}<10^{-16}.
+\]
+Logarithms of square roots are obtained by division by two.
+All rounding is outwards on multiples of $10^{-16}$. Only
+integer arithmetic is needed for these enclosures.
+
+\newpage
+{\LARGE\bfseries Reproduction and sources for v2\par}
+
+From the repository root with the pinned toolchain and
+Mathlib available, set the working directory for the tests
+as below. The option \texttt{--fetch} reads four pinned
+public files. To use a local copy instead, replace it with
+\texttt{--upstream DIR} pointing to the \texttt{lean/} directory
+at revision \texttt{62bb1fc67638} with LF line endings.
+\begin{verbatim}
+cd paper/prime-rows
+python -B checks/Exact.py
+python -B checks/Spectrum.py
+tectonic paper.tex
+cd ../..
+lake env python -B paper/prime-rows/checks/Window.py \
+    --replay --fetch --kernel
+\end{verbatim}
+The local files are compiled with warnings treated as errors.
+An upstream file contains a deprecation warning for
+\texttt{push\_neg}. The use of these files concerns the
+large sieve theorem only. References [1]--[6] are on page 9.
+
+\begingroup\small\raggedright
+\renewcommand{\refname}{Additional references}
+\begin{thebibliography}{MRT}
+\bibitem[G]{sierra}
+D.~Garc\'ia-Mart\'in, E.~Ribas, S.~Carrazza, J.~I.~Latorre and
+G.~Sierra.
+\href{https://doi.org/10.22331/q-2020-12-11-371}{The Prime state and its quantum relatives}.
+\emph{Quantum} \textbf{4} (2020), 371.
+\href{https://arxiv.org/pdf/2005.02422\#page=7}{Eq.~(22)} and
+\href{https://arxiv.org/pdf/2005.02422\#page=18}{Appendix~C}.
+
+\bibitem[GP]{gp}
+Goldbach-Proofs contributors.
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/62bb1fc67638c8e86f76884d688a0de35b76f608/lean/Conjectures/Goldbach}{Formal proof of the additive large sieve and dependencies},
+revision \texttt{62bb1fc67638} (2026).
+
+\bibitem[K]{kou}
+D.~Koukoulopoulos.
+\href{https://arxiv.org/pdf/1405.6592v2\#page=3}{Primes in short arithmetic progressions}.
+\emph{Int. J. Number Theory} \textbf{11} (2015), 1499--1521.
+
+\bibitem[MRT]{mrt}
+K.~Matom\"aki, M.~Radziwi{\l}{\l} and T.~Tao.
+\href{https://doi.org/10.1112/plms.12181}{Correlations of the von Mangoldt and higher divisor functions I. Long shift ranges}.
+\emph{Proc. Lond. Math. Soc.} \textbf{118} (2019), 284--350.
+\href{https://arxiv.org/pdf/1707.01315v3\#page=8}{Theorem~1.3(i)} of the linked preprint.
+
+\bibitem[V]{vaughan}
+R.~C.~Vaughan.
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf\#page=3}{The Bombieri--Vinogradov theorem}. Section~1, pp.~1--3.
+\end{thebibliography}
+\endgroup
+
+\textbf{Preparation.} The author used OpenAI Codex to assist
+with mathematical development, writing, code and verification.
+This is a research preprint without peer review.

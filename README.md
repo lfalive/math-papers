@@ -14,7 +14,7 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 | [Quadratic rings](topics/quadratic.md) | Prime determinants and additive representations in quadratic rings | 2 |
 | [Probability and graph theory](topics/graphs.md) | Locally irregular total colouring, matching avoidance and 2-domination | 3 |
 | [Sidon selections and Golomb rulers](topics/rulers.md) | Prescribed sums in one batch or overlapping windows, block shifts and one-row extensions | 4 |
-| [Goldbach representations](topics/goldbach.md) | The prime parallelogram equation, prime translates, common summands, binary shifts, row approximation, thin prime classes, disjoint pairs, erasures and small summands | 9 |
+| [Goldbach representations](topics/goldbach.md) | The prime parallelogram equation, spectra of Goldbach rows, prime translates, common summands, binary shifts, thin prime classes, disjoint pairs, erasures and small summands | 9 |
 
 <a id="chinese"></a>
 
@@ -30,7 +30,7 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 | [二次整数环](topics/quadratic.md#chinese) | 二次整数环中的素行列式与加法表示 | 2 |
 | [概率与图论](topics/graphs.md#chinese) | 局部不规则全着色、漏掉匹配的概率与二重支配 | 3 |
 | [Sidon 选点与哥隆尺](topics/rulers.md#chinese) | 单批与重叠窗口的指定行和、逐块平移与单行延拓 | 4 |
-| [哥德巴赫表示](topics/goldbach.md#chinese) | 素数对的平行四边形方程、素数平移、共同素数加数、二进制平移、行近似、稀疏分组、互不重复的配对、删除问题与小素加数 | 9 |
+| [哥德巴赫表示](topics/goldbach.md#chinese) | 素数对的平行四边形方程、哥德巴赫行的谱、素数平移、共同素数加数、二进制平移、稀疏分组、互不重复的配对、删除问题与小素加数 | 9 |
 
 <a id="citation"></a>
 
@@ -155,6 +155,10 @@ python -B paper/xor-pairs/checks/Finite.py
 python -B paper/xor-pairs/checks/Sieve.py
 lake env python -B paper/prime-rows/checks/Replay.py --replay
 python -B paper/prime-rows/checks/Exact.py
+python -B paper/prime-rows/checks/Spectrum.py
+lake env python -B paper/prime-rows/checks/Window.py --replay --kernel
+# With the four pinned public large-sieve sources · 可选，联网复核上游大筛及最终定理
+lake env python -B paper/prime-rows/checks/Window.py --replay --kernel --fetch
 lake env lean paper/sidon-erasures/checks/Check.lean
 python paper/sidon-erasures/checks/exact.py
 lake env lean paper/sidon-banks/checks/Check.lean

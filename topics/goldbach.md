@@ -4,13 +4,19 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second paper counts missed targets when one summand is restricted to a short list. The third paper studies common prime summands for several shifted targets. The fourth counts representations separated by a prescribed binary mask. The fifth estimates the partial sums of squared singular values of the representation matrix. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. This leaves the binary Goldbach conjecture open. The second determines two optimal constants for approximation of the representation matrix. The third counts missed targets when one summand is restricted to a short list. The fourth studies common prime summands for several shifted targets. The fifth counts representations separated by a prescribed binary mask. The partition and small-summand papers allow exceptional even numbers. The interval certificate checks every even number within its stated ranges. The erasure paper asks how many Sidon sets it takes to destroy representations.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
 For distinct prime inputs there are exactly two multiplicative solutions. With $f(0)=0$, one diagonal equation leaves only the square function. The paper also gives a sparse choice of tests and disjoint paths from almost all even targets. [Theorem 4](../paper/prime-parallelogram/paper.pdf#page=13) classifies the odd-prime solutions. The test at $(3,2)$ alone then recovers the original two solutions. [Appendix A](../paper/prime-parallelogram/paper.pdf#page=17) gives a second sieve used to formalize the entire multiplicative classification in Lean.
 
 [PDF](../paper/prime-parallelogram/paper.pdf) (20 pages) · [LaTeX](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [Checks](../paper/prime-parallelogram/check.py) · [Versions](../VERSIONS.md#prime-parallelogram)
+
+### [Low-rank approximation of Goldbach rows](../paper/prime-rows/README.md)
+
+For $H$ consecutive targets, project the rows $r_n(x)=1_Q(n-x)$ onto one $d$-dimensional space. When both column and partner sets are prime sets and the rows contain enough pairs, the optimal retained fraction has order $\log(2d)/\log(2H)$ for $1\le d\le H$. [Theorem 6](../paper/prime-rows/paper.pdf#page=10) also covers arbitrary steps. [Theorem 13](../paper/prime-rows/paper.pdf#page=28) gives the optimal constant terms in the universal interval lower bounds for integer and prime columns. [Theorem 15](../paper/prime-rows/paper.pdf#page=39) realizes both spectra on actual prime differences.
+
+[PDF](../paper/prime-rows/paper.pdf) (45 pages) · [LaTeX](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [Checks](../paper/prime-rows/checks/) · [Versions](../VERSIONS.md#prime-rows)
 
 ### [Avoiding logarithmically many prime translates](../paper/prime-translates/README.md)
 
@@ -29,12 +35,6 @@ For $n^{8/33+\varepsilon}\le H\le n/8$, every sufficiently large even $n$ has th
 For $N=2^b$ and even $4N\le n\le N^K$, with fixed $K>1$, [Theorem 6](../paper/xor-pairs/paper.pdf#page=10) bounds the number of $x<N$ for which both $x$ and its translate by a prescribed nonzero XOR mask give prime pairs of sum $n$. The bound is $O_K(N(\log b)^{12}/b^4)$ for every mask. [Theorem 1](../paper/xor-pairs/paper.pdf#page=2) classifies ordered-pair distances under partial translations. In fixed proportional ranges the diameter is three for almost every even target.
 
 [PDF](../paper/xor-pairs/paper.pdf) (18 pages) · [LaTeX](../paper/xor-pairs/paper.tex) · [Sieve](../paper/xor-pairs/Digital.tex) · [Lean](../paper/xor-pairs/lean/) · [Checks](../paper/xor-pairs/checks/) · [Versions](../VERSIONS.md#xor-pairs)
-
-### [Low-rank approximation of Goldbach rows](../paper/prime-rows/README.md)
-
-Given two sets of primes $P,Q$ up to $X$ of sizes comparable to $X/\log X$, form rows $r_n(p)=1_Q(n-p)$ indexed by $p\in P$. Keep any rows accounting for a fixed positive proportion of the pairs. [Theorem 1](../paper/prime-rows/paper.pdf#page=2) gives the order $\log(2d)/\log X$ for the largest fraction of energy retained by projection onto a common $d$-dimensional space. The [space for the lower bound](../paper/prime-rows/paper.pdf#page=6) only depends on $P,d$.
-
-[PDF](../paper/prime-rows/paper.pdf) (9 pages) · [LaTeX](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [Checks](../paper/prime-rows/checks/) · [Versions](../VERSIONS.md#prime-rows)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -68,13 +68,19 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇估计限用指定素数作加数时会遗漏多少偶数。第三篇研究一批平移目标能共用哪些素数加数。第四篇估计按同一掩码异或后仍给出表示的点数。第五篇估计表示矩阵的前若干个奇异值的平方和。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设，二元哥德巴赫猜想本身仍未解决。第二篇给出表示矩阵低秩近似的两个最优常数。第三篇估计限用指定素数作加数时会遗漏多少偶数。第四篇研究一批平移目标能共用哪些素数加数。第五篇估计按同一掩码异或后仍给出表示的点数。稀疏分组和小素加数允许例外偶数。区间证书逐个覆盖指定范围内的偶数。删除问题则问，要删去多少个 Sidon 集才能破坏已有的表示。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
 两素数互异时恰有两个乘性解。规定 $f(0)=0$ 后，任意一道对角方程就能排除另一个解，只留下平方函数。正文另有稀疏选取方程的判据和适用于几乎所有偶数的不交路径定理。[定理 4](../paper/prime-parallelogram/paper.pdf#page=13) 给出互异奇素数对的完整分类，只补 $(3,2)$ 一条就能恢复原来的两解。[附录 A](../paper/prime-parallelogram/paper.pdf#page=17) 给出另一种筛法，乘性分类已完整通过 Lean 核验。
 
 [PDF](../paper/prime-parallelogram/paper.pdf) (20 页) · [源码](../paper/prime-parallelogram/paper.tex) · [Lean](../paper/prime-parallelogram/lean/) · [复核](../paper/prime-parallelogram/check.py) · [版本](../VERSIONS.md#prime-parallelogram)
+
+### [哥德巴赫行的低秩近似](../paper/prime-rows/README.zh.md)
+
+把连续 $H$ 个目标对应的行 $r_n(x)=1_Q(n-x)$ 投影到同一个 $d$ 维子空间。若两组加数都是素数且窗口中配对足够多，则 $1\le d\le H$ 时，最多能保留的平方范数占比与 $\log(2d)/\log(2H)$ 同阶。[定理 6](../paper/prime-rows/paper.pdf#page=10) 也处理任意步长。[定理 13](../paper/prime-rows/paper.pdf#page=28) 给出整数列和素数列两类区间通用下界的最优常数项。[定理 15](../paper/prime-rows/paper.pdf#page=39) 用真实素数差矩阵实现这两种谱。
+
+[PDF](../paper/prime-rows/paper.pdf) (45 页) · [源码](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [复核](../paper/prime-rows/checks/) · [版本](../VERSIONS.md#prime-rows)
 
 ### [对数多个素数平移的遗漏下界](../paper/prime-translates/README.zh.md)
 
@@ -93,12 +99,6 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 设 $N=2^b$，固定 $K>1$。对每个偶数 $4N\le n\le N^K$ 和任意指定的非零异或掩码，[定理 6](../paper/xor-pairs/paper.pdf#page=10) 证明至多有 $O_K(N(\log b)^{12}/b^4)$ 个 $x<N$ 在异或前后都给出 $n$ 的素数对表示。[定理 1](../paper/xor-pairs/paper.pdf#page=2) 刻画两个点同时作部分平移时的距离。在固定比例的区间内，几乎所有偶数对应的有序对图直径都是三。
 
 [PDF](../paper/xor-pairs/paper.pdf) (18 页) · [源码](../paper/xor-pairs/paper.tex) · [数字筛](../paper/xor-pairs/Digital.tex) · [Lean](../paper/xor-pairs/lean/) · [复核](../paper/xor-pairs/checks/) · [版本](../VERSIONS.md#xor-pairs)
-
-### [哥德巴赫行的低秩近似](../paper/prime-rows/README.zh.md)
-
-在不超过 $X$ 的素数中取两组 $P,Q$，规模都与 $X/\log X$ 同阶。以 $p\in P$ 为列，令 $r_n(p)=1_Q(n-p)$。任选一批包含固定正比例配对的行。[定理 1](../paper/prime-rows/paper.pdf#page=2) 证明，把这些行投影到同一个 $d$ 维子空间，最多能保留的平方范数占比与 $\log(2d)/\log X$ 同阶。[下界的空间](../paper/prime-rows/paper.pdf#page=6) 只依赖 $P,d$。
-
-[PDF](../paper/prime-rows/paper.pdf) (9 页) · [源码](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [复核](../paper/prime-rows/checks/) · [版本](../VERSIONS.md#prime-rows)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

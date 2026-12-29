@@ -1,0 +1,514 @@
+\newpage\head{10}{A common space for all progressions}
+{\small\sffamily\color{sea}Sections 10 onward were drafted and first released in v2, 30 December 2026.}
+
+From now on let $P,Q$ be arbitrary nonempty finite sets of
+primes. Keep the notation of Section~1 but let
+\[
+  T\subseteq\{b+\ell j:1\le j\le H\},\qquad
+  b\in\Z,\quad H,\ell\in\Z_{>0},\quad 1\le d\le H.
+\]
+The dimension is at most $d$, also when $d>s$. Put
+\[
+ D_\ell(x)=\prod_{\substack{p\le x\\p\nmid\ell}}(1-1/p)^{-1},
+ \qquad
+ V_d=\operatorname{span}_{\C}
+ \big\{(\e(pa/m))_{p\in P}:1\le a\le m\le\sqrt d\big\}.
+\]
+Here $p$ in the product ranges over primes. The spaces are
+nested and have dimension at most $d$. They depend only on $P,d$.
+
+\begin{thm}\label{ap}
+Uniformly in all these parameters,
+\begin{equation}\label{apenergy}
+ \frac{M^2 D_\ell(2d)}{sH}
+       \ll E(V_d,T)\le E_d(T)
+       \ll \frac{tH D_\ell(2d)}{D_\ell(H)^2}.
+\end{equation}
+If $M\ge c\sqrt{st}\,H/D_\ell(H)$ for a fixed $c>0$, then
+$s\asymp_c t$ and
+\[
+ E(V_d,T)\asymp_c E_d(T)\asymp_c
+             M\frac{D_\ell(2d)}{D_\ell(H)} .
+\]
+For $\ell=1$ the lower bound includes
+\begin{equation}\label{onehundred}
+ \frac{M^2\log(2d)}{112sH}\le E(V_d,T).
+\end{equation}
+\end{thm}
+
+For $\ell=1$, Mertens' theorem gives $D_1(x)\asymp\log(2x)$
+for $x\ge1$. No global bound on the primes is needed.
+For general $\ell$, omitting just the primes dividing $\ell$
+can change the answer even for $d=1$. Section~15 gives examples.
+
+\newpage
+{\LARGE\bfseries What the two estimates require\par}
+
+\begin{thm}\label{weighted}
+For the lower bounds in \eqref{apenergy} and \eqref{onehundred},
+$P$ may be any finite nonempty set of integers and the row
+entries may be arbitrary complex $a(n,p)$ supported where $n-p$
+is prime. Replace $M$ in these bounds by
+\[
+               M_a=\left|\sum_{n\in T}\sum_{p\in P}a(n,p)\right|
+\]
+and project the new rows $a_n$ onto the same $V_d$. Moreover,
+for $\ell=1$, as $d\to\infty$,
+\begin{equation}\label{sharp}
+ \sum_{n\in T}\|\proj_{V_d}a_n\|^2
+   \ge\frac{M_a^2}{sH}
+   \left(\tfrac12\log d-O(1)\right).
+\end{equation}
+The leading constant is optimal even if both sets are prime
+sets, the entries are zero or one as in Section~1, and the
+space may be chosen after seeing the entire matrix.
+
+For the upper bound in \eqref{apenergy}, $P,Q$ are prime sets.
+One may replace the entries by
+\[
+ c_n g_p u_{n-p},\qquad |c_n|,|g_p|\le1,\qquad
+ \operatorname{supp}u\subseteq Q,
+\]
+replacing $t$ by $\sum_q|u_q|^2$.
+\end{thm}
+
+The lower estimate uses only the support of the entries and
+their total sum. The upper estimate uses the common sequence
+$u$ on the differences. For complex entries the sum of squared
+row norms need not equal $M_a$.
+
+First we prove the lower estimates except for \eqref{sharp}.
+Next we prove a restriction inequality on progressions and use
+it twice on each of a family of rectangular blocks. This will
+also give bounds when the approximating space can change from
+one interval to the next. The proof of \eqref{sharp} uses
+interpolation at primes. An example with an explicit spectrum
+establishes optimality.
+
+\newpage\head{11}{Testing the prime differences}
+
+For $1\le Y\le\sqrt d$ let $\F_\ell(Y)$ consist of the reduced
+fractions modulo one of denominator $m\le Y$ coprime to
+$\ell$. Include zero with denominator 1. Multiplication by
+$\ell$ permutes this set, so the resulting points are separated
+by at least $Y^{-2}$. Put
+\[
+ w_q=\sum_{\substack{n\in T,\ p\in P\\n-p=q}}a(n,p),
+ \qquad Z(\theta)=\sum_{q\ {\rm prime}}w_q\e(q\theta).
+\]
+These sums are finite. For $\theta\in\F_\ell(Y)$ the vector
+$v_\theta=(\e(p\theta))_{p\in P}$ is in $V_d$ and
+\[
+ Z(\theta)=\left\langle
+      \sum_{n\in T}\e(n\theta)\proj_{V_d}a_n,v_\theta
+                    \right\rangle
+\]
+with the inner product linear in its first argument.
+Use Cauchy, then the additive large sieve \cite{mv} on each
+coordinate in the variable $j$ for $n=b+\ell j$, filling
+missing indices with zeros. We obtain
+\begin{equation}\label{aplarge}
+ \sum_{\theta\in\F_\ell(Y)}|Z(\theta)|^2
+    \le s(H+Y^2)\sum_{n\in T}\|\proj_{V_d}a_n\|^2 .
+\end{equation}
+
+We record two ways to bound the left side from below.
+Let $1\le U\le Y$ be an integer. First suppose that
+$2U|w_p|\le M_a$ for every prime $p\le U$ not dividing
+$\ell$. For squarefree $m\le U$ coprime to $\ell$,
+\[
+ \sum_{a\bmod m}^{*} Z(a/m)
+      =\mu(m)\left(\sum_q w_q-\sum_{p\mid m}p w_p\right).
+\]
+This is the identity of Section~7. Since the sum of the distinct
+prime divisors of $m$ is at most $m$, the magnitude is at least
+$M_a/2$. Cauchy now gives
+\begin{equation}\label{apspread}
+ \sum_{\theta\in\F_\ell(Y)}|Z(\theta)|^2
+       \ge\tfrac14 M_a^2 S_\ell(U),\qquad
+ S_\ell(U)=\sum_{\substack{m\le U\\(m,\ell)=1}}
+                      \frac{\mu^2(m)}{\varphi(m)} .
+\end{equation}
+
+\newpage
+{\LARGE\bfseries A large coefficient at one prime\par}
+
+Otherwise choose $p\le U$, $p\nmid\ell$ with
+$2U|w_p|>M_a$. For every multiple $r$ of $p$ with $r\le Y$
+and $(r,\ell)=1$ all the points $j/r$ are available. The
+only prime congruent to $p$ modulo $r$ is $p$ itself.
+Orthogonality therefore gives, even for complex weights,
+\begin{equation}\label{appeak}
+ \sum_{j\bmod r}|Z(j/r)|^2
+   =r\sum_{a\bmod r}\left|\sum_{q\equiv a\bmod r}w_q\right|^2
+   \ge r|w_p|^2 > rM_a^2/(4U^2).
+\end{equation}
+
+\textbf{An explicit interval bound.}
+Take $\ell=1$, $Y=\lfloor\sqrt d\rfloor$ and
+$U=\lfloor d^{1/6}\rfloor$. Write $H_U=\sum_{j=1}^U1/j$.
+We have
+\[
+  Y\ge U^3,\qquad 7H_U\ge\log(2d),\qquad
+  2S_1(U)\ge H_U .
+\]
+The last inequality follows by writing each $j=k^2m$ with
+$m$ squarefree and using $\sum 1/k^2\le2$.
+Use \eqref{apspread} or take $r=p\lfloor Y/p\rfloor\ge Y/2$
+in \eqref{appeak}. Either gives at least $M_a^2 H_U/8$.
+Since $H+Y^2\le2H$, this proves \eqref{onehundred} in full.
+
+\textbf{Arbitrary steps.}
+Keep $Y$ and take $U=\lfloor d^{1/8}\rfloor$. If there is a
+large coefficient, take for $r$ the largest power of $p$ at
+most $Y$. Then $r>Y/U$, so \eqref{appeak} gives
+$\gg d^{1/8} M_a^2$, sufficient by $D_\ell(2d)\ll\log(2d)$.
+For the other case we need
+$S_\ell(U)\gg D_\ell(2d)$, proved on the next page.
+The finitely many small $d$ are also immediate from $Z(0)$.
+
+In the unweighted experiment with $\ell=1$ the Lean proof
+uses a simpler variant of the second argument. All $w_q$ are
+nonnegative. Thus any $w_q>M/(2U)$ can be used with $r=Y$,
+since other terms in the same residue class can only increase
+its total mass.
+
+\newpage\head{12}{A restriction bound in a progression}
+
+We first give a truncation argument valid for all $\ell$.
+Mertens' estimates give, for $1\le y\le x$,
+\begin{equation}\label{ratio}
+ \frac{D_\ell(x)}{D_\ell(y)}
+      \le\frac{D_1(x)}{D_1(y)}\ll\frac{\log(2x)}{\log(2y)} .
+\end{equation}
+Take $x\ge2$ and fixed $0<\beta\le1$. To estimate
+$S_\ell(x^\beta)$ from below restrict to primes $p\le x^\eta$
+not dividing $\ell$, with $\eta>0$ small in terms of $\beta$.
+The untruncated squarefree sum on these primes is
+\[
+      \prod_p(1+1/(p-1))=D_\ell(x^\eta)\gg_\eta D_\ell(x).
+\]
+After normalization this is the law of an independent product
+of primes, each included with probability $1/p$. Its expected
+logarithm is at most $\eta\log x+O(1)$. By Markov's inequality
+at least half the mass has product at most $x^\beta$, for
+large $x$. Thus $S_\ell(x^\beta)\asymp_\beta D_\ell(x)$,
+using the full product for the upper bound. This proves the
+remaining lower bound of Section~11.
+
+\begin{lem}\label{restrict}
+Let $C\ge1$ be fixed. Suppose $\mathcal J$ is contained in an
+interval of at most $CH$ consecutive integers and
+$u+\ell j$ is prime for every $j\in\mathcal J$. If $F$ is a
+set of $R\ge1$ points of $\T=\mathbb R/\Z$ spaced by at
+least $1/(CH)$, then
+\begin{equation}\label{aprestrict}
+ \sum_{\alpha\in F}\left|\sum_{j\in\mathcal J}a_j\e(j\alpha)\right|^2
+ \ll_C H\frac{D_\ell(2R)}{D_\ell(H)}\sum_{j\in\mathcal J}|a_j|^2 .
+\end{equation}
+In particular $|\mathcal J|\ll_C H/D_\ell(H)$.
+\end{lem}
+
+For $\ell=1$ the estimate follows by duality from
+\href{https://arxiv.org/pdf/2109.10180v2\#page=15}{Ramar\'e's
+Theorem~10.1} \cite{ramare} for primes in intervals. The proof
+below uses the large sieve and excludes prime factors of the
+step from each new denominator.
+
+\newpage
+{\LARGE\bfseries Separating the enlarged frequency set\par}
+
+\begin{proof}[Proof of Lemma~\ref{restrict}]
+The assertion for one point follows from \eqref{aprestrict}
+with constant coefficients. If $R\ge H^{1/8}$, the ordinary
+large sieve gives \eqref{aprestrict} by \eqref{ratio}.
+Take $R<H^{1/8}$ and put $Y=\lfloor H^{1/8}\rfloor$.
+Remove the indices with $u+\ell j\le Y$. Their contribution
+alone is at most $RY\sum|a_j|^2$, absorbed in the desired
+bound by Mertens' estimate. By the triangle inequality it
+remains to treat the resulting sum $S(\alpha)$.
+
+Start with squarefree $m\le Y$ coprime to $\ell$ whose prime
+factors all exceed $W=4R^2$. For each distinct $\alpha,\beta\in F$
+there is at most one reduced rational modulo one of denominator
+at most $Y^2$ within $1/(3CH)$ of $\alpha-\beta$. Indeed
+distinct rationals have distance at least $Y^{-4}$.
+This rational cannot be zero. If it exists and all its
+denominator primes exceed $W$, forbid one such prime.
+This costs at most $R^2$ forbidden primes. Discard every
+$m$ divisible by a forbidden prime.
+
+The points $\alpha+\ell a/m$ indexed by the surviving $m$,
+the reduced $a\bmod m$ and $\alpha\in F$ are now separated
+by $1/(3CH)$. For fixed $\alpha$ use coprimality. For
+distinct $\alpha,\beta$ a violation would produce the
+rational just considered, with denominator dividing the
+least common multiple of the two surviving denominators.
+
+The truncated product argument above gives
+$\sum_m 1/\varphi(m)\gg D_\ell(H)/D_\ell(2R)$ on the
+survivors. Deleting primes at most $W$ loses at most
+$D_\ell(W)\ll D_\ell(2R)$ and the forbidden primes lose a
+factor at most $\exp(O(R^2/W))$. Finally, all surviving primes
+$u+\ell j$ exceed $m$, so
+\[
+     \sum_{a\bmod m}^{*}\e(ua/m)S(\alpha+\ell a/m)
+        =\mu(m)S(\alpha).
+\]
+Apply Cauchy, sum over $m$ and $\alpha$, and use the ordinary
+large sieve on the separated set. This gives
+$\sum_\alpha |S(\alpha)|^2\sum_m1/\varphi(m)\ll_C H\sum|a_j|^2$.
+\end{proof}
+
+
+
+\newpage\head{13}{Localizing the upper bound}
+
+We prove the weighted upper bound in Theorem~\ref{weighted}.
+Multiplication on the left or right by a diagonal contraction
+does not increase any singular value. We may therefore take
+$c_n=g_p=1$. The maximum squared projected norm of the rows
+is the sum of the first $d$ squared singular values. It also
+equals the maximum when projecting the columns onto a common
+subspace of dimension at most $d$. These statements hold for
+complex matrices by the same argument as in Section~3, using
+conjugate spaces when identifying rows with column vectors.
+
+Group the columns $p$ by their residue modulo $\ell$.
+Within each residue class partition the quotients into
+consecutive blocks of $H$ integers. A block $P_i$ of columns
+can use only one residue class of $q$ and a range of at most
+$2H$ consecutive quotients in it. Let $Q_i$ consist of the
+$q\in Q$ that can occur. Each $q$ can occur in at most two
+blocks. Indeed all possible $p=b+\ell j-q$ have one residue
+and their quotients lie in $H$ consecutive positions. Thus
+\[
+   t_i=\sum_{q\in Q_i}|u_q|^2,\qquad \sum_i t_i\le2\sum_q|u_q|^2.
+\]
+For a fixed projection of the columns the squared norms add
+over the blocks. We may maximize separately on each one,
+then return to projecting the rows within each block.
+
+Write $U=H/D_\ell(H)$. Both $|P_i|$ and $|Q_i|$ are
+$O(U)$ by Lemma~\ref{restrict}. Work in quotient coordinates,
+translating the two supports into $[0,H)$ and $[0,2H)$.
+In these coordinates the block consists of selected rows of
+the matrix $u(y-x)$, $x$ the first quotient, $y$ the sum of
+the two translated quotients. The possible carry in reducing
+$b$ modulo $\ell$ only translates the row labels.
+
+Embed in $\Z/J\Z$ with $J=8H$ and extend by zero. All sums
+fit without wraparound. A selected row with $y$ outside the
+possible sum interval is zero and may be dropped. Enlarging
+to all cyclic sums can only increase the optimum.
+
+\newpage
+{\LARGE\bfseries Integrating over the frequency levels\par}
+
+Omit blocks with $t_i=0$. Let $v_1,\ldots,v_r$ be an
+orthonormal system of $r\le d$ vectors on the first support,
+extended by zero to the cyclic group. With Fourier transforms
+as in Section~4, choose $C_1$ so that $|P_i|\le C_1U$ and set
+\[
+ A_a=\frac{|\widehat u(a)|^2}{t_i U},\qquad
+ B_a=\frac{\sum_{j=1}^r|\widehat{\overline v_j}(a)|^2}{C_1U}.
+\]
+By Bessel, $0\le B_a\le1$. Lemma~\ref{restrict} with $C=8$
+gives for every set $F$ of $R\ge1$ frequencies
+\[
+ \sum_{a\in F} A_a\ll D_\ell(2R),\qquad
+ \sum_{a\in F} B_a\ll dD_\ell(2R).
+\]
+If $F=\{a:B_a\ge y\}$, $0<y\le1$, then
+$Ry\ll d\log(2R)\ll d\sqrt R$, so $R\ll(d/y)^2$.
+For nonempty $F$, \eqref{ratio} implies
+\[
+          D_\ell(2R)\ll D_\ell(2d)(1+\log(1/y)).
+\]
+Integrate the first subset bound over $0<y\le1$ to get
+$\sum A_a B_a\ll D_\ell(2d)$. By Parseval the energy of
+the projected rows in this block is at most
+\[
+   \frac{C_1 t_i U^2}{J}\sum_a A_a B_a
+       \ll \frac{t_i H D_\ell(2d)}{D_\ell(H)^2}.
+\]
+Summing proves the weighted upper bound.
+
+For the unweighted matrix, fix one prime and let its partner
+vary. The single-frequency estimate of Lemma~\ref{restrict}
+in either direction gives $M\ll\min(s,t)U$.
+The mass hypothesis of Theorem~\ref{ap} then implies
+$s\asymp_c t$ and $M\asymp_c sU$. This proves that theorem.
+
+The projection of the columns is essential in the localization
+argument. Squaring a sum of column-block contributions to one
+coefficient of a row would introduce cross terms.
+
+\newpage\head{14}{Changing the space between windows}
+
+Let $P,Q\subseteq[1,X]$ consist of primes with
+$s,t\asymp X/\log X$. Partition any part of $[1,2X]$ into
+disjoint integer intervals $I_j$ of lengths $H_j\ge X^\theta$
+with $\theta>0$ fixed. In each interval choose any subset
+$T_j$ and any dimension $1\le d_j\le H_j$. Both choices can
+depend on the data in the entire matrix.
+
+\begin{cor}\label{multi}
+With separate optimization in every interval,
+\[
+       \sum_j E_{d_j}(T_j)
+       \ll_\theta
+       \frac{st}{\log X}
+           \log\left(2+\frac{\sum_j H_jd_j}{X}\right).
+\]
+The implied constant also depends on the two size comparisons.
+If $\sum_j M_j\gg st$ and all $d_j=d$, the same space
+$V_d$ on every interval achieves this order of magnitude.
+Here $M_j$ counts pairs in $T_j$.
+\end{cor}
+
+\begin{proof}
+By Theorem~\ref{ap} the left side is
+$\ll_\theta t(\log X)^{-2}\sum_j H_j\log(2+2d_j)$.
+Give the uncovered length dimension zero and apply Jensen with
+weights $H_j/(2X)$. This gives the assertion. For the lower
+bound, \eqref{onehundred} gives
+\[
+ \sum_j E(V_d,T_j)
+ \ge\frac{\log(2d)}{112s}\sum_j\frac{M_j^2}{H_j}
+ \ge\frac{\log(2d)}{224sX}\left(\sum_j M_j\right)^2 .
+\]
+This has the desired order under the hypotheses.
+\end{proof}
+
+Thus even selecting new functions in every interval after
+seeing all the rows requires a power of $X$ for the
+length-weighted mean dimension to retain a fixed fraction
+of $st$. The matching lower bound concerns a common dimension.
+No uniform efficiency is asserted for a prescribed uneven
+allocation, which could spend its largest dimensions on
+intervals carrying no pairs.
+
+\newpage\head{15}{Prime rows along actual progressions}
+
+Theorem~\ref{ap} permits arbitrary sets and treats the mass $M$
+as an input. We now verify a sufficient mass bound in many
+progressions, simultaneously for all allowed starting points.
+
+\begin{cor}\label{actual}
+Fix $\varepsilon,A>0$ and take $X_0$ sufficiently large and
+$B\ge1$ an integer. Among the steps $B/2<\ell\le B$ discard
+$O_{\varepsilon,A}(B/\log^A X_0)$ steps. For every remaining
+step the following holds simultaneously for all integers
+\[
+ \begin{gathered}
+ X_0\le X\le 2X_0,\quad X\le b\le9X/8,\quad
+ \ell\le H/X^{1/15+\varepsilon},\quad \ell H\le X/8,\\
+             1\le d\le H,\qquad 2\mid b\ \text{if }2\mid\ell .
+ \end{gathered}
+\]
+Let $P=Q$ be all the primes in $[X/4,X]$ and
+$T=\{b+\ell j:1\le j\le H\}$. Then
+\[
+ E(V_d,T)\asymp_\varepsilon E_d(T)
+       \asymp_\varepsilon M\frac{D_\ell(2d)}{D_\ell(H)}
+\]
+where for the first comparison we use $V_d$ on the
+\emph{active} columns, extended by zero to $P$. The active
+columns have $(b-p,\ell)=1$.
+\end{cor}
+
+For each fixed $K$, all admissible steps $\ell\le(\log X)^K$
+are covered for large $X$ by taking $A>K+2$.
+In particular take $\ell=\prod_{p\le z}p$ with $z\to\infty$
+and $\ell$ at most a fixed power of $\log X$. For $2d\le z$
+the fraction retained is of order $\log z/\log H$. Increasing
+$d$ within that range changes the optimum by at most a bounded
+factor. For $z\le2d\le2H$ the fraction is of order
+$\log(2d)/\log H$.
+
+The qualification about active columns matters for small $d$.
+For example the constant vector on all columns can dilute the
+energy when the active fraction is small.
+
+\newpage
+{\LARGE\bfseries Two applications of a short-interval theorem\par}
+
+\begin{proof}[Proof of Corollary~\ref{actual}]
+All primes used exceed $\ell$. The only possible residues of
+either summand are the $u\bmod\ell$ for which both $u$ and
+$b-u$ are units. Restrict both sets to these classes. This
+leaves $M,E_d$ unchanged by removing only zero columns or
+unused partners. Let $\kappa_\ell$ be the number of classes,
+$s'$ the new size and $s'_0$ the count in $[X/3,X/2]$.
+By the parity condition and Mertens' theorem,
+\[
+ \frac{\kappa_\ell}{\varphi(\ell)}
+ =\prod_{\substack{p\mid\ell\\p\nmid b}}(1-1/(p-1))
+ \gg \frac1{\log(2\ell)}.
+\]
+For odd primes compare with $\prod(1-1/p)$, since
+$\prod_{p>2}(1-1/(p-1)^2)>0$. Also
+\[
+ D_\ell(X/\ell)\asymp D_\ell(H)
+       \asymp_\varepsilon \frac{\varphi(\ell)}{\ell}\log X,
+ \qquad s'\ll \frac{\kappa_\ell X}{\varphi(\ell)\log X}.
+\]
+Indeed $\ell\le H$ and $\ell^2\le X$ so the missing factors
+are known exactly, and the last bound uses Lemma~\ref{restrict}
+separately for each allowed class.
+
+Koukoulopoulos \cite[Theorem~1.3]{kou} proves the following.
+When $x\ge h\ge2$ and $B^2\le h/x^{1/15+\varepsilon/2}$,
+all but $O_{\varepsilon,D}(Bx/\log^D x)$ integer pairs
+$1\le r\le B$, $1\le y\le x$ satisfy
+\[
+       \sum_{\substack{y<p\le y+h\\p\equiv a\bmod r}}\log p
+          \gg_\varepsilon h/\varphi(r)
+          \qquad\text{for every unit }a\bmod r .
+\]
+In the nonempty parameter range we may take $\varepsilon$
+small. The conclusion only uses this lower estimate.
+
+\newpage
+{\LARGE\bfseries Uniformity in the initial point and the length\par}
+
+Put $x=4X_0$. For every power of two $H'$ with $H'\le H<2H'$
+for some admissible parameters, use both lengths
+\[
+          h_1=\lfloor H' B/2\rfloor,\qquad
+          h_2=\lfloor X_0/24\rfloor.
+\]
+Then $H\ell\asymp h_1\le H\ell$ and $h_1\ll h_2$.
+Since $B\le4H'/X^{1/15+\varepsilon}$, the hypothesis on
+$B^2$ holds for both lengths when $X_0$ is large.
+Take $D=A+6$. Discard a step if for any tested length it
+has more than $X_0/\log^4 X_0$ exceptional starting points.
+There are $O(\log X_0)$ lengths, so the number of discarded
+steps has the required bound.
+
+For a remaining step take a good starting point for $h_2$
+in $[X/3,5X/12]$. Summing the lower bound over the
+$\kappa_\ell$ classes gives
+\[
+        s'_0\gg_\varepsilon\frac{\kappa_\ell X}{\varphi(\ell)\log X}
+        \gg X/\log^2 X .
+\]
+The interval used lies within $[X/3,X/2]$.
+For $h_1$ take the distinct starting points $y=b-p$ as
+$p$ runs over these $s'_0$ central primes. At most $o(s'_0)$
+of them can be exceptional. At every good one use the class
+$y\bmod\ell$, a unit by the choice of $p$. The resulting
+primes $q$ lie in $[X/4,X]$, since $y\ge X/2$,
+$y\le19X/24$ and $h_1\le X/8$. Also
+$1\le(p+q-b)/\ell\le H$. Consequently
+\[
+ M\gg_\varepsilon s'_0\,\frac{H\ell}{\varphi(\ell)\log X}
+     \gg_\varepsilon s' H/D_\ell(H).
+\]
+Apply Theorem~\ref{ap} to the restricted sets, whose sizes
+are equal.
+\end{proof}
+
+The same good steps work throughout the stated ranges.
+No prime-pair asymptotic for an individual target is used.

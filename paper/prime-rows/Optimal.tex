@@ -1,0 +1,395 @@
+\newpage\head{18}{Universal spaces with the optimal constant}
+
+Take $Z$ to be the largest positive integer with
+\begin{equation}\label{budget}
+        N_{J_*}(Z)+4Z\pi(2Z)+Z+1\le d.
+\end{equation}
+Use the zero space if no such integer exists. By
+\eqref{countcut}, $Z\sim\sqrt{2C_{J_*}d}$. Start the
+construction of $W_d$ with the following vectors on $P$.
+\begin{itemize}
+ \item For integer columns, take $(\e(xa/t))_{x\in P}$
+ for every reduced fraction modulo 1 with squarefree
+ denominator $t$ and $\varphi(t)\le Z$.
+ \item For prime columns, take $(\chi(x))_{x\in P}$ for all
+ primitive characters of squarefree conductor $c$ with
+ $z_\infty(c)\le Z$. Use zero off the units, and include the
+ constant character of conductor 1. Include also the coordinate
+ vectors at the columns $x\le Z+1$.
+\end{itemize}
+In both settings adjoin every column function of period
+$r_p=p\,2^j$, using for each prime $p\le Z+1$ the largest
+such period at most $2Z$.
+
+The span is closed under complex conjugation. Its dimension is
+bounded by \eqref{budget}, since all functions of period $r_p$
+use at most $r_p$ dimensions. As $Z$ increases the old periods
+divide their replacements, so the spaces are nested.
+
+For prime columns call $x\le Z+1$ small and all other
+columns large. For integer columns call all columns large.
+On large columns we construct test vectors with entries equal
+to a common positive number $W$ whenever $n-x$ is prime,
+and of squared norm on an interval averaging at most
+$W+o(1)$ per entry. The construction has an auxiliary cutoff
+$J$ fixed independently of $d$.
+
+\newpage
+{\LARGE\bfseries Local orthogonal functions\par}
+
+For integers use $J=1$. For primes fix any finite $J\ge2$.
+Use the factors of Section~17 for this $J$ and put
+$R=\prod_{v\le J}v$, over primes. Every large $x$ is a unit
+modulo $R$ once $Z>J$. Write $q=n-x$ and put
+\[
+ U_v(q)=-\frac{\Ram_v(q)}{v-1},\qquad
+ A_v(n)=\frac{\Ram_v(n)}{(v-1)^2},\qquad
+ B_v(n,x)=U_v(q)-A_v(n).
+\]
+Extend these functions by multiplication to squarefree
+subscripts. In particular $U_t(q)=\mu(t)\Ram_t(q)/\varphi(t)$.
+We use $A_v,B_v$ only at primes dividing $R$.
+
+For fixed unit $x\bmod v$, the three functions $1,A_v,B_v$
+are orthogonal in $n\bmod v$ with squared mean norms
+\[
+        1,\qquad \alpha_v=\frac1{(v-1)^3},\qquad
+                 \xi_v=\frac{v(v-2)}{(v-1)^3}.
+\]
+Indeed $\Ram_v(y)=v1_{v\mid y}-1$, so both $U_v$ and
+$A_v$ have zero mean and the inner product of $U_v$ with
+$A_v$ equals $\alpha_v$. Also $B_v$ has mean zero in
+$x$ on the units for each fixed $n$.
+
+When $v\nmid q$, write
+\[
+       B_v(n,x)=D_v(n):=\frac1{v-1}-A_v(n).
+\]
+For fixed unit $x$, averaging over the $v-1$ choices
+$n=x+q$ with $q$ a unit gives means $\alpha_v,\xi_v$
+respectively for $A_v,D_v$. To see this, $n$ visits every
+class except $x$, where $A_v(x)=-1/(v-1)^2$. In particular
+$\xi_2=0$, consistent with the absence of a nonprincipal
+character modulo 2.
+
+\newpage
+{\LARGE\bfseries Combining the local factors\par}
+
+Fix $B\ge2$. Below $t$ runs over squarefree integers with
+$(t,R)=1$, $\varphi(t)\le Z$ and $t\le BZ$. For each $t$
+call $f$ admissible if $f\mid R$ and
+$\varphi(t)z_J(f)\le Z$. Write $\sum_f'$ for this sum.
+Define
+\[
+ F(n,x)=\sum_t U_t(q)\sum_f' B_f(n,x)
+                           \prod_{v\mid R/f}(1+A_v(n)).
+\]
+For each $n$ its values on large columns, extended by zero on
+small ones, form a vector in $W_d$. For integers this follows
+from the Fourier expansion of $U_t$. For primes each prime
+dividing $t$ is at most $Z+1$. Hence the large columns are
+units modulo $t$. The factor $U_t(n-x)$ can there be expanded
+in characters of conductor $c'\mid t$. Each $B_f(n,x)$ uses
+only nonprincipal characters at every $v\mid f$, hence
+characters of conductor $f$. The product has conductor $c'f$
+and
+\[
+           z_\infty(c'f)\le\varphi(t) z_J(f)\le Z.
+\]
+We can subtract arbitrary values on the small columns.
+
+Distinct $t$ have orthogonal frequency supports in $n$ by
+the Chinese remainder theorem. For fixed $t$ the sums over
+$f$ are orthogonal by the local calculation. Thus for any
+large $x$, with $\xi_f=\prod_{v\mid f}\xi_v$,
+\[
+ \|F(\cdot,x)\|_{\rm av}^2
+   = W :=\sum_t\frac1{\varphi(t)}
+                   \sum_f'\xi_f\prod_{v\mid R/f}(1+\alpha_v).
+\]
+Since $\xi_v/(1+\alpha_v)=h_J(v)/z_J(v)^2$ on $R$, this is
+$L_J(Z)$ with $c=ft$ and $t\le BZ$. By \eqref{phiweight},
+\[
+                      0\le L_J(Z)-W\ll_J 1/B.
+\]
+
+\newpage
+{\LARGE\bfseries Equalizing the values on the units\par}
+
+Replace $U_t(q)$ by $1/\varphi(t)$ and $B_f(n,x)$ by
+$D_f(n)=\prod_{v\mid f}D_v(n)$ in $F$, defining a function
+$G(n)$ modulo $R$. This agrees with $F$ whenever $q$ is a
+unit at all primes used. Its average over $n=x+q$ for
+$q$ a unit modulo $R$ equals $W$ by the local means.
+
+Call $t$ full if $\varphi(t)z_J(R)\le Z$. For such $t$ the
+inner sum in $F$ is
+\[
+ \prod_{v\mid R}(1+U_v(q))=
+         \frac R{\varphi(R)}\,1_{(q,R)=1}.
+\]
+The corresponding inner sum in $G$ is the constant
+$R/\varphi(R)$, also its contribution to the inner sum
+defining $W$. The other $t$ have
+$\sum 1/\varphi(t)=O_J(1)$ by subtracting \eqref{masscut}
+at $Z/z_J(R)$ from the same formula at $Z$ with $J=1$
+in both spectral sums. Thus $W-G(n)=O_J(1)$.
+
+Write $F_0(q)=\sum_{t\ {\rm full}}U_t(q)$ and
+$K=\|F_0\|_{\rm av}^2=\sum_{t\ {\rm full}}1/\varphi(t)$.
+Then $K\asymp_J\log Z$ by \eqref{harmonicS} with the primes
+of $R$ excluded. In fact omitting these primes divides the
+leading coefficient by $\prod_{v\mid R}(1+1/(v-1))$, as
+in the finite pattern calculation above. Put
+\[
+             F_1(n,x)= F(n,x)+(W-G(n)) F_0(q)/K .
+\]
+Here $F_0(n-x)$ lies in the same space on large columns,
+using $f=1$. The correction is orthogonal in $n$ to the
+nonfull terms because their $t$ differ. For the full terms,
+use the average of $G$ on $q$ units modulo $R$. Hence
+$\|F_1\|_{\rm av}^2=W+O_J(1/\log Z)$, and $F_1=W$ when
+$q$ is a unit at all primes used.
+
+\newpage
+{\LARGE\bfseries Restoring the exceptional prime differences\par}
+
+For primes $p\le Z+1$, let $\Delta_p(n)$ be $W$ minus the
+value obtained in the formula for $F_1$ by setting $q=p$.
+Here one uses the algebraic expressions even when $n-p$
+would be a small column. Each $\Delta_p$ has period $R$ and
+\[
+                   |\Delta_p(n)|\ll_J \log(4Z/p).
+\]
+Indeed for $p>J$ only the terms with $p\mid t$ differ
+from the unit calculation. Their total contribution to the
+difference is at most a constant depending on $J$ times
+\[
+ p\sum_{p\mid t}\frac1{\varphi(t)}
+   \le\frac p{p-1}
+       \sum_{\substack{t'\ {\rm squarefree}\\
+                        \varphi(t')\le Z/(p-1)}}\frac1{\varphi(t')}
+   \ll \log(4Z/p)
+\]
+by \eqref{phiweight}. For $p\le J$ the crude bound
+$O_J(\log Z)$ follows from the same formulas since
+$(t,R)=1$.
+
+On large columns take
+\[
+ F_2(n,x)=F_1(n,x)+g(n,x),\qquad
+ g(n,x)=\sum_{p\le Z+1}\Delta_p(n)1_{q\equiv p\bmod r_p}.
+\]
+The added vector is available in $W_d$ by the choice of
+periods. At any prime $q$ this gives $F_2=W$, since a
+correction can apply only for $p=q$.
+
+For fixed large $x$, Lemma~\ref{smallfix} gives
+$\|g\|_{\rm av}^2\ll_J1/\log Z$. In the cross term with a
+single correction, average $F_1$ conditionally on $n$ modulo
+$[R,r_p]$. A prime of $t$ outside $Rr_p$ gives zero, so
+$t\mid 2p$ and at most four terms remain. Each is bounded
+by $O_J(1)$. Thus the total cross term is
+$O_J(\sum_{p\le Z+1}\log(4Z/p)/Z)=O_J(1/\log Z)$.
+
+\newpage
+{\LARGE\bfseries The mean on any interval of length $H$\par}
+
+For fixed large $x$ write $F_2(n,x)=\sum_\theta b_\theta
+\e(n\theta)$ with distinct fractions of reduced denominators
+$m_\theta$. We have
+\[
+ m_\theta\le 2BRZ,\quad
+ \sum_\theta |b_\theta|^2=W+O_J(1/\log Z),\quad
+ \sum_\theta m_\theta |b_\theta|^2\ll_{J,B} Z.
+\]
+For the last assertion, each $t$ in $F_1$ has frequencies
+of denominator $tu$, $u\mid R$, of combined squared norm
+$O_J(1/\varphi(t))$. These denominator sets are disjoint,
+so use $\sum_{t\le BZ}t/\varphi(t)\ll BZ$. For $g$ simply
+use the maximum denominator and the mean square bound.
+
+Distinct fractions are separated from $\theta$ by at least
+$1/(2BRZ m_\theta)$. Thus \eqref{weightedMV} gives
+\[
+ \sum_{b<n\le b+H}|F_2(n,x)|^2
+ \le H\left(W+O_J(1/\log Z)\right)+O_{J,B}(Z^2)
+ = H(W+o(1)).
+\]
+On small columns we may set $F_2(n,x)=W f(n-x)$ using the
+Section~16 interpolant at $Y=\lfloor\sqrt H\rfloor$. Its
+squared sum is at most
+\[
+ \frac{HW^2}{\tfrac12\log H-O(1)}\le HW,
+\]
+eventually, since $W\le\tfrac12\log d+O_J(1)$ and $H/d\to\infty$.
+
+The conjugate test vector lies in $W_d$ and has value $W$
+on the support of $a_n$. Cauchy now gives
+\[
+ \sum_{n\in T}\|\proj_{W_d}a_n\|^2\ge
+       \frac{M_a^2}{sH}\,\frac{W^2}{W+o(1)}.
+\]
+By \eqref{masscut} this last factor is at least
+$\tfrac12\log d+\tfrac12\log(2C_{J_*})+\beta_J-O_J(1/B)-o(1)$.
+Take the lower limit first, then $B\to\infty$, finally
+$J\to\infty$ for primes. The spaces never depend on $B,J$.
+This proves the lower bound of Theorem~\ref{optimal}.
+
+
+\newpage\head{19}{Realizing the spectra}
+
+Take integers $H\to\infty$ and $X=\lfloor\sqrt H\rfloor$.
+Use $T=(H,2H]\cap\Z$ and all primes $Q$ up to $2H$. Take
+$P=[1,X]\cap\Z$ for $J_*=1$, or all primes up to $X$ for
+$J_*=\infty$. Thus $s=|P|\gg X/\log H$. Use the matrix
+$A=(1_Q(n-x))_{n\in T,x\in P}$.
+
+\begin{thm}\label{realized}
+For each fixed $A_0>0$, uniformly for $1\le d\le\log^{A_0}H$,
+\[
+             \frac{sH}{M^2} E_d(T)
+                =\sum_{j\le d}\lambda_{J_*,j}^*+o(1).
+\]
+\end{thm}
+
+Together with Proposition~\ref{specmass} this proves
+sharpness in Theorems~\ref{optimal} and \ref{weighted} by
+taking, for instance, $d=\lfloor\log H\rfloor$. For fixed
+$d$ it also identifies each limiting squared singular value
+individually by differencing.
+
+\textbf{Related work.}
+The integer-column eigenvalue pattern has an antecedent in
+Garc\'ia-Mart\'in et al.\ \cite[eq.~(22), Appendix~C]{sierra}.
+They use a Ramanujan expansion to approximate the eigenvalues
+of a Hardy--Littlewood matrix in a study of the quantum prime
+state. Their odd squarefree labels $k$ give the factor
+$1/\varphi(k)^2$ with multiplicity $\varphi(k)$. Our integer
+list counts this twice, for $k$ and $2k$, reflecting the two
+parity blocks. We prove a uniform asymptotic for sums of
+eigenvalues of the actual matrices above. In particular the
+row and column ranges here are different from a partition of
+the binary digits of a prime. For prime columns the expansion
+uses unit groups and leads to a different list.
+
+\newpage
+{\LARGE\bfseries Approximating the Gram matrix\par}
+
+Put $L=\lfloor\log^{2A_0+10}H\rfloor$. Use
+$Z_{n,x}=\Lambda(n-x)$, where $\Lambda$ is the von Mangoldt
+function. Temporarily remove the columns $x\le L$ in the
+prime setting, retaining the original $s$ in normalizations.
+For any fixed $D>0$, Theorem~1.3(i) of \cite{mrt} at $H$
+and $2H$ gives
+\[
+ \frac{(Z^*Z)_{x,y}}H
+     =\mathfrak S(x-y)+O_D(\log^{-D}H),\qquad
+ \mathfrak S(k)=\sum_{m\ge1}\frac{\mu^2(m)\Ram_m(k)}{\varphi(m)^2},
+\]
+except on the diagonal and for $O_D(X/\log^D H)$ positive
+absolute differences. The shift range $X$ is admissible at
+both endpoints and translating either endpoint changes the
+unnormalized correlation by $O(X\log^2 H)$. For $k\ne0$ the
+series converges absolutely by multiplicativity. Its Euler
+factors are $1+1/(v-1)$ at $v\mid k$ and
+$1-1/(v-1)^2$ otherwise. In particular $|\mathfrak S(k)|\ll
+\log(2|k|)$ by Mertens' estimate.
+
+Each absolute difference occurs at most twice in a row.
+Use $O(\log^2 H)$ on bad differences and the diagonal.
+For the truncation use $|\Ram_m(k)|\le(m,k)$, giving
+\[
+ \sum_{1\le k\le X}\sum_{m>L}
+  \frac{\mu^2(m)|\Ram_m(k)|}{\varphi(m)^2}
+       \le X\sum_{m>L}\frac{\tau(m)}{\varphi(m)^2}
+          \ll X L^{-1/2}.
+\]
+The last step uses $\tau(m)=m^{o(1)}$ and
+$m/\varphi(m)\ll\log(2m)$. The truncated diagonal is
+$S_1(L)$. Thus by maximum absolute row sums, taking
+$D>A_0+5$,
+\[
+ \left\|\frac{Z^*Z}{sH}-\frac{K_L}{s}\right\|_{\rm op}
+     =o(\log^{-A_0} H),\qquad
+ K_L(x,y)=\sum_{m\le L}
+       \frac{\mu^2(m)\Ram_m(x-y)}{\varphi(m)^2}.
+\]
+
+\newpage
+{\LARGE\bfseries Diagonalization on the two column sets\par}
+
+For integers the last expression for $K_L/s$ is already
+a weighted sum of outer products of
+$(\e(xa/m)/\sqrt s)_{x\in P}$, over reduced $a$ modulo
+squarefree $m\le L$. The weights are $1/\varphi(m)^2$.
+The Gram matrix of these vectors differs from the identity
+by $O(L^4/s)$ in operator norm. Indeed it has at most $L^2$
+columns and off-diagonal entries $O(L^2/s)$ by geometric
+summation and separation.
+
+For primes use the units at each prime $v\le L$.
+Character orthogonality gives exactly
+\[
+ \frac{\Ram_v(x-y)}{(v-1)^2}
+     =\frac1{(v-1)^3}+\frac v{(v-1)^3}
+              \sum_{\substack{\chi\bmod v\\\chi\ne\chi_0}}
+                              \chi(x)\overline{\chi(y)}.
+\]
+Multiply these identities and group the nonprincipal factors
+by their product conductor $c$. Each squarefree $c\le L$
+contributes $h_\infty(c)$ primitive characters. The matrix
+$K_L/s$ is a sum of outer products of
+$(\chi(x)/\sqrt s)_{x\in P,\,x>L}$ with weights
+\[
+ \lambda_c(L)=
+   \prod_{v\mid c}\frac{v}{(v-1)^3}
+       \sum_{\substack{m\le L/c\\(m,c)=1}}
+                   \frac{\mu^2(m)}{\varphi(m)^3}.
+\]
+The ratio of two distinct primitive characters is
+nonprincipal on units modulo the least common multiple,
+which is at most $L^2$. By Siegel--Walfisz
+\cite{vaughan} and partial summation each off-diagonal
+Gram entry is smaller than any fixed inverse power of
+$\log H$, with the implicit constant depending on that
+power and $A_0$. The diagonal differs from 1 by at most
+$L/s$. There are at most $L^2$ characters, so the same
+arbitrary logarithmic saving holds in operator norm.
+
+\newpage
+{\LARGE\bfseries Passing from weights to singular values\par}
+
+In the prime case extending the sum over $m$ to infinity
+gives $C_\infty/z_\infty(c)^2$. The error is $O(1/L)$
+uniformly in $c$, including $c>L$ where the original weight
+is set to zero. Use $\sum_{m>y}\varphi(m)^{-3}\ll 1/y$
+for $y\ge1$ and
+$\prod_{v\mid c} v/(v-1)^3\ll1/c$. The integer case has
+the same error bound by $1/\varphi(c)^2\ll1/c$.
+
+Write $K_L/s=UDU^*$ for the vectors and diagonal weights
+just obtained. Its nonzero spectrum is that of
+$D^{1/2}U^*UD^{1/2}$. The weights are bounded and $U^*U$
+is close to the identity. By the operator norm eigenvalue
+bound, padding by zeros and ordering, the top $d$ eigenvalues
+of $Z^*Z/(sH)$ sum to $\sum_{j\le d}\lambda_{J_*,j}^*+o(1)$
+in the indicated range. Restoring any removed columns in
+$ZZ^*/(sH)$ adds at most $O(L\log^2 H/s)=o(1)$ in trace.
+
+Multiply $Z$ on the left by the diagonal matrix with entries
+$\log H/\log n$. The relative change in any nonzero singular
+value is $O(1/\log H)$. The normalized top sum is
+$O(\log(2d))$ by Proposition~\ref{specmass}, so this costs
+$o(1)$. The Frobenius distance from this new matrix to
+$(\log H)A$, divided by $\sqrt{sH}$, is
+$O(H^{-1/4}\log^2 H)$. Indeed per column at most
+$O(\sqrt H\log H)$ entries involve higher prime powers,
+and the error at a prime entry is $O(H^{-1/2})$.
+The norm given by the square root of the top sum of squared
+singular values is bounded by the Frobenius norm, so the
+squared sum still changes by $o(1)$ after normalization.
+
+Finally $M=sH(1+O(1/\log H))/\log H$ by the prime number
+theorem. This last relative error also costs $o(1)$, proving
+Theorem~\ref{realized}.

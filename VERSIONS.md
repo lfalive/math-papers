@@ -445,6 +445,23 @@ First draft and first public preprint on 27 December 2026. 初稿和首次公开
 
 [v2 sources and checks · 第二版源码与复核](https://github.com/lfalive/math-papers/tree/72e09c1ed6b98336cf65fd6b0ddc502142614562/paper/prime-parallelogram) · [GitHub push 56964413054](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `f0d4a8826725f806d90e53807969f1d61229235b0a34a38dd946f8664b193755`
 
+<a id="prime-rows"></a>
+
+### [Low-rank approximation of Goldbach rows](paper/prime-rows/README.md)
+
+[哥德巴赫行的低秩近似](paper/prime-rows/README.zh.md)
+
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) | 2026-12-30 | [00:57:04](https://github.com/lfalive/math-papers/commit/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b) | 00:57:07 | Theorem 1 determines the order of the sum of the first $d$ squared singular values when the rows carry a fixed positive fraction of pairs. Theorem 2 gives explicit bounds. Lean verifies the finite steps between analytic inputs.<br>当保留的行包含固定比例配对时，定理 1 确定前 $d$ 个奇异值的平方和量级。定理 2 给出显式界。Lean 核验分析估计之间的有限推导。 |
+| [v2](paper/prime-rows/paper.pdf) | 2026-12-30 | — | — | Theorems 6–7 cover any progression step. Theorem 13 gives optimal second terms in two universal interval estimates when $d\to\infty$, $d=o(H)$. Theorem 15 realizes both spectra. Lean proves the explicit unweighted interval lower bound with constant $1/112$ using a public formal proof of the large sieve.<br>定理 6–7 覆盖任意步长。当 $d\to\infty$ 且 $d=o(H)$ 时，定理 13 给出两类区间通用下界的最优常数项。定理 15 构造实现这两种谱的矩阵。无权区间的 $1/112$ 下界在 Lean 中接入公开大筛证明。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows) · [GitHub push 57386757809](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `c934fd36516b97f2e6341b030a50e1f5c1cf2aa35c67885d9948d78832b8ec31`
+
 <a id="prime-translates"></a>
 
 ### [Avoiding logarithmically many prime translates](paper/prime-translates/README.md)
@@ -502,22 +519,6 @@ The combinatorial draft dates to 29 December 2026. The digital sieve and the [fi
 | [First preprint](https://github.com/lfalive/math-papers/blob/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs/paper.pdf) | 2026-12-30 | [00:26:42](https://github.com/lfalive/math-papers/commit/b501c2213eec81af25cdea48b1ce06a3efc2a2ee) | 00:26:46 | Theorem 1 classifies orbits and characterizes diameters at most two and three. Theorem 6 gives the pointwise upper bound $O_K(N(\log b)^{12}/b^4)$ for each nonzero mask. Corollary 7 allows an exceptional set. Lean covers the combinatorial criteria and the discrete part of the digital proof.<br>定理 1 刻画轨道及两步、三步的充要条件。定理 6 对每个非零掩码给出一致上界 $O_K(N(\log b)^{12}/b^4)$。推论 7 的无条件结论允许有例外。Lean 核验组合判据和数字筛中的离散推导。 |
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/b501c2213eec81af25cdea48b1ce06a3efc2a2ee/paper/xor-pairs) · [GitHub push 57381751312](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `d6d4d420fd4e9396d20dda307fbcf34d51fa1609db67f1154cae806162fd32ab`
-
-<a id="prime-rows"></a>
-
-### [Low-rank approximation of Goldbach rows](paper/prime-rows/README.md)
-
-[哥德巴赫行的低秩近似](paper/prime-rows/README.zh.md)
-
-The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) date to 30 December 2026.
-
-初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf)均为 2026 年 12 月 30 日。
-
-| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
-| --- | --- | --- | --- | --- |
-| [First preprint](https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf) | 2026-12-30 | [00:57:04](https://github.com/lfalive/math-papers/commit/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b) | 00:57:07 | Theorem 1 determines the order of the sum of the first $d$ squared singular values when the rows carry a fixed positive fraction of pairs. Theorem 2 gives explicit bounds. Lean verifies the finite steps between analytic inputs.<br>当保留的行包含固定比例配对时，定理 1 确定前 $d$ 个奇异值的平方和量级。定理 2 给出显式界。Lean 核验分析估计之间的有限推导。 |
-
-[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows) · [GitHub push 57386757809](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `c934fd36516b97f2e6341b030a50e1f5c1cf2aa35c67885d9948d78832b8ec31`
 
 <a id="thin-primes"></a>
 

@@ -354,7 +354,10 @@ roots = [
 name = "PrimeRows"
 srcDir = "paper/prime-rows/lean"
 roots = [
-  "RowLevel", "RowCapture", "RowDual", "RowPrimitive", "RowBias", "RowPairs"
+  "RowLevel", "RowCapture", "RowDual", "RowPrimitive", "RowBias", "RowPairs",
+  "WindowTiles", "WindowCapture", "WindowAdjoint", "WindowHarmonic", "WindowPeak",
+  "WindowSpread", "WindowAll", "WindowSieve", "WindowShift", "WindowVector",
+  "WindowProjection", "WindowDictionary"
 ]
 
 [[lean_lib]]

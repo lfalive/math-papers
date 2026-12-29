@@ -1,0 +1,259 @@
+\newpage\head{16}{Fourier interpolation on the primes}
+
+We now prove \eqref{sharp}. A dual question is useful in its
+own right. Among trigonometric sums
+\[
+        f(n)=\sum_{\theta\in\F_\ell(Y)}b_\theta\e(n\theta),
+             \qquad f(q)=1\quad\text{for every prime }q,
+\]
+write $I_\ell(Y)$ for the minimum of $\sum|b_\theta|^2$.
+The constant function is feasible. The level condition includes
+all primes below $Y$, even those dividing the denominators.
+
+\begin{thm}\label{interp}
+For every $\ell$ we have $I_\ell(Y)\ge1/S_\ell(Y)$.
+For $\ell=1$, as $Y\to\infty$,
+\[
+ I_1(Y)^{-1}=S_1(Y)+O(1/\log Y)=\log Y+\gamma+
+          \sum_p\frac{\log p}{p(p-1)}+o(1).
+\]
+More generally let $p_0$ be the smallest prime not dividing
+$\ell$. If $\log p_0=o(\log Y)$, then
+$I_\ell(Y)=(1+o(1))/S_\ell(Y)$, allowing $\ell$ to vary.
+\end{thm}
+
+The condition on $p_0$ holds whenever $D_\ell(Y)\to\infty$ by
+\eqref{ratio} applied to the product over $p\ge p_0$.
+The special case $\ell=1$ will already give \eqref{sharp}.
+
+\textbf{Lower bound for the interpolation norm.}
+All frequencies have a common period, the least common multiple
+of their denominators. Dirichlet's theorem on primes in reduced
+classes shows that $f$ equals 1 on the entire group of units.
+Average over this group. For a reduced fraction $a/m$, its
+character averages to $\mu(m)/\varphi(m)$ by projection
+to the units modulo $m$. Hence Cauchy gives
+\[
+      1\le\bigg(\sum_\theta|b_\theta|^2\bigg)
+             \sum_{\substack{m\le Y\\(m,\ell)=1}}
+                       \frac{\mu^2(m)}{\varphi(m)} .
+\]
+For the reverse estimate we must also correct the values on
+the small primes themselves.
+
+\newpage
+{\LARGE\bfseries Correcting the small primes\par}
+
+Take $2\le U\le Y$. Write $S=S_\ell(U)$ and consider the function
+\[
+   f_0(n)=\frac1S
+       \sum_{\substack{m\le U\\(m,\ell)=1}}
+                     \frac{\mu(m)}{\varphi(m)}\Ram_m(n).
+\]
+Its coefficient norm squared is $1/S$. It has value 1 on all
+primes except possibly $p\le U$ with $p\nmid\ell$. At each
+such prime the defect is
+\[
+  \delta_p=1-f_0(p)
+       =\frac{p}{S}
+          \sum_{\substack{m\le U,\ p\mid m\\(m,\ell)=1}}
+                          \frac{\mu^2(m)}{\varphi(m)}
+       \in[0,2].
+\]
+For the inequality write $m=pt$, remove the restriction
+$p\nmid t$ from the resulting sum and use $p/(p-1)\le2$.
+
+Choose $p\mid r_p\le Y$ with $(r_p,\ell)=1$ and set
+\[
+            g(n)=\sum_p \delta_p\,1_{n\equiv p\bmod r_p}.
+\]
+Each term corrects exactly one prime and has all its frequencies
+in $\F_\ell(Y)$. Thus $f_0+g$ is feasible. The coefficient
+norm squared $\|g\|_{\rm av}^2$ equals the average of $|g|^2$
+over a common period. Two progressions either do not meet or
+have intersection of density $1/[r_p,r_q]$, where brackets
+denote the least common multiple. If $r_p\ge Y/D$ for every
+correction, we get
+\begin{align}
+ \|g\|_{\rm av}^2
+   &\le\frac{4D^2}{Y^2}\sum_{p,q}(r_p,r_q) \notag\\
+   &\ll \frac{D^2\log Y}{Y}\sum_p \tau(r_p).
+          \label{correction}
+\end{align}
+Indeed any one modulus occurs at most $\log_2Y$ times and
+$\sum_{n\le Y}(r,n)\le\sum_{a\mid r}a\lfloor Y/a\rfloor
+\le Y\tau(r)$.
+
+
+\newpage
+{\LARGE\bfseries Controlling the correction on residue classes\par}
+
+For integer $Z\ge3$ and $p\le Z+1$ prime, take
+$r_p=p\,2^j$ with $j\ge0$ maximal such that $r_p\le2Z$.
+Then $Z<r_p\le2Z$.
+
+\begin{lem}\label{smallfix}
+Suppose $|\Delta_p(n)|\le L_p=\log(4Z/p)$ and the
+$\Delta_p$ are periodic. For any integer $x$ the mean square
+over a common period satisfies
+\[
+ \left\|\sum_{p\le Z+1}\Delta_p(n)
+       1_{n-x\equiv p\bmod r_p}\right\|_{\rm av}^2
+                      \ll \frac1{\log Z}.
+\]
+The same bound holds if $r_p$ is the largest $p\,2^j\le Z$,
+in which case use only $p\le Z$.
+\end{lem}
+
+\begin{proof}
+In either convention $Z/2<r_p\le2Z$.
+For distinct $p,q$ the gcd of the two moduli is a power of
+two and is $O(Z/\max(p,q))$, including when $p=2$ or $q=2$.
+Thus the diagonal and off-diagonal terms together cost
+\[
+  \ll \frac1Z\sum_{p\le Z+1}L_p^2+
+       \frac1Z\sum_{p\le Z+1}\frac{L_p}{p}\sum_{q\le p}L_q.
+\]
+For $p\le\sqrt Z$ the two sums contribute
+$O(Z^{-1/2}\log^2 Z)$ by ignoring primality. For the other
+$p$, dyadic subdivision and $\pi(y)\ll y/\log(2y)$ give
+$\sum_{q\le p} L_q\ll p L_p/\log Z$ and
+$\sum_{\sqrt Z<p\le Z+1} L_p^2\ll Z/\log Z$.
+This proves both assertions.
+\end{proof}
+
+We will also use $\sum_{p\le Z+1}L_p\ll Z/\log Z$.
+All implied constants are independent of the periods of
+$\Delta_p$.
+
+\newpage
+{\LARGE\bfseries The norm to within an additive constant\par}
+
+The elementary estimate needed here is
+\begin{equation}\label{harmonicS}
+    S_1(x)=\log x+\gamma+
+          \sum_p\frac{\log p}{p(p-1)}+o(1).
+\end{equation}
+In Dirichlet convolution notation write
+$\mu^2(m)m/\varphi(m)=(1*u)(m)$. The multiplicative function
+$u$ satisfies $u(p)=1/(p-1)$, $u(p^2)=-p/(p-1)$ and
+$u(p^a)=0$ for $a\ge3$. Then
+$\sum|u(k)|/k^{3/4}<\infty$. Its Dirichlet series has value
+one and derivative $\sum_p\log p/(p(p-1))$ at 1 by the Euler
+product. Summing the convolution against $1/m$ and using
+$\sum_{j\le t}1/j=\log t+\gamma+O(1/t)$ gives
+\eqref{harmonicS}.
+
+Take $\ell=1$ and $U=Y$ an integer in the correction
+construction. By \eqref{harmonicS},
+\[
+       \delta_p\le
+       \frac{p\, S_1(Y/p)}{(p-1)S_1(Y)}
+          \ll\frac{\log(4Y/p)}{\log Y}.
+\]
+The second convention in Lemma~\ref{smallfix} with $Z=Y$ gives
+$\|g\|_{\rm av}^2\ll(\log Y)^{-3}$. Moreover $g$ is
+orthogonal to $f_0$. Indeed $g$ vanishes on all units modulo
+the common period of the full frequency set. The average of
+$g$ over those units is $S_1(Y)$ times its coefficient inner
+product with $f_0$, by the first calculation of this section.
+Consequently
+\[
+  1/S_1(Y)\le I_1(Y)\le
+           1/S_1(Y)+O((\log Y)^{-3}),
+\]
+which proves the assertion for $\ell=1$. The floor of real $Y$
+may be used throughout.
+
+\textbf{Why correct the values separately?}
+The initial sum is already extremal for interpolation on
+units. The prime conditions outside the units cost only a
+lower-order correction, even though they include the prime
+moduli themselves.
+
+\newpage
+{\LARGE\bfseries General steps and the weighted large sieve\par}
+
+For the general case of Theorem~\ref{interp} take a fixed small
+$\eta>0$, $U=\lfloor Y^{1-\eta}\rfloor$, and choose $r_p$ to be
+the largest $p\,p_0^a\le Y$, $a\ge0$. Then $D=p_0$ suffices.
+By the divisor bound, \eqref{correction} becomes
+$\|g\|_{\rm av}^2\ll Y^{-\eta+o(1)}$. Write
+$\log m=\sum_{p\mid m}\log p$ on the squarefree support.
+Separating $m=pt$ and using Mertens' estimate gives
+\[
+ \begin{split}
+  (\log U)(S_\ell(Y)-S_\ell(U))
+     &\le\sum_{\substack{t\le Y\\(t,\ell)=1}}
+        \frac{\mu^2(t)}{\varphi(t)}
+        \sum_{U/t<p\le Y/t}\frac{\log p}{p-1}\\
+     &\le S_\ell(Y)(\log(Y/U)+O(1)).
+ \end{split}
+\]
+Since $S_\ell(Y)\ll\log Y$, first letting $Y\to\infty$,
+then $\eta\downarrow0$, completes the proof.
+
+For a feasible interpolant, $\sum_q w_q=\sum_\theta b_\theta
+Z(\theta)$. Cauchy and \eqref{aplarge} give
+\begin{equation}\label{dualinterp}
+ \sum_{n\in T}\|\proj_{V_d}a_n\|^2\ge
+     \frac{M_a^2}{s(H+Y^2)\, I_\ell(Y)} .
+\end{equation}
+For $Y=\lfloor\sqrt d/\log d\rfloor$ and
+$\log p_0=o(\log d)$, the comparison just proved gives a lower
+bound $(1-o(1))S_\ell(\sqrt d)M_a^2/(sH)$.
+
+For step one we can avoid the logarithmic loss in $Y$.
+We need the following form of the large sieve, including
+its leading coefficient. Let $\theta$ range over any finite
+set of distinct points of the circle, and let $\Delta_\theta$
+be the distance to its nearest other point. For a singleton
+take $\Delta_\theta=1$. By
+\href{https://personal.science.psu.edu/rcv4/personal/Publications/large_sieve.pdf\#page=2}{Montgomery--Vaughan
+\cite[Theorem~1, (1.6)]{mv}} and duality,
+\begin{equation}\label{weightedMV}
+ \sum_{b<n\le b+H}\left|\sum_\theta c_\theta\e(n\theta)\right|^2
+        \le \sum_\theta \left(H+\frac{3}{2\Delta_\theta}\right)
+                                      |c_\theta|^2 .
+\end{equation}
+
+\newpage
+{\LARGE\bfseries The interval bound with bounded remainder\par}
+
+Take $Y=\lfloor\sqrt d\rfloor$. Use the interpolant $f=f_0+g$
+constructed for $\ell=1$, writing $b_\theta$ for its coefficients.
+If $\theta$ has denominator $m$, then
+$\Delta_\theta\ge1/(mY)$. In addition to the norm estimate,
+\[
+        \sum_\theta m |b_\theta|^2\ll Y/(\log Y)^2.
+\]
+Indeed the contribution from $f_0$ alone equals
+$S_1(Y)^{-2}\sum_{m\le Y}\mu^2(m)m/\varphi(m)$.
+The sum is $O(Y)$ by the convolution used for
+\eqref{harmonicS}. For $g$ use
+$Y\|g\|_{\rm av}^2\ll Y/(\log Y)^3$, then the triangle
+inequality for the weighted norm.
+
+For every fixed column $p$, \eqref{weightedMV} now gives
+\[
+ \sum_{b<n\le b+H}|f(n-p)|^2
+ \le H\left(\frac1{S_1(Y)}+O\left((\log Y)^{-3}\right)\right)
+       +O\left(\frac{Y^2}{(\log Y)^2}\right).
+\]
+The vector $(\overline{f(n-p)})_{p\in P}$ belongs to $V_d$.
+It equals one on the support of $a_n$. Therefore
+\[
+  M_a^2\le
+  \sum_{n\in T}\|\proj_{V_d}a_n\|^2
+              \sum_{p\in P}\sum_{b<n\le b+H}|f(n-p)|^2 .
+\]
+Since $Y^2\le H$, the estimates prove
+\eqref{sharp} with an absolute $O(1)$ remainder.
+
+\textbf{The constant term.}
+For larger $H/d$ we will determine two different optimal
+constants in the next term. One is for all integer columns.
+The other uses that the columns themselves are primes.
+The universal spaces for these refinements will be denoted
+by $W_d$ to distinguish them from the rational frequency
+spaces $V_d$ of Theorem~\ref{ap}.

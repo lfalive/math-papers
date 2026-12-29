@@ -1,0 +1,192 @@
+\newpage\head{17}{The optimal constant terms}
+
+Return to consecutive targets, $\ell=1$. For the next three
+sections use $x$ for a column and $q=n-x$ for a prime
+difference. There are two settings indexed by $J_*$.
+\begin{itemize}
+ \item $J_*=1$. The columns are arbitrary distinct integers.
+ \item $J_*=\infty$. The columns are arbitrary distinct primes.
+\end{itemize}
+The rows in either case can use complex weights as in
+Theorem~\ref{weighted}. We give formulas for $\kappa_1$ and
+$\kappa_\infty$ on the next page.
+
+\begin{thm}\label{optimal}
+In each setting there are nested spaces $W_d\subseteq\C^P$
+of dimension at most $d$, depending only on $P,d$, such that
+uniformly as $d\to\infty$ and $H/d\to\infty$,
+\[
+ \sum_{n\in T}\|\proj_{W_d}a_n\|^2\ \ge\
+ \frac{M_a^2}{sH}\left(\tfrac12\log d+\kappa_{J_*}-o(1)\right).
+\]
+Neither constant can be increased, even allowing the optimal
+subspace to be chosen for the particular matrix and restricting
+entries to $a(n,x)=1_Q(n-x)$.
+\end{thm}
+
+The example giving sharpness has an explicit limiting spectrum
+for each fixed $d$, and more generally up to any fixed power of
+$\log H$. It uses the prime correlation theorem of
+Matom\"aki, Radziwi\l\l\ and Tao \cite{mrt}. The universal lower
+bound uses the large sieve and finite Fourier analysis.
+
+We first derive the two spectra and a family interpolating
+between them. Section~18 proves the lower bound. Section~19
+realizes the limiting spectra on actual prime differences.
+
+\newpage
+{\LARGE\bfseries Interpolating between the two spectra\par}
+
+Take $J$ to be a positive integer or $\infty$. For primes $v$
+define local factors
+\[
+\begin{array}{c|c|c|c}
+ & h(v)& z(v)& C(v)\\ \hline
+ v\le J &v-2 &\sqrt{v^2-3v+3}&1+(v-1)^{-3}\\
+ v> J   &v-1 &v-1&1
+\end{array}
+\]
+and extend $h=h_J,z=z_J$ multiplicatively to squarefree
+integers. Put $C_J=\prod_v C(v)$ and $a_v=h(v)/(z(v)^2+h(v))$.
+Thus $a_v=(v-2)/(v-1)^2$ for $v\le J$ and $a_v=1/v$ otherwise.
+Use the constants
+\begin{align}
+ \beta_J &= \gamma+
+      \sum_v \left[\left(\frac1{v-1}-a_v\right)\log v+
+                    a_v\log\frac{v}{z(v)}\right],\notag\\
+ \kappa_J&=\tfrac12\log(2C_J)+\beta_J.\label{kappadef}
+\end{align}
+The summands are $O((\log v)/v^2)$ uniformly in $J$, so
+$\kappa_J\to\kappa_\infty$ as $J\to\infty$.
+
+For squarefree $c\ge1$ list $\lambda_J(c)=C_J/z(c)^2$ with
+multiplicity $h(c)$, in decreasing order $\lambda_{J,j}^*$,
+omitting zero multiplicities. In the integer case the
+multiplicity counts reduced additive fractions of denominator
+$c$. In the prime case it counts primitive Dirichlet characters
+of conductor $c$. In particular the prime case has no even
+conductors. The integer case begins with two eigenvalues 1.
+The prime case begins with one eigenvalue $C_\infty$.
+
+\begin{prop}\label{specmass}
+For each fixed $J$, including $\infty$,
+\[
+ \lambda_{J,j}^*\sim\frac1{2j},\qquad
+ \sum_{j\le d}\lambda_{J,j}^*
+             =\tfrac12\log d+\kappa_J+o(1).
+\]
+\end{prop}
+
+\newpage
+{\LARGE\bfseries Spectral mass in the ordinary ordering\par}
+
+Fix $J$ and abbreviate $C=C_J$. Put $g(c)=ch(c)/z(c)^2$
+on squarefree $c$, zero elsewhere, and $B(c)=Cg(c)$.
+The contribution of $c$ with all multiplicities is $B(c)/c$.
+For $u=g*\mu$ one has
+\[
+ u(v)=O(1/v),\qquad u(v^2)=-g(v),\qquad u(v^k)=0\quad(k\ge3)
+\]
+at every prime $v$. Hence
+\[
+ F(w)=\sum_{k\ge1}\frac{u(k)}{k^w}
+     =\prod_v(1-v^{-w})(1+g(v)v^{-w})
+\]
+converges absolutely for $\Re w>1/2$. In both rows of the
+table $C(v)(1-1/v)(1+g(v)/v)=1$. Differentiating gives
+\[
+ CF(1)=1,\qquad
+ CF'(1)=\sum_v\left(\frac1{v-1}-a_v\right)\log v .
+\]
+Now $g=u*1$. Exactly as for \eqref{harmonicS}, we obtain
+\begin{equation}\label{bulk}
+ \sum_{c\le t}B(c)\sim t,\qquad
+ \sum_{c\le t}\frac{B(c)}c
+       =\log t+\gamma+CF'(1)+o(1).
+\end{equation}
+
+With finitely many conditions specifying whether given primes
+divide $c$, the first sum in \eqref{bulk} is
+$t$ times the probability of the prescribed pattern plus
+$o(t)$, using independent probabilities $\Pr(v\mid c)=a_v$.
+Indeed one can exclude a prime by deleting its factor
+$1+g(v)v^{-w}$ from the product, then use inclusion-exclusion.
+Thus on any fixed dilate $(at,bt]$, $0<a<b$, the second sum
+with these conditions tends to the same probability times
+$\log(b/a)$, by partial summation.
+
+\newpage
+{\LARGE\bfseries Reordering by the size of each eigenvalue\par}
+
+Put $\delta_v=\log(v/z(v))=O(1/v)$ and
+$D(c)=\sum_{v\mid c}\delta_v$. Define $D_K(c)$ by limiting
+this sum to $v\le K$. Replacing $c\le t$ by $z(c)\le t$
+in the second sum of \eqref{bulk} adds
+\[
+            \sum_{t<c\le t\exp D(c)} \frac{B(c)}c .
+\]
+Using $D_K$ instead gives a smaller sum tending to
+$\sum_{v\le K}a_v\delta_v$ by the finite pattern calculation.
+
+For the upper bound, the same convolution argument as before
+gives $\sum_{c\le y} B(c)e^{D(c)}\ll y$ since the modified
+multiplicative function still has value $1+O(1/v)$ at $v$.
+The contribution from $c>e^A t$ is therefore $O(e^{-A})$,
+by splitting at $e^kt$ and using $e^{D(c)}\ge c/t$.
+Also
+\[
+ \sum_{c\le y} B(c)(D(c)-D_K(c))
+      \ll y\sum_{v>K}\frac{\delta_v}v\ll y/K,
+\]
+by separating $v\mid c$ and using squarefree support and
+bounded $g(v)$. For $t<c\le e^A t$ the terms with
+$D(c)-D_K(c)>\eta$ cost $O(e^A/(\eta K))$. On the remaining
+terms use $D_K(c)+\eta$ for the upper limit. This increases
+the limiting finite pattern sum by $\eta$.
+
+Let $t\to\infty$, then $K\to\infty$, then $A\to\infty$ and
+$\eta\downarrow0$. We have proved
+\begin{equation}\label{masscut}
+ L_J(t):=\sum_{z(c)\le t}h(c)\lambda_J(c)
+        =\log t+\beta_J+o(1).
+\end{equation}
+Here and below $z(c)$ is used only on squarefree integers.
+The truncated list is finite since $z(v)\ge v/2$ and
+$z(v)>1$ for $v>2$.
+
+\newpage
+{\LARGE\bfseries Counting the directions\par}
+
+Partial summation gives
+\begin{align}
+ N_J(t)&:=\sum_{z(c)\le t}h(c) \notag\\
+       &= C_J^{-1}\left(t^2L_J(t)
+                       -2\int_0^t yL_J(y)\,dy\right)
+         \sim t^2/(2C_J).\label{countcut}
+\end{align}
+The $d$th position thus has $z(c)\sim\sqrt{2C_Jd}$. Even
+a full tie at this location has mass $o(1)$. Indeed compare
+$L_J(t)$ with $L_J((1-\eta)t)$ for fixed $\eta>0$ and then
+let $\eta\downarrow0$. Substitution in \eqref{masscut} proves
+Proposition~\ref{specmass}.
+
+Two useful consequences of these calculations are
+\begin{equation}\label{phiweight}
+ \sum_{\substack{t\ {\rm squarefree}\\\varphi(t)\le y}}
+             \frac1{\varphi(t)}\ll \log(2y),\qquad
+ \sum_{\substack{t>By\\\varphi(t)\le y}}
+             \frac1{\varphi(t)}\ll \frac1B
+ \quad (y\ge1,\ B\ge1).
+\end{equation}
+The first is \eqref{masscut} with $J=1$.
+For the second, expand
+$(t/\varphi(t))^2=\prod_{v\mid t}(1+b_v)$ at primes
+$v$, where $0\le b_v\ll 1/v$. Then
+\[
+ \sum_{t\le X}(t/\varphi(t))^2
+       \le X\prod_v(1+b_v/v)\ll X.
+\]
+On $\varphi(t)\le y$ use
+$1/\varphi(t)\le y(t/\varphi(t))^2/t^2$ and sum over dyadic
+intervals above $By$. This argument also shows
+$\sum_{t\le X} t/\varphi(t)\ll X$.

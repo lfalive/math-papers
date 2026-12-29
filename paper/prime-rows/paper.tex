@@ -9,7 +9,7 @@ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace SINGULAR VALUES}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v2 \enspace / \enspace 30 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -38,24 +38,27 @@ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
 
 {\fontsize{20}{24}\selectfont\bfseries\color{ink}Low-rank approximation of Goldbach rows\par}
 \medskip
-{\large lfalive}\hfill{\small First draft and first preprint \enspace / \enspace 30 December 2026}
+{\large lfalive}\hfill{\small \href{https://github.com/lfalive/math-papers/blob/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows/paper.pdf}{First draft, public release and preprint}
+\enspace / \enspace v2 \enspace / \enspace All 30 December 2026}
 \medskip
 
 \textbf{Abstract.}
-Let $P,Q$ be two sets of primes up to $X$, both of size
-comparable to $X/\log X$. For each target $n$, form the row
-indexed by $p\in P$ recording whether $n-p$ belongs to $Q$.
-Retain any set of targets accounting for a positive proportion
-of the ordered pairs. We prove that the largest fraction of
-squared norm retained by projecting all these rows onto a common
-$d$-dimensional space is of order $\log(2d)/\log X$, uniformly
-in $d$. An explicit space works simultaneously for every such
-target set. We also give lower bounds for smaller collections.
-The upper bound uses two applications of Ramar\'e's restriction
-estimate. The lower bound uses rational frequencies, the additive
-large sieve and a sum over primitive roots of unity. A common
-family of functions achieving a fixed proportional reduction in
-squared error must have at least a power of $X$ members.
+For each target $n$, form the row indexed by primes $p\in P$
+recording whether $n-p$ lies in a second prime set. How much
+squared norm can projection onto one common $d$-dimensional
+space retain? When rows from $H$ consecutive targets carry
+at least $c\sqrt{|P|\,|Q|}\,H/\log(2H)$ pairs, with $c>0$ fixed,
+the optimal fraction for $1\le d\le H$ has order $\log(2d)/\log(2H)$.
+We give the corresponding law for arbitrary arithmetic
+progressions. One nested family of spaces works simultaneously
+for every step and target set. Its lower bound extends to
+complex entries supported on prime differences. The sharp
+leading constant in the universal interval bound is $1/2$.
+For $d\to\infty$ with $d=o(H)$ we obtain the optimal second
+term as well. It depends on whether the columns are arbitrary
+integers or primes. We derive both constants from limiting
+spectra realized by actual rows, using additive characters on
+integers and primitive Dirichlet characters on primes.
 
 \head{1}{One space for many targets}
 
@@ -77,6 +80,11 @@ Each row has its own best approximation in $V$. The constraint
 is that all rows use the same $V$. We give bounds on this maximum
 and exhibit a single space giving the correct order for many
 different sets of targets.
+
+{\small\sffamily\color{sea}
+\hyperref[ap]{Progressions, p.~\pageref*{ap}}\quad
+\hyperref[optimal]{Optimal constants, p.~\pageref*{optimal}}\quad
+\hyperref[realized]{Spectra of prime rows, p.~\pageref*{realized}}}
 
 \newpage\head{2}{The order of the maximum}
 
@@ -381,8 +389,8 @@ to both sides of the energy estimates.
 
 \newpage\head{9}{Verification and sources}
 
-The accompanying Lean~4 files verify the finite steps below.
-All six files compile with ten axiom reports using only
+The first edition verifies the following finite steps in Lean~4.
+Its six files compile with ten axiom reports using only
 \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \begin{itemize}
@@ -396,13 +404,13 @@ eligible finite set of denominators given a bound of the form
 \eqref{largesieve}. The small-mass calculation is separate.
 \end{itemize}
 
-The restriction theorem, large sieve, Parseval and projection
-arguments, choice of the space, harmonic estimate and final
-applications are paper arguments. The accompanying Python test
-checks 148 small choices of target set and dimension in rational
-arithmetic. It is independent of the formal proofs.
+The first edition treats restriction, the large sieve, Parseval,
+projection and the final applications on paper. Its independent
+Python test checks 148 small cases in rational arithmetic.
+Sections 10 onward are new in v2. They include a different
+lower bound proved in Lean through the large sieve itself.
 
-\small
+\begingroup\small
 \begin{thebibliography}{9}
 \bibitem{ey}
 C.~Eckart and G.~Young.
@@ -436,6 +444,12 @@ S.~Ramanujan.
 \emph{Trans.\ Cambridge Philos.\ Soc.} \textbf{22} (1918), 259--276.
 \end{thebibliography}
 
-\textbf{Preparation.} The author used OpenAI Codex to assist
-with mathematical development, writing, code and verification.
+\endgroup
+\begingroup\linespread{1.16}\normalsize
+\input{Progressions}
+\input{Interpolation}
+\input{Spectrum}
+\input{Optimal}
+\input{Verification}
+\endgroup
 \end{document}

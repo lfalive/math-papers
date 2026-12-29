@@ -490,13 +490,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [同时指定哥德巴赫分拆中全部素数间的勒让德符号](paper/prime-patterns/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-patterns/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns/paper.pdf) date to 30 December 2026.
 
-初稿和[首份公开预印本](paper/prime-patterns/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns/paper.pdf)均为 2026 年 12 月 30 日。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |
-| [First preprint](paper/prime-patterns/paper.pdf) | 2026-12-30 | — | — | Theorem 1 counts logarithmically many representations with every Legendre symbol prescribed, outside a small exceptional set. Theorems 9–11 count arithmetic progressions. Theorem 12 and Corollary 13 allow almost primes at every large even target. Lean covers finite parts.<br>定理 1 对几乎所有偶数给出对数多组分拆的全符号计数。定理 9 至 11 处理等差数列。定理 12 与推论 13 允许几乎素数加数，对每个充分大的偶数成立。Lean 核验有限环节。 |
+| [First preprint](https://github.com/lfalive/math-papers/blob/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns/paper.pdf) | 2026-12-30 | [05:55:26](https://github.com/lfalive/math-papers/commit/6ac9886340bef64d93cdabd07a4f310083e8d1cd) | 05:55:28 | Theorem 1 counts logarithmically many representations with every Legendre symbol prescribed, outside a small exceptional set. Theorems 9–11 count arithmetic progressions. Theorem 12 and Corollary 13 allow almost primes at every large even target. Lean covers finite parts.<br>定理 1 对几乎所有偶数给出对数多组分拆的全符号计数。定理 9 至 11 处理等差数列。定理 12 与推论 13 允许几乎素数加数，对每个充分大的偶数成立。Lean 核验有限环节。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns) · [GitHub push 57433572038](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `8f422ce655130f460b1ed57cf77cb699ba88aa4fdd5746d68873bea6fac3322e`
 
 <a id="power-shifts"></a>
 

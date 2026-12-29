@@ -1,6 +1,6 @@
 # Prescribing all Legendre symbols among Goldbach summands
 
-lfalive · [PDF](paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-patterns)
+lfalive · [First PDF](https://github.com/lfalive/math-papers/blob/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns/paper.pdf) · [中文说明](README.zh.md) · [Source](paper.tex) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#prime-patterns)
 
 First draft, first public release and first preprint on 30 December 2026 (UTC+08). This research preprint has not been peer reviewed.
 

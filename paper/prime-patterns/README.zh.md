@@ -1,6 +1,6 @@
 # 同时指定哥德巴赫分拆中全部素数间的勒让德符号
 
-lfalive · [PDF](paper.pdf) · [English](README.md) · [正文源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#prime-patterns)
+lfalive · [首版 PDF](https://github.com/lfalive/math-papers/blob/6ac9886340bef64d93cdabd07a4f310083e8d1cd/paper/prime-patterns/paper.pdf) · [English](README.md) · [正文源码](paper.tex) · [引用](CITATION.cff) · [版本记录](../../VERSIONS.md#prime-patterns)
 
 初稿、首次公开及首次标为预印本均在 2026 年 12 月 30 日（UTC+08）。本文未经同行评审。
 

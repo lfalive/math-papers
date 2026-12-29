@@ -1,0 +1,142 @@
+\newpage\head{7}{The effect of a possible real zero}
+
+For general $B$ define the wider family by
+\begin{equation}\label{family}
+  1\le B\le X^{2/3-\eps},\qquad
+                  \log\rad B\le \frac{L}{(\log L)^2}.
+\end{equation}
+
+\begin{thm}\label{wide}
+Let $A>0$ and take $U$ sufficiently large in terms of
+$A$ and the fixed parameters. Among real primitive
+nonprincipal $\chi$ of conductor $r$ satisfying
+\[
+     r/(r,8B)\le L^U
+\]
+there is at most one pair $(\chi,\beta)$ with
+$\beta>1-(\log L)^{3/2}/L$ a real zero of $L(s,\chi)$.
+If present, use $\mathcal J_B$ defined by \eqref{int},
+averaging over
+\[
+   a\bmod \lcm(8B,r),\qquad
+   a\equiv b\bmod B,\qquad
+   (a(n-a),\lcm(8B,r))=1 .
+\]
+Otherwise use $\mathcal J_B(n,b)=\ell(n/X)$. Uniformly
+over \eqref{family},
+\[
+        \norm{G_B-\Sg^{(B)}\mathcal J_B}_B^2\ll L^{-A}.
+\]
+\end{thm}
+
+\begin{proof}
+Apply setting 4 to $8B$, using $\eps/2$. Its radical
+satisfies the bound with factor 2 in Section 3. Since
+$\lcm(8B,r)/(8B)$ is odd and coprime to $8B$, the
+number of unit lifts for the integral is the same
+above each admissible class modulo $8B$. Formula
+\eqref{lift} now gives precisely the stated average.
+\end{proof}
+
+\nextpage{When can the correction be omitted?}
+
+Use $\Delta_j(r,\beta)=(1-\beta)\log r\,(\log\log r)^j$
+for $r\ge3$. In the following statement limits over real
+zeros concern all primitive real nonprincipal Dirichlet
+characters, with $r$ their conductor and $0<\beta<1$.
+
+\begin{cor}\label{test}
+For each fixed $I,J,\eps$ as above, the following
+equivalences hold uniformly over \eqref{family}.
+\begin{enumerate}
+\item $\norm{G_B-H_B}_B=o(1)$ holds if and only if
+      $\Delta_2(r,\beta)\to\infty$ as $r\to\infty$.
+\item $\norm{G_B-H_B}_B^2\ll_A L^{-A}$ holds for every
+      fixed $A>0$ if and only if
+      $\Delta_1(r,\beta)\to\infty$ as $r\to\infty$.
+\end{enumerate}
+\end{cor}
+
+We first record that
+\begin{equation}\label{uniform}
+   \Sg^{(B)}(n)\gg1\quad (2\mid n),\qquad
+                       \norm{\Sg^{(B)}}_B\ll1 .
+\end{equation}
+The lower bound follows from the convergent product of
+$1-1/(p-1)^2$ over $p>2$. For the upper bound,
+\[
+    \Sg^{(B)}(n)^2\ll
+      \sum_{\substack{d\mid n\\(d,B)=1}}
+                       \frac{\mu(d)^2 C_1^{\omega(d)}}d
+\]
+for some absolute $C_1$, with $\omega(d)$ the number of
+distinct prime factors. This follows by expanding a
+product of $1+C_1/p$ over primes dividing $n$ but not $B$.
+
+\nextpage{Sufficiency of the zero conditions}
+
+Fix any pair of unit classes $b,c$. The count of $j$
+with $n=b+c+Bj\in X(I+J)$ divisible by $d$ coprime
+to $B$ is at most $O(R/d+1)$. Here restricting to even
+$n$ can only decrease the count. Thus the average above
+with normalization $1/R$ is at most
+\[
+ \ll\sum_{d\ge1}\frac{\mu(d)^2 C_1^{\omega(d)}}{d^2}
+         +\frac1R\sum_{d\le 2C_0X}\frac{\mu(d)^2C_1^{\omega(d)}}d
+ \ll 1+R^{-1}L^{O(1)}.
+\]
+This proves \eqref{uniform} upon averaging the classes.
+
+For a selected pair in Theorem~\ref{wide}, the integral
+differs from $\ell(n/X)$ by $O(X^{\beta-1})$. Also
+$r\le 4\rad(8B)L^U$, so for large $X$
+\[
+         \log r\le 2L/(\log L)^2 .
+\]
+A selected conductor tends to infinity along any
+sequence of selections with $X\to\infty$ by nonvanishing
+at one and isolation of the zeros of each fixed
+$L$-function. In case 1 the hypothesis therefore forces
+$(1-\beta)L\to\infty$, since
+$\log r(\log\log r)^2\le 2L$. In case 2 it forces
+$(1-\beta)L/\log L\to\infty$ by the analogous bound
+with one power of $\log\log r$.
+
+Hence the cost of removing the correction in the norm
+is $o(1)$ in case 1 and smaller than every fixed power
+of $1/L$ in case 2, by \eqref{uniform}. Theorem~\ref{wide}
+gives the two sufficiency assertions.
+
+\nextpage{Recovering a loss from the affected classes}
+
+Conversely, suppose $\Delta_j$ is bounded by some fixed
+$C_2$ on a sequence with $r\to\infty$. For each such
+conductor take
+\[
+         B=8r,\qquad L=4\log r(\log\log r)^2,\qquad X=e^L .
+\]
+Then \eqref{family} holds for all large $r$, and
+$(1-\beta)L\le4C_2(\log\log r)^{2-j}$, so the pair is
+selected in Theorem~\ref{wide}. Since $r\mid B$, its
+two signs are already prescribed by $b,c$.
+
+Consider pairs with $\chi(b)=\chi(c)=1$. They account
+for a quarter of the ordered pairs of units. Choose a
+fixed closed subinterval of the interior of $I+J$ with
+positive length on which $\ell$ is bounded below. There
+are $\gg R$ choices of $j'$ with
+$(b+c+Bj')/X$ in this subinterval for each pair. All
+the corresponding targets are even. On this set, writing
+$s=(Xv)^{\beta-1}$ and $s'=(n-Xv)^{\beta-1}$, one has
+\[
+        1-(1-s)(1-s')\ge s\gg X^{\beta-1}.
+\]
+Thus \eqref{uniform} gives
+$\norm{\Sg^{(B)}\mathcal J_B-H_B}_B\gg X^{\beta-1}$.
+This is bounded below by a positive constant for $j=2$,
+and by a fixed inverse power of $L$ for $j=1$.
+Take $A$ sufficiently large in Theorem~\ref{wide} and
+apply the triangle inequality. The corresponding error
+estimate of Corollary~\ref{test} fails in either case.
+This proves necessity. The argument does not establish
+either zero condition unconditionally.

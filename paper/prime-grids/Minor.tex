@@ -1,0 +1,208 @@
+\newpage\head{4}{The minor arcs for all moduli}
+
+For $b$ a unit modulo $B$, with $1\le b\le B$, put
+\[
+  f_b(u)=\lambda_B\tht(b+Bu)\indicator_{b+Bu\in XI},
+  \qquad \widehat f_b(\alpha)=\sum_{u\in\Z} f_b(u)\e(\alpha u),
+\]
+using zero outside the support. Write $\E_b$ for the average
+over the units. On $\T=\R/\Z$ the major arcs $\major$ are
+the union of
+\[
+  \alpha=l/q+\tau,\quad (l,q)=1,\quad
+                 q\le P,\quad |\tau|\le 2P/R .
+\]
+They are disjoint for large $X$. The complement consists
+of the minor arcs.
+
+\begin{lem}\label{minor}
+For every fixed $D>0$ and all sufficiently large fixed
+$K=K(D)$, uniformly in $B\le X^{2/3-\eps}$,
+\[
+     \sup_{\alpha\notin\major} \E_b
+             \Abs{\widehat f_b(\alpha)/R}^2\ll L^{-D}.
+\]
+The same holds with $J$ in place of $I$.
+\end{lem}
+
+We use $\Lambda$ in place of $\tht$. For any error
+weights $a(x)$ supported on $XI$ an application of
+Cauchy's inequality in each residue gives
+\begin{equation}\label{trunc}
+ \E_b\left|\frac{\lambda_B}R
+       \sum_{x\equiv b\bmod B}a(x)\e(\alpha(x-b)/B)\right|^2
+ \ll\frac{\lambda_B}X \sum_x |a(x)|^2 .
+\end{equation}
+Thus prime powers cost $O(X^{-1/2}L^3)$ and can be ignored.
+
+\nextpage{Choosing the two factors}
+
+Take $Y_0=C_0X$ and $M=\mu\indicator_{[1,Y_0^{1/4}]}$.
+Use the Heath-Brown identity \cite{hb} in the form
+\[
+ \Lambda=\sum_{i=1}^4(-1)^{i-1}\binom{4}{i}
+           M^{*i}*1^{*(i-1)}*\log\quad (x\le Y_0).
+\]
+Indeed $\log=1*\Lambda$ for Dirichlet convolution,
+and the fourth convolution power of $\indicator_{\{1\}}-M*1$
+vanishes in this range. Dyadic subdivision of all variables
+gives $O(L^8)$ terms. A final shortened interval keeps its
+original dyadic scale. Fix large exponents $H,W$, in that
+order, and then take $K$ sufficiently large.
+
+If any variable has scale $L^W\le M_0\le R/L^W$, take
+it as one factor and group all the others into a second
+factor of scale $N_0\asymp X/M_0$. We call this Type II.
+Otherwise some variable has scale $>R/L^W$ since the
+product is $\asymp X$. As $Y_0^{1/4}=o(R/L^W)$,
+this variable $v$ has weight 1 or $\log v$. Group all
+other variables into one factor $a$ of scale
+$M_1\ll B L^W$. This is Type I.
+
+A grouped coefficient is bounded by $O(L\tau_8)$, where
+$\tau_j=1^{*j}$. Discard coefficients exceeding $L^H$
+in absolute value. At a product $x$ the discarded weights
+total at most $O(L\tau_8(x))$ and require
+$\tau_8(x)\gg L^{H-1}$. By \eqref{trunc} their squared
+cost per block is $\ll L^{4100-2H}$, since
+$\tau_8^4\le\tau_{4096}$ by the prime power inequalities
+$\tau_j\tau_k\le\tau_{jk}$ and
+$\sum_{x\le Y_0}\tau_{4096}(x)\ll X L^{4095}$.
+
+\nextpage{A bilinear estimate}
+
+In Type II let the factors be $a\asymp M_0$,
+$v\asymp N_0$ with weights $c_a,d_v$ bounded by $L^H$.
+Use the argument of Salmensuu \cite[Lemma~4.2]{sal}.
+We estimate the unnormalized sum of squares
+\[
+ \sum_{b\bmod B}^{*}\left|
+ \sum_{\substack{av\in XI\\av\equiv b\bmod B}}
+              c_a d_v\,\e(\alpha av/B)\right|^2.
+\]
+After Cauchy in $a$, for each fixed unit $a$ the change
+$b\mapsto\bar a b$ permutes the units. Extending first
+the sum over the new classes, then the sum over $a$,
+both of nonnegative terms, gives the upper bound
+\[
+ \ll M_0 L^{2H}\sum_{a\asymp M_0}\ \sum_{c\bmod B}
+      \left|\sum_{\substack{v\equiv c\bmod B\\ av\in XI}}
+                d_v\,\e(\alpha av/B)\right|^2 .
+\]
+Here $a$ ranges over the whole dyadic interval, and
+$d_v$ includes the dyadic restrictions on the long side.
+In the expansion, $v-v'=Bh$. The allowed $a$ for fixed
+$v,v'$ run through an interval, so their exponential sum
+is $\ll\min(M_0,\dist{h\alpha}^{-1})$, taking $M_0$ at
+distance zero. There are $O(N_0)$ choices of $v$ for
+each $h$. Thus the original sum is bounded by
+\[
+   \ll X L^{4H}\sum_{|h|\ll N_0/B}
+                      \min(M_0,\dist{h\alpha}^{-1}).
+\]
+
+\nextpage{Controlling the rational shifts}
+
+Dirichlet approximation with limit $\lfloor R/P\rfloor$
+gives a reduced fraction $l/q$ with
+$P<q\le R/P$ and $|\alpha-l/q|\le q^{-2}$. Indeed
+$q\le P$ would put $\alpha$ on a major arc.
+In intervals of length $q/2$ the points $h\alpha$ are
+separated by at least $1/(2q)$ on the circle. The sum over
+$h$ is therefore
+\[
+  \ll (1+N_0/(Bq))(M_0+qL)
+   \ll L(R/q+N_0/B+M_0+q).
+\]
+Multiplying the sum of squares by
+$\lambda_B^2/(\varphi(B)R^2)=\lambda_B/(XR)$ gives
+$O(L^{4H+1}(L^{-W}+P^{-1}))$.
+
+For Type I we use a different treatment. Extend the residue
+sum of squares to all $b$. Parseval on these $B$ classes
+bounds the normalized mean square by
+\begin{equation}\label{shifts}
+ \frac{\lambda_B}{X^2}\sum_{0\le h<B}|S_h|^2,\quad
+ S_h=\sum_{a\asymp M_1}c_a
+          \sum_{\substack{v\ {\rm in\ its\ block}\\ av\in XI}}
+                 w(v)\e(\theta_h av),
+ \qquad \theta_h=\frac{\alpha+h}{B},
+\end{equation}
+where $w(v)=1$ or $\log v$. In particular we need to
+bound a sum over the shifted frequencies. A uniform
+pointwise saving of a power of $L$ on each $S_h$ by
+itself would incur an unwanted factor $B$.
+
+\nextpage{Counting denominators together}\label{shifted}
+
+\begin{lem}\label{countshift}
+For $0\le h<B$ take integers $q_h>0,u_h$ such that
+$|q_h(\alpha+h)-Bu_h|\le1/3$. Set
+$d_h=(q_h,B)$ and $m_h=q_h/d_h$. Suppose
+\[
+       |Z_h|\le E+\frac{Z}{d_h\max(P,m_h)}
+\]
+with $E,Z\ge0$, $P\ge1$ integral. Then
+\begin{equation}\label{shiftbound}
+   \sum_{0\le h<B}|Z_h|^2
+   \le 2BE^2+\frac{8Z^2}{P}\sum_{d\mid B}\frac1d .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+For fixed $q$ the integer $Bu_h-qh$ lies in the closed
+interval of radius $1/3$ about $q\alpha$. Thus if any
+shift has this denominator, all such shifts solve the
+same congruence for $qh$ modulo $B$. There are at most
+$d=(q,B)$ solutions. Group the square of the second term
+by $q=dm$. Its sum is at most
+\[
+  Z^2\sum_{d\mid B}\frac1d
+                   \sum_{m\ge1}\frac1{\max(P,m)^2}.
+\]
+The inner sum is at most $2/P$ by integral comparison,
+so even $4/P$ suffices. The inequality
+$(a+b)^2\le 2a^2+2b^2$ gives \eqref{shiftbound}.
+\end{proof}
+
+The estimate counts the reduced part $m$ after multiplication
+by $B$. This permits one choice of approximation length
+for all shifts, including those with $q$ very small.
+
+\nextpage{The long free variable}
+
+Take $T=\lceil B L^{W+3}\rceil$. For each $\theta_h$
+choose a reduced $u/q$, $q\le T$, with
+$|q\theta_h-u|\le 1/T$. The hypothesis of
+Lemma~\ref{countshift} holds since $B/T\le1/3$.
+Put $\Delta=\theta_h-u/q$. Partial summation over $v$
+gives a bound
+\[
+   \ll L\min(X/M_1,\dist{a\theta_h}^{-1})
+\]
+for its weighted sum. Since $a\le T/2$ for large $X$,
+the terms with $q\nmid a$ have
+$\dist{a\theta_h}\ge\dist{au/q}/2$. Grouping by residues
+of $a$ modulo $q$, their total after the $c_a$ weights is
+$\ll L^{H+2}(M_1+q)$.
+
+For $q\mid a$ we have $\dist{a\theta_h}=a|\Delta|$.
+There are $O(M_1/q)$ such $a$, giving a bound
+\[
+        \ll L^{H+1}\frac{X}{q(1+X|\Delta|)}.
+\]
+If $m=q/(q,B)\le P$, then $Bu/q-h$ has denominator
+at most $P$. The minor-arc condition gives
+$B|\Delta|>2P/R$. For $m>P$ keep just the $q$ in
+the denominator. Hence Lemma~\ref{countshift} applies
+with $E\ll L^{H+2}(M_1+T)$, $Z\ll L^{H+2}X$.
+Using $\sum_{d\mid B}d^{-1}\le1+\log B$, \eqref{shifts}
+is
+\[
+         \ll L^{2H+4}\left(\frac{B^3L^{2W+6}}{X^2}
+                                     +\frac{1+L}P\right).
+\]
+Take $H>D+4100$, $W>4H+D+40$, $K>W+D+40$.
+Since $B^3/X^2\le X^{-3\eps}$, all bounds absorb the
+$O(L^{16})$ loss in recombining the blocks. This proves
+Lemma~\ref{minor}.

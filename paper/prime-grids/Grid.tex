@@ -1,0 +1,226 @@
+\newpage\head{8}{Simultaneous high and low bit labels}
+
+Let $X=2^k$, $B=2^r$, with integer $k,r$ and
+\begin{equation}\label{range}
+                 X^{8/33+\eps}\le B\le X^{2/3-\eps}.
+\end{equation}
+Use high labels $R/8\le i<R/2$ and odd low labels
+$1\le b<B$. Cell $(i,b)$ stands for $p=Bi+b$. For
+each even $m$ put an edge in this cell if $p,m-p$
+are both prime. Give it weight $(\log p)\log(m-p)$.
+
+\begin{thm}\label{grid}
+Fix $A,C>0$. Apart from $O_{A,C,\eps}(X L^{-A})$
+even targets $X\le n\le2X$, the following holds
+simultaneously for every $B$ in \eqref{range}.
+For that $n,B$, delete a fraction $O(L^{-A})$ of
+the labels on each side. In the remaining graph, for
+every even $|h|\le L^C$, $m=n+h$, the weighted
+degrees at every remaining high and low label are
+respectively
+\begin{equation}\label{twodeg}
+ (1+O(L^{-A}))\Sg(m) B,\qquad
+ (1+O(L^{-A}))\Sg(m)\frac{3R}{4}.
+\end{equation}
+The ordinary degrees have the same main terms divided
+by $L^2$, with relative error $O(1/L)$.
+\end{thm}
+
+In particular one can change either label of any surviving
+edge, requiring the new edge to have any prescribed
+target in this family. The new edge can be required to
+differ from the old one. Such choices can be repeated
+in any order since both endpoints stay in the retained
+sets. This is a result with exceptions in the target.
+
+\nextpage{The two degree estimates before deletion}
+
+Use $.9X\le m\le2.1X$ throughout the proof. For the low
+labels take $I=[1/8,1/2)$ and $J=[1/4,3]$ in
+Theorem~\ref{main}. Then $\ell(m/X)=3/8$, and
+$\lambda_B^2=1/4$ while $\Sg^{(B)}=\Sg/2$. If $V_b(m)$
+is the weighted degree at $b$ before deletion, we obtain
+for every $D>0$
+\begin{equation}\label{vbit}
+  \sum_{2\mid m}\ \sum_b
+     \left|\frac{V_b(m)}R-\frac34\Sg(m)\right|^2
+                                         \ll X B L^{-D}.
+\end{equation}
+The inner sum runs over the odd low labels. Write
+$W_i=[Bi,B(i+1))$. For high labels we will prove
+\begin{equation}\label{hbit}
+ \sum_i\ \sum_m\left|\frac1B\sum_{x\in W_i}
+       \tht(x)\tht(m-x)-\Sg(m)\right|^2\ll X R L^{-D}.
+\end{equation}
+Here one may include odd $m$ by putting $\Sg(m)=0$.
+
+The main input for \eqref{hbit} is a short-shift estimate
+for primes \cite[Theorem~1.3(i)]{mrt}. We give the
+details of the passage to blocks with prescribed starts.
+The argument with subtracted Ramanujan sums is also used
+in \cite[Section~9]{common} for a different weighted
+convolution. Two distinct cutoff powers will be needed,
+one to estimate a residual correlation and a larger one
+to evaluate prime sums twisted by the first frequencies.
+
+\nextpage{An averaged residual correlation}
+
+For $Q=\lfloor L^K\rfloor$ put
+\[
+   w_Q(x)=\sum_{q\le Q}\frac{\mu(q)}{\varphi(q)}\Ram_q(x),
+ \qquad S_Q(h)=\sum_{q\le Q}
+             \frac{\mu(q)^2}{\varphi(q)^2}\Ram_q(h),\qquad
+   u_Q=\tht-w_Q .
+\]
+For every fixed $F>0$ and sufficiently large $K=K(F)$
+we have, uniformly over intervals $V\subset[X/10,3X]$,
+\begin{equation}\label{corr}
+   \sum_{0\le h\le B}\left|\sum_{x\in V}
+                   u_Q(x)u_Q(x+h)\right|\ll X B L^{-F}.
+\end{equation}
+
+To see this, first apply \cite[Theorem~1.3(i)]{mrt} on
+dyadic intervals ending at either endpoint of $V$.
+For any large fixed $D_1$ this gives
+\[
+     \sum_{x\in V}\tht(x)\tht(x+h)
+                 =|V|\Sg(h)+O(X L^{-D_1})
+\]
+outside $O(BL^{-D_1})$ positive shifts $h\le B$.
+Indeed, split each prefix down to length
+$\asymp X L^{-D_1-5}$, increasing the exponent by 5 in
+the input and using centre zero. On all these scales
+$Z$, we have $Z^{8/33+\eps'}\le B\le Z^{1-\eps'}$
+for a fixed smaller $\eps'>0$. Trivial bounds for
+$\Lambda$ and $\Sg(h)\ll L^2$ handle the bottom piece.
+Prime powers cost $O(X^{1/2}L^2)$ per shift. The prime
+correlation and its proposed main term are $O(XL^2)$
+even on exceptional positive shifts. No common exceptional
+set for all intervals is required.
+
+\nextpage{The mixed and model terms}
+
+For all $0\le h\le B$ the two mixed terms in the
+expansion of \eqref{corr} are
+\[
+     \sum_{x\in V}\tht(x)w_Q(x+h)
+                         =|V|S_Q(h)+O(XL^{-D_1})
+\]
+and likewise with the shift on the prime factor.
+Indeed, for each $q\le Q$ apply Siegel--Walfisz on
+the reduced classes, using
+\[
+ \frac1{\varphi(q)}\sum_{a\bmod q}^*\Ram_q(a+h)
+                        =\frac{\mu(q)}{\varphi(q)}\Ram_q(h).
+\]
+There are no primes in the nonunit classes in our
+intervals. One may take a saving $L^{D_1+2K+5}$ for
+each class before summing.
+
+The model against its translate gives $|V|S_Q(h)+O(Q^4)$
+by pairing opposite frequencies, using the $Q^{-2}$
+spacing and total absolute coefficient at most $Q$.
+For $h\ge1$ the divisor formula gives
+\[
+ \sum_{1\le h\le B}|\Sg(h)-S_Q(h)|
+       \le B\sum_{q>Q}\frac{\tau_2(q)}{\varphi(q)^2}
+       \ll B Q^{-1/2}.
+\]
+For $h=0$ a trivial bound $O(X(L+Q)^2)$ suffices since
+$B$ grows as a power of $X$. Taking $K>2F+4$ and
+$D_1>F+5$ proves \eqref{corr}.
+
+\nextpage{Replacing the reflected prime}
+
+Fix $i$. Expand the square in
+\[
+      \sum_m\left|\sum_{x\in W_i}\tht(x)u_Q(m-x)\right|^2 .
+\]
+For a pair $x,x'\in W_i$ the difference
+$h=|x-x'|$ is at most $B$. In the inner sum of
+$u_Q(t)u_Q(t+h)$ the endpoints for $t$ are those of
+the $m$ interval shifted by $-\max(x,x')$. Move them
+to the common interval given by shifting by $-Bi$.
+All intervals lie in $[X/10,3X]$. The cost per pair
+before the two exterior weights is $O(B(L+Q)^2)$.
+
+There are at most $2B$ pairs per difference. Hence
+\eqref{corr} gives the bound
+\[
+            \ll XB^2 L^{2-F}+B^3 L^{O(K+1)}
+\]
+for the displayed sum. Taking $F>D+4$ and fixing $K$
+accordingly, the second term is negligible by the upper
+bound on $B$. We may replace the reflected prime by
+$w_Q(m-x)$ in \eqref{hbit}.
+
+After expansion of $w_Q$ we need the weighted prime
+sums on the individual blocks $W_i$ with additive twists
+of denominator at most $Q$. Their error must absorb the
+cost of all the frequencies introduced in this step.
+We choose a fresh power $Q'$ for that purpose, keeping
+$Q$ fixed as a function of $X$.
+
+\nextpage{Twisted sums on the aligned blocks}
+
+For each reduced $a/q$, $q\le Q$, and every fixed
+$D_2>0$, we claim
+\begin{equation}\label{twist}
+ \sum_i\left|\frac1B\sum_{x\in W_i}
+          \tht(x)\e(ax/q)-\frac{\mu(q)}{\varphi(q)}
+                 \right|^2\ll R L^{-D_2}.
+\end{equation}
+First use integer starts $X/8\le y\le X/2$. With
+$Q'=\lfloor L^{K'}\rfloor$, $K'$ chosen for $F'$ in
+\eqref{corr} and larger than $K$, we get
+\[
+  \sum_y\left|\sum_{y\le x<y+B}u_{Q'}(x)\e(ax/q)\right|^2
+                       \ll X B^2 L^{-F'} .
+\]
+Indeed, expand using offsets $x=y+s$, $x'=y+s'$.
+Their twist has constant phase for fixed offsets.
+Shift the summation interval by $\min(s,s')$ and
+replace it by the unshifted one, paying in all
+$O(B^3 L^{O(K'+1)})$ as before. Now use \eqref{corr}.
+
+The twist against $w_{Q'}$ on any such block has
+sum $B\mu(q)/\varphi(q)+O((Q')^4)$ by the same
+frequency spacing argument. Thus the desired mean
+square holds over all integer starts with $X$ replacing
+$R$ and exponent $F'$. To pass to $Bi$, average over
+$0\le y-Bi\le B L^{-U_1}$. The normalized \emph{prime}
+sum changes by $O(L^{1-U_1})$, independently of $Q'$.
+These sets of starts are disjoint, so the error in
+\eqref{twist} is $\ll R(L^{U_1-F'}+L^{2-2U_1})$.
+Take $U_1>D_2+3$, $F'>U_1+D_2+3$ and then $K'$.
+
+\nextpage{One deletion for all colours}
+
+Expand $w_Q(m-x)$ and apply \eqref{twist}, also valid
+with the twist negated. The total absolute coefficient is
+at most $Q$, so the squared loss is at most $Q^2$ times
+the largest squared norm in \eqref{twist}. Take
+$D_2>D+2K+3$. The main term is exactly $S_Q(m)$.
+By the squared tail estimate of Section 6 this differs
+from $\Sg(m)$ by $O(XQ^{-1+o(1)})$ in sum of squares.
+This proves \eqref{hbit}.
+
+For the conclusion let $A_1>A+4$. In \eqref{vbit}
+and \eqref{hbit} use a sufficiently large exponent $D$.
+For a fixed $B,h$, call a label bad if the absolute
+error in its normalized weighted degree exceeds
+$L^{-A_1}$. The sum over targets $n$ of the fractions
+of bad labels is $O(X L^{2A_1-D})$ on either side.
+Sum over $O(L^{C+1})$ choices of $h,B$, which still
+lie in the allowed ranges. By Markov's inequality with
+$D>3A_1+A+C+4$, outside $O(XL^{-A})$ targets the
+sum of these fractions is at most $L^{-A_1}$.
+
+For each such target and each $B$, remove every label
+bad for at least one shift. Each deleted label on the
+opposite side can cost at most one edge and that edge
+has weight $O(L^2)$. Thus the extra error in each
+normalized degree is $O(L^{2-A_1})$. Since $\Sg(m)\gg1$
+for even $m$, this proves \eqref{twodeg}. Each edge
+has weight $L^2(1+O(1/L))$, giving the ordinary
+degree statement as well.

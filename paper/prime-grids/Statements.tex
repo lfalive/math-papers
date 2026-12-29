@@ -1,0 +1,140 @@
+\nextpage{The scale and the singular series}
+
+Fix bounded intervals $I,J$ with positive lengths and
+closures contained in $(0,\infty)$. For $X$ tending to
+infinity set
+\[
+ L=\log X,\quad R=X/B,\quad \lambda_B=\varphi(B)/B,
+ \qquad \ell(s)=|I\cap(s-J)|.
+\]
+Here $B\ge1$ is an integer, and the logarithm is natural.
+Write $\tht(x)=\indicator_{x\ {\rm prime}}\log x$ for
+integers $x\ge1$. Use the following sum for even $n$ and
+residue $b$ with $(b,B)=(n-b,B)=1$.
+\begin{equation}\label{G}
+ G_B(n,b)=\frac{\lambda_B^2}{R}
+ \sum_{\substack{x+y=n,\ x\in XI,\ y\in XJ\\ x\equiv b\bmod B}}
+                  \tht(x)\tht(y).
+\end{equation}
+We normalize squared errors by
+\[
+ \norm{F}_B^2=\frac1{\varphi(B)^2 R}
+      \sum_{\substack{n\in X(I+J)\\ 2\mid n}}
+      \sum_{\substack{b\bmod B\\(b,B)=(n-b,B)=1}}
+                   |F(n,b)|^2.
+\]
+For $p$ prime let $\nu_p(n)$ be 1 if $p\mid n$ and 2
+otherwise. Put
+\[
+  \Sg^{(B)}(n)=\prod_{p\nmid B}
+       \frac{1-\nu_p(n)/p}{(1-1/p)^2},
+ \qquad H_B(n)=\ell(n/X)\Sg^{(B)}(n).
+\]
+Thus $\Sg^{(1)}$ is the usual binary Goldbach singular
+series $\Sg$, including its factor at 2. For $B$ even,
+the two residues have already imposed oddness, and there
+is no factor at 2 in $\Sg^{(B)}$. In particular, for $B$
+a positive power of 2 the main term after removing
+$\lambda_B^2$ is $2\ell(n/X)\Sg(n)$.
+
+\newpage\head{2}{A theorem for individual moduli}
+
+Write $\rad B=\prod_{p\mid B}p$ and take
+$0<\eps<2/3$. All implicit constants below may depend
+on $I,J,\eps$ and the fixed exponents in the statement.
+
+\begin{thm}\label{main}
+For every $A,C>0$ and each $B\le X^{2/3-\eps}$ with
+$\rad B\le L^C$,
+\begin{equation}\label{mainest}
+              \norm{G_B-H_B}_B^2\ll L^{-A}.
+\end{equation}
+Without the radical condition the same estimate holds for
+each $B$ under the generalized Riemann hypothesis for
+Dirichlet $L$-functions. Unconditionally and without that
+condition, for every real $Y\ge 1/2$ with
+$2Y\le X^{2/3-\eps}$,
+\begin{equation}\label{avg}
+       \frac1Y\sum_{Y<B\le2Y}\norm{G_B-H_B}_B^2
+                                      \ll L^{-A}.
+\end{equation}
+\end{thm}
+
+The first assertion applies, for example, to any product
+of powers of a fixed finite set of primes. In
+\eqref{avg}, Markov's inequality with a larger exponent
+permits $O_A(YL^{-A})$ exceptional moduli for the
+bound \eqref{mainest}.
+
+For $B$ even one may write
+\[
+      1\le b,c\le B,\quad (bc,B)=1,\qquad n=b+c+Bj .
+\]
+For each pair of classes take all integers $j$ giving
+$n\in X(I+J)$. This enumerates the terms in the norm
+exactly once. There are $O(R)$ such $j$ per pair.
+In particular the theorem gives no bound for a specified
+single residue independently of its weight in the average.
+
+\nextpage{Removing the restriction at 2}
+
+It suffices to establish Theorem~\ref{main} for $8\mid B$.
+Indeed, for a general $B$ put $D=8B$. For fixed admissible
+$n,b$ let $a$ range over the lifts of $b$ modulo $D$ such
+that both $a$ and $n-a$ are units. For large $X$, all
+primes in the two intervals are odd, so
+\begin{equation}\label{lift}
+       G_B(n,b)=\frac18\left(\frac{\lambda_B}{\lambda_D}\right)^2
+                             \sum_a G_D(n,a).
+\end{equation}
+If $B$ is even there are eight such lifts and the
+coefficient is $1/8$. If $B$ is odd there are four and
+the coefficient is $1/2$. This gives the same identity for
+$H_B$, since the local factor at 2 in the latter case is 2.
+
+By Cauchy the squared norm on the original modulus is
+bounded by an absolute constant times the squared norm
+on $D$. The norm denominators differ by bounded factors,
+and distinct original classes have disjoint sets of lifts.
+For \eqref{avg} dominate the resulting nonnegative sum
+by the sum over the block $8Y<D\le16Y$ restricted to
+multiples of 8. The fixed factors are absorbed by using
+$\eps/2$ and $C+1$ in the theorem for multiples of 8.
+
+The same argument will give a correction formula when
+$B$ is allowed to contain a larger squarefree part. In
+that case the correction is first computed on $8B$ and
+then averaged over exactly the lifts appearing here.
+
+\nextpage{Earlier results and the proof}
+
+Salmensuu \cite[Theorem~1.4]{sal} estimates the binary
+Goldbach error on average over moduli up to a logarithmic
+factor below the square-root scale. His bound is in first
+absolute moment, with a maximum over the first summand's
+residue and an average over the second. We average over
+both residues. This lets us use a mean square prime number
+theorem across all characters of a single modulus.
+
+For fixed moduli see also the preprint of Anderson
+\cite{and}, which gives a weighted mean square estimate
+for a prescribed residue, with the corrected local factors.
+Our estimates allow the modulus to grow as a power of
+the scale while averaging the residue. Even for powers of
+2 the exceptional classes may depend on the target.
+
+We use the bilinear estimate from the proof of
+\cite[Lemma~4.2]{sal}. The additional issue beyond the
+square-root scale occurs when this estimate has no short
+variable available. We arrange the factorization so that
+a long variable is then unweighted or weighted only by a
+logarithm. For this case we treat all $B$ additive shifts
+of a rational approximation together. The proof needs
+no restriction on the prime divisors of $B$ on minor arcs.
+
+The last application combines two different mean squares.
+For the low bits we average over a residue as above.
+For the high bits we average over consecutive blocks
+and use a short-shift theorem of Matom\"aki, Radziwi{\l}{\l}
+and Tao \cite{mrt}. The resulting compatible high and low
+sets support simultaneous choices after small deletions.

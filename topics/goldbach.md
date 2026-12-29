@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next two investigate the effect of an exceptional real zero and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next three study a possible exceptional real zero, prime pairs in growing moduli and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -17,6 +17,12 @@ For distinct prime inputs there are exactly two multiplicative solutions. With $
 Count $n=p+x$ with $p$ prime and $x$ a product of $k$ primes all exceeding $n^{1/u}$. For each even residue class of an even modulus $D=X^{o(1)}$, [Theorem 1](../paper/rough-responses/paper.pdf#page=3) gives a relative mean square formula retaining the local contribution of a possible exceptional real zero. [Theorem 4](../paper/rough-responses/paper.pdf#page=21) characterizes the real zero-free intervals equivalent to upper or lower bounds on the composite layers. These intervals remain open.
 
 [PDF](../paper/rough-responses/paper.pdf) (30 pages) · [LaTeX](../paper/rough-responses/paper.tex) · [Lean and checks](../paper/rough-responses/checks/) · [History](../VERSIONS.md#rough-responses)
+
+### [Goldbach sums in individual progressions up to the two-thirds range](../paper/prime-grids/README.md)
+
+[Theorem 1](../paper/prime-grids/paper.pdf#page=3) gives a weighted mean square formula over even targets and compatible residues for each $B\le X^{2/3-\varepsilon}$ whose distinct prime factors have product at most a fixed power of $\log X$. [Theorem 6](../paper/prime-grids/paper.pdf#page=27) treats larger radicals with a possible real zero correction. [Theorem 8](../paper/prime-grids/paper.pdf#page=31) gives simultaneous estimates for high and low bit labels outside a small exceptional set of targets.
+
+[PDF](../paper/prime-grids/paper.pdf) (40 pages) · [LaTeX](../paper/prime-grids/paper.tex) · [Lean and checks](../paper/prime-grids/checks/) · [History](../VERSIONS.md#prime-grids)
 
 ### [Low-rank approximation of Goldbach rows](../paper/prime-rows/README.md)
 
@@ -74,7 +80,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来两篇分别研究例外实零点的影响与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来三篇分别研究例外实零点的影响、大模数余类中的素数分拆与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -87,6 +93,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 计数 $n=p+x$，其中 $p$ 为素数，$x$ 是 $k$ 个均大于 $n^{1/u}$ 的素数之积。对每个偶模数 $D=X^{o(1)}$ 的任一偶余类，[定理 1](../paper/rough-responses/paper.pdf#page=3) 证明相对均方公式，保留可能存在的例外实零点的局部贡献。[定理 4](../paper/rough-responses/paper.pdf#page=21) 分别刻画合数层上界或下界等价于哪些实无零区间。这些无零区间本身仍未解决。
 
 [PDF](../paper/rough-responses/paper.pdf) (30 页) · [源码](../paper/rough-responses/paper.tex) · [Lean 与复核](../paper/rough-responses/checks/) · [版本](../VERSIONS.md#rough-responses)
+
+### [模数可达三分之二次幂范围的哥德巴赫均方公式](../paper/prime-grids/README.zh.md)
+
+若 $B\le X^{2/3-\varepsilon}$ 且其不同素因子之积至多为 $\log X$ 的某个固定幂，[定理 1](../paper/prime-grids/paper.pdf#page=3) 对每个这样的模数给出在偶数目标和相容余类上平均的加权均方公式。[定理 6](../paper/prime-grids/paper.pdf#page=27) 放宽素因子条件并保留可能的实零点修正。[定理 8](../paper/prime-grids/paper.pdf#page=31) 同时估计高低位标号的度数，允许少量例外目标。
+
+[PDF](../paper/prime-grids/paper.pdf) (40 页) · [源码](../paper/prime-grids/paper.tex) · [Lean 与复核](../paper/prime-grids/checks/) · [版本](../VERSIONS.md#prime-grids)
 
 ### [哥德巴赫行的低秩近似](../paper/prime-rows/README.zh.md)
 

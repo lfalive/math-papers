@@ -1,0 +1,312 @@
+\newpage\head{5}{A model on the quotient classes}
+
+We now work in any of the four settings of Section 3.
+Fix a desired spectral exponent $D>0$. Take
+$U>D+10$ sufficiently large, then $K>2U+2D+30$
+sufficiently large for Lemma~\ref{minor}, and fix
+these exponents before applying Lemma~\ref{variance}.
+
+If the pair of Section 3 is present, factor its conductor
+as
+\[
+       r=r_B t,\qquad r_B=(r,B),\qquad (t,B)=1.
+\]
+This is possible since $8\mid B$ and a real primitive
+conductor has odd part squarefree and 2-part dividing 8.
+In particular $t$ is odd squarefree. Write
+$\chi=\chi_B\chi_t$ for the two primitive components,
+including the trivial character of conductor one when
+needed. Retain this pair only if $t\le L^U$. Its effect
+for larger $t$ will be estimated below.
+
+For a retained pair set
+\[
+ A_b(x,y)=\frac t{\varphi(t)}\indicator_{(x,t)=1}
+              \big(1-\chi_B(b)\chi_t(x)y^{\beta-1}\big).
+\]
+Otherwise use $t=1$, $A_b=1$ in the model.
+With the Ramanujan sums $\Ram_d(x)=\sum_{a\bmod d}^*\e(ax/d)$
+put, for $x=b+Bu\in XI$,
+\[
+   g_b(u)= A_b(x,x)\sum_{\substack{d\le P\\(d,Bt)=1}}
+                           \frac{\mu(d)}{\varphi(d)}\Ram_d(x).
+\]
+The model is zero elsewhere. The functions $1,y^{\beta-1}$
+have bounded size and total variation on $[c_0X,C_0X]$.
+
+\nextpage{What a major arc detects}
+
+\begin{lem}\label{spectral}
+For sufficiently large $U,K$ as above,
+\begin{equation}\label{spec}
+ \left\langle\sup_{\alpha\in\T}\E_b
+       \Abs{\frac{\widehat f_b(\alpha)-\widehat g_b(\alpha)}R}^2
+                                    \right\rangle\ll L^{-D}.
+\end{equation}
+\end{lem}
+
+On the major arc $\alpha=l/q+\tau$, split $u$ modulo
+$q$. The nonunit lifts modulo $Bq$ contribute no primes
+because $Bq<c_0 X$. Partial summation in the other
+classes gives the following approximation to
+$\widehat f_b(\alpha)/R$:
+\begin{equation}\label{approx}
+ \e(-\tau b/B)\int_I \e(R\tau v)
+     C_b(l,q;Xv)\,dv ,
+\end{equation}
+where
+\[
+ C_b(l,q;y)=\frac{\varphi(B)}{\varphi(Bq)}
+    \sum_{\substack{j\bmod q\\(b+Bj,q)=1}}
+          \e(lj/q)\,D_{Bq}(b+Bj,y).
+\]
+In detail, write $\mathcal V_B$ for the maximum and
+supremum inside \eqref{var}. Each error in partial
+summation involves the same endpoint intervals for all
+classes, with total weight $O(1+|\tau|R)$. Taking the
+$\ell^2$ norm in $b$ inside that integral and applying
+Cauchy in $j$ bounds the root mean square error by
+\[
+ \ll (1+P)\frac{\lambda_B X}R
+       \left(\frac{q\mathcal V_B}
+        {\varphi(B)\varphi(Bq)}\right)^{1/2}
+ \le O((1+P)\sqrt{P\mathcal V_B}).
+\]
+It is uniform on all arcs and suffices by Lemma~\ref{variance}.
+
+\nextpage{The exceptional component}
+
+The constant part of $C_b$ vanishes if $(q,B)>1$.
+In fact at such a prime dividing $q$ the lift is
+unrestricted and the additive character is primitive.
+The same vanishing holds for the other part, since
+$\chi_B$ is already fixed by $b$. For $(q,B)=1$
+change variables to $x=b+Bj$ modulo $q$. The constant
+part of $C_b$ is
+\[
+       \e(-l\bar B b/q)\frac{\mu(q)}{\varphi(q)}
+\]
+where $\bar B$ is the inverse modulo $q$. A character
+term is present only for the pair from Section 3 with
+$t\mid q$. Its coefficient, apart from the sign and
+$y^{\beta-1}$, is
+\[
+ \frac{\e(-l\bar B b/q)\chi_B(b)}{\varphi(q)}
+            \sum_{x\bmod q}^*\chi_t(x)\e(l\bar B x/q).
+\]
+The sum vanishes unless $q$ is squarefree. At a repeated
+prime a shift by the next lower power preserves both
+the unit condition and the character and gives a zero
+additive sum. Otherwise it is a product of primitive
+Gauss sums at primes in $t$, each of modulus $\sqrt p$,
+and unit Ramanujan sums of modulus 1 at the other primes.
+Consequently the coefficient has modulus at most
+$\sqrt t/\varphi(t)\ll t^{-1/2+o(1)}$.
+
+This proves that dropping a pair with $t>L^U$ costs
+$\ll L^{-D}$ in squared error. In what follows $C_b$
+uses only the retained pair, if any. For $q=1$ the
+trivial additive character convention is understood
+in the displayed formulas.
+
+\nextpage{The matching frequency in the model}
+
+Freeze the real variable $y$ in the coefficients of
+$g_b$ and expand into exponentials in $u$. A term
+from $d$ has frequency $aB/d+j/t$, with $(a,d)=1$.
+Since $(d,Bt)=1$, its reduced denominator is $d$
+times the reduced denominator of $j/t$. In particular
+the full denominator is at most $Pt$, and distinct
+frequencies are separated by $(Pt)^{-2}$. A frequency
+uniquely determines $d$, then $a\bmod d$ and $j\bmod t$.
+
+The coefficient selected by the twist $\e(lu/q)$ is
+exactly $C_b(l,q;y)$ for $q\le P$. One way to see
+this is to take the period average after multiplying by
+the twist. A nonzero average requires $(q,B)=1$,
+$q$ squarefree, and $d=q/(q,t)$. For the part $d$,
+the average of the twist against $\mu(d)\Ram_d(x)/\varphi(d)$
+is the same as against
+$d\indicator_{(x,d)=1}/\varphi(d)$.
+Indeed, expanding the latter gives the same Ramanujan
+terms over all divisors of $d$, and the twist has exact
+denominator $d$ there.
+
+On the $t$ part the factor $A_b$ averages over units with
+the same normalization. At a prime of $t$ missing from
+$q$, the average of the constant factor is one and that
+of the character factor is zero. At primes present in
+$q$ we obtain the corresponding twisted unit averages.
+Together these are precisely the defining sum for $C_b$
+by the Chinese remainder theorem. This argument also
+covers $d=1$, $t=1$ and the vanishing cases.
+
+\nextpage{All other frequencies}
+
+On a major arc the selected term gives \eqref{approx}
+up to a Riemann sum error $O(L^{O(K+U)}/R)$.
+This follows from the mesh $1/R$ in $x/X$ and the
+variation bound $O(1+P)$ on the oscillatory part.
+Every other term is at distance $\gg(Pt)^{-2}$
+from resonance, since $P/R=o((Pt)^{-2})$.
+The geometric sum bound and partial summation give
+total error $O(L^{O(K+U)}/R)$ after normalization.
+Here and below there are at most $P^2t$ terms and
+their coefficients and total variations are bounded
+by a fixed power of $Pt$.
+
+On the minor arcs, separate at most one frequency at
+distance $<1/(2(Pt)^2)$ from resonance. The others are
+handled as before. The coefficients of $A_b$ in its
+Fourier expansion in $u\bmod t$ have absolute value
+and total variation $O(1)$ on our interval, by the
+normalized sum over the units. Thus the exceptional term
+has coefficient and variation $O(1/\varphi(d))$. If its
+reduced denominator is at most $P$, the frequency
+distance is $>2P/R$, giving $O(1/P)$ after normalization.
+Otherwise $d>P/t$, so the trivial bound gives
+$O((P/t)^{-1/2+o(1)})$. Both suffice for \eqref{spec}
+after squaring.
+
+This and Lemma~\ref{minor} handle all the minor arcs. The
+preceding comparison on the major arcs completes the proof
+of Lemma~\ref{spectral}.
+
+\newpage\head{6}{From Fourier comparison to the main term}
+
+Use a prime on a symbol to indicate the analogous sequence
+on $J$. Choose a cyclic group of integer length
+$N\asymp R$ so large that the supports and their sums
+embed without wraparound. Write
+\[
+ F_b=\widehat f_b/R,\qquad Z_b=\widehat g_b/R
+\]
+and evaluate transforms on the $N$ frequencies $j/N$.
+Uniformly in the class,
+\begin{equation}\label{mass}
+       \sum_\alpha (|F_b(\alpha)|^2+|Z_b(\alpha)|^2)
+                                                     \ll L^2 .
+\end{equation}
+Indeed, for $f_b$ this follows from Parseval and its
+pointwise bound. For the Ramanujan polynomial in $g_b$
+alone the average square, with normalization $1/R$,
+is at most
+\[
+ \ll \sum_{d\le P}\frac{\mu(d)^2}{\varphi(d)}
+                     +O(P^4/R)\ll (1+\log P)^2 .
+\]
+The frequencies have separation $P^{-2}$ and total
+absolute coefficient at most $P$, giving the off-diagonal
+bound. The diagonal estimate follows, for instance, from
+$1/\varphi(d)\le\tau_2(d)/d$. Multiplication by $A_b$
+costs $O((1+\log(2t))^2)$ in mean square using
+$t/\varphi(t)\ll1+\log t$. For example, write
+$t/\varphi(t)=\prod_{p\mid t}(1+1/p)/(1-1/p^2)$
+and bound the expanded numerator by the harmonic sum.
+The resulting fixed powers of $\log L$ are harmless.
+
+\nextpage{Averaging the residues independently}
+
+For $n=b+c+Bj$, \eqref{G} equals
+$(f_b*f'_c)(j)/R$ with convolution by counting measure.
+Replacing the two factors by their models costs a
+normalized squared error bounded by
+\[
+ \frac R N\sum_\alpha
+       \E_{b,c}|F_b F'_c-Z_b Z'_c|^2.
+\]
+Here the right side uses all $j$ in the group and
+$\E_{b,c}$ is the product of the uniform measures on
+the unit classes. The factor $R/N$ comes from Parseval,
+including the $1/R$ in the norm. Now
+\[
+ F_b F'_c-Z_b Z'_c=(F_b-Z_b)F'_c+Z_b(F'_c-Z'_c).
+\]
+For the first term, independence bounds the sum by
+\[
+ \sup_\alpha \E_b|F_b-Z_b|^2
+                     \sum_\alpha\E_c|F'_c|^2 .
+\]
+There is the corresponding estimate with $Z_b$ for
+the second. By \eqref{mass} and Lemma~\ref{spectral},
+after $\langle\cdot\rangle$ the total squared cost is
+$O(L^{2-D})$. We take $D>A+3$.
+
+It remains to compute the model convolution. Set
+$K_n=I\cap(n/X-J)$. For a retained pair write
+\[
+     \mathcal A(n,b)=
+      \{ a\bmod Bt:a\equiv b\bmod B,\ (a(n-a),Bt)=1\}.
+\]
+Take $t=1$ when there is no pair. This set is nonempty
+as $t$ is odd and coprime to $B$.
+
+\nextpage{The diagonal term}
+
+Define $\mathcal J_B(n,b)$ as the uniform average over
+$a\in\mathcal A(n,b)$ of
+\begin{equation}\label{int}
+  \int_{K_n}
+  \big(1-\chi(a)(Xv)^{\beta-1}\big)
+  \big(1-\chi(n-a)(n-Xv)^{\beta-1}\big)\,dv ,
+\end{equation}
+or simply $\ell(n/X)$ without a retained pair.
+In computing the convolution, first expand the two
+Ramanujan polynomials and split $x=b+Bu$ by $u\bmod t$.
+The remaining real weights have bounded variation up to
+factors polynomial in $t$. The phase in $u$ has slope
+$B(a_1/d_1-a_2/d_2)$, where both reduced denominators
+are coprime to $Bt$. Along one progression of step $t$
+its increment is integral precisely when the reduced
+frequencies agree. Otherwise its distance from the
+integers is at least $P^{-2}$, giving a total normalized
+off-diagonal contribution $O(L^{O(K+U)}/R)$.
+
+For the diagonal, the phase in the product is $\e(a_1n/d_1)$.
+Replacing each remaining sum by an integral costs again
+$O(L^{O(K+U)}/R)$ in all. Each class contributes density
+$1/t$ in the $u$ variable. The two normalizations from
+$A_b,A'_c$ give
+\[
+ \frac{\#\mathcal A(n,b)}{t}\left(\frac{t}{\varphi(t)}\right)^2
+       =\prod_{p\mid t}\frac{1-\nu_p(n)/p}{(1-1/p)^2}.
+\]
+Up to the stated errors the result is this factor times
+\[
+    \mathcal J_B(n,b)
+       \sum_{\substack{d\le P\\(d,Bt)=1}}
+            \frac{\mu(d)^2}{\varphi(d)^2}\Ram_d(n).
+\]
+
+\nextpage{Completing the singular series}
+
+For positive $n$ the full series is absolutely convergent
+and equals $\Sg^{(Bt)}(n)$ by its Euler factors. For
+$1\le n\le 2C_0 X$ use
+\[
+  \Ram_d(n)=\sum_{a\mid(d,n)}a\mu(d/a),\qquad
+  \left(\frac1X\sum_{n\le2C_0 X}|\Ram_d(n)|^2\right)^{1/2}
+                         \ll \tau_2(d)\sqrt d .
+\]
+The second bound follows by the triangle inequality and
+the count of multiples of $a$, even for $d>X$.
+Hence the tail in this mean square norm is
+$O(P^{-1/2+o(1)})$, since
+$\tau_2(d)=d^{o(1)}$ and $1/\varphi(d)\le\tau_2(d)/d$.
+In $\norm{\cdot}_B^2$ the additional cost for a function
+of $n$ alone is at most a factor $1/\lambda_B\ll 1+L$.
+The lift factor at $t$ is $O((1+\log(2t))^2)$ and
+$|\mathcal J_B|\ll1$, so this tail is admissible on
+increasing $K$.
+
+Combining the local factors and using the preceding
+Parseval bound proves
+\begin{equation}\label{proved}
+ \left\langle\norm{G_B-\Sg^{(B)}\mathcal J_B}_B^2
+                           \right\rangle\ll L^{-A}
+\end{equation}
+in the four settings. In settings 1--3 this gives
+Theorem~\ref{main} on applying the reduction at 2.
+In setting 4 the expression uses just the selected pair
+with $t\le L^U$, independently of the larger cutoff $P$,
+since $t\mid q$ is exactly the condition $r\mid Bq$.

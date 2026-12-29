@@ -370,3 +370,11 @@ roots = [
   "XorGrid", "XorMoves", "XorOdd", "XorOrbit", "XorParity",
   "XorPeriodic", "XorSharp", "XorThree",
 ]
+
+[[lean_lib]]
+name = "PrimeGrids"
+srcDir = "paper/prime-grids/checks"
+roots = [
+  "DigitCore", "DigitCut", "DigitEnergy", "DigitSparse", "DigitPlay",
+  "DigitSides", "DigitAliases", "DigitGroup", "DigitSum"
+]

@@ -468,6 +468,20 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/066496ca5e6b063c0aa044d28868ce0093a8cbd6/paper/rough-responses) · [GitHub push 57405638335](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `6b3b7285399fd6b0338c52b9e06eb15652bc94ff8aba0461142318431dbbf4a2`
 
+<a id="prime-grids"></a>
+
+### [Goldbach sums in individual progressions up to the two-thirds range](paper/prime-grids/README.md)
+
+[模数可达三分之二次幂范围的哥德巴赫均方公式](paper/prime-grids/README.zh.md)
+
+The first draft and the [first public preprint](paper/prime-grids/paper.pdf) date to 30 December 2026.
+
+初稿和[首份公开预印本](paper/prime-grids/paper.pdf)均为 2026 年 12 月 30 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](paper/prime-grids/paper.pdf) | 2026-12-30 | — | — | Theorem 1 gives a mean square formula in each modulus with small radical up to the two-thirds range. Theorems 6 and 8 cover a possible real zero correction and simultaneous high and low bit labels. Lean verifies the finite denominator bound and graph implications.<br>定理 1 给出不同素因子之积受限的模数在三分之二次幂范围内的逐模数均方公式。定理 6 和 8 给出可能的实零点修正与高低位同时估计。Lean 核验有限分母界及图论推论。 |
+
 <a id="prime-rows"></a>
 
 ### [Low-rank approximation of Goldbach rows](paper/prime-rows/README.md)

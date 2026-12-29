@@ -1,0 +1,208 @@
+\newpage\head{3}{The prime input on major arcs}
+
+In Sections 3--6 take $8\mid B$, $B\le X^{2/3-\eps}$.
+Fix $K>0$, let $P=\lfloor L^K\rfloor$ and consider
+$m=Bq$, $q\le P$. We use the following four settings.
+\begin{enumerate}
+\item $\rad B\le L^C$ for fixed $C$.
+\item The generalized Riemann hypothesis for Dirichlet
+      $L$-functions, with $\rad B$ unrestricted.
+\item The average over $Y<B\le 2Y$ as in \eqref{avg},
+      restricted to multiples of 8 and still divided by $Y$.
+\item The wider range $\log\rad B\le 2L/(\log L)^2$,
+      retaining one possible real zero.
+\end{enumerate}
+Write $\langle\cdot\rangle$ for the indicated average
+in setting 3, and evaluation at the chosen $B$ otherwise.
+In setting 4 put
+\[
+              \delta=\frac{(\log L)^{3/2}}{L}.
+\]
+Look for a real primitive nonprincipal Dirichlet character
+$\chi$ of conductor $r$ dividing some $Bq$, $q\le P$,
+and a real zero $\beta>1-\delta$ of its $L$-function.
+There is at most one pair, as shown below.
+
+Define for a unit $a$ modulo $m$
+\[
+ D_m(a,y)=1-\indicator_{r\mid m}\chi(a)y^{\beta-1},
+\]
+taking the second term to be zero whenever the pair is
+absent, including in settings 1--3. All constants for
+setting 1 may be ineffective. Throughout, $\e(s)=e^{2\pi i s}$.
+
+\nextpage{A squared error summed over classes}
+
+Fix $0<c_0<C_0$ such that $I,J\subset[c_0,C_0]$. For
+intervals $U\subset[c_0 X,C_0 X]$ put
+\[
+ E_m(a,U)=\sum_{\substack{x\in U\\ x\equiv a\bmod m}}\tht(x)
+        -\frac{1}{\varphi(m)}\int_U D_m(a,y)\,dy.
+\]
+We need the supremum outside the class average.
+\begin{lem}\label{variance}
+In all four settings and for every fixed $F>0$,
+\begin{equation}\label{var}
+ \left\langle\max_{q\le P}\sup_U
+      \frac{\varphi(Bq)}{X^2}\sum_{a\bmod Bq}^{*}
+                      |E_{Bq}(a,U)|^2\right\rangle
+                  \ll_{K,F} L^{-F}.
+\end{equation}
+The star restricts to units. Dependence on other fixed
+parameters is implicit.
+\end{lem}
+
+By character orthogonality the expression for a given
+$q,U$ before taking the maximum or average equals
+\[
+ \frac1{X^2}\sum_{\psi\bmod m}
+     \left|\sum_{x\in U}\tht(x)\psi(x)-M_\psi(U)\right|^2 ,
+\]
+where $M_\psi$ is $|U|$ for the principal character,
+$-\int_U y^{\beta-1}\,dy$ for the character induced by the
+chosen $\chi$ if $r\mid m$, and zero otherwise. The principal
+term satisfies any required bound by the prime number
+theorem. In the others we can replace $\psi$ by its
+primitive source and $\tht$ by $\Lambda$, with a cost in
+the sum of squared errors of $O(mX^{-1}L^4)$ after
+normalization. This uses the elementary prime power count
+and the loss at primes dividing $m$.
+
+\nextpage{Locating the zeros}
+
+First consider settings 1 and 4. By Iwaniec
+\cite[Theorem~2]{iw}, the nontrivial zeros of the characters
+of modulus $m$, up to height $2X$, satisfy
+\[
+        1-\Re\rho\gg
+        \left(\log\rad m+(L\log L)^{3/4}\right)^{-1}
+\]
+apart from at most one simple real zero of a real
+character. Here $m\le X$ for $X$ sufficiently large.
+The same form of the bound holds for
+$m'=Bq_1q_2$ with $q_1,q_2\le P$. In setting 4 the
+right hand side, divided by $\delta$, tends to infinity.
+Two different pairs from the search would induce
+characters of the common modulus $m'$. Zeros in the open
+strip are preserved under induction, so the same theorem
+gives uniqueness across the entire search. Thus after
+subtracting the term from the selected zero, every
+remaining zero has
+\begin{equation}\label{gap}
+                 \Re\rho\le1-\delta.
+\end{equation}
+
+In setting 1 every possible real primitive conductor
+dividing $m$ is at most $4\rad m\le 4L^{C+K}$. Siegel's
+theorem for real primitive characters implies
+$1-\beta\gg_\eta r^{-\eta}$ for any fixed $\eta>0$,
+so \eqref{gap} holds with no subtraction on taking
+$\eta$ sufficiently small. For bounded conductors the
+usual nonvanishing at one suffices. We use here the
+standard description of primitive real conductors by
+fundamental discriminants and the classical theory of
+Dirichlet $L$-functions, as in \cite{dav}. In setting 2
+all the nontrivial zeros lie on the critical line.
+
+\nextpage{The interval kernel}
+
+For clarity we spell out the explicit formula used in
+the variance estimate. Replace the two endpoints by
+half-integers $a_0,b_0$ giving the same integer sum.
+This changes the integrals by $O(1)$. For a primitive
+nonprincipal character $\psi_0$, one may take a height
+$X\le T\le 2X$ such that
+\begin{equation}\label{formula}
+ \sum_{a_0<x<b_0}\Lambda(x)\psi_0(x)
+   =-\sum_{\substack{\rho\\|\Im\rho|\le T}}
+         \frac{b_0^\rho-a_0^\rho}{\rho}+O(L^{O(1)}),
+\end{equation}
+where $\rho$ runs over nontrivial zeros with multiplicity.
+The height may depend on the character.
+
+Indeed, apply truncated Perron to $-L'/L$ with kernel
+$(b_0^s-a_0^s)/s$ on $\Re s=1+1/L$. At each endpoint
+the integers at distance between $j+1/2$ and $j+3/2$
+within a factor two contribute $O(L/(j+1))$ to the
+truncation error. The remainder costs $O(L^2)$ by
+absolute convergence and $T\ge X$. The local zero count
+in a unit interval is $O(L)$ here. Choose $T$ with
+both horizontal edges at distance $\gg L^{-2}$ in
+ordinate from the zeros, and shift to $\Re s=-1/2$.
+The local partial fraction estimate gives $O(L^3)$ for
+the logarithmic derivative on the horizontal segments.
+On the new vertical segment the functional equation gives
+$O(L)$, so that side costs $O(X^{-1/2}L^2)$. These are
+the usual contour estimates in the proof of the explicit
+formula \cite{dav}. A trivial zero at zero costs $O(1)$
+since the kernel there equals $\log(b_0/a_0)$.
+
+\nextpage{The fixed-modulus density estimate}
+
+Each kernel value in \eqref{formula} has absolute value
+$\ll X^{\Re\rho}/(1+|\Im\rho|)$, by integration for
+small ordinates. The selected real zero contributes just
+the integral in $M_\psi$, up to $O(1)$ for the endpoints.
+Zeros with $\Re\rho\le1/2$ cost $O(X^{1/2} L^2)$ per
+character. This suffices in setting 2.
+
+In the other individual cases we use Montgomery's density
+theorem \cite[Theorem~12.1]{mont}, in the form recorded
+in \cite[p.~3, (1.1)]{jut}. For $1/2\le\sigma<1$ and
+$2\le V\le2X$,
+\[
+ \sum_{\psi\bmod m} N(\sigma,V,\psi)
+   \ll (mV)^{3(1-\sigma)/(2-\sigma)} L^{14}.
+\]
+Here we count zeros of real part at least $\sigma$ up
+to absolute height $V$. The modulus in this bound is
+fixed. Group ordinates dyadically at scale $V$, starting
+with $|\Im\rho|\le2$, and real parts in intervals of
+length $1/L$ with left endpoint $\sigma\ge1/2$.
+There are $O(VL)$ zeros per character in a block.
+Cauchy's inequality therefore bounds its contribution
+to the normalized sum of squares by
+\[
+ L^{O(1)} V^{-1} X^{-2(1-\sigma)}
+                  (mV)^{3(1-\sigma)/(2-\sigma)} .
+\]
+The exponent on $V$ is nonpositive. As
+$m\le X^{2/3-\eps}L^K$, this is at most
+$L^{O(1)}X^{-(3\eps-o(1))(1-\sigma)}$. By \eqref{gap}
+this saves every power of $L$, even after summing over
+the $O(L^2)$ blocks by Cauchy's inequality.
+
+\nextpage{Averaging without a zero-free region}
+
+For setting 3 fix $q,U$ for the moment and work with
+$\tht$. Primitive sources of conductor $\le L^V$,
+apart from the principal character, give a total saving of
+any power of $L$ by the Siegel--Walfisz theorem, $V$
+being fixed. For a primitive source of conductor $r$ to
+occur we need $r\mid Bq$. There are at most $2Yq/r$
+such $B$ in our range. Since $m<c_0 X$ for large $X$,
+induction changes none of the prime sums.
+
+For $N<r\le 2N$, the multiplicative large sieve
+\cite{mont} bounds the sum of squared prime sums over all
+these primitive characters by
+\[
+      O\big((N^2+X)XL^2\big).
+\]
+Thus after division by $YX^2$ the contribution from
+$N\ge L^V$ is at most
+\[
+             \ll q L^2\left(\frac1N+\frac N X\right)
+\]
+per dyadic block, with $N\le 2Yq$. Both terms allow
+arbitrary logarithmic savings on choosing $V$ sufficiently
+large.
+
+To interchange the supremum and the modulus average,
+take an endpoint mesh of size $X/L^W$ on the fixed
+interval. Replacing an endpoint by a mesh point incurs
+an error $O(L(1+X/(mL^W)))$ per residue, hence a
+normalized squared error $O(L^{2-2W}+L^2m^2/X^2)$.
+Choose $W>F+3$ and sum the fixed-interval bound over
+$O(L^{2W})$ intervals and at most $P$ moduli multipliers
+$q$, choosing $V$ last. This proves Lemma~\ref{variance}.

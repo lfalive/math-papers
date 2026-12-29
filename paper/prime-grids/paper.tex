@@ -1,0 +1,111 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Goldbach sums in individual progressions up to the two-thirds range},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace RESIDUE CLASSES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\proj}{\Pi}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.35}
+\setlength{\parskip}{8pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\Fq}{\varphi}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\major}{\mathcal U}
+\newcommand{\Abs}[1]{\left|#1\right|}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{10pt}
+\setlength{\belowdisplayskip}{10pt}
+
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\norm}[1]{\left\Vert#1\right\Vert}
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\R/\Z}}
+\newcommand{\tht}{\vartheta}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Ltwo}{\mathcal L}
+\newcommand{\X}{\mathcal X}
+{\fontsize{19}{23}\selectfont\bfseries\color{ink}
+Goldbach sums in individual progressions\\
+up to the two-thirds range\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+Let $B\le X^{2/3-\eps}$ have product of distinct prime factors
+at most a fixed power of $\log X$. We establish a binary
+Goldbach formula in mean square over the target and the
+residue of the first prime. The error saves every fixed power
+of the logarithm for each such $B$. For unrestricted moduli
+we obtain the same estimate on average over any dyadic block,
+and for each modulus under the generalized Riemann hypothesis.
+
+The minor-arc argument works for all moduli in the stated
+range. For a linear sum on a long factor we count small
+denominators simultaneously at all frequency shifts.
+The major arcs use density estimates for all characters
+of a single modulus. In a wider range of radicals we give
+a formula that keeps the possible contribution of one
+real zero. We characterize when this correction can be
+omitted.
+
+For $X$ and $B$ powers of two, write a possible prime
+summand in high and low bits. For nearly every even target
+we can discard a small fraction of both sets of labels
+so that all remaining labels have the predicted weighted
+degree, simultaneously for many shifts. This conclusion
+still permits exceptional targets.
+
+\medskip
+{\small\sffamily\color{sea}
+\hyperref[main]{Main formula, p.~\pageref*{main}}\quad
+\hyperref[shifted]{Shifted frequencies, p.~\pageref*{shifted}}\quad
+\hyperref[wide]{Real zeros, p.~\pageref*{wide}}\quad
+\hyperref[grid]{Bit labels, p.~\pageref*{grid}}}
+
+\head{1}{Which variables are averaged?}
+
+Fix the modulus. We average over the even sum and a
+compatible residue of the first prime. For a given sum,
+the second residue is then determined. In quotient coordinates
+one can instead first choose the two residues independently,
+and then vary the sum by multiples of the modulus. This
+change of order allows separate mean square estimates for
+two factors of a Fourier product.
+
+\input{Statements}
+\input{Primes}
+\input{Minor}
+\input{Model}
+\input{Correction}
+\input{Grid}
+\input{Verification}
+\end{document}

@@ -20,9 +20,9 @@ Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive frac
 
 ### [Common prime summands for shifted Goldbach problems](../paper/common-summands/README.md)
 
-Assuming two exceptional set estimates, the same prime can take part in central Goldbach representations of many selected shifts of any large even integer, with a composite complement at the original integer. **Correction in v2.** The cited proof of the rough composite estimate uses Dirichlet GRH. Selection given the central counts is independent of GRH. [Theorem 2](../paper/common-summands/paper.pdf#page=7) determines the scale for a positive proportion of fixed-size subsets in an arithmetic progression, including the contribution from each prime dividing the modulus.
+For every sufficiently large even $n$ a positive proportion of fixed-size sets of shifts up to $H\ge n^{1/15+\varepsilon}$, $H\le n/8$, share prime summands whose complements at $n$ are composite with all prime factors at least $n^{50/309}$. [Theorem 3](../paper/common-summands/paper.pdf#page=11) and [the explicit mean in Theorem 4](../paper/common-summands/paper.pdf#page=18) are unconditional paper proofs new in v3. Theorems 1–2 retain the two exceptional set assumptions and the v2 disclosure of Dirichlet GRH.
 
-[PDF](../paper/common-summands/paper.pdf) (11 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Versions](../VERSIONS.md#common-summands)
+[PDF](../paper/common-summands/paper.pdf) (21 pages) · [LaTeX](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [Checks](../paper/common-summands/lean/verify.py) · [Versions](../VERSIONS.md#common-summands)
 
 ### [A thin partition of the primes for simultaneous Goldbach representations](../paper/thin-primes/README.md)
 
@@ -72,9 +72,9 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 ### [平移哥德巴赫表示中的共同素数加数](../paper/common-summands/README.zh.md)
 
-在两条例外集假设下，每个充分大的偶数都有一批平移目标，其中央哥德巴赫分拆可以共用同一个素数，且该素数在原偶数上的补数是合数。**第二版更正**指出上游粗合数估计使用狄利克雷广义黎曼猜想。给定中央分拆计数后，子集选取不依赖这一猜想。[定理 2](../paper/common-summands/paper.pdf#page=7) 固定选取的项数，在等差数列中给出正比例子集上的共同素数个数量级，含各个模数素因子的贡献。
+对每个充分大的偶数 $n$，从 $1$ 至 $H$ 选取固定项数的平移量，$n^{1/15+\varepsilon}\le H\le n/8$。正比例的子集都有共同素数加数，且这些加数在 $n$ 上的补数是素因子都至少为 $n^{50/309}$ 的合数。第三版新增的[定理 3](../paper/common-summands/paper.pdf#page=11) 和[定理 4 的显式均值](../paper/common-summands/paper.pdf#page=18) 为无条件纸笔证明。定理 1、2 保留两条例外集假设及第二版对狄利克雷广义黎曼猜想的说明。
 
-[PDF](../paper/common-summands/paper.pdf) (11 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [版本](../VERSIONS.md#common-summands)
+[PDF](../paper/common-summands/paper.pdf) (21 页) · [源码](../paper/common-summands/paper.tex) · [Lean](../paper/common-summands/lean/) · [复核](../paper/common-summands/lean/verify.py) · [版本](../VERSIONS.md#common-summands)
 
 ### [素数的固定稀疏分组与同时哥德巴赫表示](../paper/thin-primes/README.zh.md)
 

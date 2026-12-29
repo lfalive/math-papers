@@ -1,0 +1,296 @@
+\section{A rough composite at the original target}\label{rough}
+
+The next results are unconditional. We use positive multiples of
+$q$ as shifts and impose no cost condition on the shifted targets.
+The order of selection changes. First find many primes $x$ for
+which $n-x$ is a rough composite. Then count primes immediately
+to the right of $n-x$ in a prescribed residue class.
+
+Fix $0<\alpha<1/6$. With $P^-(u)$ the least prime factor of $u>1$,
+put
+\[
+ I=(5n/12,7n/12],\qquad S_n=\prod_{\substack{p\mid n\\p>2}}\frac{p-1}{p-2},
+\]
+\[
+ U_\alpha=\{x\in I:x\text{ prime},\ n-x\text{ composite},
+                   \ P^-(n-x)\ge n^\alpha\}.
+\]
+For every $1\le h\le n/8$ we have $I\subset((n+2h)/3,2(n+2h)/3)$.
+In particular $\alpha=50/309$ places the complement in
+$\mathcal B_n$ of Section 2. For integers $1\le q\le H\le n/8$ let
+\[
+ P_q=\{q,2q,\ldots,jq\},\qquad j=\lfloor H/q\rfloor,\qquad
+ \lambda=\frac{2q}{\varphi(2q)L}.
+\]
+Let $T$ be a uniform $k$-subset of $P_q$. For $V\subseteq U_\alpha$
+write $Z_V=|V\cap W_T|$.
+
+\begin{thm}\label{roughthm}
+Fix $\eps,D>0$, $0<\rho\le1$ and a positive integer $k$.
+For all sufficiently large even $n$, let $H,Q$ be positive integers
+such that $H\le n/8$ and
+\begin{equation}\label{shortmod}
+ Q^2\le H/n^{1/15+\eps}.
+\end{equation}
+Then $|U_\alpha|\asymp_\alpha S_n n/L^2$. For all but
+$O(QL^{-D})$ integers $1\le q\le Q$, simultaneously for every
+$V\subseteq U_\alpha$ with $|V|\ge\rho |U_\alpha|$, we have
+\[
+ \E Z_V\asymp R_\alpha,\qquad
+ \Pr(c_1 R_\alpha\le Z_V\le c_2 R_\alpha)\ge c_3,\qquad
+ R_\alpha=\frac{S_n n}{L^2}\lambda^k
+\]
+for some $c_1,c_2,c_3>0$.
+If $Q^2\le H/n^{1/6+\eps}$, then outside the same order of
+exceptions we have the sharper formula
+\begin{equation}\label{precise}
+ \E Z_V=(1+o(1))|V|\lambda^k.
+\end{equation}
+All bounds are uniform in $H,Q,q,V$. Constants may depend on
+$\alpha,\eps,D,\rho,k$.
+\end{thm}
+
+\newpage
+For any fixed $B>0$, taking $Q\le L^B$ and $D>B$ leaves no
+exceptional modulus for large $n$. This includes $q=1$. Taking
+$H=\lfloor n^{2/5}\rfloor$ and $k=2$ gives order $S_n n/L^4$
+for two shifts when $q=1$, now with $P^-(n-x)\ge n^\alpha$.
+The modulus restriction is on $Q$ for a given $H$. The exceptional
+moduli may vary with $n$ and $H$.
+
+\begin{cor}\label{growing}
+Keep the parameters of Theorem~\ref{roughthm}, except that the
+number of shifts may grow. Under \eqref{shortmod}, outside
+$O(QL^{-D})$ moduli there is a constant $c>0$ independent of
+$n,H,Q,q,V,r$ such that for every integer $1\le r\le c\lambda j$
+a proportion at least $(c\lambda)^r$ of the $r$-subsets $T$ of
+$P_q$ satisfy
+\[
+ |V\cap W_T|\ge |V|(c\lambda)^r .
+\]
+The choice of $c$ works simultaneously for all the stated $V$ and $r$.
+\end{cor}
+
+\subsection*{A supply of composites}
+We first establish the estimate for $|U_\alpha|$. To ensure
+compositeness, mark a prime factor of $n-x$ before applying the
+linear sieve to the quotient. Let $z=n^\alpha$ and
+\[
+ \mathcal P=\{p\text{ prime}:z\le p\le n^{1/6},\ p\nmid n\},
+\]
+\[
+ v_m=\#\{p\in\mathcal P:n-pm\text{ is a prime in }I\}
+ \quad(1\le m\le n).
+\]
+Each contribution has $m>1$ for large $n$. Each $x$ can occur
+for at most $1/\alpha$ marked factors, by taking their product.
+Thus
+\begin{equation}\label{tagged}
+ |U_\alpha|\ \ge\ \alpha\sum_{\substack{m\le n\\P^-(m)\ge z}} v_m ,
+\end{equation}
+where $m=1$ can be omitted. Write
+\[
+ X_0=\int_I\frac{\di t}{\log t},\qquad
+ X=X_0\sum_{p\in\mathcal P}\frac1{p-1}\asymp_\alpha\frac nL .
+\]
+Indeed the sum tends to $\log(1/(6\alpha))$ by Mertens' theorem.
+Removing primes dividing $n$ costs $O_\alpha(1/z)$.
+
+\newpage
+\subsection*{Level of distribution of the quotients}
+Set $\theta=\min(3\alpha,\alpha+1/6)$, so $2<\theta/\alpha\le3$
+and $\theta+1/6<1/2$. For squarefree $d$ put
+$g(d)=\ind_{(d,n)=1}/\varphi(d)$. We claim that
+\begin{equation}\label{level}
+ \sum_{d\le n^\theta}\mu^2(d)
+ \left|\sum_{\substack{m\le n\\d\mid m}}v_m-Xg(d)\right|
+ \ll_{\alpha,A} n L^{-A}\qquad(A>0).
+\end{equation}
+For $(d,n)>1$ there is no contribution, as the prime $x$ in
+$I$ would divide $d$. Otherwise the inner count sums over
+$p\in\mathcal P$ the primes in $I$ congruent to $n$ modulo $pd$.
+This remains true when $p\mid d$. The residue is reduced. Each
+modulus $pd$ occurs at most $1/\alpha$ times since $p\ge z$
+and $pd<n$. By Bombieri--Vinogradov \cite{Vaughan} the total
+absolute error in replacing these counts by $X_0/\varphi(pd)$
+is $\ll_{\alpha,A} nL^{-A}$. Here and below we use the
+prime-counting version on fixed subintervals of $[n/3,2n/3]$,
+obtained by partial summation. The prime powers contribute
+$O(\sqrt n\,L^2)$ per modulus before partial summation, harmless
+at a level below $n^{1/2}$ by a fixed power.
+
+For $p\nmid d$ the main term is $X_0/((p-1)\varphi(d))$.
+When $p\mid d$ the denominator is $p\varphi(d)$ in place of
+$(p-1)\varphi(d)$. The resulting total discrepancy is at most
+\[
+ X_0\sum_{p\in\mathcal P}\frac1{p(p-1)}
+     \sum_{d\le n^\theta}\frac{\mu^2(d)}{\varphi(d)}
+ \ll X_0 L/z,
+\]
+using $\prod_{p\le n}(1+1/(p-1))\ll L$. This proves \eqref{level}.
+
+For $2\le w<v$ the product of $(1-g(p))^{-1}$ over $w\le p<v$
+is at most $(1+O(1/\log w))\log v/\log w$, by Mertens' product
+formula and $(1-1/(p-1))^{-1}=(1-1/p)^{-1}(1+O(p^{-2}))$
+for $p>2$. Omitting divisors of $n$ only decreases this upper
+bound, and $2\mid n$.
+
+\newpage
+Apply the linear sieve \cite[Definition 2.4 and Lemma 2.5]{MZ},
+with the density there equal to $d g(d)$ on squarefree $d$.
+The hypotheses follow from \eqref{level} with $A=103$ and the
+product bound. The coefficient at $s=\theta/\alpha$ is
+$2\exp(\gamma)\log(s-1)/s>0$, where $\gamma$ is Euler's constant.
+For $\alpha=50/309$ we have $s=203/100$. Consequently
+\[
+ \sum_{\substack{m\le n\\P^-(m)\ge z}}v_m
+ \gg_\alpha X\prod_{p<z}(1-g(p))\asymp_\alpha S_n n/L^2.
+\]
+Indeed, starting from the product for all odd primes, removing
+$p\mid n$ contributes $(p-1)/(p-2)$ at each $p<z$. The product
+over the omitted $p\mid n$, $p\ge z$, is $1+O_\alpha(1/z)$.
+This and \eqref{tagged} give the lower bound. For the upper
+bound apply Lemma~\ref{upper} with $b=2$, excluding $0,n$ up to
+$n^{\min(\alpha/2,1/64)}$ and taking empty forbidden sets
+thereafter. Mertens' estimate and the same local factors give
+$|U_\alpha|\ll_\alpha S_n n/L^2$.
+
+\subsection*{How many shifts does one prime serve?}
+For an integer $u$ with $n/3\le u\le2n/3$ put
+\[
+ d_q(u)=\#\{h\in P_q:u+2h\text{ prime}\}.
+\]
+We need two consequences of Koukoulopoulos \cite{Kou}. For every
+fixed $B,D>0$, outside $O_{\eps,B,D}(QL^{-D})$ moduli $q\le Q$,
+the following bounds hold for all but $O(n L^{-B})$ integers
+$u$ in this interval coprime to $2q$.
+\begin{align}
+ d_q(u)&\ge c_0\lambda j &&\text{if }Q^2\le H/n^{1/15+\eps},\label{klow}\\
+ d_q(u)&=(1+O(1/L))\lambda j &&\text{if }Q^2\le H/n^{1/6+\eps}.
+ \label{kas}
+\end{align}
+Here $c_0=c_0(\eps)>0$ may be taken smaller than $1$. The shift
+condition on the new prime is exactly the residue $u\bmod 2q$ in
+$(u,u+2H]$. Also $\lambda j=(1+O(q/H))2H/(\varphi(2q)L)$,
+and $H/q\ge n^{1/15+\eps}$ by \eqref{shortmod}.
+
+\newpage
+\subsection*{Two lengths of interval}
+For \eqref{klow} apply \cite[Theorem 1.3]{Kou} with parameters
+$n,2H,2Q$ and with a smaller positive exponent in place of $\eps$.
+The margin absorbs the factor two in the modulus bound. For all
+but $O(Qn L^{-A})$ pairs of modulus and integer starting point,
+every reduced class has prime log-weight at least a constant
+times $2H/\varphi(2q)$ at modulus $2q$. Restrict to these even
+moduli, then discard moduli with more than $nL^{-B}$ bad starting
+points. Taking $A>B+D+2$ and using $\log p=L+O(1)$ proves the claim.
+
+For \eqref{kas} use \cite[Theorem 1.2]{Kou} with $x=n/3$, $h=2H$
+and modulus limit $2Q$. Its exponent in the denominator is at
+most $1/6$ before the small extra power. We have $h\le x$ and
+$h\ge x^{1/6+2\eps'}$ for sufficiently small fixed $\eps'>0$.
+The integral over $[x,2x]$ of the sum over moduli of the maximum
+absolute log-weight error in a reduced class is
+$\ll_A HnL^{-A}$. Since $2H$ is integral, the error is constant
+on $[u,u+1)$ for each integer $u$. We may discard two endpoints
+per modulus. Pairs with error exceeding $2H/(\varphi(2q)L)$
+therefore number $O_A(Qn L^{1-A})$. The same discard proves
+\eqref{kas}.
+
+For $x\in U_\alpha$ the condition $(n-x,2q)=1$ can fail only at
+a prime divisor of $q$ at least $n^\alpha$. There are at most
+$1/\alpha$ such divisors. Together they exclude $O_\alpha(n^{1-\alpha})$
+values of $x$, negligible even on the scale $nL^{-B}$.
+
+\subsection*{Double counting}
+For every $V$ as in the theorem, $|V|\gg_{\alpha,\rho} n/L^2$.
+By counting the subsets served by each $x$,
+\[
+ \E Z_V=\sum_{x\in V}\frac{\binom{d_q(n-x)}k}{\binom jk}.
+\]
+Take $B>k+3$. The exceptional $x$ contribute $o(|V|\lambda^k)$
+since $\lambda\ge 1/L$. For the others \eqref{klow} gives
+a ratio $\gg_{\eps,k}\lambda^k$, and \eqref{kas} gives
+$(1+o(1))\lambda^k$ since $\lambda j\to\infty$. This proves
+\eqref{precise} and the lower bound for the short range.
+
+\newpage
+For Corollary~\ref{growing}, at least half the elements of $V$
+satisfy \eqref{klow}. For $1\le r\le c_0\lambda j/2$ the binomial
+ratio with $r$ in place of $k$ is at least $(c_0\lambda/2)^r$ for
+each of them. Put $c=c_0/8$. Thus the expectation is at least
+$2|V|(c\lambda)^r$. If $p$ is the probability in the corollary,
+the count is at most $|V|$ on that event and below
+$|V|(c\lambda)^r$ otherwise. Dividing by $|V|$ gives
+$2(c\lambda)^r\le p+(c\lambda)^r$, as required.
+
+\subsection*{Second moment for the rough count}
+Write $h_i=qt_i$ for the distinct shifts in $T$, $m_i=n+2h_i$,
+and put
+\[
+ \Delta'=\prod_i t_i m_i\prod_{i<j}|t_i-t_j|,\qquad
+ D'(T)=\prod_{\substack{p\mid\Delta'\\p\nmid 2q}}(1+C_k/p).
+\]
+We claim $Z_V\ll_{\alpha,k}R_\alpha D'(T)$. Apply
+Lemma~\ref{upper} with $b=k+2$ to the forbidden classes
+$0,n,m_1,\ldots,m_k$ up to $n^{\min(\alpha/2,1/(32b))}$,
+with no restrictions above this cutoff. Avoidance is necessary since $x$ and each $m_i-x$ are large
+primes, and $P^-(n-x)\ge n^\alpha$. The product of the baseline factors
+$(1-1/p)^b$ is $\asymp_{\alpha,k}L^{-b}$. Consider the ratios
+of the actual factors to this baseline.
+
+\begin{itemize}
+\item For $p\mid q$ there are $2-\ind_{p\mid n}$ classes.
+The ratio is at most $(1-1/p)^{-k-\ind_{p\mid n}}$.
+\item For $p\nmid 2q\Delta'$ there are $b-\ind_{p\mid n}$
+classes. The ratio is at most $(1-1/p)^{-\ind_{p\mid n}}$.
+\item The other primes in the sieve give at most $1+C_k/p$
+for a sufficiently large $C_k$. Including the factors $t_i$ in
+$\Delta'$ accounts for collisions of $m_i$ with $n$.
+\end{itemize}
+These inequalities use $1-\nu/p\le(1-1/p)^\nu$. The factors
+charged to $n$ have product at most $S_n$ since
+$p/(p-1)\le(p-1)/(p-2)$ for odd $p$. Those charged to $q$
+contribute at most $(2q/\varphi(2q))^k$, proving the claim.
+
+\newpage
+\subsection*{Averaging the extra factors}
+We have $\E D'(T)^2\ll_k 1$. Indeed the second moment argument
+of Section~\ref{fixed} applies with $2k+\binom k2$ factors.
+For every squarefree $d$ coprime to $2q$, divisibility of
+$t_i$, $n+2qt_i$, or $t_i-t_j$ by $d$ restricts $t_i$ to one
+class, with $t_j$ fixed in the last case. All factors are
+nonzero and at most $2n$ in absolute value. With the indices
+sampled without replacement the probability is at most
+$2/d+2/j$, and $j\gg n^{1/15}$ absorbs the fixed logarithmic
+loss in the divisor sum.
+
+Thus $\E Z_V^2\ll_{\alpha,k}R_\alpha^2$. The upper bound on the
+mean follows by Cauchy--Schwarz. Paley--Zygmund and deletion
+of the upper tail as in Section~\ref{fixed} yield the asserted
+positive proportion. This proves Theorem~\ref{roughthm}.\hfill$\square$
+
+\subsection*{Requiring the shifted cost as well}
+Suppose now that the two hypotheses of Section 2 hold and
+$H/q\ge n^{1/3+\eta}$ for some fixed $\eta>0$. Then the same
+conclusions of Theorem~\ref{roughthm} and Corollary~\ref{growing}
+hold if we count only sets consisting of good shifts. More
+precisely, sample from all of $P_q$ as before and assign zero
+to every set containing a bad shift. Indeed deleting the
+$O_\eta(n^{1/3+\eta/2})$ bad shifts reduces each degree by
+$o(\lambda j)$. Use the reduced degrees in the numerators and
+leave the denominators unchanged. The second moment only
+decreases. This proves the stated extension.
+
+For example at $q=1$, $H=\lfloor n^{2/5}\rfloor$ and
+$\alpha=50/309$, this gives common witnesses with $n-x\in
+\mathcal B_n$ and the cost \eqref{cost} at every selected
+shifted target under the two hypotheses. Neither the
+unconditional theorem nor this extension gives \eqref{cost}
+at the original $n$.
+
+The distinction is quantitative. The set $U_\alpha$ is defined by
+a single complement at a time. In contrast \eqref{cost} involves
+differences of two elements from the entire set $\mathcal B_n$.
+The theorem supplies neither an upper bound on those correlations
+nor the required set of translations at $n$.

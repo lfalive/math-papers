@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace COMMON SUMMANDS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint v2 \enspace / \enspace 28 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v3 \enspace / \enspace 29 December 2026}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -36,24 +36,22 @@
 \begin{document}
 {\fontsize{16}{20}\selectfont\bfseries\color{ink} Common prime summands for shifted Goldbach problems\par}
 \vspace{7pt}
-{\large lfalive}\hfill{\small Corrected version 2, 28 December 2026}
+{\large lfalive}\hfill{\small Version 3, 29 December 2026}
 
 \begin{abstract}
-Given a large even integer $n$, we seek primes $x$ for which $n-x$
-is composite but all the numbers $n+2h-x$ are prime as $h$ runs
-through a selected set of shifts. \textbf{We assume two exceptional
-set estimates. The cited proof of the first uses the generalized
-Riemann hypothesis for Dirichlet $L$-functions (GRH).}
-Under these assumptions, from any set of at
-least $n^{1/3+\eps}$ positive shifts up to $n/8$ we can select
-$k$ with many such common primes, for $k$ up to a constant
-times the size of the set divided by $\log n$. For fixed $k$ and
-an arithmetic progression of shifts we determine the order of
-the mean, including its dependence on the modulus. A positive
-proportion of the $k$-sets attain this scale uniformly in the
-modulus and the residue class. For two shifts the basic lower
-bound is of order $n/(\log n)^3$. The argument does not assume
-that $n$ lacks a Goldbach representation.
+For each large even $n$, we seek primes $x$ with $n-x$ composite
+and $n+2h-x$ prime for several shifts $h$. Fix $k\ge1$ and
+$0<\alpha<1/6$. For $n^{1/15+\eps}\le H\le n/8$, a positive
+proportion of the $k$-subsets of $[1,H]\cap\Z$ share
+$\gg n/(\log n)^{k+2}$ such primes with every prime factor of
+$n-x$ at least $n^\alpha$. We give the local factors, extend the
+result to progressions, and determine a leading term for the mean
+in longer intervals. These results are unconditional. For arbitrary
+sets of at least $n^{1/3+\eps}$ shifts we also study simultaneous
+bounds on rough composite correlations at the shifted targets.
+That part assumes two exceptional set estimates. The cited proof
+of the first uses the generalized Riemann hypothesis for Dirichlet
+$L$-functions (GRH).
 \end{abstract}
 
 \section{Shared primes and selected shifts}
@@ -72,17 +70,20 @@ Thus the same prime $x$ can be used in a central representation
 of every shifted target. The composite integer $n-x$ is automatically
 coprime to $2\prod_{h\in T}h$.
 
-\textbf{Correction to version 1.} Both theorems and both corollaries
-assume the two estimates in Section 2. The first version cited the
-inputs but omitted the GRH dependency. The selection bound for
-a given set meeting the central count is independent of GRH.
+\textbf{Versions.} First draft and first public preprint, 28 December
+2026. Version 2 on the same date corrected the missing GRH
+disclosure in version 1. Theorems 1--2 and Corollaries 1--2 assume
+both estimates of Section 2. Selection given the central prime
+counts is independent of GRH. Version 3 adds the unconditional
+Theorems 3--4 and Corollary 3 in Sections~\ref{rough}--\ref{exact}.
+Their conclusions do not require the shifted correlation bounds.
 
-Theorem~\ref{multiple} treats arbitrary
-sets of shifts and permits $k=|T|$ to grow. Theorem~\ref{scale}
-treats fixed $k$ and gives matching upper and lower bounds on a
-positive proportion of the sets in a progression. Both retain a
-bound on correlations of rough composites at every shifted target.
-
+For the first two theorems we start with many shifted targets,
+each with many central representations. The third theorem starts
+with many rough composites attached to the original target and
+uses short arithmetic progressions to count their prime translates.
+The fourth gives the constant in the mean without a roughness test.
+None of these arguments requires a Goldbach representation of $n$.
 
 \newpage
 Put
@@ -285,9 +286,21 @@ in $\mathcal B_n$, nor does it give a representation of $n$ as
 a sum of two primes.
 
 \newpage
+\input{Rough}
+
+\newpage
+\input{Mean}
+
+\newpage
 \section*{Verification and scope}
 
-The supplemental Lean 4.36.0 files establish the following results
+Theorems 3--4 and Corollary 3 are paper proofs first included
+in version 3. They use no statement or hypothesis from Section 2.
+The additional cost conclusion at the end of Section~\ref{rough}
+does use its two exceptional set estimates.
+
+The supplemental Lean 4.36.0 files are unchanged from the first
+version. They establish the following results
 in the namespace \texttt{ShiftBatch}.
 
 \begin{itemize}
@@ -323,19 +336,34 @@ and the consequences for primorial moduli are paper arguments.
 verification and preparation. This is a research preprint and has
 not been peer reviewed.
 
+\newpage
 \begingroup\raggedright
 \begin{thebibliography}{9}
 \bibitem{GP} Goldbach-Proofs contributors,
 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/}{Goldbach declarations and proofs}, revision
 \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/fb0278707b463bf45a8361daec61519f67ee7032}{\texttt{fb0278707b46}} (2026).
 Individual theorem statements are linked in Sections 1 and 2.
+\bibitem{Kou} D. Koukoulopoulos,
+\href{https://arxiv.org/pdf/1405.6592v2#page=3}{Primes in short
+arithmetic progressions}, Int. J. Number Theory 11 (2015),
+1499--1521, Theorems 1.2 and 1.3.
 \bibitem{Kowalski} E. Kowalski,
 \href{https://arxiv.org/abs/0805.4682}{Averages of Euler products,
 distribution of singular series and the ubiquity of Poisson
 distribution}, arXiv:0805.4682, Theorem 1.1.
+\bibitem{MZ} K. Matom\"aki and S. Zuniga Alterman,
+\href{https://arxiv.org/pdf/2405.19063v3#page=4}{Weighted sieves with
+switching}, Math. Proc. Cambridge Philos. Soc. 179 (2025),
+351--372, Definition 2.4 and Lemma 2.5 of the linked preprint.
+\bibitem{Sal} J. Salmensuu,
+\href{https://arxiv.org/abs/2106.00778}{The Goldbach conjecture
+with summands in arithmetic progressions}, arXiv:2106.00778.
 \bibitem{Tao} T. Tao,
 \href{https://terrytao.wordpress.com/2014/11/23/254a-notes-1-elementary-multiplicative-number-theory/}{254A, Notes 1: Elementary multiplicative number theory} (2014)
 and \href{https://terrytao.wordpress.com/2015/01/21/254a-notes-4-some-sieve-theory/}{254A, Notes 4: Some sieve theory} (2015).
+\bibitem{Vaughan} R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf#page=3}{The
+Bombieri--Vinogradov theorem}, Section 1, pp. 1--3.
 \end{thebibliography}
 \endgroup
 \end{document}

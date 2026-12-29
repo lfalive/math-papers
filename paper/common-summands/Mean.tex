@@ -1,0 +1,77 @@
+\section{An explicit mean without the roughness restriction}\label{exact}
+
+The degree estimate also determines the leading constant for
+$W_T$ itself in a shorter range of moduli than in
+Theorem~\ref{scale}. We can use every residue class of shifts.
+Write $B_{q,a}$ for the product denoted by $B$ in
+Theorem~\ref{scale}.
+
+\begin{thm}\label{explic}
+Fix $\eps,D>0$ and a positive integer $k$. Let $n$ be a
+sufficiently large even integer, and $H,Q$ positive integers with
+\[
+ Q^2 n^{1/6+\eps}\le H\le n^{1-\eps}.
+\]
+For all but $O_{\eps,D,k}(QL^{-D})$ moduli $q\le Q$, uniformly
+for every $0\le a<q$, the mean over uniform $k$-subsets $T$ of
+$\{1\le h\le H:h\equiv a\bmod q\}$ satisfies
+\[
+ \E |W_T|=(1+o(1))\,\frac{n}{3B_{q,a} L}
+                   \left(\frac{2q}{\varphi(2q)L}\right)^k .
+\]
+No exceptional set estimate from Section 2 is assumed.
+\end{thm}
+\begin{proof}
+Replace the middle thirds of all shifted targets by
+$I_0=(n/3,2n/3]$. Only $O(H+1)$ integers can change eligibility
+in any tuple, negligible relative to the displayed term by
+\eqref{aux}. Count primes $x\in I_0$ with $n-x$ composite and
+$(n+2a-x,2q)=1$. The coprimality is necessary because every
+shifted complement exceeds $q$. Before requiring compositeness,
+the count is
+\[
+ \sum_{\substack{d\mid q\\(d,2(n+2a))=1}}\mu(d)
+   \#\{x\in I_0:x\text{ prime},\ x\equiv n+2a\bmod d\}
+ =\frac1{B_{q,a}}\int_{I_0}\frac{\di t}{\log t}+O(nL^{-4}).
+\]
+Indeed $x>q$ is odd, so any odd prime dividing both $q$ and
+$n+2a$ cannot divide $x$. Bombieri--Vinogradov applies since $q\le n^{5/12}$ and the
+sum uses each modulus at most once. Each remaining prime divisor
+$p$ gives the factor $1-1/(p-1)$. Requiring compositeness removes
+$O(S_n n/L^2)$ by the two-class sieve above. The remaining
+count is $(1+o(1))n/(3B_{q,a}L)$ by \eqref{aux}.
+
+\newpage
+For each remaining $x$ the relevant primes are in
+$(u,u+2H]$ and in the class $u+2a\bmod 2q$, with $u=n-x$.
+Writing $p=u+2a+2q\ell$ gives the
+shift $h=a+q\ell$ with $1\le h\le H$, including the case $a=0$
+where the left endpoint is excluded. The proof of \eqref{kas} controls all reduced classes
+simultaneously. The number of available shifts is $H/q+O(1)$.
+Hence, outside $O(nL^{-k-4})$ exceptional integers $u$,
+the probability that all $k$ shifts serve this $x$ is
+$(1+o(1))\lambda^k$. Summing proves the theorem.
+\end{proof}
+
+In particular $q=1$ gives the mean $2^k n/(3L^{k+1})$ up to a
+relative $o(1)$ for $n^{1/6+\eps}\le H\le n^{1-\eps}$.
+The expression in Theorem~\ref{explic} is comparable, up to
+constants depending only on $k$, with the scale in
+Theorem~\ref{scale} because $2q/\varphi(2q)\asymp A B_{q,a}$.
+The upper bound for a tuple in Section~\ref{fixed} used no
+goodness condition, so the same argument gives a positive
+proportion at that scale.
+
+\subsection*{Comparison and limits}
+The short progression estimates used here concern one prime
+in a variable interval. By counting the incidences from the
+side of the common prime, we can apply them for a fixed
+original $n$. The averaging in Theorems~\ref{roughthm} and
+\ref{explic} is over shifts, and for larger moduli there is an
+exceptional set of moduli. A different question is to prescribe
+classes of the two summands and average over the target, as in
+Salmensuu \cite{Sal}. Our results leave open the count at a
+specified tuple of shifts, even for two fixed distinct shifts.
+The rough composite count in Theorem~\ref{roughthm} is given
+relative to $|V|$ because the sieve bounds for $|U_\alpha|$
+do not provide a leading constant.

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "For the mathematical results please cite the preprint. See VERSIONS.md for public PDF dates."
+type: dataset
+version: "1"
+date-released: 2026-12-30
+title: "Manuscript and checks for Congruent digits in Goldbach representations and rough Chen pairs in moving intervals"
+authors:
+  - name: "lfalive"
+keywords:
+  - "Goldbach representations"
+  - "binary digits"
+  - "Chen sieve"
+  - "Sidon sets"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Congruent digits in Goldbach representations and rough Chen pairs in moving intervals"
+  authors:
+    - name: "lfalive"
+  year: 2026
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/prime-digits/paper.pdf"

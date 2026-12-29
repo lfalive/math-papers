@@ -1,0 +1,212 @@
+
+\newpage
+\head{13}{Two primes outside exceptional sets}
+
+Here are the consequences of (13) in the two ranges.
+For each $N$ count primes $p\in I\subset[X/10,X/3]$
+in a unit class $c\bmod F$ with $N-p$ prime. Write
+$H=|I|$ and $L=\log X$.
+
+\begin{prop}\label{true}
+In I fix $F$ and two unit classes $c,c'\bmod F$.
+Except for
+\[
+ O\big((X/F)\exp(-L^{.14})\big)
+\]
+even $N\in[X,2X]$ congruent to $c+c'$ modulo $F$,
+the count is $\gg H B^{-.001}/(F L^2)$ for all
+$I$ with $H\ge X\exp(-L^{.11})$ simultaneously.
+
+In II put $E=B^{1/100}=\exp(c_0\sqrt L)$. Except for
+$O(X/E)$ even $N\in[X,2X]$, the count is
+$\gg H/(FE L^2)$ simultaneously for every positive
+integer $F\le E$, every admissible class and every
+$I$ with $H\ge X/E$.
+\end{prop}
+
+The modulus in the conclusion of II can be arbitrary
+in that range because the underlying Fourier estimate
+is for the full integers. To impose a progression on
+the first input, expand its indicator into additive
+frequencies with absolute coefficient sum one.
+In I it is crucial to measure both inputs in progression
+coordinates. The range of output indices is then of order
+$X/F$, as is the scale of the Fourier error in (13).
+
+\nextpage{The model lower bound}
+First consider the corresponding convolution of the two
+weights $W$ with the stated restrictions. The second
+variable automatically lies in $\mathcal J$. On the
+progression $p\equiv c\bmod F$ sift $p(N-p)$ by
+all primes below $z$ not dividing $F$. At primes
+dividing $F$ the unit conditions are already satisfied.
+Each other prime excludes $\nu_\ell$ classes, fewer
+than $\ell$ since $N$ is even. The fundamental lemma
+in dimension two \cite{sieve} with level $D_0$ gives
+\[
+ \gg \frac HF
+       \prod_{\substack{\ell<z\\\ell\nmid F}}
+                     (1-\nu_\ell/\ell)
+ \gg \frac HF V^2
+\]
+survivors. The product condition follows by comparison
+with all odd primes excluding two residues each, and
+$\sum_{d\le D_0}2^{\omega(d)}\ll D_0 L$ bounds the
+counting error. Here $\omega(d)$ counts distinct primes.
+The second inequality follows by convergence of
+$\prod_{\ell>2}(1-1/(\ell-1)^2)$.
+
+Each survivor contributes $V^{-2}$ before the possible
+real correction. If retained, that correction on either
+factor is at least
+\[
+ 1-y^{\beta_*-1}\gg\min(1,(1-\beta_*)\log y)
+ \gg B^{-.0004}
+\]
+by Siegel's theorem with a sufficiently small fixed
+exponent, since $r_*\le B$. Thus the model convolution
+is $\gg H B^{-.001}/F$ in both cases, also for lengths
+down to one eighth of the threshold in the proposition.
+
+\nextpage{Uniformity over intervals and classes}
+In I put $Z=X/F$ as before. For the two classes
+use the weights at $Fm+c$ and $Fm+c'$ respectively,
+restricting the first to $I$. The output variable is
+$(N-c-c')/F$. Norm squares of all weights sum to
+$O(Z L^2)$ separately. Replace the inputs one at a time.
+From (13) and Parseval, the squared error of the
+convolution summed over the output variable is
+\[
+ \ll Z^3 L^2 B^{-.1}.
+\]
+In II use ordinary integer coordinates and the
+progression restriction on the first factor only.
+The corresponding bound is $O(X^3L^2 B^{-1/2})$.
+
+Take a grid of step one eighth of the minimum length.
+Test subintervals with grid endpoints and length at
+least one step. Each desired interval contains one
+of at least half its length. In I the model lower
+bound at one step and the number of tests give a
+total exceptional count
+\[
+ \ll ZL^2 B^{-.098}\exp(O(L^{.11}))
+       \ll Z\exp(-L^{.14}).
+\]
+Here we discard outputs with error more than half
+the lower bound. In II the model is at least a
+constant times $X/E^3$ and there are $O(E^4)$ tests
+including all moduli, residues and grid endpoints.
+The cost is $O(XL^2 E^{10}B^{-1/2})=O(X/E)$.
+Removing the two prime logarithms proves
+Proposition~\ref{true}.
+
+This proof does not assume that the exceptional real
+zero is absent. It makes the resulting minimum density
+explicit in the model before comparing convolutions.
+
+\newpage
+\head{14}{Prescribing the output digits}\label{selection}
+
+Fix one row of Theorem~\ref{linear}. Visit the indices
+in order starting at a sufficiently large $A$. For
+each $b\in\{2,3\}$, level $j\ge2$ and residue modulo
+$b^{Cj}$, take one independent uniform digit in base
+$b$. The first level is deterministic. For two take
+digit one, and for three choose the least positive
+digit avoiding $2n\bmod 3$. This depends only on
+the class at that level.
+
+At index $n$ prescribe the last
+\[
+ d_b(n)=\lfloor\log n/(D\log b)\rfloor
+\]
+digits of $p_n$ for each base. For level
+$1\le j\le d_b(n)$ let $i$ be the earliest index in
+$[A,n]$ congruent to $n$ modulo $b^{Cj}$.
+If $i\ge b^{Dj}$ use the table entry for that class.
+If $i<b^{Dj}$ use the actual digit in position $j-1$
+of the integer $p_i$ already chosen. Indeed in the
+second case $i<b^{Dj}\le n$. Combine the digits
+by the Chinese remainder theorem into a single
+admissible class $c$ modulo
+\[
+ F=2^{d_2(n)}3^{d_3(n)}\le n^{2/D}.
+\]
+The rule at the first level ensures admissibility.
+We take $A$ so large that both depths are positive
+and no early representative occurs at that level.
+
+This rule imposes no constraint on the digits above
+the two prescribed depths at the current row.
+They remain available to satisfy the interval and
+prime conditions.
+
+\nextpage{Why one table suffices}
+For $A\le m<n$ and $n\equiv m\bmod b^{Cj}$,
+we have $n\ge b^{Cj}$ so $d_b(n)\ge j$. For
+$1\le l\le j$, if $d_b(m)\ge l$ the two rows use
+the same earliest representative and the same rule.
+Otherwise $m<b^{Dl}\le b^{Cl}$ so $m$ itself is
+that earliest representative and row $n$ copies its
+actual digit. This proves the required congruence
+for $p_n$, hence also for $q_n$.
+
+Take a dyadic block $Y\le n<2Y$, $X=2Y$, $L=\log X$
+and $J=\lfloor L^{.1}\rfloor$. A row may have to copy
+an early representative at some prescribed level
+$j>J$. The number of such rows is bounded by
+\[
+ \sum_{b=2,3}\ \sum_{\substack{j>J\\b^{Cj}\le X}}
+   (1+X/b^{Cj}) b^{Dj}\ll X\exp(-c L^{.1}).
+\]
+Indeed the representative is strictly earlier, so
+$b^{Cj}\le X$, and $C>D$.
+
+For the remaining rows all prescribed digits above
+level $J$ are independent table entries within each row.
+For any fixed residue $c\bmod F$ the probability of
+matching just these digits is at most $6^J/F$, since
+$F$ is the product of the two prescribed powers.
+The bound ignores the low digits entirely. In particular
+it holds even when earlier choices can reveal some
+of the entries of the table. We estimate an unconditional
+event on the table itself.
+
+\nextpage{Counting bad assignments}
+The modulus has only a bounded number of possible
+values in a dyadic block, and $2/D<\xi$ in the
+corresponding row of Theorem~\ref{poly}.
+For one such $F$ apply Proposition~\ref{true}, case I,
+to all pairs $c,c'$ of unit classes. The number of
+bad pairs $(n,c)$ with $c'=2n-c\bmod F$ is at most
+\[
+ O\big(X F\exp(-L^{.14})\big).
+\]
+Multiplying by $6^J/F$ and summing over the possible
+$F$ bounds the expected number of rows matching any
+bad residue in the high digits by
+$O(X6^J\exp(-L^{.14}))$. The bound is independent
+of the choices to be made in the low digits.
+
+There is a table for which this count is at most
+$X\exp(-L^{.12})$ on every sufficiently late dyadic
+block. Indeed the ratios of expected counts to the
+thresholds form a summable series on dyadic scales.
+Equivalently, on any finite set of sufficiently late
+blocks the expected sum of these ratios for the
+actual counts is below one. Choose a table meeting
+all those thresholds. Each condition tests finitely
+many digits, so compactness of the product of the
+finite discrete spaces gives a single table for
+all the blocks.
+
+Outside the two types of bad rows, use prime pairs.
+For the other rows use Theorem~\ref{poly}. In applying
+the estimates, $[n/5,n/3]\subset[X/10,X/3]$ and
+the lower bound on $|I_n|$ absorbs the constant between
+$n,X$ and the target $2n$ since $.1<.11$. Each row
+has at least $n^{1-2/D-o(1)}$ choices before exclusions.
+A general doubling interval meets at most three dyadic
+blocks. Both exceptional counts are within the bound
+in Theorem~\ref{linear}.

@@ -1,0 +1,138 @@
+
+\newpage
+\head{15}{Avoiding collisions on overlapping windows}
+We include the selection argument to make explicit why
+one set of choices works in all the windows. Let $D(n)$
+be the integer part of the required length, nondecreasing
+on the range used. When selecting row $n$, keep the old
+endpoints at indices $i<n$ with $i+D(i)\ge n$.
+There are at most $2D(n)$ of them. They are already
+distinct and Sidon, since they lie in the window
+starting at the first such index. No old sum equals
+$2n$, by the reservation rule below.
+
+Consider the two new affine expressions $x,2n-x$.
+Compare each unordered sum involving a new expression
+with all the other sums. Compare it also with $2t$
+for $n<t\le n+D(n)$. We forbid every resulting
+equality. The constant sum $2n$ is harmless by
+induction. Sums of the same nonzero slope from distinct
+pairs have different constants since old endpoints are
+distinct. Each other comparison removes at most one
+value of $x$. Equality of two individual endpoints
+would imply equality of their doubles.
+
+If there are $u$ old endpoints this removes at most
+\[
+ 2(2+u)\big((2+u)^2+D(n)\big)
+\]
+values. A sum of two old endpoints is already excluded
+from $2n$ by the reservation made when the later
+endpoint was selected. All windows are covered since
+$i+D(i)$ is increasing. The row exclusions cost at most
+$2|Z_n|$ further values. In Theorem~\ref{linear},
+$\max(\lambda,3\sigma)<1-2/D$ with the constant $D$
+of its table. Thus the supply of Section 14 always
+suffices, completing the proof.
+
+\nextpage{A choice using two earlier indices}
+To prove Theorem~\ref{square}, take case II of
+Proposition~\ref{true}, shrinking $c_0$ so that
+Theorem~\ref{long} applies as well. Starting at $A$
+as before, for each $b=2,3$ take the largest $j\ge1$
+with $b^{Cj^2}\le n-A$, or zero if none, and call
+it $J_b$. At positive depth require that $p_n$ match
+$p_{n-b^{CJ_b^2}}$ modulo $b^{J_b}$. This gives an
+admissible class since all earlier endpoints are
+coprime to six. By choosing $C$ large we have
+\[
+ \log F=\log(2^{J_2}3^{J_3})
+ \le(\sqrt{\log 2}+\sqrt{\log 3})\sqrt{\log n/C}
+ \le(c_0/4)\sqrt{\log n}.
+\]
+For any two indices congruent modulo $b^{Cj^2}$ with
+$j\ge1$, the larger has depth at least $j$. Replace
+it by the earlier index used at that depth. Congruence
+of indices is preserved and the sum of indices
+decreases strictly. Induction proves the required
+congruences of endpoints.
+
+Set $c_1=c_0/4$, $c_2=5c_0$. With $X=2Y$ as before,
+Proposition~\ref{true} now applies after any such class
+is chosen except at $O(X/E)$ targets. There use
+Theorem~\ref{long} with $a=27/160$. All lists before
+exclusions have size at least
+$n\exp(-3c_0\sqrt{\log n})$ eventually. This dominates
+both costs in the preceding argument. The fixed
+exceptional set satisfies the claimed estimate also for
+arbitrary doubling intervals.
+
+\newpage
+\head{16}{An application to column means}\label{apply}
+
+The criteria in \cite[Proposition 7]{mid} concern a
+different restriction. The means of two rows must
+give an additional representation at their middle
+index. Here is one consequence, using also the
+short interval prime estimate cited in that preprint.
+
+\begin{cor}\label{means}
+Use the row $a=.092$, $\Delta=.027$, or any line
+of Theorem~\ref{power} with its own $a,\Delta$.
+Fix $1-\Delta/2<\theta\le1$. For all sufficiently
+large $n$ one may choose $p_n+q_n=2n$ with
+$|p_n-n|,|q_n-n|\le n^\theta/2$ so that both this
+pair and
+\[
+ \left(\frac{p_n+p_{n+6}}2,\frac{q_n+q_{n+6}}2\right)
+\]
+consist of a prime followed by a prime or a squarefree
+semiprime with least prime factor greater than the
+corresponding target to the power $a$.
+The targets are $2n$ and $2(n+3)$ respectively.
+One exceptional set of indices with
+$O_A(X/(\log X)^A)$ members in $[X,2X]$ for every
+$A>0$ suffices. The second endpoint must also be
+prime unless its own index, $n$ or $n+3$, belongs
+to this set.
+\end{cor}
+
+For example, $\theta>.9865$ suffices with $a=.092$.
+An index inside the exceptional set may still use two
+primes. This corollary imposes no congruence between
+distant rows. It uses the same signed sum, but the
+selection rule is the one for column means.
+
+\nextpage{Checking the interval criterion}
+For the first row take $d_p=.473,d_x=.472$,
+and in the other rows $d_p=d_x=.5-\Delta$.
+In an interval of length at least $N^{1-\Delta}$
+with both inputs bounded below by a fixed positive
+multiple of $N$, Section 5 works without trimming.
+In the first row we may use $t=1$ throughout,
+since $d_p\le h-1/2$ and $d_x\le h-1/2$. In all
+cases $\tau=1+O(1/L)$. The proof of Section 7
+therefore gives, for the signed weight itself,
+\[
+ \sum_{\substack{p\in I\\p\equiv c\bmod F}}\mathcal L(p)
+       \ge c_0 M
+\]
+with a positive fixed $c_0$ and the same sieve levels
+throughout the interval. It works for every fixed
+power of $\log N$ bounding $F$.
+
+In the notation of the cited criterion use
+$v_p=d_p-\epsilon$, $v_x=d_x-\epsilon$. We have
+\[
+ 1/20<a<b<1/3-\Delta,\qquad
+ 5b>1,\quad a+4b>1,\quad \max(2a,b)<v_p,
+\]
+and both exponents are positive and at most
+$1/2-\Delta$. The weights have exactly the support
+and the progression exclusions required there.
+Apply the criterion with the fixed forest consisting
+of the chains of step six and first intervals
+$[n,n+n^\theta/2]$. This proves the corollary.
+The analytic input on true primes in that criterion,
+including \cite{ter} when $\theta<1$, is separate
+from our estimates in Sections 11--13.

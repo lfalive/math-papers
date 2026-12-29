@@ -1,0 +1,174 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=32mm,right=32mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Congruent digits in Goldbach representations and rough Chen pairs in moving intervals},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace CONGRUENCES}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.72}
+\setlength{\parskip}{7pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\mathrm T}}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\II}{\mathcal I}
+\newcommand{\V}{\mathcal V}
+\newcommand{\B}{\mathcal B}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\whole}{\theta}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+Congruent digits in Goldbach\\
+representations and rough Chen pairs\\
+in moving intervals\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+For each sufficiently large $n$ we select $p_n+q_n=2n$.
+Knowing the last $76j$ digits of $n$ in base two determines
+the last $j$ digits of both summands in that base. The same
+selection works in base three. The first summand is always
+prime. The second is prime with $O(Y\exp(-(\log Y)^{.08}))$
+exceptions in each interval $[Y,2Y]$. On those rows a product
+of two different primes exceeding $(2n)^{.092}$ is allowed.
+In every window of length $n^{.324}$ all selected summands
+are distinct and form a Sidon set. With $500j$ input digits
+we can raise the roughness exponent to $.15$.
+
+We first count rough Chen pairs in moving intervals
+in one congruence class. With a modulus bounded
+by any fixed power of $\log N$, our shortest interval has
+length $N^{125/132}$ at the origin, or $N^{.973}$ anywhere
+in $[0,N]$. For the digit problem we need moduli as large
+as $N^{.0267}$ supported on two primes. We exploit a common
+factor of the denominators in a large sieve, prove a prime
+pair estimate for each pair of classes, and prescribe some
+digits in advance by a random table.
+
+{\small\sffamily\color{sea}
+\hyperref[dig]{Digits, p.~\pageref*{dig}}\quad
+\hyperref[win]{Intervals, p.~\pageref*{win}}\quad
+\hyperref[smooth]{Larger moduli, p.~\pageref*{smooth}}\quad
+\hyperref[scatter]{Bits, p.~\pageref*{scatter}}\quad
+\hyperref[cert]{Verification, p.~\pageref*{cert}}}
+
+\newpage
+\head{1}{Two bases and one sequence}\label{dig}
+An index $n$ represents the even target $2n$. A finite set
+of integers is Sidon if its unordered two-term sums, including
+doubles, are all distinct. We allow arbitrary choices of
+windows and exclusions before selecting any summands.
+
+\begin{thm}\label{linear}
+Choose one row of the following table.
+\[
+\begin{array}{ccccc}
+\toprule
+ C & D & a & \lambda & \sigma\\
+\midrule
+76&75&.092&.973&.324\\
+500&420&.15&.994&.331\\
+\bottomrule
+\end{array}
+\]
+At every sufficiently large $n$ let $I_n\subset[n/5,n/3]$
+be an interval of length at least $n\exp(-(\log n)^{.1})$
+and let $Z_n$ be any set of at most $n^\lambda$ integers.
+There is one sequence $p_n+q_n=2n$ with $p_n\in I_n$ prime,
+both summands outside $Z_n$, and $q_n$ prime or a product
+of two distinct primes exceeding $(2n)^a$. At most
+$O(Y\exp(-(\log Y)^{.08}))$ indices in $[Y,2Y]$ have
+composite $q_n$.
+
+For $b=2,3$, all $j\ge0$ and every two indices in the sequence,
+\[
+ n\equiv m\pmod {b^{Cj}}\ \Longrightarrow\
+ (p_n,q_n)\equiv(p_m,q_m)\pmod{b^j}.
+\]
+All endpoints at indices in each $[n,n+n^\sigma]$
+are distinct and form a Sidon set.
+\end{thm}
+
+The first possible index need not be effective. The column
+$D$ records how many input digits, on a logarithmic scale,
+we spend to assign one output digit ahead of time.
+
+\nextpage{How a class is chosen}
+At level $j$ a decision is shared by all indices in one
+residue class modulo $b^{Cj}$. If the first representative
+of that class is very small, we let it decide the output
+digit. Otherwise we prescribe a digit independently for
+the class. These random choices address a problem with
+the order of the quantifiers. Our prime pair estimate
+gives very few bad indices for each \emph{fixed} pair
+of residues, yet the two residues used at an index can
+depend on every previous choice. A union bound over all
+possible residues would lose a power of the index.
+
+A slower schedule yields a stronger estimate on the
+exceptional set and permits rougher factors. It also
+gives a deterministic rule for the prescribed class.
+
+\begin{thm}\label{square}
+There are constants $0<c_1<c_2$ and an integer $C>0$
+for which the following modifications of
+Theorem~\ref{linear} hold together. Use input period
+$b^{Cj^2}$, roughness exponent $27/160$, minimum interval
+length $n\exp(-c_1\sqrt{\log n})$, and at most
+$n\exp(-c_2\sqrt{\log n})$ excluded integers per index.
+The Sidon window length is
+$n^{1/3}\exp(-c_2\sqrt{\log n})$. The number of
+exceptions is $O(Y\exp(-c_1\sqrt{\log Y}))$.
+\end{thm}
+
+We prove the arithmetic estimates for arbitrary
+sufficiently large even targets. The conclusions for
+true prime pairs have exceptions. We know of no way
+to remove those exceptions with these estimates.
+
+\input{Results.tex}
+\input{Sieve.tex}
+\input{Distribution.tex}
+\input{Volume.tex}
+\input{Moduli.tex}
+\input{Zeros.tex}
+\input{Fourier.tex}
+\input{Table.tex}
+\input{Choices.tex}
+\input{Twists.tex}
+\input{Digits.tex}
+\input{Verification.tex}
+\input{References.tex}

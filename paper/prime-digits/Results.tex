@@ -1,0 +1,162 @@
+
+\newpage
+\head{2}{Pairs on a moving interval}\label{win}
+Write $L=\log N$ for a large even $N$, and take
+$I=[X-H,X]\subset[0,N]$, $H>0$. A residue $c\bmod F$
+is admissible if $(c(N-c),F)=1$. With primes denoted by
+$\ell$ put $\nu_\ell=\#\{0,N\bmod\ell\}$ and
+\[
+ S(N,F)=\prod_\ell (1-1/\ell)^{-2}
+   \left(1-\frac{\nu_\ell}{\ell}\indicator_{\ell\nmid F}\right),
+ \qquad M=\frac{H S(N,F)}{F L^2}.
+\]
+Take the two local factors together. The product is bounded
+below by an absolute positive constant. When $F=1$ it is the
+binary Goldbach singular series.
+
+Count primes $p\in I$, $p\equiv c\bmod F$, with
+\[
+ x=N-p>1,\quad (x,N)=1,\quad x\text{ squarefree},\quad
+ \Omega(x)\le2,\quad P^-(x)>N^a .
+\]
+Here $P^-$ is the least prime factor and $\Omega$ counts
+factors with multiplicity. Assign weight $1/2$ if $x$ is
+composite with a prime factor below $N^b$. All other
+pairs have weight one. Write $R_{a,b}(N,I,F,c)$ for
+this sum. The letter $b$ denotes a sieve parameter until
+we return to numeral bases in \hyperref[selection]{Section 14}.
+
+\begin{thm}\label{hybrid}
+Fix $B>0$. For $F\le L^B$ and every admissible
+class we have
+\[
+ R_{.092,.299}(N,I,F,c)\ \ge\ M/2500
+\]
+whenever
+$H\ge N^{.473}\sqrt X$ and $H\ge\sqrt N\,X^{.472}$.
+\end{thm}
+All arithmetic assertions here and below hold for
+sufficiently large targets, uniformly in the stated
+parameters.
+
+\nextpage{Location and roughness}
+For $H=N^{.973}$ both conditions hold throughout
+$[0,N]$. When $X=H$ they reduce to $H\ge N^{125/132}$.
+We can trade length for a higher roughness threshold.
+
+\begin{thm}\label{power}
+For fixed $B>0$, $F\le L^B$ and every admissible class,
+each line gives $R_{a,b}\ge c_0 M$ whenever
+$H\ge N^{1-\Delta}$, at every position.
+\[
+\begin{array}{cccc}
+\toprule
+ a & b & 1-\Delta & c_0\\
+\midrule
+ 1/8 & .269 & .985 & .01\\
+ 3/20 & .250 & .995 & .012\\
+ 4/25 & .242 & .9975 & .001\\
+ 1/6 & .236 & .9995 & .0012\\
+ 21/125 & .234 & .9998 & .00025\\
+ 27/160 & .233 & .99999 & .00006\\
+\bottomrule
+\end{array}
+\]
+\end{thm}
+
+For example, at the rightmost location $X=N$ the
+second term $x=N-p$ can have scale $H$ very different
+from $N$. Even after trimming the ends, replacing
+$\log x$ by $\log N$ could change a limiting constant.
+A monotonicity property of individual terms in the
+Buchstab expansion supplies the required one-sided
+bound.
+
+Theorem~\ref{hybrid} uses different levels in the two
+sieves. Applied to a product of primes, the second
+sieve needs an upper bound for the complementary
+prime. The first sieve retains the factor
+$\log N/\log X$, which compensates for using a lower
+second level when $X$ decreases.
+
+\newpage
+\head{3}{Prescribing more digits}\label{smooth}
+
+\begin{thm}\label{long}
+There is a $\rho>0$ with the following property.
+Let $U=\exp(\rho\sqrt L)$. For any fixed $B>0$,
+$F\le U$, $\operatorname{rad} F\le L^B$,
+$H\ge N/U$ and every admissible class,
+$R_{a,b}\ge c_0 M$ with the following choices.
+\[
+\begin{array}{ccc}
+\toprule
+ a& b & c_0\\
+\midrule
+ 1/6&.236&.008\\
+ 21/125&.234&.00298\\
+ 27/160&.233&.0002\\
+\bottomrule
+\end{array}
+\]
+For each $Q\le U$ we may drop the radical restriction
+for all but $O_A(Q L^{-A})$ moduli $F\le Q$, for every
+fixed $A>0$. The remaining moduli work for all positions,
+lengths and admissible classes simultaneously.
+\end{thm}
+
+\begin{thm}\label{poly}
+Fix $0<\delta<1/2$ and restrict $I$ to
+$[\delta N,(1-\delta)N]$ with $H\ge N\exp(-L^{.11})$.
+Let $F=2^i3^k$ with $i,k\ge0$. For each line below,
+every $F\le N^\xi$ and every admissible class satisfy
+$R_{a,b}\ge c_0 M$.
+\[
+\begin{array}{ccccc}
+\toprule
+ \xi & a & b & d & c_0\\
+\midrule
+ .0267 & .092 & .299 & .473 & .004\\
+ .0048 & .15 & .250 & .495 & .012\\
+\bottomrule
+\end{array}
+\]
+The parameter $d$ is the limiting exponent of each
+sieve level.
+\end{thm}
+
+\nextpage{Relation to earlier estimates}
+Chen's switching method changes which column is sifted.
+See the exposition in \cite{chen}. Our argument keeps a
+half weight on some semiprimes, which makes two different
+types of switched products appear. We treat these products
+even when their total size is confined to a short interval
+and a single class. The treatment of their distribution
+is the main distinction between the four theorems.
+
+Li \cite{li} discusses earlier short interval results,
+including central and initial intervals for a prime
+plus an integer with at most two prime factors, in the
+course of studying a three-factor problem. Ratliff
+\cite{rat} announces a larger roughness exponent over
+the full range. Our interest is simultaneous control of
+the position, the residue and the least factor. We use
+no distribution result beyond the half level and make
+no claim of a record for any of the separate parameters.
+
+Our earlier preprint \cite{mid} studies simultaneous
+prime midpoints. Its Section 10 treats a signed sieve
+in the interior at full scale, and its Proposition 7
+states an interval criterion. \hyperref[apply]{Section 16} below
+checks that criterion. The two simultaneous selection
+problems impose different restrictions on the rows.
+Here very distant indices can be linked and a single
+selection must satisfy all levels of both prime powers.
+The midpoint criterion is used only in that application.
+
+Sections 4--7 give the common sieve and prove the
+short interval estimates. Sections 8--10 extend the
+range of moduli. Sections 11--13 recover true primes
+outside small exceptional sets. Sections 14 and 15
+give the two selection rules. Sections 17--19 treat binary
+digits at arbitrary positions.

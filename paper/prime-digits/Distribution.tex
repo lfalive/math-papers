@@ -1,0 +1,142 @@
+
+\newpage
+\head{5}{Distribution in power length intervals}
+
+We begin with Theorems~\ref{hybrid} and \ref{power}, where
+$F$ is bounded by a fixed power of $L$. Write
+$h=\log H/L$ and $\delta=1-h$. In Theorem~\ref{hybrid},
+\[
+ h\le t\le1,\quad h\ge .473+t/2,\quad h\ge 1/2+.472t .
+\]
+In particular $h\ge125/132$, $d_p\le h-t/2$ and
+$d_x\le h-1/2$. In Theorem~\ref{power} the corresponding
+inequalities hold with $t$ replaced by one in the last two.
+
+We use Timofeev's theorem in the form cited by
+Thorner \cite[(1.4)]{thorner}, see also
+Koukoulopoulos \cite[(1.1)]{kouk}. For
+$Y^{3/5+\eta}\le H_0\le Y$, $Q\le H_0Y^{-1/2-\eta}$
+and any fixed $\eta>0$, the sum over $q\le Q$ of
+the maximum absolute error
+\[
+ \left|\sum_{\substack{u<m\le u+v\\m\equiv r\bmod q}}
+          \Lambda(m)-\frac v{\varphi(q)}\right|
+\]
+for $Y/2\le u\le Y$, $0\le v\le H_0$ and unit classes
+$r$, is $O_A(H_0(\log Y)^{-A})$ for any $A>0$.
+If the exponents in the cited formulation are fixed,
+cover $\log H_0/\log Y$ by a finite grid, rounding
+the lower length exponent down and the modulus bound
+up within the available slack. The actual length
+parameter in the estimate is $H_0$. Prime powers
+cost $O(Q\sqrt Y\log^2 Y)$, and partial summation
+then gives ordinary prime counts minus the corresponding
+logarithmic integral divided by $\varphi(q)$.
+
+\nextpage{Dividing out a product}
+For a fixed $m$, write $W=N/m$, $H_1=H/m$ and assume
+$W\ge N^b$. For any subinterval $U\subset J/m$, write
+$E_f(U)$ for the maximum absolute discrepancy over unit
+classes modulo $f$ for ordinary prime counts as above.
+We have
+\[
+ \sum_{f\le Q} E_f(U)\ll_A H_1 L^{-A},
+ \qquad Q\le H_1 W^{-1/2}N^{-\eta'}                     \tag{4}
+\]
+for fixed $\eta'>0$. In proving this bound we may take
+$U$ inside $[H_1/L,W]$. Split this interval into dyadic
+pieces at scales $Y$ and apply the preceding estimate
+on each piece with length $\min(Y,H_1)$. For $Y\ge H_1$
+use $H_1\ge WN^{-\delta}$, with $\delta/b<.18$
+in all cases. For $Y<H_1$ use
+$Q\le\sqrt{H_1}N^{-\eta'}\ll\sqrt{YL}N^{-\eta'}$.
+The fixed power margin absorbs the endpoints and the
+factor $L$ in the number of pieces.
+
+The same argument with $m=1$, $W=X$ and $U=I'$
+gives the first estimate in (1), since
+$FD_p\le H X^{-1/2}N^{-\epsilon/2}$. Here
+$X\ge H\ge N^{125/132}$, so the required relative
+length condition also holds.
+
+For either switched product with a specified number
+of factors, designate one large prime $y\ge N^b$
+and write the remaining product as $m$. Its weight
+$u_m$ is bounded independently of $N$, by unique
+factorization and the bounded number of ordered
+positions. Both variables are at least $N^b$ as
+there is at least one other large prime.
+
+\nextpage{Small conductors after switching}
+For $q=Fd$ the principal character contributes the
+desired $Z_A/\varphi(q)$ up to an error of total size
+\[
+ \ll\sum_{x\le N} A(x)
+       \sum_{\ell\mid x,\ \ell\ {\rm prime}}
+       \sum_{\substack{q\le FD_x\\\ell\mid q}}
+                  \frac1{\varphi(q)}
+ \ll N^{1-a}L .
+\]
+Here $\varphi(ij)\ge\varphi(i)\varphi(j)$ and
+$\sum_{j\le N}1/\varphi(j)\ll L$. This bound is $o(M)$
+also in the later ranges.
+
+Choose $R_0=N^{.054}$ in Theorem~\ref{hybrid}, and
+$R_0=N^{\Delta+\xi'}$ for a sufficiently small fixed
+$\xi'>0$ in Theorem~\ref{power}. Then
+\[
+ 1-h<\log R_0/L<b/2-(1-h)
+\]
+with a fixed margin. For conductors $1<r\mid q$ up
+to $R_0$, sum primitive characters \emph{before}
+taking absolute values. Fix $(m,q)=1$, put
+$U=(J/m)\cap[N^b,\infty)$ and let $e$ denote the
+prescribed unit class multiplied by $m^{-1}$.
+By inversion on the conductor,
+\begin{align*}
+&\sum_{\chi\bmod r}^{*}\overline{\chi}(e)
+     \sum_{\substack{y\in U\ {\rm prime}\\(y,q)=1}}\chi(y)\\
+&=\sum_{f\mid r}\mu(r/f)\varphi(f)
+   \#\{y\in U\text{ prime}:(y,q)=1,\ y\equiv e\bmod f\}.
+\end{align*}
+Indeed on units all the characters of modulus $f$
+partition by their primitive conductor. Removing the
+coprimality condition in each count costs $O(L)$ primes.
+The integrals cancel since $r>1$.
+
+\nextpage{Large conductors and variable endpoints}
+For each $m$ the small conductor error is thus
+\begin{align*}
+ &\ll\sum_{r\le R_0}\sum_{s\le FD_x/r}
+     \frac{1}{\varphi(rs)}
+     \sum_{f\mid r}\varphi(f)(E_f(U)+O(L))\\
+ &\ll L^2\sum_{f\le R_0}(E_f(U)+O(L)).
+\end{align*}
+This follows by putting $r=fj$. Apply (4), since
+$H_1/\sqrt W\ge N^{b/2-\delta}$. Summation over $m$
+costs at most one logarithm on the term $H L^{-A}$
+and $O(N^{1-b}R_0L^3)$ for the second term.
+
+For larger $r$ write $q=rs$, place $r\asymp R$ and
+$m,y$ on dyadic pieces of scales $U_1,U_2$ with
+$U_1U_2\ll N$. Incorporate $(my,s)=1$ in the two
+coefficients. Separate the condition $my\in J$ by
+truncated Perron inversion at each endpoint, moving
+the cutoffs to half integers. The line $1/L$ up to
+height $N^5$ costs $O(L)$ in absolute integral and
+the powers of either variable have bounded modulus.
+The pointwise error is $O(N^{-4})$ by the distance
+$\gg1/N$ on the logarithmic scale. This is negligible
+even summed over moduli and terms since character
+sums have the factor $1/\varphi(q)$.
+
+Cauchy--Schwarz and the multiplicative large sieve
+\cite{large} now bound the contribution for each $s$,
+apart from powers of $L$, by
+\[
+ \frac{\sqrt{U_1 U_2(U_1+R^2)(U_2+R^2)}}{\varphi(s)R}
+ \ll\frac{N/R+N^{1-b/2}+R\sqrt N}{\varphi(s)}.            \tag{5}
+\]
+Indeed $1/\varphi(rs)\le (r/\varphi(r))/(r\varphi(s))$.
+All terms save a fixed power over $H$ since $R\gg R_0$
+and $R\le FD_x$. This proves (1).

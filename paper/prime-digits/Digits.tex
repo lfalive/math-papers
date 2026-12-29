@@ -1,0 +1,106 @@
+
+\newpage
+\head{19}{Two gaps in a binary prescription}
+
+On $\Z/X\Z$ use Fourier coefficients normalized by
+averaging. The indicator for one prescribed bit $j$
+is a half interval modulo $2^{j+1}$. Its Fourier
+coefficients have absolute sum $O(L)$ by a geometric
+sum and harmonic summation. The constant is $1/2$,
+and every nonconstant frequency has reduced denominator
+exactly $2^{j+1}$ since the numerator is odd. A sum of
+such frequencies from distinct bits has denominator
+determined by the highest participating bit. Lower bits
+cannot cancel its odd numerator.
+
+For the $s$ specified bits the product costs at most
+$(C L)^s\le T$ in absolute Fourier norm with $c$ small.
+We also impose the units bit one, which costs exactly
+one in this norm. In (17) take $A=10$ and fix $C_{10}$.
+Write
+\[
+ K=\lceil(4C_{10}+100)\log_2 T\rceil .
+\]
+Among the first and last $\lfloor 5\cdot10^{-7} k\rfloor$
+positions of the allowed range find two gaps of $K$
+consecutive unspecified positions, one at each end.
+Indeed $K(s+1)+s<4\cdot10^{-7} k$ upon choosing
+$c$ sufficiently small and then $k$ large.
+
+Write the gaps as $[u,u+K)$ and $[k-v-K,k-v)$.
+We have $1\le u\le10^{-6}k$ and
+$3\le v\le10^{-6}k$. Split the indicator into
+$D_1 D_2 D_3$ using positions below $u$ including
+the units digit, between the gaps, and at or above
+$k-v$, respectively. Denote the numbers of prescribed
+bits in each part by $s_i$, excluding the units bit.
+
+\nextpage{Keeping the middle frequencies minor}
+All frequencies $\alpha$ of
+$D_1(D_2-2^{-s_2})$ have reduced denominator in
+$[2^{u+K},2^{k-v-K}]$. This uses the exact mean of
+$D_2$ and the highest participating position. If there
+are no middle bits this difference is zero.
+
+The high part $D_3$ is constant on cells of length
+$X/2^v$. Average over consecutive translates by
+$0,\ldots,H_0-1$ where $H_0=\lfloor X/(2^vT^{12})\rfloor$.
+Only $O(XT^{-12})$ points change. By the square
+sum bound on $G$, the error in the weighted sum is
+$O(XT^{-6}L^{O(1)})$. Now drop Fourier frequencies
+$h/X$ with least absolute numerator $|h|>2^v T^{20}$.
+Their averaging multiplier is $O(T^{-8})$, so the
+uniform error is $O(T^{-7})$.
+
+For $1\le r\le T^{C_{10}}$, the denominator of
+$\alpha$ exceeds $r$. Hence
+\[
+ \dist{r\alpha}\ge 2^{v+K}/X,\qquad
+ |rh|/X\le 2^v T^{20+C_{10}}/X .
+\]
+The difference exceeds $T^{C_{10}}/X$, as needed
+in (17). Summing (17) against the remaining Fourier
+coefficients, whose total cost is at most $2T$, yields
+\[
+ \sum_I G D_1D_2D_3
+   =2^{-s_2}\sum_I G D_1D_3+O(XT^{-4}).                  \tag{19}
+\]
+The notation $\sum_I$ means summation over integers
+in $I$. The single smoothing of $D_3$ keeps the
+Fourier cost independent of the number of its cells.
+
+\nextpage{Recovering prime pairs}
+There are $2^{v-3-s_3}$ permitted cells in $I$
+and $2^{u-1-s_1}$ permitted odd classes modulo
+$2^u$ in each cell. Apply (16) to every such pair.
+The cells have length $X/2^v\ge X^{.999998}$.
+The right side of (19) is therefore
+$\gg X 2^{-s}/L^2$, and the pointwise comparison
+of Section 17 proves the first assertion.
+
+For true prime pairs take case II of Section 11
+and $s\le c\sqrt k/\log k$. For a sufficiently
+small constant $c$, the absolute Fourier norm of
+the prescription $D$ is at most $B^{.01}$ and there
+are at most $B^{.01}$ prescriptions in total, since
+$\sum_{j\le s}\binom kj2^j\le(2k)^{s+1}$.
+By (13) and Parseval as in Section 13,
+\[
+ \sum_N |((P D\indicator_I)*P)(N)
+        -((W D\indicator_I)*W)(N)|^2
+       \ll X^3 L^2 B^{-.48}.
+\]
+The product with $D$ on the first error term costs
+its absolute Fourier norm. When the second input
+is replaced, the first input still has squared
+norm $O(XL^2)$ by $0\le D\le1$.
+
+Each pair counted in the first assertion has both
+factors free of primes below $B^8$, so contributes
+at least a constant times $B^{-.001}$ to the model
+convolution. Thus the latter is $\gg X B^{-.04}$
+for every target. After summing over prescriptions,
+at most $O(XL^2 B^{-.39})$ targets lose more than
+half this lower bound for any of them. Removing
+the prime logarithms completes
+Theorem~\ref{scattered}.

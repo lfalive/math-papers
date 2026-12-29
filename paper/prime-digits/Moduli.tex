@@ -1,0 +1,177 @@
+
+\newpage
+\head{8}{A large sieve with a shared factor}
+
+For the larger moduli, a character modulo $Fh$ with
+$(h,F)=1$ has a unique primitive conductor $fv$ with
+$f\mid F$, $v\mid h$. Put $h=vs$. The extra
+coprimality conditions with $Fs$ can be imposed on
+each variable separately. Fix $s,f$ and $V<v\le2V$.
+For coefficients on an interval of $M_1$ integers,
+\begin{align*}
+&\sum_{v\sim V}\frac{fv}{\varphi(fv)}
+ \sum_{\chi\bmod fv}^{*}
+       \left|\sum_m a_m\chi(m)\right|^2\\
+&\quad\le
+ \sum_{v\sim V}\sum_{u\bmod fv}^{*}
+       \left|\sum_m a_m e(um/(fv))\right|^2\\
+&\quad\ll (M_1+4 fV^2)\sum_m |a_m|^2.                  \tag{8}
+\end{align*}
+We use $e(t)=\exp(2\pi i t)$. For the first inequality
+expand each primitive character using a Gauss sum of
+absolute value $\sqrt{fv}$, extend the
+nonnegative sum of squares to all characters, and use
+orthogonality. For the second, apply the additive large
+sieve \cite{large}. Distinct reduced frequencies have
+circular spacing at least $1/(4fV^2)$ since their
+difference has denominator dividing $fvv'$.
+
+It is important to keep only one factor $f$ in this
+spacing estimate when $F$ grows like a power of $N$.
+In the shorter range of moduli we can instead use (8)
+with $f=1$ and allow $v$ to run over all conductors.
+
+\nextpage{Bilinear sums with large conductor part}
+
+For Theorem~\ref{poly}, first take $v>N^{.001}$.
+On dyadic pieces of lengths $M_1,M_2\ll N^{.9}$ with
+$M_1M_2\ll N$, suppose the sums of squared coefficients
+are $\ll M_i L^{O(1)}$. Since
+\[
+ \frac1{\varphi(Fvs)}
+ \le\frac1{\varphi(F)\varphi(s)V}
+       \frac{fv}{\varphi(fv)},
+\]
+Cauchy--Schwarz and (8) give, after conductor summation
+on this piece, the bound
+\[
+ \frac{L^{O(1)}}{\varphi(F)\varphi(s)}
+ \left(\frac NV+\sqrt{fN}(\sqrt{M_1}+\sqrt{M_2})
+              +fV\sqrt N\right).                         \tag{9}
+\]
+A cutoff on the product is allowed by the argument
+leading to (5). The three exponents inside the parentheses
+are at most $.999,.96335,.9998$ since
+$f\le N^{.0267}$ and $fV\le FD_p\le N^{.4998}$.
+Summing over $s$ and the divisors $f$ of $F=2^i3^k$
+costs only powers of $L$. Every term is $o(M)$.
+
+Both variables of a switched product are $\gg N^b$
+when grouped as in Section 5, so (9) applies.
+On the prime side we first split the conductors and
+only here replace the log-weighted prime sum by the
+von Mangoldt sum. Prime powers cost
+$O(D_p\sqrt N L^2)$ since for each modulus the
+number of characters cancels its totient denominator.
+This suffices since $d+\xi\le .4998$.
+Partial summation removes logarithmic weights using
+the same bounds on all subintervals.
+
+\nextpage{A linear sum and a second conductor split}
+
+Use Vaughan's identity \cite{vaughan} with both cutoffs
+$N^{.1}$. For clarity, with subscripts denoting the
+pieces below and above the cutoff, the identity is
+\[
+ \Lambda=\Lambda_{\le}+\mu_{\le}*\log
+   -\mu_{\le}*1*\Lambda_{\le}
+   +(\mu_{>}*1)*\Lambda_{>}.
+\]
+The first part is absent on $I'$. The last part has
+both variables above the cutoff and satisfies the
+mean square requirements by the elementary divisor
+bound $\sum_{m\le T}\tau(m)^2\ll T\log^3(2T)$.
+Apply (9). In the middle terms the outer variable
+is at most $N^{.2}$. The inner character is nonprincipal,
+so P\'olya--Vinogradov bounds its interval sum by
+$\sqrt{FD_p}\,N^{o(1)}$, allowing logarithmic weights
+and removing primes of $Fs$ by inclusion-exclusion.
+Summed over $h$ the cost is
+\[
+ D_p N^{.2}\sqrt{FD_p}\,N^{o(1)}
+       \le N^{1-\xi-.05+o(1)}.
+\]
+Indeed $d+.2+(d+\xi)/2\le1-\xi-.05$ in both rows.
+This finishes the large $v$ estimates.
+
+For Theorem~\ref{long}, split instead at the primitive
+conductor $r=U^{90}$. Above the split use (5) for both
+bilinear sums, writing $q=rs$ and allowing all $q$
+up to $FD_p$ on the nonnegative upper bound. The middle
+term in (5) for a Vaughan sum can be $N^{.95}$. The last
+term is at most $FN^{1-\epsilon}$. The linear sums and
+prime powers have the same power savings as before,
+now using $F=N^{o(1)}$. Thus this whole range costs
+$\ll NU^{-40}=o(M)$.
+
+\nextpage{One possible real zero}
+
+Here is a common observation for both ranges. Suppose
+one primitive real character of conductor $r_*$ must
+be treated separately. Put $v_*=r_* /(r_*,F)$.
+For a contribution to (1) we need $v_*\mid h$.
+Only one character of each modulus can be induced by
+the given primitive character. Its sum is bounded by
+the actual count without a class condition, which is
+$O(H)$ for either primes or products since the weights
+are bounded. Therefore the total cost is
+\[
+ \ll\frac{H}{\varphi(F)}
+       \sum_{\substack{h\le N\\v_*\mid h}}
+                     \frac1{\varphi(h)}
+ \ll\frac{HL}{\varphi(F)\varphi(v_*)}.                    \tag{10}
+\]
+This is $o(M)$ if $v_*>L^8$, using
+$\varphi(j)\gg\sqrt j$ and $F/\varphi(F)\ll\log L$.
+No subdivision cost enters (10).
+
+In both applications the only zero we retain has
+$1-\beta_*\ll L^{-\eta}$ for an absolute $\eta>0$.
+Siegel's theorem \cite{zeros} gives $r_*\gg_A L^A$
+for every fixed $A$. The conductor of a primitive
+real character has squarefree odd part and 2-part
+at most eight. Thus $(r_*,F)\le8\operatorname{rad} F$
+and the condition holds for all moduli of either
+theorem with the stated radical restriction.
+
+Even without that restriction, for $F\le Q$ failures
+must be multiples of $r_*/j$ for some divisor
+$j\le L^8$ of $r_*$. Their number is at most
+$Q L^{16}/r_*\ll_A Q L^{-A}$. This proves the
+exceptional modulus count once a single character
+has been isolated independently of $F$.
+
+\nextpage{Subexponential moduli}
+
+Take $\rho$ sufficiently small in Theorem~\ref{long}.
+The classical prime number theorem with a possible real
+zero and Landau--Page uniqueness \cite{zeros} give,
+for every nonprincipal primitive character $\chi$ of
+conductor at most $U^{90}$ and $N^{.12}\le y\le2N$,
+\[
+ \sum_{p\le y}\chi(p)\log p \ll y U^{-300}
+\]
+with at most one exception. To see the parameter choice,
+take a fixed larger modulus bound $\exp(c\sqrt L)$ with
+$c>0$ a sufficiently small absolute constant. Off a
+possible real zero within $c'/\sqrt L$ of one, with
+$c'$ sufficiently small, the error is
+$O(y\exp(-c''\sqrt L))$ for some absolute $c''>0$.
+Require $90\rho<c$ and $300\rho<c''$. The exception
+is handled by (10).
+
+For each other conductor $r\le U^{90}$ the total
+character weight from $q=rs$ after summing over $s$
+and the primitive characters is $O(L)$. On the prime
+side partial summation and the deletion of primes
+dividing $q$ therefore give an error bounded by
+$L^{O(1)}U^{90}(NU^{-300}+L)$.
+For a switched product fix the other factors with
+product $m$. The remaining prime is at least $N^b$,
+so replace $N$ in the last bound by $N/m$, with
+$m\le N^{1-b}$. Summation still gives $o(M)$.
+The principal character uses the usual prime number
+theorem with the same saving for $I'$ and the elementary
+coprimality correction of Section 5 for $J$. Together
+with the large conductor bound this proves (1) and
+Theorem~\ref{long}.

@@ -1,0 +1,146 @@
+
+\newpage
+\head{4}{One signed sum for all four ranges}
+Use levels $D_p=N^{d_p-\epsilon},D_x=N^{d_x-\epsilon}$
+for a sufficiently small fixed $\epsilon>0$. The pairs of
+limiting exponents are
+\[
+\begin{array}{c|cc}
+ & d_p&d_x\\
+\hline
+\mbox{Theorem \ref{hybrid}} & .473 &.472 t,\quad t=\log X/L\\
+\mbox{Theorem \ref{power}}&1/2-\Delta&1/2-\Delta\\
+\mbox{Theorem \ref{long}} & 1/2& 1/2\\
+\mbox{Theorem \ref{poly}} & d & d
+\end{array}
+\]
+Trim $H/L$ from each end of $I$, writing $I'$ for
+the result and $J=N-I'$. Thus $x,p\ge H/L$. In a fixed
+proportional interior we can use the untrimmed interval.
+
+Use the beta sieve with $\beta=2$ as stated in
+\cite[Lemma 2.5]{grimmelt}. In every sieve omit primes
+dividing $NF$. Let $\Theta^\pm(m;D,z)$ be the upper or
+lower divisor sum over $d\mid m$ at level $D$ using
+primes $<z$. The coefficients have modulus at most one.
+The sums bound the indicator that $m$ avoids the sifting
+primes. Mark the primes in $[N^a,N^b)$.
+
+Write $A_0(x)$ for the sum over ordered factorizations
+of $x$ into $k\ge3$ primes $\ge N^b$, weighted by $1/k!$.
+In $A_1(x)$ take one additional marked prime and $k\ge2$
+such large factors, with the same factorial. There are
+at most four factors since $5b>1$ and $a+4b>1$.
+Repetitions are allowed in these sums.
+
+\nextpage{Paying for two kinds of products}
+For integer $p$, write $x=N-p$ and define
+\begin{align*}
+ \mathcal L(p)={}&
+ \indicator_{\mathbb P}(p)\Theta^-(x;D_p,N^a)\\
+ &-\tfrac12\indicator_{\mathbb P}(p)
+ \sum_{\substack{\ell\mid x,\ \ell\ \mathrm{marked}\\
+                         \ell\nmid NF}}
+           \Theta^+(x;D_p/\ell,N^a)\\
+ &-(A_0(x)+\tfrac12 A_1(x))\Theta^+(p;D_x,N^{1/5}).
+\end{align*}
+This is nonpositive when $p$ is composite. A prime $p\nmid N$
+in the prescribed class gives $(x,NF)=1$. If a prime
+below $N^a$ divides $x$, the first term is nonpositive.
+Otherwise the first two terms together are at most
+$1-j/2$ for $j$ distinct marked divisors. When $x$ is
+squarefree with at least three factors, $j\ge2$ suffices.
+For $j=0,1$ respectively, $A_j(x)=1$ and the final
+sieve sum is one since $p>N^{1/5}$. When $x$ has two
+factors, they cannot both be marked since $N^{2b}<H/L$.
+When $x$ itself is prime it exceeds $N^b$.
+
+The positive part of $\mathcal L$ is at most one.
+A square divisor from a prime at least $N^a$ costs
+$O(\sum_{m\ge N^a}N/m^2)=O(N^{1-a})$ points. Equality
+at the lower prime threshold costs at most as much.
+Primes dividing $N$ cost $O(L)$ more. Hence
+\[
+ R_{a,b}\ge\sum_{\substack{p\in I'\\p\equiv c\bmod F}}
+             \mathcal L(p)-O(N^{1-a}+L).
+\]
+In every case this error is $o(M)$. We prove all lower
+bounds directly for the signed sum with a strict margin
+over the claimed constant.
+
+\nextpage{Distribution estimates needed}
+For $q\ge1$ and a unit class $u$ let $E(q,u)$ be
+the number of primes of $I'$ in that class minus
+$P/\varphi(q)$, where $P=\int_{I'}dy/\log y$.
+For either product $A=A_0,A_1$ let $E_A(q,u)$ be
+the corresponding difference on $J$, using the
+weighted count minus $Z_A/\varphi(q)$, with
+$Z_A=\sum_{x\in J} A(x)$. Maxima are over units.
+
+It suffices to prove
+\[
+ \sum_{d\le D_p}^{\prime}\max_u|E(Fd,u)|
+ +\sum_{A}\sum_{d\le D_x}^{\prime}\max_u|E_A(Fd,u)|
+       =o(M),                                                   \tag{1}
+\]
+where the prime means squarefree $d$ coprime to $NF$.
+Indeed $d\mid x$ fixes a single unit class for $p$ modulo
+$Fd$ and $d\mid p$ does the same for $x$. In the marked
+sum the modulus is $F\ell d$ with $d\le D_p/\ell$ built
+from primes $<N^a$. Thus $\ell$ is uniquely recovered from
+$\ell d$ and (1) bounds this total error once more.
+
+In each case the local density on the sifting primes
+is $g(\ell)=1/(\ell-1)$. At a mark the same density is
+extracted before the upper sieve. For a fixed $u>0$,
+Mertens' formula gives
+\[
+ \frac{1}{\varphi(F)}
+ \prod_{\substack{\ell<N^u\\ \ell\nmid NF}}
+    (1-g(\ell))
+ =(1+o(1))\,\frac{e^{-\gamma}S(N,F)}{F u L}.
+\]
+At $\ell\mid F$ the removed prime and the factor
+$F/\varphi(F)$ together give $(1-1/\ell)^{-2}$.
+Tail corrections from $NF$ are uniform since only
+$O_u(1)$ prime divisors exceed $N^u$.
+
+\nextpage{Two distinct sieve levels}
+The one-dimensional inverse product condition
+\[
+ \prod_{\substack{w\le\ell<z\\ \ell\nmid NF}}(1-g(\ell))^{-1}
+ \le\frac{\log z}{\log w}\left(1+O(1/\log w)\right)
+ \quad(2\le w\le z)
+\]
+holds uniformly by comparison with all odd primes.
+Normalize the lower and upper linear sieve functions
+to $f_0(s)=s f(s)/(2e^\gamma)$ and
+$F_0(s)=s F_{\rm lin}(s)/(2e^\gamma)$.
+The first vanishes up to $2$ and the second is one
+up to $3$. For $s>2$ their derivatives are
+$F_0(s-1)/(s-1)$ and $f_0(s-1)/(s-1)$, respectively.
+Both are nondecreasing.
+
+Using (1), in units of $M$ the first two terms of the
+signed sum together are bounded below in the limit by
+\[
+ \frac{PL}H\,B(d_p),\quad
+ B(d)=\frac{2f_0(d/a)}{d}
+      -\int_a^b \frac{F_0((d-u)/a)}{u(d-u)}\,du.           \tag{2}
+\]
+Here a limiting lower bound permits a loss
+$o(1)+o_{\epsilon\to0}(1)$, letting $N$ tend to infinity
+first. We used the prime reciprocal sum at the marks with
+$\log\ell/L=u$. Removing primes of $NF$ changes it by
+$o(1)$. The arguments of all sieve functions stay in
+compact subintervals of $(1,\infty)$.
+
+The last term costs at most
+\[
+ \frac{2}{d_x}\frac L H\left(Z_{A_0}+\tfrac12 Z_{A_1}\right)
+                                                               \tag{3}
+\]
+in the same units, since $1<5d_x<3$. In (2) the same
+$P$ occurs twice. We use $PL/H\ge1-o(1)$, or
+$(1-o(1))/t$ in Theorem~\ref{hybrid}, only after checking
+$B(d_p)>0$.

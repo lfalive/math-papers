@@ -418,3 +418,8 @@ roots = [
 name = "PrimeMidpoints"
 srcDir = "paper/prime-midpoints/checks"
 roots = ["MidThread"]
+
+[[lean_lib]]
+name = "PrimeDigits"
+srcDir = "paper/prime-digits/checks"
+roots = ["ChenCharge", "ChenScale", "ClassSupply", "DigitConstruction", "EarlyCount", "DigitCompact", "CommonFactor"]

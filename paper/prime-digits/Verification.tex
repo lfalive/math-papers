@@ -1,0 +1,112 @@
+
+\newpage
+\head{20}{Numerical and formal checks}\label{cert}
+
+The three standard Python programs in \texttt{checks/}
+use integer and rational arithmetic. In the order of
+the statements the lower bounds, multiplied by $10^{14}$,
+are as follows. For Theorem~\ref{hybrid} we omit the
+extra factor $1/t\ge1$. In Theorem~\ref{poly} the last
+row uses the same coefficient as in Theorem~\ref{power}.
+\[
+\begin{array}{crr}
+\toprule
+\text{Theorem}&a &\text{lower bound}\\
+\midrule
+\mbox{\ref{hybrid}}&.092 &48813121966\\
+\midrule
+\mbox{\ref{power}}&1/8&1077833275818\\
+ &3/20&1264115084498\\
+ &4/25&103234214785\\
+ &1/6&122101831703\\
+ &21/125&27163638827\\
+ &27/160&7139722102\\
+\midrule
+\mbox{\ref{long}}&1/6&801352038310\\
+ &21/125&298103555947\\
+ &27/160&20668233336\\
+\midrule
+\mbox{\ref{poly}}&.092&423474247789\\
+ &.15&1264115084498\\
+\bottomrule
+\end{array}
+\]
+These certify strict inequalities for the limiting
+coefficients. The estimates contain no numerical
+starting point for the interval theorems.
+
+\nextpage{Directed bounds}
+The code in \texttt{verify.py} encloses $\log x$ by the
+first 30 terms of twice the inverse hyperbolic tangent
+series at $r=(x-1)/(x+1)$, adding at most
+$2r^{61}/(61(1-r^2))$ for the remaining positive terms.
+All arguments give $0<r<1$. It bounds $V$ above
+using step $1/500000$ in its delayed integral. At each
+step take the numerator at the right endpoint and
+the denominator at the left, then round the increment
+up. Start with $V=1$ on $[1,2]$.
+
+The integral in $C(a,b)$ uses $100000$ equal cells.
+Take the left endpoint for the decreasing integrand,
+looking up $V$ at the next grid point upwards.
+The denominator $u(1-u)$ increases throughout the
+interval. The program \texttt{short.py} uses the
+same functions with the variable level of (7).
+
+For \texttt{hybrid.py} use the delay equations of
+Section 4 on the same mesh. For lower bounds take
+left numerators and right denominators and round
+down. For upper bounds reverse the endpoints and
+round up. In the mark integral of (2) take the left
+endpoint in the numerator, using upward lookup for
+$F_0$. In the denominator take $u$ at the left and
+$d-u$ at the right. In the case of Theorem~\ref{hybrid}
+the lower first term and three upper costs, all
+scaled by $10^{14}$, are
+\[
+ \begin{array}{rr}
+ 609547682731268&432284157019440\\
+ 10194150850170&167020561739692 .
+ \end{array}
+\]
+Subtracting the last three from the first gives
+the first entry in the table.
+
+\nextpage{What the Lean scripts verify}
+The ten modules in \texttt{checks/} were compiled with
+Lean 4.36.0 and Mathlib. The replay checks 27 axiom
+reports against the standard axioms and replays the
+modules individually in the kernel.
+
+\textbf{Sieve.}
+\texttt{ChenCharge} checks the integer inequality
+underlying the half weights and a finite double count.
+\texttt{ChenScale} checks the length conditions, the
+change of levels with position and an inequality for
+the four scaled contributions.
+
+\textbf{Linear periods.}
+\texttt{DigitRule} and \texttt{DigitConstruction}
+prove coherence and simultaneous choice from an
+abstract next-step supply depending on the history.
+For a supply stated on all histories one may allow
+any continuation matching the required digits on
+an invalid history. Starting with a valid history
+keeps all choices valid by induction.
+\texttt{EarlyCount} bounds the effect of early
+representatives. \texttt{DigitCompact} proves a finite
+counting and compactness argument for a shared table.
+\texttt{CommonFactor} verifies the elementary spacing
+in (8) and several exponent inequalities.
+
+\textbf{Quadratic periods.}
+\texttt{NestedPeriods}, \texttt{TwinPeriods} and
+\texttt{ClassSupply} give the two-history recurrence
+and its implication from supply in admissible classes.
+
+The analytic estimates, the large sieve, the concrete
+digit distributions, the use of the supply bounds for
+Sidon selection and the scattered digit theorem are
+paper proofs. The numerical enclosures are external
+to Lean. No theorem about primes in this article is
+claimed as fully formalized.

@@ -1,0 +1,105 @@
+
+\newpage
+\head{6}{The volume of the switched products}
+We give one calculation valid in all four ranges.
+For $k$ large primes let
+\[
+ V_k(u)=\frac u{k!}\int_{\substack{v_1+\cdots+v_k=u\\
+                       v_i\ge1}}
+        \frac{dv_1\cdots dv_{k-1}}{v_1\cdots v_k}.
+\]
+Use $V_1=\indicator_{[1,\infty)}$ and zero off the
+support. Expanding $u=\sum v_i$ and using symmetry
+gives, for $k\ge2$,
+\[
+ V_k(u)=\int_1^{u-1} V_{k-1}(s)\,\frac{ds}{s}
+\]
+with empty integrals zero. Hence $V_2(u)=\log(u-1)$
+for $u\ge2$, and $V(u)=\sum_{k\ge1}V_k(u)$ is
+$u$ times Buchstab's function.
+
+Set $\tau=\log(\sup J)/L$. We have
+$\log x/L=\tau+O(\log L/L)$ throughout $J$ since the
+ratio of the endpoints is at most $1+L$. In each product
+fix all but a designated large prime. If the other
+product is $m$, the remaining prime lies in
+$(J/m)\cap[N^b,\infty)$. By (4) with $Q=1$, its count
+is bounded by
+\[
+ (1+o(1))\frac{H}{m L(\tau-\sum t_i)}
+       +O_A(H/(m L^A)),                                   \tag{6}
+\]
+where $t_i$ are the logarithms of the other prime
+factors divided by $L$, and $\sum t_i\le\tau-b$
+on a nonempty range. Formula (4) with $Q=1$ also
+applies in the longer intervals of Theorems~\ref{long}
+and \ref{poly}, independently of $F$.
+
+\nextpage{A monotonicity bound at the short end}
+Use Mertens' theorem in the remaining reciprocal prime
+sums in (6). The measures converge to $dt_i/t_i$ on
+compact subintervals of $(0,1]$. This gives a uniform
+upper bound with an $o(1)$ error after division by
+$H/L$. To see uniformity, use a fixed fine rectangular
+mesh. All logarithmic variables stay away from zero.
+The total integral on cells meeting any one of the
+moving boundary hyperplanes tends uniformly to zero
+with the mesh width.
+
+For $k$ large factors without a mark, scaling their
+coordinates by $b$ gives the upper bound
+$V_k(\tau/b)/\tau$. With a mark at $u$ the corresponding
+bound is
+\[
+ \int_a^b \frac{V_k((\tau-u)/b)}{u(\tau-u)}\,du .
+\]
+The factorials here account precisely for the ordering
+of the large factors. In the first expression $k\ge3$,
+and in the second $k\ge2$.
+
+Both expressions are bounded by their values at $\tau=1$.
+Indeed in their respective ranges $V_k(z)/z$ is
+nondecreasing. On the support,
+\[
+ V_k(z)\le V_{k-1}(z-1)\log\frac{z-1}{k-1},\qquad
+ V'_k(z)=\frac{V_{k-1}(z-1)}{z-1}
+\]
+in the interior. For the unmarked case $z\le1/b<4.3$
+and $k\ge3$. In the other case $z\le(1-a)/b<3.6$
+and $k\ge2$. Thus the logarithm is below one and
+$zV'_k(z)\ge V_k(z)$. Continuity at $z=k$ gives the
+claim on the full range.
+
+\newpage
+\head{7}{Positive margins}
+Consequently (3) costs at most $C(a,b)/d_x$ in the
+limit, where
+\begin{align*}
+ C(a,b)={}&2\big(V(1/b)-1-\log(1/b-1)\big)\\
+ &+\int_a^b\frac{V((1-u)/b)-1}{u(1-u)}\,du .
+\end{align*}
+The two subtractions in the first line remove the
+one-factor and two-factor terms. The second line removes
+just the one-factor term.
+
+In Theorem~\ref{hybrid} we get the lower bound
+\[
+ \frac{1}{t}\left(B(.473)-\frac{C(.092,.299)}{.472}\right).
+\]
+The bracket has lower bound $48813121966/10^{14}>1/2500$.
+Since $t\le1$ this suffices. For Theorem~\ref{poly}
+at $a=.092$, use $.473$ in both places, with lower bound
+$423474247789/10^{14}>.004$.
+
+In the remaining cases $d=d_p=d_x$, $2<d/a\le4$ and
+$1<(d-b)/a\le(d-a)/a\le3$. The lower bound simplifies to
+\[
+ \frac1d\left(2\log(d/a-1)
+    -\log\frac{b(d-a)}{a(d-b)}-C(a,b)\right).             \tag{7}
+\]
+The checks in \hyperref[cert]{Section 20} give a strict margin
+in every row, including the positivity needed in (2).
+First fix $\epsilon$ small enough, then take $N$
+sufficiently large. This completes the proofs of
+Theorems~\ref{hybrid} and \ref{power} and reduces
+Theorems~\ref{long} and \ref{poly} to (1).

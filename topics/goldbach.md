@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next eight study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next nine study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -35,6 +35,12 @@ For almost every even $n$ of size $X$, [Theorem 1](../paper/prime-patterns/paper
 [Theorem 1](../paper/prime-midpoints/paper.pdf#page=2) selects primes $p_n+q_n=2n$ outside one fixed exceptional set. Whenever $n,n+6$ both occur, both column means are prime. In each short window the selected endpoints are Sidon and their sums avoid the omitted targets. [Theorem 2](../paper/prime-midpoints/paper.pdf#page=4) permits branching. [Theorem 5](../paper/prime-midpoints/paper.pdf#page=28) keeps every large row, allowing squarefree semiprimes only in the second column on exceptional rows.
 
 [PDF](../paper/prime-midpoints/paper.pdf) (51 pages) · [LaTeX](../paper/prime-midpoints/paper.tex) · [Lean and checks](../paper/prime-midpoints/checks/) · [History](../VERSIONS.md#prime-midpoints)
+
+### [Congruent digits in Goldbach representations and rough Chen pairs in moving intervals](../paper/prime-digits/README.md)
+
+[Theorem 1](../paper/prime-digits/paper.pdf#page=2) selects one sequence of representations in which the last $76j$ binary or ternary digits of the index determine the last $j$ digits of both endpoints in the same base. The first endpoint is prime. The second can be a rough semiprime on exceptional rows. [Theorems 3–6](../paper/prime-digits/paper.pdf#page=4) count Chen pairs in moving intervals and progressions. [Theorem 9](../paper/prime-digits/paper.pdf#page=44) treats binary digits at arbitrary positions.
+
+[PDF](../paper/prime-digits/paper.pdf) (59 pages) · [LaTeX](../paper/prime-digits/paper.tex) · [Lean and checks](../paper/prime-digits/checks/) · [History](../VERSIONS.md#prime-digits)
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](../paper/power-shifts/README.md)
 
@@ -110,7 +116,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来八篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来九篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -141,6 +147,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 [定理 1](../paper/prime-midpoints/paper.pdf#page=2)在一个固定例外集之外选取素数 $p_n+q_n=2n$。当 $n,n+6$ 均保留时，两列的中点都是素数。每个短窗内的端点合成 Sidon 集，且两项和避开被跳过的目标。[定理 2](../paper/prime-midpoints/paper.pdf#page=4)允许分支。[定理 5](../paper/prime-midpoints/paper.pdf#page=28)保留所有充分大的行，只在例外行允许第二列取两个不同素数之积。
 
 [PDF](../paper/prime-midpoints/paper.pdf) (51 页) · [源码](../paper/prime-midpoints/paper.tex) · [Lean 与复核](../paper/prime-midpoints/checks/) · [版本](../VERSIONS.md#prime-midpoints)
+
+### [哥德巴赫分拆的同余位数与移动短区间内的粗糙陈氏分拆](../paper/prime-digits/README.zh.md)
+
+[定理 1](../paper/prime-digits/paper.pdf#page=2)对所有充分大的行号同时选取分拆，二进制或三进制下行号的末 $76j$ 位能确定两个加数各自的末 $j$ 位。第一项始终为素数，第二项在少量例外行允许取粗糙半素数。[定理 3–6](../paper/prime-digits/paper.pdf#page=4)估计指定同余类和移动短区间中的陈氏分拆数。[定理 9](../paper/prime-digits/paper.pdf#page=44)允许任意指定若干个二进位。
+
+[PDF](../paper/prime-digits/paper.pdf) (59 页) · [源码](../paper/prime-digits/paper.tex) · [Lean 与复核](../paper/prime-digits/checks/) · [版本](../VERSIONS.md#prime-digits)
 
 ### [稀疏平移上的哥德巴赫渐近公式与幂次中位数的最优界](../paper/power-shifts/README.zh.md)
 

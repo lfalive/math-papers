@@ -1,0 +1,275 @@
+
+\newpage
+\head{17}{Binary digits at arbitrary positions}\label{scatter}
+The signed estimate also lets us prescribe a growing
+number of digits in a single representation. These are
+restrictions on one summand itself, as opposed to
+congruences linking different representations.
+
+\begin{thm}\label{scattered}
+Let $X=2^k$, $I=[X/8,X/4)$, $L=\log X$ and $k$ be
+sufficiently large. For every even $N\in[X,2X)$
+prescribe arbitrary zeros and ones at any
+\[
+ s\le c\sqrt{k/\log k}
+\]
+positions among $1,\ldots,k-4$ of the binary expansion
+of $p$. Position zero is the units digit. Then
+$\gg X2^{-s}/L^2$ primes $p\in I$ meet the prescription
+and give $x=N-p$ squarefree, coprime to $N$,
+with at most two prime factors, all greater than
+$N^{27/160}$.
+
+For all but $O(X\exp(-c\sqrt L))$ even $N$ in this
+range, one has $\gg X\exp(-C\sqrt L)$ choices with
+both $p,x$ prime, simultaneously for all prescriptions
+of at most $c\sqrt k/\log k$ digits. Here $c,C$ are
+absolute positive constants.
+\end{thm}
+
+In $I$ the top three digits have been fixed, and the
+units digit of a prime is fixed too. We place no
+spacing condition on the remaining prescribed digits.
+For comparison, Bourgain \cite{bourgain} treats prescribed
+digits of a single prime without a constraint on the
+complementary summand.
+
+\nextpage{One weight for many progressions}
+Use the signed sum of Section 4 for $a=27/160$,
+$b=.233$ and $d_p=d_x=.49999$. Write $G(p)$ for
+this weight on $I$. The additional moduli below are
+powers of two, so the omitted sieve primes are
+unchanged because $N$ is even. This is the same weight
+for every progression and every subinterval.
+
+We claim, for $F=2^u\le X^{.000001}$, every odd
+$r\bmod F$ and every $J\subset I$ with
+$|J|=H\ge X^{.999998}$,
+\[
+ \sum_{\substack{p\in J\\p\equiv r\bmod F}}G(p)
+       \gg \frac{H}{F L^2}.                              \tag{16}
+\]
+One may include $F=1$. Both inputs are in a fixed
+proportional interior. We give details since the two
+length restrictions change simultaneously.
+
+Use the factorization of the conductor in Section 8.
+For $v>X^{.001}$, (9) on the switched and Vaughan
+bilinear sums costs, after multiplication by
+$\varphi(F)$,
+\[
+ X^{o(1)}\big(X^{.999}+X^{.951}+X^{.999991}\big).
+\]
+The linear sums on the same scale cost at most
+$X^{.499991+.2+.499991/2+o(1)}$ and the prime powers
+$X^{.999991+o(1)}$. These all save fixed powers
+compared with $H$. Product intervals are imposed
+by the half-integer Perron cutoffs of Section 5.
+Principal coprimality corrections and the corrections
+in the pointwise comparison are smaller still.
+
+\nextpage{Integrating on the actual interval}
+For $v\le X^{.001}$ use the first row of (11) with
+the lower bound on $Y$ changed to a constant times
+$X^{.233}$. Indeed, fixing the product $m$ of the other
+factors leaves a designated prime of size
+$Y\asymp X/m\gg X^{.233}$, confined to an interval
+of length at most $H/m$. On the ordinary prime side
+put $m=1$. The density argument of Section 9 remains
+valid since $.2275<.233$.
+
+For each zero bound its integral by
+$O((H/m)Y^{\beta-1})$. Thus the zero estimates with
+and without a radical restriction hold with $Y$
+replaced by $H/m$ in front of the savings or logarithms.
+The truncation errors still cost $O(Y X^{-.005})$
+over all characters needed and this saves a power
+over $H/m$. The summation in (12) and the large
+radical saving apply unchanged, and (10) uses the
+actual length $H$. Summation over $m$ costs only
+a logarithm in the bound with $H/m$.
+
+Consequently (1) holds for these signed sums.
+The prime integral and the product volume use (4)
+with $Q=1$, independently of the size of $F$. Thus
+the last line of Theorem~\ref{power}, whose sieve
+exponents we have used, gives the required positive
+margin for (16). Half-open endpoints are harmless
+by the divisor bound.
+
+Also, for any weight $0\le h\le1$ the desired count
+with that weight is at least
+$\sum_{p\in I}G(p)h(p)-O(X^{1-a})$ by Section 4.
+We have $\sum_{p\in I}|G(p)|^2\ll XL^{O(1)}$
+by the divisor moment bounds applied to $p$ and
+$N-p$ separately.
+
+\newpage
+\head{18}{Twisting the common sieve}
+Put $T=\exp(\sqrt{L\log L})$. For any $A>0$ there
+is $C_A>0$ such that
+\[
+ \left|\sum_{p\in I}G(p)e(\alpha p)\right|\ll_A XT^{-A}
+ \quad\text{if }\dist{r\alpha}>T^{C_A}/X
+              \quad(1\le r\le T^{C_A}).                  \tag{17}
+\]
+We record the quantitative argument, extending the
+return estimates in \cite[Sections 11 and 14]{mid}.
+All powers of $T$ below have fixed exponents, hence
+are $X^{o(1)}$.
+
+If at least $R/T^C$ integers $1\le r\le R$ have
+$\dist{\xi r+\gamma}\le\delta\le X^{-\eta}$
+for fixed $\eta>0$ and $R\gg X^\eta$, some
+$1\le l\le T^{O_C(1)}$ has
+$\dist{l\xi}\le T^{O_C(1)}\delta/R$.
+Indeed a gap $l\le2T^C$ between good points gives
+$v=\dist{l\xi}\le2\delta$. The case $v=0$ is immediate.
+Otherwise count integer bands in
+$\dist{\pm v r+l\gamma}\le l\delta$.
+There are at most
+$O((1+vR)(1+l\delta/v))$ points. Only the term
+$O(l\delta/v)$ can supply the required number.
+This works also for $R$ larger than a sufficiently
+high power of $T$ in terms of $C$.
+
+If $U/T^C$ points $u\sim U$ satisfy
+$\dist{\xi u^2}\le\delta$, some $l\le T^{O_C(1)}$
+satisfies $\dist{l\xi}\le T^{O_C(1)}\delta/U^2$.
+For $U$ below a sufficiently high fixed power of $T$
+use $l=u^2$ at one such point.
+
+\nextpage{From repeated gaps to bilinear sums}
+Otherwise some gap $g\le4T^C$ occurs
+$U/T^{O_C(1)}$ times. Apply the linear estimate to
+$2g\xi u+g^2\xi$, obtaining $v=\dist{l\xi}\le
+T^{O_C(1)}\delta/U$ with $l\le T^{O_C(1)}$.
+For $v>0$ the number with $\dist{vu^2}\le l\delta$
+is $O((1+vU^2)(1+l\delta/(vU)))$, by monotonicity
+on $[U,2U]$. This proves the quadratic estimate.
+
+Hence under the hypothesis of (17), for $U\ge1$,
+$R,H\gg X^\eta$, $U^2 RH\asymp X$, one has
+\[
+ \sum_{u\sim U}\sum_{1\le r\ll R}
+  \min(H,\dist{\alpha u^2 r}^{-1})
+             \ll_A URH T^{-A},                           \tag{18}
+\]
+enlarging $C_A$ suitably. Otherwise $U/T^{O_A(1)}$
+values of $u$ would have $R/T^{O_A(1)}$ returns
+within $T^{O_A(1)}/H$. Apply the linear estimate,
+fix a common multiplier by pigeonholing, then apply
+the quadratic estimate to contradict (17)'s hypothesis.
+A fixed divisor power of $r$ is harmless by
+Cauchy--Schwarz, the trivial bound $H$ and
+$\sum_{r\le R}\tau(r)^j\ll_j R\log^{2^j}(2R)$.
+
+In the first type of bilinear sum, the outer variable
+$m$ is at most $\sqrt X$ up to a constant, the inner
+variable has weight one or a logarithm, and
+$mn\equiv N\bmod d$, $d\le D=N^{.49999-\epsilon}$,
+$(N,d)=1$. Summing in $n$ first, group $r=md$.
+A solution requires $(m,d)=1$.
+
+\nextpage{Two factors of the sieve divisor}
+The geometric sums give the upper bound
+\[
+ L^{O(1)}\sum_{r\ll\sqrt X D}\tau(r)^{O(1)}
+          \min(X/r,\dist{\alpha r}^{-1})
+\]
+for divisor-bounded outer weights. For small $r$ up
+to a large fixed power of $T$, use the hypothesis of
+(17) directly. On larger dyadic pieces use the linear
+return estimate with height $X/r$, which exceeds a
+fixed power of $X$. This gives the required saving.
+
+For the second type write $m\sim M$, $n\sim K$,
+$M\ge K$, $MK\asymp X$. Suppose $d=uv$ is squarefree
+with $u\sim U$, $v\sim V$,
+\[
+ U\ll KX^{-\eta},\qquad UV^2\ll M X^{-\eta}
+\]
+for some fixed $\eta>0$. Either variable may be fixed
+to one. The sum has phase $e(\alpha mn)$, the product
+lies in a fixed interval, and $mn\equiv N\bmod uv$.
+Weights on $u,v$ together may be arbitrary of modulus
+at most one. Variable weights $a_m,b_n$ have square
+sums $\ll ML^{O(1)},KL^{O(1)}$ respectively.
+
+Apply Cauchy--Schwarz over $u,m$, extracting
+$MUL^{O(1)}$ from the squared bound. On expansion
+put $g=(v_1,v_2)$. Compatibility requires
+$n_1-n_2=kug$, and $m$ lies in one class of step
+$uv_1v_2/g$. The two interval constraints intersect
+in an interval. The inner sum over $m$ costs
+\[
+ \ll\min(Hg,\dist{\alpha k u^2 v_1v_2}^{-1}),
+ \qquad H=M/(UV^2).
+\]
+
+\nextpage{The off-diagonal sum}
+For fixed difference the sum of
+$|b_{n_1}b_{n_2}|$ is $O(KL^{O(1)})$.
+The diagonal contributes
+$\ll L^{O(1)}MU K U H V^2\ll X^2 L^{O(1)}U/K$
+including the extracted factor, by summing the gcd
+over the pairs of $v$'s. Off the diagonal
+$|k|\ll K/(Ug)$, so the trivial bound $Hg$ costs
+$O(KH/U)$ per $u,v_1,v_2$ before the $b$ weights.
+Pairs with $g>T^J$ number $O(V^2/T^J)$ and cost
+$O(X^2L^{O(1)}T^{-J})$.
+
+Otherwise lose at most $T^J$ to replace $Hg$ by $H$
+and use (18) with $R=V^2K/U$. Each
+$r=|k|v_1v_2$ occurs at most $2\tau_3(r)$ times.
+Here $R,H$ exceed a fixed power of $X$ and $U^2RH=MK$.
+The scale before savings is $MUK\cdot URH\asymp X^2$.
+Take $J$ large in terms of $A$ and then the exponent
+in (18) large enough to absorb all losses in the square.
+
+We verify the size conditions for splitting $d$.
+For the upper beta weights, with divisor primes in
+decreasing order $p_1,\ldots,p_j$, one has
+\[
+ p_1\cdots p_{i-1}p_i^2\le D\quad(1\le i\le j).
+\]
+Indeed the support tests a cube at odd positions,
+and an untested prime uses the preceding cube test.
+For the lower weights it tests at even positions,
+and at the first use $N^{2a}<D$. See
+\cite[pp.~17--18]{grimmelt}. The marked term includes
+its mark first, with square below $D$ since $2b<.49999-\epsilon$,
+then uses the upper weights at level $D/\ell$.
+
+\nextpage{Applying the splitting rule}
+The support property gives a factorization
+$d=uv$ with
+\[
+ u\le U_*=\min(D,KX^{-\eta}),\qquad v\le V_*=D/U_*.
+\]
+Insert each prime where it fits. If neither side could
+take $p_i$, then $p_1\cdots p_{i-1}p_i^2>D$.
+Choose one split per divisor, independently of the
+variables within each dyadic block. If $U_*=D$ use
+$M\gg\sqrt X$. Otherwise
+$U_*V_*^2=D^2 X^\eta/K\ll M X^{-\eta}$
+for sufficiently small fixed $\eta$.
+Thus the two required size conditions hold.
+
+For the prime terms of $G$ use Vaughan's identity
+with cutoffs $X^{1/4-\eta}$. The outer variable
+of the first type is $O(X^{1/2-2\eta})$. In the
+second type both sizes exceed fixed powers of $X$.
+The coefficient estimates follow from the divisor
+moment bounds. Higher prime powers cost
+$X^{1/2+o(1)}$ since each nonzero $N-p$ has
+$X^{o(1)}$ divisors. Remove logarithmic weights
+by partial summation.
+
+In the switched terms impose $d\mid p$ and use
+$x=N-p$ with the opposite phase. The condition
+is $x\equiv N\bmod d$ and the two product variables
+have size $\gg X^b$ by Section 5. Applying the second
+type bound finishes the proof of (17). All power
+margins here are fixed independently of the saving
+requested in (17).

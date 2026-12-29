@@ -1,0 +1,177 @@
+
+\newpage
+\head{9}{Short radicals and a phase}
+
+We need estimates in two different ranges, once to
+finish (1) and once for genuine primes in a progression.
+In this section $X$ is the large parameter,
+$L=\log X$, $B=\exp(L^{.2})$. A primitive character
+has conductor $r\le R$. Write $J_0$ for any subinterval
+of $[Y,2Y]$ and use the following powers of $X$.
+In the last line we allow $Y\asymp X$ and harmless
+constant factors in the bound for $|\zeta|$.
+\[
+\begin{array}{lcccc}
+\toprule
+ & R&T&Y\text{ at least}& |\zeta|\text{ at most}\\
+\midrule
+ \text{sieve}& X^{.028}& X^{.035}& X^{.25}& 0\\
+ \text{progression}& X^{.082}& X^{.15}&X/40& X^{-.945}\\
+\bottomrule
+\end{array}
+\]
+In both cases $Y\ll X$. For each primitive character
+apply the truncated explicit formula \cite{explicit},
+including the zeta formula at $r=1$. With
+$\rho'=\beta+i\gamma'$ running over nontrivial zeros
+up to height $T$ in absolute value,
+\begin{align*}
+ &\sum_{p\in J_0}\chi(p)(\log p)e(\zeta p)\\
+ &\quad=\indicator_{r=1}\int_{J_0} e(\zeta y)\,dy
+   -\sum_{\rho'}\int_{J_0} y^{\rho'-1}e(\zeta y)\,dy\\
+ &\qquad\quad
+    +O\left((Y/T+\sqrt Y)L^{O(1)}(1+Y|\zeta|)\right).     \tag{11}
+\end{align*}
+The sum on the left is over primes. Subtract at two
+half integers to cancel the constant of the character.
+Keep a zero near zero inside the integral so no reciprocal
+of that zero is required.
+
+\nextpage{Summing the integrals}
+Moving the integral endpoints by $O(1)$ costs
+$O(1+TL)$ by the zero count, absorbed by $Y/T$ in both
+ranges. Trivial zeros and the removal of prime powers
+are covered by the displayed error. Partial summation
+against the phase multiplies that error by at most
+$O(1+Y|\zeta|)$. In the zero sum it gives the displayed
+integrals themselves, each $O(Y^\beta)$ regardless of
+the phase.
+
+Use the density bound in \cite[(1.2)]{kouk} with
+exponent $5/2$. The number of zeros with $\beta\ge u$
+summed over primitive characters up to conductor $R$
+is
+\[
+ \ll (R^2T)^{(5/2)(1-u)} L^{14}
+ \qquad(1/2\le u\le1).
+\]
+The exponents of $(R^2T)^{5/2}$ relative to $X$
+are $.2275$ and $.785$. Both save a fixed power over
+$Y$. For $\beta<1/2$ the bound
+$O(R^2T L\sqrt Y)$ also saves a power. Thus over
+all these characters the absolute sum of the integrals
+at zeros is $O(YL^{O(1)})$. More precisely, the portion
+with $(1-\beta)L\ge h$, $0\le h\le L/2$, is
+\[
+ \ll Y L^{O(1)}\exp(-c h)
+\]
+for an absolute $c>0$. This follows on partitioning
+the real parts into intervals of width $1/L$ and
+summing the resulting geometric bounds.
+
+The errors in (11) will be summed over the particular
+characters used. The density estimate alone may be
+summed over the entire conductor range.
+
+\nextpage{When the radical is small}
+For $\operatorname{rad} r\le B^{10}$ the total over
+zeros is $O(YB^{-100})$ apart from at most one real
+zero of one real primitive character. Indeed Iwaniec's
+Theorem 2 \cite{iwa} gives, for $r\ge3$ and apart
+from a possible simple real exception,
+\[
+ 1-\beta\gg
+ \left(\log\operatorname{rad} r+
+      (l\log(2l))^{3/4}\right)^{-1},
+ \qquad l=\log(r(T+3)).
+\]
+Consequently $(1-\beta)L\gg L^{1/4}(\log L)^{-3/4}$,
+which suffices in the preceding estimate. For $r=1$
+use the Vinogradov--Korobov zero-free region
+\cite{vk}. There is no primitive character of conductor two.
+
+The real primitive conductors in this range are at
+most $4B^{10}$. Landau--Page uniqueness \cite{zeros}
+therefore leaves at most one real zero with
+$1-\beta\le c'/\log B$ for a sufficiently small $c'>0$.
+The others satisfy a stronger bound than needed.
+Denote the possible exception by $\beta_*$ with
+character $\chi_*$ of conductor $r_*$. We have
+$r_*\gg_A L^A$ for every fixed $A$, by Siegel's theorem.
+The retained character at each scale depends only
+on the scale alone.
+
+These arguments hold also when any collection of the
+characters is discarded. All the zero estimates bound
+sums of absolute values and are uniform in the intervals
+and phases for the separate characters.
+
+\newpage
+\head{10}{Distribution for powers of two and three}
+
+Return to Theorem~\ref{poly} with $X=N$. It remains
+to treat conductors $fv$ with $v\le X^{.001}$.
+They are at most $X^{.0277}$ and the number of
+primitive characters involved is bounded by
+\[
+ \sum_{f\mid F}\sum_{v\le X^{.001}}fv
+ \le X^{.0267+.002+o(1)}.
+\]
+Use the first row of (11). Summing its errors over
+this family gives $O(Y X^{-.005})$ since
+$.0267+.002-.035<-.005$ and $Y\ge X^{.25}$.
+Imposing coprimality with the full modulus costs
+another $O(L^2)$ per character before summing.
+For each fixed primitive character the weight
+in (1) over all inducing moduli is at most
+\[
+ \sum_{s\le D_p/v}\frac1{\varphi(Fvs)}
+ \ll\frac{L}{\varphi(F)\varphi(v)}.                        \tag{12}
+\]
+Thus the errors suffice even after this summation.
+In using a uniform upper bound for the coprimality
+loss we charge it separately in each modulus.
+
+For a conductor with radical exceeding $B^{10}$
+one has $v>B^{10}/6$. The extra $1/\varphi(v)$
+in (12) saves $B^5$ up to constants on the total
+zero bound. For smaller radicals use the bound
+$O(YB^{-100})$ with the possible exception handled
+globally by (10). The conductor one main integral
+gives the stated prime count after partial summation.
+In the switched product count the principal correction
+was already handled in Section 5.
+
+\nextpage{The designated large prime}
+On the prime side $I$ lies in a fixed proportional
+interior and $Y\asymp N$ on a bounded number of
+dyadic pieces. On the switched side, fix the product
+$m$ of all but one large factor. Use the preceding
+estimates with $Y$ on dyadic scales between $N^b$
+and $N/m$, starting the decomposition at $N^b$.
+The last prime always has scale at least $N^{.25}$
+since $b=.299$ or $.250$. A marked factor could
+be too small for (11), which is why we designated a
+large factor. The condition $(m,Fvs)=1$ only
+restricts the moduli used.
+
+On either side pass to unweighted prime counts by
+partial summation. The factor contributed by $m$ has
+bounded absolute coefficient for a specified number
+of prime factors. Over the pieces and then over $m$,
+the sum of the scales $Y$ is $O(NL)$. All nonexceptional
+small conductor errors therefore total
+\[
+ \ll \frac{N L^{O(1)}}{\varphi(F)}
+          (B^{-5}+X^{-.005})
+       =o\left(\frac{H}{F L^2}\right),
+\]
+using $H\ge N\exp(-L^{.11})$. The exceptional
+contribution (10) is also negligible since
+$(F,r_*)\le24$.
+
+This proves (1) in the last range. The use of
+small $v$ in this section and large $v$ in (9) is
+essential to the numerical choices. A conductor
+itself can already be quite large because of $F$.
+Theorem~\ref{poly} now follows from Section 7.

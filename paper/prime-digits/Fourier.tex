@@ -1,0 +1,180 @@
+
+\newpage
+\head{11}{A Fourier model for a prime on a progression}
+Here $X$ is a scale and the even target $N$ ranges
+over $[X,2X]$. Put $L=\log X$, $\mathcal J=[X/20,2X]$
+and $P(y)=\indicator_{\mathbb P}(y)\log y$ on this
+interval. All weights are extended by zero. We prove
+a Fourier approximation in two cases.
+\[
+\begin{array}{lcc}
+\toprule
+ & B & F \\
+\midrule
+\text{I} &\exp(L^{.2}) & 2^i3^k\le X^{.0267}\\
+\text{II} &\exp(\kappa\sqrt L) & 1\\
+\bottomrule
+\end{array}
+\]
+In II take $\kappa>0$ sufficiently small. Use the
+exceptional character, if present, of Section 9 in I
+and the classical prime number theorem of Section 8
+in II, with constants admitting all moduli $\le B^6$.
+Set
+\[
+ z=B^8,\qquad V=\prod_{\ell<z}(1-1/\ell),\qquad
+ w(y)=V^{-1}\indicator_{(y,\prod_{\ell<z}\ell)=1}.
+\]
+If the exceptional character exists with $r_*\le B$,
+take $W(y)=w(y)(1-\chi_*(y)y^{\beta_*-1})$ and $Q=B^5$.
+Otherwise take $W=w$, with $Q=B^{1/2}$ in I or $B$ in II.
+
+For every unit class $c\bmod F$ and every subinterval
+$J\subset\mathcal J$, put $Z=X/F$. We claim
+\[
+ \sup_{\alpha\in\R}
+ \left|\sum_{Fm+c\in J}(P-W)(Fm+c)e(\alpha m)\right|
+ \ll Z B^{-u},\quad
+ u=\begin{cases}.05&\text{I},\\1/4&\text{II}.\end{cases}  \tag{13}
+\]
+
+\nextpage{The principal arcs}
+Suppose $|\alpha-a/q|\le Q/Z$, with $(a,q)=1$,
+$q\le Q$. Put $l=Fq$, enlarged to
+$\operatorname{lcm}(Fq,r_*)$ when using the correction.
+Then $l\le FB^6$ and every prime factor of $l$ is
+less than $z$. In I, $l\le X^{.082}$ and
+$\operatorname{rad} l\le6B^6$. A character ignored
+because $r_*>B$ cannot have conductor dividing $Fq$.
+Indeed in I use $(F,r_*)\le24$ and $q\le B^{1/2}$.
+In II use $F=1$.
+
+On each unit class $v\bmod l$, the expected density for
+$P$ is $1/\varphi(l)$, multiplied in the corrected case
+by $1-\chi_*(v)y^{\beta_*-1}$. The total error on each
+interval is $O(X B^{-100}/\varphi(l))$. In II this follows
+from the classical estimate on taking $\kappa$ small.
+In I apply character orthogonality and the second row
+of (11). The sum of the errors before division by
+$\varphi(l)$ is small since there are at most $l$ characters
+and $.082-.15+.055<-.01$. Imprimitive corrections
+cost at most $O(L^2)$ per character. Use the small
+radical zero estimate, with a larger fixed power saving
+there if necessary.
+
+The same density holds for $W$. Apply the fundamental
+lemma of sieve theory \cite{sieve} on the progression at
+level $D_0=X^{1/10}$. Omitting primes dividing $l$
+introduces $l/\varphi(l)$ in the product after
+normalization by $V$. The relative error is
+$O(B^{-100})$ since $\log D_0/\log z=L/(80\log B)$
+and $\kappa$ is sufficiently small. The counting
+remainder is $O(D_0/V)$.
+
+\nextpage{Away from the principal arcs}
+Partial summation inserts the real factor when needed.
+Nonunits give zero for both weights since $l<X/20$.
+There are $l/F$ relevant classes, the rational phase
+is constant on each, and the remaining phase costs
+$O(1+Q)$ by partial summation. This proves (13) on
+the principal arcs.
+
+On the complement consider first $w$. On the
+progression $Fm+c$ replace it by a normalized upper
+combinatorial sieve divisor sum of level $D_0$ with
+primes dividing $F$ omitted. This costs $O(ZB^{-90})$
+in total absolute error by the difference of the
+upper and lower sums. Each remaining $d$ yields one
+class modulo $d$ for $m$. If
+$|\theta-a'/v|\le v^{-2}$ with $(a',v)=1$ and
+$R<v\le 2Z/R$, the geometric sums give the bound
+\begin{align*}
+ &ZB^{-90}+V^{-1}\sum_{d\le D_0}
+            \min(3Z/d,\dist{d\theta}^{-1})\\
+ &\hspace{20mm}\ll ZB^{-90}+L^{O(1)}(Z/v+D_0+v).
+\end{align*}
+Here $\dist{\cdot}$ is distance to the nearest integer.
+In blocks of length $\lfloor v/2\rfloor$ the frequencies
+are separated by $1/(2v)$. In the first block they also
+avoid zero by that much. In each later block bound the
+one nearest zero by $3Z/d$ and sum over the block numbers.
+
+For $\theta=\alpha$ use $R=Q$, taking the Dirichlet
+approximation with denominator limit $\lceil Z/R\rceil$.
+If the correction is used, also take
+$\theta=\alpha+j/r_*$ with $R=B^3$. A denominator
+$\le R$ would put $\alpha$ on a principal arc since
+$r_*R\le B^4$. Expanding $\chi_*(Fm+c)$ costs at most
+$r_*$ in coefficient norm. Partial summation for
+$y^{\beta_*-1}$ now finishes the bound for $W$.
+
+\newpage
+\head{12}{The intervening rational frequencies}
+
+In II the usual Vaughan bound \cite{vaughan} for
+a reduced approximation $a/q$ within $q^{-2}$ is
+\[
+ \ll (X/\sqrt q+X^{4/5}+\sqrt{Xq})L^{O(1)}
+\]
+on every interval of interest. Prime powers are within
+this bound. Take the Dirichlet approximation with
+$Q<q\le2X/Q$ as above. This proves (13) in II.
+
+In I consider first frequencies outside
+\[
+ q\le X^{.055},\qquad |\alpha-a/q|\le FX^{-.945}.
+                                                               \tag{14}
+\]
+Expanding the class indicator gives an average of
+ordinary prime sums with frequencies $(\alpha+j)/F$.
+Take denominator limit $\lceil X^{.945}\rceil$ for each.
+Every denominator exceeds $X^{.055}$, since otherwise
+multiplication by $F$ and reduction give (14). The
+Vaughan bound is now $O(X^{1-.0275}L^{O(1)})$,
+sufficient since $.0275>.0267$.
+
+It remains to treat (14) outside the principal arcs.
+Write $l=Fq$, $\zeta=(\alpha-a/q)/F$. Apart from a
+constant of modulus one we have a twist by $e(\zeta y)$
+of a periodic function, restricted to primes $y$.
+Expand the periodic factor on the units modulo $l$.
+The coefficient of a character $\chi$ has modulus
+\[
+ \frac1{\varphi(Fq)}
+ \left|\sum_{\substack{v\bmod q\\(Fv+c,Fq)=1}}
+       \overline\chi(Fv+c)e(av/q)\right|.                  \tag{15}
+\]
+Every prime in the support is a unit since $l<X/20$.
+
+\nextpage{The part prime to six}
+Write $q=q_1q_2$ with $q_1$ supported on two and
+three, $(q_2,6)=1$. The numerator in (15) is bounded
+by $q_1\sqrt{q_2}$. Indeed the $q_2$ sum is a Gauss
+sum at a reduced frequency after an invertible affine
+substitution. If induced from conductor $r$, its modulus
+is zero or $\sqrt r$, by inclusion-exclusion on the
+additional prime factors. Bound the other sum trivially.
+Thus (15) is $O(L/(F\sqrt{q_2}))$.
+
+Use the second row of (11) with
+$l\le X^{.0267+.055}<X^{.082}$, $|\zeta|\le X^{-.945}$.
+Each primitive conductor and character induce at most
+one character of this fixed modulus. Truncation errors
+sum to $O(X^{1-.01})$ before applying the coefficient
+bound. For $q_2>B^{1/4}$ even the full zero estimate,
+together with the principal term, suffices. No phase
+variation cost is needed on the individual integrals.
+
+For $q_2\le B^{1/4}$ the radical is small. Apart from
+the principal term and possibly one real character,
+the zero integrals sum to $O(XB^{-100})$. If the real
+character occurs then $r_*\le24q_2\le B$. For either
+remaining term the character on units and the unit
+condition in (15) are invariant under translation of
+$v$ by $24q_2$. The odd part of a real conductor is
+squarefree and its 2-part divides eight. Thus the sum
+vanishes unless $q_1\mid24$. In that case
+$q\le24 B^{1/4}\le Q$, so $|\zeta|>Q/X$. Integration
+against the phase bounds either remaining integral by
+$O(X/Q)$, also with $y^{\beta_*-1}$ by monotonicity.
+This proves (13).

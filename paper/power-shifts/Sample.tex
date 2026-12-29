@@ -1,0 +1,342 @@
+
+\nextpage{Earlier results and the range of the claims}
+
+Matom\"aki, Radziwi{\l}{\l} and Tao \cite[Theorem 1.3]{mrt}
+proved the averaged Hardy--Littlewood and binary Goldbach
+asymptotics on the short interval scale with exponent $\sigma$.
+We use their part (i), about differences of primes. Part (iv) controls exceptional sets in whole intervals. A related use of part (i) to estimate correlations
+after removing a Ramanujan sum appears in \cite[Section 9]{common}.
+Here high moments allow a sample much thinner than the range
+of differences, and an estimate for multiples closes the argument
+with no local equidistribution hypothesis on the sample.
+
+For $2\Phi(j)$ with $\Phi$ a fixed integral polynomial of
+positive leading coefficient, Perelli \cite{per} obtained
+arbitrary logarithmic savings for the count of exceptional
+indices. Br\"udern, Kawada and Wooley \cite[Theorem 1]{bkw}
+proved a power saving. A recent preprint by Alth\"ofer, Chen,
+Perelli and Pintz \cite[Theorem 1]{acpp} gives explicit
+exponents using the inputs stated there. Their power-saving exponents concern existence. Our aim is the full asymptotic
+with a moving constant term that may dominate the sample range.
+For example $n$ in (4) can grow with the indices and can be
+much larger than $J^\theta$.
+
+Br\"udern and Perelli \cite[Theorem 1]{bp} treated a sequence
+from $\exp((\log j)^\gamma)$, $1<\gamma<3/2$. That sequence
+can be thinner than the range of our fixed moment hypothesis.
+For a different use of random Euler products in a restricted
+Goldbach problem, with prime shifts, see Anderson \cite{and}.
+Our model uses the roots of $n\pm x^d$ modulo each prime, with
+an extremal comparison at the median.
+
+The estimates below use no zero hypothesis. Constants may
+be ineffective because of Siegel--Walfisz. Numerical bounds
+for $M_2$ refer only to the random product.
+
+\newpage
+\head{3}{Correlation after removing small denominators}
+
+Let $Q=\lfloor L^B\rfloor$ with a fixed $B$ to be chosen.
+For $q\ge1$ put
+\begin{align*}
+ \Ram_q(x)&=\sum_{a\bmod q}^{*}e(ax/q),\\
+ \lambda_Q(x)&=\sum_{q\le Q}\frac{\mu(q)}{\varphi(q)}\Ram_q(x),\qquad
+ S_Q(t)=\sum_{q\le Q}\frac{\mu(q)^2}{\varphi(q)^2}\Ram_q(t).
+\end{align*}
+The star requires $(a,q)=1$. On integers $2\le x\le2X$
+let
+\[
+              u(x)=\indicator_{\PP}(x)-\frac{\lambda_Q(x)}{\log x}
+\]
+where $\PP$ denotes the primes. Extend this by zero. Write
+$C_u(t)=\sum_x u(x)u(x+t)$.
+
+\begin{lem}\label{corr}
+Given $D>0$ and a fixed $K\ge1$, every sufficiently large
+fixed $B=B(D,\eps,K)$ gives
+\[
+ \|u\|_2^2\ll_B X L^2,\qquad
+ \sum_{|t|\le KH}|C_u(t)|\ll XH L^{-D}
+ \qquad(X^{\sigma+\eps}\le H\le X).
+ \tag{8}
+\]
+\end{lem}
+
+We give details of the truncations because the exponent
+in the norm bound must be independent of $B$. Put
+$v=\Lambda-\lambda_Q$, initially on $[1,2X]$ and zero
+elsewhere. On any interval $\mathcal J$ in this range the
+sum of $\lambda_Q(x)^2$ is
+\[
+ |\mathcal J|\sum_{q\le Q}\frac{\mu(q)^2}{\varphi(q)}
+                  + O(Q^4).
+\]
+Here and below interval length in a sum may count integers.
+Pair equal and opposite reduced frequencies. All other
+geometric sums are $O(Q^2)$ by spacing, and the sum of
+absolute Fourier coefficients is at most $Q$.
+The main sum is $O(\log^2(2Q))$ by
+$\varphi(q)\gg q/\log(2q)$. Thus both $v$ and $u$ have squared
+norm $\ll_B |\mathcal J|L^2+Q^4$ on $\mathcal J$.
+
+\nextpage{Unweighted prefix correlations}
+
+Take $0<\delta<\min(\eps/4,(1-\sigma)/4)$ and
+$U=\lfloor\min(H,X^{1-\delta})\rfloor$. We show that for
+each $D_0>0$ and $B$ sufficiently large, uniformly over
+$1\le T\le2X$,
+\[
+ \sum_{1\le t\le U}
+ \left|\sum_{1\le x\le T} v(x)v(x+t)\right|
+ \ll XU L^{-D_0}.                                    \tag{9}
+\]
+First allow $v(x+t)$ to use the unrestricted formula, paying
+$O(U^2(L+Q)^2)$ over all $t$. In the expansion each mixed sum
+$\sum\Lambda(x)\lambda_Q(x+t)$ or
+$\sum\lambda_Q(x)\Lambda(x+t)$ is
+\[
+ T S_Q(t)+O_{B,N}\big(XL^{-N}+U(L+Q)^2\big)
+\]
+for any fixed $N$. To see this, average a reduced additive
+frequency against $\Lambda$ on the units modulo $q$ by
+Siegel--Walfisz \cite{dav}. Its main coefficient is
+$\mu(q)/\varphi(q)$. The prime powers not coprime to $q$
+have total weight $O(\log(2q)L)$ and are absorbed after
+summation. For the second sum translate the interval first.
+The estimate is uniform for short prefixes by discarding
+$x\le\sqrt X$ and using the usual theorem above this point.
+The product of the two $\lambda_Q$ terms contributes
+$TS_Q(t)+O(Q^4)$ by the same spacing argument as before.
+
+For $t\ne0$ let $S(t)$ be the full series. The prime
+factor formula $\Ram_p(t)=p\indicator_{p\mid t}-1$
+gives $S(t)=0$ for odd $t$ and $S(t)=\Sg(|t|)$ for even $t$.
+For $0<\gamma<1$ the absolutely convergent expansion gives
+\[
+ |S(t)-S_Q(t)|\ll_\gamma Q^{-\gamma}
+   \sum_{e\mid t}\frac{\mu(e)^2 4^{\omega_0(e)}}{e^{1-\gamma}},
+ \tag{10}
+\]
+where $\omega_0(e)$ counts distinct prime factors. Insert
+$q^\gamma/Q^\gamma$ on the tail. Primes not dividing $t$
+give a bounded product, the others a coefficient
+$p^\gamma/(p-1)\le 2p^{\gamma-1}$.
+
+\nextpage{The external input and its error budget}
+
+With $\gamma=1/2$, summing (10) for $1\le t\le U$ costs
+$O(UQ^{-1/2})$, by counting multiples and summing an
+absolutely convergent series. Thus the preceding terms leave
+the problem of estimating
+\[
+                 \sum_{1\le x\le T}\Lambda(x)\Lambda(x+t)
+                   - T S(t).
+\]
+For $Y\ge X/L^P$ and $Y\le X$, fixed $P$, we have for
+large $X$
+\[
+       Y^{\sigma+\delta/2}\le U\le Y^{1-\delta/2}.
+\]
+Apply \cite[Theorem 1.3(i)]{mrt} on $(Y,2Y]$ with centre zero,
+radius $U$ and exponent $\delta/2$. For any $N>0$ the error
+on this piece is $O(Y L^{-N})$ outside $O(U L^{-N})$
+shifts. On the exceptions use $O(Y L^2)$, since
+$S(t)\ll\log(2t)$. Sum absolute errors over $t$ and then
+over disjoint dyadic pieces of the prefix, starting at $T/2$.
+The omitted initial segment has length at most $2X/L^P$ and
+costs $O(XU L^{2-P})$. This includes the case where the whole
+prefix was omitted.
+
+Taking $N,P>D_0+5$ and $B>2D_0+4$ proves (9). In the
+Siegel--Walfisz step we are free to ask for a larger saving
+depending on $B$ before summing over frequencies. All costs
+polynomial in $L+Q$ multiplying $U^2$ or $U$ are absorbed
+by the fixed power gap $U\le X^{1-\delta}$.
+
+The same result holds for the prefix starting at 2. A change
+at one index costs $O(U(L+Q)^2)$. The term $t=0$ may be
+included in the resulting bound by the norm estimate and
+$U\ge X^{\sigma+\delta/2}$.
+
+\nextpage{The logarithmic weights}
+
+For $t>0$ put $w_t(x)=1/(\log x\log(x+t))$ on
+$2\le x\le2X$. It is uniformly bounded and decreasing.
+To use summation by parts with (9) we need control of the
+maximum over the upper endpoint \emph{inside} the $t$ sum.
+
+Partition $[2,2X]$ at integer points into $O(L^P)$ intervals
+of length at most $3X/L^P$. By the local norm bound and
+Cauchy--Schwarz, moving a prefix endpoint within its interval
+changes the sum in (9) by
+\[
+                      O_B(XL^{2-P}+Q^4)
+\]
+for every $t$. Now let $D_1>0$ be prescribed, take $P>D_1+4$
+and $D_0>D_1+P+3$, then choose $B$ as above. Apply (9) at
+all grid endpoints and add the interpolation cost. This
+bounds the sum of the maxima by $O(XU L^{-D_1})$.
+Summation by parts gives the same bound with weights $w_t$.
+
+On this support $\Lambda(x)/\log x-\indicator_{\PP}(x)$
+has absolute value at most one and vanishes away from prime
+powers of exponent at least two. Their number is $O(\sqrt X L)$.
+Replacing $v(x)/\log x$ by $u(x)$ in a correlation therefore
+costs $O_B(X^{3/4}L^2)$ by Cauchy--Schwarz and the norm
+estimate. The support starts at 2 and both sequences vanish
+past $2X$. By evenness and the diagonal bound,
+\[
+       \sum_{|t|\le U}|C_u(t)|\ll XU L^{-D_1}.        \tag{11}
+\]
+This proof also applies to any fixed endpoint comparable
+with $X$ in place of $2X$. It does not require choosing
+$B$ before the number of grid points is known.
+
+\nextpage{Extending the difference range}
+
+To finish Lemma~\ref{corr}, put
+\[
+          V(t)=C_u(t)^2,\qquad
+          W(t)=\max(1-|t|/U,0).
+\]
+The Fourier transform $\widehat a(\alpha)=\sum_t a(t)e(t\alpha)$
+of $C_u$ is $|\widehat u|^2$. Thus $\widehat V$ is the
+convolution of two nonnegative functions. Also
+$\widehat W=U^{-1}|\sum_{1\le i\le U} e(i\alpha)|^2$.
+For every integer $b$, Fourier inversion gives
+\[
+ \sum_t V(t)W(t-b)
+ \le\int_0^1 \widehat V(\alpha)\widehat W(\alpha)\,d\alpha
+ =\sum_t V(t)W(t).
+\]
+Consequently
+\begin{align*}
+ \sum_{|t-b|\le U/2}|C_u(t)|^2
+ &\le 2\sum_{|t|\le U}|C_u(t)|^2\\
+ &\ll \|u\|_2^2 XU L^{-D_1}
+ \ll_B X^2 U L^{2-D_1}
+\end{align*}
+by (11). On the left interval the absolute first moment is
+$O_B(XU L^{1-D_1/2})$ by Cauchy--Schwarz. Cover
+$[-KH,KH]$ by $O_K(H/U)$ such intervals. Taking
+$D_1>2D+3$ proves (8).
+
+This last step is useful when the shifts span a positive
+fraction of $X$. It works with a centre-zero difference
+estimate only. The small-denominator cutoff, the logarithmic
+weights and the endpoint $2X$ in the definition of $u$ stay
+fixed on every translated interval.
+
+\newpage
+\head{4}{From correlations to a weighted sample}
+
+We first state the argument with arbitrary finitely supported
+real $g$ satisfying $\|g\|_2^2\le XL^b$ for a fixed $b\ge0$.
+For every fixed $A>0$ and sufficiently large $B$,
+\[
+ \sum_m\omega(m)\left|\sum_x g(x)u(x+2m)\right|
+                 \ll_{s,C,b,A,\eps} X L^{-A}.          \tag{12}
+\]
+The implied constant can also depend on the fixed choice
+of $B$. We may round $s$ up to a power of two since the
+Fourier integrand in (1) decreases with $s$.
+
+Choose signs $\epsilon_m\in\{-1,1\}$ so that with
+$U_tu(x)=u(x+t)$ and
+\[
+       T=\sum_m \epsilon_m\omega(m) U_{2m},
+       \qquad V=T^*T,
+\]
+the left side is $\langle g,Tu\rangle$. Cauchy--Schwarz
+and repeated squaring give
+\[
+ |\langle g,Tu\rangle|^{2s}
+ \le\|g\|_2^{2s}\|u\|_2^{2s-2}\langle u,V^su\rangle .
+\]
+Indeed $\langle u,V^ru\rangle^2\le\|u\|_2^2\langle u,V^{2r}u\rangle$.
+In the expansion of $V^s$ the absolute coefficient at $U_{2t}$
+is at most the probability that $\sum_{i\le s}(m_i-m_i')=t$.
+This is at most $\cE_s$ by Cauchy--Schwarz on the two
+translated laws of the sum. It vanishes for $|t|>sH$.
+Hence (8) with $K=2s$ gives
+\[
+       \langle u,V^su\rangle\ll X L^{C-D}.
+\]
+Taking $D>2sA+bs+2s+C$ proves (12). We did not need
+independence between a chosen sample and the prime counts.
+
+\nextpage{Evaluation of the prime model}
+
+Apply (12) with $g(x)=\indicator_{\PP}(-x)$ on $[-2X,-2]$
+and zero elsewhere. Writing $M=2m$ this replaces $R(m)$ by
+\[
+       \sum_{\substack{p\le M-2\\p\ {\rm prime}}}
+                   \frac{\lambda_Q(M-p)}{\log(M-p)} .       \tag{13}
+\]
+Uniformly in $M\le2X$ the latter expression is
+\[
+                      S_Q(M) I(M)+O_{B,N}(XL^{-N})
+ \tag{14}
+\]
+for any fixed $N$. Here are the details. For $q\le Q$ and
+a unit $b\bmod q$, Siegel--Walfisz and summation by parts give
+\[
+ \sum_{\substack{p\le M-2\\p\equiv b\bmod q}}
+        \frac1{\log(M-p)}
+    =\frac{I(M)}{\varphi(q)}+O_{B,N'}(XL^{-N'})
+\]
+for any $N'$. The same estimate for unweighted counts follows
+with the sum of $1/\log x$ over integers, by integral comparison.
+Prefixes below $\sqrt X$ cost $O(\sqrt X)$ and
+$1/\log(M-p)$ is increasing with bounded total variation.
+If $M<4$ both sums are empty.
+
+The primes dividing $q$ contribute $O(\log(2q))$ per modulus
+after applying $|\Ram_q|\le\varphi(q)$ and the coefficient
+of $\lambda_Q$. Finally
+\[
+ \sum_{b\bmod q}^{*} \Ram_q(M-b)=\mu(q)\Ram_q(M)
+\]
+by expanding into reduced additive frequencies. Summing
+over $q$, and taking $N'>N+2B+4$, proves (14).
+
+We still need the full singular series. The next step
+bounds its tail on the sample using (1) again.
+
+\nextpage{The singular series on the sample}
+
+Write $\rho_e=\Prb(e\mid 2m)$ for a draw from $\omega$.
+For $1\le e\le H$, if $e$ divides all $2s$ doubled draws,
+$\sum_{i\le s}(m_i-m_i')$ is a multiple of $e/(e,2)$.
+Each such difference has probability at most $\cE_s$
+and lies in $[-sH,sH]$. Therefore
+\[
+             \rho_e^{2s}\le (1+4sH/e)\cE_s
+                           \ll_s L^C/e.                 \tag{15}
+\]
+With $\gamma=1/(4s)$ apply (10) to $t=2m$.
+The expected contribution inside the divisor sum from $e\le H$
+is bounded by
+\[
+ \ll_s L^{C/(2s)}
+ \sum_{e\ge1}\frac{\mu(e)^2 4^{\omega_0(e)}}{e^{1+1/(4s)}}
+ \ll_s L^{C/(2s)}.
+\]
+For $e>H$, use $4^{\omega_0(e)}\ll e^{1/4}$ and
+$\gamma\le1/4$. The contribution is
+$O(H^{-1/2}\tau(2m))=o(1)$ uniformly, by the elementary
+divisor bound. Thus
+\[
+  \sum_m\omega(m)|\Sg(2m)-S_Q(2m)|
+                 \ll_s Q^{-1/(4s)}L^{C/(2s)}.
+\]
+Take $B>4s(A+1)+2C$ as well as large enough for (12).
+Since $I(M)\ll X$, equations (12)--(14) prove
+Theorem~\ref{sample}.
+
+One may impose a restriction of probability at least
+$L^{-b}$ on the indices without checking (1) again. Divide
+(2) with exponent $A+b$ by this probability. Alternatively
+the energy of the conditioned law increases by a factor at
+most $L^{2sb}$. These observations also allow a union bound
+over a fixed logarithmic power of tests.

@@ -1,0 +1,157 @@
+
+\nextpage{Finite sets just below the target}
+
+Define $x(\rho)=2+(e^\rho-1)^{-1}$, so $w(x(\rho))=\rho$.
+Starting with residual $\rho=h$, take the least odd prime
+larger than the previous one with $w_p<\rho$, then replace
+$\rho$ by $\rho-w_p$. All residuals are positive. They tend
+to zero, since otherwise this rule eventually takes every
+prime and $\sum_p w_p$ diverges. There are infinitely many
+steps after which the last prime is at most $x(\rho)$ for
+the new residual. Otherwise the very next prime would always
+qualify from some point on, again a contradiction.
+Stop at one such step with residual $\rho_0$ sufficiently
+small. This fixed prefix depends only on $d$.
+
+Let $a=1/10$. While $\rho>a/v$, allow all choices
+\[
+ b=\max\{a/(2v),\,\rho/\log^{10}(1/\rho)\},\qquad
+          \rho-b\le w_p\le\rho-b/2 .
+\]
+The new residual $\rho'=\rho-w_p$ lies in $[b/2,b]$.
+Because $b\le\rho/2$ and $\rho'\le w_p$, the selected primes
+increase strictly and are all at most $2+2v/a$ for large $v$.
+The interval of choices has length $\asymp b/\rho^2$ and
+location $\asymp 1/\rho$. The ordinary prime number theorem
+with arbitrary logarithmic precision, applied at its two
+endpoints, gives
+\[
+            \sum_{p\ {\rm allowed}}\frac{\nu_p}{p-\nu_p}
+                    \gg \frac{b}{\rho\log(1/\rho)} .  \tag{22}
+\]
+The choice of $\rho_0$ can be fixed uniformly since
+$b\ge\rho/\log^{10}(1/\rho)$.
+
+Each path stops with $a/(4v)\le\rho_{\rm end}\le a/v$.
+At every nonfinal step the ratio $\rho/\rho'$ is at least
+$\log^{10}(1/\rho)$. The other possibility for $b$ would
+end the path at that step.
+
+\nextpage{Mass crossing the median}
+
+There are $m=o(\log v)$ steps after the prefix uniformly
+over paths. Indeed the residual at least halves at each
+step. Below any fixed small residual the logarithms of
+the nonfinal ratios can be made arbitrarily large, and their
+sum is $O(\log v)$. Over all nonfinal steps
+$\prod\log(1/\rho)\ll v^{1/10}$ by multiplication of the
+ratio bounds. The final step costs another $O(\log v)$.
+Replacing $b$ in (22) by the smaller $\rho'$ and telescoping,
+the product of the sums in (22) along any path is at least
+\[
+             c^m\frac{\rho_{\rm end}}{\rho_0}
+                   \frac1{\prod\log(1/\rho)}
+                   \ge v^{-11/10-o(1)}.
+\]
+At each vertex normalize the odds $\nu_p/(p-\nu_p)$ to
+probabilities. The product of the odds on a path equals
+its probability times the displayed product of sums.
+Summing over leaves and including the fixed prefix costs
+only a constant. The sets obtained are distinct since the
+primes increase strictly.
+
+Append one unused deficient prime from $[v,2v]$ and require
+its deletion. The available odds sum to $\gg_d1/\log v$.
+A resulting set can be counted at most $O(\log v)$ times,
+since naming the appended prime determines the path.
+For fixed large $C=C(d)$ require precisely this set of
+successes up to $Cv$, multiplying the odds by
+$\prod_{2<p\le Cv}(1-\nu_p/p)\gg_d(\log v)^{-\tau(d)}$.
+The independent tail has expectation $O(d/(Cv))$, so is
+at most $a/(8v)$ with probability at least one half.
+
+All these losses are $v^{o(1)}$. The added weight is at least
+$1/(2v)>a/v$, so $Y>h$. Deletion makes
+$Y_r\le h-a/(8v)<h-4\eta$. This gives the required crossing
+probability and proves (20).
+
+\nextpage{A comparison at logarithmic precision}
+
+The qualitative argument in Section 6 uses the period of
+a fixed list of primes. For the precision now needed let
+$y=L^{D+3}$ and compare all odd primes up to $y$ without
+using their entire product.
+
+Let $U$ be the set of those primes dividing $n\pm j^d$
+for uniform $j\in[1,J]$, and $U'$ the random set with
+independent inclusion probabilities $r_p/p$. For every
+subset $T$ of this list
+\[
+ \left|\Prb(T\subseteq U)-\Prb(T\subseteq U')\right|
+                   \le d^{|T|}/J
+\]
+by counting the root classes separately.
+For any $0\le f\le1$ on subsets, expand
+$f(U)=\sum_{T\subseteq U} c(T)$.
+Inclusion and exclusion gives $|c(T)|\le2^{|T|}$.
+Keep the terms of cardinality less than $s=\lceil\log L\rceil$.
+The difference of the truncated expectations is
+$O(\exp(O_{d,D}((\log L)^2))/J)$.
+
+There is no truncation error for $|U|<s$. Otherwise it is
+at most
+\[
+    1+\sum_{i<s}2^i\binom{|U|}{i}
+           \le(1+3^s)\binom{|U|}{s},
+\]
+by counting $i$-subsets within all $s$-subsets.
+In both laws the expectation of the last binomial coefficient
+is bounded by
+\[
+          \frac{(\sum_{2<p\le y}\nu_p/p)^s}{s!}
+                     + \frac{(dy)^s}{J}.
+\]
+The sum in the numerator is $O_d(\log\log y)$ and $J$ is
+at least a fixed positive power of $X$. Thus even after
+multiplication by $1+3^s$ the bound is $O_K(L^{-K})$ for
+every fixed $K$. This proves the same estimate for total
+variation distance.
+
+\nextpage{Keeping the margin in the actual counts}
+
+The truncated random weight is at most $Y_r$. By (19)
+the fraction of indices where the discarded logarithmic
+weight exceeds $\eta$ is $O(L^{-3})$. Using (20) and the
+total variation estimate, at least $1/2+v^{-3/2}/2$ of
+the indices satisfy
+\[
+                       F(n\pm j^d)\le M_d e^{-3\eta}.
+\]
+For the final comparison use the exact normalization
+$A_n^*=2C_2 I(2n)\asymp X/L^2$. By (5),
+\[
+            I(2n\pm2j^d)/I(2n)=1+O(X^{-\eps}L^2).
+\]
+By (4) with exponent greater than $D+6$, the normalized
+count $R(n\pm j^d)/A_n^*$ differs from
+$F(n\pm j^d)I(2n\pm2j^d)/I(2n)$ by at most $L^{-D-1}$
+outside $O(J L^{-2})$ indices. More than half therefore have
+$R(n\pm j^d)/A_n^*\le M_d e^{-2\eta}$.
+Apply Theorem~\ref{sample} on all centres in $(X,2X]$
+with uniform weights, $s=1$ and ambient scale $2X$.
+Since $F(n)\ge1$, outside $O_{A,D}(XL^{-A})$ centres
+we have $R(n)/A_n^*\ge e^{-\eta}$. This proves (7).
+Only the missing-root count and this last estimate discard
+centres, independently of $J$.
+
+For the converse fix the sign. Impose $\mp n\equiv1$ at
+every odd prime through a fixed $z$. On that progression
+$m(r(n))$ is uniformly close to $M_d$ for large $z$, by
+compactness and continuity. Each such prime is absent from
+$F(n)$. The average of $\log F(n)$ there is
+$O(1/z)+o_z(1)$, by counting multiples of each $p>z$ and
+using $\sum_{p\le2X}w_p=O(\log\log X)$. Thus $F(n)$ is as
+close to 1 as required on a positive fraction of the progression.
+Discard $o(X)$ centres for the central asymptotic and apply
+Theorem~\ref{med}. For each $T<M_d$ this gives a fixed
+positive proportion in every large dyadic interval as claimed.

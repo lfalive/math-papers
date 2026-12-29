@@ -1,0 +1,190 @@
+
+\newpage
+\head{5}{Checking the hypothesis for real curves}
+
+We first remove the rounding altogether. Let
+\[
+           W(\alpha)=J^{-1}\sum_{j\le J}e(\alpha f(j)).
+\]
+If $\sum_{i=1}^s(m_{j_i}-m_{j'_i})=0$, the corresponding
+real difference $\Delta$ has $|\Delta|\le2sL^{C_0}$. For
+$T=4s L^{C_0}$ use the nonnegative function
+\[
+ K_T(x)=\left(\frac{\sin(\pi x/T)}{\pi x/T}\right)^2
+ =T\int_{-1/T}^{1/T}(1-T|\alpha|)e(\alpha x)\,d\alpha,
+\]
+with value one at zero. It is at least $4/\pi^2$ for
+$|x|\le T/2$. Taking the expectation of $K_T(\Delta)$
+over independent uniform indices gives
+\[
+           \cE_s(\omega)\ll T\int_{-1}^1 |W(\alpha)|^{2s}\,d\alpha .
+ \tag{16}
+\]
+In particular we require no information about fractional
+parts to obtain the count (2).
+
+For degree one, $|W|\ll\min(1,(J\dist{b\alpha})^{-1})$.
+Over $|\alpha|\le1$ the integral of the square is
+$O((1+|b|^{-1})/J)$ by dividing $b\alpha$ into unit
+intervals. Here $\dist{x}$ denotes distance to the nearest
+integer. For higher degree we give the exact logarithmic
+loss needed from Weyl differencing. A bound with a fixed
+power loss in $J$ would not suffice in (1).
+
+The smooth case uses a derivative test proved below.
+The two arguments allow different curvature assumptions.
+For a polynomial, derivatives above its degree vanish, so the
+treatment of the highest coefficient in (17) is useful.
+
+\nextpage{A Weyl estimate with logarithmic loss}
+
+Let $d\ge2$ and $\beta=d!\,b\alpha$. If $(a,q)=1$,
+$q\le J^d$ and $|\beta-a/q|\le q^{-2}$, we claim
+\[
+ |W(\alpha)|^{2^d}\ll_d
+  (\log(2J))^{d^2}\left(\frac1q+\frac1J+\frac q{J^d}\right).
+ \tag{17}
+\]
+After $d-1$ differences the phase is linear with leading
+coefficient $\beta h_1\cdots h_{d-1}$. Thus with
+$N=J^{d-1}$ and $G(x)=\min(J,1/\dist{x})$,
+\[
+ |W(\alpha)|^{2^{d-1}}
+ \ll_d J^{-1}+J^{-d}\sum_{r\le N}\tau_{d-1}(r)G(\beta r).
+\]
+Here $\tau_a$ counts ordered factorizations into $a$ positive
+factors. Indeed, squaring a normalized sum gives a sum over
+$|h|<J$ of normalized differences with another factor $1/J$.
+For subsequent squarings apply Cauchy--Schwarz in earlier
+shifts, costing only constants. Each intersection of shifted
+intervals is an interval. A zero shift costs $O_d(1/J)$,
+and the other linear sums are bounded by geometric summation.
+
+We have $\tau_a(r)^2\le\tau_{a^2}(r)$. Two factorizations
+can be encoded by a matrix for each prime whose row and
+column sums are the two exponent vectors. Such matrices exist
+by matching the copies of the prime. Summing over all but
+one factor gives
+$\sum_{r\le N}\tau_a(r)^2\le N(1+\log N)^{a^2-1}$.
+On a block of length at most $q/2$, distinct $\beta r$
+are separated modulo one by at least $1/(2q)$.
+Consequently
+\[
+  \sum_{r\le N}G(\beta r)^2
+  \ll J\sum_{r\le N}G(\beta r)
+  \ll J(1+N/q)(J+q\log(2q)).
+\]
+Use singleton blocks when $q=1$. Cauchy--Schwarz gives (17).
+
+\nextpage{Summing the rational approximations}
+
+Fix $0<\lambda\le1$ and put
+$T=C_d(\log(2J))^{d^2}\lambda^{-2^d}$
+with a sufficiently large constant. If $T\le J/4$ use
+Dirichlet approximation to $\beta$ with denominator bound
+$\lfloor J^d/T\rfloor$. It gives a reduced $a/q$ with
+\[
+ q\le J^d/T,\qquad
+ |\beta-a/q|\le\frac{1}{q\lfloor J^d/T\rfloor}\le q^{-2}.
+\]
+By (17), $|W|>\lambda$ requires $q<T$.
+In one unit interval of $\beta$ the union for $q<T$
+has length $O(T^2/J^d)$, by summing $O(q)$ intervals of
+length $O(T/(qJ^d))$ for each $q$. Returning to $\alpha$
+costs a factor $O_d(1+|b|^{-1})$. In particular
+\[
+ |\{\alpha\in[-1,1]:|W(\alpha)|>\lambda\}|
+ \ll_d (1+|b|^{-1})\,T^d/J^d .
+\]
+The latter inequality also holds trivially if $T>J/4$.
+
+Multiply by $2s\lambda^{2s-1}$ and integrate from zero to
+one. Choosing $2s>d\,2^d$ makes the integral converge and gives
+\[
+ \int_{-1}^1 |W(\alpha)|^{2s}\,d\alpha
+       \ll_{d,s} (1+|b|^{-1})(\log(2J))^{d^3}J^{-d}.
+\]
+Since $|\log J|\ll L$ here, (16) proves (1) with a fixed
+logarithmic exponent. This proves the polynomial assertion
+of Corollary~\ref{curve}.
+
+For integral leading coefficients of arbitrary size the
+moment estimate itself stays valid. To use it for the full
+asymptotic, the length occupied by the sample must still
+fit the scale in (1).
+
+\nextpage{A derivative test at bounded frequencies}
+
+Suppose that $g$ is real and $C^k$ on an interval of length
+at most $J$, with $|g^{(k)}|\asymp U/J^k$ for $U>0$ and
+$k\ge2$. We use
+\[
+ \frac1J\left|\sum_j e(g(j))\right|
+ \ll_k (U/J^k)^{\gamma_k}+U^{-\gamma_k},
+ \qquad \gamma_k=\frac{1}{k\,2^{k-2}},
+ \tag{18}
+\]
+the constants depending also on the derivative comparisons.
+For $k=2$ one need only consider $1<U<J^2/16$. Put
+$\rho=\sqrt U/J$. The monotone derivative meets
+$O(1+U/J)$ intervals of radius $\rho$ about integers.
+Their preimages have lengths $O(\rho J^2/U)$ each.
+Discard integer points within distance one of these intervals.
+
+On each remaining component, the differences $g(j+1)-g(j)$
+are monotone and lie between two consecutive integers at
+distance at least $\rho$ from both. The sum on that component
+is $O(1/\rho)$. Indeed, divide $e(g(j+1))-e(g(j))$ by
+$e(g(j+1)-g(j))-1$ and telescope. The reciprocal is bounded
+by $O(1/\rho)$ with total variation $O(1/\rho)$, by its
+cotangent formula. Endpoints cost at most a constant each.
+Thus the sum is
+\[
+ O((1+U/J)(1+\rho J^2/U+1/\rho))
+              =O(J/\sqrt U+\sqrt U).
+\]
+This proves the base case, including shorter intervals.
+
+For the induction, suppose $k\ge3$ and $1\le U\le J^k$,
+since otherwise (18) is trivial. Put
+$R=\lfloor J U^{-1/k}\rfloor$, so $1\le R\le J$.
+Cauchy--Schwarz applied to an average over $R$ translates
+of the summand, extended by zero, bounds the square of the
+normalized sum by
+\[
+ O\left(\frac1R+\frac1R\sum_{1\le h<R}
+ \frac1J\left|\sum_j e(g(j+h)-g(j))\right|\right),
+\]
+where both arguments must be in the original interval.
+
+\nextpage{Completion for smooth shifts}
+
+The derivative of order $k-1$ of the difference has magnitude
+$\asymp hU/J^k$ by integration and constant sign of $g^{(k)}$.
+The induction parameter is $U_h=hU/J$. Writing
+$\gamma=\gamma_{k-1}<1$ and summing (18) at order $k-1$,
+we bound the last display by
+\[
+ \ll_k R^{-1}+
+       (RU/J^k)^\gamma+(RU/J)^{-\gamma}.
+\]
+Now $RU/J\asymp U^{1-1/k}$,
+$RU/J^k\asymp(U/J^k)^{1-1/k}$ and
+$R^{-1}\ll (U/J^k)^{1/k}$. Taking the square root gives
+(18), since $(1-1/k)\gamma/2=\gamma_k\le1/(2k)$.
+
+Apply this to $g=\alpha f$ with $U=|\alpha| H$. Use the
+trivial bound when $|\alpha|H<1$. For $2s\gamma_k>1$,
+\[
+ \int_{-1}^1|W(\alpha)|^{2s}\,d\alpha
+ \ll_{k,s} H^{-1}+(H/J^k)^{2s\gamma_k}.
+\]
+If $2s\gamma_k\delta\ge k$ the second term is at most
+$J^{-k}\le H^{-1}$. Thus (16) proves (1) in the smooth case,
+completing Corollary~\ref{curve}.
+
+The proof is uniform over the other derivatives and all
+the rounding choices. In particular the term $U^{-\gamma_k}$
+in (18) matters at small real frequencies. A saving by a
+fixed power of $J$ only for frequencies bounded away from
+zero would give no such conclusion about (16).

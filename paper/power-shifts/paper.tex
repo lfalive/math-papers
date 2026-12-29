@@ -1,0 +1,307 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=28mm,right=28mm,top=26mm,bottom=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Goldbach asymptotics along sparse shifts and sharp medians for powers},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}SPARSE SHIFTS \enspace / \enspace GOLDBACH MEDIANS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\Ram}{\mathrm c}
+\newcommand{\indicator}{\mathbf 1}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{sec-#1}\section*{\color{ink}#1\enspace #2}}
+\linespread{1.37}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\nextpage}[1]{\newpage{\LARGE\bfseries\color{ink}#1\par}\smallskip}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\R/\Z}}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\XL}{X L^{-A}}
+{\fontsize{20}{24}\selectfont\bfseries\color{ink}
+Goldbach asymptotics along sparse shifts\\
+and sharp medians for powers\par}
+\medskip
+{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+
+\textbf{Abstract.}
+How many prime pairs sum to $2(n+j^d)$?
+At every large $n$ the full singular series predicts this count
+to arbitrary logarithmic precision for all but an arbitrarily
+small inverse logarithmic fraction of the indices, as soon as
+$n^{8/33+\eps}\le J^d\le n$ and $1\le j\le J$.
+A single condition on repeated sums suffices for a general
+weighted sample. It controls both the error from replacing
+a prime indicator by a weighted Ramanujan expansion and the discarded part of
+the singular series. The result includes rounded real polynomials,
+fractional powers and simultaneous perturbations of logarithmic size.
+
+For integral powers we identify the median at each base point.
+We find the least constant comparing this median to the count
+at the centre outside an arbitrarily small inverse logarithmic
+exceptional set. It holds at the least constant itself, with a quantitative
+margin.
+For squares the constant rounds to $2.146844$.
+The proof uses the averaged prime correlation estimate of
+Matom\"aki, Radziwi{\l}{\l} and Tao. A separate Lean development
+verifies finite inequalities for square samples. The results
+leave the binary Goldbach conjecture open.
+
+\medskip
+{\small\sffamily\color{sea}
+\hyperref[main]{Sample criterion, p.~\pageref*{main}}\quad
+\hyperref[curves]{Curves, p.~\pageref*{curves}}\quad
+\hyperref[medians]{Medians, p.~\pageref*{medians}}\quad
+\hyperref[num]{Computation, p.~\pageref*{num}}}
+
+\head{1}{How to sample a short interval}
+
+Let $R(m)$ count ordered pairs of primes summing to $2m$.
+The diagonal counts once. An exceptional set of proportion
+$(\log n)^{-100}$ in an interval of length $\sqrt n$ could
+contain every point $n+j^2$ with $j\le n^{1/4}$.
+We obtain the asymptotic directly on the sample.
+
+\nextpage{One condition on the sample}
+\label{main}
+
+Write $L=\log X$, $\sigma=8/33$, $e(x)=\exp(2\pi i x)$.
+For even $M\ge 2$ put
+\begin{align*}
+ C_2&=\prod_{p>2}(1-(p-1)^{-2}),\qquad
+ F(m)=\prod_{\substack{p>2\\p\mid m}}\frac{p-1}{p-2},\\
+ \Sg(M)&=2 C_2 F(M/2),\qquad
+ I(M)=\sum_{2\le x\le M-2}\frac1{\log x\log(M-x)} .
+\end{align*}
+Products use primes, the last sum uses integers and an empty
+sum is zero. Let $\omega$ be a probability distribution on
+integers $m\in[1,X]$ lying in some interval of length $H$.
+For independent copies $m_i,m_i'$ of a draw from $\omega$ set
+\[
+ \cE_s(\omega)=\Prb\left(\sum_{i=1}^s(m_i-m_i')=0\right)
+   =\int_0^1\left|\sum_m\omega(m)e(m\alpha)\right|^{2s}d\alpha .
+\]
+
+\begin{thm}\label{sample}
+Fix $\eps>0$, $C\ge0$ and a positive integer $s$. Suppose
+\[
+ X^{\sigma+\eps}\le H\le X,\qquad \cE_s(\omega)\le L^C/H.
+ \tag{1}
+\]
+For every $A>0$, uniformly over these distributions,
+\[
+ \sum_m \omega(m)|R(m)-\Sg(2m)I(2m)|
+       \ll_{\eps,C,s,A} \XL . \tag{2}
+\]
+In particular the error is $O_A(\XL)$ off a set of mass
+$O_A(L^{-A})$.
+\end{thm}
+
+Here and below subscripts may omit fixed parameters. Apply
+(2) with $2A$ to get the last assertion. The error scale is
+absolute. On $m\asymp X$ it gives arbitrary logarithmic relative
+precision since $F(m)\ge1$ and $I(2m)\asymp X/L^2$.
+The support can move with $X$. The lower bound
+$\cE_s\ge 1/(sH+1)$ follows from Cauchy--Schwarz applied
+to the law of a sum of $s$ draws.
+
+\nextpage{Real polynomials and smooth curves}
+\label{curves}
+
+Let $m_1,\ldots,m_J$ be integers in $[1,X]$, with repetitions
+allowed. Use their empirical distribution. For a fixed $C_0\ge0$
+suppose
+\[
+ |m_j-f(j)|\le L^{C_0},\qquad
+ \max_j m_j-\min_j m_j\le H,\qquad X^{\sigma+\eps}\le H\le X .
+\]
+
+\begin{cor}\label{curve}
+Conclusion (2) holds in either case below, with uniform constants
+for fixed parameters and comparison constants.
+\begin{enumerate}
+\item $f$ is a real polynomial of fixed degree $d\ge1$ with
+leading coefficient $b$,
+$L^{-C_0}\le |b|\le L^{C_0}$ and
+$J^d L^{-C_0}\le H\le J^d L^{C_0}$.
+\item $f\in C^k([1,J])$ for fixed $k\ge2$,
+$|f^{(k)}|\asymp H/J^k$ throughout, and $H\le J^{k-\delta}$
+for a fixed $\delta>0$.
+\end{enumerate}
+One may take the maximum error over all allowed choices at
+each $j$, provided every selection lies in a common interval
+of length $H$.
+\end{cor}
+
+There is no restriction on the other coefficients in the first
+case beyond the range of the samples. For the assertion about
+maxima, choose one maximizer at each index. For example,
+in any range where all arguments lie in $[1,X]$, consider
+\[
+ n+\lfloor b j^d+\lambda j+\gamma\rfloor+u_j,
+ \qquad |u_j|\le L^{100}.
+\]
+For $d\ge2$ and $|b|\asymp1$, $|\lambda|\ll J^{d-1}$, one
+can use $H\asymp J^d$ when this is within the stated scales,
+enlarging the interval or taking $H=X$ as necessary.
+The second case covers $n+\lfloor (j+J)^\theta\rfloor$ for
+any fixed positive nonintegral $\theta$, with $H\asymp J^\theta$
+and $k>\max(1,\theta)$.
+
+\nextpage{Power shifts in either direction}
+
+Let $n$ tend to infinity. For every fixed real $\theta>0$
+and fixed $\eps>0$, take
+\[
+                n^{\sigma+\eps}\le J^\theta\le n.
+ \tag{3}
+\]
+For each sign, on $1\le j\le J$ with $m_j=n\pm\lfloor j^\theta\rfloor$
+positive, we get
+\[
+ \sum_{j:m_j>0}|R(m_j)-\Sg(2m_j)I(2m_j)|
+ \ll_{A,\eps,\theta} nJ(\log n)^{-A}.  \tag{4}
+\]
+In particular this applies on any subset of the indices of
+density at least a fixed inverse power of $\log n$, including
+the primes, with arbitrary logarithmic precision on that subset.
+
+For integer $\theta$ apply Corollary~\ref{curve} with $X=2n$,
+allowing extra powers of $L$ in the hypotheses and reducing
+$\eps$ slightly. In the minus case possible zero entries can
+be replaced by $1$ before applying the corollary.
+For nonintegral $\theta$ split into dyadic intervals of indices
+and discard $j\le J/L^{A+5}$ at the cost allowed in (4).
+Indeed $R(m)\le 2m$ and $F(m)\ll\log(2m)$ by Mertens'
+formula. On each remaining block of length comparable to $T$ and
+indices comparable to $T$, use the second case with
+$H\asymp T^\theta$. Round the endpoints so the blocks remain
+comparable to their lower endpoints. The shortened exponent
+$\sigma+\eps/2$ suffices. The bound follows by summing the
+lengths.
+
+For later use $I(M)\sim M/\log^2 M$. The two end segments of
+length $M/\log^4 M$ together cost $O(M/\log^4 M)$ and the
+logs on the rest are $\log M+O(\log\log M)$. Also
+\[
+                     I(M+a)-I(M)=O(|a|) .           \tag{5}
+\]
+The sequence $1/\log x$ for $x\ge2$, extended by zero, is
+bounded and of finite total variation. Apply a first difference
+to one factor of its convolution with itself and telescope.
+
+\newpage
+\head{2}{How large can the median be?}
+\label{medians}
+
+From now on fix an integer $d\ge2$. For a choice of sign let
+$B_{n,J}$ be the $\lceil J/2\rceil$-th smallest of
+$R(n\pm j^d)$ for $1\le j\le J$, counting ties with multiplicity.
+In the median results we use
+\[
+ n^{\sigma+\eps}\le J^d\le n^{1-\eps}.                     \tag{6}
+\]
+We assume $\sigma+\eps<1-\eps$. For each odd prime put
+\[
+ r_p(n)=\#\{x\bmod p:n\pm x^d=0\bmod p\},\qquad
+ \nu_p=(d,p-1).
+\]
+Thus $r_p=1$ at divisors of $n$ and otherwise $r_p$ is
+$0$ or $\nu_p$. For any vector of integers $0\le r_p\le\nu_p$
+define
+\[
+ Z_r=\prod_{p>2}\left(\frac{p-1}{p-2}\right)^{E_p},
+ \quad \Prb(E_p=1)=r_p/p,\quad E_p\in\{0,1\}
+ \quad\text{independently}.
+\]
+Write $m(r)$ for its median, $M_d=m(\nu)$, and let
+$r^-_p=1$ for $\nu_p=1$, zero otherwise.
+
+\begin{thm}\label{med}
+Each model has a unique median. Uniformly in (6),
+\[
+ \frac{B_{n,J}}{4C_2 n/\log^2 n}=m(r(n))+o(1).
+\]
+The lower and upper limits over all centres are $m(r^-)$
+and $M_d$ for each sign. For squares they are $1$ and
+$M_2$, where the separate integer computation of
+\hyperref[num]{the computational section} gives
+\[
+                    2.14684358<M_2<2.14684418 .
+\]
+\end{thm}
+
+The local model depends on $n$. Uniform distribution of
+$j$ in the small prime residue classes determines that
+dependence. Uniformity in the theorem refers to all centres,
+including those which exhibit atypical patterns of residues.
+
+\nextpage{Comparison with the unshifted count}
+
+\begin{thm}\label{end}
+For fixed $A,D>0$ and all but $O_{d,\eps,A,D}(X L^{-A})$
+integers $X<n\le2X$, both signs and all $J$ in (6)
+simultaneously satisfy
+\[
+                   B_{n,J}\le M_d e^{-L^{-D}} R(n).
+ \tag{7}
+\]
+For every $T<M_d$ and either fixed sign a set of centres of
+positive lower density satisfies $B_{n,J}>T R(n)$ for every
+$J$ in (6).
+\end{thm}
+
+In particular the least constant with arbitrary logarithmic
+savings in the exceptional proportion is attained. Theorem~\ref{med}
+alone gives the upper estimate with any larger fixed constant,
+using the asymptotic at typical centres. At the endpoint it
+is necessary to quantify how far a typical model lies below
+the largest one. We show that the distribution functions differ
+by much more than the cost of approximating the prime counts.
+
+No inequality of the form (7) for every centre follows from
+these theorems. Indeed, the asymptotic for $B_{n,J}$ would turn
+such an estimate into a pointwise lower bound of order
+$n/\log^2 n$ for $R(n)$.
+
+\medskip
+{\bfseries\color{ink}Guide to the proof.}
+We first bound the autocorrelation of a residual formed with
+the prime indicator. A high moment of the sample removes most
+of these correlations by averaging. The same moment keeps
+the sample away from heavy concentrations on multiples,
+which controls the singular series. We then verify the moment
+hypothesis for the two families of curves. The median argument
+uses these estimates only for the prime counts. Its last step
+quantifies the effect of missing local roots by constructing
+finite sets of primes with prescribed total logarithmic weight.
+The Lean verification is independent of the limiting arguments.
+
+\input{Sample}
+\input{Curves}
+\input{Median}
+\input{Endpoint}
+\input{Checks.tex}
+\input{References}

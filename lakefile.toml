@@ -391,3 +391,12 @@ roots = [
   "RepairBasis", "RepairOrder", "RepairRates", "RepairRare", "RepairPrime",
   "RepairOrdered"
 ]
+
+[[lean_lib]]
+name = "PowerShifts"
+srcDir = "paper/power-shifts/checks"
+roots = [
+  "SparseCorrelation", "SparseDual", "SparseSet", "SparseDivisors",
+  "SparseTriple", "SparseSquares", "SparseEnergy", "SparseWindow",
+  "SparsePrime", "SparseGate", "SparseApply", "SparseCyclic", "SparseModel"
+]

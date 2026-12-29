@@ -1,0 +1,183 @@
+
+\newpage
+\head{8}{An integer enclosure for the square constant}
+\label{num}
+
+For $d=2$ every odd prime has success probability $2/p$.
+We describe the independent calculation
+\texttt{checks/Median.py}. It has no role in the analytic
+proof of optimality. Let
+\[
+ z=20\,000\,001,\qquad s=z-1,\qquad
+ D=80\,000\,000,\qquad K=2^{59}.
+\]
+First keep $p\le z$. For an upper bound on the distribution
+function, replace each $D w_p$ by its floor. For a lower
+bound replace it by its floor plus one. The formula
+\[
+ \log r = 2\sum_{i=0}^{24}\frac{t^{2i+1}}{2i+1}+\mathcal R,
+ \quad t=\frac{r-1}{r+1},\qquad
+ 0<\mathcal R\le\frac{2t^{51}}{51(1-t^2)}\quad(r>1)
+\]
+verifies each floor using rational arithmetic. The script
+first tries the shorter bounds $2t$ and $2t/(1-t^2)$ with
+$t=1/(2p-3)$. It accepts only matching floors.
+
+At an integer index $i$, a new prime with integer weight $b$
+changes the cumulative probability $P(i)$ to
+\[
+                 P(i)+\frac{2}{p}\big(P(i-b)-P(i)\big).
+\]
+Start with probability one at nonnegative indices and zero
+at negative indices. Store the cumulative probabilities
+in units of $1/K$. Round the update upwards for the upper
+estimate and downwards for the lower. Since the expression
+is a convex combination, all accumulated errors point in
+the required direction. Every stored value is an integer
+in $[0,K]$. The signed numerator $2(B-A)$ for the increment,
+even after adding $p-1$ for upward rounding, fits in 64 bits.
+The final comparisons use unrestricted integers.
+
+\nextpage{The moving interval and the tail}
+
+Write $l=61\,119\,840$ and $r=61\,120\,000$.
+After processing $p$ retain indices through $r$ starting at
+$\max(0,l-\lfloor17D/(p-1)\rfloor)$. For an unknown earlier
+nonnegative index use the trivial upper and lower bounds one
+and zero. Negative indices are zero for both bounds. This
+step saves memory without requiring a probability estimate
+for the discarded part. Denote the resulting upper and lower
+arrays, divided by $K$, by $U$ and $V$.
+
+The omitted random log tail $T$ beyond $z$ is independent
+and nonnegative. Since $s w_p\le1$ there,
+\[
+ \log \EE e^{sT}\le \sum_{p>z}\frac2p(e^{s w_p}-1)
+ \le4s\sum_{p>z}\frac1{p(p-2)}\le 2s/z<2 .
+\]
+We used $e^x-1\le2x$ on $[0,1]$ and telescoped over all
+odd integers $>z$. Thus
+$\Prb(T>(j+2)/s)\le e^{-j}<(3/8)^j$
+for $j\ge1$. For $Y=\log Z_\nu$ it follows that
+\[
+ \sum_{j=1}^{40}\frac{5\cdot3^{j-1}}{8^j}
+         V\big(i-(j+2)D/s\big)
+ \ \le\ \Prb(Y\le i/D)\ \le\ U(i).                    \tag{23}
+\]
+On the left a missing entry is zero. Indeed, conditional
+on the rounded prefix, the coefficients for all thresholds
+through $j$ sum to $1-(3/8)^j$. This is a lower bound for
+the conditional probability whenever there is room for
+$(j+2)/s$ of tail. This argument uses the true rounded
+prefix law before applying the individual lower bounds,
+so needs no monotonicity of the approximations.
+
+\nextpage{Reproducible comparisons}
+
+The program processes $1\,270\,606$ odd primes. At the
+two indices
+\[
+                  i_-=61\,119\,893,\quad i_+=61\,119\,915
+\]
+the numerator of $U(i_-)$ over $K$ is
+$288230371980559339$, less than $K/2$.
+The numerator of the lower expression in (23) at $i_+$
+over $K\,8^{40}$ is
+\begin{center}
+{\small\ttfamily 383123888666663281558409562228370357208828617351495680}
+\end{center}
+and exceeds $K\,8^{40}/2$. Hence
+\[
+       i_-/D < \log M_2 < i_+/D .
+\]
+For the strict upper bound recall the absence of atoms
+proved in Section 7. Applying the same rational logarithm
+bounds at $214684358/10^8$ and $214684418/10^8$ establishes
+the last claim of Theorem~\ref{med}.
+
+A second implementation in \texttt{checks/Exact.py} uses
+only the standard Python library. It computes a probability
+mass function with a common exact denominator $\prod_{2<p\le z}p$.
+For $z=1001$ and $D=100\,000$ keep indices $0$ to $D$,
+since higher indices cannot return. Use the first 30 terms
+of (23). Upper and lower comparisons at indices 76374 and
+76738 give the coarser enclosure $2.146<M_2<2.155$.
+
+The same file checks 3,030 small integer comparisons for
+the triangular weight argument of Section 3, the finite
+moment bound and (15). These computations are diagnostics.
+The analytic results require neither individual primality
+tests at large centres nor empirical frequency estimates.
+
+\newpage
+\head{9}{What the finite verification covers}
+
+For a real vector $a$ on a finite abelian group put
+$E(a)=\sum_x a(x)^2$,
+$C_a(t)=\sum_x a(x)a(x+t)$ and
+$P(t)=\sum_x g(x)u(x+t)$. Suppose
+$\phi:\Z\to G$ is additive and injective on $[0,2J^2]$.
+For $J^2\le2^k$ the square calculation gives
+\begin{align*}
+ \left(\sum_{1\le j\le J}|P(\phi(j^2))|\right)^4
+ \le {}& E(g)^2E(u)\,J^2(1+2(k+1)^3)\\[-2pt]
+       &{}\cdot 2\sum_{0\le h\le 2J^2}|C_u(\phi(h))| .
+\end{align*}
+This is \texttt{SparseTransfer.sparse\_square} in
+\texttt{SparseWindow.lean}, with the map restricted to
+natural numbers. For the application the map doubles the
+input in a cyclic group long enough to separate \emph{signed}
+differences as well. The accompanying files give the formal
+hypothesis on $\phi$.
+
+The proof uses the fourth moment from Section 4. For the
+ordinary squares, a nonzero difference $a^2-b^2=t$ has
+multiplicity at most $\tau(|t|)$ by factoring into the
+difference and sum, and zero has multiplicity $J$.
+The sum of squared multiplicities is bounded by
+\[
+ J^2+2\sum_{t\le J^2}\tau(t)^2\le
+             J^2(1+2(k+1)^3).
+\]
+Here $\tau(t)^2\le\tau_4(t)$ and the harmonic sum through
+$2^k$ is at most $k+1$. Cauchy--Schwarz bounds each
+coefficient after the second differencing by this same
+sum of squares. The differences of two differences lie
+between $-2J^2$ and $2J^2$, which explains the last factor.
+The general finite lifting step is in
+\texttt{SparseCorrelation.lean}.
+
+\nextpage{From a finite error to a majority}
+
+Take $R_0=2(n+J^2)$ and the cyclic group of order $2R_0+1$.
+Use $g$ equal to the indicator of $2n-p$ for primes $p\le R_0$,
+and $u$ equal to the prime indicator through $R_0$ minus a
+model. The formal prime identity in \texttt{SparsePrime.lean}
+expresses the count minus the prediction at $n+j^2$ as
+$P(2j^2)$. Sums of two primes in range are at most $2R_0$,
+so no false congruence contributes. For the explicit model
+the formula is $\lambda_Q(x)/\log x$ for $2\le x\le R_0$
+and zero elsewhere.
+
+Suppose that the right side of the fourth moment inequality
+is strictly less than $(J D/4)^4$ for some $D\ge0$.
+On any set of at least $3J/4$ indices, a failure which
+requires absolute error at least $D$ can then occur fewer
+than $J/4$ times. This yields a strict majority. The files
+\texttt{SparseGate} through \texttt{SparseModel} implement
+one-sided tests, with the last file using $D=n/\log^3 n$.
+
+For $J^2$ in (6) with $d=2$, the analytic argument supplies
+the correlation saving for sufficiently large $Q$ of the
+form $\lfloor(\log n)^B\rfloor$ with fixed $B$.
+In this range $4J^2\le R_0$, so the displayed correlations
+in the cyclic group have no wrap around the support.
+Equation (8) gives arbitrarily many powers of the logarithm
+to cover the norms and the cubic factor with
+$k=\lfloor\log_2 J^2\rfloor+1$.
+
+Thirteen Lean modules have been recompiled and replayed.
+Their 31 axiom reports use only standard Lean axioms.
+They check finite inequalities and implications. Neither
+the prime correlation input nor the limiting distributions
+nor the numerical enclosure has been formalized.

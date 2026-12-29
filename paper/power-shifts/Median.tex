@@ -1,0 +1,197 @@
+
+\newpage
+\head{6}{A changing limiting distribution}
+
+We prove Theorem~\ref{med}. For odd primes put
+$w_p=\log((p-1)/(p-2))$ and $Y_r=\log Z_r$.
+The random series converges almost surely and in $L^1$
+since $0<w_p\le1/(p-2)$ and the expected tail past $y$
+is $O_d(1/y)$. If vectors $r^{(i)}$ converge coordinatewise
+to $r$, the corresponding $Y_{r^{(i)}}$ can be coupled to
+converge in $L^1$ to $Y_r$. Use the same independent uniform
+variables at each prime. On any finite prefix the variables
+eventually coincide, and the tail estimate is uniform.
+
+Call an index active if $r_p>0$. If the sum of the active
+weights diverges, every open interval in the positive half-line
+has positive probability. Skip a prefix until each weight
+is smaller than half the interval length. Add active weights
+until a sum lies strictly inside the interval. Require precisely
+these successes up to a sufficiently distant cutoff. This has
+positive probability because $r_p<p$. The remaining tail is
+smaller than the available margin with positive probability,
+independently. Thus two different medians are impossible.
+
+If the sum of active weights converges, suppose $a<b$ are
+two medians of $Y_r$. Then
+\[
+ \Prb(Y_r\le a)=\Prb(Y_r\ge b)=1/2,\qquad
+ \Prb(a<Y_r<b)=0.
+\]
+Stop when all remaining active weights sum to less than $b-a$.
+Conditional on each possible prefix, the support has diameter
+less than $b-a$. It must therefore lie almost surely on
+one side of the gap. But the probability of a union of
+prefix events has odd denominator, a contradiction.
+
+This argument allows atoms. It also gives continuity of the
+median in $r$. Under weak convergence to a law with unique
+median, take continuity points of its distribution function
+arbitrarily close on either side of the median. Their
+probabilities lie strictly on opposite sides of one half.
+
+\nextpage{From a residue calculation to the median}
+
+For fixed $y$ the Chinese remainder theorem gives the
+distribution of the truncated $\log F(n\pm j^d)$ exactly
+over each complete period $\prod_{2<p\le y}p$.
+Over the first $J$ indices the discrepancy in the probability
+of any event is at most that period divided by $J$.
+For $y<p\le J$ the proportion divisible by $p$ is at most
+$d/p+d/J\le 2d/p$. Each sample has at most
+$O(\log n/\log J)=O_{d,\eps}(1)$ prime factors greater than
+$J$. The omitted logarithmic weights therefore have empirical
+mean
+\[
+                     O_{d,\eps}(1/y+1/J).             \tag{19}
+\]
+
+On any subsequence on which $r(n)$ converges coordinatewise
+to $r$, this proves weak convergence of the empirical law
+of $F(n\pm j^d)$ to that of $Z_r$. One can first test bounded
+Lipschitz functions of the logarithm, then exponentiate.
+By (4), (5) and the asymptotic for $I(2n)$, the normalized
+counts in Theorem~\ref{med} have the same weak limit. The
+multiplicative normalization tends uniformly to one, and
+the factors $F$ are tight by (19).
+
+The empirical lower median therefore tends to $m(r)$.
+Every sequence of vectors $r(n)$ has a coordinatewise
+convergent subsequence by the diagonal argument. Continuity
+of $m$ proves the claimed uniform statement.
+
+For the two extremal limits, the coordinatewise bounds
+$r^-\le r(n)\le\nu$ give stochastic comparison using the
+same uniforms. On any finite list of odd primes take
+$\mp n\equiv1$ to realize all the maxima. To realize the
+minima choose a nonzero non-$d$th power when $\nu_p>1$,
+and any nonzero class otherwise. Letting the finite list
+grow and applying the Chinese remainder theorem proves both
+limits. For $d=2$ the least model is identically one.
+
+\nextpage{The model for a nonintegral power}
+
+For a fixed nonintegral $\theta>0$, take
+$n^{\sigma+\eps}\le J^\theta\le n^{1-\eps}$. In this case
+the empirical law of
+\[
+            \frac{R(n\pm\lfloor j^\theta\rfloor)}
+                       {4C_2 n/\log^2 n}
+\]
+always tends to the law with $r_p=1$ for every odd prime.
+In particular the median tends to $m(\mathbf 1)$.
+
+Here are the details for the arithmetic factors. For
+$1\le q\le(\log n)^3$ each residue class of
+$\lfloor j^\theta\rfloor\bmod q$ has frequency
+$1/q+O((\log n)^{-4})$ uniformly. Indeed the condition
+places the fractional part of $j^\theta/q$ in an interval
+of length $1/q$. For $1\le h\le(\log n)^6$ estimate the
+sums with phase $h j^\theta/q$ on dyadic intervals of
+scale $T$ down to $J/(\log n)^7$. Take an integer
+$k>\max(1,\theta)$ and use (18) with
+$U=hT^\theta/q$. Both $U^{-1}$ and $U/T^k$ are bounded by
+negative powers of $J$, uniformly on these intervals.
+The omitted initial segment costs $O((\log n)^{-7})$ in
+the normalized sums. The Erd\H os--Tur\'an discrepancy
+inequality \cite{kn} now gives the claim.
+
+For a fixed finite prefix apply this result to the product
+of its primes. For $y<p\le(\log n)^3$ apply it separately
+to each prime. The total mean logarithmic weight from this
+range is $O(1/y)+o(1)$. Above $(\log n)^3$ the weight in
+each sample is $O((\log n)^{-2})$, just by counting prime
+factors. The previous weak convergence argument and (4)
+prove the assertion.
+
+This last observation is for the actual integer parts.
+The arbitrary perturbations in Corollary~\ref{curve} can
+change the local divisibility probabilities.
+
+\newpage
+\head{7}{The endpoint of the comparison}
+
+We now prove Theorem~\ref{end}. Put
+\[
+ v=(\log L)^{11/10},\qquad \eta=L^{-D},\qquad
+ Y=Y_\nu,\qquad h=\log M_d.
+\]
+A typical centre misses many roots in the narrow range
+$[v,2v]$. For primes in this range with $p\equiv1\bmod d$,
+we have $\nu_p=d$. There are $\gg_d v/\log v$ such primes
+by the prime number theorem in fixed progressions.
+For $n$ uniform modulo their product the events
+$r_p(n)\le 1$ are independent, for each fixed sign.
+Each has probability at least $1-1/d\ge1/2$ by counting
+nonzero $d$th powers. Thus, outside
+\[
+ O_d\big(X\exp(-c_d v/\log v)+\exp(O(v))\big)
+                  \ll_{d,A} X L^{-A}
+\]
+centres, each sign has $\gg_d v/\log v$ such primes with
+$r_p(n)\le1$. Indeed apply the exponential lower tail bound
+to a complete period, allow one extra period by Chebyshev's
+bound on its length, then take the union over the signs.
+For the tail bound one may also apply Markov to
+$2^{-\#\{\text{successes}\}}$, of expectation at most
+$(3/4)^{\#\{\text{trials}\}}$.
+
+Fix such a centre and sign. Couple $Y_r$ to $Y$ by keeping
+each success independently with probability $r_p/\nu_p$.
+Call the primes just found deficient. At each deficient
+prime the conditional probability of deletion is at least
+one half. We shall prove
+\[
+                 \Prb(Y_r\le h-4\eta)\ge\tfrac12+v^{-3/2}.
+ \tag{20}
+\]
+The proof compares two events. The mass of $Y$ immediately
+below $h$ is small, and deletion at one deficient prime
+can take a positive mass from above $h$ to below $h-4\eta$.
+
+\nextpage{An upper bound on concentration}
+
+Put $q=(\log L)^3$ and $Z=L^{D/3}$.
+For an interval $\mathcal J$ of length at most $10\eta$,
+the translates $\mathcal J-w_p$ for $q\le p\le Z$ are
+disjoint for large $X$. In fact the derivative of
+$w(x)=\log((x-1)/(x-2))$ is $-1/((x-1)(x-2))$, so the
+separation is at least $Z^{-2}$. Independence gives
+\[
+ \Prb(Y\in\mathcal J,E_p=1)
+   =\frac{\nu_p}{p-\nu_p}
+                 \Prb(Y\in\mathcal J-w_p,E_p=0).
+\]
+Summing costs $O_d(1/q)$ by disjointness. The probability
+of no success at all in this range is at most
+\[
+ \prod_{q\le p\le Z}(1-\nu_p/p)
+           \ll_d(\log q/\log Z)^{\tau(d)}.
+\]
+Indeed $\nu_p=\sum_{e\mid d,\ e\mid p-1}\varphi(e)$ and
+$\sum_{p\le z,\ p\equiv1\bmod e}1/p
+ =(\log\log z)/\varphi(e)+O_e(1)$ by partial summation
+in the prime number theorem for fixed moduli. This computation
+also gives
+$\prod_{2<p\le z}(1-\nu_p/p)\asymp_d(\log z)^{-\tau(d)}$.
+
+Since $\tau(d)\ge2$, it follows that
+\[
+ \Prb(Y\le h-4\eta)
+ \ge \tfrac12-O_{d,D}\left((\log\log L/\log L)^2\right). \tag{21}
+\]
+In particular the largest model has no atoms and $h>0$.
+We will construct an event disjoint from $\{Y\le h-4\eta\}$
+on which $Y_r\le h-4\eta$, of probability at least
+$v^{-11/10-o(1)}$. The error in (21) is only
+$v^{-20/11+o(1)}$. These two estimates imply (20).

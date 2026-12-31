@@ -1,6 +1,6 @@
 # 三个平移的二次交叠上界
 
-lfalive · [预印本](paper.pdf) · [English](README.md) · [LaTeX 源码](paper.tex) · [证明与核验](checks/) · [引用信息](CITATION.cff) · [版本记录](../../VERSIONS.md#three-translates)
+lfalive · [预印本](https://github.com/lfalive/math-papers/blob/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates/paper.pdf) · [English](README.md) · [LaTeX 源码](paper.tex) · [证明与核验](checks/) · [引用信息](CITATION.cff) · [版本记录](../../VERSIONS.md#three-translates)
 
 初稿与首份公开预印本均为 2027 年 1 月 1 日，按北京时间记。本文未经同行评审。
 

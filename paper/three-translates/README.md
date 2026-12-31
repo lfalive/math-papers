@@ -1,6 +1,6 @@
 # Three translates with small quadratic overlap
 
-lfalive · [Preprint](paper.pdf) · [中文说明](README.zh.md) · [LaTeX](paper.tex) · [Proofs and checks](checks/) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#three-translates)
+lfalive · [Preprint](https://github.com/lfalive/math-papers/blob/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates/paper.pdf) · [中文说明](README.zh.md) · [LaTeX](paper.tex) · [Proofs and checks](checks/) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#three-translates)
 
 The first draft and first public preprint date to 1 January 2027 (UTC+08). This preprint has not been peer reviewed.
 

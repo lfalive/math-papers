@@ -615,9 +615,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [三个平移的二次交叠上界](paper/three-translates/README.zh.md)
 
-The first draft and the [first public preprint](paper/three-translates/paper.pdf) date to 1 January 2027.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates/paper.pdf) date to 1 January 2027.
 
-初稿与[首份公开预印本](paper/three-translates/paper.pdf)均为 2027 年 1 月 1 日。
+初稿与[首份公开预印本](https://github.com/lfalive/math-papers/blob/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates/paper.pdf)均为 2027 年 1 月 1 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates/paper.pdf) | 2027-01-01 | [01:23:08](https://github.com/lfalive/math-papers/commit/edee57acba370b5d304e80c2c3cb6d3f1dd99203) | 01:23:13 | Theorem 1 gives the sharp $T/2$ saving with three translates. Theorem 5 identifies the limiting cost under interval bounds. Lean verifies the discrete selection and the numbers in Corollary 6 from the two interval hypotheses. The cited arithmetic input uses Dirichlet GRH. The mass bound for cost 10 is open.<br>定理 1 用三个平移取得最优的 $T/2$ 节省。定理 5 确定区间限制下的极限费用。Lean 核验离散选取和推论 6 从两条区间假设推出的数值界。引用的算术输入使用狄利克雷广义黎曼猜想，费用 10 的质量条件仍待证。 |
+
+[Proofs · 证明](https://github.com/lfalive/math-papers/tree/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates) · [GitHub push 57790975169](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `36a243bdcddbec204267bc52a4c2bd4af21d974304ac2b665857c9536ee12062`
 
 <a id="prime-translates"></a>
 

@@ -1,6 +1,6 @@
 # Common prime summands for shifted Goldbach problems
 
-**lfalive** · Preprint v5, 1 January 2027 · [中文说明](README.zh.md) · [v5 PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+**lfalive** · Preprint v5, 1 January 2027 · [中文说明](README.zh.md) · [v5 PDF](https://github.com/lfalive/math-papers/blob/4753d0939246799bbc7def433f12b34e48846379/paper/common-summands/paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
 
 ## Prescribing the exact number of translations
 

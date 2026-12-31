@@ -1,6 +1,6 @@
 # 平移哥德巴赫表示中的共同素数加数
 
-**lfalive** · 2027 年 1 月 1 日第五版 · [English](README.md) · [v5 PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+**lfalive** · 2027 年 1 月 1 日第五版 · [English](README.md) · [v5 PDF](https://github.com/lfalive/math-papers/blob/4753d0939246799bbc7def433f12b34e48846379/paper/common-summands/paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
 
 ## 固定平移数时的最小代价
 

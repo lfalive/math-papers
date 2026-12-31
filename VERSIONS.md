@@ -116,14 +116,17 @@ The [bibliographic correction](paper/mex-triple/README.md) credits a prior proof
 
 [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md)
 
-First draft and first public preprint on 19 December 2026. The revision of 30 December 2026 introduces Sections 8–12. [Version 3](paper/twin-selections/paper.pdf) adds Sections 13–19, drafted and first released on 1 January 2027.
+First draft and first public preprint on 19 December 2026. The revision of 30 December 2026 introduces Sections 8–12. [Version 3](https://github.com/lfalive/math-papers/blob/f8294efe0f6271a56e44c76db9a6e3ecb0599d9f/paper/twin-selections/paper.pdf) adds Sections 13–19, drafted and first released on 1 January 2027.
 
 初稿与首次公开预印本为 2026 年 12 月 19 日。12 月 30 日修订新增第 8 至 12 节。第三版第 13 至 19 节于 2027 年 1 月 1 日成稿并首次公开。
 
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |
+| [Version 3](https://github.com/lfalive/math-papers/blob/f8294efe0f6271a56e44c76db9a6e3ecb0599d9f/paper/twin-selections/paper.pdf) | 2027-01-01 | [03:12:03](https://github.com/lfalive/math-papers/commit/f8294efe0f6271a56e44c76db9a6e3ecb0599d9f) | 03:12:06 | Sections 13–19. A sufficient threshold of 321,787 for fourteen restricted odd rows and 341,473 with joint Sidon for distinct large prescribed sums. External prime counts give simultaneous dissociation and Sidon for any fourteen even targets from $2^{34}$ to $2^{43}-2$.<br>第 13 至 19 节给出十四行受限正奇数表的充分数 321,787。不同大偶数为行和时，341,473 对还可同时满足联合 Sidon 条件。结合外部素数计数，覆盖 $2^{34}$ 至 $2^{43}-2$ 中任取的十四个不同偶数。 |
 | [Revision](https://github.com/lfalive/math-papers/blob/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections/paper.pdf) | 2026-12-30 | [06:50:37](https://github.com/lfalive/math-papers/commit/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d) | 06:50:39 | Sections 8–12 give one choice on every overlapping window, with each column separately dissociated, and apply the theorem to prime and rough semiprime pairs. Five new Lean modules cover finite implications.<br>第 8 至 12 节给出所有重叠窗口共用的选取，使两列分别具有互异子集和，并应用于素数与粗糙半素数分拆。新增五个 Lean 模块核验有限推论。 |
 | [First](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) | 2026-12-19 | [10:39:43](https://github.com/lfalive/math-papers/commit/95d1968fe03a5b2aac5c91d9090cbb3359562376) | 10:39:51 | For injective coordinate lists, $32s^5 2^s+1$ choices give distinct subset sums in both coordinates. The exponential base is sharp.<br>两坐标在各表内均单射时，$32s^5 2^s+1$ 项可使两列各自的子集和互异，指数底数最优。 |
+
+[Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/f8294efe0f6271a56e44c76db9a6e3ecb0599d9f/paper/twin-selections) · [GitHub push 57805389436](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `96eeb26e614d54113140a6f240f7a221eadc515a7739bf7e30cac4a35efd408a`
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections) · [GitHub push 57441514747](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `920183bbdd09f3ec0306b2f85ab95312076eea812e98c5eefffab8e068094d2b`
 

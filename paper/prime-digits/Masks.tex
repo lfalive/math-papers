@@ -1,0 +1,230 @@
+\newpage
+\head{21}{Prescribing a positive fraction}\label{positivefraction}
+
+Sections 21--29 are new in the second edition. They concern
+one representation at a time. Section 1 requires a coherent
+sequence across many different targets.
+
+Write $X=2^k$, $L=\log X$ and $I=[X/8,X/4)$. For an even
+$N\in[X,2X)$ consider the odd integers $p\in I$, and put
+$q=N-p$. A prescription fixes $s$ positions of $p$ from
+$1,\ldots,k-4$, each to an arbitrary zero or one. Its set $D$
+of candidates has size $X2^{-s-4}$. We also use $D$ for the
+indicator. Put
+\[
+ S_o(N)=\prod_{\ell>2}\left(1+
+      \frac{c_\ell(N)}{(\ell-1)^2}\right),
+ \qquad c_r(t)=\sum_{a\bmod r}^{*}e(at/r),
+\]
+with $\ell$ prime, $e(t)=\exp(2\pi it)$ and the star denoting
+unit residues, including $0$ for modulus one. Thus $S_o$
+is the odd part of $S(N,1)$ and is bounded below by a
+positive constant.
+
+\begin{thm}\label{fraction}
+Take $k$ sufficiently large and $s\le c k$, with
+$c=10^{-18}$. Each assertion is uniform in all positions
+and values.
+\begin{enumerate}
+\item For every such $N$, at least a constant times
+$|D|/L^2$ candidates are prime with $q$ squarefree,
+coprime to $N$, having at most two prime factors, all
+greater than $N^{27/160}$.
+\item Outside one set of size $O_A(XL^{-A})$ for every
+fixed $A>0$, the number with $p,q$ both prime is
+\[
+       (4+o(1)) S_o(N)|D|/L^2 .
+\]
+\end{enumerate}
+\end{thm}
+
+\nextpage{A smaller exceptional set}
+
+\begingroup
+\itshape
+\textbf{Theorem \ref{fraction}, continued.}
+\begin{enumerate}
+\setcounter{enumi}{2}
+\item Fix $0<\theta<1/4$ and put $E=\exp(L^\theta)$.
+Outside one set of size $O_\theta(X E^{-1/300})$, the
+number with $p,q$ both prime is
+\[
+  \gg_{\theta,\epsilon} E^{-\epsilon} S_o(N)|D|/L^2
+       \quad\text{for every fixed }\epsilon>0 .
+\]
+\end{enumerate}
+\endgroup
+
+In parts 2 and 3 the excluded targets can be chosen before
+the prescription is given. The two parts use different
+excluded sets. The tiny value of $c$ records a positive
+proportion in a limiting theorem. We give no effective
+starting point. Theorem~\ref{scattered} retains a stronger
+exception estimate for fewer positions.
+
+\begin{cor}\label{adaptive}
+Take $r=\lfloor c k\rfloor$. A deterministic test may
+adaptively read at most $r/16$ bits of $p$ or $q$, in any
+order. Let $\nu$ be uniform on all $X/16$ odd $p\in I$,
+with $q=N-p$. If the event $D'$ of acceptance has
+$\nu(D')\ge2^{-r/4}$, all three assertions hold with
+the count taken over $D'$, $|D|$ replaced by
+$(X/16)\nu(D')$ and the same exceptional sets. All such tests are allowed simultaneously.
+\end{cor}
+
+For instance, prescribe values at $s\le r/16$ distinct
+positions in $1,\ldots,k-4$, choosing either summand
+at each position. Then $\nu(D')=2^{-s}$. Given all lower
+bits, either prescription fixes exactly one value of
+the current bit of $p$. Reading both bits at one position
+may instead force an empty event.
+
+\nextpage{Relation to earlier work and outline}
+
+Bourgain \cite{bourgain} prescribes a positive proportion
+of arbitrary binary positions in one prime. His Fourier
+estimates for digit sets motivate the sampling argument
+below. Here we constrain a second integer by the exact sum.
+Cumberbatch \cite{cumberbatch} places digit restrictions
+on the target. Leng and Sawhney \cite{leng} treat three
+primes each missing a digit in a sufficiently large base.
+The low consecutive positions of one summand also arise
+in the restricted sums considered by Anderson
+\cite{anderson}.
+
+Grimmelt and Ter\"av\"ainen \cite{gt} study sums of two
+Chen primes and give a Fourier approximation to primes
+with a rough-number model and a correction. In our first
+assertion the rough number is the complement of one prime.
+In the other assertions we retain the primitive characters
+of a projected prime weight and pair their odd parts on
+the prescribed bits. We use no distribution estimate for
+digit-restricted primes as an input.
+
+Here is why the two exceptional sets differ. A character
+pair with a large joint conductor usually contributes very
+little. To obtain an asymptotic formula we average the
+error over targets and discard the targets on which it is
+large. To discard fewer targets, we keep a possible real
+zero in each factor. A short inclusion-exclusion weight
+allows us to use positivity before comparing the main
+term with the remaining error.
+
+The all-target assertion uses the signed sieve from
+Section 4 with a separate truncation for small primes.
+A common kernel for both arguments keeps the odd
+denominators apart from the prescribed low bits. Section 28
+handles the extra bits needed to determine a borrow when
+reading the complement.
+
+\newpage
+\head{22}{Sampling binary prescriptions}
+
+For the remainder of the paper put
+\[
+ \kappa=10^{-8},\quad \rho=10^{-14},\quad M=4X,\quad
+ B=2^{\lfloor \kappa k\rfloor},\quad V=B^{16},\quad
+ H=X/B^{44}.
+\]
+On $\Z/M\Z$ take normalized counting measure for norms,
+convolution and Fourier transformation, with
+$\widehat f(h)=M^{-1}\sum_t f(t)e(-ht/M)$. Use counting
+measure on the frequency side.
+
+In a block of $u$ binary positions numbered from zero,
+suppose $s'$ positions are fixed. The absolute exponential
+average over the block is
+\[
+ P(\xi)=\prod_{j\ {\rm free}}|\cos(\pi 2^j\xi)|.
+\]
+For points $\xi$ on the circle with mutual distance at
+least $2^{-u}$,
+\[
+ \sum_\xi P(\xi)
+ \le \big(16(1+u/(s'+1))\big)^{s'+1}.                    \tag{20}
+\]
+Split the free positions at the fixed ones into $s'+1$
+runs, allowing empty runs. A run of length $l$ starting at
+$j$ contributes at most
+\[
+  \min(1,2^{-l}/(2\dist{2^j\xi})),
+\]
+with value one at zero, by a geometric sum. Partition the
+circle into half-open cells of length $2^{-u}$, with at
+most one sample in each. The first $u$ binary fractional
+digits specify a cell. The $l$ digits of a run place
+$\{2^j\xi\}$ in one of $2^l$ equal intervals. Summing the
+suprema there costs at most $2+1+l\log 2$, by the two end
+intervals and a harmonic sum.
+
+\nextpage{A block away from both ends}
+
+The word of length $u$ ranges over all digit patterns in
+summing the cell bounds. Thus multiply the run costs and
+pay two per separating digit. The arithmetic-geometric
+mean inequality gives (20).
+
+On all $k+2$ positions, the unit bit and five top bits
+are fixed in addition to the $s$ positions. Apply (20)
+at the points $h/M$. Since $\widehat D$ includes a
+factor $|D|/M$, for all large $k$ we have
+\[
+ \|\widehat D\|_1,\quad
+ 2^s,\quad
+ \sum_{j\le ck}\binom{k}{j}2^j
+ \ \le X^{\rho/8}.                                      \tag{21}
+\]
+Indeed $x\log_2(16(1+1/x))$ increases for $x>0$ and at
+$c$ is below $10^{-15}$. The corresponding upper
+exponent for the last sum is $c\log_2(2e/c)$, also
+below $10^{-15}$, by $\binom{k}{j}\le(ek/j)^j$.
+
+Split $I$ into cells of length $H$ starting at multiples
+of $H$ and fix an odd class modulo $B$ in one such cell.
+Let $\mathcal D$ be its nonempty intersection with $D$,
+and write
+\[
+ A_{\mathcal D}(\xi)=
+     |\mathbb E_{y\in\mathcal D}e(y\xi)|.
+\]
+The remaining free bits are independent. For
+$1\le R\le 2B^2$,
+\[
+ \sum_{\substack{R\le r'<2R\\ r'\ {\rm odd}}}
+   \sum_{a\bmod r'}^* A_{\mathcal D}(a/r')
+       \ll R^{1/8}.                                     \tag{22}
+\]
+The implied constant is independent of the cell, the
+congruence class and the prescribed bits.
+
+\nextpage{Odd denominators}
+
+To prove (22) take $u=2\lceil\log_2 R\rceil+4$ consecutive
+positions in $[k/4,3k/4]$ containing at most $4cu$ fixed
+bits. Indeed the high cell and low class leave this entire
+range unaffected. Disjoint blocks cover at least $k/4$
+positions for large $k$, and some block has the required
+density.
+
+Discard the factors outside this block. For a block
+starting at $j$, the points $2^j a/r'\bmod1$ are still
+distinct, since every denominator is odd. Their separation
+is at least $1/(4R^2)$. Apply (20) and use
+\[
+  4c\log_2(16(1+1/(4c)))<1/16,\qquad
+  u=2\log_2 R+O(1).
+\]
+This gives (22) for all sufficiently large $R$. Bounded
+$R$ contributes at most an absolute constant.
+
+We shall also use
+\[
+    \max_{(a,r')=1} A_{\mathcal D}(a/r')
+             \ll_{r'} \exp(-c_{r'} k)
+      \qquad(r'>1\text{ fixed and odd}),                \tag{23}
+\]
+where $c_{r'}>0$. Each free bit has cosine factor at
+most $\cos(\pi/r')$ in modulus, and a positive proportion
+of the bits are free. This estimate only needs to hold
+for fixed denominators. Bound (22) will make the rest of
+each relevant sum absolutely small.

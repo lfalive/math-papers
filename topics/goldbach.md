@@ -38,9 +38,9 @@ For almost every even $n$ of size $X$, [Theorem 1](../paper/prime-patterns/paper
 
 ### [Congruent digits in Goldbach representations and rough Chen pairs in moving intervals](../paper/prime-digits/README.md)
 
-[Theorem 1](../paper/prime-digits/paper.pdf#page=2) selects one sequence of representations in which the last $76j$ binary or ternary digits of the index determine the last $j$ digits of both endpoints in the same base. The first endpoint is prime. The second can be a rough semiprime on exceptional rows. [Theorems 3–6](../paper/prime-digits/paper.pdf#page=4) count Chen pairs in moving intervals and progressions. [Theorem 9](../paper/prime-digits/paper.pdf#page=44) treats binary digits at arbitrary positions.
+[Theorem 1](../paper/prime-digits/paper.pdf#page=2) selects one sequence of representations in which the last $76j$ binary or ternary digits of the index determine the last $j$ digits of both endpoints in the same base. The first endpoint is prime. The second can be a rough semiprime on exceptional rows. [Theorems 3–6](../paper/prime-digits/paper.pdf#page=4) count Chen pairs in moving intervals and progressions. [Theorem 10](../paper/prime-digits/paper.pdf#page=58) allows a positive fraction of arbitrary binary positions of one summand to be prescribed, with a uniform asymptotic for two primes outside one small exceptional set. [Corollary 11](../paper/prime-digits/paper.pdf#page=59) permits adaptive tests on both summands.
 
-[PDF](../paper/prime-digits/paper.pdf) (59 pages) · [LaTeX](../paper/prime-digits/paper.tex) · [Lean and checks](../paper/prime-digits/checks/) · [History](../VERSIONS.md#prime-digits)
+[PDF](../paper/prime-digits/paper.pdf) (95 pages) · [LaTeX](../paper/prime-digits/paper.tex) · [Lean and checks](../paper/prime-digits/checks/) · [History](../VERSIONS.md#prime-digits)
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](../paper/power-shifts/README.md)
 
@@ -150,9 +150,9 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 ### [哥德巴赫分拆的同余位数与移动短区间内的粗糙陈氏分拆](../paper/prime-digits/README.zh.md)
 
-[定理 1](../paper/prime-digits/paper.pdf#page=2)对所有充分大的行号同时选取分拆，二进制或三进制下行号的末 $76j$ 位能确定两个加数各自的末 $j$ 位。第一项始终为素数，第二项在少量例外行允许取粗糙半素数。[定理 3–6](../paper/prime-digits/paper.pdf#page=4)估计指定同余类和移动短区间中的陈氏分拆数。[定理 9](../paper/prime-digits/paper.pdf#page=44)允许任意指定若干个二进位。
+[定理 1](../paper/prime-digits/paper.pdf#page=2)对所有充分大的行号同时选取分拆，二进制或三进制下行号的末 $76j$ 位能确定两个加数各自的末 $j$ 位。第一项始终为素数，第二项在少量例外行允许取粗糙半素数。[定理 3–6](../paper/prime-digits/paper.pdf#page=4)估计指定同余类和移动短区间中的陈氏分拆数。[定理 10](../paper/prime-digits/paper.pdf#page=58)允许任选第一项固定正比例的二进位并赋值，在同一小例外集外给出两项均素的统一渐近式。[推论 11](../paper/prime-digits/paper.pdf#page=59)允许根据已读结果选择下一次读哪个加数的哪一位。
 
-[PDF](../paper/prime-digits/paper.pdf) (59 页) · [源码](../paper/prime-digits/paper.tex) · [Lean 与复核](../paper/prime-digits/checks/) · [版本](../VERSIONS.md#prime-digits)
+[PDF](../paper/prime-digits/paper.pdf) (95 页) · [源码](../paper/prime-digits/paper.tex) · [Lean 与复核](../paper/prime-digits/checks/) · [版本](../VERSIONS.md#prime-digits)
 
 ### [稀疏平移上的哥德巴赫渐近公式与幂次中位数的最优界](../paper/power-shifts/README.zh.md)
 

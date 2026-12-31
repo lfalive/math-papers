@@ -1,0 +1,40 @@
+\newpage
+\head{29}{Checks added in the second edition}\label{addedchecks}
+
+The numeric inequalities for the sieve in part 1 of
+Theorem~\ref{fraction} use the existing last line of
+Theorem~\ref{power} and the calculation in Section 20.
+All the power savings for the new bounds are proved
+in the text.
+
+The independent integer and rational tests in
+\texttt{checks/digits.py} cover the following finite
+instances.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Calculation & Cases\\
+\midrule
+Conductor identity (33) & 69,699\\
+Local translations, roots and frequencies & 151,779\\
+Positive truncation coefficients & 36,855\\
+Centres and congruence projection & 146\\
+Reading distinct positions on either side & 161,920\\
+\bottomrule
+\end{tabular}
+\end{center}
+These include nonunit inputs to (33), all odd
+moduli below 80 there, primes $3,5,7$ with exponents
+$2,3,4$ in translation checks, and all distinct sets
+of one to three positions in the reading example for
+$7\le k\le10$. The projection uses small sample
+parameters in place of the asymptotic scales.
+
+The two new Lean modules are \texttt{BorrowTree} and
+\texttt{BorrowTail}. They prove the first-difference
+comparison, the scan and moment bounds for abstract
+trees, the depth tail and a sufficient condition for
+retaining half the mass. They add seven axiom reports
+to the checks in Section 20. Translating a query to a
+tree, interpreting its leaves, and proving the arithmetic
+estimates and theorems remain paper arguments.

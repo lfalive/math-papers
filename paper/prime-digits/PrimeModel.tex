@@ -1,0 +1,345 @@
+\newpage
+\head{25}{A model for the two prime variables}
+
+Let $P(t)=\indicator_{\mathbb P}(t)\log t$ on
+$[X/16,5X/2]$, zero elsewhere on the period $M$.
+The ranges of $y$ and $N-y$ for $y\in D$ lie within
+this support interval at distances $\gg X$ from either
+boundary. At frequencies satisfying (24), approximate
+$\alpha$ by a reduced rational with denominator
+$v\le\lceil M/B^{1/3}\rceil$ and
+$\dist{v\alpha}\le B^{1/3}/M$ by Dirichlet's theorem.
+Then $v>B^{1/3}$. The prime exponential sum estimate
+\cite[Theorem 23.8]{koukbook} and prime power removal give
+\[
+   |\widehat P(h)|
+   \ll L^{O(1)}(v^{-1/2}+X^{-1/5}+\sqrt{v/X})
+   \le X^{-\rho}.
+\]
+Hence (25) applies.
+
+As $m$ is real and even, $P_0$ is real.
+Also $\|P_0\|_2\le\|P\|_2\ll L$. By Parseval and
+(21), (25),
+\[
+ \|(PD)*P-(P_0D)*P_0\|_2\ll L X^{-7\rho/8}.
+\]
+For the first replacement bound the Fourier supremum
+of $(P-P_0)D$ by convolution. For the second use that
+of $P-P_0$ and the mean square of $P_0D$. Squaring
+and adding over the prescriptions in (21), outside
+$O(X^{1-\rho/2})$ targets we have simultaneously
+\[
+ |((PD)*P)(N)-((P_0D)*P_0)(N)|\le X^{-\rho/2}.           \tag{31}
+\]
+In the true count $N-y$ does not wrap around the period.
+
+\nextpage{Expanding by primitive conductor}
+
+Use $t_0=y_0$ for $t=y$ in a nonempty $\mathcal D$,
+where $y_0$ is its left cell endpoint. For $t=N-y$ use
+$t_0=N-y_0$. Thus there is no extra cut of the free
+bits. The two classes modulo $B$ are $u$ and $N-u$,
+both odd.
+
+Sum over primitive characters $\chi=\chi_2\chi_o$ of
+conductor $2^\nu f$, with $2^\nu\mid B$ and $f\le B$
+odd. Subscripts denote the two coprime components.
+Allow the principal primitive character of conductor
+one, and define
+\begin{align*}
+ C_\chi(t_0)&=\frac1M\sum_x P(x)
+          K_V((x-t_0)/M)\overline{\chi(x)},\\
+ R_U(t,f)&=\sum_{\substack{d\le U\\(d,2f)=1}}
+           \frac{\mu(d)c_d(t)}{\varphi(d)}.
+\end{align*}
+Formula (26) gives
+\begin{align*}
+ P_0(t)={}&2\sum_\chi C_\chi(t_0)\chi_2(t)
+          \frac f{\varphi(f)}\chi_o(t)R_{B/f}(t,f)
+              +O(B^{-9}).                                \tag{32}
+\end{align*}
+Indeed the prime $x$ in (26) is a unit at every
+modulus involved. Expanding its class modulo $B$
+costs $B/\varphi(B)=2$, summing all characters
+there by their primitive conductors.
+
+For the odd part first sum over numerators to get
+$c_{r'}(t-x)$. For any unit $x\bmod r'$ one has
+\[
+ c_{r'}(t-x)=
+  \sum_{\substack{fd=r'\\(f,d)=1}}
+ \frac{f\mu(d)c_d(t)}{\varphi(f)\varphi(d)}
+        \sum_{\xi\bmod f}^{*}\xi(t)\overline{\xi(x)},    \tag{33}
+\]
+where the inner sum is over primitive characters.
+
+\nextpage{At a prime power}
+
+For nonunit $t\bmod f$ the inner sum is zero.
+Otherwise by inversion on conductors it is
+\[
+  \sum_{j\mid(f,t-x)}\mu(f/j)\varphi(j).
+\]
+Both sides of (33) are multiplicative in $r'$.
+At $r'=\ell^h$ with $h\ge2$ only $f=r'$ contributes.
+For a unit $t$ the result is
+$\ell^h\indicator_{\ell^h\mid t-x}
+-\ell^{h-1}\indicator_{\ell^{h-1}\mid t-x}$,
+also zero at nonunits since $x$ is a unit. At $\ell$
+the extra term $-c_\ell(t)/(\ell-1)$ from $f=1$
+gives the identity at all $t$. This proves (33) and
+then (32) by summation.
+
+For $0<t<M$ we have
+\[
+ |R_U(t,f)|\le 2^{\omega(t)}
+       \prod_{2<\ell\le U}(1+1/(\ell-1))\le X^{o(1)}
+       \qquad (U\le B).
+\]
+Here $\omega$ counts distinct prime factors. There
+are nonnegative $W_\chi$ independent of $t_0,N,D$
+such that
+\begin{align*}
+ |C_\chi(t_0)|&\le W_\chi,\qquad
+ \sum_\chi W_\chi\ll L^{O(1)},\\
+ \sum_{\substack{\chi\ne1\\f\le L^A}}W_\chi
+        &\ll_{A,J}L^{-J} \quad(A,J>0),\qquad
+ C_1(t_0)=1+o(1).                                       \tag{34}
+\end{align*}
+In particular the expanded part of (32) is bounded by
+$X^{o(1)}$, so the errors in expanding the product at
+$y,N-y$ cost $O(B^{-8})$ pointwise.
+
+\nextpage{A bound independent of the centre}
+
+To prove (34), use (11) for the conjugate characters,
+with conductor bound $B^2\le X^{.00000002}$, height
+$T=X^{.025}$ and prime variable of size $\asymp X$.
+Apply partial summation against $K_V((x-t_0)/M)$.
+The variation $O(V^2)$ suffices in the truncation and
+prime power errors. After division by $M$ they cost
+$O(X^{-.024})$ per character. In the zero integrals
+use instead the nonnegative kernel and its integral
+one over a full period after normalization. Each
+zero of real part $\beta$ costs $O(X^{\beta-1})$.
+The principal integral is $1+O(1/V)$ by the distance
+to both boundaries.
+
+Thus we may take $W_\chi$ a sufficiently large constant
+times
+\[
+ \indicator_{\chi=1}+X^{-.024}+
+ \sum_{\substack{\beta+i\gamma\ \text{a zero}\\|\gamma|\le T}}
+                     X^{\beta-1}
+\]
+with nontrivial zeros counted with multiplicity.
+The calculation of Section 9 with density exponent
+three gives the total bound, since
+$3(.00000004+.025)<1$. For $f\le L^A$ the radical is
+at most $2L^A$. The zero-free estimates of Section 9
+give any logarithmic saving except possibly for one
+real character of conductor at most $8L^A$. For this
+character Siegel's theorem, with exponent less than
+$1/(2A)$, gives the saving. The zeta zeros meet the
+same saving. This proves (34).
+
+We shall also need the bound for $f\le E$, with $E$
+as in part 3. Apart from the principal integral and
+one possible real zero, the total errors are
+$O_{\theta,J}(E^{-J})$ for every $J>0$. Indeed
+$L^{1/4}(\log L)^{-3/4}$ dominates $\log E$.
+Use Landau--Page at conductor bound $8E$ for the
+remaining real exceptions as in Section 9.
+
+\newpage
+\head{26}{Pairing the odd conductors}
+
+Let $\xi,\eta$ be primitive of odd conductors $f,g$,
+allowing one or both to be one. Put $F=[f,g]$. At
+every frequency and for any $\lambda>0$,
+\[
+ \left|\frac1F\sum_{y\bmod F}
+       \xi(y)\eta(N-y)e(ay/F)\right|
+  \ll_\lambda F^{-1/6+\lambda}(F,N)^{1/2}.               \tag{35}
+\]
+We give the details at a prime power $\ell^h\parallel F$.
+If only one conductor contains $\ell$, the primitive
+Gauss sum bound gives $\ell^{-h/2}$ after normalization.
+Otherwise let $\xi',\eta'$ denote the two local
+characters at their respective conductors.
+
+For $h=1$ and $\ell\mid N$ use the trivial bound.
+For $\ell\nmid N$ put $b(y)=\xi'(y)\eta'(N-y)$.
+The square of each Fourier coefficient in modulus is
+at most
+\[
+  \mathbb E_v\left|\mathbb E_y
+           b(y+v)\overline{b(y)}\right|.
+\]
+Except for $v=0,\pm N$ the four linear factors have
+distinct roots. Express both characters and their
+inverses in terms of a generator of the character
+group, with exponents between $1$ and $\ell-2$.
+The resulting polynomial has four distinct roots and
+is not a constant times an $(\ell-1)$st power.
+Weil's character sum bound \cite[Theorem 1.5]{chang}
+gives $O(\ell^{-1/2})$ for the inner average. The
+three exceptions cost $O(1/\ell)$ in total. Thus
+the Fourier coefficient is $O(\ell^{-1/4})$.
+
+\nextpage{Higher prime powers}
+
+Suppose $h\ge2$ and put $j=\lfloor h/2\rfloor$. Restrict
+to units $y,N-y$ and average the translation
+$y\mapsto y+\ell^{h-j}v$ over $v\bmod\ell^j$.
+It multiplies the summand by
+\[
+ e\left(\frac{v}{\ell^j}
+      \left(\frac{A}{y}-\frac{C}{N-y}+a'\right)\right)
+\]
+with local frequency $a'$. Indeed $w\mapsto1+\ell^{h-j}w$
+is a homomorphism on the additive group modulo $\ell^j$
+into the units modulo $\ell^h$. At least one of $A,C$
+is a unit since one character has conductor $\ell^h$
+and is nontrivial on the last layer. Only solutions to
+\[
+ AN+(-A-C+a'N)y-a'y^2\equiv0\pmod{\ell^j}
+\]
+survive. The common valuation of the coefficients is
+at most $v_\ell(N)$ when $A$ is a unit. Otherwise
+$C$ is a unit and one of the last two coefficients
+is a unit.
+
+A primitive quadratic or linear congruence modulo
+$\ell^w$ has at most $2\ell^{w/2}$ roots. With unit
+leading quadratic coefficient complete the square.
+A zero square has $\ell^{\lfloor w/2\rfloor}$ roots.
+For a nonzero square remove an even valuation $2d<w$,
+giving at most two unit roots and $\ell^d$ lifts each.
+If the quadratic coefficient is a nonunit, a unit
+linear coefficient gives unique lifting and otherwise
+there is no root. Thus the local average is bounded by
+\[
+  2\ell^{-j/2+\min(v_\ell(N),j)/2}
+       \le2\ell^{-h/6}(\ell^h,N)^{1/2},
+\]
+also by the trivial bound when all coefficients
+vanish. Multiplication proves (35).
+
+\nextpage{The additional Ramanujan factors}
+
+In the product of (32) for $\chi,\psi$ with odd
+conductors $f,g$, temporarily omit $4C_\chi C_\psi$
+and their constant 2-parts. Expand $R_{B/f}$ and
+$R_{B/g}$ using squarefree indices. Each prime in one
+of them contributes $-c_\ell(y)/(\ell-1)$ or
+$-c_\ell(N-y)/(\ell-1)$. Each such local factor
+has Fourier coefficients of absolute sum one.
+
+For a fixed reduced frequency, write the denominator
+as $dh'$ with $d$ a divisor of $F$
+and $(h',F)=1$. It is at most $B^2$ since each original
+denominator divides the product of two moduli at most
+$B$ each. Expand locally within each pair of Ramanujan
+terms and fix the resulting frequency before taking
+absolute values. The local frequencies are unique by
+the Chinese remainder theorem.
+
+At $\ell\mid F$ at most one Ramanujan factor can
+occur. Its convolution preserves the bound (35)
+locally, and summing over its presence costs at most
+$2^{\omega(F)}$. At $\ell\nmid F$ a zero frequency
+requires either no factor or two factors. In the
+latter case its coefficient is $c_\ell(N)/(\ell-1)^2$.
+The product of the sums of these absolute values is
+$O(S_o(N))$. Replacing a negative local correction
+by its absolute value changes the factor by
+$1+O(\ell^{-2})$.
+
+A specified nonzero frequency at $\ell\nmid F$
+costs at most $1/(\ell-1)$ from each single occurrence
+and $(\ell-2)/(\ell-1)^2$ from a double occurrence.
+The total is at most $3/(\ell-1)$. These are upper
+bounds by positive sums, so dropping the original
+divisor cutoffs when bounding the coefficients
+is legitimate.
+
+\nextpage{Summing by frequency}
+
+Including $f/\varphi(f),g/\varphi(g)$, the resulting
+sum of coefficient moduli is therefore
+\[
+ \ll_\lambda S_o(N) F^{-1/6+\lambda}
+       (F,N)^{1/2} (h')^{-1+\lambda}.
+\]
+This uses the elementary divisor bounds with
+sufficiently small exponents. For each $d\mid F$
+and $R\le h'<2R$, the sum of the corresponding
+$A_{\mathcal D}$ is $O((dR)^{1/8})$ by (22).
+Sum over dyadic $R$, and then use
+$\sum_{d\mid F}d^{1/8}\le\tau(F)F^{1/8}$.
+Since $1/6-1/8=1/24>1/32$, the average contribution
+of the character pair with all factors restored is
+bounded in modulus by
+\[
+       \ll S_o(N) W_\chi W_\psi F^{-1/32}(F,N)^{1/2}.    \tag{36}
+\]
+
+The pair of principal characters has zero-frequency
+coefficient, before multiplying by $4C_1 C_1$,
+\[
+ \sum_{\substack{m\le B\\m\ {\rm odd}}}
+       \frac{\mu(m)^2 c_m(N)}{\varphi(m)^2}
+               = S_o(N)+o(1)
+\]
+uniformly. For the absolute tail split $m=m_1m_2$ with
+$m_1\mid N$, $(m_2,N)=1$. The part $m_1>\sqrt B$ costs
+$B^{-1/2}X^{o(1)}$ by the divisor bound. For
+$m_2>\sqrt B$ use
+$\sum_{m_2>\sqrt B}\varphi(m_2)^{-2}\ll B^{-1/2+o(1)}$.
+The remaining factors cost at most $X^{o(1)}$.
+
+The nonzero frequencies give $o(S_o(N))$ by the
+preceding dyadic estimate at $F=1$ and (23), first
+cutting off an absolutely small tail. Consequently
+\[
+ \mathbb E_{y\in\mathcal D} R_B(y,1)R_B(N-y,1)
+                 =(1+o(1)) S_o(N).                       \tag{37}
+\]
+
+\nextpage{One exceptional set for all prescriptions}
+
+Form the sum
+\[
+ Z(N)=\sum_{\chi,\psi\ {\rm not\ both\ principal}}
+         W_\chi W_\psi F^{-1/32}(F,N)^{1/2}.
+\]
+This quantity is independent of the cell, the low class
+and all prescribed bits. For $F\le B^2$,
+\[
+ \frac1X\sum_{X\le N<2X}(F,N)^{1/2}
+     \le 2\sum_{d\mid F}d^{-1/2}\ll F^{1/64}.
+\]
+It follows that the average of $Z$ is $O_A(L^{-A})$
+for every $A>0$. Indeed at $F>L^J$ use the total
+bound in (34) and take $J$ sufficiently large. At
+$F\le L^J$ at least one nonprincipal character has
+odd conductor at most $L^J$, so use the last sum
+in (34).
+
+Discard the targets where $Z(N)>1/L$ and the exceptional
+set of (31). This union is still $O_A(XL^{-A})$ for
+every $A$, with the same set for all $A$. For any
+remaining even $N$, (32), (34), (36) and (37) give
+\[
+ \mathbb E_{y\in\mathcal D}P_0(y)P_0(N-y)
+                =(4+o(1)) S_o(N)
+\]
+uniformly. Recombine the cells and classes to obtain
+\[
+ M((P_0D)*P_0)(N)=(4+o(1))S_o(N)|D|.
+\]
+The error in (31) is negligible after (21). Both prime
+logarithms equal $L+O(1)$ on the support in question.
+This proves part 2 of Theorem~\ref{fraction}.

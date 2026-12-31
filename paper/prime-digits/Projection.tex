@@ -1,0 +1,436 @@
+\newpage
+\head{23}{Projecting onto small odd denominators}
+
+We use a Fourier multiplier $m$ consisting of disjoint
+triangular weights. For $r'\le B$ odd, $a\bmod r'$ a
+unit and $0\le b<B$, centre one weight at
+\[
+  \left\lfloor M a/r'\right\rceil+bM/B \pmod M.
+\]
+Here $\lfloor\cdot\rceil$ means nearest integer. Each
+weight at offset $h$ in least absolute residues is
+$(1-|h|/V)_+$. The centres are separated by at least
+$M/B^3-1>2V$. Before rounding, two fractional centres
+have difference with denominator dividing $B r'_1 r'_2$,
+and their odd and power-of-two components are uniquely
+determined. Thus $0\le m\le1$ and $m(-h)=m(h)$.
+
+For any weight $F$ define $F_0=(m\widehat F)^\vee$.
+If $|\widehat F|\le X^{-\rho}$ at every frequency
+$\alpha=h/M$ satisfying
+\[
+ \dist{v\alpha}>B^{1/3}/M
+      \qquad(1\le v\le B^{1/3}),                         \tag{24}
+\]
+and $\|F\|_\infty\le X^{o(1)}$, then
+\[
+       \|\widehat{F-F_0}\|_\infty\le X^{-\rho}.          \tag{25}
+\]
+Indeed when (24) fails there is a rational with
+denominator at most $B^{1/3}$ within $B^{1/3}/M$ of
+$\alpha$. Its power-of-two denominator divides $B$,
+so $1-m(h)\le(B^{1/3}+1)/V$. The resulting error is
+smaller than $X^{-\rho}$.
+
+\nextpage{Freezing a centre}
+
+Take $F$ supported on $[X/16,5X/2]$, with the preceding
+supremum bound. For $X/8\le t\le15X/8$ and $|t-t_0|\le H$,
+\begin{align*}
+ F_0(t)&=\frac B M\sum_{\substack{r'\le B\\r'\ {\rm odd}}}
+  \sum_{a\bmod r'}^* e(at/r')\\
+ &\quad\times
+ \sum_{x\equiv t\bmod B} F(x)e(-ax/r')
+                 K_V((x-t_0)/M)+O(B^{-9}),               \tag{26}\\
+ K_V(z)&=V^{-1}\left|\sum_{j=0}^{V-1}e(jz)\right|^2.
+\end{align*}
+One may further replace $x$ inside the kernel by any
+$x_0$ at distance at most $H$ from $x$. This includes
+replacing all $x$ in a cell by its left endpoint.
+
+Fourier inversion and summation over $b$ give the formula
+with $t_0=t$ and the additional factor
+$e((\lfloor Ma/r'\rceil/M-a/r')(t-x))$ in the inner sum.
+On this support $|t-x|/M$ is bounded by a constant times
+the corresponding circle distance. Since
+$K_V(z)\ll V/(1+V\dist z)^2$, dropping the extra factor
+costs per fraction, including $B/M$, at most
+\[
+ X^{o(1)}\big(L/V+B/M\big).
+\]
+Indeed the grid has spacing $B/M$. On distances at
+most $1/V$ bound the kernel times distance by a constant.
+On each dyadic shell of radius $w>1/V$ use $O(1/(Vw))$
+and $O(1+wM/B)$ grid points. Finally
+$|K'_V|\ll V^2$, so both replacements in the kernel
+cost $O(X^{o(1)}V^2 H/M)$ per fraction. Summing over
+at most $B^2$ fractions proves (26).
+
+\newpage
+\head{24}{A separate sieve for the small primes}
+
+Use Section 4 with $a_0=27/160$ in place of $a$,
+$b_0=.233$ in place of $b$ and
+$D_0=N^{.49999-\epsilon_0}$ for both levels, with
+$\epsilon_0>0$ sufficiently small and fixed. Omit
+precisely the primes dividing $N$. Use the signed
+weight on $I$, zero elsewhere, with one modification.
+
+Take $Z=L^A$ for a sufficiently large fixed $A$ to
+be chosen later. In each sieve use inclusion-exclusion
+on the sieving primes at most $Z$, truncating at
+$m_0=2\lfloor(\log L)^2\rfloor$ prime factors for
+the upper bound $U_1$ and $m_0+1$ for the lower
+bound $L_1$. Use the original beta weights, levels
+and upper cutoffs on the remaining primes to obtain
+$U_2,L_2$. Use the upper and lower sums
+\[
+       U_1U_2,\qquad L_1U_2+U_1 L_2-U_1U_2,
+\]
+respectively. In the marked term the level for
+$U_2$ remains $D_0/\ell$ at mark $\ell$.
+For the two true indicators $a_1,a_2$ the lower
+sum is at most
+$a_1a_2-(U_1-a_1)(U_2-a_2)\le a_1a_2$.
+
+Write $G$ for this modified signed weight. Section 4
+still bounds the count with any restriction $D$ below
+by $\sum G D-O(X^{1-a_0}+L)$. The additional small
+divisor costs at most $Z^{m_0+1}=X^{o(1)}$.
+The total coefficient for a given sieve divisor
+within one term is bounded by three, since the small
+factors split uniquely and a mark is the unique
+largest prime. In particular $|G|\le X^{o(1)}$.
+
+\nextpage{Fixed powers in the return argument}
+
+We verify (25) for $G$. Use the proof of Section 18
+with $T=X^\rho$. We give the constants needed to change
+from subpower to power savings. One has
+$B^{1/3}>T^{300000}$ for large $X$.
+
+If $R\ge T^{2000}$, $0<\delta\le T^{-2000}$ and at
+least $RT^{-j}$ positive $r'\le R$ satisfy
+$\dist{\xi r'+\gamma}\le\delta$, where $1\le j\le400$,
+then
+\[
+ 1\le l\le T^{j+1},\qquad
+ \dist{l\xi}\le T^{2j+2}\delta/R.
+\]
+A gap $l\le 2T^j$ gives $v=\dist{l\xi}\le2\delta$.
+When $v>0$ count at most $O((1+vR)(1+l\delta/v))$
+points as in Section 18. All terms except $O(l\delta/v)$
+are $o(RT^{-j})$, proving the claim.
+
+If at least $UT^{-j}$ integers $u\in[U,2U]$ satisfy
+$\dist{\xi u^2}\le\delta$, with $U\ge1$, $1\le j\le150$
+and $\delta\le T^{-10000}$, there is
+\[
+ 1\le l\le T^{11000},\qquad
+ \dist{l\xi}\le T^{11000}\delta/U^2.
+\]
+Use a single $u^2$ for $U\le T^{5000}$. Otherwise at
+least $UT^{-2j-2}$ pairs have the same gap $g\le T^{j+1}$.
+Apply the linear bound with $R=2U$ and exponent $2j+3$
+to $2g\xi u+g^2\xi$. This gives $l\le T^{3j+6}$
+with $v=\dist{l\xi}\le T^{4j+8}\delta/U$.
+For $v>0$ count $O((1+vU^2)(1+l\delta/(vU)))$
+points. Only the term $O(l\delta/(vU))$ can suffice.
+
+\nextpage{The two types of sums}
+
+For $\alpha$ as in (24), $U\ge1$, $R,H'\ge X^{.000004}$
+and $U^2RH'\asymp X$, these arguments give
+\[
+ \sum_{u\sim U}\sum_{1\le j\ll R}
+ \min(H',\dist{\alpha u^2j}^{-1})
+       \ll URH'T^{-30}.                                 \tag{27}
+\]
+Otherwise at least $UT^{-32}$ values of $u$ each
+give at least $RT^{-32}$ values of $j$ with distance
+at most $T^{32}/H'$. Use the linear result with
+exponent 34. Fix a common multiplier at most $T^{35}$
+for at least $UT^{-68}$ of these $u$. The new distance
+is at most $T^{103}/(RH')$. Apply the quadratic result
+with exponent 70. This gives a multiplier at most
+$T^{11035}$ and a distance below $T^{12000}/X$,
+contradicting (24).
+
+Use the variables of Section 18, writing $M_1,K$ for
+the two scales there, $M_1\ge K$. Vaughan's cutoffs
+can be taken as $X^{1/5}$, so both sizes in the second
+type exceed a constant times $X^{1/5}$. For the
+switched products they exceed a constant times $X^{b_0}$.
+Split the part of each divisor above $Z$, including
+the mark where required, into capacities
+\[
+ U_*=\min(D_0,K X^{-.00001}),\qquad V_*=D_0/U_* .
+\]
+All square tests in Section 18 still hold, including
+$2b_0<.49999-\epsilon_0$. The added upper weights in
+the lower sum also meet the tests. Place the extra
+small divisor on the second side. After dyadic splitting
+this gives $U\ll K X^{-.000008}$ and
+$UV'^2\ll M_1 X^{-.000008}$, where $V'$ is the
+second divisor scale.
+
+\nextpage{Power savings and the twists we need}
+
+In the first type $r'=md\ll X^{1-.000008}$.
+On $r'\sim R$ with $R\ge T^{2000}$ the linear
+bound alone gives a saving $T^{-30}$ for the
+geometric sums. Indeed failure gives at least
+$RT^{-32}$ returns within $T^{32}R/X$, so use
+exponent 34. For smaller $R$ use (24) directly.
+In the second type the diagonal of Section 18 costs
+$X^{2+o(1)}U/K$, and the part with the gcd exceeding
+$T^{12}$ costs $X^{2+o(1)}T^{-12}$. For the rest
+use (27) with
+\[
+ R=V'^2K/U,\qquad H'=M_1/(UV'^2).
+\]
+Both exceed $X^{.000004}$. The loss $T^{12}$ leaves
+a squared bound $X^{2+o(1)}T^{-18}$. Fixed divisor
+powers, logarithms and dyadic summation cost $X^{o(1)}$.
+Removing prime powers costs $X^{1/2+o(1)}$. This proves
+(25) for $G$, after dividing the sums by $M$.
+
+Now let $J\subset I$ be a cell of length $H$, $u$ odd,
+$r'\le B$ odd, $(z,r')=1$, and write
+\[
+ G_J(z/r')=\sum_{\substack{x\in J\\x\equiv u\bmod B}}
+                       G(x)e(zx/r').
+\]
+For $P>0$ arbitrary and a fixed $C$ independent of
+$A$, we claim the following estimates.
+\begin{align*}
+ G_J(0)&\gg H/(BL^2),                                     \tag{28}\\
+ |G_J(z/r')|&\ll(H/B)L^C\tau(r')/\sqrt{r'},               \tag{29}\\
+ G_J(z/r')&=\sigma_{N,r'}(z)G_J(0)
+              +O_{A,P}(H/(BL^P))\quad(r'\le Z).          \tag{30}
+\end{align*}
+Here $\sigma_{N,r'}(z)$ is the mean of $e(zt/r')$ over
+$t\bmod r'$ with $(t(N-t),r')=1$.
+
+\nextpage{The character expansion of a twist}
+
+In a prime term put $y=x$, in a switched term
+$y=N-x$. In the latter case reverse the sign of the
+phase and extract the constant. The total sieve modulus
+$d\le D_0Z^{m_0+1}$ is odd and squarefree. The sieve
+and class conditions put $y$ in one unit class $w$
+modulo $Bd$. Also $(y,r')=1$, since its prime factors
+are much larger than $B$. Put $g=(d,r')$ and
+$Q=[Bd,r']=B(d/g)r'$, using brackets for the lcm.
+
+On units modulo $Q$ expand the twisted indicator
+in multiplicative characters. Each coefficient is
+bounded by
+\[
+ \frac{\sqrt{r'}}{\varphi(Q)}
+ \ll \frac{L g}{Bd\sqrt{r'}} .
+\]
+Indeed $(Bd/g,r')=1$ and the part modulo $Bd/g$ is fixed.
+At $\ell^h\parallel r'$ the other part is a Gauss sum
+at a unit frequency. It is bounded by $\ell^{h/2}$
+also for imprimitive characters, by vanishing for an
+induced character of smaller positive conductor power,
+and the Ramanujan sum for the principal character.
+If $\ell\mid g$ a class modulo $\ell$ is specified.
+This gives just one term when $h=1$. For $h>1$ use the
+additive expansion of that class. The new frequencies
+all remain units since they differ by multiples of
+$\ell^{h-1}$.
+
+For any one primitive character the sum of its
+coefficient bounds over the inducing moduli is
+$\ll L^2\tau(r')/(B\sqrt{r'})$ by
+$\sum_{d\le X}(d,r')/d\le \tau(r')(1+\log X)$.
+
+\nextpage{Small and large conductors}
+
+For conductors $f\le X^{.000003}$ use (11) at height
+$X^{.025}$ on a single prime variable. Fix the product
+$m$ of the other factors, taking $m=1$ on the prime side
+and designating a large prime on the switched side.
+The prime lies in an interval of length at most $H/m$
+at scale $Y\asymp X/m\gg X^{.233}$. As in Section 17
+the zero integral is $O((H/m)Y^{\beta-1})$. The density
+exponent three suffices since $3(.000006+.025)<.233$.
+Over all these characters the errors from truncation,
+endpoints and prime powers cost
+$O(YX^{-.019}L^{O(1)})$. The absolute character sums
+therefore total $\ll(H/m)L^{O(1)}$, also after removing
+the logarithm. Omit terms with $(m,Q)>1$ before
+estimating, and charge $O(L)$ primes per character
+and modulus to remove $(y/m,Q)=1$. This is harmless even
+after summing the coefficient bounds and all the small
+characters. Summing over $m$ costs a logarithm.
+
+For larger conductors use the cruder $r'/\varphi(Q)$.
+There are at most $\tau(r')$ choices of $d$ for a given
+$Q$, so first pay $r'\tau(r')$. Enlarge to all moduli
+$Q\le X^{.4999901}$, since
+$d\le X^{.49999005}$ for sufficiently large $X$.
+For $Q=fs'$, $f\asymp R$ and a bilinear block with
+both lengths $\ll X^{.9}$ and product $\ll X$, (5) gives
+\[
+ \ll\frac{L^{O(1)}}{\varphi(s')}
+     (X/R+X^{.95}+R\sqrt X).
+\]
+As there, include coprimality to $s'$ in each variable
+and use half-integer Perron cutoffs for the product.
+
+\nextpage{Isolating the principal character}
+
+This handles the switched terms and the bilinear
+terms of Vaughan's identity with cutoffs $X^{.1}$.
+The remaining linear terms cost
+$X^{.4999901+.2+.4999901/2+o(1)}$ by
+P\'olya--Vinogradov and inclusion-exclusion for
+coprimality to $s'$. Prime powers cost
+$X^{.9999901+o(1)}$. After restoring $r'\tau(r')$
+and summing, the large conductors cost at most
+$X^{.999998}$. This is smaller than the required error
+in (29) since $H\ge X^{.999999}$ and $r',B\le X^\kappa$.
+The only logarithmic losses needed in (29) came from
+the small conductors and use bounded divisor coefficients.
+This proves (29) with $C$ independent of $A$.
+
+Now let $r'\le Z$. The large conductors contribute
+$O_{A,P}(H/(BL^P))$ for every $P$. The same holds for
+all nonprincipal small conductors. To see this, use
+Section 9 for $\operatorname{rad} f\le\exp(L^{.2})$,
+apart from the possible real exception. The other
+zeros satisfy
+$(1-\beta)L\gg L^{1/4}(\log L)^{-3/4}$, which gives
+arbitrary logarithmic saving in the density argument
+above. The possible exceptional character has conductor
+exceeding every fixed logarithmic power, by Siegel's
+theorem. For it and for the larger radicals, the odd
+part $f_o$ of $f$ also exceeds every such power, since
+a real primitive character has 2-part at most eight.
+
+As $f\mid Q$, we have $f_o/(f_o,r')\mid d$. Using the
+trivial bound $O(L/(Bd))$ for each coefficient, their
+sum is $\ll L^2(f_o,r')/(B f_o)$, which supplies any
+logarithmic saving for these characters as well.
+
+\nextpage{The small primes in the principal term}
+
+Replace the principal counts by the unrestricted
+counts on the prime or product side. The omitted primes
+cost $O(L)$ per modulus. On the product side an offending
+factor $\ell\mid Q$ is at least $N^{a_0}$, so divides
+$d$. Using $\sum_{d\le X,\ \ell\mid d}1/d\ll L/\ell$
+and the bounded number of factors gives at most
+$O(X^{1-a_0}L^2/B)$ in total. We now have, within
+$O_{A,P}(H/(BL^P))$, the following finite average for
+each of the three terms. Take $y$ uniform among units
+modulo the lcm of $Br'$ and all sieve primes and marks.
+Multiply the expectation of the weighted congruence
+conditions and phase by the unrestricted count.
+Every divisor uses exactly the corresponding marginal.
+One may use a prime integral in place of the prime count
+by the same conductor-one estimate.
+
+In this average replace both small-prime truncations
+by the exact small-prime indicator. Each excluded class
+at $\ell\le Z$, $\ell\nmid N$, has probability
+$1/(\ell-1)$. The absolute truncation errors are bounded
+in expectation by
+\[
+ \sum_{j=m_0+1}^{m_0+2}\frac{(C'\log L)^j}{j!}
+      \ll_{A,P} L^{-P}.
+\]
+Indeed the difference from the true indicator is at most
+the next binomial coefficient. This bound is valid with
+a phase of modulus one. The class modulo $B$ costs
+$1/\varphi(B)$ and is independent of these conditions.
+Absolute summation over the other sieve divisors costs
+at most a constant times
+$\prod_{Z<\ell<N}(1+1/(\ell-1))$, with at most one
+extra logarithm for marks. The unrestricted counts are
+$O(H)$, by bounded multiplicity. Thus the required
+errors are preserved.
+
+\nextpage{The same local factor in all three terms}
+
+At $r'=1$ this replacement gives the exact small-prime
+density times the original linear sieve on the remaining
+primes. In particular the two terms involving $U_2$
+in the lower expression cancel. Omitting these small
+primes only decreases the inverse product in Section 4.
+The linear sieve bounds therefore hold with the same
+functions. Multiplying back the small-prime density
+restores the full local product. With the $x$-interval
+$J$ in place of $I'$ and $B$ in place of $F$, we have
+$H\ge N^{.99999}$ and $\log N=L+O(1)$. For the
+unrestricted switched counts Section 6 applies with
+the designated large prime at least $N^{.233}$ and
+$Q=1$ in (4). Thus the signed principal estimate has
+the same limiting lower coefficient (7) in units of
+$H S(N,B)/(B\log^2 N)$. At $d=.49999$ the lower
+enclosure is $7139722102/10^{14}>.00006$ by
+Section 20. Since $S(N,B)=4S_o(N)$, choosing
+$\epsilon_0$ small gives (28).
+
+For $1<r'\le Z$, the small-prime indicator makes
+$x\bmod r'$ uniform on the classes contributing to
+$\sigma_{N,r'}(z)$. In either orientation $y$ is a unit
+and $N-y$ must now be a unit. At primes dividing $N$
+the second condition follows from the first. The
+remaining sieve primes and marks exceed $Z$, so they
+are independent of these classes. The untwisted
+expectation can be replaced back by $G_J(0)$ with
+the proved error, giving (30).
+
+A higher prime power in $r'$ makes
+$\sigma_{N,r'}(z)=0$ by summing over lifts. Otherwise
+at each prime at most two residues are excluded.
+The Chinese remainder theorem gives, for every
+$\lambda>0$,
+\[
+ |\sigma_{N,r'}(z)|
+ \le \prod_{\ell\mid r'}\frac{2}{\ell-2}
+ \ll_\lambda (r')^{-1+\lambda}.
+\]
+The local average is common to all three terms. This
+is the reason for using the exact small-prime indicator
+only after taking the principal contribution.
+
+\nextpage{Summing over the cells}
+
+By (21) and (25),
+\[
+ \sum_y D(y)G(y)=\sum_y D(y)G_0(y)+O(M X^{-7\rho/8}).
+\]
+For one nonempty $\mathcal D$ in a cell starting at
+$y_0$, apply (26) at $t=y$, $t_0=y_0$ and replace $x$
+in the kernel by the start $x_J$ of its cell $J$.
+The contribution per candidate of the denominator one is
+\[
+ \frac{B}{M}\sum_J K_V((x_J-y_0)/M) G_J(0)\gg L^{-2}.
+\]
+Indeed within distance $M/(4V)$ the kernel is
+$\gg V$, and these cells have total length $\gg M/V$
+even at an endpoint. Also $\sum_J H K_V((x_J-y_0)/M)
+\ll M$ by the kernel bound.
+
+For $r'>Z$, (29) and (22) bound the absolute
+contribution averaged over this $\mathcal D$ by
+\[
+ \ll L^C\sum_{r'>Z}^{B}\frac{\tau(r')}{\sqrt{r'}}
+          \sum_{z\bmod r'}^* A_{\mathcal D}(z/r')
+ \ll L^C Z^{-1/4}
+\]
+with odd denominators only. Take $A>4(C+4)$.
+For $1<r'\le Z$ use (30) with $P>2A+4$. Its errors
+cost $O(L^{2A-P})$. The remaining contributions are
+$o(1)$ times the positive denominator-one term. Indeed
+by (22) and $\lambda=1/8$ the relative absolute tail
+above a fixed $R_0$ is $O(R_0^{-3/4})$, and below it
+use (23). All estimates are uniform in $\mathcal D$.
+Summing, and using (21) to absorb both the projection
+and square-divisor errors, proves part 1 of
+Theorem~\ref{fraction}.

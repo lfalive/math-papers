@@ -9,7 +9,7 @@ pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace CONGRUENCES}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 1 January 2027 \enspace / \enspace Second edition}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -54,7 +54,9 @@ Congruent digits in Goldbach\\
 representations and rough Chen pairs\\
 in moving intervals\par}
 \medskip
-{\large lfalive}\hfill{\small First draft, public release and preprint \enspace / \enspace 30 December 2026}
+{\large lfalive}\hfill{\small Second edition \enspace / \enspace 1 January 2027}
+
+{\small First draft, first public release and first preprint on 30 December 2026.}
 
 \textbf{Abstract.}
 For each sufficiently large $n$ we select $p_n+q_n=2n$.
@@ -68,21 +70,20 @@ In every window of length $n^{.324}$ all selected summands
 are distinct and form a Sidon set. With $500j$ input digits
 we can raise the roughness exponent to $.15$.
 
-We first count rough Chen pairs in moving intervals
-in one congruence class. With a modulus bounded
-by any fixed power of $\log N$, our shortest interval has
-length $N^{125/132}$ at the origin, or $N^{.973}$ anywhere
-in $[0,N]$. For the digit problem we need moduli as large
-as $N^{.0267}$ supported on two primes. We exploit a common
-factor of the denominators in a large sieve, prove a prime
-pair estimate for each pair of classes, and prescribe some
-digits in advance by a random table.
+We count rough Chen pairs in one class in moving
+intervals. The second edition also allows a positive
+proportion of arbitrary binary positions of one summand
+to be prescribed. For two primes the asymptotic count
+holds outside one exceptional set of size $O_A(X/\log^A X)$
+for every $A>0$. A lower bound with a smaller exceptional
+set retains a possible real zero. We allow adaptive tests
+on both summands.
 
 {\small\sffamily\color{sea}
 \hyperref[dig]{Digits, p.~\pageref*{dig}}\quad
 \hyperref[win]{Intervals, p.~\pageref*{win}}\quad
 \hyperref[smooth]{Larger moduli, p.~\pageref*{smooth}}\quad
-\hyperref[scatter]{Bits, p.~\pageref*{scatter}}\quad
+\hyperref[positivefraction]{Bits, p.~\pageref*{positivefraction}}\quad
 \hyperref[cert]{Verification, p.~\pageref*{cert}}}
 
 \newpage
@@ -171,4 +172,9 @@ to remove those exceptions with these estimates.
 \input{Twists.tex}
 \input{Digits.tex}
 \input{Verification.tex}
+\input{Masks.tex}
+\input{Projection.tex}
+\input{PrimeModel.tex}
+\input{Positive.tex}
+\input{AddedChecks.tex}
 \input{References.tex}

@@ -1,8 +1,8 @@
 # PDF history · 论文版本
 
-Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The original data were checked on 20 December 2026. Entries dated 26–30 December were checked on the indicated dates. Each link to a push feed identifies the event by number. A dash means that no activity timestamp was verified. Activity feeds are temporary. The links to files and commits pin the contents.
+Each entry links to the first commit containing that PDF at its original path. Times are UTC+08:00. **Git** is the committer timestamp. **GitHub** is the push time in [repository activity](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100), matched by the full commit ID. The clocks can differ. The original data were checked on 20 December 2026. Entries from 26 December 2026 onward were checked on the indicated dates. Each link to a push feed identifies the event by number. A dash means that no activity timestamp was verified. Activity feeds are temporary. The links to files and commits pin the contents.
 
-下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。旧记录于 2026 年 12 月 20 日核对。12 月 26 至 30 日条目在各自日期核对。新记录附平台活动编号，横线表示未核实活动时间。平台动态会滚动，早期事件可能无法从当前列表查到。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
+下表区分 Git 记录的提交时间和 GitHub 记录的推送时间，均按东八区列示。日期取两者共同所在日。链接固定到该版 PDF 首次出现的完整提交号和当时路径。旧记录于 2026 年 12 月 20 日核对。自 2026 年 12 月 26 日起的条目在各自日期核对。新记录附平台活动编号，横线表示未核实活动时间。平台动态会滚动，早期事件可能无法从当前列表查到。新结论从实际载有它的版本起算，早期稿件的日期不能覆盖后来的补充。本文库不主张历史优先权。
 
 For a citation, use the paper’s citation file, the version containing the result and the linked commit. A change of filename or of the preprint label is identified separately. The entries describe changes within each paper, without asserting priority over other authors.
 
@@ -529,9 +529,9 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [哥德巴赫分拆的同余位数与移动短区间内的粗糙陈氏分拆](paper/prime-digits/README.zh.md)
 
-The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf) date to 30 December 2026.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf) date to 30 December 2026. The [second edition](paper/prime-digits/paper.pdf#page=58) of 1 January 2027 adds Sections 21–29 on a positive proportion of arbitrary binary positions and adaptive bit tests.
 
-初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf)均为 2026 年 12 月 30 日。
+初稿和[首份公开预印本](https://github.com/lfalive/math-papers/blob/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits/paper.pdf)均为 2026 年 12 月 30 日。2027 年 1 月 1 日[第二版](paper/prime-digits/paper.pdf#page=58)新增第 21 至 29 节，处理任意指定固定正比例的二进位与自适应读位。
 
 | PDF | Date · 日期 | Git | GitHub | Results · 结论 |
 | --- | --- | --- | --- | --- |

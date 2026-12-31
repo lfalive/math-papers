@@ -1,0 +1,248 @@
+\newpage
+\head{27}{Retaining a possible real zero}\label{retained}
+
+Take $E$ as in part 3 of Theorem~\ref{fraction}.
+For $F>E$ the average bound of Section 26 gives a
+contribution to $Z(N)$ of mean $\ll L^{O(1)} E^{-1/64}$.
+Discard targets where this part exceeds $E^{-1/128}$.
+With (31) we discard $O_\theta(X E^{-1/300})$ targets.
+
+When $F\le E$, we may lose $E^{1/2}$ in (36).
+Section 25, applied to both factors, leaves only
+the principal character and a possible exceptional
+real primitive character $\chi_*$ with odd part of
+the conductor at most $E$. Its real zero is denoted
+$\beta_*$. For any fixed $J>0$ the retained coefficients
+are, up to $O_{\theta,J}(E^{-J})$,
+\[
+  C_1(t_0)=1,\quad C_*(t_0)=-b(t_0),\qquad
+  b(t_0)=\frac1M\int_{X/16}^{5X/2}
+             K_V((x-t_0)/M)x^{\beta_*-1}\,dx .
+\]
+The accumulated error on a cell is $O_{\theta,J}(E^{-J})$,
+since we can increase the exponent in the zero estimates
+to absorb $E^{1/2}$ and all logarithms, including
+$S_o(N)\ll L^{O(1)}$. Here (36) may be applied with
+the actual coefficient errors in place of $W_\chi$.
+
+By positivity and normalization of the kernel,
+$0\le b(t_0)\le(X/16)^{\beta_*-1}$. Siegel's theorem at
+conductor at most $8E$ gives for every fixed $\eta>0$
+\[
+ 1-b(t_0)\gg\min(1,(1-\beta_*)L)\gg_\eta E^{-\eta}.
+\]
+We omit the second character throughout if there is
+no such zero.
+
+\nextpage{A positive truncation}
+
+We shall use this last inequality pointwise. The
+truncated Ramanujan sums of (32) need not themselves be
+nonnegative. Put
+\[
+ z=\exp(L^{.31}),\quad l=2\lfloor L^{.45}\rfloor,\quad
+ \Pi=\prod_{2<p<z}p,\quad V_0=\prod_{p\mid\Pi}(1-1/p),
+\]
+where the products run over primes, and define
+\[
+ U(t)=V_0^{-1}\sum_{\substack{d\mid(t,\Pi)\\
+                      \omega(d)\le l}}\mu(d)\ge0.
+\]
+The inequality is even-order inclusion-exclusion.
+For each pair of the retained characters, in the
+$\mathcal D$-average of the product from (32) we may
+make both replacements
+\[
+ \chi_o(t)\frac{f}{\varphi(f)} R_{B/f}(t,f)
+            \ \longmapsto\ \chi_o(t)U(t)
+ \quad(t=y\ \text{or}\ N-y)                              \tag{38}
+\]
+with total error $O_{\theta,J}(E^{-J})$ for every $J>0$.
+We prove this after averaging, without an assumption
+of uniformity of $\mathcal D$ at the individual moduli.
+
+Each odd conductor $f$ here is squarefree and divides
+$\Pi$. Indeed an odd prime power of exponent at least
+two cannot be the conductor of a primitive real local
+character, since the kernel of reduction to the prime
+has odd order. In $U$ restrict to $(d,f)=1$, keeping
+the normalization $V_0$. This does not change the
+product with $\chi_o(t)$, including when $t$ is
+a nonunit.
+
+\nextpage{The coefficients at small denominators}
+
+Use $d\indicator_{d\mid t}=\sum_{a\mid d}c_a(t)$.
+The coefficient of $c_a(t)$ in the restricted $U$ is
+zero unless $a\mid\Pi$, $(a,f)=1$ and $\omega(a)\le l$.
+In this range it equals
+\[
+ \frac{\mu(a)}{a V_0}
+   \sum_{\substack{d'\mid\Pi,\ (d',af)=1\\
+                   \omega(d')\le l-\omega(a)}}
+         \frac{\mu(d')}{d'}.
+\]
+It is $O(L^C/a)$ for an absolute $C$ by Mertens' theorem.
+Also $a\le z^l<B/E$ for large $X$.
+The original Ramanujan coefficient in (38) is
+$O(L^C/a)$ for $a\le B/f$ as well.
+
+For any odd squarefree $a\le\sqrt z$ coprime to $f$,
+we have $a\mid\Pi$ and $\omega(a)<l/2$. Completing
+the sum to the full product gives the coefficient
+\[
+             \frac{\mu(a) f}{\varphi(a)\varphi(f)}
+\]
+exactly. The omitted sum is bounded by
+\[
+   \sum_{j>l/2}(C\log L)^j/j!\ll_{\theta,J} E^{-J}
+\]
+for every $J>0$, since $.45>\theta$. Thus the error
+in the coefficient is $O_{\theta,J}(E^{-J}/a)$. Elsewhere
+in this small range both coefficients vanish.
+
+It remains to bound the total contribution from the
+large denominators. A pointwise divisor estimate of
+size $X^{o(1)}$ would be insufficient for comparison
+with these errors. We use (22) again, including the
+zero-frequency cancellation at each odd prime.
+
+\nextpage{An absolute bound for the tail}
+
+For $\lambda=1/\log L$, the sum over odd squarefree
+$a\le B/f$, $b\le B/g$ with $(a,f)=(b,g)=1$ satisfies
+\begin{align*}
+ \sum_{a,b}\frac{[a,b]^\lambda}{ab}
+ \left|\mathbb E_{y\in\mathcal D}
+    \chi_o(y)\psi_o(N-y)c_a(y)c_b(N-y)\right|
+          \ll L^C E^C .                                 \tag{39}
+\end{align*}
+Here $C$ can increase by absolute amounts.
+Within each fixed pair $a,b$, collect equal local
+frequencies before taking absolute values, as in
+Section 26. At primes dividing $F$ we can pay $E^C$
+for all possibilities. Indeed their parts in $a,b$
+both divide $F\le E$, there are at most $F$ frequencies
+there and the two Ramanujan sums there cost at most
+$F^2$ pointwise.
+
+At each prime $p\nmid2F$, the zero local frequency
+costs $1+p^{-2+\lambda}|c_p(N)|$. Thus all these
+zero factors together cost at most
+\[
+    \prod_{p\nmid N}(1+p^{-2+\lambda})
+    \prod_{p\mid N}(1+p^{-1+\lambda})\ll L^C.
+\]
+For $p\le L^2$ use $p^\lambda\le e^2$.
+At most $O(L)$ primes above $L^2$ divide $N$ and
+each contributes $1+O(L^{-2+2\lambda})$.
+
+A given nonzero frequency costs at most $p^{-1+\lambda}$
+from each single occurrence, and
+$(p-2)p^{-2+\lambda}$ from a double occurrence.
+For the denominator part $h'$ outside $F$ this gives
+$3^{\omega(h')}(h')^{-1+\lambda}\ll(h')^{-3/4}$,
+uniformly for sufficiently large $X$.
+
+\nextpage{Taking the comparison before the average}
+
+Fixing $d\mid F$ in the reduced denominator $dh'$ and
+summing over $R\le h'<2R$ costs a further $O((dR)^{1/8})$
+by (22), including the constant frequency if present.
+All original denominators are at most $B^2$.
+Sum over dyadic $R$, then use
+$\sum_{d\mid F}d^{1/8}\le E^2$ to obtain (39).
+
+For $\max(a,b)>\sqrt z$ extract $z^{-\lambda/2}$
+in (39). Since
+$z^{-\lambda/2}L^C E^C\ll_{\theta,J} E^{-J}$, this
+disposes of the tail. The small coefficient errors also
+sum to $O_{\theta,J}(E^{-J})$ by (39) with the initial
+saving taken sufficiently large. This proves (38).
+
+Put $b=b(y_0)$ and $b'=b(N-y_0)$.
+The average of the retained product is therefore
+\begin{align*}
+ 4\mathbb E_{\mathcal D} \big[&
+ U(y)U(N-y)(1-b\chi_*(y))\\
+ &\quad\cdot(1-b'\chi_*(N-y))\big]+O_{\theta,J}(E^{-J}).
+\end{align*}
+The bracket is at least a constant times
+$E^{-2\eta}U(y)U(N-y)$ pointwise. Apply (38) to
+the principal pair alone and then (37). This gives
+$\mathbb E_{\mathcal D} U(y)U(N-y)=(1+o(1))S_o(N)$.
+The unquantified $o(1)$ enters after the positive
+comparison. Taking $2\eta<\min(\epsilon,1/128)$ absorbs
+the large-conductor error $O(E^{-1/128}S_o(N))$.
+Recombine the cells and apply (31), (21) and the removal
+of logarithms as before. This proves part 3 of
+Theorem~\ref{fraction}.
+
+\newpage
+\head{28}{Reading either summand}\label{reading}
+
+Under $\nu$, the free bits of $p$ are independent
+and fair. Simulate a test using only new free bits of $p$.
+Cache all revealed bits. Querying $p_j$ requires at most
+one new bit. For $q_j$ obtain $p_j$ first. The borrow
+into position $j$ in $N-p$ is determined by
+\[
+          p\bmod2^j>N\bmod2^j .
+\]
+Scan the lower bits from position $j-1$ downwards until
+the first difference. Equality to the end gives no
+borrow. Known bits and constants are free. At every
+new bit in the scan one answer stops it, because the
+two remaining lower blocks are smaller than the place
+value at the first difference.
+
+Expand only new bits into a binary tree. Each node
+corresponds to fixing all earlier bits along that path,
+so even for an adaptive test the two child probabilities
+are equal. Let $T'$ be the number of new bits read.
+With at most $j$ queries we have
+\[
+                 \mathbb E_\nu(3/2)^{T'}\le 5^j .
+\]
+Indeed with continuation bound $C=5^{j-1}$, a scan
+and the continuation together cost at most $3C$ by
+induction on the height of the scan. The step costs
+at most $(3/4)(C+3C)=3C$. A direct read first costs
+an additional factor at most $3/2$, and $9C/2\le5C$.
+The induction starts at $j=0$.
+
+Thus for $j\le r/16$ the probability of depth at least
+$r$ is at most $\Delta=5^{r/16}(2/3)^r$.
+All accepting leaves of smaller depth are disjoint
+prescriptions covered by Theorem~\ref{fraction}.
+
+\nextpage{The relative error after a test}
+
+Under the hypothesis of Corollary~\ref{adaptive},
+\[
+ \frac{\Delta}{\nu(D')}
+ \le \left(5^{1/16}(2/3)2^{1/4}\right)^r
+ \ll e^{-\delta r}
+\]
+for an absolute $\delta>0$, since the base has
+sixteenth power $80(2/3)^{16}<1$. Thus the shallow
+accepting leaves have total mass
+$(1+o(1))\nu(D')$. Summing the uniform estimates over
+them gives the two lower bounds and the contribution
+to the asymptotic formula.
+
+The omitted deep leaves contain at most
+$(X/16)\Delta$ integers in total. Since $r=\lfloor ck\rfloor$
+grows linearly and $S_o(N)$ is bounded below, this is
+$o((X/16) S_o(N)\nu(D')/L^2)$. This proves the matching
+upper bound in the asymptotic case. We needed the
+actual integer probability of the event and used no
+independence assumption on the arithmetic table.
+No additional targets were discarded.
+
+For example, prescribe $p_j$ and $q_j$ at the same
+position, with $j\ge1$. The two answers fix the value
+of the borrow into $j$. At $j=1$ the borrow is always
+one here since $N$ is even and $p$ odd. At higher
+positions its probability can depend on $N$. Using
+$\nu(D')$ accounts for such restrictions exactly.

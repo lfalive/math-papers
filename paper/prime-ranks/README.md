@@ -2,7 +2,7 @@
 
 lfalive · Research preprint · First draft, first public release and first preprint on 1 January 2027
 
-[Preprint](paper.pdf) · [LaTeX](paper.tex) · [中文](README.zh.md) · [Checks](checks/README.md) · [Version history](../../VERSIONS.md#prime-ranks)
+[Preprint](https://github.com/lfalive/math-papers/blob/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586/paper/prime-ranks/paper.pdf) · [LaTeX](paper.tex) · [中文](README.zh.md) · [Checks](checks/README.md) · [Version history](../../VERSIONS.md#prime-ranks)
 
 Write down the odd primes below an even number $n$ in increasing order. Mark $p$ if $n-p$ is prime. A gap of four ranks means that two positions in the list are four steps apart. It makes no assertion about the numerical difference of the primes.
 

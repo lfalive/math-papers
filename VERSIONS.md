@@ -641,9 +641,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [哥德巴赫分拆中素数加数的名次间隔](paper/prime-ranks/README.zh.md)
 
-The first draft and the [first public preprint](paper/prime-ranks/paper.pdf) date to 1 January 2027.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586/paper/prime-ranks/paper.pdf) date to 1 January 2027.
 
-初稿与[首份公开预印本](paper/prime-ranks/paper.pdf)均为 2027 年 1 月 1 日。
+初稿与[首份公开预印本](https://github.com/lfalive/math-papers/blob/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586/paper/prime-ranks/paper.pdf)均为 2027 年 1 月 1 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586/paper/prime-ranks/paper.pdf) | 2027-01-01 | [03:29:42](https://github.com/lfalive/math-papers/commit/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586) | 03:29:44 | In short windows, retaining a proportion $1-o(1)$ of the marks in a symmetric isolated set with rank gaps exceeding $d$ outside $o(H)$ targets is possible exactly when $d=o(\log N)$. Smaller gaps admit stronger exceptional estimates. Finite sieve, matching and block arguments in Lean.<br>短窗内允许 $o(H)$ 个例外时，能保留比例 $1-o(1)$ 的对称孤立标记且名次间隔大于 $d$ 的充要条件是 $d=o(\log N)$。较小间隔下有更强的例外集估计。Lean 部分包括有限筛、匹配和分块。 |
+
+[First edition sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586/paper/prime-ranks) · [GitHub push 57807618558](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `cc058c34647f0ded04ebecfa495e6d6f575281e3619a537847b684565fa9051d`
 
 <a id="three-translates"></a>
 

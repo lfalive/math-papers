@@ -2,7 +2,7 @@
 
 lfalive · 研究预印本 · 2027 年 1 月 1 日成稿并首次公开为预印本
 
-[预印本](paper.pdf) · [排版源码](paper.tex) · [English](README.md) · [形式化与复核](checks/README.md) · [版本记录](../../VERSIONS.md#prime-ranks)
+[预印本](https://github.com/lfalive/math-papers/blob/d3be34d31b9d4e7d2edf12af68c6e1ef42c34586/paper/prime-ranks/paper.pdf) · [排版源码](paper.tex) · [English](README.md) · [形式化与复核](checks/README.md) · [版本记录](../../VERSIONS.md#prime-ranks)
 
 把小于偶数 $n$ 的奇素数从小到大排成一列。若 $n-p$ 也是素数，就在 $p$ 处作标记。两个标记相差四个名次，指在表上相隔四步。
 

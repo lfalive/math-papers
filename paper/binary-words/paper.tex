@@ -1,0 +1,92 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=29mm,right=29mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Goldbach pairs containing all binary words},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace BINARY WORDS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 1 January 2027 \enspace / \enspace First edition}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\mathrm T}}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s-#1}\section*{\color{ink}#1\enspace #2}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\nextpage}[1]{\newpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\linespread{1.28}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+{\LARGE\bfseries\color{ink}Goldbach pairs containing all binary words\par}
+\medskip
+{\large\color{sea}lfalive\par}
+\medskip
+
+\textbf{Abstract.}
+For an even $N\in[2^k,2^{k+1})$, choose a prime pair $p+q=N$
+uniformly with $2^{k-2}\le p<2^{k-1}$. Count separately the binary
+words of length $h$ missing from the low $k$ digits of $p$ and $q$.
+If $m=2^h$ and $k/m-\log m\to t$, then for almost all $N$ the
+counts converge jointly to independent Poisson variables of mean
+$e^{-t}$. The sum constraint is exact. We control overlaps between
+the two strings by the digit frequencies of the target. Longer words
+can still occur all together. For $h=\lfloor\log_2 k\rfloor-3$ we
+prove existence of a pair containing every word on both sides for
+almost all targets. The proof prescribes a low block in one prime
+and a high block in the other. At length $\lfloor\log_2 k\rfloor-6$
+every sufficiently large target works if the second prime may have
+two prime factors.
+
+\head{1}{Two different length scales}
+
+Write $X=2^k$, $L=\log X$, $I=[X/4,X/2)$. All targets $N$ are
+even integers in $[X,2X)$. A representation is a pair of primes
+$p,q$ with $p+q=N$ and $p\in I$. The integer $q$ may exceed $X$.
+
+The word of an integer $y$ at position $j$ is
+\[
+       \left\lfloor y/2^j\right\rfloor\bmod 2^h
+       \qquad (0\le j\le k-h).
+\]
+We use exactly $h$ digits, including zeros at either end, and no
+wrap around. Read the digits from low to high. Reversing all
+strings just permutes the words. Call $y$ complete if all
+$m=2^h$ words occur. Write $U,V$ for the numbers missing from
+$p,q$ respectively. For example, at $k=20$ and $h=3$ there
+are eight words and eighteen possible starts on each side.
+
+A typical string needs about $m\log m$ digits to see all words.
+A deliberately chosen one can use just $m+h-1$. We study
+both questions under the prime and sum constraints.
+
+\input{Distribution.tex}
+
+\input{Forcing.tex}
+
+\input{Characters.tex}
+
+\input{Short.tex}
+
+\input{Union.tex}
+
+\input{Finite.tex}
+
+\input{References.tex}
+\end{document}

@@ -1,0 +1,259 @@
+\newpage
+\head{8}{Making both words complete}
+
+A binary string $W$ of length $D=2^h+h-1$ can contain all the
+$h$-letter words. Indeed, in the directed graph on strings of
+length $h-1$, an $h$-bit word gives one edge from its prefix to
+its suffix. Both degrees are two, and appending the desired
+digits gives a path to any vertex. Read an Euler tour, starting
+with the initial vertex and appending the last letter of each
+edge. This is the classical de Bruijn construction \cite{bruijn}. View $W$
+as an integer in $[0,2^D)$, keeping initial and final zeros.
+
+\sub{Two adjacent blocks}
+First take $h=\lfloor\log_2 k\rfloor-7$
+and $F=2^{2D+1}$. Impose $W$ on positions $1,\ldots,D$ of $p$
+and $D+1,\ldots,2D$ of $q$. Since $p$ is odd, the first condition
+fixes $p$ modulo $2^{D+1}$. The target now fixes $q$ modulo
+$2^{D+1}$. Placing the second copy of $W$ then determines $q$
+modulo $F$ and hence $p$ modulo $F$. Both classes are odd.
+
+Since $2D+1\le k/64+O(\log k)$, we have
+$F\le X^{.0267}\le N^{.0267}$ for all large $k$. Apply
+\cite[Section 3, polynomial moduli]{digits} on $[X/4,X/3]$
+with the class just found. In that theorem one can take
+$\delta=1/10$. The interval has length $X/12$,
+which exceeds $N\exp(-(\log N)^{.11})$ for sufficiently large $k$.
+The first line of the table gives positive weight to primes
+$p$ with the asserted conditions on $q$, with parameters
+$.092,.299$. Some of the permitted semiprimes receive weight
+$1/2$. Both blocks lie among the low $k$ bits, proving
+the assertion of Theorem~\ref{almost} with one bit less.
+
+\sub{A different placement}
+For Theorem~\ref{exist} a modulus encoding both blocks in
+the lowest positions would be too large for our argument.
+Instead we use a congruence for $p$ and a short interval for $q$.
+The interval can be kept fixed over a whole group of targets.
+
+\nextpage{A low block and a high block}
+
+More generally let $D_1,D_2$ be positive integers with
+\[
+             D_1+1\le .126k,\qquad D_2+6\le .126k .
+\]
+Choose any two words $W_i<2^{D_i}$ in advance, of lengths $D_i$.
+Set
+\[
+ F=2^{D_1+1},\quad c=1+2W_1,\quad G=2^{k-6},\quad H=G/2^{D_2}.
+\]
+Split $[X,2X)$ into intervals $[A,A+H)$ of length $H$.
+For each such interval put
+\[
+ b=(\lfloor A/G\rfloor-24)G+H W_2,\qquad
+ J_q=[b,b+H),\qquad J_p=[A-b-H,A-b+H).
+\]
+If $N\in[A,A+H)$ and $q\in J_q$, then $p=N-q\in J_p$.
+Since $A-b$ lies between $23G$ and $25G$, we have
+$J_p\subset I$. Also $J_q\subset[X/2,2X)$.
+For $p\equiv c\bmod F$ we see $W_1$ on the positions starting
+at 1. For $q\in J_q$, since $b/H\equiv W_2\bmod 2^{D_2}$,
+we see $W_2$ starting at position $k-6-D_2$ and ending at
+position $k-7$. This also holds for $q\ge X$.
+
+\begin{prop}\label{short}
+Fix an odd class $c'\bmod F$. Among the targets in
+$[A,A+H)$ congruent to $c+c'\bmod F$, all but
+$O((H/F)\exp(-L^{.14}))$ have
+\[
+            \gg (H/F)L^{-2}\exp(-.001 L^{.2})
+\]
+representations with $p\equiv c\bmod F$ and $q\in J_q$.
+The constants are uniform in the choices.
+\end{prop}
+
+Sum over the $F/2$ possible $c'$ and the $X/H$ intervals.
+This gives the exceptional count in Theorem~\ref{exist} for
+the two prescribed blocks. There is no union over the words.
+Taking $D_1=D_2=D$ and $W_1=W_2=W$ proves the theorem once
+the proposition is established, since for
+$h=\lfloor\log_2 k\rfloor-3$ we have
+$D+6\le k/8+O(\log k)\le .126k$ eventually.
+
+\newpage
+\head{9}{A model on a short progression}
+
+For the rest of the analytic proof let $F$ be any positive power of two
+with $F\le X^{.126}$, $X^{.874}\le H\le X$ and $Z=H/F$.
+Let $J\subset[X/20,2X]$ be any interval of length at most $2H$.
+Write $e(t)=\exp(2\pi it)$ and set
+\[
+ B=\exp(L^{.2}),\quad z=B^8,\quad
+ \Pi=\prod_{p<z}p,\quad V=\prod_{p<z}(1-1/p),
+\]
+with products over primes. Put $P(y)=\ind_{\mathbb P}(y)\log y$,
+$w(y)=V^{-1}\ind_{(y,\Pi)=1}$.
+
+Use the possible exceptional primitive real character $\chi_*$
+with real zero $\beta_*$ described in Section~12 below.
+If present and of conductor $r_*\le B$, set
+\[
+ W(y)=w(y)(1-\chi_*(y)y^{\beta_*-1}),\qquad Q=B^5 .
+\]
+Otherwise set $W=w$, $Q=B^{1/2}$. We will prove
+\[
+ \sup_\alpha
+ \left|\sum_{Fj+c\in J}(P-W)(Fj+c)e(\alpha j)\right|
+       \ll Z B^{-.05}                                     \tag{11}
+\]
+for every odd class $c\bmod F$. The model and the proof on
+the principal arcs follow \cite[Sections 11--13]{digits}.
+Here the principal arcs mean the union of
+\[
+         |\alpha-a/s|\le Q/Z,\qquad (a,s)=1,\quad s\le Q .
+                                                               \tag{12}
+\]
+We require (11) for each input on the scale $Z$, including
+the first input when its allowed interval has length $2H$.
+
+\sub{A geometric sum estimate}
+For $|t-a/r|\le r^{-2}$, $(a,r)=1$, $r\ge2$, and $D,U\ge1$,
+\[
+ \sum_{j\le D}\min(U,\dist{jt}^{-1})
+       \ll (DU/r+U+D+r)\log(2r).                         \tag{13}
+\]
+In blocks of length $\lfloor r/2\rfloor$ the points are
+separated modulo one by at least $1/(2r)$. Pay $U$ for the
+nearest and a harmonic sum for the rest.
+
+\nextpage{The model outside the principal arcs}
+
+For the varying upper bound $Z/j$ we shall use
+\[
+ \sum_{j\le D}\min(Z/j,\dist{jt}^{-1})
+       \ll (Z/r+D+r)\log(2Dr).                          \tag{14}
+\]
+In the first block of (13) every point also avoids the origin by
+$1/(2r)$. In each subsequent block use $Z/j$ on the nearest
+point and sum over block indices.
+
+We use the fundamental lemma of sieve theory
+\cite{sieve}, in dimensions one and two. The level for our
+sieve sums is $D_0=X^{.1}$. With $z=B^8$, the ratio
+$\log D_0/\log z=L^{.8}/80$ makes the relative error
+$O(B^{-C})$ for any fixed $C$. The product hypotheses follow
+from Mertens' theorem, with at most one or two excluded residues
+at each prime, respectively. All sieve applications below omit
+primes dividing the progression modulus when those primes have
+already been avoided. The normalization satisfies $V^{-1}\ll L$.
+
+On the progression $Fj+c$ replace the coprimality indicator
+$\ind_{(Fj+c,\Pi)=1}$ by the upper sieve divisor sum of level
+$D_0$. By the difference of the upper and lower sums this costs
+$O(ZB^{-100})$ in total absolute error even after dividing by $V$.
+Indeed the counting remainders cost $O(D_0/V)$, and a divisor
+coprime to $F$ gives one class in $j$. Summing these classes
+with a phase $e(tj)$ costs, apart from this error,
+\[
+       \ll L\sum_{d\le D_0}\min(3Z/d,\dist{dt}^{-1}).
+\]
+Here $Z\ge X^{.748}$ absorbs the integer endpoint errors.
+
+If $\alpha$ is outside (12), take $t=\alpha$ and a reduced
+Dirichlet approximation of denominator at most
+$\lceil Z/Q\rceil$. The denominator exceeds $Q$.
+Equation (14) gives the required bound. In the corrected case,
+expand $\chi_*(Fj+c)$ by additive frequencies of denominator
+$r_*$ at cost at most $r_*$ in coefficient norm. For each
+$t=\alpha+b/r_*$ take denominator limit $\lceil Z/B^3\rceil$.
+The denominator must exceed $B^3$ since $r_*B^3\le B^4<Q$.
+Now (14) and partial summation for the monotone real factor
+give the same bound for $W$.
+
+\newpage
+\head{10}{The prime sum on the other arcs}
+
+Still assume $\alpha$ is outside (12). Replacing the prime weight
+by $\Lambda$ costs $O(X^{1/2}L^2)$, sufficiently small. Use
+Vaughan's identity \cite{vaughan} with $U_0=X^{.28}$ at both
+cutoffs. In Dirichlet convolution notation it is
+\[
+ \Lambda=\Lambda_{\le U_0}+\mu_{\le U_0}*\log
+ -\mu_{\le U_0}*\Lambda_{\le U_0}*1
+ +(\mu_{>U_0}*1)*\Lambda_{>U_0}.
+\]
+Here $\mu$ denotes the M\"obius function. The first term
+vanishes on $J$. In the middle two terms the outer variable
+$m\le X^{.56}$ has coefficient $O(L)$ since
+$\sum_{d\mid m}\Lambda(d)=\log m$. We may take $(m,F)=1$.
+The inner variable lies in a single class modulo $F$, and its
+successive phases differ by $\alpha m$ in the exponent of $e$.
+After partial summation for any logarithm, (14) applies with
+$D\le X^{.56}$ and the approximation for $\alpha$ from Section~9.
+The resulting bound is $\ll Z B^{-.4}$.
+
+In the last convolution use dyadic pieces
+$m\asymp M$, $n\asymp P_1$ with $M P_1\asymp X$ and both
+$M,P_1\gg X^{.28}$. The sums have the form
+\[
+ S=\sum_{\substack{mn\in J\\mn\equiv c\bmod F}}
+       a_m b_n e\big(\alpha(mn-c)/F\big).
+\]
+The coefficients have second moment bounded by the respective
+length times $L^{O(1)}$, by the divisor-square bound.
+Write
+\[
+        U=\frac{MH}{XF},\qquad V_1=\frac{P_1 H}{XF},
+ \qquad U,V_1\gg X^{.028}.
+\]
+By Cauchy in $m$,
+\[
+ |S|^2\ll XL^{O(1)}
+  \left(U+\sum_{1\le d\ll V_1}\min(U,\dist{\alpha Fd}^{-1})\right).
+                                                               \tag{15}
+\]
+To see this expand the square of the inner sum. For two
+admissible $n_1,n_2$ we have $n_1-n_2=Fd$, with
+$|d|\ll V_1$ because both products are in $J$.
+
+\nextpage{The remaining rational frequencies}
+
+For each pair the allowed $m$ lie in one interval in a class modulo
+$F$, with $O(U)$ terms. The geometric sum for $d\ne0$ costs
+$O(\min(U,\dist{\alpha Fd}^{-1}))$. For each fixed $d$ use
+Cauchy on the two $b$ coefficients, giving $O(P_1L^{O(1)})$.
+This proves (15), including the diagonal $d=0$.
+
+Approximate $\alpha F$ by $a_0/r$ in lowest terms with
+denominator limit $\lceil H^2/(XF^2 B^{.2})\rceil$.
+If $r>B^{.2}$, apply (13). Since $UV_1\asymp H^2/(XF^2)$,
+we obtain $|S|^2\ll Z^2 B^{-.2}L^{O(1)}$, sufficient after
+summing over the pieces.
+
+When $r\le B^{.2}$, return to the original prime sum.
+Reduce $a_0/(Fr)=a/s$ and write
+\[
+ l=Fs,\qquad g=Fr,\qquad \zeta=(\alpha-a/s)/F .
+\]
+Then $r\mid s\mid Fr$, $g\mid l$, $l\mid g^2$ and
+\[
+ l\le F^2 B^{.2},\qquad |\zeta|\le XB^{.2}/H^2.            \tag{16}
+\]
+The periodic part on the units $y\bmod l$ is
+$\ind_{y\equiv c\bmod F}e(a(y-c)/(Fs))$.
+Its coefficient at a character $\chi\bmod l$ is
+\[
+ \frac1{\varphi(l)}\sum_{\substack{j\bmod s\\(Fj+c,l)=1}}
+             \overline{\chi(Fj+c)}e(aj/s),
+                                                               \tag{17}
+\]
+of size $O(L/F)$. The residual phase is $e(\zeta y)$ up to a
+constant of modulus one.
+
+Multiplication by $1+gt$ permutes the units, since every prime
+factor of $l$ divides $g$. It changes $j$ into $j+rt(Fj+c)$,
+so the rational phase acquires a fixed multiplier $e(acrt/s)$.
+All characters with nonzero coefficients thus agree on the
+kernel of reduction modulo $g$. Their quotients are induced
+from characters modulo $g$. This is the saving in the number
+of characters needed in the next section.

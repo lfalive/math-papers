@@ -1,0 +1,539 @@
+\nextpage{Distribution and existence}
+
+Write $\lambda=m e^{-k/m}$. All limits below are taken as $k\to\infty$.
+The logarithm without a subscript is natural.
+
+\begin{thm}\label{poisson}
+There are sets of exceptional targets of size $O_A(X k^{-A})$
+for every fixed $A>0$. Each remaining target has representations.
+Choose one uniformly. For any sequence of remaining targets and any
+$h=h(k)\to\infty$, $h\le k$, the following statements hold.
+\begin{enumerate}
+\item If $k/m-\log m\to t\in\R$, then $(U,V)$ converges in law to
+two independent Poisson variables of mean $e^{-t}$. In particular
+$\PP(U=V=0)\to\exp(-2e^{-t})$.
+\item If $k/m-\log m\to-\infty$, then
+$(U/\lambda,V/\lambda)\to(1,1)$ in probability.
+\item If $k/m-\log m\to+\infty$, then $\PP(U=V=0)\to1$.
+\end{enumerate}
+\end{thm}
+
+For $h=\lfloor\log_2 k\rfloor-1$ we have $2\le k/m<4$.
+Thus the fraction missing in each column is $e^{-k/m}+o(1)$
+in probability. At this length there are at most
+$X\exp(-c k/\log k)$ complete pairs for \emph{every} target,
+for some absolute $c>0$. We give this upper bound in Section~7.
+It does not decide whether even one such pair exists.
+
+\begin{thm}\label{exist}
+For $h=\lfloor\log_2 k\rfloor-3$, outside at most
+$O(X\exp(-L^{.14}))$ targets there is a representation with both
+$p,q$ complete.
+\end{thm}
+
+\begin{thm}\label{almost}
+Take $h=\lfloor\log_2 k\rfloor-6$. For every sufficiently large
+target there is a prime $p\in I$ with both $p$ and $q=N-p$ complete,
+where $q$ is squarefree, coprime to $N$, has at most two prime
+factors, and every prime factor exceeds $N^{.092}$.
+\end{thm}
+
+The exceptional sets in the first two theorems need not coincide.
+The asymptotic bounds are ineffective. The second theorem will
+follow from a short-interval result with a prescribed congruence.
+The third uses a sieve on a union of intervals.
+
+\nextpage{How the two questions are related}
+
+In the first theorem the same target works for all the finite
+families of words needed to compute any fixed joint moment.
+For the existence theorem we prescribe one particular string in
+each summand before excluding targets. The two conclusions have
+different quantifiers.
+
+\sub{Previous work}
+M\'ori \cite{mori,mori2} treats the waiting time to see every
+member of a family of words in a uniform sequence of independent
+letters. The one-string threshold and the need to control short
+self-overlaps are classical. Here even before testing for primes
+the second string is obtained by subtracting the first from $N$.
+Two overlapping windows in opposite strings can force each other.
+Our joint limit uses a bound on these intersections for individual
+targets. We also account for long borrows and for windows crossing
+a boundary.
+
+Bourgain \cite{bourgain} proves results on prescribing digits of
+one prime. Anderson \cite{anderson} considers Goldbach sums
+with a power-of-two congruence. Salmensuu \cite{sal} proves a
+result for almost all moduli in a large range and almost all
+second residue classes. Our earlier paper \cite{digits}
+gives a prescription estimate for Goldbach pairs and a
+progression estimate for primes paired with almost primes.
+For the distribution theorem we extract arbitrary logarithmic
+precision for sparse tests from its proof. The earlier
+unweighted asymptotic by itself gives insufficient precision
+for the inclusion-exclusion step.
+
+For existence of a pair of primes we need to allow a power
+of two as large as $X^{.126}$ and intervals as short as $X^{.874}$
+at the same time. We use the model of \cite[Sections 11--13]{digits}
+with new estimates. A rational approximation on a short interval
+leads to a potentially high central ordinate in the explicit
+formula. It is important to count zeros only over a short range
+about that ordinate and only for characters in one coset.
+Sections~9--13 give the details.
+
+\sub{Structure}
+Sections~2--7 prove the distribution theorem and the exponential
+upper bound. Section~8 gives the word construction and a weaker
+version of Theorem~\ref{almost}. Section~14 proves the full result. The arithmetic proof of
+Theorem~\ref{exist} is independent of the probability argument.
+The last section records finite examples and the scope of
+kernel verification.
+
+\newpage
+\head{2}{Sparse tests of the digits}
+
+Let $\nu$ be the uniform law on the odd integers $p\in I$,
+and always take $q=N-p$. Bits $1,\ldots,k-3$ of $p$ are
+independent fair bits. We call these the free positions.
+The corresponding bits of $q$ also have the uniform joint
+law, by reflection modulo $2^{k-2}$. The two columns are
+dependent. Let $\mu$ give the representations weights
+$(\log p)(\log q)$ normalized to sum to one.
+
+\begin{lem}\label{sparse}
+Fix $A,B,C>0$. Outside $O_{A,B,C}(Xk^{-B})$ targets the law
+$\mu$ exists and
+\[
+       |\mu(E)-\nu(E)|\ll_{A,B,C} k^{-A}\nu(E)
+\]
+simultaneously for all events measurable on any
+$C(\log k)^5$ or fewer free positions of $p$. Both the positions
+and the event may depend on the target.
+\end{lem}
+
+\begin{proof}
+It suffices to treat all prescriptions of $s$ bits in this range.
+An event on those bits is a disjoint union of prescriptions.
+For such a prescription $D$, also denoting the set of odd candidates,
+we claim
+\[
+ \sum_{\substack{p\in D\\p,q\ \mathrm{prime}}}(\log p)(\log q)
+    =4 S_o(N)|D|(1+O(k^{-A})),                       \tag{1}
+\]
+where $S_o(N)$ is the odd singular factor in
+\cite[Section 21]{digits}, bounded below by a positive constant.
+Taking the ratio with the empty prescription proves the lemma.
+
+We detail the changes to the proof of \cite[Theorem 10, part 2]{digits}.
+In Sections 21--26 there replace $[X/8,X/4)$ by $I$.
+Now $|D|=X2^{-s-3}$, and $q\in(X/2,7X/4)$.
+The arguments in the projected weights, including the centres of
+the intervals used to freeze them, remain within the ranges of
+Sections 23 and 25. In the digit product there is one fewer
+fixed high bit. The entropy bounds (21) and odd-denominator
+sampling bound (22) there hold with the same exponents.
+The union estimate (31) still saves a power of $X$ and applies
+to all these prescriptions at once.
+
+\nextpage{The nonzero frequencies}
+
+For the principal coefficient in (34) of \cite{digits}, the
+zeta zero estimate in its proof gives $1+O_J(k^{-J})$ for every
+fixed $J$. This follows from Section 9 there applied to conductor
+one, with the stated height in Section 25. The principal integral
+costs only the inverse bandwidth in error. For the nonprincipal
+pairs use the sum $Z(N)$ at the end of Section 26 there. Its mean
+is $O_J(k^{-J})$ for every fixed $J$. Replace the cutoff $1/L$
+by $k^{-A-2}$ and apply Markov's inequality with $J>A+B+3$.
+Again the excluded set is independent of the prescription.
+
+It remains to quantify the error in (37) there. The zero-frequency
+tail already saves a fixed power of $X$. For nonzero frequencies
+write $d>1$ for the reduced odd denominator. By the dyadic
+estimate immediately preceding (36) with joint conductor one,
+the total over $d>R=k^{2A+10}$ is $O(S_o(N)R^{-3/4})$.
+Indeed the coefficient at each reduced frequency is
+$O_{\eta}(S_o(N)d^{-1+\eta})$ and (22) costs an eighth power
+on a dyadic block. We may use $\eta=1/8$.
+
+For $1<d\le R$ and $(a,d)=1$, any
+$u=\lceil\log_2(4R)\rceil$ consecutive positions include a $j$
+with $\dist{2^ja/d}\ge1/4$, where $\dist{\cdot}$ denotes distance
+to the nearest integer. Otherwise the distances double at
+each step starting at least at $1/d$.
+In the middle half of the $k$ positions neither the frozen interval
+nor the low congruence class fixes any bits. Divide this middle
+range into disjoint blocks of length $u$ and discard those hit
+by a prescribed bit. At most $C(\log k)^5$ blocks are lost,
+leaving $\gg_A k/\log k$. Each remaining block contributes
+at most $1/\sqrt 2$ to the absolute exponential average,
+by its product of cosine factors. This beats every power of $k$
+even summed over all $O(R^2)$ small frequencies.
+
+Reassembling the cells gives (1), with the logarithmic weights
+still present. The sparsity of the tests is used here to bound
+the number of contaminated blocks.
+\end{proof}
+
+Since both prime logarithms are $L+O(1)$, replacing $\mu$ by
+the uniform law changes any nonnegative expectation by a factor
+$1+O(1/k)$. We make this replacement after taking differences.
+
+\newpage
+\head{3}{Avoiding a family of events}
+
+We give a finite form of the truncation used below. It allows a
+further restriction, such as a given word at a boundary.
+
+\begin{lem}\label{avoid}
+Let $J_i$ be finitely many events in a finite nonnegative measure
+space and put $w(S)=\mu(\bigcap_{i\in S}J_i)$. Suppose that
+$0\le\pi_i\le1$, $C,\epsilon\ge0$, and for each subset $S$ of
+size at most $d$, including the empty set,
+\[
+ \left|w(S)-C\prod_{i\in S}\pi_i\right|
+     \le\epsilon C\prod_{i\in S}\pi_i .
+\]
+For any $a\ge1$ one has
+\[
+ \left|\mu\left(\bigcap_i J_i^c\right)-C\prod_i(1-\pi_i)\right|
+ \le C\left(\epsilon\prod_i(1+\pi_i)+a^{-d}\prod_i(1+a\pi_i)\right).
+                                                               \tag{2}
+\]
+\end{lem}
+
+\begin{proof}
+Induct on the number of events. For no events the assertion follows
+from the empty set. If $d=0$, both quantities being compared lie
+in $[0,(1+\epsilon)C]$, which suffices.
+Otherwise remove one event $J_i$. Subtract the avoidance measure
+for the remaining events restricted to $J_i$ from their avoidance
+measure on the full space. Use the induction hypothesis with
+$(C,d)$ for the latter and $(C\pi_i,d-1)$ for the former.
+The main terms subtract exactly. The two error contributions
+restore factors $1+\pi_i$ and $1+a\pi_i$ respectively.
+\end{proof}
+
+For the application let $r$ be fixed, $m=2^h\to\infty$, and
+$m\le k^2$. If $\sum_i\pi_i\le 2rh$ and $C\le1$, then by
+taking $a=2$, $d=\lceil C_r h\rceil$, and
+$\epsilon\ll_r k^{-A_r}$, the right side of (2) can be made
+$o(m^{-2r-3})$. Indeed the two products cost at most
+$\exp(2rh)$ and $\exp(4rh)$, and $k\ge\sqrt m$.
+It suffices to take $C_r=A_r=100(r+1)$.
+For events depending on disjoint blocks of $h^4$ bits,
+Lemma~\ref{sparse} is enough to check all the intersections.
+The total number of bits inspected is $O_r(h^5)$.
+
+\newpage
+\head{4}{Blocks and subtraction}
+
+First suppose $m\le k^2$ and
+\[
+                  k/m\le\log m+C_0                         \tag{3}
+\]
+for a fixed $C_0$. Fix $a,b\ge0$, $r=a+b\ge1$.
+Choose $a$ distinct words in the first column and $b$ distinct
+words in the second, allowing equality across columns.
+We estimate the probability that all the chosen words are missing.
+
+Take consecutive disjoint blocks of $T=h^4$ free positions
+starting at the low end. Ignore the final fragment.
+Within each block compute the second column by subtracting
+the free bits of $p$ from the corresponding block of $N$ modulo
+$2^T$, with incoming borrow set to zero. The first
+$G=\lceil(10r+30)h\rceil$ positions of the block are a buffer.
+For sufficiently large $h$ there is room for the buffer and
+a full word. Record only occurrences entirely in the rest of a
+single block. Call the event of some recorded occurrence of a
+chosen word in block $i$ by this rule $J_i$, and put
+$\pi_i=\nu(J_i)$.
+
+The two possible incoming borrows give different borrows out of
+the buffer only if the buffer of $p$ equals that of $N$.
+The probability of any resulting error is $O(k2^{-G})$
+under either law, by Lemma~\ref{sparse}. Under (3) this is
+$o(m^{-2r-3})$. Under $\nu$ the events $J_i$ are independent
+and each column within one block is uniform. Hence
+\[
+ \pi_i\le rT/m,\qquad
+ \sum_i\pi_i\le rk/m\le2rh,\qquad
+ \sum_i\pi_i^2=o(1).
+\]
+For any subset $\mathcal I$ of the blocks, Lemmas~\ref{sparse}
+and \ref{avoid} give, uniformly in the chosen words and $\mathcal I$,
+\[
+ \mu\left(\bigcap_{i\in\mathcal I} J_i^c\right)
+    =\prod_{i\in\mathcal I}(1-\pi_i)+o(m^{-2r-3}).          \tag{4}
+\]
+We use only the common exceptional set for the required size
+and precision of the tests.
+
+This argument uses events on whole blocks. Inclusion-exclusion
+over starting positions would also have to account at high orders
+for repeated occurrences of a word overlapping itself.
+
+\nextpage{The starts not counted}
+
+There are at most
+\[
+ O\left(k(G+h)/T+T+h\right)=o(m)
+\]
+omitted starts, including the positions lost to the fixed end
+bits. For estimates of absence a small absolute error in probability
+is insufficient. We bound the probability of an omitted occurrence
+together with absence from the other blocks.
+
+At any one omitted start, a specified word in either column
+imposes a necessary condition $E$ on the free bits of $p$
+in its window. At most three positions of the window are lost
+by intersecting it with $[1,k-3]$. For $q$ use both values
+of the incoming borrow. With either value the corresponding
+substring of $p$ is uniquely prescribed by subtraction.
+Thus $\nu(E)\le16/m$. This condition uses positions in at
+most two full blocks, as well as possibly the final fragment.
+
+Discard the full blocks met by the condition. Apply (2) to the
+remaining events with the measure restricted to $E$ and
+$C=\nu(E)$. The required product formula under $\nu$ follows by
+disjointness of bit sets. Lemma~\ref{sparse} still applies after
+including up to $h$ additional positions. With
+$P=\prod_i(1-\pi_i)$, the resulting upper bound is
+\[
+       (1+o(1))P\,\frac{16}m+o(m^{-2r-3}),
+\]
+because removing two factors of $P$ costs $1+o(1)$.
+Summing over omitted starts and all $r$ words, and using
+(4) together with the buffer bound, gives
+\[
+ \mu(\text{all the chosen words missing})
+    =(1+o(1))\exp\left(-\sum_i\pi_i\right)+o(m^{-r-1}).
+                                                               \tag{5}
+\]
+All errors are uniform under (3). The same holds for the
+uniform representation law by the observation after (1).
+
+For later use, the one-column proof works verbatim on only the
+first $K$ free positions if $K/m\le\log m+C_0$ and $K\le k-3$.
+In that case count only starts contained in these positions
+and replace $k$ by $K$ in the block counts. Lemma~\ref{sparse}
+still uses the actual ambient $k$ for its precision.
+
+\newpage
+\head{5}{Overlaps between summands}
+
+Under (3), $h\asymp\log k$ and $m\le k^2$.
+Except for $O_B(Xk^{-B})$ targets for every fixed $B$,
+each word of length $1\le d\le h$ occurs at most
+\[
+               O(k2^{-d}+h^3)                              \tag{6}
+\]
+times on the free positions of $N$. For uniform even targets,
+bits 1 through $k-1$ are independent fair bits.
+Separate starts by their residue modulo $d$. For each word and
+each class the count is a sum of independent indicators. The
+probability of exceeding twice its expectation plus $h^2$
+is at most $\exp(-c h^2)$ by the exponential moment bound.
+There are $O(hm)$ tests. We can also take the union over all
+$h$ satisfying (3) and $m\le k^2$.
+
+Use $\nu$ and the simulated second column of Section~4.
+Consider two starts in the same block, one in each column,
+whose windows overlap in $d\ge1$ positions. On the shared
+segment the corresponding bits of $N$ have to be the sum
+of the prescribed pieces plus a carry of zero or one,
+reduced modulo $2^d$. For each fixed relative displacement,
+(6) leaves $O(k2^{-d}+h^3)$ possible positions in all blocks.
+
+For each such pair the probability of both occurrences is
+at most $2^{-2h+d}$. In fact we can treat the column of
+the lower start as the uniform input to the subtraction.
+Conditional on its digits through the end of that window,
+the remaining $h-d$ high bits of the other window are uniform.
+For equal starts the first word alone gives the required bound.
+There are at most two displacements for each $d$. Thus the total
+intersection cost of all overlaps between the two columns is
+\[
+ \ll_r\sum_{d=1}^h(k2^{-d}+h^3)2^{d-2h}
+ \ll_r kh/m^2+h^3/m=o(1).                                 \tag{7}
+\]
+For disjoint windows in one block the probability of their
+joint specification is $m^{-2}$, even across columns, by the
+same conditioning. The sum of these probabilities is
+$O_r(kT/m^2)=o(1)$. We do not assume independence of the columns.
+For a single column neither (6) nor (7) is needed.
+
+\newpage
+\head{6}{Short overlaps within one summand}
+
+Regard the $r$ chosen words as labelled vertices. Put
+$D=\lceil4\log_2 h\rceil$. In the same column draw an edge
+$i\to j$ with label $d$ if $1\le d\le D$ and the last $h-d$
+letters of word $i$ are the first $h-d$ of word $j$. Loops are
+allowed. For each compatible displacement $d<h$ the joint
+probability at such a pair of starts is $1/(m2^d)$. All
+displacements above $D$ and below $h$ cost at most
+$O_r((k/m)2^{-D})=o(1)$ in total.
+
+For an edgeless family, the sum of individual hit probabilities
+in the retained windows is $rk/m+o(1)$. Distinct words in the
+same column cannot occur at exactly the same position. By the
+first two inclusion-exclusion bounds within each block, using
+the preceding estimates and Section~5,
+\[
+              \sum_i\pi_i=rk/m+o(1).                      \tag{8}
+\]
+An edge fixes all but $O(D)$ digits in one word given another,
+or imposes a period of length at most $D$. Thus at most
+$m^{r-1}h^{O_r(1)}$ ordered families have any edge.
+
+\sub{Counting the exceptional families}
+Take components of the graph ignoring directions. Call a
+component restricted if it has a loop or if some unordered
+pair in it supports two different directed labelled edges.
+Each restricted component has only $h^{O_r(1)}$ assignments.
+Indeed, a loop gives a short period. Two edges in the same
+direction with displacements $d<e$ give period $e-d$ on
+the suffix of the first word after its initial $d$ letters.
+Two opposite edges give period $d+e$ on the first word.
+
+Once one word is known, traverse a spanning tree in either
+direction. At each step at most $2^D$ choices remain.
+For an unrestricted component allow $m$ choices for its
+first word. The number of possible graphs is $h^{O_r(1)}$,
+since there are at most $r^2D$ possible edges.
+If there are $c$ unrestricted components the total number
+of families with such a graph is at most $m^c h^{O_r(1)}$.
+
+\nextpage{An extra cost for having an edge}
+
+In a block, bound the probability of a hit within each component
+using a subset of its words. The following bounds are summed
+over blocks.
+\begin{itemize}
+\item An unrestricted singleton contributes at least $k/m-o(1)$,
+as in (8) for one word.
+\item From a larger unrestricted component choose the two
+words of any edge. There is no loop and exactly one short
+displacement relating these words, in one direction.
+The corresponding pair intersections cost at most $k/(2m)$.
+Hence the contribution is at least $3k/(2m)-o(1)$.
+\item From a restricted component choose one word.
+For its count $Z_i$ in the retained starts of block $i$, put
+$z_i=\EE_\nu Z_i$. Then
+\[
+  \EE_\nu Z_i^2\le 3z_i+z_i^2.
+\]
+Indeed the ordered intersections at overlapping starts
+cost at most $2z_i\sum_{d\ge1}2^{-d}$ and the disjoint ones
+at most $z_i^2$. By Cauchy the hit probability is at least
+$z_i/(3+z_i)$. Since $\sum_i z_i^2=o(1)$, the contribution
+is at least $k/(3m)-o(1)$.
+\end{itemize}
+Between components the pair intersections cost $o(1)$ in all,
+since there are no short edges between them. Consequently when
+the graph has an edge,
+\[
+            \sum_i\pi_i\ge(c+1/3)k/m-o(1),
+            \qquad c\le r-1 .                             \tag{9}
+\]
+
+The number of choices lost to an edge alone would not justify
+discarding all these families. For instance, a constant word
+can recur with a shift of one, making its omission more likely.
+The gain in (9) beyond $ck/m$ compensates for the number of
+choices in every such component.
+
+Equations (8) and (9) continue to hold for the one-column
+variant at the end of Section~4 with $k$ replaced by $K$.
+Only the arithmetic exceptional set is then needed.
+
+\newpage
+\head{7}{The joint law and a uniform upper bound}
+
+Write $(x)_a=x(x-1)\cdots(x-a+1)$, with $(x)_0=1$.
+Under (3) and $m\le k^2$, for every fixed $a,b$ we obtain
+\[
+       \EE\big[(U)_a(V)_b\big]=(1+o(1))\lambda^{a+b}.     \tag{10}
+\]
+Indeed the expectation is a sum over ordered families with
+distinct words within each column. There are
+$(m)_a(m)_b=(1+o(1))m^r$ such families, of which a fraction
+$1-o(1)$ have no edges. Apply (5) and (8) to these.
+The total additive error in (5) is $o(1)$, while
+$\lambda\ge e^{-C_0}$. For any graph with edges, the relative
+contribution from the exponential term is at most
+\[
+ h^{O_r(1)}m^{c-r} \exp\big((r-c-1/3)k/m\big)
+        \ll_{r,C_0} h^{O_r(1)}m^{-1/3}=o(1)
+\]
+by (9). This also absorbs the number of graphs.
+
+For $\lambda\to e^{-t}$ the right side of (10) converges to
+the joint factorial moments of two independent Poisson variables.
+The first moments give tightness, higher moments give uniform
+integrability of each monomial and the limiting moments
+determine the law by finiteness of its moment generating
+function near zero. This proves the first assertion of
+Theorem~\ref{poisson}. Convergence of the probability of $(0,0)$
+follows by taking a small rectangle around it.
+
+If $\lambda\to\infty$, the first two moments give the second
+assertion by Chebyshev's inequality. When $m>k^2$ instead,
+at most $k$ words can occur, so the assertion is deterministic.
+
+If $\lambda\to0$, fix $A>0$ and use only the first
+$K=\lfloor m(\log m+A)\rfloor$ free positions, eventually
+at most $k-3$. Apply the one-column first moment argument
+on this prefix, with no need for (6). The expected number
+missing on each side of this shorter piece is $e^{-A}+o(1)$.
+Thus the probability of any omission in the full strings has
+upper limit at most $2e^{-A}$. Let $A\to\infty$.
+
+\nextpage{An exceptional set independent of the sequence}
+
+For clarity, we make the exceptional sets in
+Theorem~\ref{poisson} independent of all the fixed parameters.
+For each integer $j\ge1$ include all the arithmetic tests needed
+for $r\le j$ and the frequency tests of Section~5 for
+$C_0=j$. Use exceptional exponents at least $j+2$. Take the
+lower threshold on $k$ so large that the union has size at most
+$X k^{-j}$ and the relative errors in (10) are at most $1/j$
+uniformly when $m\le k^2$ and $k/m\le\log m+j$. This last
+restriction forces $h\to\infty$ as $k\to\infty$ for fixed $j$.
+For the prefix test the estimates for any fixed $A$ use only
+the uniform arithmetic test for the first moment.
+Use successive increasing thresholds, retaining the earlier
+tests and their precision requirements at each stage. This
+gives a single choice of exceptional sets as asserted.
+
+\sub{An upper bound valid for each target}
+Take $h=\lfloor\log_2 k\rfloor-1$. For a uniform string of $k$
+fair bits, let $Z$ be the number of missing words. We show
+$\EE Z\gg m$. For one word write $P_j$ for the probability of
+missing it at the first $j$ starts. Independence on disjoint
+intervals gives
+\[
+ P_{j-1}-P_j\le m^{-1}P_{\max(0,j-h)}.
+\]
+Set $x=(1+4h/m)/m$. For large $k$,
+$x(1-x)^{h-1}\ge 1/m$ by Bernoulli's inequality.
+Induction therefore gives $P_j\ge(1-x)P_{j-1}$.
+Thus $\EE Z\ge m(1-x)^k\gg m$ since $2\le k/m<4$.
+
+Group the bits into independent blocks of length $h$, with
+possibly a shorter final block. Changing one block affects
+fewer than $2h$ windows. The number of new distinct words and
+the number lost are each at most $2h$, so $Z$ changes by at
+most $2h$. The bounded differences inequality \cite{bd} gives
+\[
+     \PP(Z=0)\le\exp(-c k/h).
+\]
+There are $X$ strings. Even counting all possible first summands,
+regardless of primality or the opposite column, proves the
+claimed upper bound. For targets outside the arithmetic
+exception, (1) with no bits prescribed gives $\gg X/L^2$
+representations, so their complete fraction satisfies the
+same bound with a smaller $c$.

@@ -549,6 +549,16 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [First edition sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/e6264cf92d4f803316c9bf9aec4519ee41640a50/paper/prime-digits) · [GitHub push 57440698404](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `e4d32d31e25cdffc152125cdf5540367f60aa6e350e398e4dd9e940b8d2973f1`
 
+<a id="binary-words"></a>
+
+### [Goldbach pairs containing all binary words](paper/binary-words/README.md)
+
+[两端含全部等长二进制字串的哥德巴赫分拆](paper/binary-words/README.zh.md)
+
+The first draft and the [first public preprint](paper/binary-words/paper.pdf) date to 1 January 2027.
+
+初稿与[首份公开预印本](paper/binary-words/paper.pdf)均为 2027 年 1 月 1 日。
+
 <a id="power-shifts"></a>
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](paper/power-shifts/README.md)

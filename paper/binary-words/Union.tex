@@ -1,0 +1,304 @@
+\newpage
+\head{14}{A sieve on a union of intervals}
+
+To gain one bit in the result for every target, we use many
+different complete words. This leads to a distribution problem
+in which the total length can be large even though the individual
+intervals are short. The cost in the bilinear estimates will be
+the square root of the number of intervals.
+
+In this section put $a=.092$, $b=.299$ and $L=\log N$.
+For $\mathcal I\subset[0,N]$, count primes $p\in\mathcal I$
+such that $x=N-p$ is squarefree, coprime to $N$, has at most
+two prime factors and has least prime factor $>N^a$.
+Give a pair weight $1/2$ if $x$ is composite with a prime
+factor below $N^b$, and one otherwise. Write $R(\mathcal I)$
+for this weighted count and put
+\[
+ \mathfrak S(N)=\prod_{\ell\ {\rm prime}}
+  \left(1-\frac1\ell\right)^{-2}
+  \left(1-\frac{\#\{0,N\bmod\ell\}}{\ell}\right).
+\]
+
+\begin{prop}\label{union}
+Fix $0<\delta<1/2$. For every sufficiently large even $N$
+and every union $\mathcal I$ of $r$ disjoint intervals in
+$[\delta N,(1-\delta)N]$, of total length $H$, we have
+\[
+ H\ge N^{.973}\sqrt r
+ \quad\Longrightarrow\quad
+ R(\mathcal I)\ \ge\ .004\,\frac{H\mathfrak S(N)}{L^2}.
+\]
+\end{prop}
+
+\begin{proof}
+Since $H\le N$ we have $r\le N^{.054}$. We may drop all
+intervals of length below $N^{.9}$, losing at most $N^{.954}$
+in length. We keep $H,r$ for the original parameters.
+Write $\mathcal J=N-\mathcal I$ for the reflected set after
+these deletions. All implied constants can depend on $\delta$.
+
+We use the signed sum of \cite[Section 4]{digits} with
+$F=1$ and both sieve levels $D=N^{.473-\eps}$, for a sufficiently
+small fixed $\eps>0$. The pointwise inequality is unchanged.
+There is no need to trim intervals in this fixed interior.
+The total cost from squares, the lower threshold and divisors
+of $N$ is $O(N^{1-a}+L)$, over the whole set.
+
+\nextpage{What is needed from primes}
+
+Let $A_0(x)$ count ordered products of $j\ge3$ primes
+$\ge N^b$, weighted by $1/j!$. For $A_1(x)$ use $j\ge2$
+such factors and one additional prime in $[N^a,N^b)$,
+again with weight $1/j!$. Repetition is allowed. We need
+distribution up to $D$ of
+\begin{itemize}
+\item primes in $\mathcal I$ with main term
+$\int_{\mathcal I}dy/\log y$,
+\item either $A_i$ in $\mathcal J$ with main term
+$\sum_{x\in\mathcal J} A_i(x)$.
+\end{itemize}
+That is, for each modulus $d\le D$, subtract the main term
+divided by $\varphi(d)$ from the count on any one unit class.
+The sum over $d$ of the maximum absolute errors will be
+$\ll_C H L^{-C}$ for every fixed $C>0$.
+We also check the volume bound for each product.
+
+\sub{Small conductors}
+For a product fix all factors except one large prime $y$.
+Write $m$ for the product of the fixed factors and $W=N/m$,
+so $W\ge N^b$ for a nonempty range. For the prime sum take
+$m=1$. An interval of length $H_i$ for the full product
+gives one of length at most $H_i/m$ for $y$, on scale $W$.
+For this last interval $U$, possibly shortened at the lower
+prime cutoff, let $E_f$ be the maximum discrepancy for primes
+modulo $f$ as above with integral over $U$. Then
+\[
+ \sum_{f\le N^{.04}} E_f \ll_C (H_i/m)L^{-C}.
+\]
+Indeed $H_i/m\ge WN^{-.1}$, so $.1/b<.4$ and
+$H_i/(m\sqrt W)\ge N^{.0495}$. This is Timofeev's theorem
+\cite[(1.4)]{thorner} with fixed margins. One can split into
+a bounded number of dyadic scales, using length parameter
+$\min(H_i/m,Y)$ on a piece of scale $Y\asymp W$ and the
+maximum over shorter intervals. As in \cite[Section 5]{digits},
+a finite grid in the length exponent suffices. The cost
+$O(N^{.04}\sqrt W L^2)$ for prime powers is absorbed,
+and partial summation gives ordinary counts.
+
+\nextpage{Inversion before taking absolute values}
+
+For $d=cs$ and a primitive conductor $1<c\le N^{.04}$,
+fix $(m,d)=1$ and let $e$ be the desired unit class times
+$m^{-1}$. Orthogonality on units and M\"obius inversion give
+\begin{align*}
+ &\sum_{\chi\bmod c}^{*}\overline\chi(e)
+       \sum_{\substack{y\in U\ {\rm prime}\\(y,d)=1}}\chi(y)\\
+ &=\sum_{f\mid c}\mu(c/f)\varphi(f)
+      \#\{y\in U\text{ prime}:(y,d)=1,\ y\equiv e\bmod f\}.
+\end{align*}
+Removing coprimality in each count costs $O(L)$ and the
+integrals cancel. Divide by $\varphi(d)$ and sum. Writing
+$c=fj$ and using $\varphi(fjs)\ge\varphi(f)\varphi(j)\varphi(s)$
+gives an error for this $m,U$ of at most
+\[
+ \ll L^2\sum_{f\le N^{.04}}(E_f+O(L)).
+\]
+The multiplicity at $m$ is bounded, since there are only a
+bounded number of factors. Sum over $m\le N^{1-b}$ and all
+intervals. The first term is acceptable by the preceding
+bound. The second contributes $O(rN^{1-b+.04}L^3)$.
+
+For the principal character use the same prime estimate at
+$f=1,m=1$. A prime in the retained interior exceeds $D$.
+For products the principal correction comes from prime
+divisors $\ell$ of $x$ dividing $d$. Since
+$\sum_{\ell\mid d,\,d\le D}1/\varphi(d)\ll L/\ell$ for
+each such prime, this costs $O(N^{1-a} L)$ in all.
+
+Finally the estimate at $f=1$ for general $m$ gives (6) of
+\cite[Section 6]{digits} with $H_i$ in place of the length,
+uniformly. On this interior $\log x/L=1+O(1/L)$.
+The remaining reciprocal prime sums and factorials are the
+same, so we may use the volume bound there with parameter
+$\tau=1$ after summing the lengths. Each error is uniform
+relative to $H_i/L$, as required for the sum.
+
+\nextpage{The square root of the number of intervals}
+
+For $c>N^{.04}$ keep the primitive character modulo $c$,
+incorporating coprimality to $s$ in the coefficients.
+For primes it suffices to treat $\Lambda$ on arbitrary
+prefixes of $\mathcal I$, by partial summation. The cost
+of higher powers in this character estimate is
+$O(D\sqrt N L^2)$, by counting them trivially for every
+modulus. Use Vaughan's identity with both cutoffs $N^{.1}$.
+In the linear sums the outer variable is at most $N^{.2}$,
+with coefficients bounded by a power of $L$. On the inner
+intervals remove $(n,s)=1$ by divisors and use the
+P\'olya--Vinogradov bound $O(\sqrt c L)$ for a primitive
+character. A logarithmic weight costs another factor $O(L)$.
+Summing with weight $1/\varphi(cs)$ over the primitive
+characters and $cs\le D$, the total is
+\[
+ \ll r N^{.2} D^{3/2} L^{O(1)}.
+\]
+Indeed there are at most $\varphi(c)$ characters and
+$\sum_{s\le D}\tau(s)/\varphi(s)\ll L^{O(1)}$ with $\tau$
+the divisor function. This suffices since $H/r\ge N^{.946}$.
+
+\sub{A simultaneous cutoff}
+For the bilinear sums in Vaughan's identity and both product
+sums we have two variables of size at least $N^{.1}$. We
+must impose one union condition on their product. Let
+$\mathcal A$ be that union with endpoints moved to half
+integers, preserving all integer decisions. Put $z=1/L$,
+\[
+ K(t)=\int_{\log\mathcal A} e^{zu} e^{itu}\,du.
+\]
+This is the sum of the endpoint differences of
+$y^{z+it}/(z+it)$. For $T\ge1$ the squared $L^2$ distance
+between $e^{zu}\ind_{\log\mathcal A}$ and its translate by
+$1/T$ is $O(r/T)$. The indicators differ on length at most
+$2r/T$, and the smooth factor varies by $O(1/T)$ on bounded
+support length. By Plancherel,
+\[
+ \int_{T\le|t|\le2T}|K(t)|^2dt\ll r/T,
+\]
+since $|1-e^{it/T}|$ is bounded below there.
+
+\nextpage{Large conductors and the signed sum}
+
+Cauchy--Schwarz gives
+\[
+       \int_{|t|\le N^5}|K(t)|dt\ll \sqrt r\,L,
+\]
+including the bounded contribution at $|t|\le1$.
+Use truncated Perron inversion on each dyadic rectangle of
+variable scales $M_1,M_2$ meeting the product condition,
+so $M_1M_2\asymp N$. The error per integer product is
+$O(rN^{-4})$ by the half-integer separation at each
+endpoint. It is negligible even summed over the rectangles,
+terms and moduli.
+
+For each $t$ the two coefficients absorb the powers
+$n^{-z-it}$ and still have squared sums
+$\ll M_i L^{O(1)}$. For the switched products use the split
+$m,y$ above, with the other factors contributing a bounded
+coefficient on $m$. At conductor scale $c\asymp C_0$, for
+fixed $s$, Cauchy--Schwarz and the multiplicative large
+sieve \cite{large} give, up to powers of $L$,
+\[
+ \frac{\sqrt{M_1M_2(M_1+C_0^2)(M_2+C_0^2)}}
+      {\varphi(s) C_0}
+ \ll \frac{N/C_0+N^{.95}+C_0\sqrt N}{\varphi(s)} .
+\]
+Here $1/\varphi(cs)\le(c/\varphi(c))/(c\varphi(s))$.
+This estimate is uniform in $t$. After integration and
+summation the bound is
+\[
+ \ll \sqrt r\,L^{O(1)}
+       (N^{.96}+N^{.95}+N^{.973-\eps}).
+\]
+Thus the asserted distribution estimates hold.
+
+These are precisely the error estimates needed in (1) of
+\cite[Section 4]{digits}. The two sieve main terms and the
+volume subtraction now give the limiting lower bound of
+\cite[Section 7]{digits} relative to $H\mathfrak S(N)/L^2$.
+With both limiting exponents $.473$ this bound is at least
+$423474247789/10^{14}>.004$. The strict margin allows a
+sufficiently small fixed $\eps$ by continuity of the terms.
+\end{proof}
+
+\nextpage{Placing many complete strings}
+
+\begin{proof}[Proof of Theorem~\ref{almost}]
+Take $h=\lfloor\log_2 k\rfloor-6$, $m=2^h$, $D=m+h-1$.
+There are $2^{m/2}$ binary strings of length $m$ in which
+all $h$-letter words occur cyclically, with the starting point
+distinguished \cite[Theorem 5]{bruijn}. Append the first $h-1$
+digits to each. This gives the same number of distinct
+complete strings of length $D$ in the ordinary linear sense.
+
+Let
+\[
+         G=X/64,\qquad U=G/2^{2D}.
+\]
+These are integers for large $k$. We write the first summand as
+\[
+       p=24G+jU+u,\qquad
+       0\le j<2^{2D},\qquad 0\le u<U .
+\]
+In particular $p\in I$. Take the larger of the two integer
+ranges $u\le N\bmod U$ and $u>N\bmod U$ inside $[0,U)$.
+It contains at least $U/2$ integers. On this range the borrow
+$\xi$ from the higher digits in $q=N-p$ is fixed.
+
+For every ordered pair of our strings, require the lower
+$D$ bits of $j$ to equal the first string. Require the upper
+$D$ bits of
+\[
+          \left(\lfloor N/U\rfloor-j-\xi\right)\bmod 2^{2D}
+\]
+to equal the second. The lower choice fixes the borrow into
+the upper block and the second requirement determines the
+remaining bits of $j$ uniquely. Distinct pairs give distinct
+$j$. The prescribed blocks are in $p$ and $q$ respectively,
+both below position $k-6$.
+
+We have obtained $r=2^m$ disjoint half-open intervals for $p$
+within a fixed proportional interior. Their total length
+satisfies
+\[
+ \frac{H}{\sqrt r}\ge\frac U2\,2^{m/2}
+     \gg X\,2^{-3m/2-2h}\ge X^{1-3/128-o(1)},
+\]
+as $m\le k/64$. This exceeds $N^{.973}$ for sufficiently
+large $k$. Proposition~\ref{union} gives the desired pair.
+\end{proof}
+
+\nextpage{An elementary count sufficient for the intervals}
+
+Here is a proof of the needed supply of strings independent
+of the exact enumeration in \cite{bruijn}. It is included
+in the formal verification. Put $M=m/2$ and assume $h\ge160$.
+The $m$ edges of the de Bruijn graph have labels $0\le x<m$.
+At vertex $i$ match the incoming edges $2i,2i+1$ bijectively
+to the outgoing edges $i,i+M$. There are $2^M$ choices,
+each defining a permutation of the edges.
+
+If the cycle containing zero is incomplete, choose the least
+$x$ outside it. Then $i=\lfloor x/2\rfloor<x$ belongs to it.
+The edge mapped to $i$ must therefore be the other incoming
+edge at vertex $i$. Switch the matching there. This exchanges
+the images of those two edges, joining their cycles. Iterate
+until there is just one cycle.
+
+There are at most $m/128$ joins absorbing at least $128$
+edges each. To count the others, suppose $x$ returns after
+$t$ steps, $1\le t<128$. At each step one removes the low
+bit and appends a high bit. Hence for some $0\le u,b<2^t$,
+\[
+             x+mb=2^t x+u.
+\]
+Thus $x$ is $\lfloor mb/(2^t-1)\rfloor$ or one less.
+There are at most $256\cdot2^{128}$ such labels for all
+matchings together. A label absorbed into the zero cycle
+is never used again as the outside label. The total number
+of switches is at most $M/32$.
+
+Each final matching covers at most
+\[
+     \sum_{j\le M/32}\binom Mj\le
+        17^M/16^{31M/32}\le 2^{M/4}
+\]
+initial choices, by expanding $(16+1)^M$.
+There are therefore at least $2^{3M/4}=2^{3m/8}$ successful
+matchings. Reading the full cycle from edge zero gives a
+complete linear string of length $D$. Its $m$ successive
+windows recover the cycle and hence the matching.
+With these strings the last exponent in the interval argument
+becomes $1-13/512-o(1)>.973$. In fact for $k\ge2^{166}$,
+\texttt{WdPower} verifies $H/\sqrt r\ge X^{.974}$ for the
+constructed intervals, before any arithmetic input.

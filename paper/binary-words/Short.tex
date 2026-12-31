@@ -1,0 +1,222 @@
+\newpage
+\head{12}{A short range of ordinates}
+
+Consider a family as in Lemma~\ref{density} with
+$\operatorname{rad} l\le B^{10}$. We use the small-radical
+zero-free estimate as in \cite[Section 9]{digits}.
+For conductors $d\mid l$ and ordinates $|\gamma|\le X^{.254}$,
+apart from a possible real exception, Iwaniec's zero-free region
+\cite[Theorem 2]{iwa} gives
+\[
+ (1-\beta)L\gg
+ \frac{L}{\log\operatorname{rad}d+
+                    (L\log L)^{3/4}}
+ \gg L^{1/4}(\log L)^{-3/4}.
+\]
+At conductor one use the Vinogradov--Korobov region \cite{vk}.
+All primitive real conductors in this range of radicals are at
+most $4B^{10}$, since their odd part is squarefree and their
+2-part divides eight. By Landau--Page uniqueness \cite{zeros}
+there is at most one exceptional real character $\chi_*$
+with a real zero $\beta_*>1-c_0/\log B$, taking $c_0$ sufficiently
+small. Make this choice once for the whole scale using all real
+conductors up to $4B^{10}$. Other real zeros satisfy the displayed
+saving or a stronger one.
+
+Consequently, for any fixed $C>0$,
+\[
+ \sum_{\chi\in\mathcal C}\,
+ \sum_{\substack{|\gamma-t_0|\le T\\ \rho\ne\rho_*}} X^{\beta-1}
+             \ll_C B^{-C}.                                \tag{23}
+\]
+The exclusion refers to the exceptional character and zero
+together. It applies only when that character induces a member
+of the family. There is at most one such member. Indeed
+$\beta<.74$ costs $O(X^{-.005} L^{O(1)})$ by the total count.
+For $\beta\ge.74$, sort $(1-\beta)L$ into unit intervals
+$[j,j+1)$. Each contributes at most
+$L^{O(1)}\exp(-.02j)$ by (18), starting at a value of $j$
+growing faster than $\log B$.
+
+\sub{Localizing the explicit formula}
+Suppose $|\zeta|\le XB^{6}/H^2$. Take $x_0\in J$.
+The required centre is $t_0=-2\pi\zeta x_0$, which satisfies
+$|t_0|\le X^{.253}$ for sufficiently large $X$.
+
+\nextpage{Smoothing the endpoints}
+
+Replace $\ind_J$ by a smooth function $\phi$ between zero and one
+supported on $J$, equal to one except within $HB^{-150}$ of
+its ends, with
+$\|\phi^{(j)}\|_\infty\ll_j(B^{150}/H)^j$.
+For a shorter interval one may take the zero function.
+On the original progression the cost for either $P$ or $W$
+is $O((ZB^{-150}+1)L)$ by counting integers.
+Put $f(y)=\phi(y)e(\zeta y)$ and
+$\widetilde f(s)=\int f(y)y^{s-1}\,dy$.
+The smooth explicit formula gives
+\begin{align*}
+ \sum_{p\ {\rm prime}}(\log p) f(p)\chi(p)
+   ={}&\ind_{\chi\ {\rm principal}}\widetilde f(1)
+      -\sum_{\rho}\widetilde f(\rho)+O(X^{1/2}L^2).
+\end{align*}
+Here the zeros are those of the inducing primitive character.
+This follows by Mellin inversion against the negative logarithmic
+derivative and the usual contour shift \cite{ked,zeros}.
+For precision, the simple pole at one gives the first term,
+the trivial zeros including any zero at the origin cost $O(H/X)$
+by summing their transforms, and the horizontal integrals vanish
+along ordinates separated from the zeros by inverse logarithms.
+For fixed $f$ the transform decays to arbitrary order on vertical
+strips. Shifting left through negative half integers gives a vanishing
+remainder by the functional equation and the support away from zero.
+Removing prime powers costs $O(X^{1/2}L^2)$, and primes in the
+support do not divide $l$.
+
+For $0\le\beta\le1$ the transform is $O(HX^{\beta-1})$.
+To see decay away from $t_0$, write the integrand in $\log y$,
+factoring out $y^{i(\gamma-t_0)}$. The remaining phase is
+$2\pi\zeta y+t_0\log y$. Its first derivative costs
+$O(|\zeta|H)$, higher derivatives $O_j(|\zeta|X)$.
+These and the derivatives of the cutoff are bounded at order $j$
+by $O_j(X^{.127j})$ in the product rule for the amplitude,
+apart from the factor $X^\beta$.
+Thus outside $|\gamma-t_0|\le T$ we gain
+$O_j((X^{.127}/|\gamma-t_0|)^j)$ by integration by parts.
+Taking $j$ sufficiently large makes the total tail over the family
+$O(X^{-2})$ by the unit-interval zero count.
+
+\nextpage{Comparison of the prime and model sums}
+
+For coefficients bounded by $O(L/F)$ supported on such a family,
+(23) and Section~12 allow us to keep only the principal integral
+and the possible exceptional integral in the weighted sum.
+The total error is $O(ZB^{-100})$, since
+\[
+  X^{.127} X^{1/2}L^3 / F\ll ZB^{-100}.
+\]
+We use the smoothed integrals first. For the retained terms
+we may restore $J$ at cost $O(ZLB^{-150})$.
+
+\sub{Outside the principal arcs}
+In (17) the hypotheses hold by (16), with
+$\operatorname{rad}l\le2B^{.2}$. For a real character inducing
+a character modulo $l$ the primitive conductor divides $8r$.
+In (17) translation $j\mapsto j+8r$ preserves the unit
+condition and both possible retained characters.
+Therefore the coefficient vanishes unless $s\mid8r$.
+If $s>Q$ this is impossible. If $s\le Q$, being outside (12)
+gives $|\zeta|>Q/H$. Each remaining integral is $O(H/Q)$
+by partial summation, also for the decreasing weight
+$y^{\beta_*-1}$. This proves the required bound for the
+prime sum and completes (11) outside (12).
+
+\sub{On a principal arc}
+Now use the approximation $a/s$ from (12) and
+$\zeta=(\alpha-a/s)/F$. Let $l=Fs$, enlarged to
+$\operatorname{lcm}(Fs,r_*)$ if the correction is used.
+Here $l\le FB^6\le X^{.127}$, so take $g=l$ and all
+characters. The radical is at most $2B^6$.
+In the absence of the correction, a possible $r_*>B$
+cannot divide $Fs$, since then $r_*\le8s\le8B^{1/2}$.
+
+The periodic factor on the units of modulus $l$ is supported
+on $y\equiv c\bmod F$. Denote it by $A(y)=e(a(y-c)/(Fs))$
+on that class, zero elsewhere. Its character coefficients
+are $O(L/F)$ by counting the classes.
+The prime sum, up to the constant phase and the allowed error,
+therefore equals
+\[
+ \frac1{\varphi(l)}
+ \sum_{v\bmod l}^{*} A(v)
+  \int_J e(\zeta y)\big(1-\chi_*(v)y^{\beta_*-1}\big)\,dy, \tag{24}
+\]
+omitting the starred correction when absent.
+
+\newpage
+\head{13}{Completing the comparison}
+
+Every prime factor of the last modulus $l$ is below $z$.
+On a unit class modulo $l$, the uncorrected weight $w$ has
+sum over every subinterval $J'\subset J$ equal to
+\[
+ \frac{|J'|}{\varphi(l)}
+  +O\left(\frac{H B^{-150}}{\varphi(l)}+D_0/V\right).
+\]
+Indeed apply the one-dimensional fundamental lemma at level
+$D_0$ as in Section~9. The primes dividing $l$ were already
+avoided, giving the factor $l/\varphi(l)$ after normalization.
+Nonunit classes contribute zero. Inserting the phase and
+possible correction by partial summation costs $O(1+Q)$
+in the error, since $H|\zeta|\le Q$. Summing over at most
+$l/F\le B^6$ classes gives (24) for the model as well,
+with error $O(ZB^{-100})$. This proves (11) on all arcs.
+
+\sub{Lower bound for the model}
+Return to the intervals of Section~8 and fix $c,c'$.
+For $N\equiv c+c'\bmod F$ in the batch, all $q\in J_q$
+with $q\equiv c'\bmod F$ have $N-q\in J_p$ in the other
+class. Sift $q(N-q)$ by primes below $z$ not dividing $F$.
+Each excludes $\nu_\ell=\#\{0,N\bmod\ell\}$ classes,
+fewer than $\ell$ since $N$ is even. The dimension-two
+fundamental lemma gives at least a constant times
+\[
+           Z\prod_{\substack{\ell<z\\\ell\nmid F}}
+               (1-\nu_\ell/\ell)\gg Z V^2
+\]
+survivors, since $\prod_{\ell>2}(1-1/(\ell-1)^2)>0$.
+The remainder is $O(D_0 L)$ by
+$\sum_{d\le D_0}2^{\omega(d)}\ll D_0 L$.
+
+Each survivor contributes $V^{-2}$ before correction.
+When present the correction in each weight is bounded below by
+\[
+ 1-y^{\beta_*-1}\gg\min(1,(1-\beta_*)L)\gg B^{-.0004}
+\]
+by Siegel's theorem \cite{zeros}, since $r_*\le B$.
+Thus the model convolution is $\gg ZB^{-.001}$.
+
+\nextpage{Passing to primes}
+
+Take the two sequences in progression coordinates
+\[
+ \begin{split}
+    P_1(j)&=P(Fj+c)\ind_{J_p}(Fj+c),\\
+    P_2(j)&=P(Fj+c')\ind_{J_q}(Fj+c')
+ \end{split}
+\]
+and define $W_1,W_2$ in the same way with the model $W$.
+Here the subscripts label sequences, independently of the words
+in Section~8. The norms squared are $O(ZL^2)$ since
+$|J_p|=2H$, $|J_q|=H$ and both weights are $O(L)$.
+The output at $N$ uses the integer
+\[
+                         n=(N-c-c')/F.
+\]
+Replace one input at a time, using (11) for the Fourier supremum
+of the difference and Parseval for the other factor. We get
+\[
+ \sum_{n\in\Z}|(P_1*P_2)(n)-(W_1*W_2)(n)|^2
+       \ll Z^3 L^2 B^{-.1}.
+\]
+Discard outputs with error exceeding half the lower bound of
+Section~13. In the fixed batch and class at most
+\[
+         O(Z L^2 B^{-.098})=O(Z\exp(-L^{.14}))
+\]
+targets have been discarded. On every remaining target remove
+the two logarithms, each $O(L)$. This proves
+Proposition~\ref{short} and hence Theorem~\ref{exist}.
+\hfill$\square$
+
+\sub{What the size of the exceptional set permits}
+A typical target in the batch has on the order of $H/F$
+integer candidates in the prescribed blocks. We lose a factor
+$L^2$ and a subexponential factor in the lower bound for prime
+pairs. The total exceptional count allows summation over the
+batches and residue classes because each estimate uses the scale
+$H/F$ of its own output range. It also permits any fixed power
+of $\log X$ many prescribed block pairs if one keeps, for
+instance, the stronger bound $O(ZL^2 B^{-.098})$ until the
+end. It does not justify a union over all pairs of linear-length
+binary blocks.

@@ -463,3 +463,15 @@ roots = [
   "ColourPlan", "ColourRules", "ColourSieve", "ColourThreshold",
   "Plan16", "Plan17", "Plan18", "Plan19"
 ]
+
+[[lean_lib]]
+name = "BinaryWords"
+srcDir = "paper/binary-words/checks"
+roots = [
+  "WdAdjust", "WdBase", "WdBatch", "WdCell", "WdCount",
+  "WdCover", "WdGear", "WdGroups", "WdMany", "WdMerge",
+  "WdPair", "WdPower", "WdResidue", "WdRow24", "WdRow25",
+  "WdRow26", "WdRow27", "WdSeed", "WdSeeds", "WdShort",
+  "WdSieve", "WdSplit", "WdString", "WdTiles", "WdTransfer",
+  "WdWalk", "WdWord"
+]

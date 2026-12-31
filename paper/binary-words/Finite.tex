@@ -1,0 +1,96 @@
+\newpage
+\head{15}{A finite range with both summands prime}
+
+\begin{thm}\label{finite}
+For $20\le k\le27$ every even $N\in[2^k,2^{k+1})$ has a
+representation with both summands complete at length
+$h=\lfloor\log_2 k\rfloor-1$.
+\end{thm}
+
+Here $h=3$ on all eight bands. The proof uses a small list
+of first summands per band, independent of the target.
+A list need not be minimal.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$k$ & Even targets & First-summand list size\\
+\midrule
+20 & 524288 & 244\\
+21 & 1048576 & 237\\
+22 & 2097152 & 241\\
+23 & 4194304 & 249\\
+24 & 8388608 & 257\\
+25 & 16777216 & 266\\
+26 & 33554432 & 279\\
+27 & 67108864 & 287\\
+\midrule
+Total & 133693440 & 2060\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+Index the odd integer $2i+1$ by $0\le i<2^k$. Form a binary
+mask $M$ with ones only at indices of complete odd primes.
+It suffices for each word to occur in the $k-1$ low bits of $i$,
+which are positions 1 through $k-1$ of $2i+1$.
+For word $w$ and start $j$ on the index string the acceptable
+positions are
+\[
+          i\bmod 2^{j+h}\in[2^j w,2^j(w+1)).
+\]
+Take the union over $0\le j<k-h$, then the intersection over
+$0\le w<2^h$. Exclude $i=0$ and indices with a small odd
+divisor of $2i+1$ by deleting periodic masks.
+For divisor $d$, the deleted indices satisfy
+$i\equiv(d-1)/2\bmod d$. We can delete even the index of the
+prime $d$ itself. The sieve need only include all odd primes
+up to $\sqrt{2^{k+1}}$. Its extra deletions do no harm.
+
+\nextpage{Checking the covered sums}
+
+For each index $i$ on the supplied list, check $M_i=1$ and
+$2i+1\in I$ before including the shift of $M$ to the left by
+$i$ places. Take the bitwise union of these shifted masks.
+Bit $t$ is set only if $t=i+j$ for two admitted indices,
+so the corresponding sum of primes is $2t+2$.
+All bits in
+\[
+                 [\,2^{k-1}-1,\;2^k-1\,)
+\]
+are set. The exact lists and these bitwise checks are in
+\texttt{WdBase.lean} for $20\le k\le23$ and
+\texttt{WdRow24.lean} through \texttt{WdRow27.lean} for the
+other bands. They prove the coverage in the table.
+\end{proof}
+
+\sub{Scope of verification}
+The companion directory \texttt{checks} uses Lean 4.36.0
+and the matching Mathlib version. All 27 modules together have
+351 axiom reports. The only permitted axioms in those reports
+are propositional extensionality, classical choice and quotient
+soundness.
+
+\begin{itemize}
+\item \texttt{WdWalk} and \texttt{WdWord} prove the universal
+word construction. \texttt{WdResidue}, \texttt{WdPair},
+\texttt{WdSplit} and \texttt{WdBatch} give the block placements,
+including the eventual length bounds and reductions to an
+arithmetic supply hypothesis.
+\item \texttt{WdTransfer} proves the finite weighted estimate (2).
+The sparse estimates for primes, the overlaps, the probability
+limits and the analytic arguments are paper proofs.
+\item The nine modules ending in \texttt{WdPower} give the
+elementary count in Section~14 and the family of intervals.
+\item The remaining modules prove Theorem~\ref{finite}, including
+primality and coverage. The generators in \texttt{WdSeed} and \texttt{WdGroups}
+supply numerals. The proofs check their properties in the kernel.
+The separate standard-library program \texttt{witness.py}
+sieves the odd indices independently and verifies every target.
+Its optional search reproduces the lists.
+\end{itemize}
+
+These finite bands do not give a starting threshold for the
+asymptotic estimates. In particular the requirement at length
+$\lfloor\log_2 k\rfloor-1$ for every larger target remains open.

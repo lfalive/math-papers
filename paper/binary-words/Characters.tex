@@ -1,0 +1,217 @@
+\newpage
+\head{11}{A density estimate in a shifted interval}
+
+The phase in (16) can be much larger than $B^{.2}/H$.
+In the explicit formula its central ordinate can be of order
+$(X/H)^2 B^{.2}$. We use a zero detector on a shorter interval
+around this ordinate. We give the details to specify the losses
+for a family with a common character twist.
+
+\begin{lem}\label{density}
+Let $g\mid l$, $g\le X^{.127}$, $l\le X^{.253}$.
+Let $\mathcal C$ be a family of distinct characters modulo $l$
+whose pairwise quotients are induced from modulus $g$.
+Take $|t_0|\le X^{.253}$ and $T=X^{.128}$.
+For $.74\le\sigma\le1$ the number of nontrivial zeros
+$\rho=\beta+i\gamma$ of the associated primitive $L$-functions
+with $\beta\ge\sigma$, $|\gamma-t_0|\le T$, counted with
+multiplicity over the family, is
+\[
+                    \ll X^{.98(1-\sigma)}L^{O(1)}.         \tag{18}
+\]
+There are $O(X^{.255} L^{O(1)})$ zeros in total in the interval.
+\end{lem}
+
+\begin{proof}
+There are at most $\varphi(g)$ characters. The count in a
+unit interval per character is $O(L)$ by the usual zero count
+\cite{zeros,ked}. This proves the total bound. For (18)
+thin the ordinates within each character to spacing at least
+$L^2$, losing $O(L^3)$ by partitioning into separated classes.
+
+We use a mean square estimate for such points, also after any
+common vertical shift. If $M\le X^2$ and the coefficients are
+independent of the point, then
+\[
+ \sum_{\chi,\gamma}
+   \left|\sum_{n\le M} a_n\chi(n)n^{-i\gamma}\right|^2
+       \ll (M+gT)L^2\sum_{n\le M}|a_n|^2 .                 \tag{19}
+\]
+Indeed, fix one character of the family and absorb it into the
+coefficients. The others are obtained by multiplying by distinct
+characters modulo $g$. Integrate the square on an interval of
+length $2T+2$ and sum over all characters modulo $g$.
+Orthogonality leaves pairs $n\equiv n'\bmod g$.
+
+\nextpage{The mean square on the critical line}
+
+The diagonal costs $O(gT)$ times the coefficient norm squared.
+Off the diagonal the integral costs $O(M/|n-n'|)$.
+At each $n$ sum over differences divisible by $g$ and use
+$2|a_na_{n'}|\le|a_n|^2+|a_{n'}|^2$, giving $O(ML)$ after
+the character factor. To pass to the separated points, on the
+unit interval about each point bound the value of the square
+by its integral plus the integral of the absolute derivative.
+Cauchy and the same estimate with coefficients $a_n\log n$
+prove (19). This proof also applies to conjugate characters.
+
+For every $|v|\le L^2$ we have
+\[
+   \sum_{\chi,\gamma}|L(1/2+i(\gamma+v),\chi)|^2
+                       \ll X^{.26}.                       \tag{20}
+\]
+Here and in the detector $L(s,\chi)$ can be imprimitive.
+To prove (20), group the characters by primitive conductor
+$d\mid l$. The number of divisors is $X^{o(1)}$, and the
+extra Euler factors on the critical line cost $X^{o(1)}$.
+For each group the primitive characters modulo $d$ have
+pairwise quotient induced from $\gcd(d,g)$. Indeed the
+primitive conductor of the quotient divides both $d$ and $g$.
+Thus (19) also holds within every such group and for its dual.
+
+Here are details of the smoothed approximate functional equation
+needed for this step. Write $s=1/2+it$, $t=\gamma+v$,
+$Z_0=X^{.256}$, $J_0=X^{.258}$. For a primitive character
+$\xi$ in the group the analytic conductor $d(2+|t|)$ is at most
+$X^{.51}$. Start with
+\[
+        \frac1{2\pi i}\int_{(2)}
+          L(s+w,\xi)Z_0^w e^{w^2}\frac{dw}{w}.
+\]
+Shift to $\Re w=-1000$, picking up $L(s,\xi)$ and possibly
+a pole for the principal character. For the latter character
+we may first omit points with $|t|\le 2L^2$, whose contribution
+to (20) is logarithmic by convexity and the zero count.
+Elsewhere the pole term is negligible by Gaussian decay.
+
+\nextpage{Truncation and zero detection}
+
+Use the functional equation on the left line, in the form
+\[
+ L(s+w,\xi)=\Delta_\xi(s+w)L(1-s-w,\overline\xi).
+\]
+For $\Re w=-a<0$ the gamma ratio in the functional equation
+and Stirling's formula give
+$|\Delta_\xi(s+w)|\ll_a(d(2+|t+\Im w|))^a$,
+uniformly also for $0<a\le1/4$. See \cite{funceq,zeros}.
+The original line can be moved to $\Re w=1000$.
+On the two outer lines expand the absolutely convergent series.
+Terms with $n>J_0$ contribute at most a constant times
+\[
+ J_0^{1/2}\left((Z_0/J_0)^{1000}
+         +(X^{.51}/(Z_0J_0))^{1000}\right)
+           =O(X^{-1}).
+\]
+For $|\Im w|\le L^2$ the conductor bound used here has
+a fixed power to spare. The complementary integrals are
+negligible by the Gaussian.
+
+Move the finite sums to $\Re w=\pm1/L$, keeping each on
+its own side of zero. The factor $\Delta_\xi$ has no poles
+on this part of the left half-plane and is bounded on the new
+line for $|\Im w|\le L^2$. All dependence of that factor
+on the character and ordinate lies outside the finite sum.
+For each fixed imaginary part apply (19) to the two sums,
+whose coefficient norms squared are $O(L)$. The remaining
+integral weights have $L^1$ norm $O(\log L)$.
+Cauchy gives $O((J_0+gT)L^{O(1)})$ per group.
+Allowing the preceding $X^{o(1)}$ losses proves (20).
+
+\sub{The detector}
+At a zero $\rho$ set
+\[
+ M_D(s,\chi)=\sum_{n\le D}\mu(n)\chi(n)n^{-s},\qquad
+ c_D(n)=\sum_{\substack{d\mid n\\d\le D}}\mu(d).
+\]
+We use $(D,Y)=(X^{.26},X^{.48})$ for
+$.74\le\sigma\le.93$, and $(X^{.04},X^{.43})$ for $.93\le\sigma\le1$.
+Omit the principal character's zeros with $|\gamma|\le 3L^2$,
+which number $O(L^3)$.
+
+\nextpage{Two ways for a zero to be detected}
+
+In the integral
+\[
+ \frac1{2\pi i}\int_{(2)}
+  L(\rho+w,\chi) M_D(\rho+w,\chi)\Gamma(w)Y^w\,dw
+\]
+shift to $\Re w=1/2-\beta$. There is no residue at zero.
+The possible pole at $1-\rho$ contributes $O(X^{-10})$
+by the omission just made. The integral on the original line is
+\[
+       e^{-1/Y}+\sum_{n>D} c_D(n)\chi(n)n^{-\rho}e^{-n/Y}.
+\]
+We can discard $n>YL^2$ and $|\Im w|>L^2$ at cost $o(1)$
+by exponential decay. Thus at least one of the following holds.
+\begin{enumerate}
+\item For a dyadic block of $(D,YL^2]$, with left endpoint
+$M$ and right endpoint at most $2M$, there are fixed
+coefficients $|a_n|\le \tau(n)$ with
+\[
+ \left|\sum_{M<n\le2M} a_n\chi(n)n^{-i\gamma}\right|
+                   \gg M^\sigma/L .                       \tag{21}
+\]
+Only $L^{O(1)}$ different arrays of coefficients are needed.
+Indeed split into blocks, starting at $D$. On each expand
+$(n/M)^{-\beta}$ in powers of $\log(n/M)$ through degree
+$\lceil L\rceil$. The coefficient moduli sum to at most $e$,
+the truncation error beats any power of $X$ and
+$|\log(n/M)|\le\log2$. Include $e^{-n/Y}$ in the coefficients.
+\item We have
+\[
+ \int_{-L^2}^{L^2}
+   |L(1/2+i(\gamma+v),\chi)M_D(1/2+i(\gamma+v),\chi)|\,dv
+          \gg Y^{\sigma-1/2}.                             \tag{22}
+\]
+The gamma factor is bounded on all the shifted lines used here.
+\end{enumerate}
+
+For $.74\le\sigma\le.93$, (19) applied to (21) gives at most
+$X^{.96(1-\sigma)}L^{O(1)}$ points since $M\ge D\ge gT$.
+For (22) use Cauchy, (19) for $M_D$, and (20), obtaining
+$\ll X^{.26-.48(\sigma-.5)}L^{O(1)}$ points.
+Both bounds imply (18) throughout this range.
+
+\nextpage{Keeping only logarithmic losses near one}
+
+For $\sigma\ge.93$, use the shorter detector. In (22) the
+critical-line convexity bound and the trivial bound for $M_D$
+cost at most
+$X^{.51/4+.02+o(1)}$, including integration. This is smaller
+than $X^{.43(.93-.5)}$, so (21) holds.
+
+Fix an array in (21). Raise the polynomial to the smallest
+positive power $j$ with $U=M^j\ge X^{.17}$.
+Then $j\le5$ and $U\le X^{.43} L^2$. Its coefficients $b_n$
+are bounded by the $2j$-fold divisor function and supported on
+$[U,2^jU]$. Thus $\sum |b_n|^2\ll UL^{O(1)}$ by the divisor
+moment bound. For example $\tau_d(n)^2\le\tau_{d^2}(n)$
+by comparing prime powers, and one may sum the latter directly.
+
+For $R$ points meeting (21) apply the Gram matrix bound to the
+vectors with entries
+$\chi(n)n^{-i\gamma}e^{-n/(2U)}$, $n\ge1$.
+The compensating factor $e^{n/(2U)}$ is bounded on the coefficient
+support. The squared norms are $O(U)$.
+Each off-diagonal inner product is
+\[
+       \sum_{n\ge1}\chi(n)\overline{\chi'(n)}
+            n^{-i(\gamma-\gamma')} e^{-n/U}\ll X^{.13}.
+\]
+Indeed apply Mellin inversion and shift to $\Re w=.001$.
+The quotient conductor is at most $g$ and the height difference
+at most $2T$. The functional equation and convexity give
+$O(U^{.001}X^{.255/2+o(1)})$ for this integral, allowing
+extra Euler factors. If the characters agree, the residue costs
+$O(U|\Gamma(1-i(\gamma-\gamma'))|)$, negligible by separation.
+
+The operator norm of the Gram matrix is bounded by the maximum
+absolute row sum. Therefore
+\[
+       RU^{2\sigma}\ll UL^{O(1)}(U+RX^{.13}).
+\]
+Since $U^{2\sigma-1}\ge X^{.1462}$, absorption gives
+$R\ll X^{.86(1-\sigma)}L^{O(1)}$. Summing over the logarithmically
+many choices proves (18). In this last step the characters were
+kept modulo $l$, so no divisor loss enters the final bound.
+\end{proof}

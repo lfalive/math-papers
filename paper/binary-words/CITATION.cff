@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the commit when using the proof files."
+type: software
+version: "1"
+date-released: 2027-01-01
+title: "Proofs and checks for Goldbach pairs containing all binary words"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "binary words"
+  - "Poisson approximation"
+  - "Goldbach representations"
+  - "de Bruijn sequences"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Goldbach pairs containing all binary words"
+  authors:
+    - name: "lfalive"
+  year: 2027
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/binary-words/paper.pdf"

@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next nine study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers study quadratic overlap, missed targets, common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next ten study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, binary words, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers study quadratic overlap, missed targets, common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -41,6 +41,12 @@ For almost every even $n$ of size $X$, [Theorem 1](../paper/prime-patterns/paper
 [Theorem 1](../paper/prime-digits/paper.pdf#page=2) selects one sequence of representations in which the last $76j$ binary or ternary digits of the index determine the last $j$ digits of both endpoints in the same base. The first endpoint is prime. The second can be a rough semiprime on exceptional rows. [Theorems 3–6](../paper/prime-digits/paper.pdf#page=4) count Chen pairs in moving intervals and progressions. [Theorem 10](../paper/prime-digits/paper.pdf#page=58) allows a positive fraction of arbitrary binary positions of one summand to be prescribed, with a uniform asymptotic for two primes outside one small exceptional set. [Corollary 11](../paper/prime-digits/paper.pdf#page=59) permits adaptive tests on both summands.
 
 [PDF](../paper/prime-digits/paper.pdf) (95 pages) · [LaTeX](../paper/prime-digits/paper.tex) · [Lean and checks](../paper/prime-digits/checks/) · [History](../VERSIONS.md#prime-digits)
+
+### [Goldbach pairs containing all binary words](../paper/binary-words/README.md)
+
+Let $X=2^k$ and take $p+q=N$ with $X/4\le p<X/2$ for even $N\in[X,2X)$. In each summand count the missing $h$-bit words among its low $k$ bits. If $k/2^h-\log(2^h)\to t$, [Theorem 1](../paper/binary-words/paper.pdf#page=2) gives independent Poisson limits of mean $e^{-t}$ for a uniform prime pair at almost every target. [Theorems 2–3](../paper/binary-words/paper.pdf#page=2) prescribe longer complete words. [Section 15](../paper/binary-words/Finite.tex) covers every even target from $2^{20}$ to $2^{28}-2$ with both summands prime and all eight three-bit words in each.
+
+[PDF](../paper/binary-words/paper.pdf) (39 pages) · [LaTeX](../paper/binary-words/paper.tex) · [Lean and checks](../paper/binary-words/checks/) · [History](../VERSIONS.md#binary-words)
 
 ### [Goldbach asymptotics along sparse shifts and sharp medians for powers](../paper/power-shifts/README.md)
 
@@ -122,7 +128,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来九篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察平移的二次交叠、限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来十篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、二进制字串、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察平移的二次交叠、限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -159,6 +165,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 [定理 1](../paper/prime-digits/paper.pdf#page=2)对所有充分大的行号同时选取分拆，二进制或三进制下行号的末 $76j$ 位能确定两个加数各自的末 $j$ 位。第一项始终为素数，第二项在少量例外行允许取粗糙半素数。[定理 3–6](../paper/prime-digits/paper.pdf#page=4)估计指定同余类和移动短区间中的陈氏分拆数。[定理 10](../paper/prime-digits/paper.pdf#page=58)允许任选第一项固定正比例的二进位并赋值，在同一小例外集外给出两项均素的统一渐近式。[推论 11](../paper/prime-digits/paper.pdf#page=59)允许根据已读结果选择下一次读哪个加数的哪一位。
 
 [PDF](../paper/prime-digits/paper.pdf) (95 页) · [源码](../paper/prime-digits/paper.tex) · [Lean 与复核](../paper/prime-digits/checks/) · [版本](../VERSIONS.md#prime-digits)
+
+### [两端含全部等长二进制字串的哥德巴赫分拆](../paper/binary-words/README.zh.md)
+
+设 $X=2^k$，偶数 $N\in[X,2X)$，在 $X/4\le p<X/2$ 内均匀选素数分拆 $p+q=N$。若 $k/2^h-\log(2^h)\to t$，[定理 1](../paper/binary-words/paper.pdf#page=2)证明对几乎所有目标，两端低 $k$ 位中缺失的 $h$ 位字串数联合趋于两个独立、均值为 $e^{-t}$ 的泊松变量。[定理 2、3](../paper/binary-words/paper.pdf#page=2)给出较长字串的存在界。[第 15 节](../paper/binary-words/Finite.tex)在 $2^{20}$ 至 $2^{28}-2$ 逐个偶数证明两端均为素数且各含全部八种三位字串。
+
+[PDF](../paper/binary-words/paper.pdf) (39 页) · [源码](../paper/binary-words/paper.tex) · [Lean 与复核](../paper/binary-words/checks/) · [版本](../VERSIONS.md#binary-words)
 
 ### [稀疏平移上的哥德巴赫渐近公式与幂次中位数的最优界](../paper/power-shifts/README.zh.md)
 

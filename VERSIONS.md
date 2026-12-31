@@ -635,6 +635,16 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [First proofs and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/c35759d179ca205bd23ca9b294e9e1c16a8f0b5b/paper/prime-rows) · [GitHub push 57386757809](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `c934fd36516b97f2e6341b030a50e1f5c1cf2aa35c67885d9948d78832b8ec31`
 
+<a id="prime-ranks"></a>
+
+### [Gaps in prime rank among Goldbach summands](paper/prime-ranks/README.md)
+
+[哥德巴赫分拆中素数加数的名次间隔](paper/prime-ranks/README.zh.md)
+
+The first draft and the [first public preprint](paper/prime-ranks/paper.pdf) date to 1 January 2027.
+
+初稿与[首份公开预印本](paper/prime-ranks/paper.pdf)均为 2027 年 1 月 1 日。
+
 <a id="three-translates"></a>
 
 ### [Three translates with small quadratic overlap](paper/three-translates/README.md)

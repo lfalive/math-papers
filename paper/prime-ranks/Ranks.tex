@@ -1,0 +1,273 @@
+\newpage
+\head{2}{Isolation and gaps}
+
+Take $N$ sufficiently large and even. Put $L=\log N$,
+$K=\log L\log\log L$ and take $H$ integral with
+\[
+ N^{8/33+\eps}\le H\le N/8,\qquad n=N+2h,\quad 1\le h\le H.
+\]
+Here $\eps>0$ is fixed and unmarked logarithms are natural.
+Almost all means all except $O_A(HL^{-A})$ targets, for
+each fixed $A>0$. Constants may depend on $A$ and the
+other fixed parameters. Let $R_n$ count runs and put
+\[
+ \sigma_n=2\prod_{\ell>2}
+  \left(1-\frac1{(\ell-1)^2}\right)
+  \prod_{\ell\mid n,\,\ell>2}\frac{\ell-1}{\ell-2},
+\]
+where $\ell$ runs over primes. For any $U\subseteq P_n$
+put $U[J]=\{p\in U:\operatorname{rank}(p)\in J\}$.
+
+\begin{thm}\label{gaps}
+Fix $D>0$ and a positive integer
+$d=d(N)=o(L/(K\log L))$. For almost all targets,
+\begin{equation}\label{asym}
+ |C_n|\sim \sigma_n n/\log^2n,\qquad
+ 0\le |C_n|-R_n\ll N K^2/L^3.
+\end{equation}
+There is a set $S_n\subset C_n$ closed under $p\mapsto n-p$,
+with all members isolated in the original list of marks,
+whose distinct members are more than $d$ ranks apart.
+For every interval $J$ of $b\ge M_n/L^D$ ranks,
+\begin{equation}\label{local}
+ |C_n[J]\setminus S_n[J]|\ll \frac{\sigma_n bdK\log L}{L^2},\qquad
+ |S_n[J]|=(1+o(1))\frac{\sigma_n b}{L}.
+\end{equation}
+\end{thm}
+
+Thus one can retain a proportion $1-o(1)$ of all marks.
+The choice $d=\lfloor(\log(2N))^\delta\rfloor$ works for
+any fixed $0\le\delta<1$. For $k=\lfloor\log_2 n\rfloor+1$
+we also have
+\[
+     k^2R_n/n\ge 4/(\pi\log^2 2)-o(1)>2.6 .
+\]
+Indeed extending the first product to all odd integers
+above one gives $\sigma_n\ge 2\prod_{j\ge1}(1-1/(4j^2))
+=4/\pi$ by Euler's sine product.
+
+\newpage
+\head{3}{Many occupied blocks}
+
+For $1\le b\le M_n$ and $0\le a<b$ integral, use blocks
+of ranks $[a+ib,a+(i+1)b)$, $i\in\Z$. A block is complete
+when all its ranks belong to $[0,M_n)$. Consider every
+width and offset giving at least one complete block.
+Write $w=\lceil L\rceil$.
+
+Call a block good if it contains at least $c\sigma_n b/L$
+members of $S_n$, with $c>0$ a sufficiently small absolute
+constant. Between any two of these marks there is an
+unmarked rank.
+
+\begin{thm}\label{uniform}
+Under the assumptions of Theorem~\ref{gaps}, for almost
+all targets we can choose $S_n$ there so that every interval
+of $w$ ranks contains $O_A(K)$ members of $S_n$. For every
+width and offset simultaneously, the number of good complete
+blocks is
+\begin{equation}\label{many}
+      \gg_A \frac{\sigma_n M_n}{(b+w)K}.
+\end{equation}
+\end{thm}
+
+\begin{thm}\label{fixed}
+Fix $0<\tau<1$. For at least $(1-\tau)H$ targets, the
+conclusions of both theorems hold and the same set $S_n$
+gives, for every width and offset simultaneously,
+\[
+      \gg \frac{\tau\sigma_n^2 M_n}{b+w}
+\]
+good complete blocks. Here the implied constant is absolute.
+\end{thm}
+
+For $b=k^4$ each good block has $\gg k^3$ isolated marks,
+in particular more than $k^2$ for large $n$. The second
+bound gives a constant proportion of good blocks for fixed
+$\tau$. Neither estimate requires that every block contain
+a mark. All complete blocks are good in the range
+$b\ge M_n/L^D$ by~\eqref{local}.
+
+A growing moment at the single width $w$ gives the first
+bound. A second moment retaining the local arithmetic factors
+gives the other. In both arguments the passage to arbitrary
+partitions is deterministic.
+
+\newpage
+\head{4}{A sparse graph fixed before the target}
+
+The isolation argument does not require an asymptotic count
+of marks. It applies in shorter intervals and permits more
+general conflicts between positions. In this section put
+$L=\log X$. Fix $D,\eta>0$. Let $I\subset[X,2X)$ be an
+interval of length $Y\ge X^\eta$.
+
+\begin{thm}\label{graph}
+Fix $\delta,\beta\ge0$ with $\delta+\beta<1$.
+Let $E$ be any simple graph on $P_{2X}$ with at most
+$DXL^{\delta-1}$ edges. Put $s=\lceil X/L^{2+\beta}\rceil$.
+Except for
+\[
+ O\left(Y\exp\left(-c_1
+      \frac{L^{(1-\delta-\beta)/2}}{\log L}\right)\right)
+\]
+even $n\in I$, the graph induced on $C_n$ contains no
+matching of size $s$. Hence it can be made independent by
+deleting fewer than $2s$ marks. Fewer than $4s$ deletions
+suffice if we require reflection symmetry as well.
+Here $c_1>0$ may depend on $D,\eta,\delta,\beta$.
+\end{thm}
+
+The graph may depend on $X$ and on $I$. Choosing a fixed
+power of $L$ many such graphs in advance only decreases
+$c_1$ in the assertion for all graphs, using separate
+deletions. An edge between two fixed primes is present in
+the induced graph when both complementary summands are
+prime. A matching requires many different complementary
+summands, even for a graph of very uneven degrees.
+
+\sub{Relation to earlier work}
+Xi~\cite{Xi} and Alsetri and Shao~\cite{AS} consider
+representations by prescribed subsets of the primes.
+Grimmelt and Teräväinen~\cite{GT} impose almost-prime
+conditions at fixed shifts of both summands. Our condition
+concerns the positions of the representations relative
+to one another in a list depending on $n$.
+We use the ordinary almost-all asymptotic from~\cite{CS},
+which in turn uses the average prime correlation theorem
+of Matomäki, Radziwiłł and Tao~\cite{MRT}. The correlation theorem concerns prime differences. The
+intermediate estimate in~\cite{CS} concerns prime sums.
+
+\newpage
+\head{5}{The cost of simultaneous hits}
+
+Here is the upper-bound sieve we use, including the dependence
+on the number of shifts. Allow all integer targets in an
+interval $I$ of length $X^\eta\le Y\le 2X$, of arbitrary
+location. For distinct integers $a_1,\ldots,a_u$ in $[-2X,2X]$,
+let $W$ count the integers $n\in I$ with every $n-a_i$ prime.
+Put $L=\log X$.
+
+\begin{lem}\label{sieve}
+Uniformly for $1\le u\le2\sqrt L$,
+\begin{equation}\label{hits}
+ W\le Y(C_\eta u\log L/L)^u .
+\end{equation}
+For any fixed $F>0$, if $u\le F\log L$ and
+$\max |a_i-a_j|\le L^F$, then
+\begin{equation}\label{localhits}
+ W\le Y(C_{\eta,F} u\log\log L/L)^u .
+\end{equation}
+\end{lem}
+
+\begin{proof}
+Write $\Delta=\prod_{i<j}|a_i-a_j|$ with empty product one.
+Set $D_0=Y^{2/25}$ and $z=Y^{c_0/u}$, where the small
+absolute $c_0>0$ will be chosen below. Use primes
+$2u<\ell\le z$ with $\ell\nmid\Delta$. The residues
+$a_i\bmod\ell$ are then distinct. For these primes put
+\[
+  h_\ell=\frac{u}{\ell-u},\qquad
+  f_\ell(n)=\begin{cases}
+      -1& n\equiv a_i\bmod\ell\text{ for some }i,\\
+      h_\ell&\text{otherwise}.
+  \end{cases}
+\]
+Over one period the mean of $f_\ell$ is zero and the mean
+of its square is $h_\ell$. We also have $|f_\ell|\le1$.
+
+Let $d$ range over squarefree products of the chosen primes,
+including one, and put $h_d=\prod_{\ell\mid d}h_\ell$ and
+$f_d=\prod_{\ell\mid d}f_\ell$. These conventions agree with
+the earlier definitions at primes. Put $G=\sum_{d\le D_0}h_d$.
+For a counted integer with all $n-a_i>z$, the sum
+$\sum_{d\le D_0}f_d(n)$ equals $G$. There are at most
+$uz$ remaining integers, by choosing $i$ and the small prime.
+
+\nextpage{The truncated product}
+
+By the Chinese remainder theorem, the mean of $f_d f_e$
+modulo $[d,e]$ is zero for $d\ne e$ because one prime occurs
+exactly once. For $d=e$ the mean is $h_d$. The discrepancy
+on $I$ is $O([d,e])$ in both cases. Thus
+\[
+ (W-uz)G^2\le
+ \sum_{n\in I}\Big(\sum_{d\le D_0} f_d(n)\Big)^2
+ = YG+O(D_0^4),
+\]
+using $[d,e]\le de$. To bound $G$ from below use the
+probability measure proportional to $h_d$ on all products,
+without the constraint $d\le D_0$. The primes occur
+independently with probabilities $u/\ell$. Hence
+\[
+  \EE\log d=\sum_\ell\frac{u}{\ell}\log\ell
+       \ll u\log z=c_0\log Y.
+\]
+Choose $c_0<1/10$ small enough for this to be at most
+$(\log D_0)/2$. Markov's inequality and
+$1-u/\ell\le(1-1/\ell)^u$ now give
+\[
+ G\ge \tfrac12\prod_\ell (1-u/\ell)^{-1}
+   \ge\tfrac12\left(\frac{c_2\log z}{P}\right)^u,\qquad
+ P=\prod_{\substack{\ell\le z\\ \ell\ \mathrm{omitted}}}
+     (1-1/\ell)^{-1},
+\]
+by Mertens' product estimate, with $c_2>0$ absolute.
+
+For~\eqref{hits} we have $\log\Delta\ll u^2 L\ll L^2$.
+The omitted primes up to $L^4$ cost $O(\log L)$ by Mertens.
+Every larger omitted prime divides $\Delta$, so the sum of
+their reciprocals is $O(L^2/L^4)$. For~\eqref{localhits} we
+have $\log\Delta\ll_F(\log L)^3$ and can split instead at
+$(\log L)^5$, giving $P\ll_F\log\log L$.
+
+Finally $\log z\ge c_0\eta L/u$ and $G\ge1$.
+The errors $uz+D_0^4$ are $O(Y^{1/2})$, whereas
+$Y L^{-u}=Y^{1-o(1)}$. Enlarging the constants proves
+both assertions.
+\end{proof}
+
+\newpage
+\head{6}{Counting matchings}
+
+\begin{proof}[Proof of Theorem~\ref{graph}]
+Call an edge active if both its ends are in $C_n$.
+If a matching of $s$ active edges exists then there are
+at least $\binom sr$ matchings with $r$ active edges, for
+every $1\le r\le s$. The absence of such a large matching
+suffices for the deletion claims. Indeed the ends $Z$ of
+any maximal active matching meet every active edge.
+We have $|Z|<2s$, and $Z\cup(n-Z)$ is a symmetric cover
+of size less than $4s$.
+
+If $|E|<s$ we are done. Otherwise for $1\le r\le\sqrt L$
+count pairs of an even target and an active matching of
+size $r$. There are at most $\binom{|E|}r$ possible
+matchings. Each requires simultaneous primality of
+$n-p$ at $2r$ distinct primes $p\in P_{2X}$, all fixed
+before $n$ is chosen. By Lemma~\ref{sieve}, the number
+of exceptional targets is at most
+\begin{align*}
+ &\frac{\binom{|E|}r}{\binom sr}
+      Y\left(\frac{2C_\eta r\log L}L\right)^{2r}\\
+ &\qquad\le Y\left(\frac{2|E|}s\right)^r
+        \left(\frac{2C_\eta r\log L}L\right)^{2r}
+ \le Y\left(\frac{C_3 r^2(\log L)^2}
+                 {L^{1-\delta-\beta}}\right)^r .
+\end{align*}
+Here $s\ge 2r$ for large $X$.
+Choose
+\[
+       r=\left\lfloor c_4\frac{L^{(1-\delta-\beta)/2}}
+                                      {\log L}\right\rfloor
+\]
+with $c_4>0$ so small that $C_3c_4^2\le1/2$.
+Then $r\to\infty$, and the last expression is at most
+$Y2^{-r}$, as claimed.
+\end{proof}
+
+The disjointness in this argument matters. A star with
+many active edges can arise from a single active vertex of
+high degree together with its active neighbours. To remove
+all those edges one may simply delete the centre. Counting
+matchings measures the cost of deleting vertices.

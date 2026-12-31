@@ -1,0 +1,250 @@
+\newpage
+\head{9}{A cap at one width}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+In the proof of Theorem~\ref{gaps} we may increase $D$ to
+at least one. Partition the full list $P_{2N}$ into consecutive
+groups of $w=\lceil L\rceil$ primes, allowing one last
+shorter group. There are $O(N/L^2)$ groups. Their numerical
+spans sum to at most $2N$. Discard those whose spans exceed
+$w L^{D+4}$, losing at most $2N/L^{D+4}$ prime positions.
+
+For a remaining group $B$ let $m_B=|C_n\cap B|$.
+Take $r=\lceil\log L\rceil$ as in Section 7. Counting
+$r$-element subsets and applying~\eqref{localhits} gives
+\[
+ \sum_{1\le h\le H}\sum_B\binom{m_B}r
+ \ll H\frac{N}{L^2}\binom wr
+       \left(\frac{C_D r\log\log L}{L}\right)^r
+ \ll H\frac{N}{L^2}(C_7\log\log L)^r .
+\]
+Indeed every choice of $r$ primes in $B$ has span at most
+$L^{D+6}$. We used $\binom wr\le(ew/r)^r$.
+By Markov's inequality, except on $O_A(H L^{-A})$
+targets,
+\[
+   \sum_B\binom{m_B}r\le\frac N{L^2}(C_8\log\log L)^r
+\]
+for some $C_8$ depending also on $A$, since $L^A\le e^{Ar}$.
+
+Set $T=\lceil C_9 r\log\log L\rceil$. By
+$\binom mr\ge(m/r)^r$ for $m\ge r$ we get
+\[
+ \sum_{B:m_B>T}m_B
+ \le T(r/T)^r\sum_B\binom{m_B}r
+ \le \frac{TN}{L^2}(C_8/C_9)^r
+ \ll \frac{N}{L^{D+4}}
+\]
+on choosing $C_9$ sufficiently large. Remove from $S_n^0$
+the marks in the discarded or overfull groups and their
+reflections. This costs $O(N/L^{D+4})$ marks in all,
+within the allowance of~\eqref{local} even at the smallest
+$b$ there.
+
+\nextpage{Arbitrary widths and offsets}
+
+Call the remaining set $S_n$. It is still symmetric, with
+the same isolation and gap properties. Every interval of
+$w$ ranks meets at most two groups and hence has at most
+$2T\ll K$ members of $S_n$. More generally, an interval
+of $b$ ranks has at most
+\begin{equation}\label{cap}
+          T(2+b/w)\ll K(b+w)/L
+\end{equation}
+members. In particular $\sigma_n\ll K$, by applying the
+bound to the full list and using~\eqref{local}.
+
+If $b\ge M_n/L^D$, all complete blocks are good by
+Theorem~\ref{gaps}. There are at least $M_n/(4b)$ such
+blocks whenever there is one, since there are at most two
+incomplete blocks. This proves~\eqref{many} in that case.
+
+Otherwise the two incomplete blocks together have
+$O(K(b+w)/L)=o(M_n/L)$ members by~\eqref{cap}. Since
+$\sigma_n\ge4/\pi$ and $|S_n|\sim\sigma_n M_n/L$, the
+complete blocks carry at least $3\sigma_n M_n/(4L)$
+members for large $N$. Of these the blocks failing the
+goodness test carry at most $c\sigma_n M_n/L$. Taking
+$c=1/4$, the remaining blocks account for at least
+$\sigma_n M_n/(2L)$ members. Applying~\eqref{cap}
+once more gives~\eqref{many}.
+\end{proof}
+
+\sub{A finite form}
+For $0\le v_i\le m_i$ integral, $i=1,\dots,q$, write
+$G_t=\#\{i:v_i\ge t\}$ and let $T\ge r\ge1$. Then
+\[
+ \left(\sum_i v_i-qt-G_t T\right)\binom T{r-1}
+       \le r\sum_i\binom{m_i}r .
+\]
+Charge $v_i<t$ or $t\le v_i\le T$ to the two allowances.
+For $v_i>T$ use
+$v_i\binom T{r-1}\le m_i\binom{m_i-1}{r-1}$.
+This variant counts blocks at a single width directly.
+
+\newpage
+\head{10}{A second moment in rank distance}
+
+Retaining the omitted primes individually in the two-shift
+case gives extra information. For positive integers $a$ put
+\[
+       W_2(a)=\prod_{\ell\mid a,\,\ell>2}(1+4/\ell).
+\]
+For an interval of length $Y$ as in Lemma~\ref{sieve},
+the number of simultaneous prime hits for two shifts
+differing by $a$ is
+\[
+             \ll_\eta Y W_2(a)/L^2 .
+\]
+Indeed in the proof we have $P^2\ll W_2(a)$, since
+$(1-1/\ell)^{-2}\le1+4/\ell$ for $\ell\ge3$.
+The one-shift upper bound is $O_\eta(Y/L)$.
+Also, for $j=1,2,3,4$ and $Z\ge1$,
+\[
+ \sum_{a\le Z}W_2(a)^j\ll Z .
+\]
+This follows as in~\eqref{mean}, since the Euler factors
+are $1+O(1/\ell^2)$.
+
+For an integer $v\ge1$ let $\mathcal F_v$ consist of pairs
+$p<p'$ in $P_{2N}$ at rank distance at most $v$. We claim
+\begin{equation}\label{pairs}
+      \sum_{\mathcal F_v}W_2(p'-p)\ll Nv/L .
+\end{equation}
+For each fixed $a=p'-p$, the same two-shift bound applied
+to $p,p+a$ gives $O(NW_2(a)/L^2)$ pairs even without the
+rank restriction. Thus $a\le vL$ contributes at most
+\[
+       \ll \frac N{L^2}\sum_{a\le vL}W_2(a)^2\ll Nv/L .
+\]
+For larger differences we use the rank restriction via
+the elementary bound
+\[
+      \sum_{\mathcal F_v}(p'-p)\le 2Nv^2 .
+\]
+Indeed each gap between consecutive primes is traversed by
+at most $v(v+1)/2$ eligible pairs.
+
+\nextpage{Long differences and short blocks}
+
+For $Z=2^j vL$ with $j\ge0$, at most $2Nv^2/Z$ eligible
+pairs have $Z<a\le2Z$. Their total weight by Hölder is
+\[
+ \ll (Nv^2/Z)^{2/3}
+      \left(\frac N{L^2}\sum_{Z<a\le 2Z}W_2(a)^4\right)^{1/3}
+ \ll (Nv/L)\,2^{-j/3}.
+\]
+Only $a\le2N$ need occur. Summing gives~\eqref{pairs}.
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+Return to all the groups $B$ of width $w$, before any
+deletions. Using first the sieve on $n$ and then~\eqref{pairs},
+\[
+ \sum_{h\le H}\sum_B m_B^2
+ \ll \frac{H}{L}M_{2N}+\frac H{L^2}
+             \sum_{\mathcal F_w}W_2(p'-p)
+ \ll H N/L^2.
+\]
+The first term counts the diagonal. By Markov and
+Theorem~\ref{uniform}, at least $(1-\tau)H$ targets satisfy
+that theorem and $\sum_B m_B^2\ll M_n/(\tau L)$.
+Cauchy's inequality on the whole list gives
+$\tau\sigma_n^2\ll1$ for these targets. This takes care of
+$b\ge M_n/L^D$ exactly as in Section 9.
+
+For smaller $b$, write $x_I=|S_n[I]|$ for each complete
+block $I$. Each $I$ meets at most $2+b/w$ groups. Apply
+Cauchy's inequality within each $I$ and add. The sum of
+the squared counts on disjoint pieces of a group is at
+most its squared total. Thus
+\[
+ \sum_I x_I^2\le(2+b/w)\sum_B m_B^2
+       \ll (b+w) M_n/(\tau L^2).
+\]
+The good blocks still carry at least $\sigma_n M_n/(2L)$
+members by Section 9. Applying Cauchy's inequality to these
+blocks proves the claimed uniform estimate.
+\end{proof}
+
+\newpage
+\head{11}{The gap threshold in density}
+
+There is a precise scale for the gaps if we allow $o(H)$
+exceptions, without imposing any particular logarithmic saving.
+
+\begin{thm}\label{threshold}
+For a prescribed sequence of positive integers $d=d(N)$,
+outside $o(H)$ targets one can retain a proportion $1-o(1)$
+of the marks in a symmetric set of isolated marks with rank
+gaps exceeding $d$, if and only if $d=o(L)$.
+\end{thm}
+
+\begin{proof}
+Take $d=o(L)$. Let $Q_n$ count pairs from $\mathcal F_d$
+with both ends marked. The sieve and~\eqref{pairs} give
+\[
+       \sum_{h\le H} Q_n\ll H N d/L^3 .
+\]
+Thus $Q_n\le (N/L^2)\sqrt{d/L}$ outside
+$O(H\sqrt{d/L})$ targets. Remove both ends of every such
+pair and their reflections. This costs at most $4Q_n$,
+which is $o(|C_n|)$ outside a further $o(H)$ targets
+by~\eqref{asym}. All originally adjacent marks are removed.
+
+If instead $d\ge cL$ on a subsequence for some $c>0$, fix
+a product $q$ of the first odd primes large enough that
+$q\mid n$ implies $\sigma_n>4/c$. This is possible by
+divergence of the sum of prime reciprocals. A proportion
+$1/q+o(1)$ of the targets are such multiples. By~\eqref{asym}
+on all but $o(H)$ of them, even an arbitrary spaced set has
+at most $1+M_n/(d+1)<|C_n|/2$ elements. This proves necessity.
+\end{proof}
+
+For instance the theorem permits $d=\lfloor L/\log\log\log L\rfloor$,
+but the targets on which this forces a substantial loss of
+marks cannot in general be covered by $O(H/L^2)$ exceptions.
+The next page quantifies the effect of highly divisible targets.
+
+\nextpage{The price of a smaller exceptional set}
+
+For the stronger exceptional set convention of Section 2,
+retaining a proportion $1-o(1)$ requires
+\begin{equation}\label{packing}
+       d\le(e^{-\gamma}+o(1))L/\log\log L ,
+\end{equation}
+where $\gamma$ is Euler's constant. Indeed take $q$ to be
+the product of odd primes up to $\log L$. Then
+$q=L^{1+o(1)}$ by the prime number theorem. Exceptions of
+size $O(H/L^2)$ cannot cover its multiples. On them
+$\sigma_n\ge(e^\gamma+o(1))\log\log L$ by Mertens'
+product formula, since the factors up to $\log L$ combine
+to give $\prod_{\ell\le\log L}(1-1/\ell)^{-1}$ and the
+remaining baseline product tends to one. Compare the same
+packing bound with~\eqref{asym}.
+
+The singular series itself gives no higher leading
+constant for this obstruction. In fact, for almost all
+targets in the strong sense,
+\[
+         \sigma_n\le(e^\gamma+o(1))\log\log L .
+\]
+To see this set $B=\log L\log\log L$ and $Z=L/10$.
+The primes up to $B$ cost at most
+$(e^\gamma+o(1))\log\log L$ as above. Those beyond $Z$
+contribute at most $1+o(1)$ because $n$ has at most
+$O(L/\log L)$ distinct prime factors there.
+
+The residual logarithmic increase is at most
+$V_n=2\sum_{B<\ell\le Z,\ \ell\mid n}1/\ell$. Over a
+complete period in $h$,
+\[
+ \EE e^{B V_n}=\prod_{B<\ell\le Z}
+       \left(1+\frac{e^{2B/\ell}-1}{\ell}\right)
+      \ll \exp\left(C B\sum_{j>B} j^{-2}\right)\ll1.
+\]
+Indeed the divisibility conditions have probabilities
+$1/\ell$ independently. The period divides a product of
+size at most $N^{1/10+o(1)}<H$. Positivity gives a bounded
+mean on the target window as well. The proportion with
+$V_n>1/\sqrt{\log\log L}$ is therefore
+$O(\exp(-\log L\sqrt{\log\log L}))$, as required.

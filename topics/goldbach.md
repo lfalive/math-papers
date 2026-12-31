@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next ten study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, binary words, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers study quadratic overlap, missed targets, common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next eleven study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, binary words, counts along sparse shifts, prime pairs in growing moduli, sparse bases, the spectrum of the representation matrix and gaps in prime rank. Other papers study quadratic overlap, missed targets, common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -72,6 +72,12 @@ For $H$ consecutive targets, project the rows $r_n(x)=1_Q(n-x)$ onto one $d$-dim
 
 [PDF](../paper/prime-rows/paper.pdf) (45 pages) · [LaTeX](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [Checks](../paper/prime-rows/checks/) · [Versions](../VERSIONS.md#prime-rows)
 
+### [Gaps in prime rank among Goldbach summands](../paper/prime-ranks/README.md)
+
+On the ordered list of odd primes below $n$, mark $p$ when $n-p$ is prime. In every window of $H$ even targets above $N$ with $N^{8/33+\varepsilon}\le H\le N/8$, [Theorem 6](../paper/prime-ranks/paper.pdf#page=17) gives a sharp criterion for retaining a proportion $1-o(1)$ of marks with gaps exceeding $d$, outside $o(H)$ targets. The criterion is $d=o(\log N)$. [Theorems 1–3](../paper/prime-ranks/paper.pdf#page=2) give stronger exceptional set estimates for smaller gaps and count occupied blocks simultaneously at all scales.
+
+[PDF](../paper/prime-ranks/paper.pdf) (20 pages) · [LaTeX](../paper/prime-ranks/paper.tex) · [Lean and checks](../paper/prime-ranks/checks/) · [History](../VERSIONS.md#prime-ranks)
+
 ### [Three translates with small quadratic overlap](../paper/three-translates/README.md)
 
 [Theorem 1](../paper/three-translates/paper.pdf#page=1) mixes three translates of a bounded sequence with weights $1/3,1/6,1/2$. At mass at least $75T/4$ and height at most one, shifts in $[0,T]$ save $T/2$ in the quadratic bound. Two shifts can fail. [Theorem 5](../paper/three-translates/paper.pdf#page=5) gives the sharp asymptotic cost of selecting many shifts under an interval bound. [Corollary 6](../paper/three-translates/paper.pdf#page=6) gives normalized cost 10 up to mass $2.733578Y$ under two explicit interval bounds, with a Lean proof. For rough composites the cited sieve input uses Dirichlet GRH and the mass hypothesis remains open.
@@ -128,7 +134,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来十篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、二进制字串、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察平移的二次交叠、限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来十一篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、二进制字串、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基、表示矩阵的谱与素数名次间隔。其余论文考察平移的二次交叠、限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -195,6 +201,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 把连续 $H$ 个目标对应的行 $r_n(x)=1_Q(n-x)$ 投影到同一个 $d$ 维子空间。若两组加数都是素数且窗口中配对足够多，则 $1\le d\le H$ 时，最多能保留的平方范数占比与 $\log(2d)/\log(2H)$ 同阶。[定理 6](../paper/prime-rows/paper.pdf#page=10) 也处理任意步长。[定理 13](../paper/prime-rows/paper.pdf#page=28) 给出整数列和素数列两类区间通用下界的最优常数项。[定理 15](../paper/prime-rows/paper.pdf#page=39) 用真实素数差矩阵实现这两种谱。
 
 [PDF](../paper/prime-rows/paper.pdf) (45 页) · [源码](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [复核](../paper/prime-rows/checks/) · [版本](../VERSIONS.md#prime-rows)
+
+### [哥德巴赫分拆中素数加数的名次间隔](../paper/prime-ranks/README.zh.md)
+
+把 $n$ 以下的奇素数升序排列，在 $n-p$ 也是素数的位置 $p$ 作标记。取 $N$ 之后连续 $H$ 个偶数，其中 $N^{8/33+\varepsilon}\le H\le N/8$。若允许 $o(H)$ 个例外，[定理 6](../paper/prime-ranks/paper.pdf#page=17) 给出保留比例 $1-o(1)$ 的标记且名次间隔大于 $d$ 的充要条件 $d=o(\log N)$。[定理 1 至 3](../paper/prime-ranks/paper.pdf#page=2) 在较小间隔下缩小例外集，并同时估计各尺度内含较多标记的块数。
+
+[PDF](../paper/prime-ranks/paper.pdf)（20 页）· [排版源码](../paper/prime-ranks/paper.tex) · [Lean 与复核](../paper/prime-ranks/checks/) · [版本](../VERSIONS.md#prime-ranks)
 
 ### [三个平移的二次交叠上界](../paper/three-translates/README.zh.md)
 

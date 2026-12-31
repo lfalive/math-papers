@@ -484,3 +484,13 @@ roots = [
   "ChLayer", "ChSelect", "ChSign", "ChSmall", "ChThree",
   "ChTwist", "ChUnion", "ChVolume"
 ]
+
+[[lean_lib]]
+name = "PrimeRanks"
+srcDir = "paper/prime-ranks/checks"
+roots = [
+  "RbBlocks", "RbCombined", "RbDensity", "RbIsolated", "RbLine",
+  "RbMoment", "RbPacking", "RbPrime", "RbPrimeCut", "RbRuns",
+  "RbTarget", "RsBound", "RsCRT", "RsFactor", "RsHalf",
+  "RsLevel", "RsMass", "RsPair", "RsPeriod", "RsPrime"
+]

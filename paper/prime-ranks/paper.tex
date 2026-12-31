@@ -1,0 +1,91 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[left=29mm,right=29mm,top=25mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Gaps in prime rank among Goldbach summands},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}PRIME PAIRS \enspace / \enspace PRIME RANKS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 1 January 2027 \enspace / \enspace First edition}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}[1]{\left\Vert#1\right\Vert_{\mathrm T}}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s-#1}\section*{\color{ink}#1\enspace #2}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\nextpage}[1]{\newpage{\Large\bfseries\color{ink}#1\par}\smallskip}
+\linespread{1.28}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+{\LARGE\bfseries\color{ink}Gaps in prime rank among\\
+Goldbach summands\par}
+\medskip
+{\large\color{sea}lfalive\par}
+\medskip
+
+\textbf{Abstract.}
+Mark each odd prime $p<n$ for which $n-p$ is also prime.
+We study the positions of the marks in the ordered list of
+primes. For almost all even $n\in(N,N+2H]$ with
+$N^{8/33+\eps}\le H\le N/8$, almost every mark is isolated.
+One can keep a proportion $1-o(1)$ in a set closed under
+reflection about $n/2$, with rank gaps exceeding
+$d$ whenever $d=o(L/((\log L)^2\log\log L))$ and
+$L=\log N$.
+We prove this by bounding matchings in an arbitrary sparse
+graph chosen before the target. We also quantify how many
+blocks of consecutive primes contain many isolated
+marks simultaneously for all block lengths and offsets.
+When we allow $o(H)$ exceptions the exact threshold for
+retaining a proportion $1-o(1)$ is $d=o(L)$. Our arguments combine an almost-all
+estimate for the total number of representations with
+upper-bound sieves and factorial moments.
+
+\head{1}{The ordered list of summands}
+
+Let $P_n$ be the increasing list of odd primes below $n$,
+with ranks starting at zero. Write $M_n=|P_n|$ and
+\[
+     C_n=\{p\in P_n:n-p\text{ is prime and odd}\}.
+\]
+We call the members of $C_n$ marked. Write $A_n$ for their
+ranks. A mark is isolated if neither adjacent rank lies in
+$A_n$. At an end of the list we only test ranks that exist.
+A run is a maximal interval of consecutive marked ranks.
+
+For example, at $n=30$ the list is
+\[
+  3,\ 5,\ \mathbf7,\ \mathbf{11},\ \mathbf{13},\
+  \mathbf{17},\ \mathbf{19},\ \mathbf{23},\ 29.
+\]
+All six marks lie in a single run. The first assertion of
+this paper says that this type of clustering is unusual
+for large targets. Later we ask how marks are distributed
+over longer blocks. Rank distance throughout the paper
+counts steps on the list.
+
+\input{Ranks.tex}
+
+\input{Local.tex}
+
+\input{Blocks.tex}
+
+\input{Checks.tex}
+\end{document}

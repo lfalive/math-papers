@@ -1,0 +1,219 @@
+\newpage
+\head{7}{Conditioning on the smallest primes}
+
+We sharpen the matching argument for close ranks. Use
+the notation of Section 2, allowing any $1\le d\le L$.
+Put $r=\lceil\log L\rceil$,
+$Q=\prod_{\ell\le r}\ell=L^{1+o(1)}$ by the prime number
+theorem. Fix an even residue $a\bmod Q$ and consider
+$n\equiv a\bmod Q$. Define
+\[
+ \theta_a=\prod_{\substack{\ell\le r\\\ell\nmid a}}
+       \left(1-\frac1{\ell-1}\right).
+\]
+Mertens' product estimate gives
+\begin{equation}\label{theta}
+ 1/\log r\ll \theta_a\ll \sigma_n/\log r,\qquad
+ \theta_a\le1 .
+\end{equation}
+Indeed $\theta_a\prod_{\ell\le r}(1-1/\ell)^{-1}$
+equals the product defining $\sigma_n$ restricted to primes
+up to $r$, including the factor two.
+
+Temporarily set aside marks with $\min(p,n-p)\le r$,
+at most $2r$ in all. Every other mark must satisfy
+$(p(a-p),Q)=1$, which leaves exactly $\varphi(Q)\theta_a$
+residue classes of $p$. In any cell of length $U=N/L^D$
+inside $[0,3N]$, the total number of primes in these
+classes is
+\[
+           \ll U\theta_a/L .
+\]
+To see this, in a single allowed class write $p=b+Qm$.
+Apply the proof of Lemma~\ref{sieve} to $m$ on an interval
+of length $U/Q\ge N^{1/2}$. Each prime $\ell>r$ gives
+one forbidden class since $Q$ is invertible. With $u=1$
+and primes up to $r$ omitted the bound is
+$O(U\log r/(QL))=O(U/(\varphi(Q)L))$. The case
+$p=\ell$ is covered by the same small-prime error.
+
+In this cell join primes in these classes if they are at
+distance at most $d$ in the full list of ranks. Orient edges
+from left to right. For now keep only edges of numerical
+length at most $dL^4$, denoting them by $\mathcal E$.
+We have $|\mathcal E|\le T=C U d\theta_a/L$.
+Only $a$ and the cell are used to choose the graph, even
+when the small complementary marks vary with $n$.
+
+\nextpage{The arithmetic factors of a matching}
+
+For a nonzero integer $x$ put
+\[
+ V(x)=\prod_{\substack{\ell\mid x\\\ell>r^5}}
+       (1-1/\ell)^{-1},\qquad V(0)=0 .
+\]
+Keeping the omitted primes in the proof of
+Lemma~\ref{sieve} gives, for $2r$ distinct endpoints $p_i$,
+\[
+ \#\{n\equiv a\bmod Q:p_i\in C_n\ \forall i\}
+ \le \frac H Q\left(\frac{C r\log r}{L}\right)^{2r}
+       \prod_{i<j} V(p_i-p_j)^{2r},
+\]
+where $n$ is restricted to $(N,N+2H]$.
+Indeed use the variable $m$ in $n=a+Qm$ on an interval
+of length $2H/Q\ge N^{1/5}$. Primes up to $r^5$ cost
+$O(\log r)$ by Mertens. At any larger prime the forbidden
+classes of $m$ are $(p_i-a)Q^{-1}$, so each larger omitted
+prime divides at least one difference. Each equality
+$n-p_i=\ell$ accounts for at most one integer $m$.
+
+Within each edge, $\log|p_i-p_j|\ll\log L$, so the product
+of the $r$ corresponding factors is
+$\exp(O(r^3/r^5))=O(1)$. There are $J=4\binom r2$
+other differences. Uniformly for real $Z\ge1$,
+\begin{equation}\label{mean}
+  \sum_{1\le x\le Z} V(x)^{2rJ}
+  \le Z\prod_{\ell>r^5}\left(1+
+    \frac{(1-1/\ell)^{-2rJ}-1}{\ell}\right)\ll Z .
+\end{equation}
+For the inequality expand the product over divisors and
+count multiples. The logarithm of the upper product is
+$O(r^3\sum_{j>r^5}j^{-2})=O(1)$.
+
+Thus large prime divisors of differences within an edge
+cost a bounded factor on every matching. Between edges,
+we use the freedom to sum over the two positions separately.
+This distinction permits a growing number of edges without
+paying a worst-case estimate at every difference.
+
+\nextpage{Averaging over edges}
+
+Consider ordered $r$-tuples of edges. For one specified
+difference $x$ between endpoints in different edges,
+\[
+ \sum_{\mathcal E^r} V(x)^{2rJ}
+      \ll T^{r-2} T d U\ll (L\log r) T^r .
+\]
+In fact, choose all but one of the edges freely. Once one
+endpoint of the difference is fixed, sum over the position
+of its partner by~\eqref{mean}, counting at most $2d$
+edges incident to that partner. The convention at zero
+allows this upper bound on unrestricted tuples.
+Applying Hölder's inequality with exponent $J$ to each
+of the $J$ factors gives
+\[
+  \sum_{\substack{\text{ordered matchings}\\\text{of size }r}}
+       \prod_{i<j}V(p_i-p_j)^{2r}\ll (L\log r)T^r .
+\]
+We used~\eqref{theta}. The bounded product from within the edges is taken out
+before applying Hölder.
+
+Take
+\[
+      s=\left\lceil C_5 U d \theta_a K^2/L^3\right\rceil .
+\]
+Every active matching of size $s$ supplies at least
+$(s/2)^r$ ordered matchings of size $r$ for large $N$.
+Hence the number of targets in this residue with such a matching in
+the cell is at most
+\[
+  \ll \frac{H L\log r}Q
+  \left(\frac{2T}s\left(\frac{C r\log r}{L}\right)^2\right)^r
+      \ll \frac{H L\log r}Q\left(\frac{C_6}{C_5}\right)^r .
+\]
+Since $r\ge\log L$, choosing $C_5$ large in terms of
+$A,D,\eps$ makes this $O(HL^{-A-D-2}/Q)$.
+
+Partition $[0,2N)$ into consecutive half-open cells of length
+$U$, extending the last cell to full length. Sum the
+exceptional counts over all residues and these $O(L^D)$
+cells, both for the
+prescribed $d$ and for $d=1$. Outside the resulting exceptional
+set every cell admits a cover of fewer than $2s$ marked
+vertices for the retained edges at each distance cutoff.
+
+\newpage
+\head{8}{Making the deletion local}
+
+In each cell, use all primes regardless of residue. Let $v(p)$ be the distance in value from $p$
+to its $d$th successor, or to the last prime of the cell
+if there are fewer remaining. Every gap is traversed at most
+$d$ times, so
+\[
+        \sum_p v(p)\le dU.
+\]
+At most $U/L^4$ starting primes have $v(p)>dL^4$. Add
+those which are marked to the cover, handling every edge
+discarded for length. An edge passing from one cell to
+another starts among the last $d$ primes of its cell.
+Add all marks there too, as well as the at most
+$2r$ marks set aside in Section 7.
+
+We now have a cover $Z$ of every active edge of rank length
+at most $d$ on the whole list. It has
+\[
+      O(Ud\theta_a K^2/L^3)
+\]
+elements in each cell. With the separate cover for $d=1$,
+each deletion increases the number of runs by at most one,
+and after the deletions all remaining marks form separate
+runs. Hence $|C_n|-R_n$ is at most twice the size of this
+second cover. Summing over the cells and using $\theta_a\le1$
+gives the run estimate in~\eqref{asym}.
+
+For the prescribed $d$, remove $Z$, all marks adjacent
+to $Z$, and the reflections of all these marks. The set
+$S_n^0$ left over is symmetric. Each pair of adjacent marks
+originally had an end in $Z$, so both are removed. The
+remaining marks are isolated and their rank gaps exceed $d$.
+
+Taking neighbours in rank adds at most twice the local
+number, plus two points per cell from across its boundaries.
+Reflection sends a cell into an interval of the same length,
+meeting at most three cells on the positive line. Thus
+\begin{equation}\label{percell}
+  \#\{p\in C_n\setminus S_n^0:p\text{ in a given cell}\}
+       \ll Ud\theta_a K^2/L^3 .
+\end{equation}
+This step is necessary because $p\mapsto n-p$ need not
+preserve distances in rank.
+
+\nextpage{Counting marks on long intervals of ranks}
+
+\begin{proof}[Completion of Theorem~\ref{gaps}]
+Every cell contains $\asymp U/L$ primes. This follows from
+the prime number theorem in the form $\pi(x)=\operatorname{li}(x)
++ O_D(N/L^{D+3})$ for $2\le x\le3N$.
+For the first one use $\pi(U)\sim U/\log U$.
+Every interval $J$ of $b\ge M_n/L^D$ ranks therefore
+meets $O(1+bL/U)=O(bL/U)$ cells. By~\eqref{percell}
+the number of marks removed there is $O(bd\theta_a K^2/L^2)$.
+By~\eqref{theta} this is $O(\sigma_n bdK\log L/L^2)$.
+
+For the count before deletion apply the theorem of~\cite{CS}
+on rough summands in every short window, with $\alpha=1/3$,
+$J$ there equal to $\{1\}$, and error exponent
+$A+D+5$ (increase $A$ to at least one).
+Its cumulative estimates hold uniformly in the endpoint.
+Subtract at the two endpoints of the prime interval associated
+with our ranks. Except for $O_A(H L^{-A})$ targets we obtain
+\[
+ |C_n[J]|=
+ \sigma_n\!\!\sum_{\substack{p\in P_n[J],\ p\ge n^{1/3}\\ p\le n-2}}
+    \frac1{\log(n-p)}
+  +O\left(N^{1/3}+\frac{\sigma_n N}{L^{D+5}}\right).
+\]
+The term $N^{1/3}$ restores the omitted small primes.
+Neither summand can be two for even $n>4$.
+
+Terms with $n-p<N/L^{D+4}$ cost $O(N/L^{D+4})$
+inside the sum. The other weights are uniformly
+$(1+O_D(\log L/L))/L$. Since $b\gg N/L^{D+1}$, we have
+$|C_n[J]|\sim \sigma_n b/L$. This gives~\eqref{asym}
+by $M_n\sim n/\log n$ and proves~\eqref{local} with
+$S_n^0$ since $dK\log L=o(L)$.
+
+This use of~\cite{CS} concerns the unconditional profile
+estimate. The statements there requiring hypotheses on
+zeros of Dirichlet $L$-functions are unnecessary.
+\end{proof}

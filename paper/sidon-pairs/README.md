@@ -1,6 +1,8 @@
 # Sidon selections of pairs with prescribed sums
 
-lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](https://github.com/lfalive/math-papers/blob/b138e6143125d24b3af417a927526a116e382d57/paper/sidon-pairs/paper.pdf) · [v9 2026-12-30](https://github.com/lfalive/math-papers/blob/87d01fe7bb65c8c3123802079aa6eb4c7954c9f6/paper/sidon-pairs/paper.pdf) · [v10 2026-12-30](https://github.com/lfalive/math-papers/blob/a9ce0ab090b0b9dff98ecd994714ef2a9803bc7d/paper/sidon-pairs/paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](https://github.com/lfalive/math-papers/blob/b138e6143125d24b3af417a927526a116e382d57/paper/sidon-pairs/paper.pdf) · [v9 2026-12-30](https://github.com/lfalive/math-papers/blob/87d01fe7bb65c8c3123802079aa6eb4c7954c9f6/paper/sidon-pairs/paper.pdf) · [v10 2026-12-30](https://github.com/lfalive/math-papers/blob/a9ce0ab090b0b9dff98ecd994714ef2a9803bc7d/paper/sidon-pairs/paper.pdf) · [v11 PDF](paper.pdf) · [Version history](../../VERSIONS.md#sidon-pairs)
+
+The first verifiable draft and first public preprint are dated 19 December 2026. An earlier draft date has not been established.
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [中文说明](README.zh.md) · [Citation](CITATION.cff)
 
@@ -115,6 +117,32 @@ choices. In a batch of 19 rows, 36,554 choices per row suffice. Choose $c$ pairs
 [Supplement S](paper.pdf#page=39) was drafted on 20 December, revised on 21 and 26 December and first included in v4 on 26 December. It estimates the total probability of conflicts supported on two rows and bounds the conditional mean for three-row events. The [source](finite/checks/PairBounds.tex) includes a three-shift estimate for a row without reflection symmetry. [Detailed derivations and input specifications](finite/checks/README.md) are in Chinese.
 
 Let $N=2^k$. Choose distinct even targets in $[N,2N)$. Each target must be the sum of two primes, the smaller at most $N/2$. All endpoints must be distinct and jointly Sidon, including doubles. The [prime-list estimates](finite/checks/Whole.md) give enough choices for arbitrary batches of 8, 10 and 13 targets for $k=16,17,18$, respectively. In v6, [Theorem S5](paper.pdf#page=69) raises the three sizes to **9, 11 and 14**. In the [experiment on trimmed full lists](finite/checks/Flag/Lower.md), each of these three guarantees comes with a success probability of at least $1/1000$. The proof uses earlier row estimates and three new rational certificates.
+
+**New in v11, 1 January 2027.** [Theorem S8](paper.pdf#page=124) covers **any ten distinct even numbers in $[65536,131072)$**, improving the unrestricted bound of nine. After deleting pairs containing 3 and pairs with a doubled endpoint equal to another target, independent uniform choices succeed with probability at least 0.002441578. The remaining composition with all ten targets in one nonzero residue class uses two-row rankings, moment bounds from the large coefficients of two convolutions and a rational certificate.
+
+[Theorem S9](paper.pdf#page=132) gives the following larger families in the same band. Each percentage counts unordered target sets. For each fixed set meeting the conditions, the sampling probability is at least $10^{-4}$ except for $(10,2,0)$, for which a perfect-matching argument gives $10^{-6}$. These estimates depend on [external computations](finite/checks/Ten/README.md). Eight Lean modules check selected inequalities and counting steps, with 37 axiom reports.
+
+| Targets | Compositions covered | Fraction of sets covered |
+| --- | --- | --- |
+| 11 | 40/42 | ≥ 99.98648771% |
+| 12 | 40/49 | ≥ 99.15150938% |
+| 13 | 32/56 | ≥ 88.28705489% |
+
+[Theorem S10](paper.pdf#page=136) is a separate, fully formalized result. In bands 16–19 it handles arbitrary batches of **6, 7, 9 and 10** targets respectively. A plan based on residues modulo five allocates the rows before the actual primes are chosen. The [sixteen Lean modules](finite/checks/Fifth/README.md) check all 2256 profiles, including the prime counts, with 51 axiom reports. The new sections S56–S70 were drafted and first released with v11 on 1 January 2027. The results are finite. They leave open arbitrary batches up to the band index in bands 16–18.
+
+From the repository root, in addition to the earlier checks, run the following commands. The Python tests use the standard library. The two direct calculations check all row lengths and selected pairs. Repeating the full pair computations requires the five GPU programs described in [the instructions](finite/checks/Ten/README.md).
+
+~~~sh
+python -B paper/sidon-pairs/finite/checks/SmallIncidence/Verify.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckTen.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckProfiles.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckCross.py
+python -B paper/sidon-pairs/finite/checks/Ten/Coverage.py
+python -B paper/sidon-pairs/finite/checks/Ten/Direct.py
+python -B paper/sidon-pairs/finite/checks/Ten/DirectCross.py
+lake env python -B paper/sidon-pairs/finite/checks/Ten/Replay.py --replay --kernel
+lake env python -B paper/sidon-pairs/finite/checks/Fifth/Replay.py --replay --kernel
+~~~
 
 **New in v10, 30 December 2026.** [Theorem S7](paper.pdf#page=112) covers larger families throughout bands 16, 17 and 18 by recording how many targets fall into each residue class modulo three. There is no restriction on their span. In band 18, for example, any eighteen targets with at most eleven in each nonzero class qualify. With twelve in the larger nonzero class, it suffices to have one in the other. The [full table](finite/checks/SmallIncidence/README.md) includes two more alternatives for this size and eight other combinations of band and size.
 

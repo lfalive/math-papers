@@ -1,0 +1,157 @@
+\begingroup
+\linespread{1.075}\normalsize
+\fancyhead[L]{\small\sffamily\color{sea}PRESCRIBED SUMS \enspace / \enspace PRIME PAIRS}
+\renewcommand{\thepage}{S\arabic{page}}
+\setcounter{page}{68}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{sea}#1\par}\smallskip}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\color{ink}
+\pdfbookmark[1]{Supplement S10. A fully checked four-band result}{five}
+{\LARGE\bfseries Prescribing residues before choosing primes\par}
+{\small\sffamily\color{sea}Supplement S \quad / \quad Added in v11 on 1 January 2027\par}
+\head{68 \quad A four-band theorem in Lean}
+
+The previous sections give larger batches using external counts
+and probability estimates. Here we give a deterministic proof,
+including the prime supply, checked throughout in Lean.
+The two steps are to count representations for each possible
+pair of residues modulo five and then to plan an order of
+selection with enough eligible pairs left at every step.
+
+\textbf{Theorem S10.}
+For $N=2^k$ choose at most $s$ distinct even targets in $[N,2N)$,
+using any line of the table below. Each target can be written as
+$p+q$ with $p,q$ prime and $2p<N$, so that the endpoints are
+all distinct and together form a Sidon set. This includes the
+sums of an endpoint with itself.
+\begin{center}
+\begin{tabular}{@{}rrrcr@{}}
+\toprule
+$k$ & $s$ & Profiles & $i\ne j$ & $i=j$\\
+\midrule
+16&6&210&223&105\\
+17&7&330&408&191\\
+18&9&715&756&367$^*$\\
+19&10&1001&1383&670\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Prime supply.}
+For a target $n$ choose $1\le i\le j\le4$ with
+$i+j\equiv n\bmod5$. Take primes $1024\le p<N/2$ with $q=n-p$
+prime and unordered residues $i,j$ for $p,q$. The last two
+columns give lower bounds for the count for each such choice.
+The asterisk has one exception. For $(i,j)=(4,4)$ in band 18
+the uniform bound is 354, increasing to 366 outside
+\[
+                    \{453668,460808,482938\}.
+\]
+The higher bound will be used at just one step of one profile.
+It suffices to handle exactly $s$ targets, since smaller
+batches can be extended and the resulting selection restricted.
+
+{\footnotesize For the extremal question of how large a Sidon set can be
+among consecutive primes, see Bailleul and Riblet,
+\href{https://arxiv.org/abs/2612.29225}{\emph{Sidon sets in primes}}.
+Here the sums of the selected pairs are prescribed in advance.}
+
+\newpage
+{\LARGE\bfseries Counting and exclusions\par}
+\head{69 \quad One step of the construction}
+
+\textbf{A single integer product per test.}
+Up to $2^{20}-1$ remove all integers below 1024 and multiples
+of all $2\le t\le1024$ with either $t\le32$ or
+$\gcd(t,32!)=1$. Every surviving integer is prime. Indeed
+every composite in the interval has a prime divisor at most
+1024 and the sieve includes all these primes.
+
+Let $B=2^{21}$ and let $W$ be the sum of $B^v$ over the
+survivors. Retain in $P$ just the terms with $v<N/2$ and
+$v\bmod5\in\{i,j\}$. At a target $n\equiv i+j\bmod5$ the
+base-$B$ digit of $PW$ at index $n$ counts the eligible pairs
+among the survivors. The congruence forces the complementary
+residue, and the size restriction specifies the order.
+Each coefficient is at most $2^{20}$. For a proposed lower bound
+$c\ge1$, add $2^{20}-c$ at each digit. There is no carry
+and bit 20 in each digit tests the inequality. A mask selects
+the required even targets with the prescribed residue in the
+band. This gives 40 tests and the additional test with the
+three positions of S68 removed.
+
+\textbf{The exclusions.}
+Let $U$ be the previously selected endpoints. Suppose they are
+distinct, are Sidon and no sum of two of them equals any
+unprocessed target. Take the next target $n$ and let $F$ be
+the set of targets to be processed after it. For each new
+endpoint $X$ of the pair forbid the following equalities.
+Use $t\in F$ and distinct old endpoints $a,b,c\in U$,
+taking each unordered pair or triple once.
+\[
+\begin{array}{ll}
+\text{No old endpoint}&2X=t,\\[2pt]
+\text{One}& X=a,\quad 3X=n+a,\quad X+a=t,\\[2pt]
+\text{Two}& X+b=2a,\quad X+a=2b,\quad 2X=a+b,\\
+          & 2X+b=n+a,\\[2pt]
+\text{Three}&X+c=a+b,\quad X+b=a+c,\quad X+a=b+c .
+\end{array}
+\]
+These exclusions suffice. The sum $n$ was already reserved.
+For equalities of old-new sums with old sums, at most three
+old endpoints occur. A double of a new endpoint against a sum
+using its partner gives $3X=n+a$. Comparing two old-new sums
+using different partners gives $2X+b=n+a$, with the opposite
+orientation obtained by replacing $X$ by $n-X$.
+
+\newpage
+{\LARGE\bfseries Selection by residue\par}
+\head{70 \quad Checking all orders needed}
+
+Each exclusion has the form $dX+b=a$ with $d>0$. It rules out
+at most one candidate \emph{pair}, even though both endpoints
+are tested. Indeed $X$ is unique and determines the smaller
+endpoint $\min(X,n-X)$. Count one unit if the equation can
+hold modulo five with $X\equiv i$ or $X\equiv j$, and zero
+otherwise. If the total is strictly less than the guaranteed
+supply, we may choose a pair passing every exclusion. These
+units depend only on residues.
+
+An ordered list of residue pairs now suffices to prescribe the
+whole procedure. Earlier pairs supply the multiset of residues
+of $U$, later pairs give the residues of $F$ by addition, and
+the current pair prescribes $i,j$. At each step compute the
+total just described. The list passes if all steps pass.
+Its profile consists of the sums modulo five in nondecreasing
+order. For $s$ targets there are $\binom{s+4}{4}$ profiles.
+
+The table in \texttt{Plan}$k$\texttt{.lean} encodes one list
+for each profile. The decimal digits index the ten unordered
+pairs from 0 to 9 in lexicographic order. Read units first
+and pad by zeros to length $s$. The proof sorts the residues
+of the sums, checks that the results enumerate all profiles,
+and checks every step. In band 18 only the all-3 profile can
+use the stronger bound 366, at the last step with $(4,4)$.
+At least one of the nine targets avoids the three exceptions,
+and it can be moved to the end without changing the profile
+or any of the residue costs. In all other cases match targets
+to their slots by any residue-preserving permutation.
+
+All 2256 profiles pass. Repeated application of S69 therefore
+selects the required representations, proving Theorem S10.
+\hfill$\square$
+
+\textbf{Reproduction.}
+In \texttt{finite/checks/Fifth}, the declaration
+\texttt{FiveColours.first\_bands} in \texttt{ColourFinish.lean}
+includes the prime, size and Sidon assertions. The sixteen
+modules have 51 axiom reports. The large integers and
+the profile tables are checked by \texttt{decide +kernel}.
+Run \texttt{Replay.py} with \texttt{--replay --kernel} in the
+pinned Lean environment. The optional \texttt{BuildPlans.py}
+searches for the lists again. It is not needed by the proof.
+\par\clearpage
+\endgroup

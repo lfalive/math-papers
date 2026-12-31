@@ -408,6 +408,10 @@ The first verified PDF and first public preprint date to 19 December 2026. The d
 
 [Sources and checks · 当版源码与核验](https://github.com/lfalive/math-papers/tree/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs) · [GitHub push 56776480899](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `d7511fd693e0fc927eabddc98fc37a2f4a010dc2aaa621d340963937fdf6850d`
 
+The first verifiable draft and first public preprint are dated 19 December 2026. An earlier draft date has not been established. [Version 11](paper/sidon-pairs/paper.pdf) adds S56–S70, drafted and first released on 1 January 2027.
+
+可核实的首稿与首份公开预印本均为 2026 年 12 月 19 日。更早初稿日期未核实。新增 S56 至 S70 于 2027 年 1 月 1 日成稿并随第十一版首次公开。
+
 <a id="translated-rulers"></a>
 
 ### [Sliding Sidon sequences with independent block translations](paper/translated-rulers/README.md)

@@ -1,6 +1,8 @@
 # 指定行和的 Sidon 配对选择
 
-lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](https://github.com/lfalive/math-papers/blob/b138e6143125d24b3af417a927526a116e382d57/paper/sidon-pairs/paper.pdf) · [v9 2026-12-30](https://github.com/lfalive/math-papers/blob/87d01fe7bb65c8c3123802079aa6eb4c7954c9f6/paper/sidon-pairs/paper.pdf) · [v10 2026-12-30](https://github.com/lfalive/math-papers/blob/a9ce0ab090b0b9dff98ecd994714ef2a9803bc7d/paper/sidon-pairs/paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+lfalive · 研究预印本 · [初版 2026-12-19](https://github.com/lfalive/math-papers/blob/3131acd53280de642f76a65be00b727701c599fa/paper/sidon-pairs/paper.pdf) · [v2 2026-12-20](https://github.com/lfalive/math-papers/blob/fd854748c82ce4d2495a01a425afc18234b65f6d/paper/sidon-pairs/paper.pdf) · [v3 2026-12-26](https://github.com/lfalive/math-papers/blob/25dc1ff66065e4825174b8f8cdf7b82e1fd06e08/paper/sidon-pairs/paper.pdf) · [v4 2026-12-26](https://github.com/lfalive/math-papers/blob/ca278fa05a8e5707a0d1e3a035c9009766c30730/paper/sidon-pairs/paper.pdf) · [v5 2026-12-27](https://github.com/lfalive/math-papers/blob/1019d4091fcd4c063d781c2580c737f76f81e0bb/paper/sidon-pairs/paper.pdf) · [v6 2026-12-27](https://github.com/lfalive/math-papers/blob/4ca7c227ec45bfae76ff2ff481f8bb5ca062fb26/paper/sidon-pairs/paper.pdf) · [v7 2026-12-27](https://github.com/lfalive/math-papers/blob/48107ab74ea60d807ac40e38b72338c2893b83b1/paper/sidon-pairs/paper.pdf) · [v8 2026-12-30](https://github.com/lfalive/math-papers/blob/b138e6143125d24b3af417a927526a116e382d57/paper/sidon-pairs/paper.pdf) · [v9 2026-12-30](https://github.com/lfalive/math-papers/blob/87d01fe7bb65c8c3123802079aa6eb4c7954c9f6/paper/sidon-pairs/paper.pdf) · [v10 2026-12-30](https://github.com/lfalive/math-papers/blob/a9ce0ab090b0b9dff98ecd994714ef2a9803bc7d/paper/sidon-pairs/paper.pdf) · [v11 PDF](paper.pdf) · [版本记录](../../VERSIONS.md#sidon-pairs)
+
+可核实的首稿与首份公开预印本均为 2026 年 12 月 19 日。更早初稿日期未核实。
 
 [英文论文](paper.pdf) · [LaTeX 源码](paper.tex) · [English](README.md) · [引用信息](CITATION.cff)
 
@@ -115,6 +117,32 @@ $$
 [补充材料 S](paper.pdf#page=39) 初稿写于 12 月 20 日，21 日和 26 日修订，随 12 月 26 日第四版首次公开。[正文](finite/checks/PairBounds.tex)估计二行碰撞的总概率，以条件均值控制三行事件，另给出不具反射对称性的三平移估计。[中文推导和输入说明](finite/checks/README.md)列出使用的组合界、逐行数据及定点误差。
 
 设 $N=2^k$。在 $[N,2N)$ 取互异偶数，每个偶数分拆为两个素数的和，较小的素数不超过 $N/2$。全部端点互异，所有无序两项和互异，包含自加。[有限估计](finite/checks/Whole.md)对 $k=16,17,18$ 分别允许任取 8、10、13 个目标。第六版[定理 S5](paper.pdf#page=69) 将三者提高到 **9、11、14 项**。使用[修剪后的完整端点表](finite/checks/Flag/Lower.md)独立抽取，三档的成功概率均至少为 $1/1000$。证明依赖已有逐行估计和三份新的有理数证书。
+
+**2027 年 1 月 1 日第十一版新增。** [定理 S8](paper.pdf#page=124) 将第 16 档的任意批量保证从九项提高到**十项**。在 $[65536,131072)$ 内取十个互异偶数，逐行去掉含 3 的分拆及端点自加等于其他目标的分拆后，独立均匀抽取的合格概率至少为 0.002441578。十个目标都在同一非零模 3 类时，证明用到两行排名、两种卷积的大系数尾部矩以及有理数证书。
+
+[定理 S9](paper.pdf#page=132) 进一步处理同档更大批量。下表按每种分布实际含有的无序目标集合数计覆盖率。对每一批满足条件的目标，独立抽取的合格概率下界为 $10^{-4}$，其中 $(10,2,0)$ 单独用完全匹配论证，采用较小的下界 $10^{-6}$。这些结果需要[外部计算](finite/checks/Ten/README.md)。八个 Lean 模块已核验部分计数与矩不等式，共 37 项公理报告。
+
+| 目标数 | 已覆盖的分布 | 已覆盖的目标集合比例 |
+| --- | --- | --- |
+| 11 | 40/42 | ≥ 99.98648771% |
+| 12 | 40/49 | ≥ 99.15150938% |
+| 13 | 32/56 | ≥ 88.28705489% |
+
+[定理 S10](paper.pdf#page=136) 另给完整 Lean 证明。第 16 至 19 档可分别任取 **6、7、9、10 项**，先按模 5 余数安排选取顺序，再选实际的素数对。[十六个 Lean 模块](finite/checks/Fifth/README.md)核验了全部 2,256 种分布及相应的素数表，共 51 项公理报告。新增 S56 至 S70 于 2027 年 1 月 1 日成稿并随第十一版首次公开。第 16 至 18 档仍缺任意取满档号项的证明。
+
+在仓库根目录执行以下命令。除 Lean 外只用 Python 标准库。两项直接计数复核全部行长和部分见证行对，重算所有行对另须运行[说明](finite/checks/Ten/README.md)中的五个 GPU 程序。
+
+~~~sh
+python -B paper/sidon-pairs/finite/checks/SmallIncidence/Verify.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckTen.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckProfiles.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckCross.py
+python -B paper/sidon-pairs/finite/checks/Ten/Coverage.py
+python -B paper/sidon-pairs/finite/checks/Ten/Direct.py
+python -B paper/sidon-pairs/finite/checks/Ten/DirectCross.py
+lake env python -B paper/sidon-pairs/finite/checks/Ten/Replay.py --replay --kernel
+lake env python -B paper/sidon-pairs/finite/checks/Fifth/Replay.py --replay --kernel
+~~~
 
 **2026 年 12 月 30 日第十版新增。** [定理 S7](paper.pdf#page=112) 根据目标模 3 的余数分布处理第 16、17、18 档的较大批量，不要求目标集中在同一个短区间。例如第 18 档取 18 项时，两个非零余数类各不超过 11 项即可。若较多的一类有 12 项，另一类至少有 1 项也可。[完整表格](finite/checks/SmallIncidence/README.md)还列出这一批量的两种其他情形和另八组结果。
 

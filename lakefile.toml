@@ -445,3 +445,21 @@ roots = [
   "OpParts", "OpRow", "OpDominance", "OpResponse", "OpLinear", "OpClamp", "OpCenter",
   "OpTilt", "OpCompare", "OpLoad", "OpBridge", "OpInteger", "OpBlock"
 ]
+
+[[lean_lib]]
+name = "TenTargets"
+srcDir = "paper/sidon-pairs/finite/checks/Ten"
+roots = [
+  "Forbidden", "PairExperiment", "ReservePair", "RoundRobin",
+  "TailApply", "TailJoint", "TailMoments", "TailSample"
+]
+
+[[lean_lib]]
+name = "FiveResidues"
+srcDir = "paper/sidon-pairs/finite/checks/Fifth"
+roots = [
+  "ColourAdvance", "ColourBands", "ColourChoose", "ColourCount",
+  "ColourFee", "ColourFinish", "ColourGuard", "ColourPack",
+  "ColourPlan", "ColourRules", "ColourSieve", "ColourThreshold",
+  "Plan16", "Plan17", "Plan18", "Plan19"
+]

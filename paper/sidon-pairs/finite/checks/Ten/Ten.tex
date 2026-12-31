@@ -1,0 +1,633 @@
+\begingroup
+\linespread{1.075}\normalsize
+\fancyhead[L]{\small\sffamily\color{sea}PRESCRIBED SUMS \enspace / \enspace FINITE LISTS}
+\renewcommand{\thepage}{S\arabic{page}}
+\setcounter{page}{56}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries\color{sea}#1\par}\smallskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\color{ink}
+\pdfbookmark[1]{Supplement S8. Any ten targets in band 16}{ten}
+{\LARGE\bfseries Any ten targets in band 16\par}
+{\small\sffamily\color{sea}Supplement S \quad / \quad Added in v11 on 1 January 2027\par}
+\head{56 \quad Completing the residue classes}
+
+\textbf{Theorem S8.}
+Choose any ten distinct even numbers in $[65536,131072)$.
+One can write each as a sum of two primes, the smaller below
+$32768$, with all twenty endpoints together forming a Sidon set.
+The same conclusion for all twenty-two endpoints holds for eleven
+targets if ten belong to one nonzero residue class modulo three
+and the last to the other nonzero class.
+
+For a fixed batch of ten, use the experiment on S45.
+The success probability is at least $2441578\cdot10^{-9}$.
+For eleven in the stated classes it is at least $1504934\cdot10^{-9}$.
+
+\textbf{Reduction.}
+Theorem S7 gives the first probability for 35 of the 36
+compositions of ten targets. We treat $(10,0,0)$, ten pure red
+rows, with both choices of which nonzero residue to call red.
+We show that this composition has success probability at least
+$3217136\cdot10^{-9}$.
+
+Then an eleventh row with two blue endpoints can be added as
+on S55. Neither colour affects the trimming of the other. Red-red,
+red-blue and blue-blue sums fall into different residue classes.
+Only a collision of two red-blue sums can cause a new failure.
+For a new target $j$ an endpoint $x$ is forbidden only if
+$2x-j$ is among the at most $20\cdot19=380$ ordered differences
+of distinct old endpoints. There are at least 714 choices of $x$.
+Multiplying the ten-row bound by $334/714$ proves the assertion
+for eleven. Together with S44 this already covers 37 of the 42
+compositions of eleven. We extend the coverage after the
+proof of Theorem S8.
+
+\textbf{Inputs.}
+For ten pure rows write $\mu_i$ for the uniform law on the
+untrimmed list $V_i$ of S45. Use the earlier row bounds of
+S46 and S52, with
+\[
+ \begin{gathered}
+ m=714,\quad K=10^6/m,\quad \alpha=(m-18)/m,\\
+ E=78.285,\quad D=97.122,\quad G=321.532,\quad T_*=161.1 .
+ \end{gathered}
+\]
+We retain $Z_{1,1}$, $\mu_3$ and $Z_{3,2}$ from S48--S50.
+The remaining changes use new computations on the full lists,
+followed by the trimming factors on S45.
+
+\newpage
+{\LARGE\bfseries Bounds from pairs of lists\par}
+\head{57 \quad Ranking neighbours and counting large coefficients}
+
+Put $M_i=|V_i|$ and $W_i=\{3x-i:x\in V_i\}$. For two distinct
+pure labels $i,j$ in the same class, take the base count
+\[
+ L_{ij}=|V_i\cap V_j|+|W_i\cap V_j|+|V_i\cap W_j|
+ +\tfrac12\#\{(x,y)\in V_i\times V_j:2(x+y)=i+j\}.
+\]
+For each other possible target $s$ of this class count
+$x+y=s$ in $V_i\times V_j$ with $x\ne y$, giving $n_{ij}(s)$.
+Let $n_{ij}^{(r)}$ denote the $r$th largest count.
+As in Lemma S1, an upper bound for the two-row cost before
+charging trimming is
+\[
+ \frac m{M_iM_j}\left(L_{ij}+
+ \sum_{r=1}^8\max(c_{ij},n_{ij}^{(r)})\right),\qquad
+ c_{ij}=\left\lfloor\frac{115M_iM_j}{1000m}\right\rfloor .
+\]
+Indeed there are eight other labels, $x=y$ with $2x=s$ is removed
+by trimming, and a midpoint event has two orientations at once.
+Round the bound up to thousandths. For each incoming row take
+the average over its $d$ largest neighbours, then maximize over
+the incoming row. In thousandths the upper bounds are
+\begin{center}
+\small
+\begin{tabular}{@{}c*{9}{r}@{}}
+\toprule
+$i\bmod3$ & $d=1$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+1&1972&1944&1930&1912&1904&1898&1893&1888&1881\\
+2&1948&1943&1930&1916&1907&1899&1891&1882&1875\\
+\bottomrule
+\end{tabular}
+\end{center}
+Divide the larger entry in each column by $1000\alpha^2$ to
+obtain $c(d)$ on S47. In particular $\mu_1\le c(9)$ and
+$z_{1,0}\le c(1)\mu_1$.
+
+For independent endpoints $X,Y$ on two different pure rows
+of the same class, let
+$B_d(s)=10^6\PP(dX+Y=s)$ for $d=1,2$.
+Reflection in a row replaces a minus sign by a plus sign with
+a translation. Put $e_b(x)=(x-b)_+$. Direct integer counts give
+\[
+ \sum_s e_{85}(B_2(s))\le21m,\quad
+ \sum_s B_2(s)e_{85}(B_2(s))\le2278m,\quad
+ \sum_s e_{155}(B_1(s))^2\le742m .
+\]
+Write $b_1=155$, $b_2=85$, $V'_1=742$ and $V'_2=2278$.
+Then $\sum_s e_{b_d}(B_d(s))^2\le mV'_d$ in both cases.
+
+\newpage
+{\LARGE\bfseries Three labels\par}
+\head{58 \quad Conditioning on one or two endpoints}
+
+For an equation with absolute coefficients $2,1,1$ its probability
+times $10^6$ is at most $R=85+21=106$, provided the doubled
+row differs from at least one single row. All three samples are
+independent here. Use those two different rows for $B_2$ and
+condition on the remaining sample. The argument of $B_2$ is an
+injective function of that sample, so the mean excess is at most
+$21m/M_i\le21$. This also covers two copies of the same single
+row on S59. We use $R/\alpha^3$ for $q_T$ on each triple and
+hence for $\mu_2$ and the coefficient of $\mu_2$ bounding $z_{2,0}$.
+
+\textbf{One endpoint.}
+Given a single-coefficient term the conditional value is a
+$B_2$. Its second moment is at most $85R+V'_2$ by
+$x^2\le85x+xe_{85}(x)$. Given the doubled term, the value is
+a $B_1$. Its second moment $Z$ satisfies
+$Z\le155R+\sqrt{V'_1 Z}$ by Cauchy and the squared excess
+bound, again by injectivity. Use the larger root, average over
+the conditioned position and apply Jensen over the 48 equations.
+Including five sample costs gives
+\[
+ Z_{2,1}\le
+ \frac{155R+(V'_1+\sqrt{V'_1(620R+V'_1)})/2
+       +2(85R+V'_2)}{3\alpha^5}.
+\]
+
+\textbf{Two endpoints.}
+Use the four shifts of S32. With doubled target $a$ and single
+targets $b,c$, centering gives shifts
+$\pm(b+c-2a)/2$ and $\pm(c-b)/2$ for a common sign pattern
+up to reversal. Each diagonal product of conditional means costs
+at most $KR$. The same applies to equal shifts off the diagonal.
+There are at most two ordered coincidences among the four shifts,
+at just one doubled position, requiring $2a=b+c$.
+
+For different shifts the required missing endpoints have the form
+$z,z+\Delta$, $\Delta\ne0$, or cannot both be integral. In the first
+case put $A(z)=10^6\mu_i(z)\mu_i(z+\Delta)$ for the missing row.
+The two known endpoints satisfy a sum equation with injective
+right side $\phi(z)$. Their absolute coefficients are $1,1$ for a
+missing doubled row and $2,1$ otherwise. Since $\sum A\le G$ and
+$\max A\le K^2/10^6$, each such product costs at most
+\[
+ \sum_z A(z)B_d(\phi(z))
+ \le b_d G+K\sqrt{mV'_dG/10^6}=:U_d
+\]
+by Cauchy. Averaging within each group of four, using Jensen
+between groups and allowing the coincidences separately gives
+\[
+ Z_{2,2}\le\alpha^{-4}
+ \big(KR/4+(U_1+2U_2)/4+KR/24\big).
+\]
+
+\newpage
+{\LARGE\bfseries Four labels\par}
+\head{59 \quad A change of one sign}
+
+For $Z_{3,3}$ keep the same and reversed signs from S51,
+contributing $(2KE+7GT_*)/36$ before trimming.
+For the remaining ordered pairs of equations, reverse all signs of
+one equation if needed so that the equations differ on precisely
+one of the three known coordinates. These pairs have weight $3/4$.
+Indeed, up to overall reversal the three signs are uniform on four
+patterns. Reflection of the unknown endpoint just translates its
+law because all rows are pure.
+
+Write $A$ for the row with the changed sign and $I$ for the
+missing row. After translations the common signed sum of the two
+other endpoints has law $10^{-6}B_1(t)$. For integers $u,w$ put
+\[
+ J(t)=10^6\sum_x\mu_A(x)\mu_I(t+x+u)\mu_I(t-x+w).
+\]
+Here the scaling differs from that of $J$ on S51.
+The product of the two conditional means averaged over the three
+known endpoints, in units of $10^{-12}$, is $\sum_t B_1(t)J(t)$.
+Both a first and a third moment are available for $J$.
+
+\begin{itemize}
+\item Summing in $t$ gives $\sum_t J(t)\le R$. Indeed the two
+independent samples of row $I$ have difference $2x+u-w$,
+with $x$ independently sampled on $A\ne I$. The doubled term
+therefore satisfies the distinct-row requirement on S58.
+
+\item Since $10^6\mu_A(x)\le K$,
+\[
+ J(t)\le K(\mu_I*\mu_I)(2t+u+w),\qquad
+ \sum_t J(t)^3\le K^3D^2/10^{12}.
+\]
+For the second estimate use the injective argument and reflect
+one of the samples in row $I$ to apply the cubic difference
+bound from S46.
+\end{itemize}
+
+Apply Cauchy twice, first to the excess of $B_1$ over 155, then
+to $J^{1/2}$ and $J^{3/2}$. This gives
+\[
+ \sum_t B_1(t)J(t)
+ \le155R+\sqrt{mV'_1\sum_t J(t)^2}
+ \le155R+\sqrt{mV'_1\sqrt{RK^3D^2/10^{12}}}=:H_1.
+\]
+The two copies share three samples, so we obtain
+\[
+ Z_{3,3}\le\alpha^{-5}\big((2KE+7GT_*)/36+3H_1/4\big).
+\]
+
+\newpage
+{\LARGE\bfseries Verification of Theorem S8\par}
+\head{60 \quad Full lists and a rational certificate}
+
+The new files are in \texttt{finite/checks/Ten}.
+Sieve through $2N$ for $N=65536$ and omit 2 and 3.
+For target residues 1 and 2 the numbers of rows are 10923 and
+10922. Their lengths range from 738 to 1660 and 714 to 1604,
+respectively. Use every pair of distinct rows in each class.
+
+\textbf{Two-row costs.}
+For each possible $s$, \texttt{PairRank.py} enumerates
+primes $x<y$ with $x+y=s$. Multiply the two row membership
+matrices using one transpose, then add the transpose of the
+product. This counts the two possible orders. Omit $s=i,j$ and
+retain the largest eight values above the individual threshold
+for S57. Compute the four terms in $L_{ij}$ separately by
+intersections. The half midpoint count uses the common positive
+distances from row centres. For $d=1$ the maxima in the table
+on S57 occur at $(88612,90952)$ and $(90632,98612)$.
+
+\textbf{Tails.}
+For each $s$ enumerate all ordered prime pairs with $dx+y=s$.
+The dot product of the membership rows gives the raw count $q$.
+Write $P=M_iM_j$, $h=\lfloor b_d P/10^6\rfloor$,
+$z=(q-h)_+$. This rounds down the cut to obtain upper bounds.
+For $d=2$, accumulate $z$ and $qz$ in \texttt{DoubleTail.py}.
+For $d=1$ accumulate $z^2$ in \texttt{SameTail.py}.
+For the first total multiply by $10^6/(mP)$, for either quadratic
+total by $10^{12}/(mP^2)$, then round up. In the order of the
+three bounds on S57 the maxima are $(21,2278,715)$ and
+$(20,2138,742)$. The checks on integer ranges are described in
+\texttt{Ten/README.md}. The independent \texttt{Direct.py} counts
+all lengths and checks nine selected row pairs, without repeating
+the full search.
+
+\textbf{Final inequality.}
+Use S43 with the bounds on S56--S59, omitting the optional
+composition constraints on S53--S54. The system has 572
+variables, 64 equalities, 224 scalar inequalities and 170 matrix
+blocks. The 1515 integers in \texttt{Witness16.json} give a
+dual bound of at least $3217136\cdot10^{-9}$ after allowing
+for the residual. The rational test is \texttt{CheckTen.py}.
+Together with S55 and the extension on S56 this proves
+Theorem S8. \hfill$\square$
+
+{\footnotesize Four new Lean modules check threshold, injective sampling
+and moment inequalities, including the sign change and nonzero shift.
+The row counts, orientation arguments and application of the dual
+certificate remain external to Lean.}
+
+\newpage
+\pdfbookmark[1]{Extra rows and the two-colour extension}{reservepair}
+{\LARGE\bfseries Further compositions in band 16\par}
+\head{61 \quad The pure parts of a mixed batch}
+
+Return to the counts $A\ge B$, $C$ of S44.
+Throughout we trim for \emph{all} the chosen targets, even
+when applying an estimate to a subfamily. If $A\le10$ and
+$\alpha$ is the full retention bound on S45, the improvements of
+S57--S59 apply separately to the pure red and pure blue rows,
+with this value of $\alpha$. For a collection of $a$ pure rows
+of the same colour, $2\le a\le10$, denote by $b_j$ the larger
+of the two entries in column $j$ of S57 divided by 1000.
+
+For any two such rows only $a-2$ other targets can be the
+sum of one endpoint from each row. Each of the $10-a$ extra
+terms counted on S57 costs, in the same units,
+\[
+ \frac{m c_{ij}}{M_i M_j}\ge .115-\frac1m>.113 .
+\]
+Use the incoming row average with $d=a-1$. Thus the contribution
+to $\mu_1$ can use the smaller of the old bound and
+\[
+ \big(b_{a-1}-.113(10-a)\big)/\alpha^2.
+\]
+On triples within a pure colour substitute S58 for the mean
+$\mu_2$ and for $Z_{2,1}, Z_{2,2}$. On quadruples within a pure
+colour substitute S59 for $Z_{3,3}$. The weights for these
+substitutions are $(\binom Aj+\binom Bj)/\binom nj$ for
+$j=3,4$, respectively. Keep all other restrictions from S44--S55,
+including those on compositions before these substitutions.
+In particular the new bounds on averages do not replace the old
+pointwise caps.
+
+Here and below $g_n$ denotes success probability in the experiment
+on S45. Applying S43 gives the following bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\qquad}rr@{}}
+\toprule
+$(A,B,C)$&$10^9 g_n\ge$&$(A,B,C)$&$10^9 g_n\ge$\\
+\midrule
+$(9,1,1)$&11739068&$(7,6,0)$&9154275\\
+$(8,0,3)$&14358844&$(6,6,1)$&3443161\\
+$(9,3,0)$&4963542&$(6,5,2)$&474319\\
+$(8,2,2)$&2605523&$(5,5,3)$&198505\\
+$(7,1,4)$&5342288&$(0,0,13)$&4544495\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last case uses only the method of Theorem S7.
+The certificates are in \texttt{More16.json}, checked by
+\texttt{CheckProfiles.py}.
+
+\newpage
+{\LARGE\bfseries Five disjoint pairs\par}
+\head{62 \quad Reserving two rows of the other colour}
+
+\textbf{Proposition.}
+For the composition $(10,2,0)$ in band 16 the probability
+$g_{12}$ is at least $10^{-6}$.
+
+\textbf{Proof.}
+Use the two colours of S56. For ten red rows to leave room
+for two blue rows we need more than the deterministic bound
+of 380 forbidden differences. The squared excess estimate
+on S57 gives a concentration bound for any two distinct
+rows of a single colour, sampled independently before trimming.
+Their endpoint difference lies in any set of $h$ integers with
+probability at most
+\[
+       F(h)=10^{-6}\big(155h+\sqrt{714\cdot742h}\big).
+\]
+Indeed reflect one endpoint, sum the constant part of $B_1$
+and apply Cauchy to its excess on the set.
+
+For one blue target $j$ let $W=\{2x-j:x\in V_j\}$. It is
+symmetric with $|W|=M_j\ge714$. Independently sample a pair
+from each trimmed red row. Write $D$ for the set of nonzero
+ordered differences of the resulting twenty endpoints and
+declare the draw bad for $j$ if
+\[
+        |D\cap W|>320M_j/714.
+\]
+A bad draw has $|D\cap W|\ge321$ and $M_j<850$, since $|D|\le380$.
+Each unordered pair $e$ of rows has four choices of one
+endpoint in each row. Let $s_e$ be the fraction of those choices
+giving a difference in $W$. Within a row there are only two
+ordered differences. Across two rows each choice gives at most
+two such differences, so
+\[
+      |D\cap W|\le20+8\sum_e s_e.
+\]
+A bad draw therefore has $\sum_e s_e\ge301/8$.
+
+Partition the 45 row pairs into nine perfect matchings.
+Use labels $\infty$ and $\Z/9\Z$, matching $\infty$ with $a$
+and $a-i$ with $a+i$ for $i=1,\ldots,4$. Each finite pair
+has a unique midpoint modulo nine. The product of the five
+scores in a matching is at least their sum minus four.
+Thus the sum of these nine products is at least
+$301/8-36=13/8$ on a bad draw.
+
+\newpage
+{\LARGE\bfseries Conditional success\par}
+\head{63 \quad From the matchings to a Sidon selection}
+
+Before conditioning on red success the five scores in each
+matching are independent. Sampling either endpoint uniformly
+after selecting a trimmed pair gives the uniform trimmed
+endpoint law. When $M_j<850$ each score therefore has mean
+at most
+\[
+          F(850)(714/696)^2<.161.
+\]
+The probability of a bad draw is at most $(72/13)\cdot.161^5$,
+by taking expectations of the sum in S62. The same bound
+holds trivially for $M_j\ge850$. Using S56 and the two blue
+targets, red success without a bad draw has probability at least
+\[
+       .003217-2(72/13)\cdot.161^5>.002.
+\]
+
+Fix a red selection of this kind. For each blue row at least
+a fraction $394/714$ of the original endpoints have
+$2x-j\notin D$. Take two independent untrimmed blue samples.
+There are three more costs.
+\begin{itemize}
+\item A row may lose two endpoints by trimming for the
+other target. This costs at most $4/714$ in total.
+\item Apart from those deletions, the two blue rows may
+conflict internally. The estimate on S57, with eight surplus
+terms deducted as on S61 and no division by the retention
+factor, gives at most
+$4(1.972-8\cdot.113)/714<.006$.
+\item The four choices of one endpoint from each blue pair
+give differences with either orientation. The set $D$ is
+symmetric. Each choice meets $D$ with probability at most
+$F(380)<.0731$, by the bound on S62.
+\end{itemize}
+As on S56 the three kinds of sums have distinct residues.
+The exclusions prevent every collision between two red-blue
+sums, in addition to the internal collisions. The conditional
+probability of success after all exclusions is at least
+\[
+ (394/714)^2-4/714-.006-4\cdot.0731>.0005 .
+\]
+These successes pass both blue trimming tests. Conditioning
+on passing can only increase the probability. Multiplication
+by $.002$ proves the proposition. \hfill$\square$
+
+{\footnotesize Four further Lean modules check the matchings,
+independence identity, forbidden-difference count and inequalities.
+The interpretation of the scores using the prime tables is a
+paper argument. The eight files through this point have 37 axiom
+reports and all pass independent kernel replay.}
+
+\newpage
+\pdfbookmark[1]{Supplement S9. Mixed compositions}{cross}
+{\LARGE\bfseries Up to thirteen targets in band 16\par}
+\head{64 \quad A table of sufficient conditions}
+
+\textbf{Theorem S9.}
+Fix $N=65536$ and $n$ distinct even targets in $[N,2N)$.
+Use the composition $(A,B,C)$ of S44.
+Every target can be written as a sum of two primes, the smaller
+below $N/2$, with all $2n$ endpoints together forming a Sidon set,
+under any one of the following conditions. As in S44, an entry
+$(a,b)$ denotes $A=a$, $B\ge b$.
+\begin{center}
+\begin{tabular}{@{}rclrr@{}}
+\toprule
+$n$ & $A$ at most & Further alternatives
+ & Classes & Coverage (\%)\\
+\midrule
+10 & 10 & & 36/36 & 100\\
+11 & 9  & $(10,1)$ & 40/42 & 99.98648771\\
+12 & 7  & $(8,1),(9,3),(10,2)$ & 40/49 & 99.15150938\\
+13 & 5  & $(6,1),(7,3),(8,5)$ & 32/56 & 88.28705489\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the experiment on S45, for each fixed batch in this table
+$g_n\ge10^{-4}$ except that for $(10,2,0)$ we use $g_n\ge10^{-6}$.
+The percentages are lower bounds for the fractions of unordered
+$n$-element sets meeting the sufficient conditions.
+
+\textbf{Proof.}
+The results through S63 cover every case except the thirty
+listed on S67. We use the same method as on S61, retaining
+the constraints of S53--S54, and improve two further estimates.
+First, for a pair of rows which are not pure of the same colour,
+we rank the counts for possible third targets. Second, we extend
+the estimates on the large coefficients of $2X+Y$ to the remaining
+combinations of rows and colours.
+
+Throughout the proof $A\le10$, $n\le13$, $m=714$ and $\alpha$
+is the lower bound on the proportion surviving deletion on S45.
+For a mixed row, the two endpoints have opposite residues modulo
+three. We may sample a full row or just its half of a specified
+colour. The selection law on pairs is the same. We use the full
+row for the two-row counts and a fixed half for the estimates with
+three and four labels. This distinction matters in the normalization.
+
+\newpage
+{\LARGE\bfseries Two-row costs in a mixed batch\par}
+\head{65 \quad Ranking the third targets}
+
+For each of the new types of pairs $i,j$ use $L_{ij},n_{ij}(s)$
+of S57 on the full lists, now allowing all third targets $s\ne i,j$
+in the band. A sum $x+y=s$ with $x=y$ is excluded by deletion.
+If at most $h$ other targets are possible, put
+\[
+ u_{ij}(h)=\frac{m}{M_iM_j}\left(L_{ij}+
+ \sum_{\nu=1}^h\max\left(\left\lfloor
+ \frac{\tau M_iM_j}{1000m}\right\rfloor,n_{ij}^{(\nu)}\right)\right).
+\]
+The four rows of this table bound $1000u_{ij}(h)$ for the indicated
+target residues. The entries cover both orders within each pair.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$(i,j)\bmod3$ & $\tau$ & $h=0$ & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+$(1,2)$&90&147&439&624&825&1007&1192&1354\\
+$(1,0)$&48&212&315&427&515&607&696&793\\
+$(2,0)$&48&214&313&423&522&626&710&797\\
+$(0,0)$&48&248&366&449&542&625&718&798\\
+\midrule
+& & $h=7$ & 8 & 9 & 10 & 11 & &\\
+\midrule
+$(1,2)$&&1516&1677&1848&2010&2172&&\\
+$(1,0)$&&874&967&1058&1148&1235&&\\
+$(2,0)$&&883&968&1054&1144&1231&&\\
+$(0,0)$&&882&965&1048&1125&1202&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Two pure rows of opposite colours can give only mixed targets,
+so use $h=C$. For a pure row in a class of size $a$ paired with
+a mixed one, take $h=a+C-2$, since only targets of that pure
+class or mixed targets can occur. Use the larger of the two
+possible table entries. For two mixed rows take $h=n-2$.
+
+Divide the resulting cost bounds by $\alpha^2$. In $\mu_1$ for each
+type of pair take the minimum with the former bound on the average
+for that type. For each $c(d)$ also take the minimum with the
+maximum over individual pairs, including pairs of the same pure
+colour for which we use $(b_1-.113(10-a))/\alpha^2$ in the notation
+of S61. Every incoming average is bounded by that maximum.
+
+\newpage
+{\LARGE\bfseries Large coefficients across colours\par}
+\head{66 \quad Nonhomogeneous supports}
+
+Use the following codes for the laws of the untrimmed endpoints.
+Codes 1 and 2 mean pure rows of the indicated target residues.
+Codes 4 and 5 mean halves of a mixed row with endpoint residue
+1 and 2 respectively. For each ordered pair of codes below use
+two distinct rows for $X,Y$ and the notation $B_2$ of S57.
+The last two columns are upper bounds.
+\begin{center}
+\small
+\begin{tabular}{@{}ccrr@{}}
+\toprule
+$X$ & $Y$ & $\sum_s e_{85}(B_2(s))/m$ &
+$\sum_s B_2(s)e_{85}(B_2(s))/m$\\
+\midrule
+1&2&21&2284\\
+2&1&19&2084\\
+1&4&20&2185\\
+2&4&19&2074\\
+4&1&20&2202\\
+4&2&21&2249\\
+4&4&19&2012\\
+4&5&18&1974\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reflection in a row preserves a pure list and exchanges the
+two halves of a mixed list. Simultaneous reversal and translation
+preserve both totals. Thus this table and S57 cover every signed
+combination.
+
+Put $R'=106$, $V'=2284$. For a nonhomogeneous triple use
+the following bounds in place of the second display on S49,
+with $f$ the fraction of surviving equations there.
+\[
+ \frac{fR'}{\alpha^3},\qquad
+ \frac{f^2\big(D\sqrt{KR'}+2(85R'+V')\big)}{3\alpha^5},
+ \qquad\frac{f^2 KR'}{\alpha^4}.
+\]
+Indeed after fixing a single-coefficient term, the conditional
+value of each surviving equation samples $B_2$ injectively.
+As on S58 the mean is at most $85+21$ and the second moment
+at most $85R'+V'$. Fixing the doubled term gives second moment
+at most $D\sqrt{KR'}$ by the third moment on S49 and Cauchy.
+Apply Jensen over the surviving equations at each fixed position,
+then average over the three choices of position. Fixing two
+terms gives a pointwise bound $K$. Retain $f^2$ in both moment
+bounds and use $106/\alpha^3$ for the cap on any triple,
+including the homogeneous ones.
+
+\newpage
+{\LARGE\bfseries From each support to the whole batch\par}
+\head{67 \quad Thirty further compositions}
+
+On nonhomogeneous quadruples replace the term
+$D\sqrt{KT_*}$ multiplied by $M^2-s-v$ on S51 by
+$D\sqrt{KR'}$. Indeed $\sum_t J(t)\le10^{-6} R'$ in
+the notation there. The doubled endpoint comes from the
+changed-sign row while the two single terms are independent
+samples from the missing row. These are distinct rows, so
+conditioning on one single term allows the argument of S66.
+The other terms in S51 are unchanged.
+
+The table gives lower bounds for $10^9g_n$ after these
+substitutions. Each entry is for one composition $(A,B,C)$.
+\begin{center}
+\small
+\begin{tabular}{@{}rr@{\quad}rr@{\quad}rr@{}}
+\toprule
+Class&Bound&Class&Bound&Class&Bound\\
+\midrule
+$(9,0,2)$ &2173989&$(6,1,6)$&2348184&$(4,0,9)$&20654819\\
+$(8,1,3)$&10608975&$(5,4,4)$&38123005&$(3,3,7)$&41657158\\
+$(7,0,5)$&20420413&$(5,3,5)$&33324980&$(3,2,8)$&40408283\\
+$(8,5,0)$&3068811&$(5,2,6)$&27024484&$(3,1,9)$&36226049\\
+$(7,5,1)$&19868150&$(5,1,7)$&14284942&$(3,0,10)$&32167116\\
+$(7,4,2)$&13018071&$(5,0,8)$&6620837&$(2,2,9)$&41671763\\
+$(7,3,3)$&4278070&$(4,4,5)$&41504811&$(2,1,10)$&40933304\\
+$(6,4,3)$&29624313&$(4,3,6)$&39994792&$(2,0,11)$&41504503\\
+$(6,3,4)$&22158124&$(4,2,7)$&36030294&$(1,1,11)$&43514295\\
+$(6,2,5)$&12496016&$(4,1,8)$&27900869&$(1,0,12)$&48330785\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The procedures of S60 apply with the changes on S65--S66.
+Use \texttt{MixedRanks.py} and \texttt{CrossTail.py} for the full
+counts, and \texttt{DirectCross.py} for independent checks of
+the mixed row lengths and witnesses for each of the 64 table
+entries. The mixed rows have 1492 to 3192 endpoints before
+deletion. The integer certificates are in \texttt{Cross16.json},
+checked by \texttt{CheckCross.py} as on S43.
+
+Finally, \texttt{Coverage.py} takes the union of the classes
+on S44, S56, S61--S63 and this page. It counts sets as on S55
+and divides by $\binom{32768}n$, giving the last column on S64.
+This proves Theorem S9. \hfill$\square$
+
+{\footnotesize The tables on S65--S67 and their applications use
+external integer computations and paper arguments. No assertion
+of failure is made for any composition omitted on S64.}
+\par\clearpage
+\endgroup

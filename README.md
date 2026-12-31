@@ -94,6 +94,14 @@ lake env python -B paper/sidon-pairs/checks/ReplaySinger.py --replay
 lake env python -B paper/sidon-pairs/checks/ReplayCarry.py --replay
 lake env python -B paper/sidon-pairs/checks/ReplayGrouped.py --replay
 python -B paper/sidon-pairs/finite/checks/SmallIncidence/Verify.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckTen.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckProfiles.py
+python -B paper/sidon-pairs/finite/checks/Ten/CheckCross.py
+python -B paper/sidon-pairs/finite/checks/Ten/Coverage.py
+python -B paper/sidon-pairs/finite/checks/Ten/Direct.py
+python -B paper/sidon-pairs/finite/checks/Ten/DirectCross.py
+lake env python -B paper/sidon-pairs/finite/checks/Ten/Replay.py --replay --kernel
+lake env python -B paper/sidon-pairs/finite/checks/Fifth/Replay.py --replay --kernel
 python -B paper/sidon-pairs/blocks/checks/Replay.py
 python -B paper/sidon-pairs/blocks/checks/Costs.py
 lake env python -B paper/sidon-pairs/finite/checks/Replay.py --replay

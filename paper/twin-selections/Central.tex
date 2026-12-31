@@ -1,0 +1,437 @@
+\newpage
+\linespread{1.09}\selectfont
+\phantomsection\pdfbookmark[1]{13. Odd lists}{central}
+\phead{13}{A finite bound for odd lists}
+
+\textit{New in version 3, 1 January 2027.}
+We return to the finite problem of Section 1. The following
+bound is useful for small batches of positive odd entries.
+The exponential base in Theorem~\ref{main} remains better
+as $s\to\infty$.
+
+For even $j\ge2$ put
+\[
+ C_j(M)=[z^{j(M-1)/2}](1+z+\cdots+z^{M-1})^j.
+\]
+For $s$ rows of at least $L$ entries define
+\begin{align*}
+ U_s(L)&=\sum_{\substack{2\le j\le s\\j\ {\rm even}}}
+               \binom sj \frac{C_j(2L)}{L^j},\\
+ V_s(L)&=\frac12\sum_{\substack{2\le j\le s\\j\ {\rm even}}}
+        \binom sj\frac{C_j(2L)+\binom{j}{j/2} C_j(L)}{L^j}.
+\end{align*}
+
+\begin{thm}\label{odd}
+Suppose all entries are pairs of positive odd integers and
+each coordinate projection is injective on each row.
+Choose independently and uniformly from the finite rows.
+The probability that either column fails to be dissociated
+is at most $U_s(L)$.
+
+If the second coordinates in each row $i$ belong to an interval
+of length at most $H$ with centre $b_i>sH/2$, the probability
+is at most $V_s(L)$. In particular the latter bound applies to
+pairs $(p,a_i-p)$ with $0<p<H$ and $2a_i>(s+1)H$ for all $i$.
+The $a_i$ may coincide.
+\end{thm}
+
+For $s=14$ the two bounds become strictly less than one at
+$539637$ and $410287$ choices, respectively. For comparison,
+for prescribed sums the direct greedy proof in Section~2
+requires $3^{13}$ choices. Restricting the same argument to
+odd differences gives $797163$. Indeed with $m$ rows already
+chosen, at most $(3^m-(-1)^m)/2$ ternary sign vectors have
+odd support. Pair each such vector with its negative.
+Only the positive odd differences can exclude a candidate
+in one column. Adding the bounds for both columns and one
+spare choice gives the stated greedy threshold.
+
+\newpage
+\phantomsection\pdfbookmark[1]{14. Central coefficients}{middle}
+\phead{14}{Counting all signs together}
+
+\textbf{A classical concentration bound.}
+For $j$ sets of $M$ real numbers the number of ordered choices
+with prescribed sum is at most $C_j(M)$ for even $j$. Indeed
+after sorting each set the admissible tuples of indices form
+an antichain in a product of $j$ chains. Use a symmetric chain
+decomposition, as in the de Bruijn--Tengbergen--Kruyswijk
+construction [S]. Each chain meets the middle rank once.
+For completeness, to append one factor, cross it with each
+chain of the preceding decomposition. In a rectangle with
+coordinates $0,\ldots,a$ and $0,\ldots,b$ take the bottom row
+followed by the rest of the last column. Repeat on the rectangle
+that remains. The sums of the endpoint ranks are all $a+b$,
+which proves the induction after restoring the rank offset.
+
+Consequently the probability bound $C_j(M)/M^j$ is nonincreasing
+in $M$. In fact for sets of any sizes at least $M$, first take
+independent uniform $M$-subsets and then one choice on each.
+This recovers the original uniform experiment. For sets of
+size $M+1$ consisting of consecutive integers the middle rank
+attains the corresponding bound with $M+1$.
+See also [J, Theorem 1.2] for a general concentration theorem.
+
+\textbf{Proof of Theorem~\ref{odd}.}
+Reduce to rows of size $L$ as above. A nonzero signed relation
+must have even support, by parity. Fix that support of size $j$.
+In one column, taking the sum over all sign vectors amounts to
+counting zero sums from the $j$ symmetrized rows. Each row now
+has $2L$ distinct entries by positivity. The expected number of
+relations on this support, up to reversing all signs, is thus
+at most $C_j(2L)/(2L^j)$. Summing for both columns and over
+supports proves the first assertion.
+
+For the second column with the interval assumption, a feasible
+set $A$ of plus signs must satisfy
+\[
+ \left|\sum_{i\in A}b_i-\sum_{i\notin A} b_i\right|\le jH/2
+\]
+within this support. Two such sets cannot be strictly nested,
+since the signed sums would differ by more than $jH$. The
+Boolean case of the same antichain bound leaves at most
+$\binom j{j/2}$ possibilities. For each sign vector use $C_j(L)$,
+sorting the signed entries in each row. Again pair opposite
+signs. This proves the second assertion. \hfill$\square$
+
+\newpage
+\phantomsection\pdfbookmark[1]{15. Finite thresholds and Sidon endpoints}{augment}
+\phead{15}{The numerical thresholds and an extra Sidon condition}
+
+Writing $r=j(M-1)/2$ and expanding $(1-z^M)^j(1-z)^{-j}$
+gives
+\[
+ C_j(M)=\sum_{h=0}^{\lfloor r/M\rfloor}(-1)^h\binom jh
+                     \binom{r-hM+j-1}{j-1}.
+\]
+The following are the first $L$ for which the indicated bound
+is strictly below one. Use the displayed integer formula and
+compare at $L-1,L$ by clearing denominators. Monotonicity was
+proved in Section 14. These are thresholds for our sufficient
+tests only.
+\begin{center}
+\small
+\begin{tabular}{@{}crr@{\quad}crr@{}}
+\toprule
+$s$ & $U_s$ & $V_s$ & $s$ & $U_s$ & $V_s$\\
+\midrule
+10&7888&6373&14&539637&410287\\
+11&22550&17896&15&1564177&1175489\\
+12&64759&50584&16&4544020&3378707\\
+13&186655&143743&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{prop}\label{extrasidon}
+Take fourteen distinct even numbers $a_i$ in $[X,2X)$ with
+$2X>15H$. If each has at least $432092$ representations
+$a_i=p_i+q_i$ by positive odd integers with $p_i<H$,
+one may select one such pair for each target so that each
+column is dissociated and the 28 entries together are Sidon,
+including doubles. The choices may be restricted to arbitrary
+lists of this size.
+\end{prop}
+\begin{proof}
+Let $L=432092$ and sample independently. We have
+$V_{14}(L)+21805/L<1$ by the same calculation as above.
+After excluding failures of dissociation the entries are
+distinct within columns and the columns are separated in size.
+Classify the two-term sums as $pp$, $pq$ and $qq$.
+There is no equality of a $pp$ sum with either other type.
+
+Within $pp$ or within $qq$ a collision can only involve a
+double against two distinct terms, by dissociation. This costs
+at most $2\cdot14\binom{13}2=2184$ equations. For a collision
+of two $pq$ sums we need distinct $p$-rows and distinct
+$q$-rows. Remove equations comparing two prescribed targets.
+This leaves at most $2\binom{14}2^2-\binom{14}2=16471$
+equations.
+
+\newpage
+For a $qq$ sum against a $pq$ sum, say
+$q_i+q_j=p_r+q_l$, we have
+\[
+    0<a_i+a_j-a_l=p_i+p_j+p_r-p_l<3H .
+\]
+Thus $a_i,a_j<X+3H$ and $a_l>2X-3H$. The two intervals are
+disjoint. If the lower one contains $b$ targets, there are
+at most $\binom{b+1}2(14-b)$ possibilities for the triple,
+since $i=j$ is allowed. With the fourteen choices of $r$
+this is at most 3150 equations.
+
+After substituting $q_i=a_i-p_i$ each of the listed equations
+has a nonzero coefficient. In the $pq$ case cancellation of
+all coefficients would mean identical row pairs or two
+prescribed targets. In the last case $l$ is distinct from
+$i,j$ and the coefficient of $p_i$ cannot cancel.
+On fixing all other rows, each equation therefore has
+probability at most $1/L$. The sum of the three counts
+is 21805, proving the assertion.
+\end{proof}
+
+We record a variant allowing targets on several scales.
+Take thirteen distinct even targets with $a_i>7H$.
+For $q_i+q_j=p_r+q_l$ we must have $i,j\ne l$ by separation.
+The number of additional equations, using this crude bound
+in place of the two intervals, is at most
+\[
+  2\cdot13\binom{12}2+2\binom{13}2^2-\binom{13}2
+       +13^2\binom{13}2=26988 .
+\]
+The same conclusion with thirteen rows follows from
+$V_{13}(L)+26988/L<1$, and this sum is less than $1/2$ for $L=342109$.
+
+\textbf{Concentration references.}
+The bound in Section 14 comes from the classical independent
+sum problem. Here we group the signs for one coordinate and
+use the interval restriction on the other. For the underlying
+results see the following sources.
+
+{\small\raggedright
+[S] M. K. Srinivasan,
+\href{https://arxiv.org/pdf/1001.0280v2\#page=2}{Symmetric chains,
+Gelfand--Tsetlin chains, and the Terwilliger algebra of the
+binary Hamming scheme}, arXiv:1001.0280, p.~2.\par
+[J] T. Ju\v{s}kevi\v{c}ius,
+\href{https://arxiv.org/pdf/2201.09861v1\#page=2}{The sharp form of
+the Kolmogorov--Rogozin inequality and a conjecture of
+Leader--Radcliffe}, arXiv:2201.09861, Theorem 1.2.\par}
+
+\newpage
+\phantomsection\pdfbookmark[1]{16. Rows avoiding multiples of three}{thirds}
+\phead{16}{Joining different scales by a residue restriction}
+
+Suppose now that no first entry is divisible by three.
+There is a saving even if all the first entries on a given
+row lie in the \emph{same} residue class.
+
+\begin{thm}\label{thirds}
+Under the interval hypotheses of Theorem~\ref{odd}, if
+the first coordinates are coprime to three then the
+failure probability is at most
+\[
+ W_s(L)=\frac12\sum_{\substack{2\le j\le s\\j\ {\rm even}}}
+    \binom sj
+    \left(\frac{2^j+2}3+\binom j{j/2}\right)
+    \frac{C_j(L)}{L^j}.
+\]
+For fourteen rows this bound becomes strictly less than
+one at $L=321787$.
+\end{thm}
+\begin{proof}
+After reducing to equal row sizes, symmetrize the first
+coordinate, as in Section 14. For each row the positive entry
+and its negative hit the two unit classes modulo three once
+each. Thus the signed set splits into two sets of exactly $L$
+elements each, in classes $1$ and $-1$.
+
+A zero sum on $j$ rows must come from a sequence of $j$
+classes summing to zero modulo three. There are $(2^j+2)/3$
+such sequences. Indeed, writing $n_j$ for their number we have
+$n_0=1$ and $n_{j+1}=2^j-n_j$, so $n_j=(2^j+2(-1)^j)/3$.
+For every allowed sequence the chain bound gives at most
+$C_j(L)$ choices. The second column keeps its estimate from
+Theorem~\ref{odd}. Pair opposite signs, divide by $L^j$
+and sum. Evaluate the integer formula of Section 15 at the two
+consecutive sizes $321786,321787$.
+\end{proof}
+
+The restriction is inexpensive for lists of prime pairs.
+It loses at most one candidate in each row, the one with
+first prime three. We next use it to impose the Sidon
+condition on the same selection, without requiring that all
+targets lie in one dyadic interval.
+
+\newpage
+{\large\bfseries The simultaneous estimate\par}
+
+\begin{prop}\label{mixed}
+Let $a_1<\cdots<a_{14}$ be even integers exceeding $15H/2$.
+In each row take at least $L=341473$ distinct pairs of
+positive odd numbers $(p_i,q_i)$ with $p_i+q_i=a_i$,
+$p_i<H$ and $3\nmid p_i$.
+There is a selection with both columns dissociated and all
+28 endpoints distinct and jointly Sidon, including doubles.
+\end{prop}
+
+\begin{proof}
+Use Theorem~\ref{thirds} with centres $a_i-H/2>7H$ and
+charge the extra equations as in Proposition~\ref{extrasidon}.
+The counts within $pp$ and within $qq$ total at most 2184.
+For $pq$ against $pq$ use the same list of 16471 equations.
+Of these,
+\[
+          12\binom{14}4=12012
+\]
+have four different rows, by ordering the four row indices and
+identifying the two sides under reversal.
+
+For $q_i+q_j=p_r+q_l$ we may take $i\le j$.
+Then $a_i+a_j-a_l=p_i+p_j+p_r-p_l<3H$ forces $j<l$.
+Hence it suffices to charge
+\[
+       14\binom{15}3=6370
+\]
+equations, allowing every $r$ for every $i\le j<l$. Among
+these templates $11\binom{14}3=4004$ have four distinct
+rows. The coefficient of $p_i$ cannot vanish.
+
+This gives 16016 four-row equations and at most 9009 others.
+For four rows the independent signed entries, allowing constant
+shifts, give probability at most $C_4(L)/L^4$ by Section 14.
+Pay $1/L$ for each other equation. The resulting total is at most
+\[
+          W_{14}(L)+\frac{9009}{L}
+                    +16016\frac{C_4(L)}{L^4}<1.
+\]
+Here $C_4(L)=(2L^3+L)/3$. The same inequality fails at
+$L=341472$. At $L=342108$ the success probability exceeds
+$.00185$.
+\end{proof}
+
+\newpage
+\phantomsection\pdfbookmark[1]{17. Prime representations}{counts}
+\phead{17}{Prime representations in a finite range}
+
+\begin{thm}\label{batchgold}
+Take at most fourteen distinct even targets in $[2^{34},2^{43})$.
+Each target can be
+written as $p+q$ with both entries prime and $p<3\cdot2^{26}$.
+One selection works simultaneously for the following properties.
+The first column is dissociated. The second column is dissociated.
+The combined endpoints are distinct and form a Sidon set.
+\end{thm}
+
+\textbf{Proof by computation.}
+For each $k$ the table gives the least count of representations
+of an even target $a$ in $[2^k,2^{k+1})$ by two odd primes,
+with $p<r2^{26}$ and $q=a-p$. The last column is a witness for
+the minimum. The full counts here are external computations.
+\begin{center}
+\begin{tabular}{@{}rrr@{\qquad}r@{}}
+\toprule
+$k$ & $r$ & Minimum & Witness\\
+\midrule
+34&2&411517&34123193042\\
+35&2&400018&68202628744\\
+36&2&388917&137067603158\\
+37&2&378586&274448651258\\
+38&2&368808&547079558966\\
+39&2&359521&1098261653348\\
+40&2&350641&2176819185026\\
+41&2&342109&4379749184852\\
+42&3&490440&8786544011108\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Take $H=3\cdot2^{26}$ in Proposition~\ref{mixed}.
+Discarding $p=3$ leaves at least $342109-1=342108$ choices
+per row, and $2^{34}>15H/2$. Complete smaller batches
+by adding arbitrary unused targets. Restriction preserves all the conclusions. \hfill$\square$
+
+The table measures the supply of pairs with a small first prime.
+For comparison, Oliveira e Silva, Herzog and Pardi [O] verified
+existence of representations up to $4\cdot10^{18}$.
+Jesus, Oliveira e Silva and Weiland [N] computed unrestricted
+partition counts through $2^{40}$ by number-theoretic transforms.
+We need a lower bound for the restricted counts and apply the
+selection theorem to arbitrary batches in the stated ranges.
+
+\newpage
+\phantomsection\pdfbookmark[1]{18. Counting by blocks}{counted}
+\phead{18}{Computing and checking the restricted counts}
+
+Write $W=2^{26}$ and $D=W/2$. For $0\le b<D$ let
+\[
+      Q_t[b]={\bf1}_{tW+2b+1\ {\rm prime}}
+\]
+and use these bits as polynomial coefficients. A segmented
+sieve marks odd multiples of each odd prime up to the square
+root of the block end, starting no earlier than its square.
+Exclude 1. Write $P_i=Q_i$ for the first $r$ blocks.
+For the target $a=tW+2b+2$ form
+\[
+       Z_t=\sum_{i=0}^{r-1} P_i Q_{t-i}.
+\]
+The exact number of pairs with $p<rW$ is
+\[
+                 Z_t[b]+Z_{t-1}[D+b] .
+\]
+Indeed the two odd summands have indices adding either to $b$
+or to $D+b$, with a single carry in the latter case.
+For a band $k$ run from $t=2^k/W-1$ through
+$t=2^{k+1}/W-1$. The first block includes the lower endpoint,
+and the last also tests the excluded upper endpoint. All
+witnesses shown lie inside their respective bands.
+
+Each product has degree at most $2D-2$. A length-$W$ cyclic
+convolution therefore suffices, modulo the prime
+$P=469762049=7W+1$ with root $3^7$ of order $W$. These two
+claims can be checked by trial division and modular powering.
+Each coefficient is at most the number of odd primes below
+$rW$, less than $P$. Thus no integer lift ambiguity occurs.
+The transform retains the $r$ low spectra and the previous
+$r-1$ high spectra. Start $r$ blocks early to initialize these
+and the carry.
+
+The implementation stores residues below $2P$ between
+butterflies. Additions and adjusted subtractions use
+$4P<2^{32}$, and products use 64 bits. A product of two
+transformed values is scaled by $2^{-32}$ modulo $P$.
+The inverse pass removes this factor as well as the length
+factor. The total coefficient mass in one block is at most
+$rD^2<2^{64}$.
+
+\newpage
+\phead{19}{Reproduction and scope}
+
+In \texttt{checks/Central} use \texttt{HighRows.py} and
+\texttt{HighVerify.py}
+for two blocks. For three blocks use
+\texttt{TripleRows.py} and \texttt{VerifyTriple.py}.
+The low prime masks are compared bit by bit with an independent
+sieve. Each step checks the sum of all coefficients of $Z_t$
+against the product formula evaluated at 1.
+The three-block calculation also checks the sum over the
+even indices, comparing it with the sum over products of
+matching index parity.
+
+For each block the minimum and an attaining index are computed
+together. A direct intersection of the prime masks after
+reversing and shifting recounts that index. The program
+\texttt{Samples.py} independently sieves the intervals for
+the witnesses. These direct checks test particular rows.
+The lower bounds across the bands rely on the exhaustive
+convolutions. We include the block summary for band 42.
+For the earlier ranges we retain the table and the programs
+for the full computation.
+
+\textbf{Lean and exact arithmetic.}
+The thirteen modules ending in \texttt{ChFourteen} and
+\texttt{ChSmall} verify the
+finite selection criteria for equal row sizes using a discrete
+convolution inequality. For the interval criterion in Lean the
+second coordinates have a common lower bound $X$ with
+$sH<2X$, and row diameters at most $H$. The files check
+$539637$, $410287$ and $321787$ for up to fourteen rows and the failure
+of the corresponding numerical tests one unit below for
+fourteen rows. The script \texttt{Replay.py} checks 58 axiom
+reports and provides independent kernel replay.
+The program \texttt{Bounds.py} recomputes the finite table
+and the additional Sidon inequalities by exact arithmetic.
+The Sidon argument and the prime computations in
+Theorem~\ref{batchgold} are outside these Lean proofs.
+
+{\small\raggedright
+[O] T. Oliveira e Silva, S. Herzog and S. Pardi,
+\href{https://doi.org/10.1090/S0025-5718-2013-02787-1}{Empirical
+verification of the even Goldbach conjecture and computation of
+prime gaps up to $4\cdot10^{18}$}, Math. Comp. 83 (2014),
+2033--2060.\par
+[N] R. Jesus, T. Oliveira e Silva and M. Weiland,
+\href{https://doi.org/10.1002/cpe.7882}{Vectorizing and
+distributing number-theoretic transform to count Goldbach
+partitions on Arm-based supercomputers},
+Concurrency Comput. Pract. Exper. 35 (2023), e7882.\par}

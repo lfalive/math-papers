@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "Cite the preprint and include the proof commit for reproducibility."
 type: software
-version: "2"
-date-released: 2026-12-30
+version: "3"
+date-released: 2027-01-01
 title: "Simultaneous dissociated selections from two-column lists in Lean 4"
 authors:
   - name: "lfalive"
@@ -13,11 +13,13 @@ keywords:
   - "GCD sums"
   - "matchings"
   - "overlapping intervals"
+  - "Goldbach representations"
+  - "antichains"
   - "Lean 4"
 preferred-citation:
   type: unpublished
   title: "Choosing pairs with distinct subset sums in both coordinates"
   authors:
     - name: "lfalive"
-  year: 2026
-  url: "https://github.com/lfalive/math-papers/blob/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections/paper.pdf"
+  year: 2027
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/twin-selections/paper.pdf"

@@ -34,9 +34,9 @@ Positive speed in [Chardine’s game](https://arxiv.org/abs/2612.03291v1) is equ
 
 ### [Choosing pairs with distinct subset sums in both coordinates](../paper/twin-selections/README.md)
 
-With both coordinates injective within each row of nonnegative pairs, $32s^5 2^s+1$ choices per row suffice. The exponential base is optimal. Disjoint prime-pair lists allow a smaller polynomial factor. [Theorem 6](../paper/twin-selections/paper.pdf#page=12) works simultaneously on overlapping windows for prescribed sums $2i$.
+With both coordinates injective within each row of nonnegative pairs, $32s^5 2^s+1$ choices per row suffice. The exponential base is optimal. Disjoint prime-pair lists allow a smaller polynomial factor. [Theorem 6](../paper/twin-selections/paper.pdf#page=12) works simultaneously on overlapping windows for prescribed sums $2i$. For fourteen arbitrary distinct even integers in $[2^{34},2^{43})$, [Theorem 12](../paper/twin-selections/paper.pdf#page=26) selects prime pairs so either column determines every subset by its sum and all 28 endpoints are jointly Sidon. The proof uses external prime counts.
 
-[PDF](../paper/twin-selections/paper.pdf) (19 pages) · [LaTeX](../paper/twin-selections/paper.tex) · [Lean](../paper/twin-selections/lean/) · [Checks](../paper/twin-selections/checks/) · [Versions](../VERSIONS.md#twin-selections)
+[PDF](../paper/twin-selections/paper.pdf) (28 pages) · [LaTeX](../paper/twin-selections/paper.tex) · [Lean](../paper/twin-selections/lean/) · [Checks](../paper/twin-selections/checks/) · [Versions](../VERSIONS.md#twin-selections)
 
 ### [Prime frequencies in Conway’s subprime Fibonacci sequences](../paper/subprime-runs/README.md)
 
@@ -82,9 +82,9 @@ On a positive orbit without an eventual period, the lower density of primes amon
 
 ### [从每行选一对数，让两列分别具有互异子集和](../paper/twin-selections/README.zh.md)
 
-非负整数对的两个坐标在各行内分别单射时，每行有 $32s^5 2^s+1$ 个选择即足够，指数底数最优。互不相交的素数对表可改进多项式因子。[定理 6](../paper/twin-selections/paper.pdf#page=12)同时处理和值为 $2i$ 的重叠窗口。
+非负整数对的两个坐标在各行内分别单射时，每行有 $32s^5 2^s+1$ 个选择即足够，指数底数最优。互不相交的素数对表可改进多项式因子。[定理 6](../paper/twin-selections/paper.pdf#page=12)同时处理和值为 $2i$ 的重叠窗口。 在 $[2^{34},2^{43})$ 中任取十四个不同偶数，[定理 12](../paper/twin-selections/paper.pdf#page=26)能同时选出素数对，使任一列的子集和都唯一，全部二十八个端点合在一起也满足 Sidon 条件。证明使用外部素数计数。
 
-[PDF](../paper/twin-selections/paper.pdf) (19 页) · [源码](../paper/twin-selections/paper.tex) · [Lean](../paper/twin-selections/lean/) · [复核](../paper/twin-selections/checks/) · [版本](../VERSIONS.md#twin-selections)
+[PDF](../paper/twin-selections/paper.pdf) (28 页) · [源码](../paper/twin-selections/paper.tex) · [Lean](../paper/twin-selections/lean/) · [复核](../paper/twin-selections/checks/) · [版本](../VERSIONS.md#twin-selections)
 
 ### [康威次素斐波那契序列中的素数频率](../paper/subprime-runs/README.zh.md)
 

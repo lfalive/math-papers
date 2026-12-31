@@ -116,9 +116,9 @@ The [bibliographic correction](paper/mex-triple/README.md) credits a prior proof
 
 [从每行选一对数，让两列分别具有互异子集和](paper/twin-selections/README.zh.md)
 
-First draft and first public preprint on 19 December 2026. The revision of 30 December 2026 introduces Sections 8–12.
+First draft and first public preprint on 19 December 2026. The revision of 30 December 2026 introduces Sections 8–12. [Version 3](paper/twin-selections/paper.pdf) adds Sections 13–19, drafted and first released on 1 January 2027.
 
-初稿与首次公开预印本为 2026 年 12 月 19 日。12 月 30 日修订新增第 8 至 12 节。
+初稿与首次公开预印本为 2026 年 12 月 19 日。12 月 30 日修订新增第 8 至 12 节。第三版第 13 至 19 节于 2027 年 1 月 1 日成稿并首次公开。
 
 | PDF | Date · 日期 | Git | GitHub | Change · 本版内容 |
 | --- | --- | --- | --- | --- |

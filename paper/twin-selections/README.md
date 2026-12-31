@@ -2,9 +2,27 @@
 
 lfalive · Research preprint · [First PDF 2026-12-19](https://github.com/lfalive/math-papers/blob/95d1968fe03a5b2aac5c91d9090cbb3359562376/paper/twin-selections/paper.pdf) · [Version history](../../VERSIONS.md#twin-selections)
 
-[Revision PDF](https://github.com/lfalive/math-papers/blob/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections/paper.pdf) · [Source](paper.tex) · [中文](README.zh.md) · [Lean](lean/TwinSelections.lean) · [Checks](checks/)
+[Version 3 PDF](paper.pdf) · [Version 2](https://github.com/lfalive/math-papers/blob/b0fa7d1f208d5eb1b78e29c13a37766db06ebe1d/paper/twin-selections/paper.pdf) · [Source](paper.tex) · [中文](README.zh.md) · [Lean](lean/TwinSelections.lean) · [Checks](checks/)
 
-First draft, first public release and first preprint on 19 December 2026. Version 2, dated 30 December 2026, adds Sections 8–12. Dates use UTC+08.
+First draft, first public release and first preprint on 19 December 2026. Version 2, dated 30 December 2026, adds Sections 8–12. Version 3 adds Sections 13–19, drafted and first released on 1 January 2027. Dates use UTC+08.
+
+## Fourteen arbitrary rows and one choice for both properties
+
+Take any fourteen distinct even targets in $[2^{34},2^{43})$, in any combination of bands. [Theorem 12](paper.pdf#page=26) gives prime pairs $a_i=p_i+q_i$ with $p_i<3\cdot2^{26}$. Each column determines any subset by its sum. All 28 entries are also distinct and form one Sidon set, so sums of unordered pairs are distinct even when repeated entries are allowed. The proof uses exhaustive, external counts of prime pairs with a small first summand.
+
+[Theorems 8 and 10](Central.tex) treat positive odd entries. With injective coordinate projections in each row, these are sufficient row sizes for fourteen rows.
+
+| Assumption | Choices in each row |
+| --- | ---: |
+| No restriction beyond positivity, parity and injectivity | 539,637 |
+| Each second-coordinate list lies in an interval of length at most $H$ centred above $7H$ | 410,287 |
+| As above, with no first entry divisible by three | 321,787 |
+
+For the second and third bounds, group the possible signs in the second column by the interval centres. For the third bound, the symmetrized first column has equally many entries of either nonzero residue modulo three, even if the original row uses just one residue. This lowers the count of possible signed sums.
+
+[Proposition 11](paper.pdf#page=25) adds the joint Sidon condition when the prescribed sums are distinct even integers greater than $15H/2$ and $p_i<H$. It suffices to keep **341,473** odd pairs per row with $3\nmid p_i$. The quoted sizes are thresholds for the sufficient tests.
+
+[Verification notes](checks/Central/README.md) distinguish the finite Lean proofs, the extra equations for the Sidon property and the external prime computations.
 
 ## Recovering subsets on every overlapping window
 
@@ -38,6 +56,9 @@ lake build TwinSelections
 lake env lean paper/twin-selections/checks/Check.lean
 python paper/twin-selections/checks/exact.py
 lake env python -B paper/twin-selections/checks/Sliding/Replay.py --replay --kernel
+python -B paper/twin-selections/checks/Central/Bounds.py
+python -B paper/twin-selections/checks/Central/Samples.py paper/twin-selections/checks/Central/Triple42.json.gz
+lake env python -B paper/twin-selections/checks/Central/Replay.py --replay --kernel
 ~~~
 
 The Lean library imports [SidonSubsets](../sidon-subsets/lean/SidonSubsets.lean). The checker restates both finite conclusions and prints axiom dependencies. The Python checks cover finite parameter choices, the greedy difference count, affine recovery, the Hall obstruction and exact intersections of signed arcs. The asymptotic bounds and the analytic lower bound are outside the Lean formalization.

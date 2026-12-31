@@ -475,3 +475,12 @@ roots = [
   "WdSieve", "WdSplit", "WdString", "WdTiles", "WdTransfer",
   "WdWalk", "WdWord"
 ]
+
+[[lean_lib]]
+name = "OddSelections"
+srcDir = "paper/twin-selections/checks/Central"
+roots = [
+  "ChCollision", "ChFamily", "ChFast", "ChFourteen", "ChLaw",
+  "ChLayer", "ChSelect", "ChSign", "ChSmall", "ChThree",
+  "ChTwist", "ChUnion", "ChVolume"
+]

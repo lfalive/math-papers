@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} ADDITIVE NUMBER THEORY \enspace / \enspace DISTINCT SUBSET SUMS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v2, 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace v3, 1 January 2027}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -31,7 +31,7 @@
 \begin{document}
 {\LARGE\bfseries\color{ink}Choosing pairs with distinct subset sums\\[3pt]in both coordinates\par}
 \medskip
-{\large lfalive}\hfill{\small 19 December 2026 \enspace / \enspace Revised 30 December 2026}
+{\large lfalive}\hfill{\small 19 December 2026 \enspace / \enspace Revised 1 January 2027}
 \medskip
 
 \textbf{Abstract.}
@@ -49,9 +49,10 @@ reduces the sufficient size to $(3/8+o(1))s^2 2^s$.
 For disjoint lists of positive integer pairs we obtain
 $O(s^3\log\log s\,2^s)$ by shifting only the smallest labels
 and estimating correlations with GCD sums.
-Section~8 adds one selection on all overlapping windows,
-achieving length $\log_2 i-O(\log\log i)$ for dense lists
-of pairs summing to $2i$.
+Section~8 gives decoding on all sufficiently late windows of length
+$\log_2 i-O(\log\log i)$ for dense lists summing to $2i$.
+For fourteen lists of positive odd pairs with a short second column, we need 410287
+choices per row, or 321787 if the first entries are coprime to three.
 
 \phead{1}{The two-column problem}
 
@@ -710,4 +711,5 @@ and checks.
 {preprint and Lean source}, 2026.
 \end{thebibliography}
 \input{Sliding.tex}
+\input{Central.tex}
 \end{document}

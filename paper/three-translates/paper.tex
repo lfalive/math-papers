@@ -1,0 +1,594 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=25mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[unicode]{hyperref}
+\definecolor{ink}{HTML}{182C42}
+\definecolor{sea}{HTML}{006254}
+\hypersetup{pdftitle={Three translates with small quadratic overlap},
+pdfauthor={lfalive},colorlinks=true,urlcolor=sea,citecolor=sea,linkcolor=sea}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}ADDITIVE ENERGY \enspace / \enspace SHORT SHIFTS}
+\fancyhead[R]{\small\sffamily\color{ink}lfalive}
+\fancyfoot[L]{\small\sffamily\color{ink}Research preprint \enspace / \enspace 1 January 2027 \enspace / \enspace First edition}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\step}{\hspace{.3em}}
+\newcommand{\head}[2]{\phantomsection\pdfbookmark[1]{#1. #2}{s-#1}\section*{\color{ink}#1\enspace #2}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\color{ink}#1.}\enspace}
+\newcommand{\gp}[3]{\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/133b0fd6fb5b3285b5bdd7ed7fb04e57d9f34391/lean/Conjectures/Goldbach/RoughShiftUniformCost/Part#1.lean\#L#2}{#3}}
+\linespread{1.16}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\raggedbottom\widowpenalty=10000\clubpenalty=10000
+\displaywidowpenalty=10000\emergencystretch=1em
+\begin{document}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+
+{\LARGE\bfseries\color{ink} Three translates with small quadratic overlap\par}
+\medskip
+{\large\color{sea}lfalive\par}
+\medskip
+
+\textbf{Abstract.}
+Given a finitely supported $g\colon\Z\to[0,1]$ of mass $M\ge 75T/4$,
+one can mix three translates by integers in $[0,T]$ with weights
+$1/3,1/6,1/2$ so that the squared $\ell^2$ norm is at most $M-T/2$.
+The saving is sharp for intervals. Examples of Konyagin and Lev
+show that two translates can fail for arbitrarily large $M/T$.
+We use the estimate to find a prescribed number of shifts with
+small total overlap. For sets of size at most $bY$ with interval
+density at most $cY/N$ up to $o(Y)$ in the counts, the asymptotically
+sharp worst-case cost on $[0,\theta N]$ is $cb-\theta c^2/2$ in the range
+specified below. An application to rough Goldbach representations
+uses interval counts whose cited derivation assumes Dirichlet GRH.
+
+\head{1}{A sharp bound for short translates}
+For integers $a$ write $\tau_a g(x)=g(x-a)$. Throughout, integer
+intervals contain their integer points. Fix a positive integer $T$
+and a finitely supported function $0\le g\le 1$ on $\Z$. Put
+\[
+ M=\sum_xg(x),\qquad R(v)=\sum_xg(x)g(x+v),\qquad D(v)=M-R(v).
+\]
+The loss $D$ is even and nonnegative. For $g=\ind_B$ it is
+$|(B+v)\setminus B|$. In general $D(0)$ can be positive.
+
+\begin{thm}\label{main}
+If $M\ge 75T/4$, there exist integers $0\le u\le t\le T$ with
+\begin{equation}\label{strong}
+ \frac{D(t)}3+\frac{D(t-u)}6+\frac{D(u)}9\ \ge\ \frac T2.
+\end{equation}
+In particular
+\begin{equation}\label{mix}
+ \norm{\tfrac13g+\tfrac16\tau_u g+\tfrac12\tau_t g}_2^2
+ \ \le\ M-\frac T2-\frac7{18}D(0).
+\end{equation}
+\end{thm}
+
+Indeed, expanding the square gives the second inequality from the first.
+Coincident translates are allowed. The choice $u=0$ places half the
+weight on each endpoint of $[0,t]$.
+
+\sub{Why the constant is sharp}
+Take $g$ to be the indicator of $M\ge T$ consecutive integers.
+For independent shifts $U,V$ having any common distribution on $[0,T]$,
+the squared norm of the mixture is $M-\EE|U-V|$. Writing
+$F(j)=\Pr(U\le j)$ gives
+\begin{equation}\label{distance}
+ \EE|U-V|=2\sum_{j=0}^{T-1} F(j)(1-F(j))\le T/2.
+\end{equation}
+Equality forces equal mass at $0,T$. The threshold $75T/4$ in
+Theorem~\ref{main} is a sufficient condition. We do not know the optimal one.
+
+\newpage
+\sub{Why three translates}
+Konyagin and Lev \cite[Appendix]{KL} give sets for which $D(v)<T$
+for every $1\le v\le T$ even though $M/T$ is arbitrarily large.
+Here is their example for $T=2^l$.
+Take the indicator of
+\[
+ \bigcup_{j=0}^{l-1}[jT,(j+1)T-2^j).
+\]
+Its mass is $(l-1)T+1$. For $q=2^j$, the points of block $j$
+moved into its gap number $\min(q,v,T-v)$. Those moved beyond
+the occupied part of the next block number $(v-T+q)_+$, taking
+the block after the last as empty. None crosses the whole next
+block since $v\le T$. The total is $\min(q,v)$.
+Thus $D(v)=\sum_j\min(2^j,v)\le T-1$.
+A mixture of two translates with weights $\beta,1-\beta$ saves only
+$2\beta(1-\beta)D(v)\le(T-1)/2$. This proves the necessity of
+three translates in general. For $l\ge5$, taking $t=T,u=1$
+gives $(T-1)/2+l/9$ on the left of \eqref{strong}.
+
+\sub{Related results}
+Konyagin and Lev \cite[Theorem~1]{KL} prove that already one
+difference gives $D(v)\ge T$ for an indicator if $T$ is at most
+a sufficiently small absolute multiple of $M/\log M$. Their
+example explains the difficulty at linear scales. Bollob\'as,
+Leader and Tiba \cite[Theorem~1]{BLT} find three elements of a
+finite set $P\subset\Z$ whose translates of $B$ cover at least
+$|B|+|P|-1$ points when $|B|\ge |P|\ge1$. They project modulo the
+diameter of $P$ and average the third translate. Our question
+concerns a quadratic expression. Even the three translates
+$0,u,T$ of a long interval have union of size $M+T$ while the
+left side of \eqref{strong} is $T/2-u/18$. We choose a modulus
+by maximizing a linear expression in the loss, and average
+over a short range controlled by its deficit.
+
+\head{2}{Proof of Theorem 1}
+
+\sub{Residue classes}
+Fix an integer $t\ge1$. On $r\in\Z/t\Z$ put
+\[
+ n_r=\sum_{x\equiv r\bmod t}g(x),\qquad
+ k_r=\sum_{x\equiv r\bmod t}g(x)(1-g(x+t)).
+\]
+Their sums are $M$ and $D(t)$. For each integer $v$,
+\begin{equation}\label{pos}
+ \sum_r(n_{r+v}-n_r)_+\le
+ \sum_x(g(x+v)-g(x))_+\le D(v).
+\end{equation}
+The last inequality uses $(b-a)_+\le b(1-a)$ for $0\le a,b\le1$.
+
+\begin{lem}\label{thin}
+If $k_r<1$ then $n_r\le2k_r$.
+\end{lem}
+\begin{proof}
+Choose a largest entry $a$ on the progression of residue $r$
+and put $b=n_r-a$. Orient the edges between consecutive entries
+away from that selected entry. Each product is at most $a$
+times the entry at the farther end. Thus the sum of the products
+is at most $ab$, giving $k_r\ge a+b-ab$.
+The assumption implies $(1-a)(1-b)>0$, so $a,b<1$.
+Now $2ab\le a+b$ gives the claim.
+\end{proof}
+
+\begin{lem}\label{average}
+Suppose $\delta=t-D(t)>0$. For $1\le h\le t$ with
+$M/t-D(h)/h\ge2$ we have
+\begin{equation}\label{aver}
+ \frac1h\sum_{0\le u<h}D(u)\ \ge\
+ \left(\frac Mt-\frac{D(h)}h\right)\delta .
+\end{equation}
+\end{lem}
+\begin{proof}
+For $H_r=h^{-1}\sum_{0\le u<h} n_{r+u}$ one has
+$h(H_{r+1}-H_r)=n_{r+h}-n_r$. The maximum of $H$ exceeds
+its minimum by at most the sum of its positive increments
+around the cycle. By \eqref{pos} the sum is at most $D(h)/h$.
+Since $H$ has mean $M/t$, every $H_r$ is at least
+$L=M/t-D(h)/h$.
+
+Write $S=\{r:k_r<1\}$. Then
+$\sum_{r\in S}(1-k_r)\ge\delta$ and $|S|\ge\delta$.
+Average \eqref{pos} in $u$ and keep the signed increments on $S$.
+By Lemma~\ref{thin},
+\[
+ \frac1h\sum_{u<h}D(u)\ge
+ \sum_{r\in S}(H_r-n_r)\ge L|S|-2(|S|-\delta)
+ \ge L\delta .
+\]
+Here and below the lower limit in such an average is zero.
+\end{proof}
+
+\sub{Choosing the modulus}
+Suppose \eqref{strong} fails for every pair. Taking $t=T,u=0$
+gives $D(T)<T$. Choose $t\in[0,T]$ maximizing $5t-2D(t)$.
+Then $5t-2D(t)>3T$, so $t>0$ and
+\[
+ \delta=t-D(t)>\tfrac32(T-t)\ge0.
+\]
+Maximality gives $D(t-u)\ge D(t)-5u/2$ for $0\le u\le t$.
+Insert this in the strict reverse of \eqref{strong}. It gives
+\begin{equation}\label{local}
+ D(u)<\frac92(T-D(t))+\frac{15}4u
+ <\frac{15}2\delta+\frac{15}4u.
+\end{equation}
+Take $h=\min(t,\lceil 2\delta\rceil)$. If $h=t$ then
+$D(h)/h<1$. Otherwise \eqref{local} gives $D(h)/h\le15/2$.
+In either case $M/t-D(h)/h\ge75/4-15/2=45/4$.
+But $h-1<2\delta$, so the average of \eqref{local} over $0\le u<h$
+is strictly below $45\delta/4$. This contradicts Lemma~\ref{average}. \hfill$\square$
+
+\sub{The real line}
+The same conclusions hold for $g\colon\R\to[0,1]$ integrable,
+with integrals replacing sums and real $T>0$. First truncate to
+bounded support and approximate in $L^1$ by cell averages on a
+mesh of size $\eta\to0$. Let $g_\eta$ denote these approximants
+with masses $M_\eta\to M$. Apply the discrete theorem to the cell
+values with shift limit
+$\lfloor\min(T,4M_\eta/75)/\eta\rfloor$
+and multiply by $\eta$. The resulting correlations at grid
+shifts equal those of the step functions. They converge uniformly
+to those of $g$ since the error is at most $2\norm{g_\eta-g}_1$.
+By continuity of translation in $L^1$, a convergent subsequence
+of the chosen pairs gives the assertion. The step functions on
+unit cells from the preceding examples have piecewise linear
+correlations between integer shifts, so two real shifts can still fail.
+
+\head{3}{Selecting distinct shifts}
+
+Let $B$ be a finite set of integers. For a set $A$ of shifts define
+the ordered off-diagonal cost
+\begin{equation}\label{cost}
+ F(B,A)=\sum_{\substack{a,a'\in A\\a\ne a'}}|(B+a)\cap(B+a')|.
+\end{equation}
+For an integer $W\ge1$ write $I=[0,W)$ and put
+\[
+ f=\ind_B*\ind_I,\qquad f(x)=|B\cap[x-W+1,x]|,\qquad S=W|B|.
+\]
+Thus $\sum_x f(x)=S$. Fix a main bound $C>0$ and a global bound
+$E\ge\max_x f(x)$. Put $g=\min(f,C)$, $G=\sum_xg(x)$, $X=S-G$ and
+$D_C(0)=CG-\sum_xg(x)^2$.
+
+\begin{thm}\label{fixed}
+For any integer $T\ge0$ there exists $A\subset[0,T+W)$ with
+$|A|=W$ and
+\begin{equation}\label{finite}
+ F(B,A)\le CS+EX-\frac{C^2}2
+ \min\left(T,\left\lfloor\frac{4G}{75C}\right\rfloor\right)
+ -\frac7{18}(S+D_C(0)).
+\end{equation}
+\end{thm}
+
+\begin{proof}
+Take $T'$ to be the minimum on the right. Apply Theorem~\ref{main}
+to $g/C$ up to $T'$ and rescale. If $T'=0$ take $u=t=0$ and use
+$\sum g^2=CG-D_C(0)$. For
+$\mu=\frac13\delta_0+\frac16\delta_u+\frac12\delta_t$, where
+$\delta_a$ denotes a point mass at $a$, this gives
+$\norm{\mu*g}_2^2\le CG-C^2T'/2-7D_C(0)/18$.
+Pointwise $\mu*f+\mu*g\le E+C$, and $\mu*(f-g)$ has mass $X$.
+Consequently
+\begin{equation}\label{cut}
+ \norm{\mu*f}_2^2+\tfrac7{18}D_C(0)\le CG-C^2T'/2+(E+C)X=CS+EX-C^2T'/2.
+\end{equation}
+
+Use the fractional weights $w=\mu*\ind_I$. They lie in $[0,1]$
+even when the windows overlap. Their sum is $W$, and
+$\sum w^2\ge(1/9+1/36+1/4)W=7W/18$. Expanding gives
+\[
+ \sum_{a\ne a'} w(a)w(a')|(B+a)\cap(B+a')|
+ =\norm{\mu*f}_2^2-|B|\sum_a w(a)^2.
+\]
+Apply deterministic pipage rounding \cite{AS,HO}. If two coordinates
+are fractional, change them by $z,-z$ over the maximal feasible interval.
+The objective on the left is concave in $z$, since the quadratic
+coefficient is $-2|(B+a)\cap(B+a')|\le0$. One endpoint does not
+increase it and makes at least one more coordinate integral.
+The total is an integer, so we finish with $W$ distinct shifts.
+Together with \eqref{cut} this proves \eqref{finite}.
+\end{proof}
+
+\sub{An alternative with fixed outer windows}
+A useful estimate holds even for small $G$ with no choice of the
+last position. For $p\ge1$ integral, put $j=p+1$, $Q=(2p+1)^2$.
+We can use weight $p/(2p+1)$ at each of $0,T$ and $1/(2p+1)$ at
+a suitable $u\in[0,T]$. This gives a set as in Theorem~\ref{fixed}
+with
+\begin{equation}\label{fixedends}
+ F(B,A)\le
+ \left(1-\frac{4pT}{Q(T+1)}\right)CS+
+ \frac{2pS^2}{jQ(T+1)}+2EX.
+\end{equation}
+
+For the proof write $d(v)=CG-\sum_xg(x)g(x+v)$. It is subadditive.
+Indeed, for $0\le a,b,c\le1$ the difference
+$a(1-b)+b(1-c)-a(1-c)=ac(1-b)+(1-a)(1-c)b$ is nonnegative.
+Apply this to three successive translates of $g/C$ and sum.
+The total correlation over strictly positive differences is at most
+$G^2/2$. Splitting into $j$ blocks of length $T$ gives
+\[
+ jTCG-G^2/2\le\sum_{v=1}^{jT}d(v)
+ \le j\sum_{v=1}^T d(v)+\tbinom j2 T d(T).
+\]
+It follows by averaging over $u=0,\ldots,T$ that some $u$ satisfies
+\[
+ p\,d(T)+d(u)+d(T-u)\ge\frac{2jTCG-G^2}{j(T+1)}.
+\]
+Multiplying by $2p/Q$ gives a lower bound on the saving in
+the energy of the mixture of the three translates of $g$.
+The coefficient of $CG$ remaining in the upper bound is
+nonnegative. Replace $G$ by $S$, use
+$\norm{\mu*f}_2^2-\norm{\mu*g}_2^2\le2EX$ and round as before.
+This proves \eqref{fixedends}.
+
+\newpage
+\head{4}{The sharp cost under interval bounds}
+
+Let $N$ tend to infinity through positive integers, and suppose
+$Y=Y_N\to\infty$ with $Y=o(N)$. Fix
+\begin{equation}\label{range}
+ 0<b\le c,\qquad 0<\theta\le\frac{4b}{75c}.
+\end{equation}
+Consider $B=B_N\subset[0,N)$ satisfying
+\begin{equation}\label{envelope}
+ |B|\le bY,\qquad
+ |B\cap J|\le \big(c|J|/N+\eps_N\big)Y
+ \quad\text{for every integer interval }J\subset[0,N),
+\end{equation}
+where $\eps_N\ge0$ tends to zero. The normalized cost is
+\[
+ \cE_N(B,A)=\frac{NF(B,A)}{|A|^2 Y^2},\qquad
+ L=cb-\theta c^2/2 .
+\]
+A set is Sidon if its positive differences are all distinct.
+For the specific rough sets of Section~5, \cite[Proposition~1]{CS}
+finds the same leading term with $b=c$ from a two-sided discrepancy
+bound, allowing at least $k$ shifts with $kY/N\to\infty$ and
+$k=o(N)$. Here we consider the worst set under a one-sided bound.
+
+\begin{thm}\label{sharp}
+For any integers $k=k_N\to\infty$, $k=o(N)$, the following hold.
+\begin{enumerate}
+\item For every sequence satisfying \eqref{envelope} one can take
+$A\subset[0,\theta N]$ of size $k$ with $\cE_N(B,A)\le L+o(1)$.
+If $k^3=o(N)$, one can require $A$ to be Sidon.
+\item Suppose also that $N\log N=o(Y^2)$. There is a sequence
+satisfying \eqref{envelope} for some $\eps_N\to0$ for which
+$\cE_N(B,A)\ge L-o(1)$ simultaneously for all
+$A\subset[0,\theta N]$ of size at least $k$.
+\end{enumerate}
+\end{thm}
+
+\begin{proof}
+\emph{Upper bound.}
+Choose integers $W=o(N)$ with $W\to\infty$ and $k+\eps_N N=o(W)$,
+using $k^3$ in place of $k$ when requesting a Sidon set.
+This is possible by the corresponding hypotheses.
+Use Theorem~\ref{fixed} with $T=\lfloor\theta N\rfloor+1-W$ and
+$C=(cW/N+\eps_N)Y$. Then $f\le C$ by \eqref{envelope}, even
+at the ends, so $X=0$. Put $m=|B|/Y$ and $c'=CN/(WY)=c+o(1)$.
+The resulting pool $P$ of $W$ shifts satisfies
+\[
+ \cE_N(B,P)\le c'm-\frac{(c')^2}2
+ \min\left(\theta,\frac{4m}{75c'}\right)+o(1).
+\]
+The right side before the error increases with $m$ on $[0,b]$.
+Substitute $b$ and use \eqref{range} to obtain $L+o(1)$.
+
+A uniform $k$-subset of $P$ has expected normalized cost at most
+$\cE_N(B,P)$, by counting ordered distinct pairs. For the Sidon
+variant choose one point at a time uniformly among admissible
+extensions. After $j$ choices, exclude those $j$ points, both
+offsets of each point by an old positive difference and all
+midpoints of old pairs. At most
+$j+2j\binom j2+\binom j2=O(k^3)$ points are excluded.
+This keeps the differences distinct. For any two stages and two
+specified points the joint probability of those choices is at most
+$(W-O(k^3))^{-2}$ by conditioning on the previous stages.
+Hence the expected normalized cost is at most
+$(1+o(1))\cE_N(B,P)$.
+
+\emph{Lower bound.}
+Put $J_0=[0,\lfloor bN/c\rfloor)$ and retain each of its points
+independently with probability $\rho=cY/N$. There is a realization
+with $|B|=bY+o(Y)$, interval counts $\rho |J\cap J_0|+o(Y)$
+uniformly in $J$, and
+\begin{equation}\label{random}
+ |B\cap(B+d)|=\rho^2(|J_0|-d)+o(Y^2/N)
+ \qquad(1\le d\le\theta N)
+\end{equation}
+uniformly in $d$. We detail the concentration needed here.
+If $Z$ is a sum of independent indicators with mean $\lambda$,
+the exponential moment of $s(Z-\lambda)$ is at most
+$\exp(\lambda s^2)$ for $|s|\le1$, by
+$e^s-1-s\le s^2$. Taking $s=\pm r/(2(\lambda+r))$ gives
+\[
+ \Pr(|Z-\lambda|\ge r)\le2\exp\!\left(-\frac{r^2}{4(\lambda+r)}\right).
+\]
+There are $O(N^2)$ intervals. For a fixed difference $d$, split
+the pairs into two matchings by alternating along each progression
+of step $d$. The pair indicators within each matching are
+independent. Apply the bound with $r=K\sqrt{Y\log N}$ for intervals
+and $r=K\sqrt{(Y^2/N)\log N}$ for each matching. By assumption
+these errors are of lower order, and for a sufficiently large
+constant $K$ the sum of the failure probabilities tends to zero.
+
+To impose $|B|\le bY$ from the start, replace $\rho$ by
+$(1-\eta_N)\rho$ with $\eta_N=(\log N/Y)^{1/4}$. This absorbs
+the interval error for $J_0$ and preserves the displayed asymptotics.
+For this realization and any permitted $A$, let $U,V$ be independent
+uniform points of $A$. Since \eqref{random} is uniform over all
+nonzero differences involved, we obtain
+\[
+ \cE_N(B,A)=c^2\left(\frac{|J_0|}N
+ \left(1-\frac1{|A|}\right)-\frac{\EE|U-V|}N\right)+o(1).
+\]
+The lower bound follows from \eqref{distance} and $|A|\ge k\to\infty$.
+\end{proof}
+
+\head{5}{Interval bounds for rough composites}
+
+The following finite statement separates the information about
+primes from the selection of shifts. Its constants are chosen to
+match the two interval bounds in \cite{GP}. Every terminating decimal
+in this section denotes the indicated rational number.
+
+\begin{cor}\label{rough}
+Suppose $N\ge10^{12}$ is an integer, $Y\ge4\cdot10^6$ and
+$B\subset[0,N)$. Put $H=N-\lfloor N/100000\rfloor$ and
+$c=3.682999$. Assume the following inequalities for all
+integer intervals in their indicated ranges.
+\begin{align}
+ |B\cap J|&\le(c|J|/N+2\cdot10^{-11})Y && (J\subset[0,H)),\label{home}\\
+ |B\cap J|&\le(4.007649|J|/N+10^{-11})Y && (J\subset[0,N)).\label{away}
+\end{align}
+There exists $A\subset[0,N/100]$ of size
+$W=\lfloor N/400000\rfloor+1$, hence $|A|Y\ge10N$, with
+\begin{equation}\label{rates}
+ \cE_N(B,A)\le
+ \begin{cases}
+ 10 &\text{if } |B|\le2.733578Y,\\
+ 13.496734 &\text{in all cases.}
+ \end{cases}
+\end{equation}
+\end{cor}
+
+\begin{proof}
+Apply \eqref{home} and \eqref{away} to the two parts separated at $H$.
+Thus $m=|B|/Y$ satisfies
+\[
+ m\le c+(4.007649-c)/100000+3\cdot10^{-11}\le3.683002247.
+\]
+Take $T=\lfloor N/100\rfloor-\lfloor N/400000\rfloor$ and put
+\[
+ c_0=3.683007,\quad e_0=4.007653,\quad x_0=0.00000406,\quad
+ C=c_0 WY/N,\quad E=e_0 WY/N.
+\]
+In the notation of Section 3, $f(x)\le C$ for $x<H$ and $f(x)\le E$
+everywhere, since $N\le400000W$. There are at most
+$N/100000+W$ positions where $f>C$, so
+\[
+ X\le(N/100000+W)(E-C)\le x_0 WY
+\]
+using $399999W\le N$. If $m\le1$, the upper bound
+$CS+EX$ in \eqref{finite} gives $\cE_N(B,A)\le c_0+e_0x_0<4$.
+For $m\ge1$ we have $G\ge(1-x_0)WY\ge75CT/4$ since $T\le N/100$.
+Hence \eqref{finite} gives
+\begin{equation}\label{numbers}
+ \cE_N(B,A)\le c_0m+e_0 x_0-
+ \frac{c_0^2}2(1/100-1/400000-10^{-12}).
+\end{equation}
+At $m=2.733578$ and $m=3.683002247$ the right side is below
+$9.999998$ and $13.496734$ respectively.
+\end{proof}
+
+For comparison, the estimate with fixed outer windows
+\eqref{fixedends} gives $10$ at $m=2.73357$ with $p=73$
+and $13.49676$ at $m=3.683002247$ with $p=99$.
+Indeed $N/(T+1)\le100.026$ and $1/(T+1)\le10^{-9}$,
+so the normalized right side is at most
+\[
+ \frac{4p^2+1+4p\cdot10^{-9}}{Q}c_0m+
+ \frac{2p\cdot100.026}{(p+1)Q}m^2+2e_0 x_0.
+\]
+
+\sub{A limitation of these hypotheses}
+For $Y=N/\log^2 N$, the lower construction in Theorem~\ref{sharp}
+satisfies \eqref{home} and \eqref{away} eventually with $c=3.682999$.
+Take $\theta=1/100$ and $k=\lceil10N/Y\rceil$. With $b=c$ the
+limiting lower bound on the cost of every admissible set of shifts is
+\[
+ 199c^2/200=13.496659225830995
+\]
+under the interval assumptions alone. More generally, for
+\[
+ (10+c^2/200)/c<b\le c,
+\]
+there are examples with $|B|\le bY$ and normalized cost bounded
+away from $10$ on the high side for every such set of shifts.
+The supremum of universal sufficient mass thresholds from these
+bounds is between $2.733578$ and $2.733594$.
+The examples have no required relation to primes. They give no
+counterexample to a statement about actual rough composites.
+
+\sub{The arithmetic specialization}
+For even $N$ put
+\[
+ Y=\frac{2N}{\log^2 N}
+ \prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+ \prod_{\substack{p\mid N\\ p>2}}\frac{p-1}{p-2},
+\]
+where the products run over primes. Let $\mathcal R_N$ consist of
+integers $2\le m<N$ with $N-m$ prime and every prime factor
+of $m$ at least $N^{50/309}$. Let $\mathcal B_N$ be its composite
+members, allowing repeated prime factors. These definitions and the
+target cost $10$ are given in
+\gp{005}{9}{Part005} and \gp{008}{9}{Part008} of \cite{GP}.
+
+For the following application we assume \eqref{home} and
+\eqref{away} for $\mathcal R_N$ for all sufficiently large even
+$N$. The cited route to them is conditional on the generalized
+Riemann hypothesis for Dirichlet $L$-functions.
+Specifically \gp{034}{64}{\texttt{Raised}} and
+\gp{034}{71}{\texttt{Raised.raw}} give the hypotheses through
+the inherited interval estimate and the stronger interior estimate.
+The progression input in \gp{021}{9}{Part021} uses
+\texttt{LFunction\_eq\_zero\_re} from \texttt{Main}.
+We use the stated interval inequalities as inputs and do not
+reprove the sieve estimates.
+
+By inclusion the hypotheses apply to every $B\subset\mathcal R_N$.
+The product over all odd primes is positive by absolute convergence,
+so $Y\gg N/\log^2 N$. Thus Corollary~\ref{rough} applies.
+Moreover one may select exactly $k=\lceil10N/Y\rceil$ shifts with
+all positive differences distinct and with the same cost bounds.
+Indeed $k=O(\log^2 N)$, so $W\ge4k^4$ eventually.
+Use \gp{022}{16}{\texttt{priced\_sparse}} in \cite{GP}, in the
+form stated in \gp{020}{15}{Part020}. It extracts a Sidon $k$-subset
+from any such pool with no increase in normalized cost.
+
+The previous bounds
+\gp{034}{177}{\texttt{raisedCost} and \texttt{raisedSufficient}}
+are $13.497675$ and $2.728595$. They also keep the shifts inside
+\gp{011}{187}{two prescribed end bands}. Our conclusion permits the
+whole range $[0,N/100]$, as in \gp{005}{32}{the search problem}.
+In particular the bound $10$ for $B=\mathcal B_N$ follows here
+if $|\mathcal B_N|\le2.733578Y$ eventually, under the interval
+hypotheses. This last mass estimate remains unproved. The binary
+Goldbach conjecture remains open.
+
+\head{6}{Verification and scope}
+
+Among the 19 Lean modules, \texttt{TrPeak}, \texttt{TrFiber}
+and \texttt{TrAverage} prove the residue estimates.
+\texttt{ThreeWindows.sharp\_choice} in \texttt{TrSlope}
+proves \eqref{strong} on nonnegative indices with zero extension,
+which suffices by translation. \texttt{TrExact}, \texttt{TrDiagonal}
+and \texttt{TrFixed} give \eqref{finite} for any admissible $T'$.
+\texttt{TrBound}, \texttt{TrEnvelope} and \texttt{TrSharp}
+give \eqref{rates} from \eqref{home}--\eqref{away}.
+\texttt{TrLoss}, \texttt{TrChoice}, \texttt{TrEnergy},
+\texttt{TrSelect} and \texttt{TrRates} cover \eqref{fixedends}
+and its specialization. Both routes use \texttt{TrSwap},
+\texttt{TrRound}, \texttt{TrOverlap} and \texttt{TrWindows}.
+
+The examples, the real-line extension and Theorem~\ref{sharp} are
+paper arguments. The arithmetic specialization uses external inputs.
+The author used OpenAI Codex for mathematical development,
+writing, code and verification.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{BLT}
+\setlength{\itemsep}{1pt}
+\bibitem{AS}
+A.~A. Ageev and M.~I. Sviridenko,
+\href{https://www.cs.toronto.edu/tss/files/papers/Ageev-Sviridenko2004\_Article\_PipageRoundingANewMethodOfCons.pdf}{Pipage rounding},
+J. Combin. Optim. \textbf{8} (2004), 307--328.
+\bibitem{BLT}
+B. Bollob\'as, I. Leader and M. Tiba,
+\href{https://doi.org/10.1007/s11856-025-2736-z}{Large sumsets from small subsets},
+Israel J. Math. \textbf{268} (2025), 253--314.
+\bibitem{GP}
+\href{https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/133b0fd6fb5b3285b5bdd7ed7fb04e57d9f34391/lean/Conjectures/Goldbach/RoughShiftUniformCost}{\texttt{goldbach-proofs}},
+\texttt{RoughShiftUniformCost}, public Lean sources at commit
+\texttt{133b0fd6fb5b3285b5bdd7ed7fb04e57d9f34391}.
+The links in Section~5 point to individual definitions and theorems.
+\bibitem{HO}
+N.~J.~A. Harvey and N. Olver,
+\href{https://arxiv.org/abs/1307.2274}{Pipage rounding, pessimistic estimators and matrix concentration},
+arXiv:1307.2274.
+\bibitem{CS}
+lfalive,
+\href{https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf\#page=29}{Common prime summands for shifted Goldbach problems},
+preprint, v4 (30 December 2026), pp.~29--30.
+\bibitem{KL}
+S.~V. Konyagin and V.~F. Lev,
+\href{https://doi.org/10.1007/s11856-010-0029-6}{On the number of popular differences},
+Israel J. Math. \textbf{176} (2010), 269--283.
+\end{thebibliography}
+\endgroup
+\end{document}

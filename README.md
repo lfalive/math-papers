@@ -4,7 +4,7 @@
 
 ## Papers
 
-Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 38 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
+Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 39 entries include one combined paper. Its earlier editions remain available with their original dates. These preprints have not been peer reviewed.
 
 | Topic | Subjects | Papers |
 | --- | --- | ---: |
@@ -14,13 +14,13 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 | [Quadratic rings](topics/quadratic.md) | Prime determinants and additive representations in quadratic rings | 2 |
 | [Probability and graph theory](topics/graphs.md) | Locally irregular total colouring, matching avoidance and 2-domination | 3 |
 | [Sidon selections and Golomb rulers](topics/rulers.md) | Prescribed sums in one batch or overlapping windows, block shifts and one-row extensions | 4 |
-| [Goldbach representations](topics/goldbach.md) | The prime parallelogram equation, real zeros, density thresholds, quadratic characters, prime midpoints, prescribed digits, sparse shifts, growing moduli, sparse bases, spectra of Goldbach rows, prime translates, common summands, binary shifts, thin prime classes, disjoint pairs, erasures and small summands | 17 |
+| [Goldbach representations](topics/goldbach.md) | The prime parallelogram equation, real zeros, density thresholds, quadratic characters, prime midpoints, prescribed digits, sparse shifts, growing moduli, sparse bases, spectra of Goldbach rows, quadratic overlap, prime translates, common summands, binary shifts, thin prime classes, disjoint pairs, erasures and small summands | 18 |
 
 <a id="chinese"></a>
 
 ## 中文索引
 
-按方向查阅 38 篇预印本。点击分类可查看每篇的主要结论、适用条件和 PDF，另附已有的 Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
+按方向查阅 39 篇预印本。点击分类可查看每篇的主要结论、适用条件和 PDF，另附已有的 Lean 证明与复核材料。整合稿计一篇，独立原稿及其首发日期保留在[版本记录](VERSIONS.md)中。所有预印本均未经同行评审。
 
 | 研究方向 | 内容 | 主文 |
 | --- | --- | ---: |
@@ -30,7 +30,7 @@ Choose a topic for the preprints, PDFs, Lean proofs and independent checks. The 
 | [二次整数环](topics/quadratic.md#chinese) | 二次整数环中的素行列式与加法表示 | 2 |
 | [概率与图论](topics/graphs.md#chinese) | 局部不规则全着色、漏掉匹配的概率与二重支配 | 3 |
 | [Sidon 选点与哥隆尺](topics/rulers.md#chinese) | 单批与重叠窗口的指定行和、逐块平移与单行延拓 | 4 |
-| [哥德巴赫表示](topics/goldbach.md#chinese) | 素数对的平行四边形方程、实零点、密度门槛、二次特征、素数中点、指定位、稀疏平移、大模数余类、稀疏加法基、哥德巴赫行的谱、素数平移、共同素数加数、二进制平移、稀疏分组、互不重复的配对、删除问题与小素加数 | 17 |
+| [哥德巴赫表示](topics/goldbach.md#chinese) | 素数对的平行四边形方程、实零点、密度门槛、二次特征、素数中点、指定位、稀疏平移、大模数余类、稀疏加法基、哥德巴赫行的谱、二次交叠、素数平移、共同素数加数、二进制平移、稀疏分组、互不重复的配对、删除问题与小素加数 | 18 |
 
 <a id="citation"></a>
 
@@ -181,6 +181,8 @@ python -B paper/prime-rows/checks/Spectrum.py
 lake env python -B paper/prime-rows/checks/Window.py --replay --kernel
 # With the four pinned public large-sieve sources · 可选，联网复核上游大筛及最终定理
 lake env python -B paper/prime-rows/checks/Window.py --replay --kernel --fetch
+python -B paper/three-translates/checks/Examples.py
+lake env python -B paper/three-translates/checks/Replay.py --replay --kernel
 lake env lean paper/sidon-erasures/checks/Check.lean
 python paper/sidon-erasures/checks/exact.py
 lake env lean paper/sidon-banks/checks/Check.lean

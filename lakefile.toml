@@ -428,3 +428,12 @@ roots = ["MidThread"]
 name = "PrimeDigits"
 srcDir = "paper/prime-digits/checks"
 roots = ["ChenCharge", "ChenScale", "ClassSupply", "DigitConstruction", "EarlyCount", "DigitCompact", "CommonFactor", "BorrowTail"]
+
+[[lean_lib]]
+name = "ThreeTranslates"
+srcDir = "paper/three-translates/checks"
+roots = [
+  "TrLoss", "TrChoice", "TrEnergy", "TrSwap", "TrRound", "TrOverlap", "TrWindows",
+  "TrSelect", "TrBound", "TrRates", "TrPeak", "TrFiber", "TrAverage", "TrSlope",
+  "TrExact", "TrDiagonal", "TrFixed", "TrEnvelope", "TrSharp"
+]

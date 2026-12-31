@@ -4,7 +4,7 @@
 
 [All topics](../README.md#papers) · [中文导读](#chinese) · [PDF history](../VERSIONS.md#topic-goldbach) · [Checks](../README.md#checks)
 
-The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next nine study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers count missed targets or study common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
+The first paper removes the Goldbach assumption from a multiplicative uniqueness result. The next nine study a possible exceptional real zero, density thresholds for prime subsets, quadratic characters on the summands, prime midpoints, prescribed digits, counts along sparse shifts, prime pairs in growing moduli, sparse bases and the spectrum of the representation matrix. Other papers study quadratic overlap, missed targets, common summands, binary shifts, sparse prime classes and erasures. The interval certificate checks every even number within its stated ranges. The binary Goldbach conjecture remains open.
 
 ### [The parallelogram equation on prime pairs](../paper/prime-parallelogram/README.md)
 
@@ -66,6 +66,12 @@ For $H$ consecutive targets, project the rows $r_n(x)=1_Q(n-x)$ onto one $d$-dim
 
 [PDF](../paper/prime-rows/paper.pdf) (45 pages) · [LaTeX](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [Checks](../paper/prime-rows/checks/) · [Versions](../VERSIONS.md#prime-rows)
 
+### [Three translates with small quadratic overlap](../paper/three-translates/README.md)
+
+[Theorem 1](../paper/three-translates/paper.pdf#page=1) mixes three translates of a bounded sequence with weights $1/3,1/6,1/2$. At mass at least $75T/4$ and height at most one, shifts in $[0,T]$ save $T/2$ in the quadratic bound. Two shifts can fail. [Theorem 5](../paper/three-translates/paper.pdf#page=5) gives the sharp asymptotic cost of selecting many shifts under an interval bound. [Corollary 6](../paper/three-translates/paper.pdf#page=6) gives normalized cost 10 up to mass $2.733578Y$ under two explicit interval bounds, with a Lean proof. For rough composites the cited sieve input uses Dirichlet GRH and the mass hypothesis remains open.
+
+[PDF](../paper/three-translates/paper.pdf) (8 pages) · [LaTeX](../paper/three-translates/paper.tex) · [Lean and checks](../paper/three-translates/checks/) · [History](../VERSIONS.md#three-translates)
+
 ### [Avoiding logarithmically many prime translates](../paper/prime-translates/README.md)
 
 Restricting one summand to $K\log X$ odd primes up to $X$ leaves a positive fraction of the even targets in $(2X,3X]$ uncovered. This paper sharpens a doubly exponential bound and determines the optimal limiting mean for random subsets. [Theorem 4](../paper/prime-translates/paper.pdf#page=15) gives an equality test for pools of positive relative density. [Theorem 5](../paper/prime-translates/paper.pdf#page=23) supplies a lower tail bound verified in Lean.
@@ -116,7 +122,7 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 
 [全部分类](../README.md#chinese) · [English](#english) · [本类版本](../VERSIONS.md#topic-goldbach) · [复核方法](../README.md#checks)
 
-第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来九篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
+第一篇去掉了乘性唯一性定理中的哥德巴赫假设。接下来九篇分别研究例外实零点、素数子集的密度门槛、分拆端点间的二次特征、素数中点、指定位、稀疏平移上的表示数、大模数余类中的素数分拆、稀疏加法基与表示矩阵的谱。其余论文考察平移的二次交叠、限用一组素数时遗漏的目标、共同素数加数、二进制平移、稀疏分组、删除问题与小素加数。区间证书逐个覆盖指定范围内的偶数。二元哥德巴赫猜想仍未解决。
 
 ### [素数对上的平行四边形方程](../paper/prime-parallelogram/README.zh.md)
 
@@ -177,6 +183,12 @@ A single Sidon set of small primes controls both summand size and multiplicity o
 把连续 $H$ 个目标对应的行 $r_n(x)=1_Q(n-x)$ 投影到同一个 $d$ 维子空间。若两组加数都是素数且窗口中配对足够多，则 $1\le d\le H$ 时，最多能保留的平方范数占比与 $\log(2d)/\log(2H)$ 同阶。[定理 6](../paper/prime-rows/paper.pdf#page=10) 也处理任意步长。[定理 13](../paper/prime-rows/paper.pdf#page=28) 给出整数列和素数列两类区间通用下界的最优常数项。[定理 15](../paper/prime-rows/paper.pdf#page=39) 用真实素数差矩阵实现这两种谱。
 
 [PDF](../paper/prime-rows/paper.pdf) (45 页) · [源码](../paper/prime-rows/paper.tex) · [Lean](../paper/prime-rows/lean/) · [复核](../paper/prime-rows/checks/) · [版本](../VERSIONS.md#prime-rows)
+
+### [三个平移的二次交叠上界](../paper/three-translates/README.zh.md)
+
+[定理 1](../paper/three-translates/paper.pdf#page=1)按权重 $1/3,1/6,1/2$ 混合三个平移。序列非负、上界为一、总质量至少为 $75T/4$ 时，在 $[0,T]$ 选平移能使二次上界节省 $T/2$，两个平移有时做不到。[定理 5](../paper/three-translates/paper.pdf#page=5)给出区间密度限制下选取多个平移的最优渐近费用。[推论 6](../paper/three-translates/paper.pdf#page=6)以两条区间上界为前提，在质量不超过 $2.733578Y$ 时保证归一化费用至多 10，已由 Lean 核验。用于粗合数时，引用的筛法输入依赖狄利克雷广义黎曼猜想，实际质量界仍待证。
+
+[PDF](../paper/three-translates/paper.pdf) (8 页) · [源码](../paper/three-translates/paper.tex) · [Lean 与复核](../paper/three-translates/checks/) · [版本](../VERSIONS.md#three-translates)
 
 ### [对数多个素数平移的遗漏下界](../paper/prime-translates/README.zh.md)
 

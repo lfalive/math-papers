@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and identify the commit when using the proof files."
+type: software
+version: "1"
+date-released: 2027-01-01
+title: "Proofs and checks for Three translates with small quadratic overlap"
+authors:
+  - name: "lfalive"
+repository-code: "https://github.com/lfalive/math-papers"
+keywords:
+  - "additive energy"
+  - "popular differences"
+  - "Goldbach representations"
+  - "Sidon sets"
+  - "Lean 4"
+preferred-citation:
+  type: unpublished
+  title: "Three translates with small quadratic overlap"
+  authors:
+    - name: "lfalive"
+  year: 2027
+  url: "https://github.com/lfalive/math-papers/blob/main/paper/three-translates/paper.pdf"

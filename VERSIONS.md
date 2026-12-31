@@ -555,9 +555,15 @@ The first draft and the [first public preprint](https://github.com/lfalive/math-
 
 [两端含全部等长二进制字串的哥德巴赫分拆](paper/binary-words/README.zh.md)
 
-The first draft and the [first public preprint](paper/binary-words/paper.pdf) date to 1 January 2027.
+The first draft and the [first public preprint](https://github.com/lfalive/math-papers/blob/38768cb7ae5cc050240fe965b67458b76c19864e/paper/binary-words/paper.pdf) date to 1 January 2027.
 
-初稿与[首份公开预印本](paper/binary-words/paper.pdf)均为 2027 年 1 月 1 日。
+初稿与[首份公开预印本](https://github.com/lfalive/math-papers/blob/38768cb7ae5cc050240fe965b67458b76c19864e/paper/binary-words/paper.pdf)均为 2027 年 1 月 1 日。
+
+| PDF | Date · 日期 | Git | GitHub | Results · 结论 |
+| --- | --- | --- | --- | --- |
+| [First preprint](https://github.com/lfalive/math-papers/blob/38768cb7ae5cc050240fe965b67458b76c19864e/paper/binary-words/paper.pdf) | 2027-01-01 | [02:56:51](https://github.com/lfalive/math-papers/commit/38768cb7ae5cc050240fe965b67458b76c19864e) | 02:56:54 | Joint Poisson limit for missing words in prime pairs, complete strings for almost all targets, a sieve on a union of intervals for every sufficiently large target, and a Lean proof with two primes from $2^{20}$ to $2^{28}-2$.<br>双素数分拆的缺字数联合泊松极限，几乎所有目标的完整字串，适用于每个充分大目标的区间并筛法，以及从 $2^{20}$ 至 $2^{28}-2$ 的完整双素数 Lean 证明。 |
+
+[First edition sources and checks · 首版源码与核验](https://github.com/lfalive/math-papers/tree/38768cb7ae5cc050240fe965b67458b76c19864e/paper/binary-words) · [GitHub push 57803417075](https://api.github.com/repos/lfalive/math-papers/activity?per_page=100) · SHA-256 `27364a3d616ee98398a8f27a845c7df14fc1a2233dfe7f102c0f008d7746d9d8`
 
 <a id="power-shifts"></a>
 

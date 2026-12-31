@@ -1,6 +1,6 @@
 # 两端含全部等长二进制字串的哥德巴赫分拆
 
-lfalive · [预印本](paper.pdf) · [English](README.md) · [LaTeX](paper.tex) · [证明和核验](checks/) · [引用信息](CITATION.cff) · [版本记录](../../VERSIONS.md#binary-words)
+lfalive · [预印本](https://github.com/lfalive/math-papers/blob/38768cb7ae5cc050240fe965b67458b76c19864e/paper/binary-words/paper.pdf) · [English](README.md) · [LaTeX](paper.tex) · [证明和核验](checks/) · [引用信息](CITATION.cff) · [版本记录](../../VERSIONS.md#binary-words)
 
 首稿和首份公开预印本均为 2027 年 1 月 1 日，日期按东八区计。本文未经同行评审。
 

@@ -1,6 +1,6 @@
 # Goldbach pairs containing all binary words
 
-lfalive · [Preprint](paper.pdf) · [中文说明](README.zh.md) · [LaTeX](paper.tex) · [Proofs and checks](checks/) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#binary-words)
+lfalive · [Preprint](https://github.com/lfalive/math-papers/blob/38768cb7ae5cc050240fe965b67458b76c19864e/paper/binary-words/paper.pdf) · [中文说明](README.zh.md) · [LaTeX](paper.tex) · [Proofs and checks](checks/) · [Citation](CITATION.cff) · [History](../../VERSIONS.md#binary-words)
 
 The first draft and first public preprint date to 1 January 2027 (UTC+08). This preprint has not been peer reviewed.
 

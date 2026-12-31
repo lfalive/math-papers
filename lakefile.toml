@@ -437,3 +437,11 @@ roots = [
   "TrSelect", "TrBound", "TrRates", "TrPeak", "TrFiber", "TrAverage", "TrSlope",
   "TrExact", "TrDiagonal", "TrFixed", "TrEnvelope", "TrSharp"
 ]
+
+[[lean_lib]]
+name = "OptimalShifts"
+srcDir = "paper/common-summands/optimal"
+roots = [
+  "OpParts", "OpRow", "OpDominance", "OpResponse", "OpLinear", "OpClamp", "OpCenter",
+  "OpTilt", "OpCompare", "OpLoad", "OpBridge", "OpInteger", "OpBlock"
+]

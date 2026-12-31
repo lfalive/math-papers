@@ -1,6 +1,24 @@
 # 平移哥德巴赫表示中的共同素数加数
 
-**lfalive** · 2026 年 12 月 30 日第四版 · [English](README.md) · [v4 PDF](https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+**lfalive** · 2027 年 1 月 1 日第五版 · [English](README.md) · [v5 PDF](paper.pdf) · [版本](../../VERSIONS.md#common-summands) · [引用](CITATION.cff)
+
+## 固定平移数时的最小代价
+
+初稿与首份公开预印本均为 2026 年 12 月 28 日。2027 年 1 月 1 日第五版新增的[第 14–16 节](paper.pdf#page=46)为无条件结果。与[第四版](https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf#page=20)相同，设 $n$ 为充分大偶数，$n^{8/33+\varepsilon}\le H\le n/8$，$m=n+2h$。对于固定的 $\varepsilon,A>0$，在 $1\le h\le H$ 中舍去 $O_{\varepsilon,A}(H/\log^A n)$ 项后，以下结论同时成立。
+
+$B$ 收集满足 $m-x$ 为素数、最小素因子至少为 $m^{50/309}$ 的合数 $x$。记哥德巴赫主项为 $Y=Y(m)$。固定 $0<\rho\le1$，在 $\{0,\ldots,\lfloor\rho m\rfloor\}$ 中选定恰好 $k$ 个互异平移，记作 $D$。[定理 10](paper.pdf#page=47)求以下归一化交叠代价的最小值
+
+$$
+ K_m(D)=\frac{m}{(kY)^2}\sum_{\substack{a,b\in D\\a\ne b}} \left|(B+a)\cap(B+b)\right|.
+$$
+
+设 $d=\rho k/(\lfloor\rho m\rfloor+1)$，$\ell=\log m$，$\beta=(309/50)\omega_B(309/50)-1$。当 $kY/m\to\infty$ 时，最小代价为 $\beta^2(1-\rho/2+d/6)+o(1)$。
+
+- 若 $kY/(m\ell^2)\to\infty$，[式 (33)](paper.pdf#page=47)还给出接下来两项修正，余项为 $o(\ell^{-2})$。主项对应两端各填满一段等长区间。[一阶变分](paper.pdf#page=50)确定分布函数在 $1/\ell$ 尺度上的偏移。接近二阶最优的选择在 $L^2$ 中趋向该形状，[平移重数的均方误差](paper.pdf#page=53)为 $o(\ell^{-2})$。
+- 在上述增长条件下，若另有 $k^3\ell^4=o(m)$，要求 $D$ 的正差全部互异仍可达到同一二阶最小值。
+- 若 $k=\lceil10m/Y\rceil$ 且 $\rho=1/100$，对角项不能略去。[推论 7](paper.pdf#page=56)给出的最小代价下极限和上极限均严格位于 $5.82465$ 与 $6.06952$ 之间。这个尺度上的精确值仍待求。
+
+以上结论针对平移目标。原始偶数 $n$ 仍可能例外。
 
 ## 第四版的短窗计数与相关代价
 
@@ -47,7 +65,14 @@ $$
 
 ## 核验范围
 
-[新增 Lean 文件](profile/) 核验 Gram 矩阵与误差转移的有限不等式、二进矩形最大值界、一阶修正系数、[较粗的 Buchstab 区间](paper.pdf#page=27)、由计数推出两项要求及任意余类下的例外模数界。完整解析与渐近论证、代价优化均属纸笔证明。[Replay.py](profile/Replay.py) 重编 21 个新模块和 12 个旧依赖，核对 41 项新公理输出及 5 项旧输出。[整数复核](profile/Exact.py) 还检查较精细的数值区间与小规模恒等式。在匹配的 Mathlib 环境下从仓库根目录执行
+[第五版的核验](paper.pdf#page=59)覆盖离散核不等式、累积质量的投影、配方、给定偏差界时实际平移计数与模型的比较、分块平均和两段整数界。[Replay.py](optimal/Replay.py) 重编 13 个文件，核对 67 项公理输出，可逐模块独立内核重放。[Finite.py](optimal/Finite.py) 另核验 4,007 组二次型、10,794 组平移计数与上述数值区间。解析估计、连续优化、渐近结论和 Sidon 选取为纸笔论证。在仓库根目录执行
+
+~~~sh
+lake env python -B paper/common-summands/optimal/Replay.py --replay --kernel
+python -B paper/common-summands/optimal/Finite.py
+~~~
+
+[第四版 Lean 文件](profile/) 核验 Gram 矩阵与误差转移的有限不等式、二进矩形最大值界、一阶修正系数、[较粗的 Buchstab 区间](paper.pdf#page=27)、由计数推出两项要求及任意余类下的例外模数界。完整解析与渐近论证、代价优化均属纸笔证明。[Replay.py](profile/Replay.py) 重编 21 个新模块和 12 个旧依赖，核对 41 项新公理输出及 5 项旧输出。[整数复核](profile/Exact.py) 还检查较精细的数值区间与小规模恒等式。在匹配的 Mathlib 环境下从仓库根目录执行
 
 ~~~sh
 lake env python -B paper/common-summands/profile/Replay.py --replay
@@ -56,7 +81,7 @@ python -B paper/common-summands/profile/Exact.py
 
 定理 1 和定理 2 引用 Goldbach-Proofs 贡献者关于[粗合数相关](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7)与[中央素数分拆数](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean#L542)的例外集估计。全部上游引用见[第 2 节](paper.pdf#page=3)，已固定版本与声明行。
 
-[本地 Lean 证明](lean/) 覆盖三个素数的上界筛，以及给定满足中央素数计数条件的任意集合后的比例估计。[JArbitrary.lean](lean/JArbitrary.lean) 从两条例外集命题导出舍弃数量上界、至少保留一半和选取结论。[JTransfer.lean](lean/JTransfer.lean) 从另三条外部命题导出短区间选择和密度下降。接口检查核对公开文件哈希，并用 Lean 证明命题相等。脚本没有重新编译上游证明。从舍弃界到比例趋于一、定理 2 与推论 2 为纸笔证明。参见[核验说明](paper.pdf#page=20)。
+[本地 Lean 证明](lean/) 覆盖三个素数的上界筛，以及给定满足中央素数计数条件的任意集合后的比例估计。[JArbitrary.lean](lean/JArbitrary.lean) 从两条例外集命题导出舍弃数量上界、至少保留一半和选取结论。[JTransfer.lean](lean/JTransfer.lean) 从另三条外部命题导出短区间选择和密度下降。接口检查核对公开文件哈希，并用 Lean 证明命题相等。脚本没有重新编译上游证明。从舍弃界到比例趋于一、定理 2 与推论 2 为纸笔证明。参见[核验说明](paper.pdf#page=57)。
 
 在匹配 Lean 4.36.0 的 Mathlib 环境里，将 PAPER 换成本目录的实际路径后运行
 
@@ -64,6 +89,6 @@ python -B paper/common-summands/profile/Exact.py
 lake env python -B PAPER/lean/verify.py --replay --interfaces fetch
 ~~~
 
-[脚本](lean/verify.py) 在空目录中编译 1 个依赖和 12 个模块，核对 57 项声明的公理依赖并重放本地证明。最后一个选项读取指定版本的五个公开文件。离线时将 *fetch* 换成包含[原始文件](README.md#verification)的目录。不加接口选项只会跳过五处比对。将 [paper.tex](paper.tex)、[Sieve.tex](Sieve.tex)、[Fixed.tex](Fixed.tex)、[Rough.tex](Rough.tex)、[Mean.tex](Mean.tex)、[Profile.tex](Profile.tex) 与 [Weights.tex](Weights.tex) 放在同一目录，用 Tectonic 编译主文件。
+[脚本](lean/verify.py) 在空目录中编译 1 个依赖和 12 个模块，核对 57 项声明的公理依赖并重放本地证明。最后一个选项读取指定版本的五个公开文件。离线时将 *fetch* 换成包含[原始文件](README.md#verification)的目录。不加接口选项只会跳过五处比对。将 [paper.tex](paper.tex)、[Sieve.tex](Sieve.tex)、[Fixed.tex](Fixed.tex)、[Rough.tex](Rough.tex)、[Mean.tex](Mean.tex)、[Profile.tex](Profile.tex)、[Weights.tex](Weights.tex) 与 [Optimal.tex](Optimal.tex) 放在同一目录，用 Tectonic 编译主文件。
 
 本稿未经同行评审。作者使用 OpenAI Codex 辅助研究、核验与写作。

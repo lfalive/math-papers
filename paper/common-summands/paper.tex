@@ -9,7 +9,7 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\color{sea} NUMBER THEORY \enspace / \enspace COMMON SUMMANDS}
 \fancyhead[R]{\small\sffamily\color{ink}lfalive}
-\fancyfoot[L]{\small\sffamily\color{ink}Preprint v4 \enspace / \enspace 30 December 2026}
+\fancyfoot[L]{\small\sffamily\color{ink}Preprint v5 \enspace / \enspace 1 January 2027}
 \fancyfoot[R]{\small\sffamily\color{sea}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \newtheorem{thm}{Theorem}
@@ -36,23 +36,21 @@
 \begin{document}
 {\fontsize{16}{20}\selectfont\bfseries\color{ink} Common prime summands for shifted Goldbach problems\par}
 \vspace{7pt}
-{\large lfalive}\hfill{\small Version 4, 30 December 2026}
+{\large lfalive}\hfill{\small Version 5, 1 January 2027}
 
 \begin{abstract}
 We count primes $x$ for which $n-x$ is composite and $n+2h-x$
 is prime for several shifts $h$. For $n^{8/33+\eps}\le H\le n/8$
 we determine the distribution of rough summands in $n+2h$ for
-all but $O_A(H/\log^A n)$ positive shifts up to $H$. We also obtain a signed formula
-uniform in the roughness cutoff, interval and residue class. This gives
-unconditional simultaneous bounds on shifted correlations, with
-a sharp asymptotic minimum over sufficiently large sets of
-translations. We apply these bounds to common summands along
-progressions. For $n^{1/15+\eps}\le H\le n/8$, fixed $k\ge1$
+all but $O_A(H/\log^A n)$ shifts up to $H$, with a signed variant
+uniform in the cutoff, interval and residue class. For these
+targets we determine the minimum correlation cost through
+second order for prescribed, sufficiently large cardinalities
+and characterize near minimizers. For $n^{1/15+\eps}\le H\le n/8$, fixed $k\ge1$
 and $0<\alpha<1/6$, a positive proportion of $k$-sets share
 $\gg n/(\log n)^{k+2}$ primes with every prime factor of $n-x$
-at least $n^\alpha$, without imposing correlation bounds. Our
-earlier result on arbitrary sparse sets still assumes two
-exceptional set estimates.
+at least $n^\alpha$. The earlier result on arbitrary sparse sets
+assumes two exceptional set estimates.
 \end{abstract}
 
 \section{Shared primes and selected shifts}
@@ -78,14 +76,14 @@ of the generalized Riemann hypothesis for Dirichlet $L$-functions
 assume both estimates of Section~2. Theorems 3--4 and Corollary 3
 were added on 29 December in version 3.
 
-Version 4 adds Sections~\ref{profile}--\ref{corrections}, starting on
-page~\pageref{profile}. The new results are unconditional.
-Theorem~\ref{local} uses prime differences to count rough
-summands. Theorem~\ref{goodwin} gives the shifted cost bound.
-Corollary~\ref{localchoice} applies it to common summands for
-sets of shifts in a short window. Theorems~\ref{signed} and
-\ref{unsigned} give the signed and unsigned integral formulae.
-No representation of the original $n$ is assumed.
+Version 4 on 30 December added
+Sections~\ref{profile}--\ref{corrections}. Theorem~\ref{local}
+counts rough summands. Theorem~\ref{goodwin} and
+Corollary~\ref{localchoice} give a cost bound and an application
+to common summands. Version 5 adds Sections~\ref{precision}--\ref{integralchoice},
+starting on page~\pageref{precision}. Theorem~\ref{exactsets}
+uses the integral formula of Theorem~\ref{unsigned} for the
+second-order minimum. Both revisions add unconditional results.
 
 \newpage
 Put
@@ -300,6 +298,9 @@ a sum of two primes.
 \input{Weights}
 
 \newpage
+\input{Optimal.tex}
+
+\newpage
 \section*{Verification and scope}
 
 Theorems 3--4 and Corollary 3 are paper proofs first included
@@ -390,6 +391,45 @@ proofs.
 The separate integer test checks enclosures, translation
 counts, local factors and the finite residue-class bound.
 
+\newpage
+\subsection*{New arguments and checks in version 5}
+
+Theorem~\ref{exactsets} and Corollary~\ref{smallcard} use the
+unconditional Theorem~\ref{unsigned}. The thirteen Lean files
+under \texttt{optimal} establish discrete parts of the argument
+in the namespace \texttt{OptimalShift}.
+
+\begin{itemize}
+\item In \texttt{OpDominance}, the lemma \texttt{kernel\_lower}
+proves a discrete kernel bound for symmetric first differences
+that decrease and then increase. The proof by row sums in
+Lemma~\ref{psipos} applies that criterion.
+\item In \texttt{OpClamp}, \texttt{linear\_minimum} projects the distribution
+function under a cap on the individual masses. The identities
+in \texttt{OpCenter} and \texttt{OpTilt} complete the square
+around a prescribed distribution, allowing for the additional
+cost near saturated endpoints.
+\item In \texttt{OpLoad}, \texttt{finite\_comparison} separates the squared
+load error from the model energy given a discrepancy bound and
+a variation bound. \texttt{OpBridge} gives the resulting estimate
+with an assumed kernel approximation.
+\item \texttt{OpBlock} bounds the change in the load and its
+square under block averaging, using a discrepancy bound on
+each block. In \texttt{OpInteger}, \texttt{two\_regions} proves the integer
+inequality on two parts using independent choices of supporting
+lines.
+\end{itemize}
+
+All thirteen modules passed recompilation and independent
+kernel replay. The 67 axiom reports used only standard axioms.
+A separate integer check covers 4,007 projected distributions
+and 10,794 sets of translation counts. The earlier rounding argument has its own finite
+formalization in \cite{Three}. The evaluation of the logarithmic
+kernel, the analytic estimates and passage to the limit, the
+continuum optimization and the Sidon selection here are paper
+proofs. The numerical interval following Corollary~\ref{smallcard}
+uses the finer Python enclosure in Section~\ref{profile}.
+
 \textit{Acknowledgment.} The author used OpenAI Codex for research,
 verification and preparation. This is a research preprint and has
 not been peer reviewed.
@@ -439,6 +479,18 @@ See \href{https://aif.centre-mersenne.org/item/10.5802/aif.2401.pdf#page=4}{form
 \href{https://doi.org/10.1093/qmath/haab054}{Averages of the
 M\"obius function on shifted primes}.
 \href{https://arxiv.org/pdf/2009.08969v2}{Preprint, Theorem~1.1}.
+\bibitem{AS} A. A. Ageev and M. I. Sviridenko,
+\href{https://www.cs.toronto.edu/tss/files/papers/Ageev-Sviridenko2004\_Article\_PipageRoundingANewMethodOfCons.pdf}{Pipage rounding},
+J. Combin. Optim. 8 (2004), 307--328.
+\bibitem{Gini}
+J. M. Gavilan-Ruiz, \'{A}. Ruiz-G\'andara, F. J. Ortega-Irizo
+and L. Gonzalez-Abril,
+\href{https://doi.org/10.3390/stats7040078}{Some notes on the Gini
+index and new inequality measures: The $n$th Gini index},
+Stats 7 (2024), 1354--1365.
+\bibitem{Three}
+lfalive, \href{https://github.com/lfalive/math-papers/blob/edee57acba370b5d304e80c2c3cb6d3f1dd99203/paper/three-translates/paper.pdf\#page=5}{Three translates with small quadratic overlap},
+preprint (1 January 2027), pp.~5--6.
 \end{thebibliography}
 \endgroup
 \end{document}

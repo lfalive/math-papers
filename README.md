@@ -181,6 +181,8 @@ python -B paper/prime-rows/checks/Spectrum.py
 lake env python -B paper/prime-rows/checks/Window.py --replay --kernel
 # With the four pinned public large-sieve sources · 可选，联网复核上游大筛及最终定理
 lake env python -B paper/prime-rows/checks/Window.py --replay --kernel --fetch
+lake env python -B paper/common-summands/optimal/Replay.py --replay --kernel
+python -B paper/common-summands/optimal/Finite.py
 python -B paper/three-translates/checks/Examples.py
 lake env python -B paper/three-translates/checks/Replay.py --replay --kernel
 lake env lean paper/sidon-erasures/checks/Check.lean

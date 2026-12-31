@@ -1,0 +1,501 @@
+\section{The optimal cost at fixed cardinality}\label{precision}
+
+Proposition~\ref{optcost} gave the limiting minimum with a lower
+bound on the number of translates. We now prescribe the number
+exactly. At leading order the translates fill two equal intervals
+at the ends of their allowed range. We determine when moving mass into the gap decreases the cost
+and calculate the change of the distribution function in $L^2$.
+
+Use the notation of Section~\ref{price}, in particular
+$\mathcal B_m$, $Y=Y(m)$, $K_m$ and $w$ from \eqref{diag}.
+Throughout Sections~\ref{precision}--\ref{integralchoice} take
+\[
+ m=n+2h,\quad \ell=\log m,\quad u=309/50,\quad
+ \beta=v(u)-1,\quad c_1=2\beta-uv'(u)>0
+\]
+as in Corollary~\ref{second}. Fix $0<\rho\le1$ and put
+\[
+ R=\lfloor\rho m\rfloor+1,\qquad 1\le k\le R,\qquad
+ d=\rho k/R.
+\]
+The $k$ distinct translations in $D$ are taken from
+$\{0,\ldots,R-1\}$. Write $P_D$ for the distribution function of
+the uniform probability on $\{a/m:a\in D\}$.
+
+For $0<d\le\rho$ define $\sigma_d$ to have density $1/d$ on
+$[0,d/2]\cup[\rho-d/2,\rho]$ and zero elsewhere. Let
+$\sigma_0=(\delta_0+\delta_\rho)/2$ and write $P_d$ for the
+distribution function of $\sigma_d$. Put
+\[
+ \psi(t)=2(1-t)+t\log t-(1-t)\log(1-t)\qquad (0\le t\le1),
+\]
+using $0\log 0=0$. We shall use the first variation
+\[
+ q_d(x)=2\frac{\di}{\di x}\int\psi(|x-y|)\,\di\sigma_d(y),
+ \qquad I_d=(d/2,\rho-d/2),\qquad Q_d=q_d\ind_{I_d}.
+\]
+The derivative is taken almost everywhere on $(0,\rho)$. For
+$d=0$ this reads
+\[
+ q_0(x)=\log\frac{x(1-x)}{(\rho-x)(1-\rho+x)}.
+\]
+
+\newpage
+For a continuous kernel $V$ on $[0,1]$ and a finite signed
+measure $\lambda$ on $[0,\rho]$ put
+\[
+ E_V(\lambda)=\iint V(|x-y|)\,\di\lambda(x)\,\di\lambda(y).
+\]
+With $J$ specified in \eqref{secondkernel} below, define
+\begin{equation}\label{expansion}
+ \mathcal M(d)=
+ \beta^2(1-\rho/2+d/6)
+ +\frac{\beta c_1}{\ell}E_\psi(\sigma_d)
+ +\frac{E_J(\sigma_d)-c_1^2\|Q_d\|_2^2/8}{\ell^2}.
+\end{equation}
+
+\begin{thm}\label{exactsets}
+Fix $\eps,A>0$. For $n$ sufficiently large and even,
+$n^{8/33+\eps}\le H\le n/8$, discard $O_{\eps,A}(H/\log^A n)$
+shifts $1\le h\le H$. For the remaining targets and any sequence
+of admissible cardinalities $k$ with $kY/m\to\infty$,
+\[
+ \min_{|D|=k} K_m(D)=\beta^2(1-\rho/2+d/6)+o(1).
+\]
+If $kY/(m\ell^2)\to\infty$, then
+\begin{equation}\label{exactprice}
+ \min_{|D|=k}K_m(D)=\mathcal M(d)+o(\ell^{-2}).
+\end{equation}
+Every $D$ attaining this last bound up to $o(\ell^{-2})$ satisfies
+\begin{equation}\label{shape}
+ \left\|\ell(P_D-P_d)-\frac{c_1}{4\beta}Q_d\right\|_{L^2(0,\rho)}
+ \longrightarrow0.
+\end{equation}
+Its mean squared load error $\mathcal L(D)$, defined in
+Section~\ref{integralchoice}, is $o(\ell^{-2})$.
+Under the same growth condition on $kY$, if also
+$k^3\ell^4=o(m)$, \eqref{exactprice} remains true with
+$D$ required to be Sidon, meaning that its positive differences
+are all distinct.
+\end{thm}
+
+In \eqref{expansion}, $d$ can be replaced throughout by $0$ if
+$k=o(m/\ell^2)$. In that case the first correction uses
+$E_\psi(\sigma_0)=(2+\psi(\rho))/2$. The negative
+contribution $-c_1^2\|Q_0\|_2^2/8$ at second order for $\rho<1$
+vanishes when $\rho=1$. For $k=R$ the central interval is empty,
+so \eqref{expansion} recovers and refines the full-interval cost.
+
+\newpage
+\subsection*{The smooth density and its autocorrelation}
+
+Take the shifts of Theorem~\ref{unsigned} with exponent $A+15$.
+Let $g$ equal the integrand
+\[
+ \frac{v(u+u\log x/\ell)-1}
+ {(1+\log x/\ell)(1+\log(1-x)/\ell)}
+\]
+on $[\ell^{-12},1-\ell^{-12}]$ and vanish elsewhere. It is
+nonnegative, uniformly bounded and of bounded total variation
+$O(1)$, since the two logarithmic arguments divided by $\ell$
+are monotone and stay near zero. As in Corollary~\ref{second},
+subtract the prime term above the cutoff $m^{1/u}$, now on any
+interval. The cost of changing the strict test is at most
+$m^{1-1/u}/Y$ and the discarded ends contribute $O(\ell^{-10})$.
+Thus, simultaneously over all intervals $I\subset\R$,
+\begin{equation}\label{extdisc}
+ \frac1Y\#\{b\in\mathcal B_m:b/m\in I\}
+   =\int_I g(x)\,\di x + O(\ell^{-10}).
+\end{equation}
+
+Put $a=\log x$ and $b=\log(1-x)$ on $(0,1)$. Use the
+coefficients of Corollary~\ref{second}, extended by zero outside,
+\begin{align*}
+ h_1(x)&=uv'(u)a-\beta(a+b),\\
+ h_2(x)&=\tfrac12 u^2v''(u)a^2-uv'(u)a(a+b)+\beta(a^2+ab+b^2).
+\end{align*}
+The sixth powers of both logarithms are integrable. Taylor's
+theorem on the truncated interval and direct integration on the
+discarded parts therefore give
+\[
+ g=\beta\ind_{[0,1]}+\ell^{-1}h_1+\ell^{-2}h_2+O_{L^2}(\ell^{-3}).
+\]
+Write $R_g(t)=\int_\R g(x)g(x+t)\,\di x$. By Cauchy--Schwarz,
+uniformly for $0\le t\le1$,
+\begin{equation}\label{corrg}
+ R_g(t)=\beta^2(1-t)+\beta c_1\ell^{-1}\psi(t)
+                         +\ell^{-2}J(t)+O(\ell^{-3}),
+\end{equation}
+where
+\begin{equation}\label{secondkernel}
+ J(t)=\int_0^{1-t}\!
+ \big\{h_1(x)h_1(x+t)+\beta[h_2(x)+h_2(x+t)]\big\}\,\di x .
+\end{equation}
+Indeed $\int_0^{1-t}(\log x+\log(x+t))\,\di x=-\psi(t)$,
+with the same identity for $\log(1-x)$ by reflection.
+Continuity of translations in $L^2$ gives continuity of $J$.
+
+\newpage
+\section{The first variation under a density bound}\label{varprice}
+
+Consider probability measures $\lambda$ on $[0,\rho]$ of density
+at most $1/d$, for $0<d\le\rho$. We allow $d$ to vary with $m$.
+We claim that
+\begin{equation}\label{continuousmin}
+ \inf_\lambda \|g*\lambda\|_2^2=\mathcal M(d)+o(\ell^{-2}).
+\end{equation}
+Here $(g*\lambda)(x)=\int g(x-t)\,\di\lambda(t)$ and the norm
+is on $\R$. By Fubini its square is $E_{R_g}(\lambda)$.
+
+Write $P$ for the distribution function of $\lambda$,
+$\nu=\lambda-\sigma_d$ and $Z=P-P_d$. The possible values of $P$
+satisfy
+\[
+ \max(0,1-(\rho-x)/d)\le P(x)\le\min(1,x/d).
+\]
+Projecting $1/2$ onto this interval gives $P_d(x)$. With
+$V(t)=1-t$ the Gini mean difference formula
+\cite[eqs.~(1)--(2)]{Gini} gives
+\[
+ E_V(\lambda)=1-2\int_0^\rho P(1-P)
+             =1-\rho/2+2\|P-1/2\|_2^2.
+\]
+Indeed $|x-y|$ counts the length separating the two points,
+and one can integrate first over the separating cut. Thus
+$E_V(\sigma_d)=1-\rho/2+d/6$ and
+\begin{equation}\label{gapsigma}
+ E_V(\lambda)-E_V(\sigma_d)
+   = 2\|Z\|_2^2+4\int_0^\rho(P_d-1/2)Z .
+\end{equation}
+The last integrand is nonnegative by the projection property.
+
+The perturbation from $\psi$ also has a useful sign. We give an
+elementary argument valid up to the full range $\rho=1$.
+
+\begin{lem}\label{psipos}
+For any signed finite measure $\nu$ of total mass zero on
+$[0,1]$,
+\[
+ E_\psi(\nu)\ \ge\ 2\log 4\int_0^1 \nu([0,x])^2\,\di x .
+\]
+\end{lem}
+
+\begin{proof}
+First put the masses at $i/N$ for $0\le i\le N$. Set
+$c_i=\psi(i/N)-\psi((i+1)/N)$ for $0\le i<N$. As
+$\psi'(t)=\log(t(1-t))$, these numbers decrease to their
+minimum and then increase, with $c_{N-1-i}=c_i$ and
+$\min c_i\ge (\log 4)/N$.
+
+\newpage
+Write $Z_i=\nu([0,i/N])$ for $0\le i<N$ and
+$Z_{-1}=Z_N=0$. Substituting masses $Z_i-Z_{i-1}$ twice gives a
+quadratic form on the $N$ prefixes with diagonal $2c_0$ and
+entries $c_r-c_{r-1}$ at distance $r\ge1$ from the diagonal.
+For $a_r=|c_r-c_{r-1}|$, the sum of absolute off-diagonal
+entries in row $i$ is
+\[
+ \sum_{r=1}^i a_r+\sum_{r=1}^{N-1-i}a_r
+   =\sum_{r=1}^{N-1}a_r=2(c_0-\min c_j),
+\]
+since $a_{N-r}=a_r$. The bound $2|Z_i Z_j|\le Z_i^2+Z_j^2$
+now gives $E_\psi(\nu)\ge 2(\min c_j)\sum_i Z_i^2$, as required.
+For general $\nu$ round each point down to the grid. The kernel
+is continuous and the prefixes converge almost everywhere and
+are bounded by the total variation norm. This proves the result
+by dominated convergence.
+\end{proof}
+
+The functions $q_d$ are continuous in $d\in[0,\rho]$ as elements
+of $L^2(0,\rho)$. Indeed the derivative of $\psi(|x|)$ on
+$(-1,1)$, extended by zero, belongs to $L^2(\R)$. Average its
+translates by $dt/2$ and $\rho-dt/2$ for $t$ uniform on $[0,1]$,
+adding the two averages to obtain $q_d$. This representation
+follows from absolute continuity and Fubini. It proves the claim
+by continuity of translations. It also gives continuity of $Q_d$
+after restriction to the varying interval, since the indicators
+converge almost everywhere. Integration by parts gives
+\begin{equation}\label{variation}
+ E_\psi(\lambda)-E_\psi(\sigma_d)
+ =-\int_0^\rho q_d Z +E_\psi(\nu).
+\end{equation}
+
+On $I_d$ the derivative $q_d$ is nondecreasing. In fact the
+paired integrand for $t\in[0,1]$ is
+$\log(s(1-s))-\log(r(1-r))$ where $s=x-dt/2$ and
+$r=\rho-x-dt/2$. It has derivative
+\[
+ (1-r-s)\left(\frac1{s(1-r)}+\frac1{r(1-s)}\right)\ge0.
+\]
+Thus $q_d$ is strictly increasing on a nonempty $I_d$ unless
+$d=0$ and $\rho=1$.
+
+\newpage
+\subsection*{The second-order saving}
+
+Suppose $E_{R_g}(\lambda)\le E_{R_g}(\sigma_d)+O(\ell^{-2})$.
+From \eqref{corrg}, \eqref{gapsigma}, Lemma~\ref{psipos} and
+\eqref{variation}, with $J$ bounded and $c_1>0$,
+\[
+ 2\beta^2\|Z\|_2^2+4\beta^2\int (P_d-1/2)Z
+ \le O(\ell^{-1}\|Z\|_2+\ell^{-2}).
+\]
+Hence $\ell Z$ is bounded in $L^2$ and the integral is
+$O(\ell^{-2})$. In particular
+$E_J(\lambda)-E_J(\sigma_d)=o(1)$ by continuity of $J$.
+To see this, the two measures have integrals differing by
+$o(1)$ against any Lipschitz function by integration by parts.
+The same holds for continuous functions by approximation, and
+for continuous kernels by uniform approximation with sums of
+products.
+
+We may replace $q_d$ by $Q_d$ when pairing against $\ell Z$,
+at cost $o(1)$. On the two end intervals outside $I_d$ and
+away from $|P_d-1/2|<\eta$ we have
+$\int |\ell Z|\ll 1/(\eta\ell)$, by the sign of the integrand.
+The omitted parts of the ends have combined length at most
+$2d\eta$. The family $q_d$ is compact in $L^2$. Hence its
+squared integrals on sets of small measure, and on
+$\{|q_d|>M\}$ as $M\to\infty$, tend to zero uniformly.
+Truncating at $M$ on the first set and using Cauchy--Schwarz
+on the rest proves the assertion.
+
+Completing the square now gives
+\begin{align}
+ \ell^2\big(E_{R_g}(\lambda)-\mathcal M(d)\big)
+ &=2\beta^2\left\|\ell Z-\frac{c_1 Q_d}{4\beta}\right\|_2^2
+    +4\beta^2\ell^2\int(P_d-1/2)Z \notag\\
+ &\quad+\beta c_1\ell E_\psi(\nu)+o(1).
+ \label{squarevar}
+\end{align}
+All three displayed terms on the right are nonnegative.
+This proves the lower bound of \eqref{continuousmin}, since
+we need consider only energies up to $E_{R_g}(\sigma_d)$.
+
+\subsection*{Realizing the perturbation}
+
+Pass along any sequence with $d\to d_*\in[0,\rho]$. Fix a
+bounded smooth nondecreasing function $f$ on $[0,\rho]$.
+Project $1/2+f(x)/\ell$ pointwise onto the same interval as
+in \eqref{gapsigma}. Call the result $P$. For large $\ell$
+it is nondecreasing and $1/d$-Lipschitz since all three
+functions in the projection have these properties. Its values
+at $0,\rho$ are $0,1$. Thus it defines an admissible $\lambda$.
+
+\newpage
+Everywhere $|\ell Z|\le\|f\|_\infty$. On the two end intervals
+we have $Z=0$ except within distance $d\|f\|_\infty/\ell$ of
+the inner endpoints. There $|P_d-1/2|\le\|f\|_\infty/\ell$.
+Consequently
+\[
+ \int(P_d-1/2)Z=O_f(\ell^{-3}),\qquad
+ \|\nu\|_{\rm TV}=O_f(\ell^{-1}).
+\]
+For the latter bound integrate the two densities on the
+exceptional strips and use monotonicity of $P$ on $I_d$,
+where $P_d$ is constant. In particular $E_\psi(\nu)=O_f(\ell^{-2})$.
+These estimates give the energy hypothesis for
+\eqref{squarevar}. Also $\ell Z\to f\ind_{I_{d_*}}$ in $L^2$
+by dominated convergence. Hence
+\[
+ \ell^2\big(E_{R_g}(\lambda)-\mathcal M(d)\big)
+ \longrightarrow
+ 2\beta^2\int_{I_{d_*}}\left|f-\frac{c_1q_{d_*}}{4\beta}\right|^2.
+\]
+The right side can be made arbitrarily small. Truncate the
+nondecreasing function $c_1q_{d_*}/(4\beta)$ on $I_{d_*}$,
+extend by constants and smooth by a nonnegative approximate
+identity. If the interval is empty, simply take $f=0$.
+This proves \eqref{continuousmin} since every sequence of
+$d$ has a convergent subsequence.
+
+When $d=o(\ell^{-2})$, replacing $\sigma_d$ by $\sigma_0$
+changes $E_\psi$ by $O(d\log(2/d))$ by the modulus of
+continuity of $\psi$. The continuity already proved for $Q_d$
+and the continuity of $J$ justify the asserted substitution
+in \eqref{expansion}.
+
+\newpage
+\section{From densities to distinct translates}\label{integralchoice}
+
+We prove Theorem~\ref{exactsets}. For a set $D$ write
+$\lambda_D$ for the probability obtained by spreading mass $1/k$
+uniformly across each cell
+\[
+ C_i=[i\rho/R,(i+1)\rho/R),\qquad i\in D.
+\]
+Its density is at most $1/d$. Each point of $C_i$ lies within
+$2/m$ of $i/m$. Put $p_D=g*\lambda_D$ and
+\[
+ \mathcal L(D)=\frac1m\sum_{z\in\Z}
+                 |w(z)-p_D(z/m)|^2.
+\]
+This measures the squared error of the actual translation counts
+around the density predicted by their locations.
+
+\subsection*{Separating the count error}
+
+Both $p_D$ and $p_D^2$ are bounded and have bounded variation,
+uniformly in $D$. Apply \eqref{extdisc} by integration by parts
+to every translate of $p_D$. This gives
+\begin{align*}
+ \frac1m\sum_z w(z)p_D(z/m)
+ &=\frac1{kY}\sum_{i\in D}\sum_{b\in\mathcal B_m}p_D((i+b)/m)\\
+ &=\frac1k\sum_{i\in D}\int g(x)p_D(x+i/m)\,\di x
+                                      +O(\ell^{-10})\\
+ &=\int p_D^2 + O(\ell^{-10}).
+\end{align*}
+Indeed shifting a function of bounded variation by at most
+$2/m$ costs $O(1/m)$ in $L^1$, so we can average the last
+translates over their cells. Also
+$m^{-1}\sum_z p_D(z/m)^2=\int p_D^2+O(1/m)$. It follows from
+\eqref{diag} that, uniformly for every nonempty $D$,
+\begin{equation}\label{loadgap}
+ K_m(D)=E_{R_g}(\lambda_D)+\mathcal L(D)
+                  -\frac{mb(m)}{kY}+O(\ell^{-10}).
+\end{equation}
+In particular, under $kY/(m\ell^2)\to\infty$,
+\eqref{continuousmin} gives the lower bound in
+\eqref{exactprice}. Near equality, \eqref{squarevar} gives
+$\mathcal L(D)=o(\ell^{-2})$ as well as \eqref{shape}.
+The difference between $P_D$ and the distribution function
+of $\lambda_D$ has $L^1$ norm at most $2/m$, hence
+$L^2$ norm at most $\sqrt{2/m}$.
+
+\newpage
+\subsection*{An upper bound without a spacing assumption}
+
+Take any admissible $\lambda$ in \eqref{continuousmin}. Let
+$\ell^{-4}\le\eta=o(\ell^{-2})$ and partition $0,\ldots,R-1$
+into consecutive blocks $B$ of lengths $r_B\asymp m\eta$.
+Put $p_i=\lambda(\bigcup_{j\in B} C_j)/r_B$ for $i\in B$.
+We have $\sum p_i=1$ and $kp_i\le1$ by the density bound.
+Write
+\[
+ W(z)=\frac{m}{Y}\sum_i p_i\ind_{\mathcal B_m}(z-i).
+\]
+Then
+\begin{equation}\label{fractional}
+ \frac1m\sum_z W(z)^2
+     = E_{R_g}(\lambda)+O_\rho(\eta+\ell^{-10}/\eta).
+\end{equation}
+To see this, consider first a single block starting at $j$
+with mass one spread evenly over its $r$ indices. By
+\eqref{extdisc} the load is
+\[
+ \frac mr\int_{j/m}^{(j+r)/m} g(z/m-t)\,\di t
+                              +O_\rho(\ell^{-10}/\eta).
+\]
+Here $(z-i)/m$ ranges over the lattice points of
+$((z-j-r)/m,(z-j)/m]$. The main term as a function of $z/m$ is bounded
+and of bounded variation uniformly. The weighted sum over
+blocks inherits these bounds. Its squared integral differs
+from the corresponding lattice average by $O(1/m)$.
+The averaged shifts on each block and all the points of its
+cells lie within $O_\rho(\eta)$ of each other, so replacing
+the averaged shifts by $\lambda$ costs $O_\rho(\eta)$ in
+$L^1$ by bounded variation of $g$. This also bounds the
+difference of the squared integrals up to a constant, proving
+\eqref{fractional}.
+
+Put $A_{ij}=|(\mathcal B_m+i)\cap(\mathcal B_m+j)|$.
+The fractional cost
+\[
+ \frac{m}{k^2Y^2}\sum_{i\ne j} A_{ij}x_ix_j
+\]
+at $x_i=kp_i$ is at most the left side of \eqref{fractional}.
+Apply pipage rounding \cite{AS}. Changing two fractional
+entries by $t,-t$ gives a concave quadratic since $A_{ij}\ge0$.
+At one endpoint of the admissible interval in $[0,1]^R$ the
+cost does not increase and a further entry becomes integral.
+The sum remains $k$, so we finish with exactly $k$ ones.
+
+\newpage
+Together with \eqref{continuousmin} this gives
+$\min K_m(D)\le\mathcal M(d)+o(\ell^{-2})$ for \emph{all}
+cardinalities. With \eqref{loadgap} this proves
+\eqref{exactprice}. Already $kY/m\to\infty$ gives the
+leading-order assertion. In this case a set of cost within
+$o(1)$ of the minimum satisfies $\|P_D-P_d\|_2=o(1)$ and
+$\mathcal L(D)=o(1)$ by \eqref{corrg} and \eqref{gapsigma}.
+
+\subsection*{Sidon sets}
+
+Now suppose $k^3\ell^4=o(m)$ and take
+$\eta=\max(\ell^{-4},\sqrt{k^3/m})$. Then
+$\max p_i\ll_\rho 1/(m\eta)$. Make $k$ successive draws with
+weights $p_i$, at each stage excluding earlier draws,
+midpoints of two earlier draws and all points at an existing
+positive difference from an earlier draw. This preserves the
+Sidon property. The excluded mass is
+$O_\rho(k^3/(m\eta))=o(\ell^{-2})$ at every stage.
+For two distinct stages the probability of any prescribed pair
+$i,j$ is therefore at most $(1+o(\ell^{-2}))p_i p_j$, by
+successive conditioning. Using the nonnegative $A_{ij}$, the
+expected cost is at most $(1+o(\ell^{-2}))$ times the left
+side of \eqref{fractional}. The lower bound for all sets
+still applies. This proves the last assertion of
+Theorem~\ref{exactsets}. \hfill$\square$
+
+These statements concern the actual rough composites at typical
+shifted targets. A different extremal problem asks how much
+can be guaranteed using only upper bounds on interval counts.
+Theorem~5 of \cite{Three} treats that problem in a shorter
+range of $\rho$. The block averaging and the exclusion of
+repeated differences there have the same purpose as here.
+In the present problem the density is known throughout the
+interval to arbitrary logarithmic accuracy after truncating
+sufficiently short ends. This determines the correction terms.
+
+\newpage
+\subsection*{The size condition in Definition~\ref{good}}
+
+At bounded $kY/m$ the diagonal subtraction in \eqref{loadgap}
+can be substantial. Integrality then gives a further term.
+For $s>0$ let
+\[
+ H_s(v)=v^2+\frac{\{sv\}(1-\{sv\})}{s^2}\qquad (v\ge0),
+\]
+where braces denote fractional part. This is the convex linear
+interpolant of $v^2$ on the grid of spacing $1/s$.
+
+\begin{cor}\label{smallcard}
+Along the nonexceptional targets of Theorem~\ref{exactsets}, if
+$kY/m\to s\in(0,\infty)$ then
+\begin{align*}
+ \liminf\min_{|D|=k}K_m(D)
+   &\ge (1-\rho)H_s(\beta)+2\rho H_s(\beta/2)-\beta/s,\\
+ \limsup\min_{|D|=k}K_m(D)&\le\beta^2(1-\rho/2).
+\end{align*}
+\end{cor}
+
+\begin{proof}
+Put $s_m=kY/m$. Each $w(z)$ belongs to the grid of spacing
+$1/s_m$, so $w(z)^2=H_{s_m}(w(z))$. The indices with
+$z/m\in[\rho,1)$ number $(1-\rho)m+O(1)$. For each $i\in D$
+their translates by $-i/m$ in scaled coordinates are in $[0,1]$.
+Thus \eqref{disc} gives total load on this part, divided by $m$,
+equal to $(1-\rho)\beta+o(1)$. The total load divided by $m$
+is $b(m)=\beta+o(1)$. The remaining indices in $[0,1+\rho]$
+in scaled coordinates therefore have mean load $\beta/2+o(1)$.
+All other loads vanish.
+
+Apply Jensen's inequality on each part separately, omitting
+the middle when $\rho=1$. Joint continuity of $H_s(v)$ in
+$s,v$ and \eqref{diag} give the lower bound. For the upper
+bound use the preceding construction with $d\to0$, since
+$Y\to\infty$.
+\end{proof}
+
+In particular $k=\lceil10m/Y\rceil$ gives $s=10$, as
+$Y/m\to0$ by Mertens' estimate. For $\rho=1/100$ the finer
+enclosure of $\beta$ in Section~\ref{profile} gives
+\[
+  5.82465 < \liminf\min_{|D|=k}K_m(D)
+         \le \limsup\min_{|D|=k}K_m(D)<6.06952.
+\]
+Indeed the two grid indices in the lower bound are 24 and 12,
+so the lower expression is increasing in $\beta$ throughout
+that enclosure. All these minima concern shifted targets
+outside an exceptional set. They place no pointwise
+restriction on the original $n$.

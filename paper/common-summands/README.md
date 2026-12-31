@@ -1,6 +1,24 @@
 # Common prime summands for shifted Goldbach problems
 
-**lfalive** · Preprint v4, 30 December 2026 · [中文说明](README.zh.md) · [v4 PDF](https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+**lfalive** · Preprint v5, 1 January 2027 · [中文说明](README.zh.md) · [v5 PDF](paper.pdf) · [Versions](../../VERSIONS.md#common-summands) · [Citation](CITATION.cff)
+
+## Prescribing the exact number of translations
+
+The first draft and public preprint date to 28 December 2026. Version 5 of 1 January 2027 adds the unconditional [Sections 14–16](paper.pdf#page=46). As in [version 4](https://github.com/lfalive/math-papers/blob/6b13dfa4d4d69d74814cad5c021cc6a7dc971346/paper/common-summands/paper.pdf#page=20), take $n^{8/33+\varepsilon}\le H\le n/8$ and $m=n+2h$, where $n$ is sufficiently large and even. For fixed $\varepsilon,A>0$ the conclusions hold outside $O_{\varepsilon,A}(H/\log^A n)$ shifts $1\le h\le H$.
+
+Let $B$ consist of composites $x$ with least prime factor at least $m^{50/309}$ and $m-x$ prime. Let $Y=Y(m)$ denote the Goldbach main term. For fixed $0<\rho\le1$ choose exactly $k$ distinct translations from $\{0,\ldots,\lfloor\rho m\rfloor\}$, calling the set $D$. [Theorem 10](paper.pdf#page=47) minimizes the normalized overlap
+
+$$
+ K_m(D)=\frac{m}{(kY)^2}\sum_{\substack{a,b\in D\\a\ne b}} \left|(B+a)\cap(B+b)\right|.
+$$
+
+With $d=\rho k/(\lfloor\rho m\rfloor+1)$, $\ell=\log m$ and $\beta=(309/50)\omega_B(309/50)-1$, the minimum is $\beta^2(1-\rho/2+d/6)+o(1)$ whenever $kY/m\to\infty$.
+
+- If $kY/(m\ell^2)\to\infty$, [formula (33)](paper.pdf#page=47) gives both further terms through $o(\ell^{-2})$. To first order, one fills two intervals of equal length at the ends. The [first variation](paper.pdf#page=50) determines how the distribution function changes at order $1/\ell$. Near minimizers have that shape in $L^2$ and [mean squared load error](paper.pdf#page=53) of order $o(\ell^{-2})$.
+- Under the same lower growth condition, if $k^3\ell^4=o(m)$ the second-order minimum stays the same when all positive differences in $D$ must be distinct.
+- At $k=\lceil10m/Y\rceil$ and $\rho=1/100$ the diagonal contribution persists. [Corollary 7](paper.pdf#page=56) bounds the lower and upper limits of the minimum strictly between $5.82465$ and $6.06952$. Its exact value at this scale remains open.
+
+The new conclusions concern the shifted targets. These estimates do not give a bound for every original $n$.
 
 ## Short windows with a correlation bound
 
@@ -47,7 +65,14 @@ The argument counts prime translates of each complement using [Koukoulopoulos, T
 
 ## Verification
 
-The [new Lean files](profile/) verify the finite Gram and transfer bounds, the dyadic rectangle maximum, the first correction coefficient, the coarse [Buchstab enclosure](paper.pdf#page=27), the deduction of goodness from counts and the exceptional modulus bound for arbitrary classes. The complete analytic and asymptotic arguments and the cost optimization are paper proofs. [Replay.py](profile/Replay.py) rebuilds 21 new modules and 12 dependencies from the original proof, with 41 new and five earlier axiom reports. The [integer test](profile/Exact.py) also checks the finer enclosure and small cases of the exact identities. With the pinned Mathlib environment, run from the repository root
+[Version 5 checks](paper.pdf#page=59) cover the discrete kernel inequality, projection of cumulative masses, completion of the square, comparison of translation counts with a model under discrepancy hypotheses, block averaging and the two integer bounds. [Replay.py](optimal/Replay.py) recompiles thirteen files, checks 67 axiom reports and offers independent kernel replay. [Finite.py](optimal/Finite.py) tests 4,007 quadratic forms and 10,794 translation cases and checks the numerical interval above. The analytic estimates, continuum optimization, asymptotics and Sidon argument are paper proofs. Run from the repository root
+
+~~~sh
+lake env python -B paper/common-summands/optimal/Replay.py --replay --kernel
+python -B paper/common-summands/optimal/Finite.py
+~~~
+
+The [version 4 Lean files](profile/) verify the finite Gram and transfer bounds, the dyadic rectangle maximum, the first correction coefficient, the coarse [Buchstab enclosure](paper.pdf#page=27), the deduction of goodness from counts and the exceptional modulus bound for arbitrary classes. The complete analytic and asymptotic arguments and the cost optimization are paper proofs. [Replay.py](profile/Replay.py) rebuilds 21 new modules and 12 dependencies from the original proof, with 41 new and five earlier axiom reports. The [integer test](profile/Exact.py) also checks the finer enclosure and small cases of the exact identities. With the pinned Mathlib environment, run from the repository root
 
 ~~~sh
 lake env python -B paper/common-summands/profile/Replay.py --replay
@@ -56,7 +81,7 @@ python -B paper/common-summands/profile/Exact.py
 
 Theorems 1 and 2 use the Goldbach-Proofs contributors’ exceptional set estimates [for rough composite correlations](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean#L7) and [for central prime counts](https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean#L542). [Section 2](paper.pdf#page=3) links all external declarations at the exact revision used.
 
-[Local Lean proofs](lean/) verify the three-prime sieve and the frequency estimate for any supplied set meeting the central prime counts. [JArbitrary.lean](lean/JArbitrary.lean) derives a bound for discarded shifts, retention of at least half and the selection theorem from the two exceptional set estimates. [JTransfer.lean](lean/JTransfer.lean) proves the short-window selection and the density drop from three external propositions. The interface check verifies the published file hashes and proves equality of the statements in Lean. It does not rebuild the upstream proofs. The deduction of density one from the discard bound, Theorem 2 and Corollary 2 are proved on paper. See [the scope statement](paper.pdf#page=20).
+[Local Lean proofs](lean/) verify the three-prime sieve and the frequency estimate for any supplied set meeting the central prime counts. [JArbitrary.lean](lean/JArbitrary.lean) derives a bound for discarded shifts, retention of at least half and the selection theorem from the two exceptional set estimates. [JTransfer.lean](lean/JTransfer.lean) proves the short-window selection and the density drop from three external propositions. The interface check verifies the published file hashes and proves equality of the statements in Lean. It does not rebuild the upstream proofs. The deduction of density one from the discard bound, Theorem 2 and Corollary 2 are proved on paper. See [the scope statement](paper.pdf#page=57).
 
 From a Mathlib environment matching Lean 4.36.0, replace PAPER with the path to this directory and run
 
@@ -64,6 +89,6 @@ From a Mathlib environment matching Lean 4.36.0, replace PAPER with the path to 
 lake env python -B PAPER/lean/verify.py --replay --interfaces fetch
 ~~~
 
-The [script](lean/verify.py) compiles one prerequisite and twelve modules in a fresh directory, checks axiom dependencies for 57 declarations and replays the local proofs. The final option reads five public Lean files from the pinned revision. To work offline, replace *fetch* with a directory containing the exact files [RoughShiftExceptionalSet.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean), [RoughFifthJointExceptions.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean), [JointshiftJointShortWindow.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftJointShortWindow.lean), [JointshiftCheapDensityCap.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftCheapDensityCap.lean) and [JointshiftMissDensity.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftMissDensity.lean). Omitting the interface option skips only these comparisons. To build the paper use Tectonic on [paper.tex](paper.tex) with [Sieve.tex](Sieve.tex), [Fixed.tex](Fixed.tex), [Rough.tex](Rough.tex), [Mean.tex](Mean.tex), [Profile.tex](Profile.tex) and [Weights.tex](Weights.tex) alongside.
+The [script](lean/verify.py) compiles one prerequisite and twelve modules in a fresh directory, checks axiom dependencies for 57 declarations and replays the local proofs. The final option reads five public Lean files from the pinned revision. To work offline, replace *fetch* with a directory containing the exact files [RoughShiftExceptionalSet.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughShiftExceptionalSet.lean), [RoughFifthJointExceptions.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/RoughFifthJointExceptions.lean), [JointshiftJointShortWindow.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftJointShortWindow.lean), [JointshiftCheapDensityCap.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftCheapDensityCap.lean) and [JointshiftMissDensity.lean](https://raw.githubusercontent.com/CGandGameEngineLearner/goldbach-proofs/fb0278707b463bf45a8361daec61519f67ee7032/lean/Conjectures/Goldbach/JointshiftMissDensity.lean). Omitting the interface option skips only these comparisons. To build the paper use Tectonic on [paper.tex](paper.tex) with [Sieve.tex](Sieve.tex), [Fixed.tex](Fixed.tex), [Rough.tex](Rough.tex), [Mean.tex](Mean.tex), [Profile.tex](Profile.tex), [Weights.tex](Weights.tex) and [Optimal.tex](Optimal.tex) alongside.
 
 The preprint has not been peer reviewed. The author used OpenAI Codex for research, verification and preparation.
